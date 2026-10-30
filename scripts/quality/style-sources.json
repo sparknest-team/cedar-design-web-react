@@ -48,26 +48,6 @@
       "sha256": "6d60af60b8ea7a57ab64eb05df78f1589bf32246fe38792d6108482cc9d6ae42"
     },
     {
-      "path": "style/color/vendor/palette.js",
-      "sha256": "a3cb513c322bf30103bba7c82cb92285a521be73be97a3d834ebcee13aa5c2a9"
-    },
-    {
-      "path": "style/color/vendor/generate.js",
-      "sha256": "4c921f7ab03b190546f201feed0eb065b40fb49ad31d6a2895f224d93098dddb"
-    },
-    {
-      "path": "style/color/vendor/index.js",
-      "sha256": "72276c582fca91f10d010f02a9b250cb789b0b558714e260e890a437a61a217e"
-    },
-    {
-      "path": "style/color/vendor/palette-dark.js",
-      "sha256": "24e3d8aeb48cca6eeed8f83f8e4530290531c5e142e425e61f6b51c56a82c7a6"
-    },
-    {
-      "path": "style/color/vendor/utils.js",
-      "sha256": "329e37271a536c2867ab1b502e28819080f7b6178e2dc25cc3f83fa6e08109c8"
-    },
-    {
       "path": "style/animation/fade.less",
       "sha256": "9535d602f8dc66d112ffbabc6f98153130bf2a833f896164bf58dbe6978c52f4"
     },
