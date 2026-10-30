@@ -1,0 +1,155 @@
+{
+  "sourceRepository": "loca-spirit/cedar-design-web",
+  "sourceCommit": "a33366f990b4eb57f207123d52476f4947004a43",
+  "note": "Copied from the local working tree; per-file hashes, not commit alone, identify the exact source. React-only styles are separate.",
+  "files": [
+    {
+      "path": "style/icon.less",
+      "sha256": "a6d1324c08d105b3c62cc881d91964cfcc5bd71c480f87ef4f8125abfb740d34"
+    },
+    {
+      "path": "style/index.less",
+      "sha256": "b72b53887a7093b86b0aa9310206a8fbad2fa2a91422a73a91736b88b4516bfe"
+    },
+    {
+      "path": "style/normalize.less",
+      "sha256": "aca50e6a2f6dc77523e0b19593361361e5090208ebd597bef8a912d652e05310"
+    },
+    {
+      "path": "style/mixins/fixed-width.less",
+      "sha256": "d551c249ff87034f46a8d6fef895060e6b8ab95a49a8b29b30b17b7d6b903579"
+    },
+    {
+      "path": "style/mixins/border.less",
+      "sha256": "01f45f6eb2873fd3ca692782d434f89592e370144d379dcc161148d6b51c88ff"
+    },
+    {
+      "path": "style/mixins/index.less",
+      "sha256": "e571a73c15b0f48449a982f39effac1edfa16bbbc98e3ce3ca5ab74d2e2a38f1"
+    },
+    {
+      "path": "style/mixins/text-ellipsis.less",
+      "sha256": "ebdca38220f54fd59bdb9f3b2a7a921ecc77deaac61d603d9ba6e277fadb1694"
+    },
+    {
+      "path": "style/color/colors.less",
+      "sha256": "dddf844e51cd784ff97c37b2229dc58dde16d727a96ca777506f0773a3ca2c1d"
+    },
+    {
+      "path": "style/color/css-variables.less",
+      "sha256": "981f0f27eb711be053298a3f0cb8822f97bb2bf38e6b106cf2c0ac47eb5c8f2e"
+    },
+    {
+      "path": "style/color/get-rgb-str.js",
+      "sha256": "039164befb188ec7244af9010fbdf6cae916910de7ce853fc240d9abbae6372f"
+    },
+    {
+      "path": "style/color/index.less",
+      "sha256": "6d60af60b8ea7a57ab64eb05df78f1589bf32246fe38792d6108482cc9d6ae42"
+    },
+    {
+      "path": "style/color/vendor/palette.js",
+      "sha256": "a3cb513c322bf30103bba7c82cb92285a521be73be97a3d834ebcee13aa5c2a9"
+    },
+    {
+      "path": "style/color/vendor/generate.js",
+      "sha256": "4c921f7ab03b190546f201feed0eb065b40fb49ad31d6a2895f224d93098dddb"
+    },
+    {
+      "path": "style/color/vendor/index.js",
+      "sha256": "72276c582fca91f10d010f02a9b250cb789b0b558714e260e890a437a61a217e"
+    },
+    {
+      "path": "style/color/vendor/palette-dark.js",
+      "sha256": "24e3d8aeb48cca6eeed8f83f8e4530290531c5e142e425e61f6b51c56a82c7a6"
+    },
+    {
+      "path": "style/color/vendor/utils.js",
+      "sha256": "329e37271a536c2867ab1b502e28819080f7b6178e2dc25cc3f83fa6e08109c8"
+    },
+    {
+      "path": "style/animation/fade.less",
+      "sha256": "9535d602f8dc66d112ffbabc6f98153130bf2a833f896164bf58dbe6978c52f4"
+    },
+    {
+      "path": "style/animation/index.less",
+      "sha256": "98a5a165dae5d5d813dc6affd469d27ed52077decb84ff93cb5345633ceae208"
+    },
+    {
+      "path": "style/animation/zoom.less",
+      "sha256": "783fae30b5c621527df6c9e6eb0668f832f6b0eacfff9178f234196273e32ad4"
+    },
+    {
+      "path": "style/animation/slide.less",
+      "sha256": "1dc86eac858bec42b4f4d7a3dddd7b6f36476b8d15019db2adaa92944a7c3d8c"
+    },
+    {
+      "path": "style/utilities/index.less",
+      "sha256": "1710d15e7fa6631578cfce9c034b9127cabeaea21894944164cff4b7ee2c0e55"
+    },
+    {
+      "path": "style/theme/system.less",
+      "sha256": "59bf0eb6ffe025f2bdd3988eb06952cd13a3506fc0b7b9f976daaa5457239011"
+    },
+    {
+      "path": "style/theme/css-variables.less",
+      "sha256": "898caeb430f8b9615c67e7a65d8f114baeeb7051a176355791a9055f7abf7153"
+    },
+    {
+      "path": "style/theme/index.less",
+      "sha256": "334b4b16eaef0ad005ab1771c23e56de8e54b4d2e3b39f12d1f883313fb16ff5"
+    },
+    {
+      "path": "style/typography/index.less",
+      "sha256": "cbf7d10f8666dfe9673dedcf96c3769426f2914a8717a4c87107495e088942f5"
+    },
+    {
+      "path": "style/typography/index-var.less",
+      "sha256": "e09652f1858e6a1ff6d6857c6d4530f7c78635ad5b2c6e1e20a4036c805b905f"
+    },
+    {
+      "path": "style/elevation/index.less",
+      "sha256": "78888f46eba626e1692f533e110a1aab731faa55a76fc76f06fe4302cac77b25"
+    },
+    {
+      "path": "button/style/button.less",
+      "sha256": "ca4ad24ea19fa40d24cb22ed4b90986d21daf07a543ebe8cc796df070c162820"
+    },
+    {
+      "path": "button/style/index.less",
+      "sha256": "66715fdafcbf474bb967748e771073bc83206e77685736eb95a1e80782a6eaca"
+    },
+    {
+      "path": "button/style/buttonGroup.less",
+      "sha256": "d24380e54a849052d2712f0a69dab8a49844190496ce577077edceffeafdf1bd"
+    },
+    {
+      "path": "button/style/token.less",
+      "sha256": "c9a30817233cb1690f0b79cee280e8e9c6fdef07bad094a65d00cf91a8931c01"
+    },
+    {
+      "path": "loading/style/index.less",
+      "sha256": "f167b530175c2a514df9abd838d291b3c5e1c975fdb0df048d89ba6706905f39"
+    },
+    {
+      "path": "loading/style/token.less",
+      "sha256": "467eae3bfe57f171f43c7b6922743a07d825c6b090bb17f3ca181a29a50d4187"
+    },
+    {
+      "path": "hover/style/index.less",
+      "sha256": "c2286da5ee475e107969507b1055bd9cca7b56dac17fa6faa4d63d2f5cb92e7c"
+    },
+    {
+      "path": "hover/style/token.less",
+      "sha256": "6ab56d6f5da91e0a61c9c08529ce12ac649023883157d1960f7c0965af8c82ad"
+    },
+    {
+      "path": "ripple/style/index.less",
+      "sha256": "ebf03d478bc0b75aa25f80b4be9f6a4c3f43d2460448c7bbbaa85e97da368351"
+    },
+    {
+      "path": "ripple/style/token.less",
+      "sha256": "192f2dd87573c0f9c7bdf7ad746bad4621834e50fd7c02aae0929f1a8ba958e3"
+    }
+  ]
+}

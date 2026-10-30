@@ -1,0 +1,95 @@
+.c-button-group {
+  display: inline-flex;
+  border-radius: var(--c-button-border-radius);
+  max-width: 100%;
+  box-sizing: border-box;
+  align-items: stretch;
+  overflow: visible;
+
+  > .c-button {
+    border-radius: var(--c-button-border-radius);
+    flex-shrink: 0;
+    &:active {
+      box-shadow: none;
+    }
+  }
+
+  &--horizontal {
+    > .c-button {
+      &:first-child {
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+      }
+
+      &:last-child {
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+      }
+
+      &:not(:first-child):not(:last-child) {
+        border-radius: 0;
+      }
+    }
+  }
+
+  &--horizontal&--variant-text {
+    > .c-button {
+      border-inline-end: thin solid currentColor;
+
+      &:last-child {
+        border: none;
+      }
+    }
+  }
+
+  &--horizontal&--variant-outline {
+    > .c-button {
+      &:not(:first-child) {
+        border-inline-start: none;
+      }
+    }
+  }
+
+  &--vertical {
+    flex-direction: column;
+
+    // Align icon/text columns even when action labels have different lengths.
+    > .c-button:not(.c-button--stacked):not(.c-button--round):not(.c-button--icon-only) {
+      justify-content: flex-start;
+    }
+
+    > .c-button {
+      &:first-child {
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+      }
+
+      &:last-child {
+        border-start-start-radius: 0;
+        border-start-end-radius: 0;
+      }
+
+      &:not(:first-child):not(:last-child) {
+        border-radius: 0;
+      }
+    }
+  }
+
+  &--vertical&--variant-text {
+    > .c-button {
+      border-bottom: thin solid currentColor;
+
+      &:last-child {
+        border: none;
+      }
+    }
+  }
+
+  &--vertical&--variant-outline {
+    > .c-button {
+      &:not(:first-child) {
+        border-top: none;
+      }
+    }
+  }
+}
