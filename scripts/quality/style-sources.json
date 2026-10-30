@@ -130,6 +130,38 @@
     {
       "path": "ripple/style/token.less",
       "sha256": "192f2dd87573c0f9c7bdf7ad746bad4621834e50fd7c02aae0929f1a8ba958e3"
+    },
+    {
+      "path": "input/style/group.less",
+      "sha256": "41eef896359ba35414c9cc61787b9639a9b6ede22385aae98b9bf9bfc2d18648"
+    },
+    {
+      "path": "input/style/index.less",
+      "sha256": "3d26c5b47db606e41632f35c5a9d84a95e0f4d4fb5373ffc64d6812458fd0642"
+    },
+    {
+      "path": "input/style/token.less",
+      "sha256": "f4bd38858a129015b3fb2574d57688e47b91d0d357c4864e1e1fa235e0268406"
+    },
+    {
+      "path": "input/style/input.less",
+      "sha256": "ae3de98147e7292bd12d608e0d8d2add90166615710418c325935ceb645162ba"
+    },
+    {
+      "path": "field-decorator/style/field-decorator.less",
+      "sha256": "1b152f6bef0b3c07a246c6223312b861d87fc14c44c74393d3935c468449ba60"
+    },
+    {
+      "path": "field-decorator/style/index.less",
+      "sha256": "7f1e267862ca93e909ab79765e209688307561c39a44a7e66b69dcca83c93e23"
+    },
+    {
+      "path": "field-decorator/style/token.less",
+      "sha256": "60f2846c0549e5be44886d91ed2e29e47c6d7cb2647c6a23a57f529ca0f9c009"
+    },
+    {
+      "path": "field-decorator/style/mixins.less",
+      "sha256": "fedc5fe3b94cc35a56a109c977aad4944bbeed23d3f83efc61b1bff0b106f5d0"
     }
   ]
 }

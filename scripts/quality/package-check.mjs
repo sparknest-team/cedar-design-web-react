@@ -20,7 +20,13 @@ if (
   throw new Error("Unpublished workspace dependency");
 const require = createRequire(import.meta.url);
 const library = require(path.join(folder, "es/index.cjs"));
-if (!library.Button || !library.ButtonGroup)
+if (
+  !library.Button ||
+  !library.ButtonGroup ||
+  !library.Input ||
+  !library.InputPassword ||
+  !library.InputGroup
+)
   throw new Error("Missing CJS exports");
 const { renderToString } = require("react-dom/server");
 const { createElement } = require("react");
@@ -31,6 +37,13 @@ const ssr = renderToString(
     createElement(library.Button, { loading: true }, "SSR"),
   ),
 );
+const inputSsr = renderToString(
+  createElement(library.Input, {
+    defaultValue: "SSR input",
+    placeholder: "Name",
+  }),
+);
+if (!inputSsr.includes("SSR input")) throw new Error("Input SSR failed");
 if (!ssr.includes('aria-busy="true"')) throw new Error("Node SSR failed");
 const css = await readFile(path.join(folder, "es/style.css"), "utf8");
 if (!css.includes("--c-button-md-height") || !css.includes(".c-button"))
@@ -44,7 +57,7 @@ try {
   );
   await writeFile(
     path.join(consumer, "main.tsx"),
-    `import React from 'react'; import {createRoot} from 'react-dom/client'; import {Button} from '@cedar-design/react'; import '@cedar-design/react/button/style'; createRoot(document.getElementById('root')).render(React.createElement(Button, null, 'consumer'));`,
+    `import React from 'react'; import {createRoot} from 'react-dom/client'; import {Input} from '@cedar-design/react/input'; import '@cedar-design/react/input/style'; createRoot(document.getElementById('root')).render(React.createElement(Input, {defaultValue: 'consumer'}));`,
   );
   const { mkdir } = await import("node:fs/promises");
   await mkdir(path.join(consumer, "node_modules/@cedar-design"), {
@@ -83,8 +96,8 @@ try {
     )
   ).join("");
   if (
-    !consumerCss.includes("--c-button-md-height") ||
-    !consumerCss.includes(".c-button")
+    !consumerCss.includes("--c-input-caret-color") ||
+    !consumerCss.includes(".c-input")
   )
     throw new Error("Consumer CSS was tree-shaken");
 } finally {
