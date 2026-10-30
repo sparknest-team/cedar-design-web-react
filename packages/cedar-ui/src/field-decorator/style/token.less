@@ -1,0 +1,73 @@
+/******** Field / Input CSS Variables *******/
+:root {
+  --c-field-loading-line-size: 2px;
+  --c-field-loading-duration: 1s;
+  --c-field-loading-color: var(--c-field-focus-color);
+
+  --c-field-caret-color: currentColor;
+  // Shared text / icon
+  --c-field-control-text-color: var(--c-sys-color-content-primary);
+  --c-field-placeholder-text-color: var(--c-sys-color-content-tertiary);
+  --c-field-control-text-color-disabled: var(--c-sys-color-content-disabled);
+  --c-field-prefix-text-color: var(--c-sys-color-content-secondary);
+  --c-field-suffix-text-color: var(--c-sys-color-content-secondary);
+  --c-field-clear-icon-color: var(--c-sys-color-content-secondary);
+  --c-field-focus-color: var(--c-sys-color-action-primary);
+  --c-field-blur-color: var(--c-sys-color-content-tertiary);
+  --c-field-error-color: var(--c-sys-color-status-danger);
+
+  // Shared geometry
+  --c-field-border-radius: var(~'--c-border-radius-md');
+  --c-field-border-width: 1px;
+  --c-field-padding-horizontal: 12px;
+  --c-field-clear-icon-size: 12px;
+  --c-field-icon-size: 14px;
+  --c-field-hint-scale: 0.75;
+  --c-field-hint-space: 4px;
+  --c-field-hint-duration: 0.2s;
+  --c-field-line-height: 1.5;
+  --c-field-content-gap: 8px;
+  --c-field-content-padding-vertical: 5px;
+  --c-field-clear-padding: 2px;
+  --c-field-clear-radius: 50%;
+  --c-field-clear-visibility: hidden;
+  --c-field-size-xs-font-size: 12px;
+  --c-field-size-sm-font-size: 14px;
+  --c-field-size-md-font-size: 14px;
+  --c-field-size-lg-font-size: 14px;
+  --c-field-size-xl-font-size: 16px;
+
+  // Size axis: xs | sm | md | lg | xl
+  --c-field-size-xs-height: 24px;
+  --c-field-size-sm-height: 28px;
+  --c-field-size-md-height: 32px;
+  --c-field-size-lg-height: 36px;
+  --c-field-size-xl-height: 44px;
+
+  // variant: filled
+  --c-field-variant-filled-background: var(--c-sys-color-surface-muted);
+  --c-field-variant-filled-background-hover: var(--c-sys-color-state-hover);
+  --c-field-variant-filled-background-focus: var(~'--c-color-fill-3');
+  --c-field-variant-filled-background-disabled: var(~'--c-color-fill-2');
+  --c-field-variant-filled-background-error: var(~'--c-color-danger-light-1');
+
+  // variant: outline
+  --c-field-variant-outline-background: transparent;
+  --c-field-variant-outline-border-color: var(--c-sys-color-border-default);
+  --c-field-variant-outline-border-color-hover: var(--c-sys-color-border-strong);
+  --c-field-variant-outline-border-color-focus: var(--c-sys-color-action-primary);
+  --c-field-variant-outline-border-color-disabled: var(--c-sys-color-border-subtle);
+  --c-field-variant-outline-border-color-error: var(--c-sys-color-status-danger);
+
+  // variant: standard (underline)
+  --c-field-variant-standard-line-color: var(~'--c-field-blur-color');
+  --c-field-variant-standard-line-color-focus: var(~'--c-field-focus-color');
+  --c-field-variant-standard-line-color-error: var(~'--c-field-error-color');
+  --c-field-variant-standard-line-color-disabled: var(--c-sys-color-border-subtle);
+  --c-field-variant-standard-line-size: 1px;
+  --c-field-variant-standard-line-size-focus: 2px;
+
+  // search
+  --c-search-color-icon: var(~'--c-color-text-2');
+  --c-search-size-icon: 14px;
+}
