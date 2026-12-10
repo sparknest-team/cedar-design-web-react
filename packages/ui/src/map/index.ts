@@ -1,0 +1,12 @@
+import {MapView,type MapProps} from "./MapView";
+import {MapSelect,type MapSelectProps} from "./MapSelect";
+export const Map=Object.assign(MapView,{Select:MapSelect});
+export {Map as default,Map as _MapComponent,MapSelect,MapSelect as _MapSelectComponent};
+export type {MapProps,MapSelectProps};
+export type MapInstance = HTMLDivElement;
+export type MapSelectInstance = HTMLDivElement;
+export type MapEmits = Pick<MapProps,"onChange"|"onValueChange"|"onInit"|"onError"|"onLoadingAddress"|"onLoadedAddress">;
+export type MapSelectEmits = Pick<MapSelectProps,keyof MapEmits|"onClear">;
+export type * from "./sdk";
+export type * from "./types";
+export {mapProps,mapSelectProps} from "./props";

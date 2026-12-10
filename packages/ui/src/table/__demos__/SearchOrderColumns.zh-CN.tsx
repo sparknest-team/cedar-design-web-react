@@ -1,0 +1,80 @@
+import { useRef, useState } from "react";
+import {
+  stateFromColumns,
+  type ColumnDefinitions,
+  type TableColumnManagerInstance,
+  type ColumnManagerItem,
+} from "@cedar-design/ui-react/table-column-manager";
+import type { TableColumnData } from "@cedar-design/ui-react/table";
+
+const initialColumns: TableColumnData[] = [
+  { dataIndex: "name", title: "姓名", width: 120 },
+  { dataIndex: "salary", title: "薪资", width: 100 },
+];
+const definitions: ColumnDefinitions = [
+  {
+    title: "基础",
+    key: "basic",
+    children: [
+      { dataIndex: "name", title: "姓名", required: true },
+      { dataIndex: "salary", title: "薪资" },
+      { dataIndex: "email", title: "邮箱" },
+      { dataIndex: "address", title: "地址" },
+    ],
+  },
+];
+const data = [
+  { name: "Jane", salary: 23000, address: "London", email: "jane@example.com" },
+];
+async function loadOptions() {
+  await new Promise((resolve) => setTimeout(resolve, 400));
+  return definitions;
+}
+export default function SearchOrderColumns() {
+  const [columns, setColumns] = useState(initialColumns);
+  const [items, setItems] = useState<ColumnManagerItem[]>([]);
+  const [open, setOpen] = useState(false);
+  const manager = useRef<TableColumnManagerInstance>(null);
+  function editColumns() {
+    setItems(stateFromColumns(columns, definitions).items);
+    setOpen(true);
+  }
+  function confirm() {
+    const result = manager.current?.getResult();
+    if (result) setColumns(result.columns);
+    setOpen(false);
+  }
+  return (
+    <>
+      <CSpace wrap justify="flex-end" style={{ marginBottom: 8 }}>
+        <CLink onClick={editColumns}>列管理</CLink>
+      </CSpace>
+      <CTable
+        columns={columns}
+        data={data}
+        rowKey="name"
+        pagination={false}
+        size="xs"
+      />
+      <CDrawer
+        open={open}
+        onOpenChange={setOpen}
+        onConfirm={confirm}
+        title="列管理"
+        width={720}
+        unmountOnClose
+      >
+        <div style={{ height: "calc(100vh - 120px)" }}>
+          <CTableColumnManager
+            inline
+            ref={manager}
+            value={items}
+            onValueChange={setItems}
+            columns={columns}
+            loadOptions={loadOptions}
+          />
+        </div>
+      </CDrawer>
+    </>
+  );
+}

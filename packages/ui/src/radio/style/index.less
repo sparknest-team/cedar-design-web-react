@@ -1,0 +1,103 @@
+@import './token.less';
+@import './radio-core-token.less';
+.c-radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  font-size: var(--c-radio-label-font-size);
+  cursor: pointer;
+  &--disabled {
+    cursor: not-allowed;
+  }
+  &__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+    opacity: 0;
+  }
+  &__control {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    box-sizing: content-box;
+    padding: var(--c-radio-action-padding);
+    border-radius: var(--c-internal-radio-circle-radius);
+  }
+  &__icon {
+    display: block;
+    position: relative;
+    box-sizing: border-box;
+    width: var(--c-internal-radio-instance-size, var(--c-radio-control-size));
+    height: var(--c-internal-radio-instance-size, var(--c-radio-control-size));
+    font-size: var(--c-internal-radio-instance-size, var(--c-radio-control-size));
+    border: var(--c-internal-radio-circle-border) solid currentColor;
+    border-radius: var(--c-internal-radio-circle-radius);
+    &::after {
+      content: '';
+      position: absolute;
+      inset: var(--c-internal-radio-dot-inset);
+      border-radius: inherit;
+      background: currentColor;
+      transform: scale(0);
+      transition: transform var(--c-radio-animation-duration);
+    }
+  }
+  &__control {
+    color: var(--c-internal-radio-instance-unchecked, var(--c-radio-control-color));
+  }
+  /* 键盘焦点：原生 input 视觉隐藏，焦点环挂到可见的 control 层 */
+  &__input:focus-visible ~ &__control {
+    outline: 2px solid var(--c-sys-color-action-primary);
+    outline-offset: 2px;
+  }
+  &--checked &__control {
+    color: var(--c-internal-radio-instance-checked, var(--c-radio-control-color-checked));
+  }
+  &--checked &__icon::after {
+    transform: scale(1);
+  }
+  &--error:not(.c-radio--disabled) &__control {
+    color: var(--c-radio-control-color-error);
+  }
+  &--disabled &__control {
+    color: var(--c-radio-control-color-disabled);
+  }
+  &__label {
+    margin-inline-start: var(--c-radio-label-gap);
+    color: var(--c-radio-label-text-color);
+  }
+  &--disabled &__label {
+    color: var(--c-radio-label-text-color-disabled);
+  }
+}
+@media (hover: hover) {
+  .c-radio:not(.c-radio--disabled):not(.c-radio--readonly):hover .c-radio__icon {
+    border-color: color-mix(in srgb, currentColor 80%, var(--c-sys-color-border-strong));
+  }
+}
+.c-radio-group {
+  display: inline-flex;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  gap: var(--c-radio-group-gap);
+  &--vertical {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  &--horizontal {
+    flex-direction: row;
+  }
+}
+@import './radio-button.less';
+@media (prefers-reduced-motion: reduce) {
+  .c-radio__icon::after {
+    transition: none;
+  }
+}

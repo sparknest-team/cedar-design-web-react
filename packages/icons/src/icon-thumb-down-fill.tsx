@@ -1,0 +1,6 @@
+import { createIcon } from "./create-icon";
+
+export const IconThumbDownFill = createIcon("thumb-down-fill", {"fill": "none", "stroke": "currentColor", "viewBox": "0 0 48 48", "width": "1em", "height": "1em"}, <>
+  <path fill="currentColor" fillRule="evenodd" stroke="none" d="M43 5v26h-4V5z" clipRule="evenodd"/>
+  <path fill="currentColor" stroke="none" d="M20.9 43.537a2 2 0 0 0 2.83-.364L32.964 31H36V5H12.424a2 2 0 0 0-1.89 1.346L4.838 25.692C3.938 28.29 5.868 31 8.618 31h10.568l-2.421 5.448a4 4 0 0 0 1.184 4.77z"/>
+</>);

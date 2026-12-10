@@ -1,0 +1,85 @@
+"use client";
+import { useLayoutEffect } from '../_utils/use-layout-effect'
+import { forwardRef, useRef } from 'react'
+import type { ComponentPropsWithRef, ReactNode } from 'react'
+import { useConfig } from '../config-provider/context'
+import { alertIcons } from '../alert/icons'
+import { useMessageTimer } from '../message/useMessageTimer'
+
+import { surfaceVariants, type SurfaceVariant } from '../_utils/surface-variants'
+
+const statuses = ['default', 'info', 'success', 'warning', 'error'] as const
+export type NotificationType = (typeof statuses)[number]
+export type NotificationStatus = NotificationType
+export type NotificationVariant = SurfaceVariant
+export type NotificationContent = ReactNode | (() => ReactNode)
+export type NotificationInstance = HTMLLIElement
+export interface NotificationProps extends Omit<ComponentPropsWithRef<'li'>, 'title' | 'type' | 'content' | 'onClose'> {
+  variant?: NotificationVariant
+  type?: NotificationStatus
+  title?: NotificationContent
+  content?: NotificationContent
+  footer?: NotificationContent
+  icon?: NotificationContent
+  closeIcon?: NotificationContent
+  closeIconElement?: NotificationContent
+  showIcon?: boolean
+  closable?: boolean
+  duration?: number
+  resetOnUpdate?: boolean
+  closeButtonAriaLabel?: string
+  onClose?: () => void
+}
+export const notificationProps = {
+  variant: { type: String, validator: (value: NotificationVariant) => surfaceVariants.includes(value) },
+  type: { type: String, default: 'default', validator: (value: NotificationType) => statuses.includes(value) }, showIcon: { type: Boolean, default: true }, closable: Boolean,
+  duration: { type: Number, default: 3000, validator: (value: number) => value >= 0 }, resetOnUpdate: Boolean,
+  closeButtonAriaLabel: { type: String, default: 'Close notification' },
+} as const
+function render(value: NotificationContent) {
+  return typeof value === 'function' ? value() : value
+}
+export const NotificationSurface = forwardRef<NotificationInstance, NotificationProps & { open: boolean }>(function NotificationSurface({ open, type = 'default', variant, showIcon = true, closable = false, duration = 3000,
+  resetOnUpdate = false, closeButtonAriaLabel = 'Close notification', title, children, content, footer, icon,
+  closeIcon, closeIconElement, className, onClose, ...attrs }, ref) {
+  const prefix = useConfig().prefixCls ?? 'c'
+  const base = prefix + '-notification'
+  const active = useRef(false)
+  const closed = useRef(false)
+  const close = () => {
+    if (!open || !active.current || closed.current) return
+    closed.current = true
+    timer.clear()
+    onClose?.()
+  }
+  const timer = useMessageTimer({ open, duration, pauseOnHover: false, resetOnUpdate, close })
+  useLayoutEffect(() => {
+    active.current = true
+    return () => { active.current = false }
+  }, [])
+  const mounted = useRef(false)
+  useLayoutEffect(() => {
+    if (closed.current) timer.clear()
+    else if (mounted.current) timer.restart()
+    mounted.current = true
+  })
+  return <li {...attrs} ref={ref} role="alert" className={[base, base+'-'+type, variant && base+'--variant-'+variant, closable && base+'-closable',className].filter(Boolean).join(' ')}>
+    {showIcon && <div className={base+'-left'}><div className={base+'-icon'}>
+      {icon == null ? alertIcons[type === 'error' ? 'danger' : type === 'default' ? 'info' : type] : render(icon)}
+    </div></div>}
+    <div className={base+'-right'}>
+      {(children != null || title != null) && <div className={base+'-title'}>{children ?? render(title)}</div>}
+      {content != null && <div className={base+'-content'}>{render(content)}</div>}
+      {footer != null && <div className={base+'-footer'}>{render(footer)}</div>}
+    </div>
+    {closable && <button type="button" aria-label={closeButtonAriaLabel} className={base+'-close-btn'} onClick={event => {
+      if (event.nativeEvent.composedPath().includes(event.currentTarget)) close()
+    }}>
+      {closeIconElement != null ? render(closeIconElement) : <span className={prefix+'-icon-hover'}>{closeIcon != null ? render(closeIcon) : alertIcons.close}</span>}
+    </button>}
+  </li>
+})
+
+export const NotificationComponent = forwardRef<NotificationInstance, NotificationProps>(function NotificationComponent(props, ref) {
+  return <NotificationSurface {...props} ref={ref} open />
+})

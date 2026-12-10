@@ -1,0 +1,94 @@
+.c-timeline-direction-horizontal {
+  display: flex;
+  flex-direction: row;
+
+  &.c-timeline-is-reverse {
+    flex-direction: row-reverse;
+  }
+}
+
+.c-timeline-item-dot-line-is-horizontal {
+  top: 50%;
+  inset-inline-end: var(~'--c-timeline-horizontal-margin-line-right');
+  inset-inline-start: calc(var(~'--c-timeline-dot-size-width') + var(~'--c-timeline-horizontal-margin-line-left'));
+  width: unset;
+  height: var(~'--c-timeline-size-line-width');
+  border-top-width: var(~'--c-timeline-size-line-width');
+  border-left: none;
+  transform: translateY(-50%);
+}
+
+.c-timeline-item-horizontal-bottom,
+.c-timeline-item-horizontal-top {
+  flex: 1;
+  min-height: unset;
+  padding-right: 0;
+  padding-left: 0;
+
+  > .c-timeline-item-dot-wrapper {
+    top: 0;
+    width: 100%;
+    height: auto;
+
+    .c-timeline-item-dot {
+      top: unset;
+      margin-top: unset;
+    }
+
+    .c-timeline-item-dot-content {
+      height: var(~'--c-timeline-horizontal-dot-content-height');
+      line-height: var(~'--c-timeline-horizontal-dot-content-height');
+    }
+  }
+}
+
+.c-timeline-item-horizontal-top {
+  padding-top: var(~'--c-timeline-dot-size-width');
+
+  > .c-timeline-item-dot-wrapper {
+    top: 0;
+    bottom: unset;
+  }
+
+  > .c-timeline-item-content-wrapper {
+    margin-top: var(~'--c-timeline-horizontal-margin-content-spacing');
+    margin-left: 0;
+  }
+}
+
+.c-timeline-item-horizontal-bottom {
+  padding-bottom: var(~'--c-timeline-dot-size-width');
+
+  > .c-timeline-item-dot-wrapper {
+    top: unset;
+    bottom: 0;
+  }
+
+  > .c-timeline-item-content-wrapper {
+    margin-bottom: var(~'--c-timeline-horizontal-margin-content-spacing');
+    margin-left: 0;
+  }
+}
+
+.c-timeline-alternate.c-timeline-direction-horizontal {
+  align-items: center;
+  min-height: var(~'--c-timeline-alternate-horizontal-min-height');
+  overflow: visible;
+
+  .c-timeline-item-horizontal-bottom {
+    margin-top: var(~'--c-timeline-dot-size-width');
+    transform: translateY(-50%);
+  }
+
+  .c-timeline-item-horizontal-top {
+    margin-top: calc(-1 * var(~'--c-timeline-dot-size-width'));
+    transform: translateY(50%);
+  }
+}
+
+// The horizontal dot anchors at the reading start; vertical physical sides stay unchanged.
+.c-timeline-direction-horizontal .c-timeline-item-dot-wrapper {
+  left: auto;
+  inset-inline-start: 0;
+}
+.c-timeline-direction-horizontal .c-timeline-item-content-wrapper { margin-inline: 0; }

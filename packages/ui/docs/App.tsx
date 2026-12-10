@@ -1,0 +1,306 @@
+import { useDocsLocale } from "./i18n/use-docs-locale";
+import { IconGithub, IconLanguage, IconPalette } from "@cedar-design/icons-react";
+import { ComponentExamples, ExampleChapters, ExampleOutline, componentLinks } from "./ComponentExamples";
+import "@sparknest/ui-doc-preview-react/style.css";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useState, type MouseEvent } from "react";
+import navigation from "./component-navigation.json";
+import { dedicatedComponentPages, docsHref, i18nGuideRoute, isPracticeRoute, localizeDocsPath, mcpGuideRoute, quickstartRoute, readDocsLocation, referenceGuideRoute, styleGuideRoute, styleGuideSection, toolsRoute } from "./doc-routes";
+import brandLogo from "./brand-logo.svg";
+import LayoutPage from "./LayoutPage";
+import InputPage from "./InputPage";
+import { ComponentApi, hasComponentApi } from "./ComponentApi";
+import { HeaderSelect } from "./HeaderSelect";
+import I18nGuidePage from "./I18nGuidePage";
+import { AiGuidePage, McpGuidePage, ReferenceGuidePage } from "./ToolsGuidePages";
+import { PracticesPage } from "./PracticesPage";
+import QuickstartPage from "./QuickstartPage";
+import StyleGuide from "./StyleGuide";
+import { temporalPageFor, temporalPageIds, temporalPages, temporalRoute, TemporalPage } from "./TemporalPage";
+
+const componentHome = "components/button";
+const dedicatedPages = new Set(dedicatedComponentPages);
+
+function componentRoute(route: string) {
+  return dedicatedPages.has(route) ? "components/" + route : route;
+}
+
+function componentAnchor(hash: string) {
+  const temporal = temporalRoute(hash);
+  if (temporal) return temporal.anchor;
+  const [section, id, anchor] = hash.split("/");
+  if (section === "components" && dedicatedPages.has(id)) {
+    return anchor ?? id;
+  }
+  return hash;
+}
+
+function repeatOutlineJump(event: MouseEvent<HTMLElement>) {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || !(event.target instanceof Element)) return;
+  const link = event.target.closest<HTMLAnchorElement>("a[href^='#']");
+  if (!link || link.hash !== window.location.hash) return;
+  const hash = link.hash.slice(1);
+  const id = temporalRoute(hash)?.anchor ?? hash.split("/").at(-1);
+  const target = id ? document.getElementById(id) : undefined;
+  if (!target) return;
+  event.preventDefault();
+  target.scrollIntoView();
+}
+
+const demoLinks = componentLinks.filter(({route}) => {
+  const id = route.split("/")[1];
+  return id !== "input" && id !== "button" && !styleGuideSection(route) && !temporalPageFor(id);
+});
+
+
+const available = new Map([
+  ["button", {route: "button", name: "Button"}],
+  ["input", {route: "input", name: "Input"}],
+  ...temporalPageIds.map(id => [id, {route: id, name: temporalPages[id].name}] as const),
+  ...demoLinks.map(link => [link.route.split("/")[1], link] as const),
+] as const);
+const catalogIds = new Set(navigation.components.map(component => component.id));
+const nestedComponentRoutes = new Map([["components/theme-provider", "components/themes"]]);
+const groupedNavigation = navigation.groups.flatMap(group => {
+  const links = navigation.components.flatMap(component => {
+    if (component.group !== group.id) return [];
+    const link = available.get(component.id);
+    if (!link || nestedComponentRoutes.has(link.route)) return [];
+    const name = component.name.startsWith(link.name) ? component.name : link.name + " " + component.name;
+    return [{...link, label: name}];
+  });
+  return links.length ? [{...group, links}] : [];
+});
+const additionalLinks = Array.from(available, ([id, link]) => ({id, ...link}))
+  .filter(link => !catalogIds.has(link.id))
+  .map(link => ({...link, label: link.name}));
+if (additionalLinks.length) groupedNavigation.push({
+  id: "additional", label: "补充示例", en: "Additional examples", links: additionalLinks,
+});
+
+function currentPage(hash: string, fallback = "button") {
+  if (hash === quickstartRoute) return "start";
+  if (hash === toolsRoute) return "tools";
+  if (hash === referenceGuideRoute || hash === mcpGuideRoute) return hash;
+  if (isPracticeRoute(hash)) return hash;
+  if (hash === i18nGuideRoute) return i18nGuideRoute;
+  if (styleGuideSection(hash)) return styleGuideRoute;
+  const [section, id] = hash.split("/");
+  if (section === "components" && dedicatedPages.has(id)) return id;
+  const temporalPage = temporalRoute(hash)?.page;
+  if (temporalPage) return temporalPage;
+  const examplesRoute = hash.split("/", 2).join("/");
+  if (demoLinks.some(link => link.route === examplesRoute)) return examplesRoute;
+  if (hash === "layout" || hash === "start" || hash === "tools") return hash;
+  if (hash.startsWith("input")) return "input";
+  if (hash.startsWith("button-") || ["button", "basic", "appearance", "events", "loading", "group"].includes(hash)) return "button";
+  return fallback;
+}
+
+function readPreference(name: "language" | "direction" | "theme") {
+  try {
+    return localStorage.getItem(`cedar-react-docs-${name}`);
+  } catch {
+    return null;
+  }
+}
+
+export default function Docs() {
+  const [{hash, page}, setRoute] = useState(() => {
+    const {hash} = readDocsLocation(window.location);
+    return {hash, page: currentPage(hash)};
+  });
+  const [temporalEnglish, setTemporalEnglish] = useState(() => (readDocsLocation(window.location).language ?? readPreference("language")) === "en-US");
+  const language = temporalEnglish ? "en-US" : "zh-CN";
+  useDocsLocale(language);
+  const href = (route: string) => docsHref(route, language);
+  const anchor = componentAnchor(hash);
+  const temporalPage = temporalPageIds.find(id => id === page);
+  const examplesPage = page.startsWith("components/");
+  const exampleComponent = examplesPage ? page.slice("components/".length) : "";
+  const practice = isPracticeRoute(page);
+  const section = page === "start" || page === styleGuideRoute || page === i18nGuideRoute || practice || page === "components/themes" ? "start" : page === "tools" || page === referenceGuideRoute || page === mcpGuideRoute ? "tools" : "components";
+
+  const updateRoute = useCallback(() => {
+    const {hash: nextHash, language} = readDocsLocation(window.location);
+    setRoute(previous => ({hash: nextHash, page: currentPage(nextHash, previous.page)}));
+    if (language) setTemporalEnglish(language === "en-US");
+  }, []);
+
+  const navigate = useCallback((url: string) => {
+    window.history.pushState(null, "", url);
+    updateRoute();
+  }, [updateRoute]);
+
+  useEffect(() => {
+    function followDocsLink(event: globalThis.MouseEvent) {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+          event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>('a[data-docs-link][href^="/"]');
+      if (!link || link.origin !== window.location.origin) return;
+      event.preventDefault();
+      if (link.href !== window.location.href) navigate(link.href);
+    }
+    document.addEventListener("click", followDocsLink);
+    window.addEventListener("hashchange", updateRoute);
+    window.addEventListener("popstate", updateRoute);
+    return () => {
+      document.removeEventListener("click", followDocsLink);
+      window.removeEventListener("hashchange", updateRoute);
+      window.removeEventListener("popstate", updateRoute);
+    };
+  }, [navigate, updateRoute]);
+
+  useEffect(() => {
+    const styleSection = styleGuideSection(hash);
+    if (styleSection === "utilities") {
+      document.getElementById("utilities")?.scrollIntoView();
+    } else if (examplesPage && hash.startsWith(page + "/")) {
+      const frame = requestAnimationFrame(() =>
+        document.getElementById(hash.slice(page.length + 1))?.scrollIntoView(),
+      );
+      return () => cancelAnimationFrame(frame);
+    } else if (hash === page || hash === "components/" + page || hash === quickstartRoute || hash === toolsRoute || styleSection) {
+      window.scrollTo(0, 0);
+    } else if (hash.startsWith("components/" + page + "/") || temporalPage === page || /^(button-|input-)/.test(anchor)) {
+      document.getElementById(anchor)?.scrollIntoView();
+    }
+  }, [anchor, examplesPage, hash, page, temporalPage]);
+  const [dark, setDark] = useState(() => readPreference("theme") === "dark");
+  const [rtl, setRtl] = useState(() => readPreference("direction") === "rtl");
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.lang = temporalEnglish ? "en-US" : "zh-CN";
+    root.dir = rtl ? "rtl" : "ltr";
+    root.setAttribute("cedar-theme", dark ? "dark" : "light");
+    try {
+      localStorage.setItem("cedar-react-docs-language", root.lang);
+      localStorage.setItem("cedar-react-docs-direction", root.dir);
+      localStorage.setItem("cedar-react-docs-theme", dark ? "dark" : "light");
+    } catch {
+      // The current selection still applies when browser storage is unavailable.
+    }
+  }, [temporalEnglish, rtl, dark]);
+  return (
+    <>
+      <header className="site-header">
+        <a className="brand" data-docs-link href={href(quickstartRoute)}>
+          <img src={brandLogo} alt="" className="site-logo" />
+          <strong>Cedar Design Web <small>React</small></strong>
+        </a>
+        <nav className="site-tabs" aria-label={temporalEnglish ? "Main navigation" : "主导航"}>
+          {[
+            { section: "start", route: quickstartRoute, label: temporalEnglish ? "Getting started" : "开始使用" },
+            { section: "components", route: componentHome, label: temporalEnglish ? "Components" : "组件" },
+            { section: "tools", route: toolsRoute, label: temporalEnglish ? "AI and tools" : "AI 与工具" },
+          ].map(entry => (
+            <a key={entry.route} data-docs-link href={href(entry.route)}
+              aria-current={section === entry.section ? "page" : undefined}>
+              {entry.label}
+            </a>
+          ))}
+        </nav>
+        <div className="site-actions">
+          <button type="button" className="site-action site-direction" onClick={() => setRtl(value => !value)} aria-label={temporalEnglish ? "Switch reading direction" : "切换阅读方向"}>
+            {rtl ? "RTL ←" : "LTR →"}
+          </button>
+          <a href="https://github.com/sparknest-team/cedar-design-web-react" className="site-action"
+            target="_blank" rel="noopener noreferrer" aria-label={temporalEnglish ? "Source on GitHub" : "GitHub 源码"}
+            title={temporalEnglish ? "Source on GitHub" : "GitHub 源码"}>
+            <IconGithub aria-hidden="true" />
+          </a>
+          <HeaderSelect
+            label={temporalEnglish ? "Theme" : "主题"}
+            icon={<IconPalette aria-hidden="true" />}
+            value={dark ? "dark" : "light"}
+            options={[
+              { value: "light", label: temporalEnglish ? "Default Light" : "默认亮色" },
+              { value: "dark", label: temporalEnglish ? "Default Dark" : "默认暗色" },
+            ]}
+            onChange={value => setDark(value === "dark")}
+          />
+          <HeaderSelect
+            label={temporalEnglish ? "Language" : "语言"}
+            icon={<IconLanguage aria-hidden="true" />}
+            value={temporalEnglish ? "en-US" : "zh-CN"}
+            options={[
+              { value: "zh-CN", label: "中文" },
+              { value: "en-US", label: "English" },
+            ]}
+            onChange={value => {
+              const language = value === "en-US" ? "en-US" : "zh-CN";
+              const { pathname, search, hash } = window.location;
+              const localized = localizeDocsPath(pathname, language);
+              if (localized && localized !== pathname) {
+                window.history.replaceState(window.history.state, "", localized + search + hash);
+              }
+              setTemporalEnglish(language === "en-US");
+            }}
+          />
+        </div>
+      </header>
+      {page === styleGuideRoute ? <StyleGuide english={temporalEnglish} section={styleGuideSection(hash)} /> : page === i18nGuideRoute ? (
+        <I18nGuidePage english={temporalEnglish} />
+      ) : page === "start" ? (
+        <QuickstartPage english={temporalEnglish} componentHome={componentHome} />
+      ) : page === "tools" ? (
+        <AiGuidePage english={temporalEnglish} />
+      ) : page === referenceGuideRoute ? (
+        <ReferenceGuidePage english={temporalEnglish} />
+      ) : page === mcpGuideRoute ? (
+        <McpGuidePage english={temporalEnglish} />
+      ) : practice ? (
+        <PracticesPage english={temporalEnglish} route={page} />
+      ) : <div className="layout">
+        <div className="mobile-components">
+          <label>
+            {temporalEnglish ? "Find a component" : "查找组件"}
+            <select value={href(componentRoute(nestedComponentRoutes.get(page) ?? page))} onChange={event => navigate(event.target.value)}>
+              {groupedNavigation.map(group => (
+                <optgroup key={group.id} label={temporalEnglish ? group.en : group.label}>
+                  {group.links.map(link => <option key={link.route} value={href(componentRoute(link.route))}>{temporalEnglish ? link.name : link.label}</option>)}
+                </optgroup>
+              ))}
+              <option value="#layout">{temporalEnglish ? "Layout and feedback" : "布局与反馈"}</option>
+            </select>
+          </label>
+        </div>
+        <nav className="component-sidebar" aria-label={temporalEnglish ? "Component navigation" : "组件导航"}>
+          {groupedNavigation.map(group => <Fragment key={group.id}>
+            <p className="nav-label">{temporalEnglish ? group.en : group.label}</p>
+            {group.links.map(link => <a key={link.route} data-docs-link href={href(componentRoute(link.route))}
+              className={(nestedComponentRoutes.get(page) ?? page) === link.route ? "active" : undefined}
+              aria-current={page === link.route ? "page" : undefined}>{temporalEnglish ? link.name : link.label}</a>)}
+          </Fragment>)}
+          <a href="#layout" className={page === "layout" ? "active" : ""}
+            aria-current={page === "layout" ? "page" : undefined}>{temporalEnglish ? "Layout and feedback" : "布局与反馈"}</a>
+        </nav>
+        {page.startsWith("components/") ? <ComponentExamples route={page} english={temporalEnglish} /> : temporalPage ? <TemporalPage key={temporalPage} page={temporalPage} english={temporalEnglish} /> : page === "layout" ? <LayoutPage english={temporalEnglish} /> : page === "input" ? (
+          <InputPage english={temporalEnglish} />
+        ) : (
+          <main id="button" lang={temporalEnglish ? "en-US" : "zh-CN"}>
+            <h1>{temporalEnglish ? "Button" : "Button 按钮"}</h1>
+            <p className="lead">{temporalEnglish
+              ? "Trigger an action with a button. Use a link button for navigation."
+              : "按钮用来触发操作，链接按钮用来导航。"}</p>
+            <ExampleChapters id="button" english={temporalEnglish} />
+            <ComponentApi page="button" english={temporalEnglish} />
+          </main>
+        )}
+        <nav className="toc" onClick={repeatOutlineJump} aria-label={temporalEnglish ? "On this page" : "本页目录"}>
+          {examplesPage ? (
+            <>
+              <ExampleOutline id={exampleComponent} english={temporalEnglish} route={page} />
+              {hasComponentApi(exampleComponent, temporalEnglish) &&
+                <a href={"#" + page + "/" + exampleComponent + "-api"}>API</a>}
+            </>
+          ) : temporalPage || page === "button" || page === "input" ? (
+            <>
+              <ExampleOutline id={page} english={temporalEnglish} route={temporalPage ? undefined : "components/" + page} />
+              <a href={temporalPage ? "#" + temporalPage + "-api" : "#" + componentRoute(page) + "/" + page + "-api"}>API</a>
+            </>
+          ) : null}
+        </nav>
+      </div>}
+    </>
+  );
+}

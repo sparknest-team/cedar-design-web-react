@@ -1,0 +1,224 @@
+@import './token.less';
+
+.c-section {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+
+  &--form {
+    flex: none;
+    grid-column: 1 / -1;
+    margin-block: 0 var(--c-section-after-gap);
+    padding-block-start: var(--c-section-before-gap);
+
+    &:first-child {
+      padding-block-start: 0;
+    }
+    &:last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  &--size-xs > &__surface {
+    --c-internal-section-card-padding: var(--c-section-size-xs-card-padding);
+    --c-internal-section-header-gap: var(--c-section-size-xs-header-gap);
+    --c-internal-section-marker-height: var(--c-section-size-xs-marker-height);
+    --c-internal-section-title-line-height: var(--c-section-size-xs-title-line-height);
+    --c-internal-section-title-size: var(--c-section-size-xs-title-size);
+  }
+  &--size-sm > &__surface {
+    --c-internal-section-card-padding: var(--c-section-size-sm-card-padding);
+    --c-internal-section-header-gap: var(--c-section-size-sm-header-gap);
+    --c-internal-section-marker-height: var(--c-section-size-sm-marker-height);
+    --c-internal-section-title-line-height: var(--c-section-size-sm-title-line-height);
+    --c-internal-section-title-size: var(--c-section-size-sm-title-size);
+  }
+  &--size-lg > &__surface {
+    --c-internal-section-card-padding: var(--c-section-size-lg-card-padding);
+    --c-internal-section-header-gap: var(--c-section-size-lg-header-gap);
+    --c-internal-section-marker-height: var(--c-section-size-lg-marker-height);
+    --c-internal-section-title-line-height: var(--c-section-size-lg-title-line-height);
+    --c-internal-section-title-size: var(--c-section-size-lg-title-size);
+  }
+  &--size-xl > &__surface {
+    --c-internal-section-card-padding: var(--c-section-size-xl-card-padding);
+    --c-internal-section-header-gap: var(--c-section-size-xl-header-gap);
+    --c-internal-section-marker-height: var(--c-section-size-xl-marker-height);
+    --c-internal-section-title-line-height: var(--c-section-size-xl-title-line-height);
+    --c-internal-section-title-size: var(--c-section-size-xl-title-size);
+  }
+  &__surface {
+    --c-internal-section-card-padding: var(--c-section-card-padding);
+    --c-internal-section-header-gap: var(--c-section-header-gap);
+    --c-internal-section-marker-height: var(--c-section-marker-height);
+    --c-internal-section-title-line-height: var(--c-section-title-line-height);
+    --c-internal-section-title-size: var(--c-section-title-size);
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    --c-internal-section-accent: var(--c-section-accent-color);
+    --c-internal-section-fill: var(--c-section-tonal-background);
+    --c-internal-section-outline: var(--c-section-outline-color);
+  }
+  &--default > &__surface {
+    --c-internal-section-accent: var(--c-color-border-3);
+  }
+  @status-palettes: {
+    info: blue;
+    success: success;
+    warning: warning;
+    danger: danger;
+  };
+  each(@status-palettes, {
+    &--@{key} > &__surface {
+      --c-internal-section-accent: var(~'--c-sys-color-status-@{key}');
+      --c-internal-section-fill: color-mix(in srgb, rgb(var(~'--c-@{value}-1')) 45%, var(--c-section-card-background));
+      --c-internal-section-outline: var(--c-internal-section-accent);
+    }
+  });
+  &--tonal > &__surface,
+  &--outline > &__surface {
+    padding: var(--c-internal-section-card-padding);
+    border-radius: var(--c-section-card-radius);
+  }
+  &--tonal > &__surface {
+    background-color: var(--c-internal-section-fill);
+  }
+  &--outline > &__surface {
+    border: var(--c-section-divider-width) solid var(--c-internal-section-outline);
+  }
+  &__surface--marked,
+  &__label--marked {
+    position: relative;
+  }
+  &__surface--marked::before,
+  &__label--marked > &__title::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    width: var(--c-section-marker-width);
+    border-radius: var(--c-section-marker-radius);
+    background: var(--c-internal-section-accent);
+    pointer-events: none;
+  }
+  &__surface--marked::before {
+    inset-block: 0;
+  }
+  &--tonal > &__surface--marked::before,
+  &--outline > &__surface--marked::before {
+    inset-inline: 0;
+    width: auto;
+    border-radius: inherit;
+    border-inline-start: var(--c-section-marker-width) solid var(--c-internal-section-accent);
+    background: none;
+  }
+  &--outline > &__surface--marked::before {
+    border-radius: max(0px, calc(var(--c-section-card-radius) - var(--c-section-divider-width)));
+  }
+  &__label--marked > &__title::before {
+    top: 50%;
+    height: var(--c-internal-section-marker-height);
+    transform: translateY(-50%);
+  }
+  &__label--marked,
+  &--plain > &__surface--marked,
+  &--heading-line > &__surface--marked {
+    padding-inline-start: calc(var(--c-section-marker-width) + var(--c-section-marker-gap));
+  }
+  &--plain > &__surface {
+    padding-inline-end: var(--c-section-marker-gap);
+  }
+  &__label {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+  }
+  &__header + &__content:not(:empty) {
+    margin-block-start: var(--c-internal-section-header-gap);
+  }
+  &__heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: var(--c-section-marker-gap);
+    min-width: 0;
+  }
+  &__title {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: var(--c-section-title-color);
+    font-size: calc(var(--c-internal-section-title-size) + var(--c-internal-section-heading-offset, 0px));
+    font-weight: var(--c-section-title-weight);
+    line-height: calc(var(--c-internal-section-title-line-height) + var(--c-internal-section-heading-offset, 0px));
+  }
+  @heading-offsets:
+    10,
+    6,
+    4,
+    2,
+    0,
+    -2;
+  each(@heading-offsets, {
+    h@{index}&__title {
+      --c-internal-section-heading-offset: calc(@value * var(--c-section-heading-size-step));
+    }
+  });
+
+  &__line,
+  &__spacer {
+    flex: 1;
+    min-width: 0;
+    margin-inline-start: var(--c-section-heading-gap);
+  }
+  &__line {
+    border-block-start: var(--c-section-divider-width) solid var(--c-section-divider-color);
+  }
+  &__extra {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    flex: none;
+    margin-inline-start: var(--c-section-heading-gap);
+  }
+  &__description {
+    margin-block-start: var(--c-section-description-gap);
+    overflow-wrap: anywhere;
+    color: var(--c-section-description-color);
+    font-size: var(--c-section-description-size);
+    line-height: var(--c-section-description-line-height);
+  }
+  &__content {
+    font-size: var(--c-section-content-size);
+    min-width: 0;
+  }
+  &--form > &__surface > &__content {
+    display: flex;
+    flex-direction: column;
+  }
+  &--form > &__surface > &__content--inline {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  &--form > &__surface > &__content > .c-form-item:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// The previous field already owns its trailing spacing. Complete it to 32px.
+.c-form-item + .c-section--form {
+  padding-block-start: max(
+    0px,
+    calc(
+      var(--c-section-before-gap) - var(--c-internal-form-item-margin-bottom, var(--c-form-size-md-item-margin-bottom))
+    )
+  );
+}
+.c-form-item-error + .c-section--form,
+.c-form-item-has-help + .c-section--form {
+  padding-block-start: var(--c-section-before-gap);
+}
+.c-section--form + .c-section--form {
+  padding-block-start: max(0px, calc(var(--c-section-before-gap) - var(--c-section-after-gap)));
+}

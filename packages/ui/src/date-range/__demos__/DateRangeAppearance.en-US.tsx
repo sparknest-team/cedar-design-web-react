@@ -1,0 +1,77 @@
+import { useState } from "react";
+
+const variants = ["filled", "outline", "standard"] as const;
+const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
+
+type CalendarDay = string | number | Date | null | undefined;
+type CalendarSelection = CalendarDay | CalendarDay[];
+
+export default function DateRangeAppearance() {
+  const [variant, setVariant] = useState<(typeof variants)[number]>("filled");
+  const [size, setSize] = useState<(typeof sizes)[number]>("md");
+  const [axis, setAxis] = useState("variant");
+  const [value, setValue] = useState<CalendarSelection>(["2026-10-23", "2026-10-25"]);
+  const samples =
+    axis === "variant"
+      ? variants.map((sample) => ({ label: sample, variant: sample, size }))
+      : sizes.map((sample) => ({ label: sample, variant, size: sample }));
+
+  return (
+    <CSpace direction="column" size={16}>
+      <CForm layout="vertical">
+        <CFormItem layout="vertical" size="sm" label="variant">
+          <CRadioGroup
+            aria-label="variant"
+            variant="button"
+            size="sm"
+            options={[...variants]}
+            value={variant}
+            onValueChange={(next) => setVariant(next as typeof variant)}
+          />
+        </CFormItem>
+        <CFormItem layout="vertical" size="sm" label="size">
+          <CRadioGroup
+            aria-label="size"
+            variant="button"
+            size="sm"
+            options={[...sizes]}
+            value={size}
+            onValueChange={(next) => setSize(next as typeof size)}
+          />
+        </CFormItem>
+      </CForm>
+      <p>Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+      <CRadioGroup
+        aria-label="Compare configuration"
+        options={["variant", "size"]}
+        value={axis}
+        onValueChange={(next) => setAxis(String(next))}
+      />
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
+          gap: 20,
+          minWidth: 0,
+          maxWidth: "100%",
+        }}
+      >
+        {samples.map((sample) => (
+          <section key={axis + sample.label} style={{ minWidth: 0, margin: 0 }}>
+            <p style={{ margin: "0 0 8px" }}>
+              <code>{`${axis}=${sample.label}`}</code>
+            </p>
+            <CDateRange
+              aria-label={`${axis}=${sample.label}`}
+              variant={sample.variant}
+              size={sample.size}
+              valueFormat="YYYY-MM-DD"
+              value={value}
+              onValueChange={setValue}
+            />
+          </section>
+        ))}
+      </div>
+    </CSpace>
+  );
+}
