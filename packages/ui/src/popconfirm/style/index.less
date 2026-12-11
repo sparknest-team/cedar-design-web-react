@@ -1,0 +1,67 @@
+@import './token.less';
+
+.c-popconfirm {
+  &-popup-content {
+    box-sizing: border-box;
+    padding: var(~'--c-popconfirm-padding-vertical') var(~'--c-popconfirm-padding-horizontal');
+    color: var(~'--c-popconfirm-content-text-color');
+    font-size: var(~'--c-popconfirm-font-size');
+    line-height: var(~'--c-popconfirm-line-height');
+    background-color: var(~'--c-popconfirm-content-bg');
+    border: var(~'--c-popconfirm-border-width') solid var(~'--c-popconfirm-border-color');
+    border-radius: var(~'--c-popconfirm-border-radius');
+    box-shadow: var(~'--c-popconfirm-box-shadow');
+
+    .c-popconfirm-body {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: var(~'--c-popconfirm-title-margin-bottom');
+      color: var(~'--c-popconfirm-title-text-color');
+      font-size: var(~'--c-popconfirm-title-font-size');
+
+      .c-popconfirm-icon {
+        display: inline-flex;
+        align-items: center;
+        height: calc(var(~'--c-popconfirm-line-height') * var(~'--c-popconfirm-title-font-size'));
+        margin-inline-end: var(~'--c-popconfirm-icon-margin-right');
+        font-size: var(~'--c-popconfirm-title-icon-size');
+
+        .c-icon-exclamation-circle-fill {
+          color: var(~'--c-popconfirm-title-icon-color');
+        }
+
+        .c-icon-check-circle-fill {
+          color: var(~'--c-popconfirm-status-success-title-icon-color');
+        }
+
+        .c-icon-info-circle-fill {
+          color: var(~'--c-popconfirm-status-info-title-icon-color');
+        }
+
+        .c-icon-close-circle-fill {
+          color: var(~'--c-popconfirm-status-danger-title-icon-color');
+        }
+      }
+
+      .c-popconfirm-content {
+        text-align: start;
+        word-wrap: break-word;
+      }
+    }
+
+    .c-popconfirm-footer {
+      text-align: end;
+
+      > button {
+        margin-inline-start: var(~'--c-popconfirm-button-margin-left');
+      }
+    }
+  }
+
+  &-popup-arrow {
+    z-index: var(--c-z-index-local-raised);
+    background-color: var(~'--c-popconfirm-content-bg');
+    border: var(~'--c-popconfirm-border-width') solid var(~'--c-popconfirm-border-color');
+  }
+}

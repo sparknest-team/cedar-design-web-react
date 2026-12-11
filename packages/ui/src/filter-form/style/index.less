@@ -1,0 +1,61 @@
+@import './token.less';
+
+.c-filter-form {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  .c-form-item {
+    margin-bottom: var(~'--c-filter-form-item-margin-bottom');
+  }
+
+  // 折叠时 Select 动画会抖动，关掉输入框过渡
+  .c-selection-field__input {
+    transition: none !important;
+  }
+
+  .c-select-multiple,
+  .c-select-single {
+    .c-selection-field__input {
+      transition: none !important;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    width: 100%;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(~'--c-filter-form-actions-gap');
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    min-width: 0;
+    min-height: var(--c-form-size-md-height);
+  }
+
+  &__action-item {
+    padding-top: var(--c-filter-form-action-offset);
+  }
+
+  &--stacked &__action-item {
+    padding-top: 0;
+  }
+
+  &__action-slot {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--c-filter-form-actions-gap);
+    flex: 0 0 auto;
+
+    > * {
+      flex-shrink: 0;
+    }
+  }
+
+  &__collapse {
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+}

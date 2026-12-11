@@ -1,0 +1,62 @@
+{
+  "name": "cedar-vscode-extension-react",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "displayName": "Cedar React",
+  "publisher": "sparknest",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./extension.cjs",
+  "files": [
+    "extension.cjs",
+    "catalog.json"
+  ],
+  "activationEvents": [
+    "onLanguage:typescriptreact",
+    "onLanguage:javascriptreact"
+  ],
+  "scripts": {
+    "build": "node generate.mjs",
+    "prepack": "node generate.mjs"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "cedar-react.openDocumentation",
+        "title": "Cedar React: Open documentation"
+      },
+      {
+        "command": "cedar-react.openPlayground",
+        "title": "Cedar React: Open playground"
+      },
+      {
+        "command": "cedar-react.openSelection",
+        "title": "Cedar React: Open selection in playground"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "cedar-react.openSelection",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Cedar React",
+      "properties": {
+        "cedar-react.documentationUrl": {
+          "type": "string",
+          "default": "https://github.com/sparknest-team/cedar-design-web-react"
+        },
+        "cedar-react.playgroundUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:5173/"
+        }
+      }
+    }
+  }
+}

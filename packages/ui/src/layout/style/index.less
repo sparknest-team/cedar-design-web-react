@@ -1,0 +1,158 @@
+@import './token.less';
+
+.c-layout {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+
+  &-sider {
+    position: relative;
+    flex: none; // flex: 0 0 auto; 当右侧文字过长的时候不会被压缩。
+    width: auto;
+    margin: 0;
+    padding: 0;
+    color: var(~'--c-layout-font-color');
+    background: var(~'--c-layout-sider-background-light');
+    box-shadow: var(--c-layout-sider-light-box-shadow);
+    transition: width var(~'--c-transition-duration-2') var(~'--c-transition-timing-function-standard');
+
+    &-children {
+      height: 100%;
+      overflow: auto;
+    }
+
+    &-collapsed &-children {
+      /* width */
+      &::-webkit-scrollbar {
+        width: 0;
+      }
+
+      // /* Track */
+      // &::-webkit-scrollbar-track {
+      //   background: #f1f1f1;
+      // }
+
+      // /* Handle */
+      // &::-webkit-scrollbar-thumb {
+      //   background: #888;
+      // }
+
+      // /* Handle on hover */
+      // &::-webkit-scrollbar-thumb:hover {
+      //   background: #555;
+      // }
+    }
+
+    &-has-trigger {
+      box-sizing: border-box;
+      padding-bottom: var(~'--c-layout-trigger-height');
+    }
+
+    &-trigger {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      z-index: var(--c-z-index-local-raised);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      width: 100%;
+      height: var(~'--c-layout-trigger-height');
+      color: var(~'--c-layout-font-color');
+      background: var(~'--c-layout-sider-background-light');
+      border-top: 1px solid var(~'--c-layout-trigger-light-border-color');
+      cursor: pointer;
+      transition: width var(~'--c-transition-duration-2') var(~'--c-transition-timing-function-standard');
+    }
+  }
+
+  &-header {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  &-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  &-footer {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+}
+
+// The document bundler may lower :dir() to a language selector. An explicit
+// HTML direction still has priority, including overrides in nested layouts.
+:where([dir="ltr"]) { --c-layout-row-direction: row; }
+:where([dir="rtl"]) { --c-layout-row-direction: row-reverse; }
+
+.c-layout-has-sider {
+  flex-direction: var(--c-layout-row-direction, row);
+
+  > .c-layout,
+  > .c-layout-content {
+    overflow-x: hidden;
+  }
+}
+
+.c-layout--scrollable {
+  overflow: auto;
+}
+.c-layout-header--bordered {
+  border-bottom: 1px solid var(--c-layout-border-color);
+}
+.c-layout-footer--bordered {
+  border-top: 1px solid var(--c-layout-border-color);
+}
+.c-layout-sider {
+  &__viewport {
+    height: 100%;
+    overflow: hidden;
+  }
+  &-children {
+    box-sizing: border-box;
+    transition: transform var(--c-transition-duration-2) var(--c-transition-timing-function-standard);
+  }
+  &--right {
+    order: 1;
+  }
+  &--bordered {
+    border-right: 1px solid var(--c-layout-border-color);
+  }
+  &--right&--bordered {
+    border-right: 0;
+    border-left: 1px solid var(--c-layout-border-color);
+  }
+  &-trigger {
+    padding: 0;
+    border: 0;
+    border-top: 1px solid var(--c-layout-trigger-light-border-color);
+    font: inherit;
+  }
+  &--zero,
+  &--zero&--bordered {
+    border: 0;
+    overflow: visible;
+  }
+  &--zero &-trigger {
+    left: 100%;
+    width: var(--c-layout-trigger-height);
+  }
+  &--zero&--right &-trigger {
+    left: auto;
+    right: 100%;
+  }
+}
+
+// Sider placement=left/right is a physical side, independent of reading order.
+.c-layout-has-sider:dir(rtl) {
+  flex-direction: var(--c-layout-row-direction, row-reverse);
+}

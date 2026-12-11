@@ -1,0 +1,78 @@
+@import './token.less';
+
+.c-panel-date {
+  display: flex;
+  box-sizing: border-box;
+
+  &-inner {
+    width: var(~'--c-date-picker-panel-date-width');
+  }
+
+  &-inner .c-picker-body {
+    padding-top: 0;
+  }
+
+  &-timepicker {
+    display: flex;
+    flex-direction: column;
+    border-inline-start: 1px solid var(~'--c-date-picker-panel-border-color');
+
+    &-title {
+      width: 100%;
+      height: var(~'--c-date-picker-timepicker-title-height');
+      color: var(~'--c-color-text-1');
+      font-weight: 400;
+      font-size: var(~'--c-date-picker-timepicker-title-font-size');
+      line-height: var(~'--c-date-picker-timepicker-title-height');
+      text-align: center;
+      border-bottom: 1px solid var(~'--c-date-picker-panel-border-color');
+    }
+
+    .c-timepicker {
+      height: var(~'--c-date-picker-timepicker-height');
+      padding: 0 var(~'--c-date-picker-panel-time-padding');
+      overflow: hidden;
+
+      &-column {
+        box-sizing: border-box;
+        width: auto;
+        height: 100%;
+        padding: 0 var(~'--c-date-picker-panel-time-cell-spacing-horizontal');
+
+        &::-webkit-scrollbar {
+          width: 0;
+        }
+      }
+
+      &-column:not(:last-child) {
+        border-inline-end: 0;
+      }
+
+      ul::after {
+        height: calc(var(~'--c-date-picker-timepicker-height') - var(~'--c-time-picker-cell-height') - var(~'--c-time-picker-cell-spacing') * 2);
+      }
+
+      &-cell {
+        width: var(~'--c-date-picker-panel-time-cell-width');
+
+        &-inner {
+          padding-inline-start: var(~'--c-date-picker-panel-time-padding-horizontal');
+        }
+      }
+    }
+  }
+}
+
+button.c-picker-cell {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+button.c-picker-cell:focus-visible,
+button.c-picker-header-icon:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}

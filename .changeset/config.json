@@ -1,0 +1,32 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
+  "changelog": [
+    "@changesets/changelog-github",
+    {
+      "repo": "sparknest-team/cedar-design-web-react"
+    }
+  ],
+  "commit": false,
+  "fixed": [
+    [
+      "@cedar-design/icons-react",
+      "@cedar-design/preset-tailwindcss-react",
+      "@cedar-design/preset-unocss-react",
+      "@cedar-design/resolver-react",
+      "@cedar-design/touch-emulator-react",
+      "@cedar-design/ui-react",
+      "@cedar-design/vite-plugins-react"
+    ]
+  ],
+  "linked": [],
+  "access": "public",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": [
+    "@cedar-design/cli-react",
+    "@cedar-design/shared-react",
+    "@cedar-design/ui-playground-react",
+    "@cedar-design/use-react",
+    "cedar-vscode-extension-react"
+  ]
+}

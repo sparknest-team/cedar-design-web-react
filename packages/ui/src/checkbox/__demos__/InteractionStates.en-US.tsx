@@ -1,0 +1,18 @@
+import { useState } from "react";
+
+export default function InteractionStates() {
+  const [checked, setChecked] = useState(false);
+  const [disabled, setDisabled] = useState(false);
+  const [readOnly, setReadOnly] = useState(false);
+  const [error, setError] = useState(false);
+
+  return <CSpace direction="column" size={16}>
+    <CSpace wrap>
+      <CCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>disabled</CCheckbox>
+      <CCheckbox checked={readOnly} onValueChange={next => setReadOnly(next === true)}>readonly</CCheckbox>
+      <CCheckbox checked={error} onValueChange={next => setError(next === true)}>error</CCheckbox>
+    </CSpace>
+    <CCheckbox checked={checked} onValueChange={next => setChecked(next === true)}
+      disabled={disabled} readOnly={readOnly} error={error}>Accept terms</CCheckbox>
+  </CSpace>;
+}

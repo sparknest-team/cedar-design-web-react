@@ -1,0 +1,345 @@
+@import './token.less';
+
+.c-card {
+  box-sizing: border-box;
+  position: relative;
+  &--direction-row&--direction-row-reverse &__floater {
+    flex-direction: row-reverse;
+  }
+  &--hoverable:hover {
+    box-shadow: var(--c-card-hover-shadow);
+  }
+  &--variant-outline &__floater {
+    background: transparent;
+  }
+  &__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  &__divider {
+    margin: var(--c-card-content-margin);
+    padding: var(--c-card-content-padding);
+  }
+  &--size-xs {
+    --c-card-title-font-size: var(--c-card-size-xs-title-font-size);
+    --c-card-title-margin: var(--c-card-size-xs-section-margin);
+    --c-card-title-row-margin: 8px 0 12px;
+    --c-card-content-row-margin: 8px 0 0;
+    --c-card-subtitle-margin: var(--c-card-size-xs-section-margin);
+    --c-card-description-margin: 2px 0 0 0;
+    --c-card-content-margin: var(--c-card-size-xs-section-margin);
+    --c-card-footer-margin: var(--c-card-size-xs-section-margin);
+    --c-card-content-padding: var(--c-card-size-xs-section-padding);
+    --c-card-title-padding: var(--c-card-size-xs-section-padding);
+    --c-card-subtitle-padding: var(--c-card-size-xs-section-padding);
+    --c-card-description-padding: var(--c-card-size-xs-section-padding);
+    --c-card-footer-padding: var(--c-card-size-xs-section-padding);
+  }
+  &--size-sm {
+    --c-card-title-font-size: var(--c-card-size-sm-title-font-size);
+    --c-card-title-margin: var(--c-card-size-sm-section-margin);
+    --c-card-title-row-margin: 12px 0 12px;
+    --c-card-content-row-margin: 12px 0 0;
+    --c-card-subtitle-margin: var(--c-card-size-sm-section-margin);
+    --c-card-description-margin: 4px 0 0 0;
+    --c-card-content-margin: var(--c-card-size-sm-section-margin);
+    --c-card-footer-margin: var(--c-card-size-sm-section-margin);
+    --c-card-content-padding: var(--c-card-size-sm-section-padding);
+    --c-card-title-padding: var(--c-card-size-sm-section-padding);
+    --c-card-subtitle-padding: var(--c-card-size-sm-section-padding);
+    --c-card-description-padding: var(--c-card-size-sm-section-padding);
+    --c-card-footer-padding: var(--c-card-size-sm-section-padding);
+  }
+  &--size-md {
+    --c-card-description-margin: 6px 0 0 0;
+  }
+  &--size-lg {
+    --c-card-title-font-size: var(--c-card-size-lg-title-font-size);
+    --c-card-title-margin: var(--c-card-size-lg-section-margin);
+    --c-card-title-row-margin: 20px 0 12px;
+    --c-card-content-row-margin: 20px 0 0;
+    --c-card-subtitle-margin: var(--c-card-size-lg-section-margin);
+    --c-card-description-margin: 8px 0 0 0;
+    --c-card-content-margin: var(--c-card-size-lg-section-margin);
+    --c-card-footer-margin: var(--c-card-size-lg-section-margin);
+    --c-card-content-padding: var(--c-card-size-lg-section-padding);
+    --c-card-title-padding: var(--c-card-size-lg-section-padding);
+    --c-card-subtitle-padding: var(--c-card-size-lg-section-padding);
+    --c-card-description-padding: var(--c-card-size-lg-section-padding);
+    --c-card-footer-padding: var(--c-card-size-lg-section-padding);
+  }
+  &--size-xl {
+    --c-card-title-font-size: var(--c-card-size-xl-title-font-size);
+    --c-card-title-margin: var(--c-card-size-xl-section-margin);
+    --c-card-title-row-margin: 24px 0 12px;
+    --c-card-content-row-margin: 24px 0 0;
+    --c-card-subtitle-margin: var(--c-card-size-xl-section-margin);
+    --c-card-description-margin: 10px 0 0 0;
+    --c-card-content-margin: var(--c-card-size-xl-section-margin);
+    --c-card-footer-margin: var(--c-card-size-xl-section-margin);
+    --c-card-content-padding: var(--c-card-size-xl-section-padding);
+    --c-card-title-padding: var(--c-card-size-xl-section-padding);
+    --c-card-subtitle-padding: var(--c-card-size-xl-section-padding);
+    --c-card-description-padding: var(--c-card-size-xl-section-padding);
+    --c-card-footer-padding: var(--c-card-size-xl-section-padding);
+  }
+  border-radius: var(--c-card-border-radius);
+  overflow: hidden;
+  width: 100%;
+
+  &__floater {
+    display: flex;
+    flex-direction: column;
+    position: static;
+    line-height: var(--c-card-line-height);
+    background: var(--c-card-background);
+    transition:
+      background-color var(--c-card-animation-duration),
+      color var(--c-card-animation-duration);
+    transition-timing-function: var(--c-card-animation-easing);
+  }
+
+  &__container {
+    padding: var(--c-card-padding);
+    flex-grow: 1;
+    min-width: 0;
+  }
+
+  &--direction-row &__floater {
+    min-height: var(--c-card-row-height);
+    height: 100%;
+    flex-direction: row;
+    position: relative;
+    line-height: var(--c-card-row-line-height);
+  }
+
+  &__content {
+    padding: var(--c-card-content-padding);
+    margin: var(--c-card-content-margin);
+    font-size: var(--c-card-content-font-size);
+    color: var(--c-card-content-color);
+    transition:
+      padding var(--c-card-animation-duration),
+      margin var(--c-card-animation-duration),
+      font-size var(--c-card-animation-duration);
+  }
+
+  &--direction-row &__content {
+    max-width: 100%;
+    margin: var(--c-card-content-row-margin);
+  }
+
+  &__image {
+    width: var(--c-card-image-width);
+    height: var(--c-card-image-height);
+    display: block;
+    transition: all var(--c-card-animation-duration);
+  }
+
+  &--direction-row &__image {
+    width: var(--c-card-row-image-width);
+    height: auto;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-size: var(--c-card-title-font-size);
+    padding: var(--c-card-title-padding);
+    margin: var(--c-card-title-margin);
+    color: var(--c-card-title-color);
+    word-break: break-word;
+    transition:
+      padding var(--c-card-animation-duration),
+      margin var(--c-card-animation-duration),
+      font-size var(--c-card-animation-duration);
+  }
+
+  @heading-offsets:
+    10,
+    6,
+    4,
+    2,
+    0,
+    -2;
+  each(@heading-offsets, {
+    &__title > h@{index}&__title-text {
+      margin: 0;
+      font-size: calc(1em + @value * var(--c-card-heading-size-step));
+      line-height: 1.4;
+    }
+  });
+
+  &--direction-row &__title {
+    max-width: 100%;
+    overflow: hidden;
+    margin: var(--c-card-title-row-margin);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__subtitle {
+    font-size: var(--c-card-subtitle-font-size);
+    color: var(--c-card-subtitle-color);
+    padding: var(--c-card-subtitle-padding);
+    margin: var(--c-card-subtitle-margin);
+    word-break: break-word;
+    transition:
+      padding var(--c-card-animation-duration),
+      margin var(--c-card-animation-duration),
+      font-size var(--c-card-animation-duration);
+  }
+
+  &--direction-row &__subtitle {
+    margin: var(--c-card-subtitle-row-margin);
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  &--direction-row &__title:has(+ &__description) {
+    margin-bottom: 0;
+  }
+
+  &__container > &__description {
+    font-size: var(--c-card-description-font-size);
+    color: var(--c-card-description-color);
+    margin: var(--c-card-description-margin);
+    padding: var(--c-card-description-padding);
+    word-break: break-all;
+    transition:
+      padding var(--c-card-animation-duration),
+      margin var(--c-card-animation-duration),
+      font-size var(--c-card-animation-duration);
+
+    &:first-child {
+      margin: var(--c-card-title-margin);
+    }
+
+    > .c-card__description {
+      margin: 0;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--c-card-footer-padding);
+    margin: var(--c-card-footer-margin);
+    transition: all var(--c-card-animation-duration);
+  }
+
+  &--direction-row &__footer {
+    position: absolute;
+    padding: 0;
+    inset-inline-end: var(--c-card-footer-right);
+    bottom: var(--c-card-footer-bottom);
+  }
+
+  &__footer--start {
+    justify-content: flex-start;
+  }
+
+  &__footer--center {
+    justify-content: center;
+  }
+
+  &--direction-row &__footer--start {
+    inset-inline-start: var(--c-card-footer-right);
+    inset-inline-end: auto;
+  }
+
+  &--direction-row &__footer--center {
+    inset-inline-start: var(--c-card-footer-right);
+  }
+
+  &__floating-content {
+    overflow: hidden;
+    transition-timing-function: var(--c-card-animation-easing);
+  }
+
+  &__floating-buttons {
+    position: fixed;
+    bottom: var(--c-card-floating-buttons-bottom);
+    inset-inline-end: var(--c-card-floating-buttons-right);
+    color: var(--c-card-floating-buttons-color);
+  }
+
+  &__close-button[data-card-cover] {
+    width: var(--c-card-close-button-size);
+    height: var(--c-card-close-button-size);
+    background-color: var(--c-card-close-button-background);
+    color: var(--c-card-close-button-text-color);
+    border-radius: var(--c-card-close-button-border-radius);
+  }
+
+  &__close-button-icon[data-card-cover] {
+    font-size: var(--c-card-close-button-icon-size);
+  }
+
+  &--variant-outline {
+    border: thin solid var(--c-card-outline-color);
+  }
+
+  &--variant-tonal &__floater {
+    background-color: var(--c-card-filled-background);
+  }
+}
+
+@starting-style {
+  .c-card__floating-buttons { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-card__floater,
+  .c-card__floating-content,
+  .c-card__floating-buttons,
+  .c-card__content,
+  .c-card__image,
+  .c-card__title,
+  .c-card__subtitle,
+  .c-card__description,
+  .c-card__footer {
+    transition: none !important;
+  }
+}
+
+// Normalize the browser popover box while keeping the component's own layout.
+[data-card-top-layer=''][popover] {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: inherit;
+}
+[trigger-placement][data-card-top-layer][popover] {
+  inset: auto;
+}
+[data-card-top-layer=''][popover]:not([class$='card__floater']):not([trigger-placement]) {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+}
+[data-card-feedback-host][data-card-top-layer] {
+  pointer-events: none;
+}
+
+// Positioned feedback and editors retain the insets and dimensions set by their own styles.
+:where([data-card-top-layer='positioned'][popover]) {
+  inset: auto;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  overflow: visible;
+}
