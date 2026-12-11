@@ -1,8 +1,9 @@
 import { useDocsLocale } from "./i18n/use-docs-locale";
 import { IconGithub, IconLanguage, IconPalette } from "@cedar-design/icons-react";
 import { ComponentExamples, ExampleChapters, ExampleOutline, componentLinks } from "./ComponentExamples";
+import { DocsNavigation, DocsSearch, type DocsSearchItem } from "@sparknest/ui-doc-preview-react";
 import "@sparknest/ui-doc-preview-react/style.css";
-import { Fragment, useCallback, useEffect, useLayoutEffect, useState, type MouseEvent } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useState, type MouseEvent } from "react";
 import navigation from "./component-navigation.json";
 import { dedicatedComponentPages, docsHref, i18nGuideRoute, isPracticeRoute, localizeDocsPath, mcpGuideRoute, quickstartRoute, readDocsLocation, referenceGuideRoute, styleGuideRoute, styleGuideSection, toolsRoute } from "./doc-routes";
 import brandLogo from "./brand-logo.svg";
@@ -180,14 +181,34 @@ export default function Docs() {
       // The current selection still applies when browser storage is unavailable.
     }
   }, [temporalEnglish, rtl, dark]);
+  const searchItems = useMemo<DocsSearchItem[]>(() => [
+    { path: quickstartRoute, title: temporalEnglish ? "Getting started" : "快速上手", category: temporalEnglish ? "Guide" : "指南", lang: language },
+    { path: styleGuideRoute, title: temporalEnglish ? "Style & Tokens" : "样式与令牌", category: temporalEnglish ? "Guide" : "指南", lang: language },
+    { path: i18nGuideRoute, title: temporalEnglish ? "Internationalization" : "国际化", category: temporalEnglish ? "Guide" : "指南", lang: language },
+    { path: toolsRoute, title: temporalEnglish ? "AI and tools" : "AI 与工具", category: temporalEnglish ? "Tools" : "工具", lang: language },
+    { path: referenceGuideRoute, title: temporalEnglish ? "Reference" : "参考手册", category: temporalEnglish ? "Tools" : "工具", lang: language },
+    { path: mcpGuideRoute, title: "MCP", category: temporalEnglish ? "Tools" : "工具", lang: language },
+    ...groupedNavigation.flatMap((group) =>
+      group.links.map((link) => ({
+        path: componentRoute(link.route),
+        title: temporalEnglish ? link.name : link.label,
+        category: temporalEnglish ? group.en : group.label,
+        lang: language,
+      })),
+    ),
+  ], [language, temporalEnglish]);
+
   return (
     <>
+      <a href="#main-content" className="ds-skip-link">
+        {temporalEnglish ? "Skip to main content" : "跳至主要内容"}
+      </a>
       <header className="site-header">
         <a className="brand" data-docs-link href={href(quickstartRoute)}>
           <img src={brandLogo} alt="" className="site-logo" />
           <strong>Cedar Design Web <small>React</small></strong>
         </a>
-        <nav className="site-tabs" aria-label={temporalEnglish ? "Main navigation" : "主导航"}>
+        <DocsNavigation className="site-tabs" label={temporalEnglish ? "Main navigation" : "主导航"}>
           {[
             { section: "start", route: quickstartRoute, label: temporalEnglish ? "Getting started" : "开始使用" },
             { section: "components", route: componentHome, label: temporalEnglish ? "Components" : "组件" },
@@ -198,8 +219,14 @@ export default function Docs() {
               {entry.label}
             </a>
           ))}
-        </nav>
+        </DocsNavigation>
         <div className="site-actions">
+          <DocsSearch
+            items={searchItems}
+            locale={language}
+            resolveHref={(item) => href(item.path)}
+            onSelect={(item) => navigate(href(item.path))}
+          />
           <button type="button" className="site-action site-direction" onClick={() => setRtl(value => !value)} aria-label={temporalEnglish ? "Switch reading direction" : "切换阅读方向"}>
             {rtl ? "RTL ←" : "LTR →"}
           </button>
@@ -238,6 +265,7 @@ export default function Docs() {
           />
         </div>
       </header>
+      <div id="main-content" tabIndex={-1} style={{ display: "contents" }}>
       {page === styleGuideRoute ? <StyleGuide english={temporalEnglish} section={styleGuideSection(hash)} /> : page === i18nGuideRoute ? (
         <I18nGuidePage english={temporalEnglish} />
       ) : page === "start" ? (
@@ -301,6 +329,7 @@ export default function Docs() {
           ) : null}
         </nav>
       </div>}
+      </div>
     </>
   );
 }

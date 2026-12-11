@@ -2,7 +2,11 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { afterEach, expect, it, vi } from "vitest";
 import Docs from "../App";
 
-vi.mock("@sparknest/ui-doc-preview-react", () => ({ DemoSource: () => null }));
+vi.mock("@sparknest/ui-doc-preview-react", () => ({
+  DemoSource: () => null,
+  DocsNavigation: ({ label, children }: { label: string; children: React.ReactNode }) => <nav aria-label={label}>{children}</nav>,
+  DocsSearch: () => null,
+}));
 vi.mock("../ComponentExamples", () => ({
   componentLinks: [], ComponentExamples: () => null, ExampleOutline: () => null,
   LocalizedExample: () => null, ExampleChapters: () => null,

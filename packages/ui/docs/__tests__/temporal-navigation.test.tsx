@@ -3,7 +3,11 @@ import { afterEach, expect, it, vi } from "vitest";
 import Docs from "../App";
 import { localizedComponentPages, readDocsLocation } from "../doc-routes";
 
-vi.mock("@sparknest/ui-doc-preview-react", () => ({ DemoSource: () => null }));
+vi.mock("@sparknest/ui-doc-preview-react", () => ({
+  DemoSource: () => null,
+  DocsNavigation: ({ label, children }: { label: string; children: React.ReactNode }) => <nav aria-label={label}>{children}</nav>,
+  DocsSearch: () => null,
+}));
 vi.mock("../ComponentExamples", () => ({
   componentLinks: [
     { route: "components/alert", name: "Alert" },
