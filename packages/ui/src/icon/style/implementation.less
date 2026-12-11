@@ -1,0 +1,46 @@
+.c-icon,
+.c-svg-icon {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  vertical-align: middle;
+  color: inherit;
+}
+
+.c-icon {
+  font-size: var(--c-icon-size);
+
+  svg {
+    width: 1em;
+    height: 1em;
+  }
+
+  &--shrinking {
+    scale: 0;
+    transition-property: scale;
+  }
+
+  &-spin,
+  &--spin {
+    animation: c-icon-spin var(--c-icon-spin-duration) infinite linear;
+  }
+}
+
+@keyframes c-icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-icon-spin,
+  .c-icon--spin { animation: none; }
+  .c-icon { transition: none !important; }
+  .c-icon--shrinking { scale: none; }
+}

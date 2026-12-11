@@ -1,0 +1,5 @@
+export { NotificationComponent, notificationProps } from './Notification'
+export type { NotificationContent, NotificationInstance, NotificationProps, NotificationStatus, NotificationType, NotificationVariant } from './Notification'
+export * from './service'
+export { NotificationComponent as _NotificationComponent } from './Notification'
+export { Notification as default } from './service'

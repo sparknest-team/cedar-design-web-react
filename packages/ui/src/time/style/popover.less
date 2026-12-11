@@ -1,0 +1,14 @@
+.c-time-field-popover .c-timepicker-container {
+  box-sizing: border-box;
+  max-width: calc(100vw - var(--c-time-picker-popover-gap));
+  max-height: min(100dvh, var(--c-trigger-available-height, 100dvh));
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+
+  .c-timepicker-footer-btn-wrapper {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 1;
+    background-color: var(--c-color-bg-popup);
+  }
+}

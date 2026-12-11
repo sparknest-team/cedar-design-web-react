@@ -1,0 +1,31 @@
+@import './token.less';
+
+.c-trigger {
+  &__arrow {
+    z-index: var(--c-sys-layer-behind);
+    display: block;
+    box-sizing: border-box;
+    width: var(--c-trigger-arrow-size);
+    height: var(--c-trigger-arrow-size);
+    background-color: var(--c-trigger-arrow-background);
+    border-radius: var(--c-trigger-arrow-radius);
+    pointer-events: none;
+  }
+}
+
+
+.trigger-fade-enter-active,
+.trigger-fade-leave-active,
+.trigger-fade-appear-active {
+  transition: opacity var(--c-trigger-transition-duration) var(--c-trigger-transition-easing);
+}
+
+.trigger-fade-enter-from,
+.trigger-fade-leave-to,
+.trigger-fade-appear-from {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger-fade-enter-active, .trigger-fade-leave-active, .trigger-fade-appear-active { transition: none; }
+}

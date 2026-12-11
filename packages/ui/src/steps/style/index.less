@@ -1,0 +1,87 @@
+@import './token.less';
+@import './circle.less';
+@import './dot.less';
+@import './arrow.less';
+@import './navigation.less';
+
+.c-steps {
+  display: flex;
+
+  &-changeable {
+    .c-steps-item-title,
+    .c-steps-item-description {
+      transition: all var(~'--c-steps-transition-duration-1') var(~'--c-steps-transition-timing-function-linear');
+    }
+  }
+
+  &-changeable:not(&-mode-arrow) &-item:not(&-item-active):not(&-item-disabled),
+  &-changeable&-mode-arrow &-item:not(&-item-active):not(&-item-disabled):not(&-item-process):not(&-item-error) {
+    cursor: pointer;
+
+    &:hover {
+      .c-steps-item-content {
+        .c-steps-item-title,
+        .c-steps-item-description {
+          color: var(~'--c-steps-changeable-hover-text-color');
+        }
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-steps-item-title, .c-steps-item-description { transition: none !important; }
+}
+
+// Line Less
+.c-steps {
+  &-show-line:not(&-vertical):not(&-mode-arrow):not(&-mode-navigation) &-item-title::after {
+    display: flex !important;
+  }
+}
+
+// Direction
+.c-steps {
+  &-vertical {
+    flex-direction: column;
+  }
+
+  &-vertical &-item {
+    &:not(:last-child) {
+      min-height: var(~'--c-steps-vertical-item-min-height');
+    }
+
+    &-title::after {
+      display: none !important;
+    }
+
+    &-description {
+      max-width: none;
+    }
+  }
+}
+
+// Label vertical
+.c-steps {
+  &-label-vertical &-item {
+    &:last-child {
+      flex: 1;
+    }
+
+    &-content {
+      display: block;
+      width: 100%;
+      text-align: center;
+    }
+
+    &-description {
+      max-width: none;
+    }
+  }
+}
+
+// Only directional geometry is mirrored; titles, numbers and custom icons stay readable.
+.c-steps:dir(rtl) {
+  &.c-steps-mode-dot.c-steps-vertical .c-steps-item-tail { transform: translateX(50%); }
+  &.c-steps-mode-navigation .c-steps-item-content::after { transform: rotate(-45deg); }
+}

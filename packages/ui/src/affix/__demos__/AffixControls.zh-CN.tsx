@@ -1,0 +1,37 @@
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import type { AffixInstance } from "@cedar-design/ui-react/affix";
+
+export default function AffixControls() {
+  const [target, setTarget] = useState<HTMLDivElement | null>(null);
+  const affix = useRef<AffixInstance>(null);
+  const [disabled, setDisabled] = useState(false);
+  const [cssMode, setCssMode] = useState(false);
+  const [height, setHeight] = useState(40);
+  const [updates, setUpdates] = useState(0);
+
+  async function changeLayout() {
+    flushSync(() => setHeight(previous => previous === 40 ? 100 : 40));
+    await affix.current?.updatePosition();
+    setUpdates(previous => previous + 1);
+  }
+
+  return (
+    <>
+      <CSpace wrap size="12px" style={{ marginBottom: 12 }}>
+        <CCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>禁用</CCheckbox>
+        <CCheckbox checked={cssMode} onValueChange={next => setCssMode(next === true)}>CSS 粘性定位</CCheckbox>
+        <CButton onClick={changeLayout}>改变布局并更新位置</CButton>
+      </CSpace>
+      <p aria-live="polite">位置更新次数：{updates}</p>
+      <div ref={setTarget} role="region" tabIndex={0} aria-label="示例滚动区域" style={{ height: 200, overflow: "auto", border: "1px solid currentColor" }}>
+        <div style={{ minHeight: 600, padding: 16 }}>
+          <div style={{ height }} />
+          <CAffix ref={affix} target={target ?? undefined} disabled={disabled} cssMode={cssMode} offsetTop={12} zIndex={2}>
+            <CButton status="primary">滚动后固定</CButton>
+          </CAffix>
+        </div>
+      </div>
+    </>
+  );
+}

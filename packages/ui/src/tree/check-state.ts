@@ -1,0 +1,140 @@
+import type { Row as Node, TreeNodeValue, CheckedStrategy } from "./model";
+type Key2TreeNode = Map<TreeNodeValue, Node>;
+
+function SetAdd<T>(set: Set<T>): (value: T) => Set<T> {
+  return Set.prototype.add.bind(set)
+}
+
+function SetDelete<T>(set: Set<T>): (value: T) => boolean {
+  return Set.prototype.delete.bind(set)
+}
+
+export function isNodeCheckable(node: Node) {
+  if (node.disabled || node.disableCheckbox) return false
+  return !!node.checkable
+}
+
+function getChildrenKeys(node: Node) {
+  const keys: TreeNodeValue[] = []
+  node.children?.forEach((child) => {
+    if (isNodeCheckable(child)) {
+      keys.push(child.key, ...getChildrenKeys(child))
+    }
+  })
+  return keys
+}
+
+function updateParent(options: { node: Node; checkedKeySet: Set<TreeNodeValue>; indeterminateKeySet: Set<TreeNodeValue> }) {
+  const { node, checkedKeySet, indeterminateKeySet } = options
+  let parentNode = node.parent
+  while (parentNode) {
+    if (isNodeCheckable(parentNode)) {
+      const parentKey = parentNode.key
+      const children = parentNode.children?.filter(isNodeCheckable) || []
+      let checkedCount = 0
+      const total = children.length
+      children.some(({ key: childKey }) => {
+        if (checkedKeySet.has(childKey)) {
+          checkedCount += 1
+        } else if (indeterminateKeySet.has(childKey)) {
+          checkedCount += 0.5
+          return true
+        }
+        return false
+      })
+
+      if (checkedCount && checkedCount !== total) {
+        indeterminateKeySet.add(parentKey)
+      } else {
+        indeterminateKeySet.delete(parentKey)
+      }
+
+      if (checkedCount && checkedCount === total) {
+        checkedKeySet.add(parentKey)
+      } else {
+        checkedKeySet.delete(parentKey)
+      }
+    }
+    parentNode = parentNode.parent
+  }
+}
+
+export function getCheckedStateByCheck(options: {
+  node: Node
+  checked: boolean
+  checkedValues: TreeNodeValue[]
+  indeterminateKeys: TreeNodeValue[]
+  checkStrictly?: boolean
+}) {
+  const { node, checked, checkedValues, indeterminateKeys, checkStrictly = false } = options
+
+  const { key } = node
+  const checkedKeySet = new Set(checkedValues)
+  const indeterminateKeySet = new Set(indeterminateKeys)
+
+  // 更新自己
+  if (checked) checkedKeySet.add(key)
+  else checkedKeySet.delete(key)
+  indeterminateKeySet.delete(key)
+
+  if (!checkStrictly) {
+    // 更新子节点
+    const childKeys = getChildrenKeys(node)
+    if (checked) {
+      childKeys.forEach(SetAdd(checkedKeySet))
+    } else {
+      childKeys.forEach(SetDelete(checkedKeySet))
+    }
+    childKeys.forEach(SetDelete(indeterminateKeySet))
+
+    // 逐级更新父节点的选中状态
+    updateParent({ node, checkedKeySet, indeterminateKeySet })
+  }
+
+  return [[...checkedKeySet], [...indeterminateKeySet]]
+}
+
+export function getCheckedStateByInitKeys(options: {
+  initCheckedValues: TreeNodeValue[]
+  key2TreeNode: Key2TreeNode
+  checkStrictly?: boolean
+  onlyCheckLeaf?: boolean
+}) {
+  const { initCheckedValues, key2TreeNode, checkStrictly, onlyCheckLeaf } = options
+
+  const checkedKeySet = new Set<TreeNodeValue>()
+  const childCheckedKeySet = new Set<TreeNodeValue>()
+  const indeterminateKeySet = new Set<TreeNodeValue>()
+
+  if (!checkStrictly) {
+    initCheckedValues.forEach((key) => {
+      const node = key2TreeNode.get(key)
+      if (!node || childCheckedKeySet.has(key) || (onlyCheckLeaf && node.children?.length)) {
+        return
+      }
+      // 处理子节点
+      const childKeys = getChildrenKeys(node)
+      childKeys.forEach(SetAdd(childCheckedKeySet))
+      childKeys.forEach(SetDelete(indeterminateKeySet))
+      // 处理自身
+      checkedKeySet.add(key)
+      indeterminateKeySet.delete(key)
+      // 处理父节点
+      updateParent({ node, checkedKeySet, indeterminateKeySet })
+    })
+  } else {
+    initCheckedValues.forEach(SetAdd(checkedKeySet))
+  }
+
+  return [[...checkedKeySet, ...childCheckedKeySet], [...indeterminateKeySet]]
+}
+
+export function publicCheckedKeys(keys: TreeNodeValue[], rows: Key2TreeNode, strategy: CheckedStrategy) {
+  if (strategy === "all") return keys;
+  const checked = new Set(keys);
+  return keys.filter(key => {
+    const node = rows.get(key);
+    if (strategy === "child") return !node?.children.length;
+    return node && (!node.parent || !checked.has(node.parent.key));
+  });
+}

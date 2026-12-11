@@ -1,0 +1,33 @@
+## 样式入口
+
+在应用入口导入 `@cedar-design/ui-react/style` 或 `@cedar-design/ui-react/style.css`，即可加载组件样式、主题变量和内置工具类。按需引入单个组件时，可仅导入该组件自身的样式入口。下面的内置工具类均基于全量样式并自动读取当前主题变量，可通过 `ThemeProvider` 将亮色、暗色或变量覆盖限定在局部区域内。
+
+### 颜色与主题工具类
+
+| 类名 | 作用属性 | 说明 |
+| --- | --- | --- |
+| `c-text-1` | `color` | 一级主要文字颜色（读取 `--c-color-text-1`）。 |
+| `c-text-2` | `color` | 二级次要文字颜色（读取 `--c-color-text-2`）。 |
+| `c-text-3` | `color` | 三级辅助文字颜色（读取 `--c-color-text-3`）。 |
+| `c-text-4` | `color` | 四级禁用或占位文字颜色（读取 `--c-color-text-4`）。 |
+| `c-bg-0` | `background-color` | 纯白基础背景色（读取 `--c-color-bg-white`）。 |
+| `c-bg-1` | `background-color` | 一级容器背景色（读取 `--c-color-bg-1`）。 |
+| `c-bg-2` | `background-color` | 二级次级容器背景色（读取 `--c-color-bg-2`）。 |
+| `c-fill-1` | `background-color` | 一级填充背景色（读取 `--c-color-fill-1`）。 |
+| `c-fill-2` | `background-color` | 二级填充背景色（读取 `--c-color-fill-2`）。 |
+| `c-fill-3` | `background-color` | 三级填充背景色（读取 `--c-color-fill-3`）。 |
+| `c-fill-4` | `background-color` | 四级填充背景色（读取 `--c-color-fill-4`）。 |
+| `c-color-border-1` | `border-color` | 一级边框颜色（读取 `--c-color-border-1`）。 |
+| `c-color-border-2` | `border-color` | 二级边框颜色（读取 `--c-color-border-2`）。 |
+| `c-color-border-3` | `border-color` | 三级边框颜色（读取 `--c-color-border-3`）。 |
+| `c-color-border-4` | `border-color` | 四级边框颜色（读取 `--c-color-border-4`）。 |
+
+### 排版与层级工具类
+
+请根据内容的文档结构语义选用对应的 HTML 标题层级，并结合以下排版与阴影工具类控制视觉表现：
+
+| 类名 | 作用范围 | 说明 |
+| --- | --- | --- |
+| `c-text-subtitle-1-semibold` | 字阶与字重 | 副标题半粗体排版样式。 |
+| `c-text-body-2-regular` | 字阶与字重 | 正文常规排版样式。 |
+| `c-elevation--2` | `box-shadow` | 为浮起表面设置 2 级阴影（支持 `c-elevation--0` 至 `c-elevation--24`）。 |

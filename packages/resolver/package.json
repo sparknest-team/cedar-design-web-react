@@ -1,0 +1,26 @@
+{
+  "name": "@cedar-design/resolver-react",
+  "version": "0.1.0-alpha.0",
+  "description": "JSX auto-import resolver for Cedar React",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sparknest-team/cedar-design-web-react.git",
+    "directory": "packages/resolver"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./index.cjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": { "types": "./index.d.cts", "default": "./index.cjs" },
+    "./icons": { "types": "./icons.d.ts" },
+    "./globals": { "types": "./globals.d.ts" }
+  },
+  "peerDependencies": { "@cedar-design/ui-react": "^0.1.0-alpha.0", "@cedar-design/icons-react": "^0.1.0" },
+  "peerDependenciesMeta": { "@cedar-design/icons-react": { "optional": true } },
+  "devDependencies": { "@cedar-design/ui-react": "workspace:*", "@cedar-design/icons-react": "workspace:*" },
+  "files": ["README.en-US.md", "index.cjs", "index.d.cts", "registry.json", "globals.d.ts", "icons.d.ts"],
+  "scripts": { "build": "node generate.mjs" }
+}

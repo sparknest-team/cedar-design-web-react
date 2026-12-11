@@ -1,0 +1,49 @@
+.c-range-grouping-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-inline: var(--c-spacing-4);
+  border-bottom: 1px solid var(--c-color-border-2);
+
+  button {
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: var(--c-spacing-1);
+    padding: var(--c-spacing-6) var(--c-spacing-2) var(--c-spacing-4);
+    border: 0;
+    background: transparent;
+    color: var(--c-color-text-2);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+    cursor: pointer;
+
+    small {
+      font-size: 0.85em;
+      overflow-wrap: anywhere;
+    }
+
+    &[aria-pressed='true'] {
+      color: var(--c-color-primary);
+      &::after {
+        position: absolute;
+        inset-inline: var(--c-spacing-4);
+        bottom: -1px;
+        height: 2px;
+        border-radius: 1px;
+        background: currentColor;
+        content: '';
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -2px;
+    }
+
+    &:disabled {
+      color: var(--c-color-text-4);
+      cursor: default;
+    }
+  }
+}

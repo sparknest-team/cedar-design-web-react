@@ -1,0 +1,13 @@
+.c-split-button > .c-trigger > .c-button {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.c-split-button > :is(.c-button--variant-outline, .c-button--variant-standard)
+  + .c-trigger > :is(.c-button--variant-outline, .c-button--variant-standard) {
+  border-inline-start: none;
+}
+
+.c-split-button > .c-button--variant-text + .c-trigger > .c-button--variant-text {
+  border-inline-start: thin solid currentColor;
+}

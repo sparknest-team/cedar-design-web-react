@@ -1,0 +1,60 @@
+@import './token.less';
+
+.c-split {
+  display: flex;
+
+  &-pane {
+    overflow: auto;
+  }
+
+  &-pane-second {
+    flex: 1;
+  }
+
+  &-horizontal {
+    flex-direction: row;
+  }
+
+  &-vertical {
+    flex-direction: column;
+  }
+}
+
+// 伸缩触发杆
+.c-split-trigger {
+  &-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(~'--c-split-trigger-icon-color');
+    font-size: var(~'--c-split-trigger-font-size-icon');
+    line-height: 1;
+    background-color: var(~'--c-split-trigger-bg');
+  }
+
+  &-icon {
+    display: inline-block;
+    margin: calc(var(~'--c-split-trigger-font-size-icon') / -4);
+  }
+
+  &-vertical {
+    width: var(--c-split-trigger-size-icon-wrapper);
+    height: 100%;
+    cursor: col-resize;
+  }
+
+  &-horizontal {
+    height: var(--c-split-trigger-size-icon-wrapper);
+    width: 100%;
+    cursor: row-resize;
+  }
+}
+
+.c-split-trigger {
+  flex: none;
+  touch-action: none;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+}

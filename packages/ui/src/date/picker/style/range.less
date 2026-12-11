@@ -1,0 +1,68 @@
+@import '../../../_components/picker-field/range-grouping.less';
+@import '../../../style/theme/index.less';
+
+.c-picker-range {
+  &-wrapper {
+    display: flex;
+  }
+}
+
+.c-picker-range-panel-wrapper .c-picker-header,
+.c-grouped-date-current {
+  border-image: linear-gradient(
+      to right,
+      transparent var(--c-spacing-6),
+      var(--c-date-picker-panel-border-color) var(--c-spacing-6) calc(100% - var(--c-spacing-6)),
+      transparent calc(100% - var(--c-spacing-6))
+    )
+    1;
+}
+
+.c-date-field-popover .c-picker-range-panel-wrapper > .c-range-grouping-summary {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--c-sys-layer-raised);
+  background-color: var(--c-color-bg-popup);
+}
+
+.c-grouped-date-current {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--c-spacing-4);
+  > .c-button {
+    flex-shrink: 0;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-height: var(--c-button-md-height);
+    height: auto;
+    padding-block: var(--c-spacing-2);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  padding: var(--c-spacing-4) var(--c-spacing-6);
+  border-top: 1px solid;
+}
+
+.c-grouped-date-feedback {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: var(--c-spacing-2);
+
+  > .c-date-shortcuts--bottom {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+.c-date-panel__order-error {
+  min-width: 0;
+  margin: 0;
+  margin-inline-end: auto;
+  overflow-wrap: anywhere;
+  color: var(--c-color-danger);
+  font-size: var(--c-font-size-sm);
+}

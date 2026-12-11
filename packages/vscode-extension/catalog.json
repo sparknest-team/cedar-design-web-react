@@ -1,0 +1,2637 @@
+[
+  {
+    "name": "CAffix",
+    "path": "@cedar-design/ui-react/affix",
+    "symbol": "_AffixComponent"
+  },
+  {
+    "name": "CAlert",
+    "path": "@cedar-design/ui-react/alert",
+    "symbol": "_AlertComponent"
+  },
+  {
+    "name": "CAnchor",
+    "path": "@cedar-design/ui-react/anchor",
+    "symbol": "_AnchorComponent"
+  },
+  {
+    "name": "CAnchorLink",
+    "path": "@cedar-design/ui-react/anchor",
+    "symbol": "_AnchorLinkComponent"
+  },
+  {
+    "name": "CAutoComplete",
+    "path": "@cedar-design/ui-react/auto-complete",
+    "symbol": "_AutoCompleteComponent"
+  },
+  {
+    "name": "CAvatar",
+    "path": "@cedar-design/ui-react/avatar",
+    "symbol": "_AvatarComponent"
+  },
+  {
+    "name": "CAvatarGroup",
+    "path": "@cedar-design/ui-react/avatar",
+    "symbol": "_AvatarGroupComponent"
+  },
+  {
+    "name": "CBackTop",
+    "path": "@cedar-design/ui-react/back-top",
+    "symbol": "_BackTopComponent"
+  },
+  {
+    "name": "CBadge",
+    "path": "@cedar-design/ui-react/badge",
+    "symbol": "_BadgeComponent"
+  },
+  {
+    "name": "CBreadcrumb",
+    "path": "@cedar-design/ui-react/breadcrumb",
+    "symbol": "_BreadcrumbComponent"
+  },
+  {
+    "name": "CBreadcrumbItem",
+    "path": "@cedar-design/ui-react/breadcrumb",
+    "symbol": "_BreadcrumbItemComponent"
+  },
+  {
+    "name": "CButton",
+    "path": "@cedar-design/ui-react/button",
+    "symbol": "_ButtonComponent"
+  },
+  {
+    "name": "CButtonGroup",
+    "path": "@cedar-design/ui-react/button",
+    "symbol": "_ButtonGroupComponent"
+  },
+  {
+    "name": "CCalendar",
+    "path": "@cedar-design/ui-react/calendar",
+    "symbol": "_CalendarComponent"
+  },
+  {
+    "name": "CCard",
+    "path": "@cedar-design/ui-react/card",
+    "symbol": "_CardComponent"
+  },
+  {
+    "name": "CCarousel",
+    "path": "@cedar-design/ui-react/carousel",
+    "symbol": "_CarouselComponent"
+  },
+  {
+    "name": "CCarouselItem",
+    "path": "@cedar-design/ui-react/carousel",
+    "symbol": "_CarouselItemComponent"
+  },
+  {
+    "name": "CCascader",
+    "path": "@cedar-design/ui-react/cascader",
+    "symbol": "_CascaderComponent"
+  },
+  {
+    "name": "CCascaderPanel",
+    "path": "@cedar-design/ui-react/cascader",
+    "symbol": "_CascaderPanelComponent"
+  },
+  {
+    "name": "CCheckbox",
+    "path": "@cedar-design/ui-react/checkbox",
+    "symbol": "_CheckboxComponent"
+  },
+  {
+    "name": "CCheckboxGroup",
+    "path": "@cedar-design/ui-react/checkbox",
+    "symbol": "_CheckboxGroupComponent"
+  },
+  {
+    "name": "CCol",
+    "path": "@cedar-design/ui-react/col",
+    "symbol": "_ColComponent"
+  },
+  {
+    "name": "CCollapse",
+    "path": "@cedar-design/ui-react/collapse",
+    "symbol": "_CollapseComponent"
+  },
+  {
+    "name": "CCollapseItem",
+    "path": "@cedar-design/ui-react/collapse",
+    "symbol": "_CollapseItemComponent"
+  },
+  {
+    "name": "CColor",
+    "path": "@cedar-design/ui-react/color",
+    "symbol": "_ColorComponent"
+  },
+  {
+    "name": "CColorPicker",
+    "path": "@cedar-design/ui-react/color-picker",
+    "symbol": "_ColorPickerComponent"
+  },
+  {
+    "name": "CConfigProvider",
+    "path": "@cedar-design/ui-react/config-provider",
+    "symbol": "_ConfigProviderComponent"
+  },
+  {
+    "name": "CCountTo",
+    "path": "@cedar-design/ui-react/count-to",
+    "symbol": "_CountToComponent"
+  },
+  {
+    "name": "CCountdown",
+    "path": "@cedar-design/ui-react/countdown",
+    "symbol": "_CountdownComponent"
+  },
+  {
+    "name": "CDate",
+    "path": "@cedar-design/ui-react/date",
+    "symbol": "_DateComponent"
+  },
+  {
+    "name": "CDatePicker",
+    "path": "@cedar-design/ui-react/date",
+    "symbol": "_DatePickerComponent"
+  },
+  {
+    "name": "CDateRange",
+    "path": "@cedar-design/ui-react/date-range",
+    "symbol": "_DateRangeComponent"
+  },
+  {
+    "name": "CDateRangePicker",
+    "path": "@cedar-design/ui-react/date-range",
+    "symbol": "_DateRangePickerComponent"
+  },
+  {
+    "name": "CDescriptions",
+    "path": "@cedar-design/ui-react/descriptions",
+    "symbol": "_DescriptionsComponent"
+  },
+  {
+    "name": "CDescriptionsItem",
+    "path": "@cedar-design/ui-react/descriptions",
+    "symbol": "_DescriptionsItemComponent"
+  },
+  {
+    "name": "CDialog",
+    "path": "@cedar-design/ui-react/dialog",
+    "symbol": "_DialogComponent"
+  },
+  {
+    "name": "CDivider",
+    "path": "@cedar-design/ui-react/divider",
+    "symbol": "_DividerComponent"
+  },
+  {
+    "name": "CDrawer",
+    "path": "@cedar-design/ui-react/drawer",
+    "symbol": "_DrawerComponent"
+  },
+  {
+    "name": "CEllipsis",
+    "path": "@cedar-design/ui-react/ellipsis",
+    "symbol": "_EllipsisComponent"
+  },
+  {
+    "name": "CEmpty",
+    "path": "@cedar-design/ui-react/empty",
+    "symbol": "_EmptyComponent"
+  },
+  {
+    "name": "CFieldDecorator",
+    "path": "@cedar-design/ui-react/field-decorator",
+    "symbol": "_FieldDecoratorComponent"
+  },
+  {
+    "name": "CFilterForm",
+    "path": "@cedar-design/ui-react/filter-form",
+    "symbol": "_FilterFormComponent"
+  },
+  {
+    "name": "CForm",
+    "path": "@cedar-design/ui-react/form",
+    "symbol": "_FormComponent"
+  },
+  {
+    "name": "CFormItem",
+    "path": "@cedar-design/ui-react/form",
+    "symbol": "_FormItemComponent"
+  },
+  {
+    "name": "CGrid",
+    "path": "@cedar-design/ui-react/grid",
+    "symbol": "_GridComponent"
+  },
+  {
+    "name": "CGridItem",
+    "path": "@cedar-design/ui-react/grid",
+    "symbol": "_GridItemComponent"
+  },
+  {
+    "name": "CHover",
+    "path": "@cedar-design/ui-react/hover",
+    "symbol": "_HoverComponent"
+  },
+  {
+    "name": "CHoverOverlay",
+    "path": "@cedar-design/ui-react/hover",
+    "symbol": "_HoverOverlayComponent"
+  },
+  {
+    "name": "CIcon",
+    "path": "@cedar-design/ui-react/icon",
+    "symbol": "_IconComponent"
+  },
+  {
+    "name": "CIconAlert",
+    "path": "@cedar-design/icons-react/icon-alert",
+    "symbol": "IconAlert"
+  },
+  {
+    "name": "CIconAlertCircle",
+    "path": "@cedar-design/icons-react/icon-alert-circle",
+    "symbol": "IconAlertCircle"
+  },
+  {
+    "name": "CIconAlignCenter",
+    "path": "@cedar-design/icons-react/icon-align-center",
+    "symbol": "IconAlignCenter"
+  },
+  {
+    "name": "CIconAlignLeft",
+    "path": "@cedar-design/icons-react/icon-align-left",
+    "symbol": "IconAlignLeft"
+  },
+  {
+    "name": "CIconAlignRight",
+    "path": "@cedar-design/icons-react/icon-align-right",
+    "symbol": "IconAlignRight"
+  },
+  {
+    "name": "CIconAlipayCircle",
+    "path": "@cedar-design/icons-react/icon-alipay-circle",
+    "symbol": "IconAlipayCircle"
+  },
+  {
+    "name": "CIconApps",
+    "path": "@cedar-design/icons-react/icon-apps",
+    "symbol": "IconApps"
+  },
+  {
+    "name": "CIconArchive",
+    "path": "@cedar-design/icons-react/icon-archive",
+    "symbol": "IconArchive"
+  },
+  {
+    "name": "CIconArrowDown",
+    "path": "@cedar-design/icons-react/icon-arrow-down",
+    "symbol": "IconArrowDown"
+  },
+  {
+    "name": "CIconArrowFall",
+    "path": "@cedar-design/icons-react/icon-arrow-fall",
+    "symbol": "IconArrowFall"
+  },
+  {
+    "name": "CIconArrowLeft",
+    "path": "@cedar-design/icons-react/icon-arrow-left",
+    "symbol": "IconArrowLeft"
+  },
+  {
+    "name": "CIconArrowRight",
+    "path": "@cedar-design/icons-react/icon-arrow-right",
+    "symbol": "IconArrowRight"
+  },
+  {
+    "name": "CIconArrowRise",
+    "path": "@cedar-design/icons-react/icon-arrow-rise",
+    "symbol": "IconArrowRise"
+  },
+  {
+    "name": "CIconArrowUp",
+    "path": "@cedar-design/icons-react/icon-arrow-up",
+    "symbol": "IconArrowUp"
+  },
+  {
+    "name": "CIconArrowUpBoldBox",
+    "path": "@cedar-design/icons-react/icon-arrow-up-bold-box",
+    "symbol": "IconArrowUpBoldBox"
+  },
+  {
+    "name": "CIconArrowUpBoldBoxFill",
+    "path": "@cedar-design/icons-react/icon-arrow-up-bold-box-fill",
+    "symbol": "IconArrowUpBoldBoxFill"
+  },
+  {
+    "name": "CIconAt",
+    "path": "@cedar-design/icons-react/icon-at",
+    "symbol": "IconAt"
+  },
+  {
+    "name": "CIconAttachment",
+    "path": "@cedar-design/icons-react/icon-attachment",
+    "symbol": "IconAttachment"
+  },
+  {
+    "name": "CIconBackgroundColor",
+    "path": "@cedar-design/icons-react/icon-background-color",
+    "symbol": "IconBackgroundColor"
+  },
+  {
+    "name": "CIconBackward",
+    "path": "@cedar-design/icons-react/icon-backward",
+    "symbol": "IconBackward"
+  },
+  {
+    "name": "CIconBarChart",
+    "path": "@cedar-design/icons-react/icon-bar-chart",
+    "symbol": "IconBarChart"
+  },
+  {
+    "name": "CIconBarcodeScan",
+    "path": "@cedar-design/icons-react/icon-barcode-scan",
+    "symbol": "IconBarcodeScan"
+  },
+  {
+    "name": "CIconBell",
+    "path": "@cedar-design/icons-react/icon-bell",
+    "symbol": "IconBell"
+  },
+  {
+    "name": "CIconBellFill",
+    "path": "@cedar-design/icons-react/icon-bell-fill",
+    "symbol": "IconBellFill"
+  },
+  {
+    "name": "CIconBold",
+    "path": "@cedar-design/icons-react/icon-bold",
+    "symbol": "IconBold"
+  },
+  {
+    "name": "CIconBook",
+    "path": "@cedar-design/icons-react/icon-book",
+    "symbol": "IconBook"
+  },
+  {
+    "name": "CIconBookmark",
+    "path": "@cedar-design/icons-react/icon-bookmark",
+    "symbol": "IconBookmark"
+  },
+  {
+    "name": "CIconBookmarkFill",
+    "path": "@cedar-design/icons-react/icon-bookmark-fill",
+    "symbol": "IconBookmarkFill"
+  },
+  {
+    "name": "CIconBranch",
+    "path": "@cedar-design/icons-react/icon-branch",
+    "symbol": "IconBranch"
+  },
+  {
+    "name": "CIconBrush",
+    "path": "@cedar-design/icons-react/icon-brush",
+    "symbol": "IconBrush"
+  },
+  {
+    "name": "CIconBug",
+    "path": "@cedar-design/icons-react/icon-bug",
+    "symbol": "IconBug"
+  },
+  {
+    "name": "CIconBulb",
+    "path": "@cedar-design/icons-react/icon-bulb",
+    "symbol": "IconBulb"
+  },
+  {
+    "name": "CIconBytedanceColor",
+    "path": "@cedar-design/icons-react/icon-bytedance-color",
+    "symbol": "IconBytedanceColor"
+  },
+  {
+    "name": "CIconCakeVariant",
+    "path": "@cedar-design/icons-react/icon-cake-variant",
+    "symbol": "IconCakeVariant"
+  },
+  {
+    "name": "CIconCalendar",
+    "path": "@cedar-design/icons-react/icon-calendar",
+    "symbol": "IconCalendar"
+  },
+  {
+    "name": "CIconCalendarClock",
+    "path": "@cedar-design/icons-react/icon-calendar-clock",
+    "symbol": "IconCalendarClock"
+  },
+  {
+    "name": "CIconCalendarMonth",
+    "path": "@cedar-design/icons-react/icon-calendar-month",
+    "symbol": "IconCalendarMonth"
+  },
+  {
+    "name": "CIconCalendarMonthFill",
+    "path": "@cedar-design/icons-react/icon-calendar-month-fill",
+    "symbol": "IconCalendarMonthFill"
+  },
+  {
+    "name": "CIconCamera",
+    "path": "@cedar-design/icons-react/icon-camera",
+    "symbol": "IconCamera"
+  },
+  {
+    "name": "CIconCameraFill",
+    "path": "@cedar-design/icons-react/icon-camera-fill",
+    "symbol": "IconCameraFill"
+  },
+  {
+    "name": "CIconCardAccountDetails",
+    "path": "@cedar-design/icons-react/icon-card-account-details",
+    "symbol": "IconCardAccountDetails"
+  },
+  {
+    "name": "CIconCardAccountDetailsFill",
+    "path": "@cedar-design/icons-react/icon-card-account-details-fill",
+    "symbol": "IconCardAccountDetailsFill"
+  },
+  {
+    "name": "CIconCaretDown",
+    "path": "@cedar-design/icons-react/icon-caret-down",
+    "symbol": "IconCaretDown"
+  },
+  {
+    "name": "CIconCaretLeft",
+    "path": "@cedar-design/icons-react/icon-caret-left",
+    "symbol": "IconCaretLeft"
+  },
+  {
+    "name": "CIconCaretRight",
+    "path": "@cedar-design/icons-react/icon-caret-right",
+    "symbol": "IconCaretRight"
+  },
+  {
+    "name": "CIconCaretUp",
+    "path": "@cedar-design/icons-react/icon-caret-up",
+    "symbol": "IconCaretUp"
+  },
+  {
+    "name": "CIconCart",
+    "path": "@cedar-design/icons-react/icon-cart",
+    "symbol": "IconCart"
+  },
+  {
+    "name": "CIconCartFill",
+    "path": "@cedar-design/icons-react/icon-cart-fill",
+    "symbol": "IconCartFill"
+  },
+  {
+    "name": "CIconChatProcessing",
+    "path": "@cedar-design/icons-react/icon-chat-processing",
+    "symbol": "IconChatProcessing"
+  },
+  {
+    "name": "CIconChatProcessingFill",
+    "path": "@cedar-design/icons-react/icon-chat-processing-fill",
+    "symbol": "IconChatProcessingFill"
+  },
+  {
+    "name": "CIconCheck",
+    "path": "@cedar-design/icons-react/icon-check",
+    "symbol": "IconCheck"
+  },
+  {
+    "name": "CIconCheckCircle",
+    "path": "@cedar-design/icons-react/icon-check-circle",
+    "symbol": "IconCheckCircle"
+  },
+  {
+    "name": "CIconCheckCircleFill",
+    "path": "@cedar-design/icons-react/icon-check-circle-fill",
+    "symbol": "IconCheckCircleFill"
+  },
+  {
+    "name": "CIconCheckSquare",
+    "path": "@cedar-design/icons-react/icon-check-square",
+    "symbol": "IconCheckSquare"
+  },
+  {
+    "name": "CIconCheckboxBlank",
+    "path": "@cedar-design/icons-react/icon-checkbox-blank",
+    "symbol": "IconCheckboxBlank"
+  },
+  {
+    "name": "CIconCheckboxMarked",
+    "path": "@cedar-design/icons-react/icon-checkbox-marked",
+    "symbol": "IconCheckboxMarked"
+  },
+  {
+    "name": "CIconCheckboxMarkedCircle",
+    "path": "@cedar-design/icons-react/icon-checkbox-marked-circle",
+    "symbol": "IconCheckboxMarkedCircle"
+  },
+  {
+    "name": "CIconCheckboxMarkedCircleFill",
+    "path": "@cedar-design/icons-react/icon-checkbox-marked-circle-fill",
+    "symbol": "IconCheckboxMarkedCircleFill"
+  },
+  {
+    "name": "CIconCheckboxMarkedFill",
+    "path": "@cedar-design/icons-react/icon-checkbox-marked-fill",
+    "symbol": "IconCheckboxMarkedFill"
+  },
+  {
+    "name": "CIconChevronDown",
+    "path": "@cedar-design/icons-react/icon-chevron-down",
+    "symbol": "IconChevronDown"
+  },
+  {
+    "name": "CIconChevronLeft",
+    "path": "@cedar-design/icons-react/icon-chevron-left",
+    "symbol": "IconChevronLeft"
+  },
+  {
+    "name": "CIconChevronRight",
+    "path": "@cedar-design/icons-react/icon-chevron-right",
+    "symbol": "IconChevronRight"
+  },
+  {
+    "name": "CIconChevronUp",
+    "path": "@cedar-design/icons-react/icon-chevron-up",
+    "symbol": "IconChevronUp"
+  },
+  {
+    "name": "CIconChineseFill",
+    "path": "@cedar-design/icons-react/icon-chinese-fill",
+    "symbol": "IconChineseFill"
+  },
+  {
+    "name": "CIconClockCircle",
+    "path": "@cedar-design/icons-react/icon-clock-circle",
+    "symbol": "IconClockCircle"
+  },
+  {
+    "name": "CIconClose",
+    "path": "@cedar-design/icons-react/icon-close",
+    "symbol": "IconClose"
+  },
+  {
+    "name": "CIconCloseBox",
+    "path": "@cedar-design/icons-react/icon-close-box",
+    "symbol": "IconCloseBox"
+  },
+  {
+    "name": "CIconCloseBoxFill",
+    "path": "@cedar-design/icons-react/icon-close-box-fill",
+    "symbol": "IconCloseBoxFill"
+  },
+  {
+    "name": "CIconCloseCircle",
+    "path": "@cedar-design/icons-react/icon-close-circle",
+    "symbol": "IconCloseCircle"
+  },
+  {
+    "name": "CIconCloseCircleFill",
+    "path": "@cedar-design/icons-react/icon-close-circle-fill",
+    "symbol": "IconCloseCircleFill"
+  },
+  {
+    "name": "CIconCloud",
+    "path": "@cedar-design/icons-react/icon-cloud",
+    "symbol": "IconCloud"
+  },
+  {
+    "name": "CIconCloudDownload",
+    "path": "@cedar-design/icons-react/icon-cloud-download",
+    "symbol": "IconCloudDownload"
+  },
+  {
+    "name": "CIconCode",
+    "path": "@cedar-design/icons-react/icon-code",
+    "symbol": "IconCode"
+  },
+  {
+    "name": "CIconCodeBlock",
+    "path": "@cedar-design/icons-react/icon-code-block",
+    "symbol": "IconCodeBlock"
+  },
+  {
+    "name": "CIconCodeJson",
+    "path": "@cedar-design/icons-react/icon-code-json",
+    "symbol": "IconCodeJson"
+  },
+  {
+    "name": "CIconCodeSandbox",
+    "path": "@cedar-design/icons-react/icon-code-sandbox",
+    "symbol": "IconCodeSandbox"
+  },
+  {
+    "name": "CIconCodeSquare",
+    "path": "@cedar-design/icons-react/icon-code-square",
+    "symbol": "IconCodeSquare"
+  },
+  {
+    "name": "CIconCodepen",
+    "path": "@cedar-design/icons-react/icon-codepen",
+    "symbol": "IconCodepen"
+  },
+  {
+    "name": "CIconCommand",
+    "path": "@cedar-design/icons-react/icon-command",
+    "symbol": "IconCommand"
+  },
+  {
+    "name": "CIconCommon",
+    "path": "@cedar-design/icons-react/icon-common",
+    "symbol": "IconCommon"
+  },
+  {
+    "name": "CIconCompass",
+    "path": "@cedar-design/icons-react/icon-compass",
+    "symbol": "IconCompass"
+  },
+  {
+    "name": "CIconComputer",
+    "path": "@cedar-design/icons-react/icon-computer",
+    "symbol": "IconComputer"
+  },
+  {
+    "name": "CIconCopy",
+    "path": "@cedar-design/icons-react/icon-copy",
+    "symbol": "IconCopy"
+  },
+  {
+    "name": "CIconCopyright",
+    "path": "@cedar-design/icons-react/icon-copyright",
+    "symbol": "IconCopyright"
+  },
+  {
+    "name": "CIconCustomerService",
+    "path": "@cedar-design/icons-react/icon-customer-service",
+    "symbol": "IconCustomerService"
+  },
+  {
+    "name": "CIconDashboard",
+    "path": "@cedar-design/icons-react/icon-dashboard",
+    "symbol": "IconDashboard"
+  },
+  {
+    "name": "CIconDelete",
+    "path": "@cedar-design/icons-react/icon-delete",
+    "symbol": "IconDelete"
+  },
+  {
+    "name": "CIconDesktop",
+    "path": "@cedar-design/icons-react/icon-desktop",
+    "symbol": "IconDesktop"
+  },
+  {
+    "name": "CIconDice",
+    "path": "@cedar-design/icons-react/icon-dice",
+    "symbol": "IconDice"
+  },
+  {
+    "name": "CIconDoubleDown",
+    "path": "@cedar-design/icons-react/icon-double-down",
+    "symbol": "IconDoubleDown"
+  },
+  {
+    "name": "CIconDoubleLeft",
+    "path": "@cedar-design/icons-react/icon-double-left",
+    "symbol": "IconDoubleLeft"
+  },
+  {
+    "name": "CIconDoubleRight",
+    "path": "@cedar-design/icons-react/icon-double-right",
+    "symbol": "IconDoubleRight"
+  },
+  {
+    "name": "CIconDoubleUp",
+    "path": "@cedar-design/icons-react/icon-double-up",
+    "symbol": "IconDoubleUp"
+  },
+  {
+    "name": "CIconDown",
+    "path": "@cedar-design/icons-react/icon-down",
+    "symbol": "IconDown"
+  },
+  {
+    "name": "CIconDownCircle",
+    "path": "@cedar-design/icons-react/icon-down-circle",
+    "symbol": "IconDownCircle"
+  },
+  {
+    "name": "CIconDownload",
+    "path": "@cedar-design/icons-react/icon-download",
+    "symbol": "IconDownload"
+  },
+  {
+    "name": "CIconDownloadFill",
+    "path": "@cedar-design/icons-react/icon-download-fill",
+    "symbol": "IconDownloadFill"
+  },
+  {
+    "name": "CIconDragArrow",
+    "path": "@cedar-design/icons-react/icon-drag-arrow",
+    "symbol": "IconDragArrow"
+  },
+  {
+    "name": "CIconDragDot",
+    "path": "@cedar-design/icons-react/icon-drag-dot",
+    "symbol": "IconDragDot"
+  },
+  {
+    "name": "CIconDragDotVertical",
+    "path": "@cedar-design/icons-react/icon-drag-dot-vertical",
+    "symbol": "IconDragDotVertical"
+  },
+  {
+    "name": "CIconDriveFile",
+    "path": "@cedar-design/icons-react/icon-drive-file",
+    "symbol": "IconDriveFile"
+  },
+  {
+    "name": "CIconEar",
+    "path": "@cedar-design/icons-react/icon-ear",
+    "symbol": "IconEar"
+  },
+  {
+    "name": "CIconEdit",
+    "path": "@cedar-design/icons-react/icon-edit",
+    "symbol": "IconEdit"
+  },
+  {
+    "name": "CIconEmail",
+    "path": "@cedar-design/icons-react/icon-email",
+    "symbol": "IconEmail"
+  },
+  {
+    "name": "CIconEmailFill",
+    "path": "@cedar-design/icons-react/icon-email-fill",
+    "symbol": "IconEmailFill"
+  },
+  {
+    "name": "CIconEmpty",
+    "path": "@cedar-design/icons-react/icon-empty",
+    "symbol": "IconEmpty"
+  },
+  {
+    "name": "CIconEmptyDefault",
+    "path": "@cedar-design/icons-react/icon-empty-default",
+    "symbol": "IconEmptyDefault"
+  },
+  {
+    "name": "CIconEnglishFill",
+    "path": "@cedar-design/icons-react/icon-english-fill",
+    "symbol": "IconEnglishFill"
+  },
+  {
+    "name": "CIconEraser",
+    "path": "@cedar-design/icons-react/icon-eraser",
+    "symbol": "IconEraser"
+  },
+  {
+    "name": "CIconError",
+    "path": "@cedar-design/icons-react/icon-error",
+    "symbol": "IconError"
+  },
+  {
+    "name": "CIconErrorNetwork",
+    "path": "@cedar-design/icons-react/icon-error-network",
+    "symbol": "IconErrorNetwork"
+  },
+  {
+    "name": "CIconErrorUnknown",
+    "path": "@cedar-design/icons-react/icon-error-unknown",
+    "symbol": "IconErrorUnknown"
+  },
+  {
+    "name": "CIconExclamation",
+    "path": "@cedar-design/icons-react/icon-exclamation",
+    "symbol": "IconExclamation"
+  },
+  {
+    "name": "CIconExclamationCircle",
+    "path": "@cedar-design/icons-react/icon-exclamation-circle",
+    "symbol": "IconExclamationCircle"
+  },
+  {
+    "name": "CIconExclamationCircleFill",
+    "path": "@cedar-design/icons-react/icon-exclamation-circle-fill",
+    "symbol": "IconExclamationCircleFill"
+  },
+  {
+    "name": "CIconExclamationPolygonFill",
+    "path": "@cedar-design/icons-react/icon-exclamation-polygon-fill",
+    "symbol": "IconExclamationPolygonFill"
+  },
+  {
+    "name": "CIconExpand",
+    "path": "@cedar-design/icons-react/icon-expand",
+    "symbol": "IconExpand"
+  },
+  {
+    "name": "CIconExperiment",
+    "path": "@cedar-design/icons-react/icon-experiment",
+    "symbol": "IconExperiment"
+  },
+  {
+    "name": "CIconExport",
+    "path": "@cedar-design/icons-react/icon-export",
+    "symbol": "IconExport"
+  },
+  {
+    "name": "CIconEye",
+    "path": "@cedar-design/icons-react/icon-eye",
+    "symbol": "IconEye"
+  },
+  {
+    "name": "CIconEyeFill",
+    "path": "@cedar-design/icons-react/icon-eye-fill",
+    "symbol": "IconEyeFill"
+  },
+  {
+    "name": "CIconEyeInvisible",
+    "path": "@cedar-design/icons-react/icon-eye-invisible",
+    "symbol": "IconEyeInvisible"
+  },
+  {
+    "name": "CIconFaceFrownFill",
+    "path": "@cedar-design/icons-react/icon-face-frown-fill",
+    "symbol": "IconFaceFrownFill"
+  },
+  {
+    "name": "CIconFaceMehFill",
+    "path": "@cedar-design/icons-react/icon-face-meh-fill",
+    "symbol": "IconFaceMehFill"
+  },
+  {
+    "name": "CIconFaceSmileFill",
+    "path": "@cedar-design/icons-react/icon-face-smile-fill",
+    "symbol": "IconFaceSmileFill"
+  },
+  {
+    "name": "CIconFacebook",
+    "path": "@cedar-design/icons-react/icon-facebook",
+    "symbol": "IconFacebook"
+  },
+  {
+    "name": "CIconFacebookCircleFill",
+    "path": "@cedar-design/icons-react/icon-facebook-circle-fill",
+    "symbol": "IconFacebookCircleFill"
+  },
+  {
+    "name": "CIconFacebookSquareFill",
+    "path": "@cedar-design/icons-react/icon-facebook-square-fill",
+    "symbol": "IconFacebookSquareFill"
+  },
+  {
+    "name": "CIconFile",
+    "path": "@cedar-design/icons-react/icon-file",
+    "symbol": "IconFile"
+  },
+  {
+    "name": "CIconFileAudio",
+    "path": "@cedar-design/icons-react/icon-file-audio",
+    "symbol": "IconFileAudio"
+  },
+  {
+    "name": "CIconFileDocument",
+    "path": "@cedar-design/icons-react/icon-file-document",
+    "symbol": "IconFileDocument"
+  },
+  {
+    "name": "CIconFileImage",
+    "path": "@cedar-design/icons-react/icon-file-image",
+    "symbol": "IconFileImage"
+  },
+  {
+    "name": "CIconFilePdf",
+    "path": "@cedar-design/icons-react/icon-file-pdf",
+    "symbol": "IconFilePdf"
+  },
+  {
+    "name": "CIconFileVideo",
+    "path": "@cedar-design/icons-react/icon-file-video",
+    "symbol": "IconFileVideo"
+  },
+  {
+    "name": "CIconFilter",
+    "path": "@cedar-design/icons-react/icon-filter",
+    "symbol": "IconFilter"
+  },
+  {
+    "name": "CIconFindReplace",
+    "path": "@cedar-design/icons-react/icon-find-replace",
+    "symbol": "IconFindReplace"
+  },
+  {
+    "name": "CIconFire",
+    "path": "@cedar-design/icons-react/icon-fire",
+    "symbol": "IconFire"
+  },
+  {
+    "name": "CIconFolder",
+    "path": "@cedar-design/icons-react/icon-folder",
+    "symbol": "IconFolder"
+  },
+  {
+    "name": "CIconFolderAdd",
+    "path": "@cedar-design/icons-react/icon-folder-add",
+    "symbol": "IconFolderAdd"
+  },
+  {
+    "name": "CIconFolderDelete",
+    "path": "@cedar-design/icons-react/icon-folder-delete",
+    "symbol": "IconFolderDelete"
+  },
+  {
+    "name": "CIconFontColor",
+    "path": "@cedar-design/icons-react/icon-font-color",
+    "symbol": "IconFontColor"
+  },
+  {
+    "name": "CIconFormatListCheckbox",
+    "path": "@cedar-design/icons-react/icon-format-list-checkbox",
+    "symbol": "IconFormatListCheckbox"
+  },
+  {
+    "name": "CIconFormula",
+    "path": "@cedar-design/icons-react/icon-formula",
+    "symbol": "IconFormula"
+  },
+  {
+    "name": "CIconForward",
+    "path": "@cedar-design/icons-react/icon-forward",
+    "symbol": "IconForward"
+  },
+  {
+    "name": "CIconFullscreen",
+    "path": "@cedar-design/icons-react/icon-fullscreen",
+    "symbol": "IconFullscreen"
+  },
+  {
+    "name": "CIconFullscreenExit",
+    "path": "@cedar-design/icons-react/icon-fullscreen-exit",
+    "symbol": "IconFullscreenExit"
+  },
+  {
+    "name": "CIconGift",
+    "path": "@cedar-design/icons-react/icon-gift",
+    "symbol": "IconGift"
+  },
+  {
+    "name": "CIconGithub",
+    "path": "@cedar-design/icons-react/icon-github",
+    "symbol": "IconGithub"
+  },
+  {
+    "name": "CIconGitlab",
+    "path": "@cedar-design/icons-react/icon-gitlab",
+    "symbol": "IconGitlab"
+  },
+  {
+    "name": "CIconGoogle",
+    "path": "@cedar-design/icons-react/icon-google",
+    "symbol": "IconGoogle"
+  },
+  {
+    "name": "CIconGoogleCircleFill",
+    "path": "@cedar-design/icons-react/icon-google-circle-fill",
+    "symbol": "IconGoogleCircleFill"
+  },
+  {
+    "name": "CIconH1",
+    "path": "@cedar-design/icons-react/icon-h1",
+    "symbol": "IconH1"
+  },
+  {
+    "name": "CIconH2",
+    "path": "@cedar-design/icons-react/icon-h2",
+    "symbol": "IconH2"
+  },
+  {
+    "name": "CIconH3",
+    "path": "@cedar-design/icons-react/icon-h3",
+    "symbol": "IconH3"
+  },
+  {
+    "name": "CIconH4",
+    "path": "@cedar-design/icons-react/icon-h4",
+    "symbol": "IconH4"
+  },
+  {
+    "name": "CIconH5",
+    "path": "@cedar-design/icons-react/icon-h5",
+    "symbol": "IconH5"
+  },
+  {
+    "name": "CIconH6",
+    "path": "@cedar-design/icons-react/icon-h6",
+    "symbol": "IconH6"
+  },
+  {
+    "name": "CIconH7",
+    "path": "@cedar-design/icons-react/icon-h7",
+    "symbol": "IconH7"
+  },
+  {
+    "name": "CIconHeart",
+    "path": "@cedar-design/icons-react/icon-heart",
+    "symbol": "IconHeart"
+  },
+  {
+    "name": "CIconHeartFill",
+    "path": "@cedar-design/icons-react/icon-heart-fill",
+    "symbol": "IconHeartFill"
+  },
+  {
+    "name": "CIconHeartHalfFull",
+    "path": "@cedar-design/icons-react/icon-heart-half-full",
+    "symbol": "IconHeartHalfFull"
+  },
+  {
+    "name": "CIconHighlight",
+    "path": "@cedar-design/icons-react/icon-highlight",
+    "symbol": "IconHighlight"
+  },
+  {
+    "name": "CIconHistory",
+    "path": "@cedar-design/icons-react/icon-history",
+    "symbol": "IconHistory"
+  },
+  {
+    "name": "CIconHome",
+    "path": "@cedar-design/icons-react/icon-home",
+    "symbol": "IconHome"
+  },
+  {
+    "name": "CIconHomeFill",
+    "path": "@cedar-design/icons-react/icon-home-fill",
+    "symbol": "IconHomeFill"
+  },
+  {
+    "name": "CIconIdCard",
+    "path": "@cedar-design/icons-react/icon-id-card",
+    "symbol": "IconIdCard"
+  },
+  {
+    "name": "CIconImage",
+    "path": "@cedar-design/icons-react/icon-image",
+    "symbol": "IconImage"
+  },
+  {
+    "name": "CIconImageClose",
+    "path": "@cedar-design/icons-react/icon-image-close",
+    "symbol": "IconImageClose"
+  },
+  {
+    "name": "CIconImageFill",
+    "path": "@cedar-design/icons-react/icon-image-fill",
+    "symbol": "IconImageFill"
+  },
+  {
+    "name": "CIconImport",
+    "path": "@cedar-design/icons-react/icon-import",
+    "symbol": "IconImport"
+  },
+  {
+    "name": "CIconInfo",
+    "path": "@cedar-design/icons-react/icon-info",
+    "symbol": "IconInfo"
+  },
+  {
+    "name": "CIconInfoCircle",
+    "path": "@cedar-design/icons-react/icon-info-circle",
+    "symbol": "IconInfoCircle"
+  },
+  {
+    "name": "CIconInfoCircleFill",
+    "path": "@cedar-design/icons-react/icon-info-circle-fill",
+    "symbol": "IconInfoCircleFill"
+  },
+  {
+    "name": "CIconInteraction",
+    "path": "@cedar-design/icons-react/icon-interaction",
+    "symbol": "IconInteraction"
+  },
+  {
+    "name": "CIconItalic",
+    "path": "@cedar-design/icons-react/icon-italic",
+    "symbol": "IconItalic"
+  },
+  {
+    "name": "CIconLanguage",
+    "path": "@cedar-design/icons-react/icon-language",
+    "symbol": "IconLanguage"
+  },
+  {
+    "name": "CIconLarkColor",
+    "path": "@cedar-design/icons-react/icon-lark-color",
+    "symbol": "IconLarkColor"
+  },
+  {
+    "name": "CIconLaunch",
+    "path": "@cedar-design/icons-react/icon-launch",
+    "symbol": "IconLaunch"
+  },
+  {
+    "name": "CIconLayers",
+    "path": "@cedar-design/icons-react/icon-layers",
+    "symbol": "IconLayers"
+  },
+  {
+    "name": "CIconLayout",
+    "path": "@cedar-design/icons-react/icon-layout",
+    "symbol": "IconLayout"
+  },
+  {
+    "name": "CIconLeft",
+    "path": "@cedar-design/icons-react/icon-left",
+    "symbol": "IconLeft"
+  },
+  {
+    "name": "CIconLeftCircle",
+    "path": "@cedar-design/icons-react/icon-left-circle",
+    "symbol": "IconLeftCircle"
+  },
+  {
+    "name": "CIconLineHeight",
+    "path": "@cedar-design/icons-react/icon-line-height",
+    "symbol": "IconLineHeight"
+  },
+  {
+    "name": "CIconLink",
+    "path": "@cedar-design/icons-react/icon-link",
+    "symbol": "IconLink"
+  },
+  {
+    "name": "CIconList",
+    "path": "@cedar-design/icons-react/icon-list",
+    "symbol": "IconList"
+  },
+  {
+    "name": "CIconLiveBroadcast",
+    "path": "@cedar-design/icons-react/icon-live-broadcast",
+    "symbol": "IconLiveBroadcast"
+  },
+  {
+    "name": "CIconLoading",
+    "path": "@cedar-design/icons-react/icon-loading",
+    "symbol": "IconLoading"
+  },
+  {
+    "name": "CIconLocation",
+    "path": "@cedar-design/icons-react/icon-location",
+    "symbol": "IconLocation"
+  },
+  {
+    "name": "CIconLocationFill",
+    "path": "@cedar-design/icons-react/icon-location-fill",
+    "symbol": "IconLocationFill"
+  },
+  {
+    "name": "CIconLocationRadius",
+    "path": "@cedar-design/icons-react/icon-location-radius",
+    "symbol": "IconLocationRadius"
+  },
+  {
+    "name": "CIconLocationRadiusFill",
+    "path": "@cedar-design/icons-react/icon-location-radius-fill",
+    "symbol": "IconLocationRadiusFill"
+  },
+  {
+    "name": "CIconLock",
+    "path": "@cedar-design/icons-react/icon-lock",
+    "symbol": "IconLock"
+  },
+  {
+    "name": "CIconLockFill",
+    "path": "@cedar-design/icons-react/icon-lock-fill",
+    "symbol": "IconLockFill"
+  },
+  {
+    "name": "CIconLoop",
+    "path": "@cedar-design/icons-react/icon-loop",
+    "symbol": "IconLoop"
+  },
+  {
+    "name": "CIconMan",
+    "path": "@cedar-design/icons-react/icon-man",
+    "symbol": "IconMan"
+  },
+  {
+    "name": "CIconMenu",
+    "path": "@cedar-design/icons-react/icon-menu",
+    "symbol": "IconMenu"
+  },
+  {
+    "name": "CIconMenuDown",
+    "path": "@cedar-design/icons-react/icon-menu-down",
+    "symbol": "IconMenuDown"
+  },
+  {
+    "name": "CIconMenuFold",
+    "path": "@cedar-design/icons-react/icon-menu-fold",
+    "symbol": "IconMenuFold"
+  },
+  {
+    "name": "CIconMenuLeft",
+    "path": "@cedar-design/icons-react/icon-menu-left",
+    "symbol": "IconMenuLeft"
+  },
+  {
+    "name": "CIconMenuOpen",
+    "path": "@cedar-design/icons-react/icon-menu-open",
+    "symbol": "IconMenuOpen"
+  },
+  {
+    "name": "CIconMenuRight",
+    "path": "@cedar-design/icons-react/icon-menu-right",
+    "symbol": "IconMenuRight"
+  },
+  {
+    "name": "CIconMenuUnfold",
+    "path": "@cedar-design/icons-react/icon-menu-unfold",
+    "symbol": "IconMenuUnfold"
+  },
+  {
+    "name": "CIconMenuUp",
+    "path": "@cedar-design/icons-react/icon-menu-up",
+    "symbol": "IconMenuUp"
+  },
+  {
+    "name": "CIconMessage",
+    "path": "@cedar-design/icons-react/icon-message",
+    "symbol": "IconMessage"
+  },
+  {
+    "name": "CIconMessageBanned",
+    "path": "@cedar-design/icons-react/icon-message-banned",
+    "symbol": "IconMessageBanned"
+  },
+  {
+    "name": "CIconMessageProcessing",
+    "path": "@cedar-design/icons-react/icon-message-processing",
+    "symbol": "IconMessageProcessing"
+  },
+  {
+    "name": "CIconMessageText",
+    "path": "@cedar-design/icons-react/icon-message-text",
+    "symbol": "IconMessageText"
+  },
+  {
+    "name": "CIconMindMapping",
+    "path": "@cedar-design/icons-react/icon-mind-mapping",
+    "symbol": "IconMindMapping"
+  },
+  {
+    "name": "CIconMinus",
+    "path": "@cedar-design/icons-react/icon-minus",
+    "symbol": "IconMinus"
+  },
+  {
+    "name": "CIconMinusBox",
+    "path": "@cedar-design/icons-react/icon-minus-box",
+    "symbol": "IconMinusBox"
+  },
+  {
+    "name": "CIconMinusBoxFill",
+    "path": "@cedar-design/icons-react/icon-minus-box-fill",
+    "symbol": "IconMinusBoxFill"
+  },
+  {
+    "name": "CIconMinusCircle",
+    "path": "@cedar-design/icons-react/icon-minus-circle",
+    "symbol": "IconMinusCircle"
+  },
+  {
+    "name": "CIconMinusCircleFill",
+    "path": "@cedar-design/icons-react/icon-minus-circle-fill",
+    "symbol": "IconMinusCircleFill"
+  },
+  {
+    "name": "CIconMobile",
+    "path": "@cedar-design/icons-react/icon-mobile",
+    "symbol": "IconMobile"
+  },
+  {
+    "name": "CIconMoon",
+    "path": "@cedar-design/icons-react/icon-moon",
+    "symbol": "IconMoon"
+  },
+  {
+    "name": "CIconMoonFill",
+    "path": "@cedar-design/icons-react/icon-moon-fill",
+    "symbol": "IconMoonFill"
+  },
+  {
+    "name": "CIconMore",
+    "path": "@cedar-design/icons-react/icon-more",
+    "symbol": "IconMore"
+  },
+  {
+    "name": "CIconMoreVertical",
+    "path": "@cedar-design/icons-react/icon-more-vertical",
+    "symbol": "IconMoreVertical"
+  },
+  {
+    "name": "CIconMosaic",
+    "path": "@cedar-design/icons-react/icon-mosaic",
+    "symbol": "IconMosaic"
+  },
+  {
+    "name": "CIconMusic",
+    "path": "@cedar-design/icons-react/icon-music",
+    "symbol": "IconMusic"
+  },
+  {
+    "name": "CIconMute",
+    "path": "@cedar-design/icons-react/icon-mute",
+    "symbol": "IconMute"
+  },
+  {
+    "name": "CIconMuteFill",
+    "path": "@cedar-design/icons-react/icon-mute-fill",
+    "symbol": "IconMuteFill"
+  },
+  {
+    "name": "CIconNav",
+    "path": "@cedar-design/icons-react/icon-nav",
+    "symbol": "IconNav"
+  },
+  {
+    "name": "CIconNotebook",
+    "path": "@cedar-design/icons-react/icon-notebook",
+    "symbol": "IconNotebook"
+  },
+  {
+    "name": "CIconNotification",
+    "path": "@cedar-design/icons-react/icon-notification",
+    "symbol": "IconNotification"
+  },
+  {
+    "name": "CIconNotificationClose",
+    "path": "@cedar-design/icons-react/icon-notification-close",
+    "symbol": "IconNotificationClose"
+  },
+  {
+    "name": "CIconObliqueLine",
+    "path": "@cedar-design/icons-react/icon-oblique-line",
+    "symbol": "IconObliqueLine"
+  },
+  {
+    "name": "CIconOrderedList",
+    "path": "@cedar-design/icons-react/icon-ordered-list",
+    "symbol": "IconOrderedList"
+  },
+  {
+    "name": "CIconOriginalSize",
+    "path": "@cedar-design/icons-react/icon-original-size",
+    "symbol": "IconOriginalSize"
+  },
+  {
+    "name": "CIconPalette",
+    "path": "@cedar-design/icons-react/icon-palette",
+    "symbol": "IconPalette"
+  },
+  {
+    "name": "CIconPaletteFill",
+    "path": "@cedar-design/icons-react/icon-palette-fill",
+    "symbol": "IconPaletteFill"
+  },
+  {
+    "name": "CIconPaste",
+    "path": "@cedar-design/icons-react/icon-paste",
+    "symbol": "IconPaste"
+  },
+  {
+    "name": "CIconPause",
+    "path": "@cedar-design/icons-react/icon-pause",
+    "symbol": "IconPause"
+  },
+  {
+    "name": "CIconPauseCircle",
+    "path": "@cedar-design/icons-react/icon-pause-circle",
+    "symbol": "IconPauseCircle"
+  },
+  {
+    "name": "CIconPauseCircleFill",
+    "path": "@cedar-design/icons-react/icon-pause-circle-fill",
+    "symbol": "IconPauseCircleFill"
+  },
+  {
+    "name": "CIconPen",
+    "path": "@cedar-design/icons-react/icon-pen",
+    "symbol": "IconPen"
+  },
+  {
+    "name": "CIconPenFill",
+    "path": "@cedar-design/icons-react/icon-pen-fill",
+    "symbol": "IconPenFill"
+  },
+  {
+    "name": "CIconPhone",
+    "path": "@cedar-design/icons-react/icon-phone",
+    "symbol": "IconPhone"
+  },
+  {
+    "name": "CIconPhoneFill",
+    "path": "@cedar-design/icons-react/icon-phone-fill",
+    "symbol": "IconPhoneFill"
+  },
+  {
+    "name": "CIconPin",
+    "path": "@cedar-design/icons-react/icon-pin",
+    "symbol": "IconPin"
+  },
+  {
+    "name": "CIconPinFill",
+    "path": "@cedar-design/icons-react/icon-pin-fill",
+    "symbol": "IconPinFill"
+  },
+  {
+    "name": "CIconPinOff",
+    "path": "@cedar-design/icons-react/icon-pin-off",
+    "symbol": "IconPinOff"
+  },
+  {
+    "name": "CIconPinOffFill",
+    "path": "@cedar-design/icons-react/icon-pin-off-fill",
+    "symbol": "IconPinOffFill"
+  },
+  {
+    "name": "CIconPlayArrow",
+    "path": "@cedar-design/icons-react/icon-play-arrow",
+    "symbol": "IconPlayArrow"
+  },
+  {
+    "name": "CIconPlayArrowFill",
+    "path": "@cedar-design/icons-react/icon-play-arrow-fill",
+    "symbol": "IconPlayArrowFill"
+  },
+  {
+    "name": "CIconPlayCircle",
+    "path": "@cedar-design/icons-react/icon-play-circle",
+    "symbol": "IconPlayCircle"
+  },
+  {
+    "name": "CIconPlayCircleFill",
+    "path": "@cedar-design/icons-react/icon-play-circle-fill",
+    "symbol": "IconPlayCircleFill"
+  },
+  {
+    "name": "CIconPlus",
+    "path": "@cedar-design/icons-react/icon-plus",
+    "symbol": "IconPlus"
+  },
+  {
+    "name": "CIconPlusCircle",
+    "path": "@cedar-design/icons-react/icon-plus-circle",
+    "symbol": "IconPlusCircle"
+  },
+  {
+    "name": "CIconPlusCircleFill",
+    "path": "@cedar-design/icons-react/icon-plus-circle-fill",
+    "symbol": "IconPlusCircleFill"
+  },
+  {
+    "name": "CIconPower",
+    "path": "@cedar-design/icons-react/icon-power",
+    "symbol": "IconPower"
+  },
+  {
+    "name": "CIconPoweroff",
+    "path": "@cedar-design/icons-react/icon-poweroff",
+    "symbol": "IconPoweroff"
+  },
+  {
+    "name": "CIconPrinter",
+    "path": "@cedar-design/icons-react/icon-printer",
+    "symbol": "IconPrinter"
+  },
+  {
+    "name": "CIconPublic",
+    "path": "@cedar-design/icons-react/icon-public",
+    "symbol": "IconPublic"
+  },
+  {
+    "name": "CIconPushpin",
+    "path": "@cedar-design/icons-react/icon-pushpin",
+    "symbol": "IconPushpin"
+  },
+  {
+    "name": "CIconQq",
+    "path": "@cedar-design/icons-react/icon-qq",
+    "symbol": "IconQq"
+  },
+  {
+    "name": "CIconQqCircleFill",
+    "path": "@cedar-design/icons-react/icon-qq-circle-fill",
+    "symbol": "IconQqCircleFill"
+  },
+  {
+    "name": "CIconQqZone",
+    "path": "@cedar-design/icons-react/icon-qq-zone",
+    "symbol": "IconQqZone"
+  },
+  {
+    "name": "CIconQrCode",
+    "path": "@cedar-design/icons-react/icon-qr-code",
+    "symbol": "IconQrCode"
+  },
+  {
+    "name": "CIconQrCodeScan",
+    "path": "@cedar-design/icons-react/icon-qr-code-scan",
+    "symbol": "IconQrCodeScan"
+  },
+  {
+    "name": "CIconQuestion",
+    "path": "@cedar-design/icons-react/icon-question",
+    "symbol": "IconQuestion"
+  },
+  {
+    "name": "CIconQuestionCircle",
+    "path": "@cedar-design/icons-react/icon-question-circle",
+    "symbol": "IconQuestionCircle"
+  },
+  {
+    "name": "CIconQuestionCircleFill",
+    "path": "@cedar-design/icons-react/icon-question-circle-fill",
+    "symbol": "IconQuestionCircleFill"
+  },
+  {
+    "name": "CIconQuote",
+    "path": "@cedar-design/icons-react/icon-quote",
+    "symbol": "IconQuote"
+  },
+  {
+    "name": "CIconRadioBlank",
+    "path": "@cedar-design/icons-react/icon-radio-blank",
+    "symbol": "IconRadioBlank"
+  },
+  {
+    "name": "CIconRadioMarked",
+    "path": "@cedar-design/icons-react/icon-radio-marked",
+    "symbol": "IconRadioMarked"
+  },
+  {
+    "name": "CIconRecord",
+    "path": "@cedar-design/icons-react/icon-record",
+    "symbol": "IconRecord"
+  },
+  {
+    "name": "CIconRecordStop",
+    "path": "@cedar-design/icons-react/icon-record-stop",
+    "symbol": "IconRecordStop"
+  },
+  {
+    "name": "CIconRedo",
+    "path": "@cedar-design/icons-react/icon-redo",
+    "symbol": "IconRedo"
+  },
+  {
+    "name": "CIconRefresh",
+    "path": "@cedar-design/icons-react/icon-refresh",
+    "symbol": "IconRefresh"
+  },
+  {
+    "name": "CIconRelation",
+    "path": "@cedar-design/icons-react/icon-relation",
+    "symbol": "IconRelation"
+  },
+  {
+    "name": "CIconReply",
+    "path": "@cedar-design/icons-react/icon-reply",
+    "symbol": "IconReply"
+  },
+  {
+    "name": "CIconRight",
+    "path": "@cedar-design/icons-react/icon-right",
+    "symbol": "IconRight"
+  },
+  {
+    "name": "CIconRightCircle",
+    "path": "@cedar-design/icons-react/icon-right-circle",
+    "symbol": "IconRightCircle"
+  },
+  {
+    "name": "CIconRobot",
+    "path": "@cedar-design/icons-react/icon-robot",
+    "symbol": "IconRobot"
+  },
+  {
+    "name": "CIconRobotAdd",
+    "path": "@cedar-design/icons-react/icon-robot-add",
+    "symbol": "IconRobotAdd"
+  },
+  {
+    "name": "CIconRotateLeft",
+    "path": "@cedar-design/icons-react/icon-rotate-left",
+    "symbol": "IconRotateLeft"
+  },
+  {
+    "name": "CIconRotateRight",
+    "path": "@cedar-design/icons-react/icon-rotate-right",
+    "symbol": "IconRotateRight"
+  },
+  {
+    "name": "CIconSafe",
+    "path": "@cedar-design/icons-react/icon-safe",
+    "symbol": "IconSafe"
+  },
+  {
+    "name": "CIconSave",
+    "path": "@cedar-design/icons-react/icon-save",
+    "symbol": "IconSave"
+  },
+  {
+    "name": "CIconScan",
+    "path": "@cedar-design/icons-react/icon-scan",
+    "symbol": "IconScan"
+  },
+  {
+    "name": "CIconSchedule",
+    "path": "@cedar-design/icons-react/icon-schedule",
+    "symbol": "IconSchedule"
+  },
+  {
+    "name": "CIconScissor",
+    "path": "@cedar-design/icons-react/icon-scissor",
+    "symbol": "IconScissor"
+  },
+  {
+    "name": "CIconSearch",
+    "path": "@cedar-design/icons-react/icon-search",
+    "symbol": "IconSearch"
+  },
+  {
+    "name": "CIconSelectAll",
+    "path": "@cedar-design/icons-react/icon-select-all",
+    "symbol": "IconSelectAll"
+  },
+  {
+    "name": "CIconSend",
+    "path": "@cedar-design/icons-react/icon-send",
+    "symbol": "IconSend"
+  },
+  {
+    "name": "CIconSettings",
+    "path": "@cedar-design/icons-react/icon-settings",
+    "symbol": "IconSettings"
+  },
+  {
+    "name": "CIconSettingsFill",
+    "path": "@cedar-design/icons-react/icon-settings-fill",
+    "symbol": "IconSettingsFill"
+  },
+  {
+    "name": "CIconShake",
+    "path": "@cedar-design/icons-react/icon-shake",
+    "symbol": "IconShake"
+  },
+  {
+    "name": "CIconShare",
+    "path": "@cedar-design/icons-react/icon-share",
+    "symbol": "IconShare"
+  },
+  {
+    "name": "CIconShareAlt",
+    "path": "@cedar-design/icons-react/icon-share-alt",
+    "symbol": "IconShareAlt"
+  },
+  {
+    "name": "CIconShareExternal",
+    "path": "@cedar-design/icons-react/icon-share-external",
+    "symbol": "IconShareExternal"
+  },
+  {
+    "name": "CIconShareFill",
+    "path": "@cedar-design/icons-react/icon-share-fill",
+    "symbol": "IconShareFill"
+  },
+  {
+    "name": "CIconShareInternal",
+    "path": "@cedar-design/icons-react/icon-share-internal",
+    "symbol": "IconShareInternal"
+  },
+  {
+    "name": "CIconShopping",
+    "path": "@cedar-design/icons-react/icon-shopping",
+    "symbol": "IconShopping"
+  },
+  {
+    "name": "CIconShoppingFill",
+    "path": "@cedar-design/icons-react/icon-shopping-fill",
+    "symbol": "IconShoppingFill"
+  },
+  {
+    "name": "CIconShrink",
+    "path": "@cedar-design/icons-react/icon-shrink",
+    "symbol": "IconShrink"
+  },
+  {
+    "name": "CIconSkin",
+    "path": "@cedar-design/icons-react/icon-skin",
+    "symbol": "IconSkin"
+  },
+  {
+    "name": "CIconSkipNext",
+    "path": "@cedar-design/icons-react/icon-skip-next",
+    "symbol": "IconSkipNext"
+  },
+  {
+    "name": "CIconSkipNextFill",
+    "path": "@cedar-design/icons-react/icon-skip-next-fill",
+    "symbol": "IconSkipNextFill"
+  },
+  {
+    "name": "CIconSkipPrevious",
+    "path": "@cedar-design/icons-react/icon-skip-previous",
+    "symbol": "IconSkipPrevious"
+  },
+  {
+    "name": "CIconSkipPreviousFill",
+    "path": "@cedar-design/icons-react/icon-skip-previous-fill",
+    "symbol": "IconSkipPreviousFill"
+  },
+  {
+    "name": "CIconSort",
+    "path": "@cedar-design/icons-react/icon-sort",
+    "symbol": "IconSort"
+  },
+  {
+    "name": "CIconSortAscending",
+    "path": "@cedar-design/icons-react/icon-sort-ascending",
+    "symbol": "IconSortAscending"
+  },
+  {
+    "name": "CIconSortDescending",
+    "path": "@cedar-design/icons-react/icon-sort-descending",
+    "symbol": "IconSortDescending"
+  },
+  {
+    "name": "CIconSound",
+    "path": "@cedar-design/icons-react/icon-sound",
+    "symbol": "IconSound"
+  },
+  {
+    "name": "CIconSoundFill",
+    "path": "@cedar-design/icons-react/icon-sound-fill",
+    "symbol": "IconSoundFill"
+  },
+  {
+    "name": "CIconStamp",
+    "path": "@cedar-design/icons-react/icon-stamp",
+    "symbol": "IconStamp"
+  },
+  {
+    "name": "CIconStar",
+    "path": "@cedar-design/icons-react/icon-star",
+    "symbol": "IconStar"
+  },
+  {
+    "name": "CIconStarFill",
+    "path": "@cedar-design/icons-react/icon-star-fill",
+    "symbol": "IconStarFill"
+  },
+  {
+    "name": "CIconStarHalfFull",
+    "path": "@cedar-design/icons-react/icon-star-half-full",
+    "symbol": "IconStarHalfFull"
+  },
+  {
+    "name": "CIconStop",
+    "path": "@cedar-design/icons-react/icon-stop",
+    "symbol": "IconStop"
+  },
+  {
+    "name": "CIconStorage",
+    "path": "@cedar-design/icons-react/icon-storage",
+    "symbol": "IconStorage"
+  },
+  {
+    "name": "CIconStrikethrough",
+    "path": "@cedar-design/icons-react/icon-strikethrough",
+    "symbol": "IconStrikethrough"
+  },
+  {
+    "name": "CIconSubscribe",
+    "path": "@cedar-design/icons-react/icon-subscribe",
+    "symbol": "IconSubscribe"
+  },
+  {
+    "name": "CIconSubscribeAdd",
+    "path": "@cedar-design/icons-react/icon-subscribe-add",
+    "symbol": "IconSubscribeAdd"
+  },
+  {
+    "name": "CIconSubscribed",
+    "path": "@cedar-design/icons-react/icon-subscribed",
+    "symbol": "IconSubscribed"
+  },
+  {
+    "name": "CIconSuccessSubmitted",
+    "path": "@cedar-design/icons-react/icon-success-submitted",
+    "symbol": "IconSuccessSubmitted"
+  },
+  {
+    "name": "CIconSun",
+    "path": "@cedar-design/icons-react/icon-sun",
+    "symbol": "IconSun"
+  },
+  {
+    "name": "CIconSunFill",
+    "path": "@cedar-design/icons-react/icon-sun-fill",
+    "symbol": "IconSunFill"
+  },
+  {
+    "name": "CIconSwap",
+    "path": "@cedar-design/icons-react/icon-swap",
+    "symbol": "IconSwap"
+  },
+  {
+    "name": "CIconSync",
+    "path": "@cedar-design/icons-react/icon-sync",
+    "symbol": "IconSync"
+  },
+  {
+    "name": "CIconTag",
+    "path": "@cedar-design/icons-react/icon-tag",
+    "symbol": "IconTag"
+  },
+  {
+    "name": "CIconTagFill",
+    "path": "@cedar-design/icons-react/icon-tag-fill",
+    "symbol": "IconTagFill"
+  },
+  {
+    "name": "CIconTags",
+    "path": "@cedar-design/icons-react/icon-tags",
+    "symbol": "IconTags"
+  },
+  {
+    "name": "CIconThumbDown",
+    "path": "@cedar-design/icons-react/icon-thumb-down",
+    "symbol": "IconThumbDown"
+  },
+  {
+    "name": "CIconThumbDownFill",
+    "path": "@cedar-design/icons-react/icon-thumb-down-fill",
+    "symbol": "IconThumbDownFill"
+  },
+  {
+    "name": "CIconThumbUp",
+    "path": "@cedar-design/icons-react/icon-thumb-up",
+    "symbol": "IconThumbUp"
+  },
+  {
+    "name": "CIconThumbUpFill",
+    "path": "@cedar-design/icons-react/icon-thumb-up-fill",
+    "symbol": "IconThumbUpFill"
+  },
+  {
+    "name": "CIconThunderbolt",
+    "path": "@cedar-design/icons-react/icon-thunderbolt",
+    "symbol": "IconThunderbolt"
+  },
+  {
+    "name": "CIconTiktokColor",
+    "path": "@cedar-design/icons-react/icon-tiktok-color",
+    "symbol": "IconTiktokColor"
+  },
+  {
+    "name": "CIconToBottom",
+    "path": "@cedar-design/icons-react/icon-to-bottom",
+    "symbol": "IconToBottom"
+  },
+  {
+    "name": "CIconToLeft",
+    "path": "@cedar-design/icons-react/icon-to-left",
+    "symbol": "IconToLeft"
+  },
+  {
+    "name": "CIconToRight",
+    "path": "@cedar-design/icons-react/icon-to-right",
+    "symbol": "IconToRight"
+  },
+  {
+    "name": "CIconToTop",
+    "path": "@cedar-design/icons-react/icon-to-top",
+    "symbol": "IconToTop"
+  },
+  {
+    "name": "CIconTool",
+    "path": "@cedar-design/icons-react/icon-tool",
+    "symbol": "IconTool"
+  },
+  {
+    "name": "CIconTranslate",
+    "path": "@cedar-design/icons-react/icon-translate",
+    "symbol": "IconTranslate"
+  },
+  {
+    "name": "CIconTrashCan",
+    "path": "@cedar-design/icons-react/icon-trash-can",
+    "symbol": "IconTrashCan"
+  },
+  {
+    "name": "CIconTrashCanFill",
+    "path": "@cedar-design/icons-react/icon-trash-can-fill",
+    "symbol": "IconTrashCanFill"
+  },
+  {
+    "name": "CIconTrophy",
+    "path": "@cedar-design/icons-react/icon-trophy",
+    "symbol": "IconTrophy"
+  },
+  {
+    "name": "CIconTwitter",
+    "path": "@cedar-design/icons-react/icon-twitter",
+    "symbol": "IconTwitter"
+  },
+  {
+    "name": "CIconTwitterCircleFill",
+    "path": "@cedar-design/icons-react/icon-twitter-circle-fill",
+    "symbol": "IconTwitterCircleFill"
+  },
+  {
+    "name": "CIconUnderline",
+    "path": "@cedar-design/icons-react/icon-underline",
+    "symbol": "IconUnderline"
+  },
+  {
+    "name": "CIconUndo",
+    "path": "@cedar-design/icons-react/icon-undo",
+    "symbol": "IconUndo"
+  },
+  {
+    "name": "CIconUnlock",
+    "path": "@cedar-design/icons-react/icon-unlock",
+    "symbol": "IconUnlock"
+  },
+  {
+    "name": "CIconUnorderedList",
+    "path": "@cedar-design/icons-react/icon-unordered-list",
+    "symbol": "IconUnorderedList"
+  },
+  {
+    "name": "CIconUp",
+    "path": "@cedar-design/icons-react/icon-up",
+    "symbol": "IconUp"
+  },
+  {
+    "name": "CIconUpCircle",
+    "path": "@cedar-design/icons-react/icon-up-circle",
+    "symbol": "IconUpCircle"
+  },
+  {
+    "name": "CIconUpload",
+    "path": "@cedar-design/icons-react/icon-upload",
+    "symbol": "IconUpload"
+  },
+  {
+    "name": "CIconUploadFill",
+    "path": "@cedar-design/icons-react/icon-upload-fill",
+    "symbol": "IconUploadFill"
+  },
+  {
+    "name": "CIconUser",
+    "path": "@cedar-design/icons-react/icon-user",
+    "symbol": "IconUser"
+  },
+  {
+    "name": "CIconUserAdd",
+    "path": "@cedar-design/icons-react/icon-user-add",
+    "symbol": "IconUserAdd"
+  },
+  {
+    "name": "CIconUserCircle",
+    "path": "@cedar-design/icons-react/icon-user-circle",
+    "symbol": "IconUserCircle"
+  },
+  {
+    "name": "CIconUserCircleFill",
+    "path": "@cedar-design/icons-react/icon-user-circle-fill",
+    "symbol": "IconUserCircleFill"
+  },
+  {
+    "name": "CIconUserGroup",
+    "path": "@cedar-design/icons-react/icon-user-group",
+    "symbol": "IconUserGroup"
+  },
+  {
+    "name": "CIconVideoCamera",
+    "path": "@cedar-design/icons-react/icon-video-camera",
+    "symbol": "IconVideoCamera"
+  },
+  {
+    "name": "CIconVoice",
+    "path": "@cedar-design/icons-react/icon-voice",
+    "symbol": "IconVoice"
+  },
+  {
+    "name": "CIconWarning",
+    "path": "@cedar-design/icons-react/icon-warning",
+    "symbol": "IconWarning"
+  },
+  {
+    "name": "CIconWeatherCloudy",
+    "path": "@cedar-design/icons-react/icon-weather-cloudy",
+    "symbol": "IconWeatherCloudy"
+  },
+  {
+    "name": "CIconWeatherLightning",
+    "path": "@cedar-design/icons-react/icon-weather-lightning",
+    "symbol": "IconWeatherLightning"
+  },
+  {
+    "name": "CIconWeatherNight",
+    "path": "@cedar-design/icons-react/icon-weather-night",
+    "symbol": "IconWeatherNight"
+  },
+  {
+    "name": "CIconWeatherPouring",
+    "path": "@cedar-design/icons-react/icon-weather-pouring",
+    "symbol": "IconWeatherPouring"
+  },
+  {
+    "name": "CIconWeatherRainy",
+    "path": "@cedar-design/icons-react/icon-weather-rainy",
+    "symbol": "IconWeatherRainy"
+  },
+  {
+    "name": "CIconWeatherSnowy",
+    "path": "@cedar-design/icons-react/icon-weather-snowy",
+    "symbol": "IconWeatherSnowy"
+  },
+  {
+    "name": "CIconWechat",
+    "path": "@cedar-design/icons-react/icon-wechat",
+    "symbol": "IconWechat"
+  },
+  {
+    "name": "CIconWechatPay",
+    "path": "@cedar-design/icons-react/icon-wechat-pay",
+    "symbol": "IconWechatPay"
+  },
+  {
+    "name": "CIconWeibo",
+    "path": "@cedar-design/icons-react/icon-weibo",
+    "symbol": "IconWeibo"
+  },
+  {
+    "name": "CIconWeiboCircleFill",
+    "path": "@cedar-design/icons-react/icon-weibo-circle-fill",
+    "symbol": "IconWeiboCircleFill"
+  },
+  {
+    "name": "CIconWhiteBalanceSunny",
+    "path": "@cedar-design/icons-react/icon-white-balance-sunny",
+    "symbol": "IconWhiteBalanceSunny"
+  },
+  {
+    "name": "CIconWifi",
+    "path": "@cedar-design/icons-react/icon-wifi",
+    "symbol": "IconWifi"
+  },
+  {
+    "name": "CIconWoman",
+    "path": "@cedar-design/icons-react/icon-woman",
+    "symbol": "IconWoman"
+  },
+  {
+    "name": "CIconXiguaColor",
+    "path": "@cedar-design/icons-react/icon-xigua-color",
+    "symbol": "IconXiguaColor"
+  },
+  {
+    "name": "CIconXml",
+    "path": "@cedar-design/icons-react/icon-xml",
+    "symbol": "IconXml"
+  },
+  {
+    "name": "CIconZoomIn",
+    "path": "@cedar-design/icons-react/icon-zoom-in",
+    "symbol": "IconZoomIn"
+  },
+  {
+    "name": "CIconZoomInFill",
+    "path": "@cedar-design/icons-react/icon-zoom-in-fill",
+    "symbol": "IconZoomInFill"
+  },
+  {
+    "name": "CIconZoomOut",
+    "path": "@cedar-design/icons-react/icon-zoom-out",
+    "symbol": "IconZoomOut"
+  },
+  {
+    "name": "CIconZoomOutFill",
+    "path": "@cedar-design/icons-react/icon-zoom-out-fill",
+    "symbol": "IconZoomOutFill"
+  },
+  {
+    "name": "CImage",
+    "path": "@cedar-design/ui-react/image",
+    "symbol": "_ImageComponent"
+  },
+  {
+    "name": "CImagePreview",
+    "path": "@cedar-design/ui-react/image",
+    "symbol": "_ImagePreviewComponent"
+  },
+  {
+    "name": "CImagePreviewAction",
+    "path": "@cedar-design/ui-react/image",
+    "symbol": "_ImagePreviewActionComponent"
+  },
+  {
+    "name": "CImagePreviewGroup",
+    "path": "@cedar-design/ui-react/image",
+    "symbol": "_ImagePreviewGroupComponent"
+  },
+  {
+    "name": "CInfiniteScroll",
+    "path": "@cedar-design/ui-react/infinite-scroll",
+    "symbol": "_InfiniteScrollComponent"
+  },
+  {
+    "name": "CInput",
+    "path": "@cedar-design/ui-react/input",
+    "symbol": "_InputComponent"
+  },
+  {
+    "name": "CInputGroup",
+    "path": "@cedar-design/ui-react/input",
+    "symbol": "_InputGroupComponent"
+  },
+  {
+    "name": "CInputGroupLabel",
+    "path": "@cedar-design/ui-react/input",
+    "symbol": "_InputGroupLabelComponent"
+  },
+  {
+    "name": "CInputNumber",
+    "path": "@cedar-design/ui-react/input-number",
+    "symbol": "_InputNumberComponent"
+  },
+  {
+    "name": "CInputPassword",
+    "path": "@cedar-design/ui-react/input",
+    "symbol": "_InputPasswordComponent"
+  },
+  {
+    "name": "CInputTag",
+    "path": "@cedar-design/ui-react/input-tag",
+    "symbol": "_InputTagComponent"
+  },
+  {
+    "name": "CLayout",
+    "path": "@cedar-design/ui-react/layout",
+    "symbol": "_LayoutComponent"
+  },
+  {
+    "name": "CLayoutContent",
+    "path": "@cedar-design/ui-react/layout",
+    "symbol": "_LayoutContentComponent"
+  },
+  {
+    "name": "CLayoutFooter",
+    "path": "@cedar-design/ui-react/layout",
+    "symbol": "_LayoutFooterComponent"
+  },
+  {
+    "name": "CLayoutHeader",
+    "path": "@cedar-design/ui-react/layout",
+    "symbol": "_LayoutHeaderComponent"
+  },
+  {
+    "name": "CLayoutSider",
+    "path": "@cedar-design/ui-react/layout",
+    "symbol": "_LayoutSiderComponent"
+  },
+  {
+    "name": "CLink",
+    "path": "@cedar-design/ui-react/link",
+    "symbol": "_LinkComponent"
+  },
+  {
+    "name": "CList",
+    "path": "@cedar-design/ui-react/list",
+    "symbol": "_ListComponent"
+  },
+  {
+    "name": "CListItem",
+    "path": "@cedar-design/ui-react/list",
+    "symbol": "_ListItemComponent"
+  },
+  {
+    "name": "CLoading",
+    "path": "@cedar-design/ui-react/loading",
+    "symbol": "_LoadingComponent"
+  },
+  {
+    "name": "CMap",
+    "path": "@cedar-design/ui-react/map",
+    "symbol": "_MapComponent"
+  },
+  {
+    "name": "CMapSelect",
+    "path": "@cedar-design/ui-react/map",
+    "symbol": "_MapSelectComponent"
+  },
+  {
+    "name": "CMention",
+    "path": "@cedar-design/ui-react/mention",
+    "symbol": "_MentionComponent"
+  },
+  {
+    "name": "CMenu",
+    "path": "@cedar-design/ui-react/menu",
+    "symbol": "_MenuComponent"
+  },
+  {
+    "name": "CMenuOption",
+    "path": "@cedar-design/ui-react/menu",
+    "symbol": "_MenuOptionComponent"
+  },
+  {
+    "name": "CMessage",
+    "path": "@cedar-design/ui-react/message",
+    "symbol": "_MessageComponent"
+  },
+  {
+    "name": "CNavMenu",
+    "path": "@cedar-design/ui-react/nav-menu",
+    "symbol": "_NavMenuComponent"
+  },
+  {
+    "name": "CNavMenuItem",
+    "path": "@cedar-design/ui-react/nav-menu",
+    "symbol": "_NavMenuItemComponent"
+  },
+  {
+    "name": "CNotification",
+    "path": "@cedar-design/ui-react/notification",
+    "symbol": "_NotificationComponent"
+  },
+  {
+    "name": "COptgroup",
+    "path": "@cedar-design/ui-react/select",
+    "symbol": "_OptgroupComponent"
+  },
+  {
+    "name": "COption",
+    "path": "@cedar-design/ui-react/select",
+    "symbol": "_OptionComponent"
+  },
+  {
+    "name": "COverflowList",
+    "path": "@cedar-design/ui-react/overflow-list",
+    "symbol": "_OverflowListComponent"
+  },
+  {
+    "name": "COverlay",
+    "path": "@cedar-design/ui-react/overlay",
+    "symbol": "_OverlayComponent"
+  },
+  {
+    "name": "CPageHeader",
+    "path": "@cedar-design/ui-react/page-header",
+    "symbol": "_PageHeaderComponent"
+  },
+  {
+    "name": "CPagination",
+    "path": "@cedar-design/ui-react/pagination",
+    "symbol": "_PaginationComponent"
+  },
+  {
+    "name": "CPaper",
+    "path": "@cedar-design/ui-react/paper",
+    "symbol": "_PaperComponent"
+  },
+  {
+    "name": "CPeopleSelect",
+    "path": "@cedar-design/ui-react/people-select",
+    "symbol": "_PeopleSelectComponent"
+  },
+  {
+    "name": "CPopconfirm",
+    "path": "@cedar-design/ui-react/popconfirm",
+    "symbol": "_PopconfirmComponent"
+  },
+  {
+    "name": "CPopover",
+    "path": "@cedar-design/ui-react/popover",
+    "symbol": "_PopoverComponent"
+  },
+  {
+    "name": "CProgress",
+    "path": "@cedar-design/ui-react/progress",
+    "symbol": "_ProgressComponent"
+  },
+  {
+    "name": "CProgressGroup",
+    "path": "@cedar-design/ui-react/progress-group",
+    "symbol": "_ProgressGroupComponent"
+  },
+  {
+    "name": "CRadio",
+    "path": "@cedar-design/ui-react/radio",
+    "symbol": "_RadioComponent"
+  },
+  {
+    "name": "CRadioGroup",
+    "path": "@cedar-design/ui-react/radio",
+    "symbol": "_RadioGroupComponent"
+  },
+  {
+    "name": "CRate",
+    "path": "@cedar-design/ui-react/rate",
+    "symbol": "_RateComponent"
+  },
+  {
+    "name": "CResizeBox",
+    "path": "@cedar-design/ui-react/resize-box",
+    "symbol": "_ResizeBoxComponent"
+  },
+  {
+    "name": "CResult",
+    "path": "@cedar-design/ui-react/result",
+    "symbol": "_ResultComponent"
+  },
+  {
+    "name": "CRipple",
+    "path": "@cedar-design/ui-react/ripple",
+    "symbol": "_RippleComponent"
+  },
+  {
+    "name": "CRow",
+    "path": "@cedar-design/ui-react/row",
+    "symbol": "_RowComponent"
+  },
+  {
+    "name": "CScheduler",
+    "path": "@cedar-design/ui-react/scheduler",
+    "symbol": "_SchedulerComponent"
+  },
+  {
+    "name": "CScrollbar",
+    "path": "@cedar-design/ui-react/scrollbar",
+    "symbol": "_ScrollbarComponent"
+  },
+  {
+    "name": "CSearch",
+    "path": "@cedar-design/ui-react/search",
+    "symbol": "_SearchComponent"
+  },
+  {
+    "name": "CSection",
+    "path": "@cedar-design/ui-react/section",
+    "symbol": "_SectionComponent"
+  },
+  {
+    "name": "CSegmented",
+    "path": "@cedar-design/ui-react/segmented",
+    "symbol": "_SegmentedComponent"
+  },
+  {
+    "name": "CSelect",
+    "path": "@cedar-design/ui-react/select",
+    "symbol": "_SelectComponent"
+  },
+  {
+    "name": "CSkeleton",
+    "path": "@cedar-design/ui-react/skeleton",
+    "symbol": "_SkeletonComponent"
+  },
+  {
+    "name": "CSkeletonLine",
+    "path": "@cedar-design/ui-react/skeleton",
+    "symbol": "_SkeletonLineComponent"
+  },
+  {
+    "name": "CSkeletonShape",
+    "path": "@cedar-design/ui-react/skeleton",
+    "symbol": "_SkeletonShapeComponent"
+  },
+  {
+    "name": "CSlider",
+    "path": "@cedar-design/ui-react/slider",
+    "symbol": "_SliderComponent"
+  },
+  {
+    "name": "CSpace",
+    "path": "@cedar-design/ui-react/space",
+    "symbol": "_SpaceComponent"
+  },
+  {
+    "name": "CSplit",
+    "path": "@cedar-design/ui-react/split",
+    "symbol": "_SplitComponent"
+  },
+  {
+    "name": "CSplitButton",
+    "path": "@cedar-design/ui-react/split-button",
+    "symbol": "_SplitButtonComponent"
+  },
+  {
+    "name": "CStatistic",
+    "path": "@cedar-design/ui-react/statistic",
+    "symbol": "_StatisticComponent"
+  },
+  {
+    "name": "CStep",
+    "path": "@cedar-design/ui-react/steps",
+    "symbol": "_StepComponent"
+  },
+  {
+    "name": "CSteps",
+    "path": "@cedar-design/ui-react/steps",
+    "symbol": "_StepsComponent"
+  },
+  {
+    "name": "CSwitch",
+    "path": "@cedar-design/ui-react/switch",
+    "symbol": "_SwitchComponent"
+  },
+  {
+    "name": "CTabItem",
+    "path": "@cedar-design/ui-react/tabs",
+    "symbol": "_TabItemComponent"
+  },
+  {
+    "name": "CTabNav",
+    "path": "@cedar-design/ui-react/tabs",
+    "symbol": "_TabNavComponent"
+  },
+  {
+    "name": "CTabPane",
+    "path": "@cedar-design/ui-react/tabs",
+    "symbol": "_TabPaneComponent"
+  },
+  {
+    "name": "CTable",
+    "path": "@cedar-design/ui-react/table",
+    "symbol": "_TableComponent"
+  },
+  {
+    "name": "CTableColumn",
+    "path": "@cedar-design/ui-react/table",
+    "symbol": "_TableColumnComponent"
+  },
+  {
+    "name": "CTableColumnManager",
+    "path": "@cedar-design/ui-react/table-column-manager",
+    "symbol": "_TableColumnManagerComponent"
+  },
+  {
+    "name": "CTableCore",
+    "path": "@cedar-design/ui-react/table/core",
+    "symbol": "_TableCoreComponent"
+  },
+  {
+    "name": "CTabs",
+    "path": "@cedar-design/ui-react/tabs",
+    "symbol": "_TabsComponent"
+  },
+  {
+    "name": "CTabsItems",
+    "path": "@cedar-design/ui-react/tabs",
+    "symbol": "_TabsItemsComponent"
+  },
+  {
+    "name": "CTabsNavs",
+    "path": "@cedar-design/ui-react/tabs",
+    "symbol": "_TabsNavsComponent"
+  },
+  {
+    "name": "CTag",
+    "path": "@cedar-design/ui-react/tag",
+    "symbol": "_TagComponent"
+  },
+  {
+    "name": "CTbody",
+    "path": "@cedar-design/ui-react/table",
+    "symbol": "_TbodyComponent"
+  },
+  {
+    "name": "CTd",
+    "path": "@cedar-design/ui-react/table",
+    "symbol": "_TdComponent"
+  },
+  {
+    "name": "CTextarea",
+    "path": "@cedar-design/ui-react/textarea",
+    "symbol": "_TextareaComponent"
+  },
+  {
+    "name": "CTh",
+    "path": "@cedar-design/ui-react/table",
+    "symbol": "_ThComponent"
+  },
+  {
+    "name": "CThead",
+    "path": "@cedar-design/ui-react/table",
+    "symbol": "_TheadComponent"
+  },
+  {
+    "name": "CThemeProvider",
+    "path": "@cedar-design/ui-react/theme-provider",
+    "symbol": "_ThemeProviderComponent"
+  },
+  {
+    "name": "CTime",
+    "path": "@cedar-design/ui-react/time",
+    "symbol": "_TimeComponent"
+  },
+  {
+    "name": "CTimePicker",
+    "path": "@cedar-design/ui-react/time",
+    "symbol": "_TimePickerComponent"
+  },
+  {
+    "name": "CTimeRange",
+    "path": "@cedar-design/ui-react/time-range",
+    "symbol": "_TimeRangeComponent"
+  },
+  {
+    "name": "CTimeRangePicker",
+    "path": "@cedar-design/ui-react/time-range",
+    "symbol": "_TimeRangePickerComponent"
+  },
+  {
+    "name": "CTimeline",
+    "path": "@cedar-design/ui-react/timeline",
+    "symbol": "_TimelineComponent"
+  },
+  {
+    "name": "CTimelineItem",
+    "path": "@cedar-design/ui-react/timeline",
+    "symbol": "_TimelineItemComponent"
+  },
+  {
+    "name": "CTooltip",
+    "path": "@cedar-design/ui-react/tooltip",
+    "symbol": "_TooltipComponent"
+  },
+  {
+    "name": "CTr",
+    "path": "@cedar-design/ui-react/table",
+    "symbol": "_TrComponent"
+  },
+  {
+    "name": "CTransfer",
+    "path": "@cedar-design/ui-react/transfer",
+    "symbol": "_TransferComponent"
+  },
+  {
+    "name": "CTree",
+    "path": "@cedar-design/ui-react/tree",
+    "symbol": "_TreeComponent"
+  },
+  {
+    "name": "CTreeSelect",
+    "path": "@cedar-design/ui-react/tree-select",
+    "symbol": "_TreeSelectComponent"
+  },
+  {
+    "name": "CTrigger",
+    "path": "@cedar-design/ui-react/trigger",
+    "symbol": "_TriggerComponent"
+  },
+  {
+    "name": "CTypography",
+    "path": "@cedar-design/ui-react/typography",
+    "symbol": "_TypographyComponent"
+  },
+  {
+    "name": "CTypographyParagraph",
+    "path": "@cedar-design/ui-react/typography",
+    "symbol": "_TypographyParagraphComponent"
+  },
+  {
+    "name": "CTypographyText",
+    "path": "@cedar-design/ui-react/typography",
+    "symbol": "_TypographyTextComponent"
+  },
+  {
+    "name": "CTypographyTitle",
+    "path": "@cedar-design/ui-react/typography",
+    "symbol": "_TypographyTitleComponent"
+  },
+  {
+    "name": "CUpload",
+    "path": "@cedar-design/ui-react/upload",
+    "symbol": "_UploadComponent"
+  },
+  {
+    "name": "CVerificationCode",
+    "path": "@cedar-design/ui-react/verification-code",
+    "symbol": "_VerificationCodeComponent"
+  },
+  {
+    "name": "CWatermark",
+    "path": "@cedar-design/ui-react/watermark",
+    "symbol": "_WatermarkComponent"
+  }
+]
