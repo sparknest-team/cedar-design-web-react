@@ -9,7 +9,7 @@ import { useOverlayPhase } from '../overlay/phase'
 import { NotificationSurface, type NotificationProps, type NotificationStatus, type NotificationContent } from './Notification'
 
 export type NotificationPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
-export interface NotificationConfig extends Omit<NotificationProps, 'ref' | 'onClose' | 'id' | 'type'> {
+export interface NotificationConfig extends Omit<NotificationProps, 'ref' | 'onClose' | 'id' | 'status'> {
   content: NotificationContent
   contextWrapper?: ComponentType<PropsWithChildren>
   position?: NotificationPosition
@@ -96,7 +96,7 @@ function NotificationList({ queue }: { queue: Queue }) {
     {[...queue.items.values()].map(item => <Row key={item.key} queue={queue} item={item} open={item.open} props={item.props}/>)}
   </ul>
 }
-function show(type: NotificationStatus, input: string | NotificationConfig): NotificationReturn {
+function show(status: NotificationStatus, input: string | NotificationConfig): NotificationReturn {
   if (typeof document === 'undefined' || !document.body) return { close() {} }
   const { position = 'top-right', id, onClose, contextWrapper, ...props } = typeof input === 'string' ? { content: input } : input
   let queue = queues.get(position)
@@ -110,10 +110,10 @@ function show(type: NotificationStatus, input: string | NotificationConfig): Not
   if (name == null) do { name = '__arco_notification_'+ ++sequence } while (queue.ids.has(name))
   let item = queue.ids.get(name)
   if (item) {
-    item.props = { ...item.props, ...props, type, resetOnUpdate: props.duration !== undefined }
+    item.props = { ...item.props, ...props, status, resetOnUpdate: props.duration !== undefined }
     if (typeof input !== 'string' && 'onClose' in input) item.callback = onClose
   } else {
-    item = { key: ++sequence, id: name, props: { ...props, type }, callback: onClose, open: true, mounted: false }
+    item = { key: ++sequence, id: name, props: { ...props, status }, callback: onClose, open: true, mounted: false }
     queue.ids.set(name,item)
     queue.items.set(item.key,item)
   }
@@ -125,7 +125,7 @@ export const Notification = {
   info: (config: string | NotificationConfig) => show('info',config),
   success: (config: string | NotificationConfig) => show('success',config),
   warning: (config: string | NotificationConfig) => show('warning',config),
-  error: (config: string | NotificationConfig) => show('error',config),
+  error: (config: string | NotificationConfig) => show('danger',config),
   remove(id: string) {
     const matching = [...queues.values()].flatMap(queue => {
       const item = queue.ids.get(id)

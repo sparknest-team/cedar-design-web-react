@@ -17,7 +17,7 @@ export default function Advanced() {
       </CSpace>
       <CDialog open={open} onOpenChange={setOpen} footer={mode !== "footer"} hideTitle={mode === "title"}
         aria-label={mode === "title" ? "没有可见标题的对话框" : undefined}
-        type={mode === "title" ? "warning" : mode === "unmount" ? undefined : "info"} unmountOnClose={mode === "unmount"}
+        status={mode === "title" ? "warning" : mode === "unmount" ? undefined : "info"} unmountOnClose={mode === "unmount"}
         title={mode === "footer" ? "只读" : mode === "body" ? "自定义正文" : "关闭后卸载"}
         messageAlign={mode === "body" ? "center" : undefined}
         bodyStyle={mode === "body" ? { padding: "16px 20px", background: "rgba(22, 93, 255, 0.08)", borderRadius: 8, fontWeight: 500 } : undefined}>

@@ -40,13 +40,10 @@
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 控件尺寸，同时应用于直输字段和延迟编辑入口。 |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | 直输字段外观变体。 |
 | `hint` | `boolean` | `false` | 直输字段是否启用浮动提示布局。 |
-| `line` | `boolean` | `true` | 直输字段是否展示底边线。 |
 | `error` | `boolean` | `false` | 直输字段是否显示错误态（未传时继承表单字段校验状态）。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `loading` | `boolean` | `false` | 显示加载反馈，同时保持编辑入口可打开。 |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | 加载状态指示器样式模式。 |
-| `textColor` | `string` | `-` | 自定义文本颜色。 |
-| `focusColor` | `string` | `-` | 聚焦状态自定义高亮色。 |
-| `blurColor` | `string` | `-` | 失焦状态自定义边框色。 |
 | `clearable` | `boolean` | `true` | 是否启用清空入口。 |
 | `emptyValue` | `TimeRangeModelValue \| (() => TimeRangeModelValue)` | `undefined` | 配置清空操作写入的值或工厂函数。直输模式下，若回调同步替换值、禁用字段或卸载组件，本次清空会被取消。 |
 | `emptyValues` | `readonly unknown[]` | `[null, undefined, '']` | 判定为空的传入值集合。 |

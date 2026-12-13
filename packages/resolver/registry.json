@@ -477,7 +477,6 @@
   ["CScrollbar",["@cedar-design/ui-react/scrollbar","_ScrollbarComponent","@cedar-design/ui-react/scrollbar/style"]],
   ["CSearch",["@cedar-design/ui-react/search","_SearchComponent","@cedar-design/ui-react/search/style"]],
   ["CSection",["@cedar-design/ui-react/section","_SectionComponent","@cedar-design/ui-react/section/style"]],
-  ["CSegmented",["@cedar-design/ui-react/segmented","_SegmentedComponent","@cedar-design/ui-react/segmented/style"]],
   ["CSelect",["@cedar-design/ui-react/select","_SelectComponent","@cedar-design/ui-react/select/style"]],
   ["CSkeleton",["@cedar-design/ui-react/skeleton","_SkeletonComponent","@cedar-design/ui-react/skeleton/style"]],
   ["CSkeletonLine",["@cedar-design/ui-react/skeleton","_SkeletonLineComponent","@cedar-design/ui-react/skeleton/style"]],

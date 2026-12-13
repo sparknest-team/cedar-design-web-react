@@ -3,7 +3,7 @@ import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { useContext, useMemo } from "react";
 import type { SyntheticEvent } from "react";
 import { FormFieldContext } from "./context";
-import type { ComponentSize } from "../_utils/constant";
+import type { ComponentSize, SemanticStatus } from "../_utils/constant";
 import type { FeedbackEntry, FeedbackStatus } from "./nested-feedback";
 import type { ValidateTrigger } from "./validate-trigger";
 
@@ -13,6 +13,7 @@ export type FormItemEventHandler = {
 
 export interface FormItemControlOptions {
   size?: ComponentSize;
+  status?: SemanticStatus;
   disabled?: boolean;
   readOnly?: boolean;
   error?: boolean;
@@ -44,7 +45,7 @@ export function useFormItem(options: FormItemControlOptions = {}) {
       onClear: () => notify("clear"),
     };
     return {
-      eventHandlers, disabled: !!state.disabled, readonly: !!state.readOnly, size: state.size,
+      eventHandlers, disabled: !!state.disabled, readonly: !!state.readOnly, size: state.size, status: state.status,
       error: !!state.invalid, feedback: state.feedbackStatus, hasOuterLabel: Boolean(state.hasOuterLabel ?? state.labelId),
       updateValidateState(field: string, value: {status: FeedbackStatus | ""; message: string}, owner = feedbackSource.id) {
         const sources = feedbackSource.entries.get(field) ?? new Map<symbol, FeedbackEntry>();
@@ -59,6 +60,7 @@ export function useFormItem(options: FormItemControlOptions = {}) {
   return {
     formItemCtx,
     mergedSize: options.size ?? state?.size,
+    mergedStatus: options.status ?? state?.status,
     mergedDisabled: options.disabled ?? state?.disabled ?? false,
     mergedReadonly: options.readOnly ?? state?.readOnly ?? false,
     mergedError: options.error ?? state?.invalid ?? false,

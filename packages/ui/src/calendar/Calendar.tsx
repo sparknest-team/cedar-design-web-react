@@ -75,7 +75,7 @@ const CalendarControl = forwardRef<CalendarInstance, CalendarProps>(function Cal
         {navigate(1)}
         <Button size="sm" disabled={!allowSelect} onClick={() => select(dayjs())}>{t("datePicker.today")}</Button>
       </div>
-      <div className="c-calendar-header-right"><RadioGroup value={mode} size="sm" variant="button"
+      <div className="c-calendar-header-right"><RadioGroup value={mode} size="sm" variant="enclosed"
         options={modes.map(item => ({value:item,label:t(`datePicker.view.${item}`)}))}
         onChange={next => {
           if (next !== "month" && next !== "year") return;

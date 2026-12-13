@@ -6,6 +6,10 @@
 
 ## Appearance and states
 
+### Appearance configuration comparison
+
+<demo src="__demos__/Appearance.en-US.tsx"></demo>
+
 ### Size
 
 <demo src="./__demos__/ColorSizes.en-US.tsx"></demo>

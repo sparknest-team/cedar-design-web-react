@@ -9,7 +9,7 @@ export default function StickyGuide() {
       <CSpace align="center">
         <span>Affix offset</span>
         <CRadioGroup
-          variant="button"
+          variant="enclosed"
           size="sm"
           aria-label="Affix offset"
           value={offset}

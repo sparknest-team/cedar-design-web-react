@@ -25,7 +25,7 @@ export default function ResponsiveDatePanels() {
         <CFormItem layout="vertical" size="sm" label="日期精度">
           <CRadioGroup
             aria-label="日期精度"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...types]}
             value={type}
@@ -35,7 +35,7 @@ export default function ResponsiveDatePanels() {
         <CFormItem layout="vertical" size="sm" label="独立面板快捷位置">
           <CRadioGroup
             aria-label="独立面板快捷位置"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...positions]}
             value={shortcutsPosition}

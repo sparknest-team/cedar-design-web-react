@@ -57,6 +57,7 @@
 | `showPreviewButton` | `boolean` | `true` | 可预览条目是否展示预览按钮。 |
 | `showDownloadButton` | `boolean` | `false` | 已具 `url` 的条目是否展示下载链接按钮。 |
 | `disabled` | `boolean` | `-` | 是否禁用上传与下载交互（默认继承表单 `disabled`）。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `readOnly` | `boolean` | `-` | 是否只读（禁止增删改上传，仍可预览与下载；默认继承表单 `readOnly`）。 |
 | `elevation` | `boolean \| number` | `false` | 卡片或触发区的阴影层级（`true` 或 `0`–`24`）。 |
 | `ripple` | `boolean` | `true` | 默认触发控件点击时是否启用水波纹反馈。 |

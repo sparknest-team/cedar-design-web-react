@@ -50,11 +50,12 @@
 | `showHeaderOnEmpty` | `boolean` | `false` | 无匹配节点显示空状态时是否保留渲染 `header`。 |
 | `showFooterOnEmpty` | `boolean` | `false` | 无匹配节点显示空状态时是否保留渲染 `footer`。 |
 | `placeholder` | `string` | `-` | 未选择时的占位提示文案。 |
-| `border` | `boolean` | `true` | 是否显示选择框边框（`false` 时切换为无边框 `standard` 变体）。 |
+| `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | 选择框表面变体；省略时继承 `InputGroup`，默认回退到 `'outline'`。 |
 | `maxTagCount` | `number` | `-` | 多选模式下最多展示的已选标签数量，超出部分折叠为 `+N` 标签。 |
 | `loading` | `boolean` | `false` | 是否处于加载状态（与远程根加载器状态合并）。 |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | 加载指示器展示模式。 |
 | `error` | `boolean` | `-` | 是否显示错误状态（默认继承表单校验状态）。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `disabled` | `boolean` | `-` | 是否禁用组件（默认继承表单 `disabled`）。 |
 | `readOnly` | `boolean` | `-` | 是否设为只读（默认继承表单 `readOnly`）。 |
 | `readPretty` | `boolean` | `-` | 是否启用阅读态呈现（默认继承表单 `readPretty`）。 |

@@ -1,27 +1,30 @@
-import { useState } from "react";
+import type { CSSProperties } from "react";
+
+const itemStyle: CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 8,
+};
 
 export default function IconMotion() {
-  const [angle, setAngle] = useState(90);
-  const [spin, setSpin] = useState(false);
-
   return (
-    <CSpace direction="column" align="flex-start" size={12}>
-      <CSpace wrap align="center" size={16}>
-        <span>旋转角度 {angle}°</span>
-        <CSlider
-          min={0}
-          max={360}
-          step={45}
-          value={angle}
-          ariaLabel="旋转角度"
-          style={{ width: 180 }}
-          onValueChange={next => { if (typeof next === "number") setAngle(next); }}
-        />
-        <CCheckbox checked={spin} onValueChange={next => setSpin(next === true)}>
-          持续旋转
-        </CCheckbox>
-      </CSpace>
-      <p style={{ margin: 0 }}><CIconArrowRight size={28} rotate={angle} spin={spin} title="方向标记" /></p>
+    <CSpace wrap align="center" size={32}>
+      <div style={itemStyle}>
+        <CIcon size={32} rotate={90}>
+          <CIconArrowRight />
+        </CIcon>
+        <span>rotate="90"</span>
+      </div>
+      <div style={itemStyle}>
+        <CIcon size={32} spin>
+          <CIconRefresh />
+        </CIcon>
+        <span>spin</span>
+      </div>
+      <div style={itemStyle}>
+        <CIconRefresh size={32} rotate={45} spin />
+        <span>独立 SVG：rotate + spin</span>
+      </div>
     </CSpace>
   );
 }

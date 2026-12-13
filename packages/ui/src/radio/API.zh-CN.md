@@ -11,7 +11,9 @@
 | `modelValue` | `RadioValue \| null` | `undefined` | 独立单选的受控模型值；当模型等于选项自身的 `value` 时显示为选中 |
 | `defaultValue` | `RadioValue \| null` | `null` | 独立单选的非受控初始模型值 |
 | `value` | `RadioValue` | `true` | 当前选项对应的值（`string \| number \| boolean`） |
-| `variant` | `'radio' \| 'button'` | `'radio'` | 选择普通单选或按钮外观 |
+| `variant` | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` | 选择普通单选、胶囊分段（capsule）、围合分段（enclosed）或紧贴线框按钮（outline）外观 |
+| `size` | `ComponentSize` | `undefined` | 分段控件尺寸（`xs`–`xl`）；未设置时继承分组或表单 |
+| `status` | `SemanticStatus` | `undefined` | 选中态语义色彩状态；未设置时继承分组 |
 | `disabled` | `boolean` | `undefined` | 是否禁用；禁用控件不可操作 |
 | `readOnly` | `boolean` | `undefined` | 是否只读；只读控件仍可聚焦并保持原选择 |
 | `error` | `boolean` | `undefined` | 是否呈现错误状态 |
@@ -74,8 +76,10 @@
 | `options` | `readonly ChoiceOptionInput[] \| ((query: string, context: { signal: AbortSignal }) => readonly ChoiceOptionInput[] \| Promise<readonly ChoiceOptionInput[]>)` | `-` | 选项列表，支持基础值、选项对象，或接收空查询 `""` 和 `{ signal }` 的同步/异步加载函数 |
 | `fieldNames` | `ChoiceFieldNames` | `-` | 映射选项对象中的 `value`、`label`、`disabled` 和 `readonly` 字段名 |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | 组内单选项排列方向 |
+| `block` | `boolean` | `false` | 是否撑满父容器宽度；分段外观水平排列时各选项等宽分布 |
 | `size` | `ComponentSize` | `'md'` | 分组尺寸（未指定时依次继承表单尺寸、全局配置尺寸或 `'md'`） |
-| `variant` | `'radio' \| 'button'` | `'radio'` | 组内单选项外观（普通单选或按钮外观） |
+| `status` | `SemanticStatus` | `undefined` | 组内选中项继承的语义色彩状态 |
+| `variant` | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` | 组内单选项外观（普通单选、胶囊分段、围合分段或紧贴线框按钮） |
 | `name` | `string` | `-` | 分组名称；提供时组内未单独覆盖 `name` 的原生输入共用该名称 |
 | `disabled` | `boolean` | `undefined` | 是否整组禁用 |
 | `readOnly` | `boolean` | `undefined` | 是否整组只读 |

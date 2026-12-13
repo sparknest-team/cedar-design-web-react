@@ -1,4 +1,6 @@
 "use client";
+import { IconCheckCircleFill } from "@cedar-design/icons-react/icon-check-circle-fill";
+import { IconCopy } from "@cedar-design/icons-react/icon-copy";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { useRef, useState, type ReactNode } from "react";
 import { useI18n } from "../locale";
@@ -80,8 +82,6 @@ export function CopyOperation({readText,copyDelay=3000,copyTooltipProps,renderCo
           operation.current.timer = undefined;
           setCopied(false);
         }, Number.isFinite(copyDelay) && copyDelay>=0 && copyDelay<=2147483647 ? copyDelay : 3000);
-      }}>{renderCopyIcon?.({copied}) ?? <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        {copied ? <path d="m4 12 5 5L20 6"/> : <><path d="M8 7V3h12v14h-3"/><rect x="3" y="7" width="13" height="14" rx="1"/></>}
-      </svg>}</button>
+      }}>{renderCopyIcon?.({copied}) ?? (copied ? <IconCheckCircleFill /> : <IconCopy />)}</button>
   </Tooltip>;
 }

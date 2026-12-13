@@ -16,14 +16,11 @@ Import `Textarea`, `TextareaProps`, `TextareaInstance`, `TextareaHandle`, `Texta
 | `disabled` | `boolean` | `false` | Disables the textarea. Setting `disabled` during IME composition clears uncommitted text and preserves the accepted value. |
 | `readOnly` | `boolean` | `false` | Makes the textarea read-only. Setting `readOnly` during IME composition clears uncommitted text and preserves the accepted value. |
 | `error` | `boolean` | `false` | Displays error styling (inherits form field validation state when omitted). |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `hint` | `boolean` | `false` | Enables floating hint layout. |
-| `line` | `boolean` | `true` | Shows the bottom indicator line. |
 | `loading` | `boolean` | `false` | Displays loading feedback. |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | Visual mode for loading feedback. |
 | `placeholder` | `string` | `-` | Placeholder text when empty. |
-| `textColor` | `string` | `-` | Custom input text color. |
-| `focusColor` | `string` | `-` | Custom accent color while focused. |
-| `blurColor` | `string` | `-` | Custom border or line color while unfocused. |
 | `ariaLabel` | `string` | `-` | Shorthand accessible label prop for the textarea. |
 | `aria-label` | `string` | `-` | Native accessible name attribute for the textarea. |
 | `aria-describedby` | `string` | `-` | Native accessible description IDs, merged automatically with form field descriptions and errors. |

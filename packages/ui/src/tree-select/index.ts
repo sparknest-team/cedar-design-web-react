@@ -4,7 +4,7 @@ export type { TreeSelectValue, TreeSelectLabelValue } from "./selection";
 export type { TreeSelectTreeOptions } from "./TreeSelectPanel";
 export type { TreeNodeStatus as TreeSelectNodeStatus } from "../tree/model";
 export type TreeSelectReadScope = Parameters<NonNullable<import("./TreeSelect").TreeSelectProps["renderRead"]>>[0];
-export { treeSelectProps } from "./props";
+export { treeSelectProps, treeSelectVariants, type TreeSelectVariant } from "./props";
 export type { TreeSelectTriggerOptions, TreeSelectTriggerScope } from "./DirectTreeSelect";
 
 export type TreeSelectEmits = Pick<import("./TreeSelect").TreeSelectProps,

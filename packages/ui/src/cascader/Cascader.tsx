@@ -31,7 +31,7 @@ export interface CascaderExpose {
   blur(): void;
   refresh(): Promise<void>;
 }
-export type CascaderAppearance = Pick<FieldDecoratorProps, "size" | "variant" | "hint" | "line" | "textColor" | "focusColor" | "blurColor" | "error" | "loadingMode"> & { textAlign?: "left" | "right" | "center" };
+export type CascaderAppearance = Pick<FieldDecoratorProps, "size" | "variant" | "status" | "hint" | "error" | "loadingMode"> & { textAlign?: "left" | "right" | "center" };
 export interface CascaderProps extends CascaderAppearance, CascaderFieldEvents, CascaderFieldRenderers, Omit<CascaderPanelStateProps, "value" | "defaultValue" | "onChange" | "onValueChange" | "options">, EditorOptions<FieldValue>, CascaderSearchProps {
   renderOption?: CascaderPanelProps["renderOption"];
   virtualListProps?: CascaderPanelProps["virtualListProps"];
@@ -267,8 +267,7 @@ const CascaderField = forwardRef<CascaderExpose, CascaderProps>(function Cascade
     onOpenChange={props.onOpenChange} popupContainer={props.popupContainer} triggerProps={props.triggerProps}
     autoFitPopupWidth={props.autoFitPopupWidth} unmountOnClose={props.unmountOnClose}
     disabled={group.disabled} readOnly={group.readOnly}
-    invalid={invalid} appearance={{size:group.size,variant:group.variant,hint:group.hint,line:props.line,textColor:props.textColor,
-      focusColor:props.focusColor,blurColor:props.blurColor,error:props.error ?? settings.invalid,loadingMode:props.loadingMode,textAlign:props.textAlign}}
+    invalid={invalid} appearance={{size:group.size,variant:group.variant,status:group.status,hint:group.hint,error:props.error ?? settings.invalid,loadingMode:props.loadingMode,textAlign:props.textAlign}}
     items={selectedItems} showTags={!!props.multiple && (props.showTags ?? true)} separator={props.separator}
     maxTagCount={props.maxTagCount} tagNowrap={props.tagNowrap}
     onRemove={key => publish(choicesFor(readValue()).filter(choice => tree.selectionKey(choice) !== key))}

@@ -7,7 +7,7 @@ export default function ShippingContact() {
   return (
     <CSpace direction="column" block align="stretch" size={16}>
       <CRadioGroup
-        variant="button"
+        variant="enclosed"
         size="sm"
         aria-label="尺寸"
         value={size}

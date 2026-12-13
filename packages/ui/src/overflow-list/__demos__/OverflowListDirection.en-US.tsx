@@ -11,7 +11,7 @@ export default function WorkflowDirection() {
       <CSpace wrap align="center" size={12}>
         <span>Collapse from</span>
         <CRadioGroup
-          variant="button"
+          variant="enclosed"
           size="sm"
           aria-label="Collapse from"
           value={from}

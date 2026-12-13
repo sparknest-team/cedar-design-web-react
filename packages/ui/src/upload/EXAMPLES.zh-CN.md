@@ -12,6 +12,12 @@
 
 <demo src="./__demos__/TriggerPosition.zh-CN.tsx"></demo>
 
+## 外观与状态
+
+### 外观配置对比
+
+<demo src="__demos__/Appearance.zh-CN.tsx"></demo>
+
 ## 选择与校验
 
 ### 拖拽上传

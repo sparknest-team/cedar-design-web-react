@@ -16,7 +16,7 @@ Import the default component from `@cedar-design/ui-react/cascader` and the styl
 | `filterable`, `inputValue`, `searchDelay` | Multiple selection enables search by default. Control the query with inputValue and observe edits with onInputValueChange. The default search delay is 500 milliseconds. |
 | `onValueChange`, `onChange` | Receive the full next value. Direct editing publishes selections immediately and closes the menu after a single selection. |
 | `editMode`, `needConfirm`, `beforeCommit` | Edit directly by default, or open an editor on click or double click. Multiple selection in the editor requires confirmation by default. A commit guard can reject a change. |
-| `size`, `variant`, `hint`, `line` | Configure the direct field’s size, variant, floating hint, and underline. It inherits input-group sizing and variant. The floating hint is opt-in. A visible Form.Item label takes precedence. |
+| `size`, `variant`, `hint` | Configure the direct field’s size, variant, and floating hint. It inherits input-group sizing and variant. The floating hint is opt-in. A visible Form.Item label takes precedence. |
 | `error`, `loadingMode`, `textAlign` | The field inherits form validation errors. Set the loading indicator, text alignment, or custom colors using textColor, focusColor, and blurColor. |
 
 ## Refs and exports

@@ -6,6 +6,10 @@
 
 ## Appearance and states
 
+### Appearance configuration comparison
+
+<demo src="__demos__/Appearance.en-US.tsx"></demo>
+
 ### Disabled
 
 <demo src="./__demos__/ColorPickerDisabled.en-US.tsx"></demo>

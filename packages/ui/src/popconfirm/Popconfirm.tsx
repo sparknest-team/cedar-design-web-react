@@ -17,10 +17,12 @@ type Guard<A extends Action> = (payload: {action: A}, done: BeforeHookDone, cont
 export type PopconfirmBeforeConfirm = Guard<"confirm">;
 export type PopconfirmBeforeCancel = Guard<"cancel">;
 export type PopconfirmInstance = PopupInstance;
+export const popconfirmStatuses = ["info", "success", "warning", "danger"] as const;
+export type PopconfirmStatus = (typeof popconfirmStatuses)[number];
 export interface PopconfirmProps extends AnchoredPopupProps {
   ref?: Ref<PopconfirmInstance>;
   content?: ReactNode;
-  type?: keyof typeof icons;
+  status?: PopconfirmStatus;
   icon?: ReactNode;
   confirmButtonText?: string;
   cancelText?: string;
@@ -35,7 +37,7 @@ export interface PopconfirmProps extends AnchoredPopupProps {
 }
 export const popconfirmProps = {
   content: String, placement: { type: String, default: "top", validator: (value: TriggerPlacement) => triggerPlacements.includes(value) }, open: { type: Boolean, default: undefined },
-  defaultOpen: Boolean, type: { type: String, default: "info", validator: (value: string) => Object.hasOwn(icons, value) }, confirmButtonText: String, cancelText: String,
+  defaultOpen: Boolean, status: { type: String, default: "info", validator: (value: string) => Object.hasOwn(icons, value) }, confirmButtonText: String, cancelText: String,
   confirmButtonLoading: Boolean, confirmButtonProps: Object, cancelButtonProps: Object, contentClass: [String, Array, Object],
   contentStyle: Object, arrowClass: [String, Array, Object], arrowStyle: Object, popupContainer: popupContainerProp,
   beforeConfirm: Function, beforeCancel: Function,
@@ -45,13 +47,13 @@ const icons = {
   info: statusIcons.info,
   success: statusIcons.success,
   warning: statusIcons.warning,
-  error: statusIcons.danger,
+  danger: statusIcons.danger,
 } as const;
-const PopconfirmControl = forwardRef<PopconfirmInstance, PopconfirmProps>(function Popconfirm({content, type = popconfirmProps.type.default, icon, confirmButtonText, cancelText, confirmButtonLoading,
+const PopconfirmControl = forwardRef<PopconfirmInstance, PopconfirmProps>(function Popconfirm({content, status = popconfirmProps.status.default, icon, confirmButtonText, cancelText, confirmButtonLoading,
   confirmButtonProps, cancelButtonProps, beforeConfirm, beforeCancel, onConfirm, onCancel, onGuardError,
   open, defaultOpen = false, onOpenChange, contentClass, contentStyle, arrowClass, ...props}, ref) {
   const prefix = (useConfig().prefixCls ?? "c") + "-popconfirm";
-  const statusIcon = Object.hasOwn(icons, type) ? icons[type] : undefined;
+  const statusIcon = Object.hasOwn(icons, status) ? icons[status] : undefined;
   const [local, setLocal] = useState(defaultOpen);
   const shown = open ?? local;
   const confirmDisabled = confirmButtonProps?.disabled, cancelDisabled = cancelButtonProps?.disabled;

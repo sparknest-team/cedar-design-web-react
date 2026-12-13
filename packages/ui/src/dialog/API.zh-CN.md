@@ -22,7 +22,7 @@
 | `dialogAnimationName` | `string` | - | 对话框面板过渡类名（全屏默认 `'zoom-in'`，常规默认 `'zoom-modal'`）；`onOpened` 与 `onClosed` 会在面板最长的生效过渡结束后触发。 |
 | `escToClose` | `boolean` | `true` | 按下 `Escape` 键是否请求关闭。 |
 | `closeOnRouteChange` | `boolean` | `false` | 路由变化时是否自动关闭对话框。 |
-| `type` | `'info' \| 'success' \| 'warning' \| 'error'` | - | 标题状态图标类型。 |
+| `status` | `'info' \| 'success' \| 'warning' \| 'danger'` | - | 标题语义状态与状态图标。 |
 | `simple` | `boolean` | `false` | 是否启用简洁紧凑呈现模式。 |
 | `width` | `number \| string` | - | 对话框面板宽度。 |
 | `top` | `number \| string` | - | 非垂直居中时距顶部的偏移距离。 |

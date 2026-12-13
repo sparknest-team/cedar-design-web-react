@@ -67,7 +67,7 @@ export default function AdaptiveColumns() {
   return (
     <div style={{ width: 640, maxWidth: "100%" }}>
       <CRadioGroup
-        variant="button"
+        variant="enclosed"
         aria-label="表格宽度"
         value={tableWidth}
         onValueChange={(v) => setTableWidth(String(v))}

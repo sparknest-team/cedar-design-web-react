@@ -4,6 +4,12 @@
 
 <demo src="__demos__/RadioDemo.en-US.tsx"></demo>
 
+## Appearance and states
+
+### Appearance configuration comparison
+
+<demo src="__demos__/Appearance.en-US.tsx"></demo>
+
 ## Groups and layout
 
 ### Option declaration comparison
@@ -14,7 +20,7 @@
 
 <demo src="__demos__/VerticalLayout.en-US.tsx"></demo>
 
-### Button group
+### Segment group
 
 <demo src="__demos__/ButtonGroup.en-US.tsx"></demo>
 
@@ -26,7 +32,7 @@
 
 <demo src="__demos__/GroupState.en-US.tsx"></demo>
 
-### Button sizes
+### Segment sizes
 
 <demo src="__demos__/ButtonSizes.en-US.tsx"></demo>
 

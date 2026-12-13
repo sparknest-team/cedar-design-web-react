@@ -65,12 +65,9 @@ In a searchable click editor, **Clear search** clears the query and returns focu
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | Visual field variant. |
 | `placeholder` | `string` | - | Placeholder text shown when no value is selected. |
 | `hint` | `boolean` | `false` | Enables floating hint presentation for the placeholder. |
-| `line` | `boolean` | `true` | Renders the field bottom indicator line. |
 | `error` | `boolean` | - | Applies validation error presentation (inherits from Form when omitted). |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `textAlign` | `'left' \| 'center' \| 'right'` | - | Text alignment within the field. |
-| `textColor` | `string` | - | Custom field text color. |
-| `focusColor` | `string` | - | Custom accent color when focused. |
-| `blurColor` | `string` | - | Custom border or line color when unfocused. |
 | `loading` | `boolean` | `false` | Displays loading feedback on the field and list. |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | Loading indicator presentation mode. |
 | `showHeaderOnEmpty` | `boolean` | `false` | Keeps `header` visible when the result list is empty. |

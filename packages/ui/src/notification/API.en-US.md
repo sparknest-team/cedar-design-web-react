@@ -22,7 +22,7 @@ Import the `Notification` service, `NotificationComponent`, and related types fr
 
 ### NotificationConfig Options
 
-`NotificationConfig` accepts all `NotificationComponent` props and render props except `ref` and `type` (with `content` required), plus the following queue options:
+`NotificationConfig` accepts all `NotificationComponent` props and render props except `ref` and `status` (with `content` required), plus the following queue options:
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -42,8 +42,8 @@ Import the `Notification` service, `NotificationComponent`, and related types fr
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `NotificationVariant` | `-` | Customizes the notification surface variant. |
-| `type` | `'default' \| 'info' \| 'success' \| 'warning' \| 'error'` | `'default'` | Semantic status type of the notification. |
+| `variant` | `NotificationVariant` | `'standard'` | Customizes the notification surface variant. |
+| `status` | `'default' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'default'` | Semantic status of the notification. |
 | `showIcon` | `boolean` | `true` | Whether to show the status icon. |
 | `closable` | `boolean` | `false` | Whether to display the close button. |
 | `duration` | `number` | `3000` | Auto-dismiss duration in milliseconds (`>= 0`). Use `0` for a persistent notification. Providing a `duration` when updating an ID through the service restarts the timer. |

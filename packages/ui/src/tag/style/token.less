@@ -3,26 +3,44 @@
 
 :root {
   --c-tag-fade-duration: var(--c-sys-motion-duration-fast);
-  // default(filled): palette-1 surface + readable system content; border transparent
-  --c-tag-status-primary-bg-color: rgb(var(--c-primary-1));
-  --c-tag-status-primary-text-color: var(--c-sys-color-content-brand);
-  --c-tag-status-secondary-bg-color: rgb(var(--c-gray-2));
-  --c-tag-status-secondary-text-color: var(--c-sys-color-content-secondary);
-  --c-tag-status-tertiary-bg-color: rgb(var(--c-gray-1));
-  --c-tag-status-tertiary-text-color: var(--c-sys-color-content-secondary);
-  --c-tag-status-info-bg-color: rgb(var(--c-blue-1));
-  --c-tag-status-info-text-color: var(--c-sys-color-content-info);
-  --c-tag-status-success-bg-color: rgb(var(--c-success-1));
-  --c-tag-status-success-text-color: var(--c-sys-color-content-success);
-  --c-tag-status-warning-bg-color: rgb(var(--c-warning-1));
-  --c-tag-status-warning-text-color: var(--c-sys-color-content-warning);
-  --c-tag-status-danger-bg-color: rgb(var(--c-danger-1));
-  --c-tag-status-danger-text-color: var(--c-sys-color-content-danger);
+  // variant=default (solid filled)
+  --c-tag-variant-default-default-bg-color: var(--c-color-black);
+  --c-tag-variant-default-default-text-color: var(--c-sys-color-content-on-dark);
+  --c-tag-status-primary-bg-color: var(--c-sys-color-action-primary);
+  --c-tag-status-primary-text-color: var(--c-sys-color-content-on-dark);
+  --c-tag-status-secondary-bg-color: rgb(var(--c-gray-7));
+  --c-tag-status-secondary-text-color: var(--c-sys-color-content-on-dark);
+  --c-tag-status-tertiary-bg-color: rgb(var(--c-gray-6));
+  --c-tag-status-tertiary-text-color: var(--c-sys-color-content-on-dark);
+  --c-tag-status-info-bg-color: var(--c-sys-color-status-info);
+  --c-tag-status-info-text-color: var(--c-sys-color-content-on-dark);
+  --c-tag-status-success-bg-color: var(--c-sys-color-status-success);
+  --c-tag-status-success-text-color: var(--c-sys-color-content-on-dark);
+  --c-tag-status-warning-bg-color: var(--c-sys-color-status-warning);
+  --c-tag-status-warning-text-color: var(--c-sys-color-content-on-dark);
+  --c-tag-status-danger-bg-color: var(--c-sys-color-status-danger);
+  --c-tag-status-danger-text-color: var(--c-sys-color-content-on-dark);
+
+  // variant=tonal (translucent tonal surface + readable system content)
+  --c-tag-variant-tonal-status-primary-bg-color: color-mix(in srgb, var(--c-sys-color-content-brand) 12%, transparent);
+  --c-tag-variant-tonal-status-primary-text-color: var(--c-sys-color-content-brand);
+  --c-tag-variant-tonal-status-secondary-bg-color: color-mix(in srgb, var(--c-sys-color-content-secondary) 7%, transparent);
+  --c-tag-variant-tonal-status-secondary-text-color: var(--c-sys-color-content-secondary);
+  --c-tag-variant-tonal-status-tertiary-bg-color: color-mix(in srgb, var(--c-sys-color-content-tertiary) 5%, transparent);
+  --c-tag-variant-tonal-status-tertiary-text-color: var(--c-sys-color-content-tertiary);
+  --c-tag-variant-tonal-status-info-bg-color: color-mix(in srgb, var(--c-sys-color-content-info) 12%, transparent);
+  --c-tag-variant-tonal-status-info-text-color: var(--c-sys-color-content-info);
+  --c-tag-variant-tonal-status-success-bg-color: color-mix(in srgb, var(--c-sys-color-content-success) 12%, transparent);
+  --c-tag-variant-tonal-status-success-text-color: var(--c-sys-color-content-success);
+  --c-tag-variant-tonal-status-warning-bg-color: color-mix(in srgb, var(--c-sys-color-content-warning) 12%, transparent);
+  --c-tag-variant-tonal-status-warning-text-color: var(--c-sys-color-content-warning);
+  --c-tag-variant-tonal-status-danger-bg-color: color-mix(in srgb, var(--c-sys-color-content-danger) 12%, transparent);
+  --c-tag-variant-tonal-status-danger-text-color: var(--c-sys-color-content-danger);
 
   // outline: 透明背景 + 同色文字与描边
   --c-tag-variant-outline-status-primary-color: var(--c-sys-color-content-brand);
   --c-tag-variant-outline-status-secondary-color: var(--c-sys-color-content-secondary);
-  --c-tag-variant-outline-status-tertiary-color: var(--c-sys-color-content-secondary);
+  --c-tag-variant-outline-status-tertiary-color: var(--c-sys-color-content-tertiary);
   --c-tag-variant-outline-status-info-color: var(--c-sys-color-content-info);
   --c-tag-variant-outline-status-success-color: var(--c-sys-color-content-success);
   --c-tag-variant-outline-status-warning-color: var(--c-sys-color-content-warning);
@@ -37,7 +55,6 @@
   --c-tag-icon-margin-right: var(~"--c-spacing-2");
   --c-tag-text-font-weight: var(~"--c-font-weight-500");
   --c-tag-border-radius: var(--c-sys-radius-sm);
-  --c-tag-round-radius: 100px;
   --c-tag-size-xs: var(~"--c-size-4");
   --c-tag-size-sm: var(~"--c-size-5");
   --c-tag-size-md: var(~"--c-size-6");
@@ -50,7 +67,7 @@
   --c-tag-size-xl-font-size: var(--c-sys-font-size-md);
   --c-tag-bg-not-checked-hover: var(--c-sys-color-state-hover);
   --c-tag-custom-text-color: var(--c-sys-color-content-on-dark);
-  --c-tag-default-bg: var(--c-sys-color-state-hover);
+  --c-tag-default-bg: color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent);
   --c-tag-default-bg-hover: var(~"--c-color-fill-3");
   --c-tag-default-icon-color: var(--c-sys-color-content-secondary);
   --c-tag-default-text-color: var(--c-sys-color-content-primary);
@@ -139,6 +156,19 @@
 }
 
 :root[cedar-theme="dark"] {
+  --c-tag-default-bg: color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent);
+  --c-tag-variant-default-default-bg-color: rgb(var(--c-gray-9));
+  --c-tag-variant-default-default-text-color: var(--c-sys-color-content-on-bright);
+  --c-tag-status-secondary-bg-color: rgb(var(--c-gray-4));
+  --c-tag-status-tertiary-bg-color: rgb(var(--c-gray-2));
+  --c-tag-status-tertiary-text-color: var(--c-sys-color-content-primary);
+  --c-tag-variant-tonal-status-primary-bg-color: color-mix(in srgb, var(--c-sys-color-content-brand) 18%, transparent);
+  --c-tag-variant-tonal-status-secondary-bg-color: color-mix(in srgb, var(--c-sys-color-content-on-dark) 8%, transparent);
+  --c-tag-variant-tonal-status-tertiary-bg-color: color-mix(in srgb, var(--c-sys-color-content-on-dark) 4%, transparent);
+  --c-tag-variant-tonal-status-info-bg-color: color-mix(in srgb, var(--c-sys-color-content-info) 18%, transparent);
+  --c-tag-variant-tonal-status-success-bg-color: color-mix(in srgb, var(--c-sys-color-content-success) 18%, transparent);
+  --c-tag-variant-tonal-status-warning-bg-color: color-mix(in srgb, var(--c-sys-color-content-warning) 18%, transparent);
+  --c-tag-variant-tonal-status-danger-bg-color: color-mix(in srgb, var(--c-sys-color-content-danger) 18%, transparent);
   @preset-colors: red, orangered, orange, gold, lime, green, cyan, blue, brand, purple, pinkpurple, magenta, gray;
   each(@preset-colors, {
     --c-tag-@{value}-bg: ~'rgba(var(--c-@{value}-6), 0.2)';

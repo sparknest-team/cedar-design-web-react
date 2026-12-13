@@ -8,7 +8,7 @@ export default function AlignDeliveryFields() {
       <CSpace wrap align="center" size={12}>
         <span>Label alignment</span>
         <CRadioGroup
-          variant="button"
+          variant="enclosed"
           size="sm"
           aria-label="Label alignment"
           value={align}

@@ -1,4 +1,6 @@
 "use client";
+import { IconQuestionCircle } from "@cedar-design/icons-react/icon-question-circle";
+import { useConfig } from "../config-provider/context";
 import { formProps, formItemProps } from "./props";
 import { observeValidation } from "./observe-validation";
 import { useNativeLabel } from "./use-native-label";
@@ -23,6 +25,7 @@ import { isEqual } from "lodash-es";
 import { hasValidateTrigger, type ValidateTrigger } from "./validate-trigger";
 export type { ValidateTrigger } from "./validate-trigger";
 import { FormLayoutContext, FormFieldContext, type FormFieldSettings, type FormLayout, type OpenEditor } from "./context";
+import type { SemanticStatus } from "../_utils/constant";
 
 import { useI18n } from "../locale";
 import { validateItem, type FormRule, type FormRules, type ValidatedError } from "./rules";
@@ -30,6 +33,12 @@ export type { FormRule, FormRules, ValidatedError, FieldRule } from "./rules";
 export type FormValidateErrors<E extends Pick<ValidatedError, "field" | "message"> = ValidatedError> = Record<string, E> | undefined;
 export type FormItemAsteriskPosition = "start" | "end";
 export type FormItemValidateStatus = "success" | "warning" | "error" | "validating";
+export function mapValidateStatusToSemanticStatus(validateStatus?: FormItemValidateStatus | ""): SemanticStatus | undefined {
+  if (validateStatus === "error") return "danger";
+  if (validateStatus === "warning") return "warning";
+  if (validateStatus === "success") return "success";
+  return undefined;
+}
 export type FormSubmitError = ValidatedError | FormEditingError;
 export type ValidateStatus = FormItemValidateStatus;
 type Callback = (errors: FormValidateErrors) => void;
@@ -121,12 +130,28 @@ export interface FormItemProps extends Omit<HTMLAttributes<HTMLDivElement>, "siz
   validateTrigger?: ValidateTrigger | readonly ValidateTrigger[];
   validateStatus?: FormItemValidateStatus;
 }
+const REQUIRED_SYMBOL_PATH =
+  "M583.338667 17.066667c18.773333 0 34.133333 15.36 34.133333 34.133333v349.013333l313.344-101.888a34.133333 34.133333 0 0 1 43.008 22.016l42.154667 129.706667a34.133333 34.133333 0 0 1-21.845334 43.178667l-315.733333 102.4 208.896 287.744a34.133333 34.133333 0 0 1-7.509333 47.786666l-110.421334 80.213334a34.133333 34.133333 0 0 1-47.786666-7.509334L505.685333 706.218667 288.426667 1005.226667a34.133333 34.133333 0 0 1-47.786667 7.509333l-110.421333-80.213333a34.133333 34.133333 0 0 1-7.509334-47.786667l214.186667-295.253333L29.013333 489.813333a34.133333 34.133333 0 0 1-22.016-43.008l42.154667-129.877333a34.133333 34.133333 0 0 1 43.008-22.016l320.512 104.106667L412.672 51.2c0-18.773333 15.36-34.133333 34.133333-34.133333h136.533334z";
+
+function renderRequiredSymbol(className: string) {
+  return (
+    <strong className={className} aria-hidden="true">
+      <svg fill="currentColor" viewBox="0 0 1024 1024" width="1em" height="1em">
+        <path d={REQUIRED_SYMBOL_PATH} />
+      </svg>
+    </strong>
+  );
+}
+
 const ItemRoot = forwardRef<HTMLDivElement, FormItemProps>(function FormItem({
   layout, disabled, readOnly, size, editMode, readPretty, emptyValues, emptyText, field, label, htmlFor, labelComponent = "label", feedback: showFeedback,
   labelAlign, contentAlign, labelColProps, wrapperColProps, labelColStyle, wrapperColStyle, labelColFlex,
   rowClass, rowProps, contentClass, contentFlex = true, hideAsterisk, asteriskPosition = "start",
   help: explicitHelp, rules, extra, noStyle, hideLabel, required, tooltip, showColon, validateStatus, validateTrigger = "change", children, className, ...attrs
 }, ref) {
+  const { prefixCls = "c" } = useConfig();
+  const itemBase = prefixCls + "-form-item";
+  const labelBase = itemBase + "-label";
   const parent = useContext(FormFieldContext);
   const form = useContext(ValidationContext);
   const wrapper = useRef<HTMLDivElement>(null);
@@ -146,7 +171,7 @@ const ItemRoot = forwardRef<HTMLDivElement, FormItemProps>(function FormItem({
   }
   const { i18nMessage } = useI18n();
   const validateMessages = i18nMessage.form?.validateMessages;
-  const requiredMark = required || (Array.isArray(source) ? source.some(rule => rule.required) : source?.required);
+  const requiredMark = Boolean(required || (Array.isArray(source) ? source.some(rule => rule?.required) : source?.required));
   const registerField = form?.register;
   const model = form?.model;
   const readModel = form?.readModel;
@@ -297,7 +322,8 @@ const ItemRoot = forwardRef<HTMLDivElement, FormItemProps>(function FormItem({
   const message = messages.map(entry => entry.message).join("；");
   const hasError = status === "error" && !!message;
   const visibleError = hasError && !isReadPretty;
-  const help = visibleError ? message : explicitHelp;
+  const hasExplicitHelp = explicitHelp !== undefined && explicitHelp !== null && explicitHelp !== false && explicitHelp !== "";
+  const help = visibleError ? message : hasExplicitHelp ? explicitHelp : undefined;
   const uid = useId();
   const [controls, setControls] = useState<string[]>([]);
   const register = useCallback((id: string) => {
@@ -332,9 +358,10 @@ const ItemRoot = forwardRef<HTMLDivElement, FormItemProps>(function FormItem({
   const single = multipleFields ? undefined : native.target ?? unique[0];
   const grouped = !!labelId && (multipleFields || labelComponent !== "label") && !htmlFor;
   const fieldLabelId = multipleFields && !htmlFor ? undefined : labelId;
+  const resolvedStatus = mapValidateStatusToSemanticStatus(status) ?? parent.status;
   const state = useMemo(() => ({
     disabled: disabled ?? parent.disabled, readOnly: readOnly ?? parent.readOnly,
-    size: size ?? parent.size, editMode: editMode ?? parent.editMode, readPretty: readPretty ?? parent.readPretty,
+    size: size ?? parent.size, status: resolvedStatus, editMode: editMode ?? parent.editMode, readPretty: readPretty ?? parent.readPretty,
     emptyValues: empties, registerEmptyValues, emptyText: emptyText ?? parent.emptyText, layout: resolvedLayout,
     hasOuterLabel: noStyle ? parent.hasOuterLabel : hasLabel,
     labelId: noStyle ? parent.labelId : fieldLabelId, labelTarget: noStyle ? parent.labelTarget : htmlFor, descriptionId: noStyle ? parent.descriptionId : descriptionId,
@@ -342,37 +369,38 @@ const ItemRoot = forwardRef<HTMLDivElement, FormItemProps>(function FormItem({
     feedbackStatus: showFeedback && status ? status : undefined,
     field, reportFeedback: nested.report, validationMessage: status === "error" ? message : undefined, validateDraft: hasDraftRule ? validateDraft : undefined, clearDraftError,
     registerOpenEditor: parent.registerOpenEditor, notify, invalid: status === "error" || (noStyle && parent.invalid), register: noStyle ? parent.register : register,
-  }), [parent, noStyle, disabled, readOnly, size, editMode, readPretty, empties, registerEmptyValues, emptyText, resolvedLayout, hasLabel, fieldLabelId, htmlFor, descriptionId, descriptionText, status, showFeedback, register, notify, field, nested.report, message, hasDraftRule, validateDraft, clearDraftError]);
+  }), [parent, noStyle, disabled, readOnly, size, resolvedStatus, editMode, readPretty, empties, registerEmptyValues, emptyText, resolvedLayout, hasLabel, fieldLabelId, htmlFor, descriptionId, descriptionText, status, showFeedback, register, notify, field, nested.report, message, hasDraftRule, validateDraft, clearDraftError]);
+  const showRequiredSymbol = !hideAsterisk && requiredMark && !state.readPretty;
   return <FormFieldContext.Provider value={state}>
-    {noStyle ? children : <Row gutter={0} wrap={!fixed} div={!horizontal || hideLabel} {...rowProps} {...attrs} ref={wrapper} data-field={field}
-      className={["c-form-item", "c-form-item-layout-" + resolvedLayout, form?.itemDivider && "c-form-item-divided", status && "c-form-item-status-" + status, status === "error" && "c-form-item-error", rowProps?.className, popupClassName(rowClass), className].filter(Boolean).join(" ")}>
+    {noStyle ? children : <Row gutter={0} wrap={!fixed} div={!horizontal || hideLabel} {...rowProps} {...attrs} ref={wrapper} data-field={field} data-form-item=""
+      className={[itemBase, itemBase + "-layout-" + resolvedLayout, form?.itemDivider && itemBase + "-divided", status && itemBase + "-status-" + status, status === "error" && itemBase + "-error", hasExplicitHelp && itemBase + "-has-help", rowProps?.className, popupClassName(rowClass), className].filter(Boolean).join(" ")}>
       {!hideLabel && <Col {...labelGrid} style={labelStyle}
         flex={fixed ? labelFlex ?? (form?.maxWidth ? form.maxWidth + "px" : "none") : labelGrid.flex}
-        className={["c-form-item-label-col", fixed && "c-form-item-label-col-flex", measure && "c-form-item-label-col-auto", labelGrid.className].filter(Boolean).join(" ")}>
+        className={[itemBase + "-label-col", fixed && itemBase + "-label-col-flex", measure && itemBase + "-label-col-auto", labelGrid.className].filter(Boolean).join(" ")}>
         {createElement(labelComponent, { onClick: focusExplicitSlider, ref: labelRef, id: labelId,
           htmlFor: state.readPretty ? undefined : htmlFor ?? (labelComponent === "label" ? single : undefined),
-          className: "c-form-item-label",
-        }, <>{!hideAsterisk && requiredMark && !state.readPretty && asteriskPosition === "start" && <span aria-hidden="true">*</span>}{label}
-        {!hideAsterisk && requiredMark && !state.readPretty && asteriskPosition === "end" && <span aria-hidden="true">*</span>}{showColon && ":"}</>)}
+          className: labelBase,
+        }, <>{showRequiredSymbol && asteriskPosition === "start" && renderRequiredSymbol(labelBase + "-required-symbol")}{label}
+        {showRequiredSymbol && asteriskPosition === "end" && renderRequiredSymbol(labelBase + "-required-symbol")}{showColon && ":"}</>)}
         {tooltip && <span style={{display:"contents"}} onClick={event => event.stopPropagation()}>
           <Tooltip content={tooltip} trigger={["hover","focus","click"]}>
-            <button ref={tooltipRef} type="button" className="c-form-item-label-tooltip" aria-label={tooltip}>
-              <svg aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor">
-                <circle cx="8" cy="8" r="6.5"/><path d="M6 6a2 2 0 1 1 3.1 1.7C8.4 8.1 8 8.5 8 9.5"/><circle cx="8" cy="11.5" r=".7" fill="currentColor" stroke="none"/>
-              </svg>
+            <button ref={tooltipRef} type="button" className={labelBase + "-tooltip"} aria-label={tooltip}>
+              <IconQuestionCircle />
             </button>
           </Tooltip>
         </span>}
       </Col>}
       <Col {...(hideLabel ? {} : wrapperGrid)} flex={hideLabel || fixed ? "auto" : wrapperGrid.flex}
         id={fieldId ?? wrapperGrid.id} ref={scrollTarget} style={{...(wrapperColStyle ?? form?.wrapperColStyle), ...wrapperGrid.style}}
-        className={["c-form-item-wrapper-col", wrapperGrid.className].filter(Boolean).join(" ")}>
-        <div ref={contentRef} style={contentStyle} className={["c-form-item-content", contentFlex && "c-form-item-content-flex", popupClassName(contentClass)].filter(Boolean).join(" ")} role={grouped ? "group" : undefined}
-        aria-labelledby={grouped ? labelId : undefined}>{children}</div>
+        className={[itemBase + "-wrapper-col", wrapperGrid.className].filter(Boolean).join(" ")}>
+        <div className={itemBase + "-content-wrapper"}>
+          <div ref={contentRef} style={contentStyle} className={[itemBase + "-content", contentFlex && itemBase + "-content-flex", popupClassName(contentClass)].filter(Boolean).join(" ")} role={grouped ? "group" : undefined}
+          aria-labelledby={grouped ? labelId : undefined}>{children}</div>
+        </div>
         {visibleError ? <div id={descriptionId} data-form-errors="">
-          {messages.map(entry => <div key={entry.field} role="alert" className="c-form-item-message">{entry.message}</div>)}
-        </div> : help != null && <div id={descriptionId} className="c-form-item-message c-form-item-message-help">{help}</div>}
-        {extra != null && <div className="c-form-item-extra">{extra}</div>}
+          {messages.map(entry => <div key={entry.field} role="alert" className={itemBase + "-message"}>{entry.message}</div>)}
+        </div> : help != null && <div id={descriptionId} className={itemBase + "-message " + itemBase + "-message-help"}>{help}</div>}
+        {extra != null && <div className={itemBase + "-extra"}>{extra}</div>}
       </Col>
     </Row>}
   </FormFieldContext.Provider>;
@@ -383,6 +411,9 @@ const FormRoot = forwardRef<FormInstance, FormProps>(function Form({
   labelAlign, contentAlign, labelColProps, wrapperColProps, labelColStyle, wrapperColStyle, labelColFlex,
   id, autoLabelWidth, itemDivider, className, children, model: providedModel, scrollToError, scrollToErrorOffsetY, onModelChange, rules, onReset, onSubmit, onSubmitSuccess, onSubmitFailed, ...attrs
 }, ref) {
+  const { prefixCls = "c", size: configuredSize } = useConfig();
+  const formBase = prefixCls + "-form";
+  const resolvedSize = size ?? configuredSize ?? "md";
   const { i18nMessage } = useI18n();
   const editingMessage = i18nMessage.form?.editing ?? "请先完成当前字段编辑";
   const [defaultModel] = useState(formProps.model.default);
@@ -533,7 +564,7 @@ const FormRoot = forwardRef<FormInstance, FormProps>(function Form({
   const state = useMemo(() => ({ layout, disabled, readOnly, size, editMode, readPretty, emptyValues, emptyText, registerOpenEditor }),
     [layout, disabled, readOnly, size, editMode, readPretty, emptyValues, emptyText, registerOpenEditor]);
   return <FormLayoutContext.Provider value={layout}><ValidationContext.Provider value={validation}><FormFieldContext.Provider value={state}><form {...attrs} id={id} ref={element}
-    className={["c-form", "c-form-layout-" + layout, autoLabelWidth && "c-form-auto-label-width", "c-form-size-" + (size ?? "md"), className].filter(Boolean).join(" ")}
+    className={[formBase, formBase + "-layout-" + layout, autoLabelWidth && formBase + "-auto-label-width", formBase + "-size-" + resolvedSize, className].filter(Boolean).join(" ")}
     onReset={event => {
       // A separate form rendered through a React portal can bubble here.
       if (event.target !== event.currentTarget) return;

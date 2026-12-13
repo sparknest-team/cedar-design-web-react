@@ -47,7 +47,7 @@ export default function FormFieldSpecialized() {
         <CRadioGroup
           aria-label="Field presentation"
           options={presentations}
-          variant="button"
+          variant="enclosed"
           size="sm"
           value={editMode}
           editMode="direct"

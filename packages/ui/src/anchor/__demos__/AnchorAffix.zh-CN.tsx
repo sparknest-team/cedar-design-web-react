@@ -9,7 +9,7 @@ export default function StickyGuide() {
       <CSpace align="center">
         <span>固钉距离</span>
         <CRadioGroup
-          variant="button"
+          variant="enclosed"
           size="sm"
           aria-label="固钉距离"
           value={offset}

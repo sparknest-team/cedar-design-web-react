@@ -10,6 +10,7 @@
   overflow: hidden;
 
   &-view {
+    position: relative;
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
@@ -20,6 +21,10 @@
     overflow: hidden;
     border: var(~'--c-transfer-border-width') solid var(~'--c-transfer-border-color');
     border-radius: var(~'--c-transfer-border-radius');
+
+    &:focus-within {
+      z-index: 1;
+    }
 
     &-source {
       border-start-end-radius: 0;
@@ -390,7 +395,6 @@
 
   &-simple {
     .c-transfer-view-source {
-      border-inline-end: none;
       border-start-end-radius: 0;
       border-end-end-radius: 0;
     }

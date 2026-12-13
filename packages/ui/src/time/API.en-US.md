@@ -37,13 +37,10 @@ Supplying the `value` prop on the field opts into controlled mode, even when its
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Control size applied to both the direct field and the delayed editor trigger. |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | Visual variant for the direct field. |
 | `hint` | `boolean` | `false` | Enables floating hint layout on the direct field. |
-| `line` | `boolean` | `true` | Displays the bottom line on the direct field. |
 | `error` | `boolean` | `false` | Displays error state on the direct field (inherits form validation state when omitted). |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `loading` | `boolean` | `false` | Shows loading feedback while keeping the editor trigger available. |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | Visual mode for loading feedback. |
-| `textColor` | `string` | `-` | Custom text color. |
-| `focusColor` | `string` | `-` | Custom accent color while focused. |
-| `blurColor` | `string` | `-` | Custom border color while unfocused. |
 | `clearable` | `boolean` | `true` | Enables the clear control. |
 | `emptyValue` | `TimeModelValue \| (() => TimeModelValue)` | `undefined` | Value or factory written on clear. In direct editing, a callback that synchronously replaces the value, disables the field, or removes it cancels that clear. |
 | `emptyValues` | `readonly unknown[]` | `[null, undefined, '']` | Incoming values treated as empty. |

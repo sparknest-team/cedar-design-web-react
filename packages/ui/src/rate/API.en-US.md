@@ -16,6 +16,7 @@ Consecutive interactions use the latest local score in uncontrolled mode and the
 | `clearable` | `boolean` | `false` | Enables repeat-click clearing in direct mode and exposes the clear action in the deferred popup editor |
 | `emptyValue` | `(number \| null) \| (() => number \| null)` | `undefined` | Cleared value (`0` when omitted in direct repeat-click clearing; falls back to `defaultValue` when omitted in popup clear) |
 | `disabled` | `boolean` | `undefined` | Disables rating interaction |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `readOnly` | `boolean` | `undefined` | Makes the rating control read-only |
 | `icon` | `string \| ComponentType` | `-` | Full active icon (registered icon name, built-in symbol key, or component) |
 | `emptyIcon` | `string \| ComponentType` | `-` | Empty state icon (registered icon name, built-in symbol key, or component) |

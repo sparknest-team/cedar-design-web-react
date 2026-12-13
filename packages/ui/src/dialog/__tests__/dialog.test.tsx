@@ -413,11 +413,12 @@ it("starts a drag only when the native pointer reaches the dialog header", () =>
 
 it("uses the configured prefix throughout the portalled dialog and fullscreen wrapper", () => {
   const dialog = (fullscreen: boolean) => <ConfigProvider prefixCls="warehouse">
-    <Dialog open fullscreen={fullscreen} draggable topDivider bottomDivider title="Review" type="info" message="Ready"/>
+    <Dialog open fullscreen={fullscreen} draggable topDivider bottomDivider title="Review" status="info" message="Ready"/>
   </ConfigProvider>;
   const view = render(dialog(false));
   const panel = screen.getByRole("dialog", { name: "Review" });
   expect(panel.className).toContain("warehouse-dialog-draggable");
+  expect(panel.className).toContain("warehouse-dialog--status-info");
   expect(panel.parentElement?.classList.contains("warehouse-dialog-wrapper-align-center")).toBe(true);
   expect(panel.closest(".warehouse-dialog-container")?.querySelector(".warehouse-dialog-overlay")).toBeTruthy();
   expect(panel.querySelector(".warehouse-dialog-header--divider .warehouse-dialog-title-icon")).toBeTruthy();

@@ -9,6 +9,7 @@ import {useConfig} from "../config-provider/context";
 import { IconDragDotVertical } from "@cedar-design/icons-react/icon-drag-dot-vertical";
 import { IconInfoCircle } from "@cedar-design/icons-react/icon-info-circle";
 import { IconClose } from "@cedar-design/icons-react/icon-close";
+import { IconDelete } from "@cedar-design/icons-react/icon-delete";
 import { Tooltip } from "../tooltip";
 import {Empty} from "../empty";
 import {Dialog} from "../dialog";
@@ -145,7 +146,7 @@ export function DirectTransfer(props:Omit<TransferControlProps,"defaultValue"|"d
           <span className={left?base+"-view-header-count":base+"-view-header-selected-count"}>{selectedCount} / {left?raw.length:options.length}</span>
           {!left && <button type="button" className={clearText==="" ? base+"-view-header-clear-btn" : base+"-view-header-clear-text"}
             aria-label={clearText==="" ? t("transfer.clear") : undefined} disabled={blocked || !raw.length} onClick={clear}>
-            {clearText==="" ? <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg> : clearText ?? t("transfer.clear")}</button>}
+            {clearText==="" ? <IconDelete /> : clearText ?? t("transfer.clear")}</button>}
         </>}
       </div>
       {(showSearch || (left?sourceFilterable:targetFilterable)) && <div className={base+"-view-search"}><input {...searchProps}

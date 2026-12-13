@@ -102,7 +102,7 @@ export default function FormPresentationState() {
           value={scenario}
           aria-label="异步保存场景"
           options={scenarios}
-          variant="button"
+          variant="enclosed"
           size="sm"
           onValueChange={value => {
             if (typeof value === "string") {

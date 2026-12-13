@@ -32,7 +32,7 @@ export default function FormFieldDate() {
       <section aria-label="日期字段">
         <CForm.Item layout="vertical" label="字段展示方式">
           <CRadioGroup aria-label="字段展示方式" options={presentations}
-            variant="button" size="sm" value={editMode} editMode="direct"
+            variant="enclosed" size="sm" value={editMode} editMode="direct"
             onValueChange={mode => {
               if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
             }}/>

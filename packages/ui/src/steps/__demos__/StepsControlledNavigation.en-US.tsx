@@ -10,7 +10,7 @@ export default function StepsControlledNavigation() {
     <div>
       <CRadioGroup
         aria-label="Current step status"
-        variant="button"
+        variant="enclosed"
         style={{ marginBottom: 16 }}
         value={status}
         options={statuses}

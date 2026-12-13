@@ -22,7 +22,7 @@ When focus wraps from a modal edge into a named native radio group, it lands on 
 | `dialogAnimationName` | `string` | - | Transition class prefix for the panel (`'zoom-in'` when fullscreen, `'zoom-modal'` otherwise). `onOpened` and `onClosed` wait for the longest effective panel transition. |
 | `escToClose` | `boolean` | `true` | Requests closure when `Escape` is pressed. |
 | `closeOnRouteChange` | `boolean` | `false` | Closes the dialog automatically upon route navigation. |
-| `type` | `'info' \| 'success' \| 'warning' \| 'error'` | - | Displays a semantic status icon beside the title. |
+| `status` | `'info' \| 'success' \| 'warning' \| 'danger'` | - | Displays a semantic status icon beside the title. |
 | `simple` | `boolean` | `false` | Enables compact simple presentation. |
 | `width` | `number \| string` | - | Dialog surface width. |
 | `top` | `number \| string` | - | Top offset when `alignCenter` is `false`. |
