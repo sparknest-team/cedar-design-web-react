@@ -18,7 +18,7 @@ export default function StepsAppearance() {
         <CFormItem layout="vertical" size="sm" label="status">
           <CRadioGroup
             aria-label="status"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...statuses]}
             value={status}
@@ -28,7 +28,7 @@ export default function StepsAppearance() {
         <CFormItem layout="vertical" size="sm" label="size">
           <CRadioGroup
             aria-label="size"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...sizes]}
             value={size}

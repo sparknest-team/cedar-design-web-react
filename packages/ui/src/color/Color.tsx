@@ -1,9 +1,10 @@
 "use client";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
-import { forwardRef, useState } from "react";
+import { forwardRef, useContext, useState } from "react";
 import { ColorPicker, type ColorPickerInstance } from "../color-picker";
 import { ChoicePresentation, splitPresentation } from "../checkbox/ChoicePresentation";
 import { FormFieldContext, useFieldEmptyValues, useFormField } from "../form/context";
+import { InputGroupContext } from "../input/context";
 import { colorProps, type ColorProps, type ColorValue } from "./props";
 
 const ColorControl = forwardRef<ColorPickerInstance, ColorProps>(function Color(props, ref) {
@@ -19,8 +20,13 @@ const ColorControl = forwardRef<ColorPickerInstance, ColorProps>(function Color(
     onValueChange?.(next);
     onChange?.(next);
   }
-  const blocked = Boolean((attrs.disabled ?? settings.disabled) || (readOnly ?? settings.readOnly));
-  const picker = { ...colorPickerProps, ...attrs, disabled: blocked, onValueChange: undefined };
+  const group = useContext(InputGroupContext);
+  const blocked = Boolean((attrs.disabled ?? group?.disabled ?? settings.disabled) || (readOnly ?? group?.readOnly ?? settings.readOnly));
+  const resolvedSize = attrs.size ?? colorPickerProps?.size ?? group?.size ?? settings.size;
+  const resolvedVariant = attrs.variant ?? colorPickerProps?.variant ?? group?.variant ?? "outline";
+  const resolvedStatus = attrs.status ?? colorPickerProps?.status ?? group?.status ?? settings.status;
+  const resolvedError = attrs.error ?? colorPickerProps?.error ?? settings.invalid;
+  const picker = { ...colorPickerProps, ...attrs, size: resolvedSize, variant: resolvedVariant, status: resolvedStatus, error: resolvedError, disabled: blocked, onValueChange: undefined };
   if (!(presentation.readPretty ?? settings.readPretty) && (presentation.editMode ?? settings.editMode ?? "direct") === "direct") {
     const trigger = picker.triggerProps;
     return <FormFieldContext.Provider value={{ ...settings, register: undefined, registerEmptyValues: undefined }}>
@@ -40,7 +46,7 @@ const ColorControl = forwardRef<ColorPickerInstance, ColorProps>(function Color(
   }
   return <ChoicePresentation presentation={presentation} value={current} publish={publish}
     id={controlId} attrs={attrs} blocked={blocked} clearFallback={defaultValue}
-    renderControl={(draft, update, pending) => <ColorPicker {...picker} ref={ref ?? colorPickerProps?.ref} id={undefined}
+    renderControl={(draft, update, pending) => <ColorPicker {...picker} status={attrs.status ?? colorPickerProps?.status ?? group?.status} error={attrs.error ?? colorPickerProps?.error} ref={ref ?? colorPickerProps?.ref} id={undefined}
       style={undefined} className={undefined} hideTrigger value={draft ?? ""} disabled={blocked || pending} onChange={update} />} />;
 });
 

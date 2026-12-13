@@ -11,7 +11,8 @@ Import `SplitButton`, `SplitButtonProps`, and `SplitButtonInstance` from `@cedar
 | `disabled` | `boolean` | `false` | Disables both the primary button and the menu trigger button. Individual buttons can also be disabled via `buttonProps.disabled` or `triggerButtonProps.disabled`. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Button group size; falls back to `ConfigProvider` size or `'md'`. |
 | `variant` | `'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'` | `'outline'` | Visual variant of the button group. |
-| `status` | `'default' \| 'primary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'default'` | Semantic status of the button group. |
+| `shape` | `'default' \| 'rounded' \| 'pill'` | `'default'` | Outer corner shape of the split button group. |
+| `status` | `'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'default'` | Semantic status of the button group. |
 | `color` | `string` | - | Custom surface or accent color for the button group. |
 | `textColor` | `string` | - | Custom text color for the button group. |
 | `elevation` | `boolean \| number` | `false` | Elevation level of the button group. |

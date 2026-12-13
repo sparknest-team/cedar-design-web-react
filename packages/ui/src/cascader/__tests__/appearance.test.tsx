@@ -29,12 +29,10 @@ it("inherits group and form settings and applies explicit overrides to the combo
 });
 
 it("floats the field hint on focus and keeps the open button in line loading mode",()=>{
-  const view=render(<Cascader hint placeholder="Destination" loading loadingMode="line"
-    textColor="purple" focusColor="teal" blurColor="gray" textAlign="right"/>);
+  const view=render(<Cascader hint placeholder="Destination" loading loadingMode="line" textAlign="right"/>);
   const field=view.getByRole("combobox",{name:"Destination"});
   const shell=field.closest<HTMLElement>(".c-field-decorator")!;
   expect(shell.style.textAlign).toBe("right");
-  expect(shell.style.getPropertyValue("--c-field-custom-focus")).toBe("teal");
   expect(shell.querySelector(".c-field-decorator__loading-line")).toBeTruthy();
   const trigger=shell.querySelector<HTMLButtonElement>("[data-field-open-trigger]")!;
   expect(trigger.disabled).toBe(false);

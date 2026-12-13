@@ -12,7 +12,7 @@ function isEditor(node: Element) {
   )
 }
 
-const boundary = 'form,.c-form-item'
+const boundary = 'form,.c-form-item,[data-form-item]'
 const controlsSelector = [nativeControls, editorMarker, boundary].join(',')
 const hidden = '[hidden],[inert],[aria-hidden=true]'
 const candidates = [controlsSelector, hidden, '[style],[role]'].join(',')

@@ -2,7 +2,7 @@
 
 ### 基础用法
 
-名称只查找当前 IconProvider 显式注册的组件。
+图标默认继承文字大小和颜色。设置 `size={40}` 可固定为 40px。
 
 <demo src="./__demos__/IconBasic.zh-CN.tsx"></demo>
 
@@ -10,17 +10,21 @@
 
 ### 图标尺寸与颜色
 
+比较相同图标的尺寸和颜色，旋转/动画与点击行为另行展示。
+
 <demo src="./__demos__/IconAppearance.zh-CN.tsx"></demo>
 
 ## 内容与展示
 
 ### 旋转与持续旋转
 
-独立 SVG 图标从图标包导入动效样式，持续旋转会遵循系统的减少动态效果设置。
+`rotate` 设置静态角度，`spin` 开启持续旋转动画，两者可以组合使用。
 
 <demo src="./__demos__/IconMotion.zh-CN.tsx"></demo>
 
 ### 全部图标
+
+两端使用同一套规范名称。点击卡片复制独立按需导入示例。
 
 <demo src="./__demos__/IconCatalogDemo.zh-CN.tsx"></demo>
 
@@ -28,13 +32,13 @@
 
 ### 自定义图标
 
-关闭自定义图案后立即显示当前的注册图标。
+在子元素内放入自定义 SVG，尺寸和颜色由 Icon 容器统一控制；关闭自定义图案后立即恢复当前注册图标。
 
 <demo src="./__demos__/IconCustom.zh-CN.tsx"></demo>
 
 ### 接入 IconPark 自定义项目
 
-以 SVG Symbol 为例，使用 Icon 包裹带有 use 的 SVG。这里将图案内联在示例中，复制后即可运行。
+以 SVG Symbol 为例，使用 Icon 包裹带有 `use` 的 SVG。这里将图案内联在示例中，复制后即可运行。
 
 <demo src="./__demos__/IconSymbols.zh-CN.tsx"></demo>
 

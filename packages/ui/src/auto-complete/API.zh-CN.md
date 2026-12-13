@@ -34,6 +34,7 @@
 | `readOnly` | `boolean` | - | 是否只读；未设置时继承分组或表单状态。 |
 | `readPretty` | `boolean` | - | 是否启用纯阅读态展示；未设置时继承表单状态。 |
 | `error` | `boolean` | - | 是否展示错误状态外观。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `placeholder` | `string` | - | 输入框占位提示文本。 |
 | `clearable` | `boolean` | - | 是否在可编辑且非空时显示清空按钮。 |
 | `emptyValue` | `string \| null \| (() => string \| null)` | - | 清空操作产出的覆盖值。 |
@@ -42,10 +43,6 @@
 | `loading` | `boolean` | `false` | 是否显示等待状态；远程候选加载期间也会自动进入忙碌反馈。 |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | 加载指示样式，支持行内指示器或底部进度线。 |
 | `hint` | `boolean` | - | 是否启用浮动占位提示。 |
-| `line` | `boolean` | `true` | 是否显示聚焦底线。 |
-| `textColor` | `string` | - | 自定义输入文字颜色。 |
-| `focusColor` | `string` | - | 自定义聚焦态颜色。 |
-| `blurColor` | `string` | - | 自定义失焦态颜色。 |
 | `maxLength` | `number \| { length: number; errorOnly?: boolean }` | - | 最大字符长度限制；选中候选时同样按此规则与分词函数规范化文本。 |
 | `showWordLimit` | `boolean` | - | 是否显示字数统计。 |
 | `wordLength` | `(value: string) => number` | - | 自定义字符计数函数。 |

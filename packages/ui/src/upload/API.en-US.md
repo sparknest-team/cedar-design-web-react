@@ -57,6 +57,7 @@ Automatic submission begins after the selected files have reported `onRead`. If 
 | `showPreviewButton` | `boolean` | `true` | Show the preview button on previewable items. |
 | `showDownloadButton` | `boolean` | `false` | Show the download link control on items with a `url`. |
 | `disabled` | `boolean` | `-` | Disable upload and download interactions (inherits from form context when omitted). |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `readOnly` | `boolean` | `-` | Prevent modifying the queue while still allowing preview and download (inherits from form context when omitted). |
 | `elevation` | `boolean \| number` | `false` | Elevation shadow level (`true` or `0`–`24`). |
 | `ripple` | `boolean` | `true` | Enable ripple feedback on the default trigger button. |

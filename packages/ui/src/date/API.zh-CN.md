@@ -35,11 +35,8 @@
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | - | 控件尺寸，同时应用于直输字段和延迟编辑触发入口。 |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | - | 直输字段外观变体。 |
 | `hint` | `boolean` | - | 直输字段是否启用浮动占位提示。 |
-| `line` | `boolean` | `true` | 直输字段是否显示底部聚焦边线。 |
 | `error` | `boolean` | - | 直输字段是否显示错误状态外观。 |
-| `textColor` | `string` | - | 自定义字段文字颜色。 |
-| `focusColor` | `string` | - | 自定义聚焦态颜色。 |
-| `blurColor` | `string` | - | 自定义未聚焦态颜色。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `loading` | `boolean` | `false` | 显示加载反馈，期间编辑入口仍可打开。 |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | 加载指示样式。 |
 | `placeholder` | `string` | - | 未选值时的占位文本。 |

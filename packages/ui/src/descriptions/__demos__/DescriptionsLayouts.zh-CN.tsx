@@ -21,7 +21,7 @@ export default function DeliveryLayouts() {
   return (
     <CSpace direction="column" block align="stretch" size={16}>
       <CRadioGroup
-        variant="button"
+        variant="enclosed"
         size="sm"
         aria-label="布局模式"
         value={layout}

@@ -2,7 +2,7 @@
 
 ### Basic usage
 
-Open the example website in a new tab.
+Basic usage of Link.
 
 <demo src="./__demos__/LinkDemo.en-US.tsx"></demo>
 
@@ -10,31 +10,31 @@ Open the example website in a new tab.
 
 ### Link sizes and semantic colors
 
-Compare sizes and semantic colors.
+Compare five sizes and eight semantic colors; text, leading icons and spinners scale together.
 
 <demo src="./__demos__/LinkAppearance.en-US.tsx"></demo>
 
-### Navigation and downloads
+### Link mode
 
-Use href and target to open a link.
+Provide `href` for a navigable link; pair `target="_blank"` with `rel="noopener noreferrer"`.
 
 <demo src="./__demos__/LinkNativeAttributes.en-US.tsx"></demo>
 
-### Underline modes
+### Underline
 
-Compare persistent, interactive, and hidden underlines.
+Configure persistent, hover-only or hidden underlines via `underline`.
 
 <demo src="./__demos__/LinkUnderlineModes.en-US.tsx"></demo>
 
 ### Disabled status
 
-A disabled link cannot be activated.
+Disabled links do not navigate or fire click callbacks.
 
 <demo src="./__demos__/LinkDisabledNavigation.en-US.tsx"></demo>
 
-### Hover background
+### Hoverable
 
-Compare the two hover background settings.
+Enable `hoverable` to add padded hover/active backgrounds without changing underline behavior; keyboard focus uses `:focus-visible`.
 
 <demo src="./__demos__/LinkHoverBackground.en-US.tsx"></demo>
 
@@ -42,14 +42,14 @@ Compare the two hover background settings.
 
 ### Link icon
 
-Compare the default and custom decorative icons.
+Set `icon` to `true` for the built-in link icon, or pass a custom icon element.
 
 <demo src="./__demos__/LinkDecorativeIcons.en-US.tsx"></demo>
 
 ## Interaction and control
 
-### Loading and native download
+### Loading state
 
-Activate once to prepare the report and again to download it.
+Set `loading` to display a spinner and block navigation; activate once to prepare the report and again to download it natively.
 
 <demo src="./__demos__/LinkReportDownload.en-US.tsx"></demo>

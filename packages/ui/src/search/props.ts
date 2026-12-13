@@ -1,3 +1,4 @@
+import { controlShapes, type ControlShape } from "../_utils/constant";
 import { inputProps } from "../input/props";
 import { fieldLoadingProps } from "../field-decorator/props";
 import { fieldEditModeProp } from "../_components/field-edit-mode";
@@ -10,7 +11,8 @@ export interface SearchResult { modelField?:string; modelValue:string|null; mode
 export interface SearchExpose { focus():void; blur():void }
 export type SearchInstance = SearchExpose;
 export type SearchActionType = "search"|"cancel";
-export type SearchShape = "round"|"square";
+export const searchShapes = controlShapes;
+export type SearchShape = ControlShape;
 export type SearchEditMode = NonNullable<InputProps["editMode"]>;
 export interface SearchProps extends Omit<InputProps,"onSearch"|"onInput"|"onChange"|"onClear"|"renderRead"> {
   fields?:readonly SearchField[];
@@ -56,13 +58,12 @@ export const searchProps = {
   value:String,defaultValue:{type:String,default:""},modelField:String,defaultField:String,model:Object,
   fields:{type:Array,default:():SearchField[]=>[]},recentSearches:{type:Array,default:():string[]=>[]},
   maxSearchHistoryCount:{type:Number,default:5},selectStyle:Object,searchButton:Boolean,buttonText:String,
-  buttonProps:Object,label:String,shape:{type:String,default:"square"},background:String,inputBackground:String,
+  buttonProps:Object,label:String,shape:{type:String,default:"default",validator:(value:SearchShape)=>searchShapes.includes(value)},background:String,inputBackground:String,
   actionText:String,actionType:{type:String,default:"cancel"},showAction:Boolean,searchIcon:{type:String,default:"search"},
   ...fieldLoadingProps, variant:{...inputProps.variant,default:"outline"},clearable:inputProps.clearable,modelModifiers:inputProps.modelModifiers,
   editMode: fieldEditModeProp,readPretty:inheritedBoolean,disabled:inheritedBoolean,readOnly:inheritedBoolean,error:inheritedBoolean,
   emptyValues:Array,emptyText:String,emptyValue:{default:undefined},ariaLabel:String,type:inputProps.type,
-  placeholder:String,maxLength:inputProps.maxLength,autoFocus:Boolean,enterKeyHint:String,textColor:String,focusColor:String,
-  blurColor:String,size:inputProps.size,
+  placeholder:String,maxLength:inputProps.maxLength,autoFocus:Boolean,enterKeyHint:String,size:inputProps.size,status:inputProps.status,
 } as const satisfies Partial<Record<keyof SearchProps,unknown>>;
 
 type ResolvedSearchKey = {

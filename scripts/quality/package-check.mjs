@@ -81,7 +81,6 @@ const componentAliases = [
   ["scrollbar", "Scrollbar"],
   ["search", "Search"],
   ["section", "Section"],
-  ["segmented", "Segmented"],
   ["select", "Optgroup Option Select"],
   ["skeleton", "Skeleton SkeletonLine SkeletonShape"],
   ["slider", "Slider"],
@@ -248,7 +247,8 @@ const messageCss = await readFile(path.join(folder, "es/message/style.css"), "ut
 for (const stylesheet of [css, messageCss]) {
   if (!stylesheet.includes("--c-color-info-light-1: rgb(var(--c-blue-1))") ||
       !stylesheet.includes("--c-color-info-light-1: rgba(var(--c-blue-6), 0.2)") ||
-      !stylesheet.includes("--c-message-tonal-info-bg: var(--c-color-info-light-1)")) {
+      !stylesheet.includes("--c-message-tonal-info-bg: color-mix(in srgb, var(--c-sys-color-status-info) 12%, transparent)") ||
+      !stylesheet.includes("--c-message-tonal-info-bg: color-mix(in srgb, var(--c-sys-color-status-info) 18%, transparent)")) {
     throw new Error("The tonal info Message requires its background tokens in both themes");
   }
 }
@@ -273,7 +273,7 @@ try {
   );
   await writeFile(
     path.join(consumer, "main.tsx"),
-    `import React from 'react'; import LayoutExample from './layout-en-US'; import ProviderDemo from './provider-en-US'; import TeamUpdate from './mention-en-US'; import Destination from './autocomplete-en-US'; import TicketSearch from './search-en-US'; import DeliveryStop from './select-en-US'; import PickupCode from './verificationcode-en-US'; import OrderQuantity from './inputnumber-en-US'; import PriceRange from './slider-en-US'; import DeliveryInstructions from './textarea-en-US'; import ScrollbarDemo from './scrollbar-en-US'; import DeliverySummary from './descriptions-en-US'; import DeliveryTabs from './tabs-en-US'; import GuideContents from './anchor-en-US'; import PickupList from './list-en-US'; import PickupInstructions from './typography-en-US'; import DeliveryCities from './inputtag-en-US'; import ShipmentManifest from './watermark-en-US'; import ShipmentProgress from './steps-en-US'; import ReportingPeriod from './segmented-en-US'; import TicketCount from './countto-en-US'; import SalesTotal from './statistic-en-US'; import RoundTimer from './countdown-en-US'; import ProjectTrail from './breadcrumb-en-US'; import NotificationChannels from './checkboxeditor-en-US'; import DeliveryChecklist from './deliverychecklist-en-US'; import ReadingPanes from './readingpanes-en-US'; import WorkspaceLayout from './workspacelayout-en-US'; import PanelSize from './panelsize-en-US'; import FabricSample from './imagethumbnail-en-US'; import TrailMaps from './imagegallery-en-US'; import RoutePreview from './imagepreview-en-US'; import ShippingBackdrop from './backdrop-en-US'; import DeliveryHover from './hover-en-US'; import RippleCounter from './ripple-en-US'; import RipplePreference from './context-en-US'; import RegionCoverage from './grid-en-US'; import DeliveryStatus from './icon-en-US'; import DeliveryRating from './rate-en-US'; import DeliverySpeed from './radio-en-US'; import EmailPreferences from './checkbox-en-US'; import DeliveryNote from './ellipsis-en-US'; import DeliveryQuestions from './collapse-en-US'; import OrderHistory from './affix-en-US'; import ShipmentFeed from './infinitescroll-en-US'; import BrandPreview from './themes-en-US'; import LocalAppearance from './themeprovider-en-US'; import Updates from './backtop-en-US'; import ShippingSection from './section-en-US'; import ProjectHeader from './pageheader-en-US'; import SaveActions from './splitbutton-en-US'; import ExportMenu from './menu-en-US'; import DeliveryCard from './card-en-US'; import DeliveryHistory from './timeline-en-US'; import StorageUsage from './progressgroup-en-US'; import UploadProgress from './progress-en-US'; import ResultPreview from './result-en-US'; import GuideLink from './link-en-US'; import Feedback from './feedback-en-US'; import ProfileAvatar from './avatar-en-US'; import Reviewers from './reviewers-en-US'; import DraftHint from './tooltip-en-US'; import DeliveryUpdates from './switch-en-US'; import DeliveryEditor from './switcheditor-en-US'; import NotificationSettings from './form-en-US'; import DeliveryDetails from './trigger-en-US'; import SavedItems from './empty-en-US'; import ListPreview from './loading-en-US'; import {createRoot} from 'react-dom/client'; import {Input} from '@cedar-design/ui-react/input'; import '@cedar-design/ui-react/reset.css'; import '@cedar-design/ui-react/style'; import '@cedar-design/ui-react/input/style'; createRoot(document.getElementById('root')!).render(React.createElement(React.Fragment, null, React.createElement(LayoutExample), React.createElement(Input, {defaultValue: 'consumer'}), React.createElement(DeliveryStop), React.createElement(TicketSearch), React.createElement(Destination), React.createElement(ProviderDemo), React.createElement(TeamUpdate), React.createElement(ProfileAvatar), React.createElement(Reviewers), React.createElement(DraftHint), React.createElement(DeliveryUpdates), React.createElement(DeliveryEditor), React.createElement(NotificationSettings), React.createElement(GuideLink), React.createElement(ResultPreview), React.createElement(UploadProgress), React.createElement(StorageUsage), React.createElement(DeliveryHistory), React.createElement(DeliveryCard), React.createElement(NotificationChannels), React.createElement(DeliveryChecklist), React.createElement(ReadingPanes), React.createElement(WorkspaceLayout), React.createElement(PanelSize), React.createElement(FabricSample), React.createElement(TrailMaps), React.createElement(RoutePreview), React.createElement(ShippingBackdrop), React.createElement(DeliveryHover), React.createElement(RippleCounter), React.createElement(RipplePreference), React.createElement(RegionCoverage), React.createElement(DeliveryStatus), React.createElement(DeliveryRating), React.createElement(DeliverySpeed), React.createElement(EmailPreferences), React.createElement(DeliveryNote), React.createElement(DeliveryQuestions), React.createElement(OrderHistory), React.createElement(ShipmentFeed), React.createElement(BrandPreview), React.createElement(LocalAppearance), React.createElement(Updates), React.createElement(ShippingSection), React.createElement(ProjectHeader), React.createElement(SaveActions), React.createElement(ExportMenu), React.createElement(ProjectTrail), React.createElement(RoundTimer), React.createElement(SalesTotal), React.createElement(TicketCount), React.createElement(PickupCode), React.createElement(OrderQuantity), React.createElement(PriceRange), React.createElement(DeliveryInstructions), React.createElement(PickupList), React.createElement(GuideContents), React.createElement(DeliveryTabs), React.createElement(DeliverySummary), React.createElement(ScrollbarDemo), React.createElement(PickupInstructions), React.createElement(DeliveryCities), React.createElement(ShipmentManifest), React.createElement(ShipmentProgress), React.createElement(ReportingPeriod), React.createElement(DeliveryDetails), React.createElement(Feedback), React.createElement(SavedItems), React.createElement(ListPreview)));`,
+    `import React from 'react'; import LayoutExample from './layout-en-US'; import ProviderDemo from './provider-en-US'; import TeamUpdate from './mention-en-US'; import Destination from './autocomplete-en-US'; import TicketSearch from './search-en-US'; import DeliveryStop from './select-en-US'; import PickupCode from './verificationcode-en-US'; import OrderQuantity from './inputnumber-en-US'; import PriceRange from './slider-en-US'; import DeliveryInstructions from './textarea-en-US'; import ScrollbarDemo from './scrollbar-en-US'; import DeliverySummary from './descriptions-en-US'; import DeliveryTabs from './tabs-en-US'; import GuideContents from './anchor-en-US'; import PickupList from './list-en-US'; import PickupInstructions from './typography-en-US'; import DeliveryCities from './inputtag-en-US'; import ShipmentManifest from './watermark-en-US'; import ShipmentProgress from './steps-en-US'; import TicketCount from './countto-en-US'; import SalesTotal from './statistic-en-US'; import RoundTimer from './countdown-en-US'; import ProjectTrail from './breadcrumb-en-US'; import NotificationChannels from './checkboxeditor-en-US'; import DeliveryChecklist from './deliverychecklist-en-US'; import ReadingPanes from './readingpanes-en-US'; import WorkspaceLayout from './workspacelayout-en-US'; import PanelSize from './panelsize-en-US'; import FabricSample from './imagethumbnail-en-US'; import TrailMaps from './imagegallery-en-US'; import RoutePreview from './imagepreview-en-US'; import ShippingBackdrop from './backdrop-en-US'; import DeliveryHover from './hover-en-US'; import RippleCounter from './ripple-en-US'; import RipplePreference from './context-en-US'; import RegionCoverage from './grid-en-US'; import DeliveryStatus from './icon-en-US'; import DeliveryRating from './rate-en-US'; import DeliverySpeed from './radio-en-US'; import EmailPreferences from './checkbox-en-US'; import DeliveryNote from './ellipsis-en-US'; import DeliveryQuestions from './collapse-en-US'; import OrderHistory from './affix-en-US'; import ShipmentFeed from './infinitescroll-en-US'; import BrandPreview from './themes-en-US'; import LocalAppearance from './themeprovider-en-US'; import Updates from './backtop-en-US'; import ShippingSection from './section-en-US'; import ProjectHeader from './pageheader-en-US'; import SaveActions from './splitbutton-en-US'; import ExportMenu from './menu-en-US'; import DeliveryCard from './card-en-US'; import DeliveryHistory from './timeline-en-US'; import StorageUsage from './progressgroup-en-US'; import UploadProgress from './progress-en-US'; import ResultPreview from './result-en-US'; import GuideLink from './link-en-US'; import Feedback from './feedback-en-US'; import ProfileAvatar from './avatar-en-US'; import Reviewers from './reviewers-en-US'; import DraftHint from './tooltip-en-US'; import DeliveryUpdates from './switch-en-US'; import DeliveryEditor from './switcheditor-en-US'; import NotificationSettings from './form-en-US'; import DeliveryDetails from './trigger-en-US'; import SavedItems from './empty-en-US'; import ListPreview from './loading-en-US'; import {createRoot} from 'react-dom/client'; import {Input} from '@cedar-design/ui-react/input'; import '@cedar-design/ui-react/reset.css'; import '@cedar-design/ui-react/style'; import '@cedar-design/ui-react/input/style'; createRoot(document.getElementById('root')!).render(React.createElement(React.Fragment, null, React.createElement(LayoutExample), React.createElement(Input, {defaultValue: 'consumer'}), React.createElement(DeliveryStop), React.createElement(TicketSearch), React.createElement(Destination), React.createElement(ProviderDemo), React.createElement(TeamUpdate), React.createElement(ProfileAvatar), React.createElement(Reviewers), React.createElement(DraftHint), React.createElement(DeliveryUpdates), React.createElement(DeliveryEditor), React.createElement(NotificationSettings), React.createElement(GuideLink), React.createElement(ResultPreview), React.createElement(UploadProgress), React.createElement(StorageUsage), React.createElement(DeliveryHistory), React.createElement(DeliveryCard), React.createElement(NotificationChannels), React.createElement(DeliveryChecklist), React.createElement(ReadingPanes), React.createElement(WorkspaceLayout), React.createElement(PanelSize), React.createElement(FabricSample), React.createElement(TrailMaps), React.createElement(RoutePreview), React.createElement(ShippingBackdrop), React.createElement(DeliveryHover), React.createElement(RippleCounter), React.createElement(RipplePreference), React.createElement(RegionCoverage), React.createElement(DeliveryStatus), React.createElement(DeliveryRating), React.createElement(DeliverySpeed), React.createElement(EmailPreferences), React.createElement(DeliveryNote), React.createElement(DeliveryQuestions), React.createElement(OrderHistory), React.createElement(ShipmentFeed), React.createElement(BrandPreview), React.createElement(LocalAppearance), React.createElement(Updates), React.createElement(ShippingSection), React.createElement(ProjectHeader), React.createElement(SaveActions), React.createElement(ExportMenu), React.createElement(ProjectTrail), React.createElement(RoundTimer), React.createElement(SalesTotal), React.createElement(TicketCount), React.createElement(PickupCode), React.createElement(OrderQuantity), React.createElement(PriceRange), React.createElement(DeliveryInstructions), React.createElement(PickupList), React.createElement(GuideContents), React.createElement(DeliveryTabs), React.createElement(DeliverySummary), React.createElement(ScrollbarDemo), React.createElement(PickupInstructions), React.createElement(DeliveryCities), React.createElement(ShipmentManifest), React.createElement(ShipmentProgress), React.createElement(DeliveryDetails), React.createElement(Feedback), React.createElement(SavedItems), React.createElement(ListPreview)));`,
   );
   const demoFiles = ["text-field-defaults.tsx", "component-aliases.ts"];
   const cssImports = Object.keys(pkg.exports).filter(entry => entry.endsWith(".css"))
@@ -312,7 +312,6 @@ try {
     'root.Typography.Paragraph.setPropsDefaults({blockquote:true});',
     'root.ImagePreviewAction.setPropsDefaults({name:"Zoom",disabled:true});',
     'root.Popconfirm.setPropsDefaults({defaultOpen:true,confirmButtonText:"Confirm"});',
-    'root.Segmented.setPropsDefaults({options:[0,1],defaultValue:0});',
     'root.Anchor.setPropsDefaults({changeHash:false});',
     'root.Anchor.Link.setPropsDefaults({href:"#intro",title:"Introduction"});',
     'root.Carousel.Item.setPropsDefaults({});',
@@ -541,15 +540,15 @@ try {
     'export const sliderPropsForConsumer: root.SliderProps = { ...sliderEvents, ...sliderContent };',
     'root.Form.setPropsDefaults({ layout: formProps.layout.default, labelColProps: formProps.labelColProps.default() });',
     'root.Form.Item.setPropsDefaults({ htmlFor: "delivery-note", labelComponent: formItemProps.labelComponent.default, validateTrigger: formItemProps.validateTrigger.default });',
-    `import { switchProps, type SwitchProps, type SwitchSize, type SwitchVariant, type SwitchInstance } from "${pkg.name}/switch";`,
+    `import { switchProps, type SwitchProps, type SwitchShape, type SwitchSize, type SwitchVariant, type SwitchInstance } from "${pkg.name}/switch";`,
     'export const popupHosts: root.PopupContainer[] = [false, "#app", document.body];',
     'export function triggerHost(host: root.PopupContainer): NonNullable<root.TriggerProps["popupContainer"]> { return host; }',
-    'export const messageTypes: root.MessageType[] = ["info", "success", "warning", "error"];',
     'export const orientations: root.Orientation[] = ["horizontal", "vertical"];',
-    'root.Switch.setPropsDefaults({ variant: switchProps.variant.default, checkedValue: switchProps.checkedValue.default });',
+    'root.Switch.setPropsDefaults({ shape: switchProps.shape.default, variant: switchProps.variant.default, checkedValue: switchProps.checkedValue.default });',
+    'export const switchShapes: readonly SwitchShape[] = ["default","rounded","pill"] satisfies root.SwitchShape[];',
     'export const switchSizes: readonly SwitchSize[] = ["sm","md","lg"] satisfies root.SwitchSize[];',
-    'export const switchVariants: readonly SwitchVariant[] = ["circle","round","line","tonal"] satisfies root.SwitchVariant[];',
-    'export const switchAppearance = { size: switchSizes[0], variant: switchVariants[0] } satisfies SwitchProps & root.SwitchProps;',
+    'export const switchVariants: readonly SwitchVariant[] = ["default","outline","tonal","line"] satisfies root.SwitchVariant[];',
+    'export const switchAppearance = { shape: switchShapes[0], size: switchSizes[0], variant: switchVariants[0] } satisfies SwitchProps & root.SwitchProps;',
     'export function focusSwitch(node: SwitchInstance | root.SwitchInstance | null) { node?.focus(); }',
     `import { popoverProps } from "${pkg.name}/popover";`,
     'root.Popover.setPropsDefaults({ placement: popoverProps.placement.default });',
@@ -986,7 +985,6 @@ try {
         ["TypographyTitle", "typography", "heading", 3, 5, "Title"],
         ["TypographyParagraph", "typography", "blockquote", true, false, "Paragraph"],
         ["CheckboxGroup", "checkbox", "orientation", "vertical", "horizontal", "Group"],
-        ["Segmented", "segmented", "orientation", "vertical", "horizontal"],
         ["Popconfirm", "popconfirm", "defaultOpen", true, false, undefined, {children:React.createElement("button",null,"Remove")}],
         ["Anchor", "anchor", "showLine", false, true],
         ["AnchorLink", "anchor", "href", "#intro", "#details", "Link"],
@@ -1537,12 +1535,6 @@ try {
         React.createElement(rate.default, {value:2.5, allowHalf:true})));
       if (rtlScore.split("transform:scaleX(-1)").length !== 2 || score.includes("scaleX(-1)"))
         throw new Error("Packed Rate half-star does not follow the provider direction");
-      const segmented = await load(${JSON.stringify(pkg.name + "/segmented")});
-      if (segmented.default !== ui.Segmented || segmented.segmentedProps !== ui.segmentedProps)
-        throw new Error("Packed Segmented exports differ across entries");
-      const period = renderToString(React.createElement(segmented.default, {options:[0,"0"], defaultValue:0, name:"period"}));
-      if (!period.includes('role="radiogroup"') || period.split('name="period"').length !== 3 || period.split(' checked=""').length !== 2)
-        throw new Error("Packed Segmented SSR failed");
       const radio = await load(${JSON.stringify(pkg.name + "/radio")});
       const speed = renderToString(React.createElement(radio.default.Group,{name:"speed",value:false},React.createElement((await load(${JSON.stringify(pkg.name)})).Radio,{value:false},"Delivery")));
       if (!speed.includes('role="radiogroup"') || !speed.includes('name="speed"') || !speed.includes(' checked=""')) throw new Error("Radio mixed entry SSR failed");
@@ -1581,8 +1573,8 @@ try {
       const feed = renderToString(React.createElement(infinite.default, {status:"finished", finished:"Complete"}, "Updates"));
       if (!feed.includes('role="status"') || !feed.includes("Complete") || !feed.includes("Updates")) throw new Error("InfiniteScroll SSR failed");
       const palettes = await load(${JSON.stringify(pkg.name + "/themes")});
-      if (palettes.default !== palettes.Themes || palettes.Themes.maple.dark['--c-color-scheme'] !== 'dark') throw new Error("Themes export mismatch");
-      for (const [path, family, mode] of [["dark", "default", "dark"], ["maple-dark", "maple", "dark"], ["maple-light", "maple", "light"]]) {
+      if (palettes.default !== palettes.Themes || palettes.Themes.default.dark['--c-color-scheme'] !== 'dark') throw new Error("Themes export mismatch");
+      for (const [path, family, mode] of [["dark", "default", "dark"]]) {
         const palette = await load(${JSON.stringify(pkg.name + "/themes/")} + path);
         if (palette.default !== palettes.Themes[family][mode]) throw new Error("Theme subpath mismatch: " + path);
       }
@@ -1687,7 +1679,7 @@ try {
             props.variant.default !== (path === "search" ? "outline" : undefined))
           throw new Error(path + " inherited input metadata mismatch");
       }
-      for (const props of [ui.checkboxGroupProps, ui.radioGroupProps, ui.sliderProps, ui.segmentedProps]) {
+      for (const props of [ui.checkboxGroupProps, ui.radioGroupProps, ui.sliderProps]) {
         const {orientation} = props;
         if (orientation.default !== "horizontal" || !["horizontal", "vertical"].every(orientation.validator) ||
             ["row", "column", null].some(orientation.validator))
@@ -1701,7 +1693,7 @@ try {
       if (![0, 1, 2].every(ui.checkboxGroupProps.max.validator) ||
           [-1, 1.5, Infinity, "2"].some(ui.checkboxGroupProps.max.validator) ||
           ![true, false, "always"].every(ui.sliderProps.showTooltip.validator) || ui.sliderProps.showTooltip.validator("hover") ||
-          !["button", "radio"].every(ui.radioProps.variant.validator) || ui.radioGroupProps.variant.validator("plain") ||
+          !["default", "capsule", "enclosed"].every(ui.radioProps.variant.validator) || ui.radioGroupProps.variant.validator("plain") ||
           !ui.radioGroupProps.size.validator("xs") || ui.radioGroupProps.size.validator("compact"))
         throw new Error("Choice group or slider prop metadata mismatch");
       const sectionMarkup = renderToString(React.createElement(section.default, {id: "ship", title: "Shipping", headingLevel: 2}));
@@ -1828,13 +1820,13 @@ try {
       if (root.switchProps !== switchEntry.switchProps || !root.switchProps.variant.validator("tonal") ||
           root.switchProps.size.validator("xs") || root.switchProps.checkedValue.default !== true)
         throw new Error("Switch metadata differs across package entries");
-      root.Switch.setPropsDefaults({ variant: "round", readOnly: true });
+      root.Switch.setPropsDefaults({ shape: "rounded", variant: "outline", readOnly: true });
       try {
         const markup = renderToString(React.createElement(switchEntry.default, { defaultValue: true }));
-        if (!markup.includes("switch--variant-round") || !markup.includes('aria-readonly="true"') || !markup.includes('aria-checked="true"'))
+        if (!markup.includes("switch--shape-rounded") || !markup.includes("switch--variant-outline") || !markup.includes('aria-readonly="true"') || !markup.includes('aria-checked="true"'))
           throw new Error("Switch configured defaults failed");
       } finally {
-        root.Switch.setPropsDefaults({ variant: undefined, readOnly: undefined });
+        root.Switch.setPropsDefaults({ shape: undefined, variant: undefined, readOnly: undefined });
       }
       const formEntry = await load(${JSON.stringify(pkg.name + "/form")});
       const explicitLabel = renderToString(React.createElement(root.Form.Item, {label:"Delivery",htmlFor:"consumer-input"},
@@ -2023,10 +2015,10 @@ try {
       const notification = api === rootESM ? await import("${pkg.name}/notification") : require("${pkg.name}/notification");
       const exported = renderToString(React.createElement(notification.NotificationComponent, {content:"Export ready"}));
       notification.default.default("Server call").close();
-      if (!exported.includes("c-notification-default") || exported.includes("c-notification--variant-"))
+      if (!exported.includes("c-notification-default") || !exported.includes("c-notification--variant-standard"))
         throw new Error("Implicit notification surface mismatch");
       for (const variant of ["default","standard","text","outline","tonal"]) {
-        const markup = renderToString(React.createElement(notification.NotificationComponent, {variant,type:"success"}));
+        const markup = renderToString(React.createElement(notification.NotificationComponent, {variant,status:"success"}));
         if (!notification.notificationProps.variant.validator(variant) || !markup.includes("c-notification--variant-" + variant))
           throw new Error("Notification variant mismatch: " + variant);
       }
@@ -2065,12 +2057,12 @@ try {
       if (carousel.default !== api.Carousel || api.Carousel.Item !== carousel.CarouselItem || !slide.includes('aria-roledescription="slide"') || !slide.includes("Trip")) throw new Error("Carousel SSR or export mismatch");
       const popconfirm = api === rootESM ? await import("${pkg.name}/popconfirm") : require("${pkg.name}/popconfirm");
       const placement = popconfirm.popconfirmProps.placement;
-      const statusType = popconfirm.popconfirmProps.type;
+      const statusType = popconfirm.popconfirmProps.status;
       for (const side of ["top", "right", "bottom", "left"]) {
         if (![side, side+"-start", side+"-end"].every(placement.validator)) throw new Error("Popconfirm placement contract failed");
       }
-      if (placement.validator("center") || !["info", "success", "warning", "error"].every(statusType.validator) ||
-          statusType.validator("danger") || statusType.validator("constructor")) throw new Error("Popconfirm property validation failed");
+      if (placement.validator("center") || !["info", "success", "warning", "danger"].every(statusType.validator) ||
+          statusType.validator("error") || statusType.validator("constructor")) throw new Error("Popconfirm property validation failed");
       const confirmation = renderToString(React.createElement(popconfirm.default, {defaultOpen:true,popupContainer:false,content:"Archive draft?"}, React.createElement("button",null,"Archive")));
       if (popconfirm.default !== api.Popconfirm || api.popconfirmProps.placement.default !== "top" || !confirmation.includes('role="dialog"') || !confirmation.includes("Archive draft?")) throw new Error("Popconfirm SSR or export mismatch");
       const toolbar = renderToString(React.createElement(popconfirm.default, {
@@ -2121,7 +2113,7 @@ try {
           api.overflowListProps.margin.default !== 8) throw new Error("OverflowList initial server render or exports failed");
       for (const name of ["timeProps", "timeRangeProps"]) {
         const field = api[name];
-        if (field.line.default !== true || field.loadingMode.default !== "default" || !field.loadingMode.validator("line") ||
+        if (field.loadingMode.default !== "default" || !field.loadingMode.validator("line") ||
             field.loadingMode.validator("unknown")) throw new Error("Field appearance metadata mismatch for " + name);
       }
       if (api.cascaderProps.hint.default !== false || api.cascaderProps.loadingMode.default !== "default" || !api.cascaderProps.loadingMode.validator("line"))

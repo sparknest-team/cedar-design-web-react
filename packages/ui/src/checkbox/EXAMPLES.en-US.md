@@ -4,6 +4,12 @@
 
 <demo src="__demos__/CheckboxDemo.en-US.tsx"></demo>
 
+## Appearance and states
+
+### Appearance configuration comparison
+
+<demo src="__demos__/Appearance.en-US.tsx"></demo>
+
 ## Groups and layout
 
 ### Option declaration comparison

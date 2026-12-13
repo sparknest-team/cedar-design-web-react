@@ -27,7 +27,7 @@ export default function TooltipAppearance() {
         <CFormItem layout="vertical" size="sm" label="size">
           <CRadioGroup
             aria-label="size"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...sizes]}
             value={size}

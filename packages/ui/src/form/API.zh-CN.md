@@ -17,8 +17,8 @@
 | `layout` | `'horizontal' \| 'vertical' \| 'inline'` | `'horizontal'` | 表单整体排列布局模式。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | - | 后代控件继承的默认尺寸。 |
 | `itemDivider` | `boolean` | `false` | 是否在表单项之间显示分隔线。 |
-| `labelAlign` | `'start' \| 'end' \| 'left' \| 'right'` | `'end'` | 标签水平对齐方式。 |
-| `contentAlign` | `'start' \| 'end' \| 'left' \| 'right' \| 'center'` | `'start'` | 控件内容区水平对齐方式。 |
+| `labelAlign` | `'start' \| 'end'` | `'end'` | 标签水平对齐方式。 |
+| `contentAlign` | `'start' \| 'center' \| 'end'` | `'start'` | 控件内容区水平对齐方式。 |
 | `autoLabelWidth` | `boolean` | `false` | 横向布局中是否自动测量并跟随最宽可见标签的宽度。 |
 | `labelColProps` | `FormColProps` | `{ span: 5, offset: 0 }` | 标签列栅格响应式属性，`FormItem` 可单独覆盖。 |
 | `wrapperColProps` | `FormColProps` | `{ span: 19, offset: 0 }` | 内容包装列栅格响应式属性，`FormItem` 可单独覆盖。 |

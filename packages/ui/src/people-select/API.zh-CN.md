@@ -33,6 +33,10 @@
 | `defaultOpen` | `boolean` | `false` | 非受控初始展开状态。 |
 | `popupContainer` | `PopupContainer` | `-` | 下拉菜单或编辑弹层的挂载容器。 |
 | `disabled` | `boolean` | `-` | 禁用状态；原生 `fieldset` 禁用时会取消交互触发的人员搜索，禁用期间仍可调用实例 `refresh()` 更新已选人员标签。 |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 字段尺寸；省略时继承 `InputGroup` 或表单尺寸。 |
+| `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | 字段表面变体；省略时继承 `InputGroup`，默认回退到 `'outline'`。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
+| `error` | `boolean` | `-` | 是否显式呈现错误状态；省略时继承表单校验状态。 |
 | `readOnly` | `boolean` | `-` | 只读状态。 |
 | `readPretty` | `boolean` | `-` | 是否以纯阅读态渲染，未指定时继承表单上下文。 |
 | `emptyText` | `string` | `-` | 阅读态或标签态下无已选人员时的占位文案（最终回退为 `'-'`）。 |

@@ -10,7 +10,7 @@ export default function ColorPickerFormat() {
       <CSpace wrap align="center" size={12}>
         <span>Output format</span>
         <CRadioGroup
-          variant="button"
+          variant="enclosed"
           size="sm"
           aria-label="Output format"
           value={format}

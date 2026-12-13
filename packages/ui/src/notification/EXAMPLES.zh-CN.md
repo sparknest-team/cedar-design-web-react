@@ -6,6 +6,8 @@
 
 <demo src="./__demos__/NotificationBasics.zh-CN.tsx"></demo>
 
+## 外观与状态
+
 ### 外观和同 ID 更新
 
 对照状态与外观，再验证进度更新。

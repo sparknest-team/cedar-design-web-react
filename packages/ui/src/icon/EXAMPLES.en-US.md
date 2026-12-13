@@ -2,7 +2,7 @@
 
 ### Basic Usage
 
-A name resolves against components explicitly registered with the current IconProvider.
+Icons inherit the surrounding text size and color. Set `size={40}` for a fixed 40px icon.
 
 <demo src="./__demos__/IconBasic.en-US.tsx"></demo>
 
@@ -10,37 +10,41 @@ A name resolves against components explicitly registered with the current IconPr
 
 ### Icon size and color
 
+Compare size and color independently of rotation, animation and click handling.
+
 <demo src="./__demos__/IconAppearance.en-US.tsx"></demo>
 
 ## Content and presentation
 
-### Rotate Spin
+### Rotate and Spin
 
-Import the motion stylesheet from the icon package for standalone SVGs. Continuous rotation respects reduced motion.
+Use `rotate` for a static angle and `spin` for continuous rotation; they can be combined.
 
 <demo src="./__demos__/IconMotion.en-US.tsx"></demo>
 
-### Catalog
+### All Icons
+
+Both libraries use the same canonical names. Click a card to copy a standalone on-demand import example.
 
 <demo src="./__demos__/IconCatalogDemo.en-US.tsx"></demo>
 
 ## Customization and slots
 
-### Custom
+### Custom Icon
 
-Turn off custom artwork to reveal the current registered icon immediately.
+Pass custom SVG artwork as children so size and color stay managed by Icon; turning off custom artwork reveals the current registered icon immediately.
 
 <demo src="./__demos__/IconCustom.en-US.tsx"></demo>
 
-### IconPark custom projects
+### IconPark Custom Project Symbols
 
-Use Icon to wrap an SVG that references a symbol. The symbol is inline so the example runs when copied.
+Wrap an SVG `<use>` reference inside Icon. This example inlines the `<symbol>` definition so the copied snippet runs standalone.
 
 <demo src="./__demos__/IconSymbols.en-US.tsx"></demo>
 
 ## Interaction and control
 
-### Click
+### Click Event
 
 <demo src="./__demos__/IconButtonDemo.en-US.tsx"></demo>
 
@@ -50,7 +54,7 @@ Use Icon to wrap an SVG that references a symbol. The symbol is inline so the ex
 
 ## Lifecycle and edge cases
 
-### Lifecycle
+### Name Changes and Lifecycle
 
 This example uses React 19.2 Activity. Change the name while hidden and reveal the latest icon. Unregistered names render no glyph.
 

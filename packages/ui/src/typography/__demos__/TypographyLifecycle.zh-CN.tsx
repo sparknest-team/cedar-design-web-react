@@ -1,35 +1,28 @@
-import { useState } from "react";
+import { Activity, useState } from "react";
 
 export default function TypographyLifecycle() {
-  const [shown, setShown] = useState(true);
-  const [disabled, setDisabled] = useState(false);
+  const [active, setActive] = useState(true);
+  const [mounted, setMounted] = useState(true);
   const [copies, setCopies] = useState(0);
 
   return (
-    <CSpace direction="column" align="flex-start" size={12}>
-      <CSpace wrap align="center" size={12}>
-        <CButton size="sm" onClick={() => setShown(value => !value)}>
-          {shown ? "隐藏文字" : "显示文字"}
-        </CButton>
-        <CCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>
-          禁用操作
-        </CCheckbox>
+    <div>
+      <CSpace wrap size={8}>
+        <CButton onClick={() => setActive(value => !value)}>切换 Activity</CButton>
+        <CButton onClick={() => setMounted(value => !value)}>卸载／挂载</CButton>
       </CSpace>
-      {shown && (
-        <div style={{ maxWidth: 200 }}>
-          <CTypography.Paragraph
-            ellipsis={{ css: true, rows: 1 }}
-            editable
+      <p>复制通知：{copies}。连续复制后等待 3 秒，或复制后隐藏再恢复。</p>
+      {mounted && (
+        <Activity mode={active ? "visible" : "hidden"}>
+          <CTypography.Text
             copyable
-            disabled={disabled}
-            copyDelay={800}
+            ellipsis={{ rows: 1, expandable: true }}
             onCopy={() => setCopies(value => value + 1)}
           >
-            禁用编辑与复制后，这段文字仍然按单行截断。
-          </CTypography.Paragraph>
-        </div>
+            Typography 测量调度与复制反馈生命周期示例：重复复制只保留最新反馈，隐藏和卸载取消待处理工作。
+          </CTypography.Text>
+        </Activity>
       )}
-      <output aria-live="polite">{`复制成功次数： ${copies}`}</output>
-    </CSpace>
+    </div>
   );
 }

@@ -14,7 +14,7 @@
 | `href` | `string` | - | `component="a"` 时的目标链接地址；处于禁用或加载状态时会移除生效的 `href` 并阻止激活。 |
 | `form` | `string` | - | 提交或重置按钮通过表单 `id` 关联外部原生表单。 |
 | `formAction` | `string \| ((formData: FormData) => void \| Promise<void>)` | - | 覆盖该提交按钮触发的表单提交目标；在 React 19 中可传入函数作为该提交按钮的表单操作。 |
-| `round` | `boolean` | `false` | 是否开启胶囊圆角外观。 |
+| `shape` | `'default' \| 'rounded' \| 'pill' \| 'circle'` | - | 按钮圆角形态；省略时继承 `ButtonGroup`，默认回退到 `'default'`。 |
 | `block` | `boolean` | `false` | 是否撑满父容器可用宽度。 |
 | `disabled` | `boolean` | - | 阻止按钮激活；省略时继承 `ButtonGroup`，显式传 `false` 可覆盖组的禁用状态。原生按钮同时遵循 `fieldset` 的禁用规则（含首个 `legend` 的例外）。 |
 | `loading` | `boolean` | `false` | 显示等待反馈并阻止激活，同时将 `aria-busy` 设为 `true`。加载状态由调用方管理。 |
@@ -67,6 +67,7 @@
 | `status` | `SemanticStatus` | `'default'` | 组内子按钮继承的默认语义状态色。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | - | 组内子按钮继承的默认尺寸；省略时继承 `ConfigProvider`。 |
 | `variant` | `'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'` | `'outline'` | 组内子按钮继承的默认视觉变体。 |
+| `shape` | `'default' \| 'rounded' \| 'pill'` | `'default'` | 组内子按钮继承的默认圆角形态。 |
 | `color` | `string` | - | 组内子按钮继承的默认底色。 |
 | `textColor` | `string` | - | 组内子按钮继承的默认文字颜色。 |
 | `disabled` | `boolean` | `false` | 组内子按钮的默认禁用状态；子按钮显式传入 `disabled={false}` 可单独启用。 |

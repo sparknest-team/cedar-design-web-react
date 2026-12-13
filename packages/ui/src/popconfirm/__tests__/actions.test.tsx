@@ -157,13 +157,13 @@ it("keeps nested reference semantics and focus on the bound action across contro
 
 it("merges nested content and arrow classes under the configured prefix", () => {
   render(<ConfigProvider prefixCls="custom">
-    <Popconfirm {...common} defaultOpen type="success"
+    <Popconfirm {...common} defaultOpen status="danger"
       contentClass={["review-panel", [{ selected: true, hidden: false }]]}
       arrowClass={{ "review-arrow": true, hidden: false }} />
   </ConfigProvider>);
   const dialog = screen.getByRole("dialog");
   expect([...dialog.classList]).toEqual(["custom-popconfirm-popup-content", "review-panel", "selected"]);
-  expect(dialog.querySelector(".custom-popconfirm-icon .c-icon-check-circle-fill")).toBeTruthy();
+  expect(dialog.querySelector(".custom-popconfirm-icon .c-icon-close-circle-fill")).toBeTruthy();
   const arrow = dialog.parentElement!.querySelector(".custom-popconfirm-popup-arrow");
   expect(arrow?.classList.contains("review-arrow")).toBe(true);
   expect(arrow?.classList.contains("hidden")).toBe(false);
@@ -171,7 +171,7 @@ it("merges nested content and arrow classes under the configured prefix", () => 
 
 it("keeps the confirmation usable when a JavaScript caller supplies an unknown status", () => {
   const confirm = vi.fn();
-  render(<Popconfirm {...common} defaultOpen type={"unknown" as never} onConfirm={confirm} />);
+  render(<Popconfirm {...common} defaultOpen status={"unknown" as never} onConfirm={confirm} />);
   expect(screen.getByRole("dialog").querySelector(".c-popconfirm-icon svg")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
   expect(confirm).toHaveBeenCalledOnce();

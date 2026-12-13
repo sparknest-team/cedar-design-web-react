@@ -1,4 +1,5 @@
 "use client";
+import { IconSearch } from "@cedar-design/icons-react/icon-search";
 import { useSearchSubmission } from "./useSearchSubmission";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { searchProps } from "./props";
@@ -20,7 +21,7 @@ const SearchComponent = forwardRef<SearchExpose,SearchProps>(function Search({
   fields=[],modelField,defaultField,model,value,defaultValue="",recentSearches=[],maxSearchHistoryCount=5,
   onModelFieldChange,onModelChange,onValueChange,onInput,onChange,onSearch,onCancel,onClear,
   searchButton,searchIcon="search",showAction,actionType="cancel",buttonText,actionText,buttonProps,selectStyle,label,renderLabel,renderAction,renderButtonIcon,renderButtonContent,
-  shape="square",background,inputBackground,className,style,renderRead,suffix,onFocus,onPressEnter,...props
+  shape="default",background,inputBackground,className,style,renderRead,suffix,onFocus,onPressEnter,...props
 },ref) {
   const {t}=useI18n();
   const form=useContext(FormFieldContext);
@@ -95,7 +96,7 @@ const SearchComponent = forwardRef<SearchExpose,SearchProps>(function Search({
     else buttonProps?.[handler]?.(event as MouseEvent<HTMLButtonElement>);
   }
   const searchLabel=buttonText || t("search.search");
-  const glyph=searchIcon==="search" ? <svg aria-hidden="true" viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg> : <Icon name={searchIcon}/>;
+  const glyph=searchIcon==="search" ? <IconSearch /> : <Icon name={searchIcon}/>;
   const icon=<button type="button" className="c-search__icon-button" aria-label={searchLabel} disabled={blocked}
     onClick={event=>search(event.nativeEvent)}>{props.loading && props.loadingMode!=="line" ? <Loading size="sm"/> : glyph}</button>;
   const editor=<Input {...props} ref={input} id={id} value={current} readPretty={reading}
@@ -111,7 +112,7 @@ const SearchComponent = forwardRef<SearchExpose,SearchProps>(function Search({
     onPressEnter={event=>{onPressEnter?.(event);if (direct && !event.defaultPrevented) search(event.nativeEvent);}}/>;
   if (reading) return editor;
   const actionSearch=!!searchButton || actionType==="search";
-  return <div className={["c-search","c-search--"+shape,className].filter(Boolean).join(" ")} style={{background,...style}} aria-busy={props.loading || undefined}>
+  return <div className={["c-search",shape!=="default" && "c-search--shape-"+shape,className].filter(Boolean).join(" ")} style={{background,...style}} aria-busy={props.loading || undefined}>
     {!fields.length && (label || renderLabel) && <label className="c-search__label" htmlFor={id}>{renderLabel ? renderLabel() : label}</label>}
     {!!fields.length && <FormFieldContext.Provider value={{}}>
       <DirectSelect clearable={false} className="c-search__select" aria-label={label ?? t("search.search")} value={currentField}

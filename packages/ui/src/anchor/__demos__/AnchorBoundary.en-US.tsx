@@ -8,7 +8,7 @@ export default function OffsetDeliveryTargets() {
       <CSpace align="center">
         <span>Top offset</span>
         <CRadioGroup
-          variant="button"
+          variant="enclosed"
           size="sm"
           aria-label="Top offset"
           value={offset}

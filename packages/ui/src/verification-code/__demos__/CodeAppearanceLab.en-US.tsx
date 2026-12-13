@@ -1,80 +1,90 @@
 import { useState } from "react";
 
-const variants = ["outline", "filled", "standard"] as const;
+const variants = ["filled", "outline", "standard"] as const;
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
+const statuses = ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"] as const;
 
-const axisOptions = [
-  { value: "variant", label: "Variant" },
-  { value: "size", label: "Size" },
-];
-const sizeOptions = sizes.map((item) => ({ value: item, label: item }));
-const variantOptions = variants.map((item) => ({ value: item, label: item }));
-
-export default function CompareCodeDimensions() {
-  const [axis, setAxis] = useState<"variant" | "size">("variant");
-  const [size, setSize] = useState<(typeof sizes)[number]>("sm");
+export default function Appearance() {
   const [variant, setVariant] = useState<(typeof variants)[number]>("outline");
+  const [size, setSize] = useState<(typeof sizes)[number]>("sm");
+  const [status, setStatus] = useState<(typeof statuses)[number]>("default");
+  const [axis, setAxis] = useState("variant");
   const [value, setValue] = useState<string | null>("1234");
+  const samples =
+    axis === "variant"
+      ? variants.map((sample) => ({ label: sample, variant: sample, size, status }))
+      : axis === "size"
+      ? sizes.map((sample) => ({ label: sample, variant, size: sample, status }))
+      : statuses.map((sample) => ({ label: sample, variant, size, status: sample }));
 
   return (
-    <CSpace direction="column" size={12}>
-      <CSpace wrap align="center" size={12}>
-        <CSpace align="center" size={6}>
-          <span>Compare by</span>
-          <CSelect
-            aria-label="Compare by"
-            value={axis}
-            options={axisOptions}
-            clearable={false}
-            style={{ width: 120 }}
-            onValueChange={(next) => setAxis(next === "size" ? "size" : "variant")}
+    <CSpace direction="column" size={16}>
+      <CForm layout="vertical">
+        <CFormItem layout="vertical" size="sm" label="variant">
+          <CRadioGroup
+            aria-label="variant"
+            variant="enclosed"
+            size="sm"
+            options={[...variants]}
+            value={variant}
+            onValueChange={(next) => setVariant(next as typeof variant)}
           />
-        </CSpace>
-        {axis === "variant" ? (
-          <CSpace align="center" size={6}>
-            <span>Fixed size</span>
-            <CSelect
-              aria-label="Fixed size"
-              value={size}
-              options={sizeOptions}
-              clearable={false}
-              style={{ width: 100 }}
-              onValueChange={(next) => {
-                if (typeof next === "string") setSize(next as typeof size);
-              }}
-            />
-          </CSpace>
-        ) : (
-          <CSpace align="center" size={6}>
-            <span>Fixed variant</span>
-            <CSelect
-              aria-label="Fixed variant"
-              value={variant}
-              options={variantOptions}
-              clearable={false}
-              style={{ width: 120 }}
-              onValueChange={(next) => {
-                if (typeof next === "string") setVariant(next as typeof variant);
-              }}
-            />
-          </CSpace>
-        )}
-      </CSpace>
-      <div style={{ display: "grid", gap: 8 }}>
-        {(axis === "variant"
-          ? variants.map((item) => ({ name: item, size, variant: item }))
-          : sizes.map((item) => ({ name: item, size: item, variant }))
-        ).map((sample) => (
-          <CVerificationCode
-            key={sample.name}
-            aria-label={sample.name}
-            align="start"
-            length={4}
-            size={sample.size}
-            variant={sample.variant}
-            value={value}
-            onValueChange={setValue}
+        </CFormItem>
+        <CFormItem layout="vertical" size="sm" label="size">
+          <CRadioGroup
+            aria-label="size"
+            variant="enclosed"
+            size="sm"
+            options={[...sizes]}
+            value={size}
+            onValueChange={(next) => setSize(next as typeof size)}
           />
+        </CFormItem>
+        <CFormItem layout="vertical" size="sm" label="status">
+          <CRadioGroup
+            aria-label="status"
+            variant="enclosed"
+            size="sm"
+            options={[...statuses]}
+            value={status}
+            onValueChange={(next) => setStatus(next as typeof status)}
+          />
+        </CFormItem>
+      </CForm>
+      <p>Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+      <CRadioGroup
+        aria-label="Compare configuration"
+        options={["variant", "size", "status"]}
+        value={axis}
+        onValueChange={(next) => setAxis(String(next))}
+      />
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
+          gap: 20,
+          minWidth: 0,
+          maxWidth: "100%",
+        }}
+      >
+        {samples.map((sample) => (
+          <section key={axis + sample.label} style={{ minWidth: 0, margin: 0 }}>
+            <p style={{ margin: "0 0 8px", color: "inherit" }}>
+              <code
+                style={{
+                  fontFamily:
+                    'ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+                  fontSize: "0.875em",
+                  padding: "3px 6px",
+                  borderRadius: 4,
+                  color: "var(--c-color-primary)",
+                }}
+              >
+                {`${axis}=${sample.label}`}
+              </code>
+            </p>
+            <CVerificationCode aria-label={axis + "=" + sample.label} align="start" length={4} variant={sample.variant} size={sample.size} status={sample.status} value={value} onValueChange={setValue} />
+          </section>
         ))}
       </div>
     </CSpace>

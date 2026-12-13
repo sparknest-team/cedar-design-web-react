@@ -50,18 +50,15 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
       rows, resize, autoSize,
       size: _size,
       variant: _variant,
+      status: _status,
       disabled: _disabled,
       readOnly: _readOnly,
       hint: _hint,
       error = false,
       clearable = false,
       renderClearIcon,
-      line = true,
       prefix,
       suffix,
-      textColor,
-      focusColor,
-      blurColor,
       ariaLabel,
       loading = false,
       loadingMode = "default",
@@ -325,9 +322,9 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
           normalize={next => modelModifiers?.trim ? next?.trim() ?? null : next}
           publish={submit} publishShortcut={(next, _native, source) => submit(next, source)}
           renderField={(draftValue, update, pending, _confirm, _select, _readDraft, canInteract) =>
-            <FormFieldContext.Provider value={{ ...settings, notify: undefined, registerEmptyValues: undefined }}>
+            <FormFieldContext.Provider value={{ ...settings, notify: undefined, registerEmptyValues: undefined, status: undefined, feedbackStatus: undefined, invalid: false }}>
               <TextEditorContext.Provider value={{ input: attachInput, canEdit: () => canInteract(true) }}>
-                <Textarea {...props} instanceRef={undefined} aria-labelledby={labelledBy} className={undefined}
+                <Textarea {...props} error={original.error} instanceRef={undefined} aria-labelledby={labelledBy} className={undefined}
                   style={undefined} editMode="direct" id={id} ref={attachInput} value={draftValue}
                   loading={pending || loading} onValueChange={undefined} onChange={value => update(value)}
                   onCommit={undefined} disabled={pending || merged.disabled}/>
@@ -411,13 +408,9 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
           filled={!!display}
           focused={focused}
           composing={composing}
-          line={line}
           error={error || !!overLimit}
           loading={loading}
           loadingMode={loadingMode}
-          textColor={textColor}
-          focusColor={focusColor}
-          blurColor={blurColor}
         >
           <NativeTextarea
             {...native}

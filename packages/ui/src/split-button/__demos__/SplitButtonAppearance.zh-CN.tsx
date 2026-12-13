@@ -9,7 +9,7 @@ export default function SplitButtonAppearance() {
       <CSpace align="center" size={12}>
         <span>按钮尺寸</span>
         <CRadioGroup
-          variant="button"
+          variant="enclosed"
           size="sm"
           aria-label="按钮尺寸"
           value={size}

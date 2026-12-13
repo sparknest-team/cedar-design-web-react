@@ -12,8 +12,10 @@
 | `defaultValue` | `SwitchValue` | `uncheckedValue` | 非受控模式下的初始状态值，未设置时回退到 `uncheckedValue`。 |
 | `checkedValue` | `SwitchValue` | `true` | 开启状态对应的值，支持布尔值、字符串或数字。 |
 | `uncheckedValue` | `SwitchValue` | `false` | 关闭状态对应的值，支持布尔值、字符串或数字。 |
-| `variant` | `'circle' \| 'round' \| 'line' \| 'tonal'` | `'circle'` | 开关外观造型。 |
+| `shape` | `'default' \| 'rounded' \| 'pill'` | `'default'` | 轨道与滑块的圆角形态。 |
+| `variant` | `'default' \| 'outline' \| 'tonal' \| 'line'` | `'default'` | 开关视觉外观变体。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 开关尺寸；未显式传入时继承上下文尺寸（`xs` 映射为 `sm`，`xl` 映射为 `lg`）。 |
+| `status` | `SemanticStatus` | `undefined` | 开启状态的语义色彩状态；省略保持默认外观。 |
 | `ripple` | `boolean` | `true` | 是否在切换激活时开启滑块水波纹反馈。 |
 | `handleElevation` | `boolean \| number` | `true` | 滑块阴影层级；`true` 等同于 `2`，`false` 为无阴影，传入数字时限制在 `0–24`。 |
 | `checkedColor` | `string` | `-` | 开启状态下的自定义轨道颜色。 |

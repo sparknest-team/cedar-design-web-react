@@ -16,7 +16,7 @@ export default function PopupControl() {
   return <div style={{ display: "grid", gap: 12 }}>
     <CSpace wrap size={8}>
       <span>弹层位置</span>
-      <CSegmented aria-label="弹层位置" value={placement}
+      <CRadioGroup aria-label="弹层位置" variant="enclosed" value={placement}
         options={[{ label: "下方", value: "bottom-start" }, { label: "上方", value: "top-start" }]}
         onChange={next => setPlacement(next === "top-start" ? "top-start" : "bottom-start")} />
     </CSpace>

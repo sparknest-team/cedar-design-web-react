@@ -37,7 +37,7 @@ export default function DrawerGuardProtocol() {
       <CForm.Item layout="vertical" size="sm" label="mode">
         <CRadio.Group value={mode} onValueChange={value => setMode(String(value))} aria-label="mode"
           options={[{ value: "promise", label: "Promise" }, { value: "done", label: "done 回调" }]}
-          variant="button" size="sm" />
+          variant="enclosed" size="sm" />
       </CForm.Item>
       <CButton onClick={() => setOpen(true)}>打开</CButton>
       <CDrawer open={open} onOpenChange={setOpen} beforeClose={check} onGuardError={() => setStatus("错误")}>

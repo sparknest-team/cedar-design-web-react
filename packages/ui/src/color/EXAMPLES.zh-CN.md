@@ -6,6 +6,10 @@
 
 ## 外观与状态
 
+### 外观配置对比
+
+<demo src="__demos__/Appearance.zh-CN.tsx"></demo>
+
 ### 尺寸
 
 <demo src="./__demos__/ColorSizes.zh-CN.tsx"></demo>

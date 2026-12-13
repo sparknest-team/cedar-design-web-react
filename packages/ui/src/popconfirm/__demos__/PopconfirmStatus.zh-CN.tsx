@@ -1,10 +1,10 @@
-const types = ["info", "success", "warning", "error"] as const;
+const statuses = ["info", "success", "warning", "danger"] as const;
 
 export default function PopconfirmStatus() {
   return (
     <CSpace>
-      {types.map(type => (
-        <CPopconfirm key={type} type={type} content="确定要删除吗？">
+      {statuses.map(status => (
+        <CPopconfirm key={status} status={status} content="确定要删除吗？">
           <CButton>点击删除</CButton>
         </CPopconfirm>
       ))}

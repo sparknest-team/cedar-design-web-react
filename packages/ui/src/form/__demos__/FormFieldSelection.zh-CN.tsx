@@ -58,7 +58,7 @@ export default function FormFieldSelection() {
       <section aria-label="选择和自动补全">
         <CForm.Item layout="vertical" label="字段展示方式">
           <CRadioGroup aria-label="字段展示方式" options={presentations}
-            variant="button" size="sm" value={editMode} editMode="direct"
+            variant="enclosed" size="sm" value={editMode} editMode="direct"
             onValueChange={mode => {
               if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
             }}/>

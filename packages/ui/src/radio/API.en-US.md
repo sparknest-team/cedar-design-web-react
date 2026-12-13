@@ -11,7 +11,9 @@ Native form reset restores the uncontrolled default, keeps the accepted controll
 | `modelValue` | `RadioValue \| null` | `undefined` | Controlled standalone selection model. The input is checked when `modelValue` matches its own `value` |
 | `defaultValue` | `RadioValue \| null` | `null` | Initial uncontrolled model value for a standalone radio |
 | `value` | `RadioValue` | `true` | Option value (`string \| number \| boolean`) |
-| `variant` | `'radio' \| 'button'` | `'radio'` | Choose `'radio'` or `'button'` appearance |
+| `variant` | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` | Choose `'default'`, `'capsule'`, `'enclosed'`, or `'outline'` appearance |
+| `size` | `ComponentSize` | `undefined` | Segment control size (`xs`–`xl`); inherits group or form when omitted |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color when checked; inherits group when omitted |
 | `disabled` | `boolean` | `undefined` | Disables the control and makes it unavailable |
 | `readOnly` | `boolean` | `undefined` | Makes the control read-only; read-only controls stay focusable and protect their selection |
 | `error` | `boolean` | `undefined` | Applies error styling and `aria-invalid` |
@@ -74,8 +76,10 @@ Native form reset restores the uncontrolled default, keeps the accepted controll
 | `options` | `readonly ChoiceOptionInput[] \| ((query: string, context: { signal: AbortSignal }) => readonly ChoiceOptionInput[] \| Promise<readonly ChoiceOptionInput[]>)` | `-` | Accepts primitives, option records, or a loader receiving an empty query `""` and `{ signal }` |
 | `fieldNames` | `ChoiceFieldNames` | `-` | Maps `value`, `label`, `disabled`, and `readonly` field names on option records |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout orientation of the group |
+| `block` | `boolean` | `false` | Whether to stretch to the parent width; equal-width items in horizontal segmented variants |
 | `size` | `ComponentSize` | `'md'` | Group size (inherits from form or global config when omitted, defaulting to `'md'`) |
-| `variant` | `'radio' \| 'button'` | `'radio'` | Appearance variant for radios in the group |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color inherited by checked items |
+| `variant` | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` | Appearance variant for radios in the group |
 | `name` | `string` | `-` | Shared `name` applied to native radio inputs in the group unless overridden on an item |
 | `disabled` | `boolean` | `undefined` | Disables all radios in the group |
 | `readOnly` | `boolean` | `undefined` | Makes the group read-only |

@@ -54,12 +54,9 @@ Disabling a native `fieldset` closes the direct menu (including a menu mounted o
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | - | Field size; inherits group, form, or global configuration when omitted. |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | - | Field visual variant. |
 | `hint` | `boolean` | - | Enables floating hint presentation. |
-| `line` | `boolean` | `true` | Shows or hides the focus underline. |
-| `textColor` | `string` | - | Custom field text color. |
-| `focusColor` | `string` | - | Custom focused accent color. |
-| `blurColor` | `string` | - | Custom unfocused border or line color. |
 | `textAlign` | `'left' \| 'center' \| 'right'` | - | Horizontal text alignment inside the field. |
 | `error` | `boolean` | - | Displays error styling on the field. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `placeholder` | `string` | - | Placeholder shown when no selection is present. |
 | `clearable` | `boolean` | `false` | Shows a clear button when a removable selection exists. |
 | `showTags` | `boolean` | `true` | Renders multiple selections as `Tag` items; `false` renders separated text. |

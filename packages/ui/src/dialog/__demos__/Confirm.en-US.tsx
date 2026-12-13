@@ -18,7 +18,7 @@ export default function Confirm() {
         <CButton status="danger" onClick={() => confirm(true)}>Delete</CButton>
         <CButton onClick={() => setOpen(true)}>Component Confirm</CButton>
       </CSpace>
-      <CDialog open={open} onOpenChange={setOpen} type="warning" title="Confirm Action" message="Are you sure you want to continue?" />
+      <CDialog open={open} onOpenChange={setOpen} status="warning" title="Confirm Action" message="Are you sure you want to continue?" />
     </>
   );
 }

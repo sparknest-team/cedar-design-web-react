@@ -4,6 +4,12 @@
 
 <demo src="__demos__/RadioDemo.zh-CN.tsx"></demo>
 
+## 外观与状态
+
+### 外观配置对比
+
+<demo src="__demos__/Appearance.zh-CN.tsx"></demo>
+
 ## 分组与布局
 
 ### 选项声明方式对比
@@ -14,7 +20,7 @@
 
 <demo src="__demos__/VerticalLayout.zh-CN.tsx"></demo>
 
-### 按钮组
+### 分段单选组
 
 <demo src="__demos__/ButtonGroup.zh-CN.tsx"></demo>
 
@@ -26,7 +32,7 @@
 
 <demo src="__demos__/GroupState.zh-CN.tsx"></demo>
 
-### 按钮尺寸
+### 分段尺寸
 
 <demo src="__demos__/ButtonSizes.zh-CN.tsx"></demo>
 
@@ -78,7 +84,7 @@
 
 ## React 补充示例
 
-### 方向与按钮类型
+### 方向与分段变体
 
 <demo src="__demos__/GroupLayout.zh-CN.tsx"></demo>
 

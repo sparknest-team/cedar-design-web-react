@@ -8,7 +8,7 @@ export default function OffsetDeliveryTargets() {
       <CSpace align="center">
         <span>顶部偏移</span>
         <CRadioGroup
-          variant="button"
+          variant="enclosed"
           size="sm"
           aria-label="顶部偏移"
           value={offset}

@@ -102,7 +102,6 @@ declare global {
   const CScrollbar: typeof import("@cedar-design/ui-react/scrollbar")["_ScrollbarComponent"];
   const CSearch: typeof import("@cedar-design/ui-react/search")["_SearchComponent"];
   const CSection: typeof import("@cedar-design/ui-react/section")["_SectionComponent"];
-  const CSegmented: typeof import("@cedar-design/ui-react/segmented")["_SegmentedComponent"];
   const CSelect: typeof import("@cedar-design/ui-react/select")["_SelectComponent"];
   const CSkeleton: typeof import("@cedar-design/ui-react/skeleton")["_SkeletonComponent"];
   const CSkeletonLine: typeof import("@cedar-design/ui-react/skeleton")["_SkeletonLineComponent"];

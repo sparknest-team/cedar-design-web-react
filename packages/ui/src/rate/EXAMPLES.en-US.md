@@ -6,6 +6,10 @@
 
 ## Appearance and states
 
+### Appearance configuration comparison
+
+<demo src="__demos__/Appearance.en-US.tsx"></demo>
+
 ### Readonly
 
 <demo src="./__demos__/RateAppearanceStates.en-US.tsx"></demo>

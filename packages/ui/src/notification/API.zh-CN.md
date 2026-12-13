@@ -22,7 +22,7 @@
 
 ### NotificationConfig 配置项
 
-`NotificationConfig` 支持除 `ref`、`type` 外的 `NotificationComponent` 属性与渲染属性（其中 `content` 为必填），并额外提供以下队列配置：
+`NotificationConfig` 支持除 `ref`、`status` 外的 `NotificationComponent` 属性与渲染属性（其中 `content` 为必填），并额外提供以下队列配置：
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
@@ -42,8 +42,8 @@
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `variant` | `NotificationVariant` | `-` | 配置通知表面外观变体。 |
-| `type` | `'default' \| 'info' \| 'success' \| 'warning' \| 'error'` | `'default'` | 通知语义状态类型。 |
+| `variant` | `NotificationVariant` | `'standard'` | 配置通知表面外观变体。 |
+| `status` | `'default' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'default'` | 通知语义状态。 |
 | `showIcon` | `boolean` | `true` | 是否显示状态图标。 |
 | `closable` | `boolean` | `false` | 是否显示关闭按钮。 |
 | `duration` | `number` | `3000` | 自动关闭延时（毫秒），非负数；传入 `0` 表示常驻。服务更新同一 ID 时，显式传入 `duration` 会重新计时。 |

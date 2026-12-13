@@ -50,11 +50,12 @@ Disabling an enclosing native `fieldset` closes the direct menu, including a men
 | `showHeaderOnEmpty` | `boolean` | `false` | Keep `header` visible when there are no matching nodes. |
 | `showFooterOnEmpty` | `boolean` | `false` | Keep `footer` visible when there are no matching nodes. |
 | `placeholder` | `string` | `-` | Placeholder shown when no selection is present. |
-| `border` | `boolean` | `true` | Render an outlined field border (`false` switches to the borderless `standard` variant). |
+| `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | Field surface variant; inherits `InputGroup` when omitted and falls back to `'outline'`. |
 | `maxTagCount` | `number` | `-` | Maximum number of selected tags rendered before collapsing remaining items into a `+N` tag. |
 | `loading` | `boolean` | `false` | Display loading state (combined with remote root loader activity). |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | Loading indicator display style. |
 | `error` | `boolean` | `-` | Display validation error state (inherits from form context when omitted). |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `disabled` | `boolean` | `-` | Disable interaction (inherits from form context when omitted). |
 | `readOnly` | `boolean` | `-` | Make the field read-only (inherits from form context when omitted). |
 | `readPretty` | `boolean` | `-` | Render the read-only presentation view (inherits from form context when omitted). |

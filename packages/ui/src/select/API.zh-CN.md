@@ -65,12 +65,9 @@
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | 字段边框与底色外观变体。 |
 | `placeholder` | `string` | - | 未选择时的占位提示文本。 |
 | `hint` | `boolean` | `false` | 是否启用浮动占位提示样式。 |
-| `line` | `boolean` | `true` | 是否显示底部装饰线。 |
 | `error` | `boolean` | - | 是否显示错误校验状态（省略时继承表单字段校验状态）。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `textAlign` | `'left' \| 'center' \| 'right'` | - | 字段内文本对齐方式。 |
-| `textColor` | `string` | - | 字段文本自定义颜色。 |
-| `focusColor` | `string` | - | 字段聚焦态强调色。 |
-| `blurColor` | `string` | - | 字段非聚焦态边框或线条颜色。 |
 | `loading` | `boolean` | `false` | 是否显示加载状态。 |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | 字段加载指示模式。 |
 | `showHeaderOnEmpty` | `boolean` | `false` | 结果列表为空时是否仍然显示下拉头部 `header`。 |
