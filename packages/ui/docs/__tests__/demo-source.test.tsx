@@ -83,7 +83,7 @@ it("opens a direct editor link after hydration without replacing mismatched serv
 
   const editor = await screen.findByRole<HTMLTextAreaElement>("textbox", { name: "A.en-US.tsx" });
   expect(editor.value).toBe(example);
-  expect(editor.closest(".dsr-workspace")?.getAttribute("dir")).toBe("rtl");
+  expect(editor.closest(".ds-pg")?.querySelector(".ds-pg-preview-host")?.getAttribute("dir")).toBe("rtl");
   expect(onRecoverableError).not.toHaveBeenCalled();
 });
 

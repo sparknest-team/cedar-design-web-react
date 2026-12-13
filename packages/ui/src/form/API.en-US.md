@@ -17,8 +17,8 @@ Submission and reset are handled by the native `form` that receives the event. A
 | `layout` | `'horizontal' \| 'vertical' \| 'inline'` | `'horizontal'` | Form layout arrangement. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | - | Default control size inherited by descendant fields. |
 | `itemDivider` | `boolean` | `false` | Renders dividers between form items. |
-| `labelAlign` | `'start' \| 'end' \| 'left' \| 'right'` | `'end'` | Label alignment across form items. |
-| `contentAlign` | `'start' \| 'end' \| 'left' \| 'right' \| 'center'` | `'start'` | Control content alignment across form items. |
+| `labelAlign` | `'start' \| 'end'` | `'end'` | Label alignment across form items. |
+| `contentAlign` | `'start' \| 'center' \| 'end'` | `'start'` | Control content alignment across form items. |
 | `autoLabelWidth` | `boolean` | `false` | In `'horizontal'` layout, automatically tracks the widest visible measured label. |
 | `labelColProps` | `FormColProps` | `{ span: 5, offset: 0 }` | Responsive `Col` props for labels; individual `FormItem`s can override it. |
 | `wrapperColProps` | `FormColProps` | `{ span: 19, offset: 0 }` | Responsive `Col` props for control wrappers; individual `FormItem`s can override it. |

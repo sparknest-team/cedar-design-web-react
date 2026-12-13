@@ -3,6 +3,7 @@ import { Form, type FormInstance } from "../../form";
 import { act, cleanup, fireEvent, render, waitFor, within } from "@testing-library/react";
 import { afterEach, onTestFinished, expect, it, vi } from "vitest";
 import { FormFieldContext } from "../../form/context";
+import { InputGroup } from "../../input";
 import Color, { colorProps } from "../index";
 
 afterEach(cleanup);
@@ -181,4 +182,15 @@ it("keeps the color editor group described when its popup crosses DOM roots", as
     host.remove();
     popup.remove();
   }
+});
+
+it("forwards variant and error to ColorPicker and inherits InputGroup variant", () => {
+  const view = render(<InputGroup variant="filled">
+    <Color aria-label="Inherited" />
+    <Color aria-label="Explicit" variant="standard" error />
+  </InputGroup>);
+  expect(view.getByRole("button", { name: "Inherited" }).classList.contains("c-color-picker--variant-filled")).toBe(true);
+  const explicit = view.getByRole("button", { name: "Explicit" });
+  expect(explicit.classList.contains("c-color-picker--variant-standard")).toBe(true);
+  expect(explicit.classList.contains("c-color-picker--error")).toBe(true);
 });

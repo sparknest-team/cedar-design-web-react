@@ -1,21 +1,54 @@
-import { useState } from "react";
-
-export default function PickupInstructions() {
-  const [title, setTitle] = useState("Delivery instructions");
+export default function TypographyBasic() {
   return (
     <CTypography>
-      <CTypography.Title heading={3} editable editText={title} onEditTextChange={setTitle} aria-label="Delivery instructions">
-        {title}
-      </CTypography.Title>
-      <CTypography.Paragraph style={{ maxWidth: "20em" }} ellipsis={{ rows: 2, expandable: true, showTooltip: true }}>
-        Show your pickup code at reception. If the desk is unattended, use the intercom on the right side of the lobby and verify the recipient’s name before collecting the parcel.
+      <CTypography.Title>Design system</CTypography.Title>
+      <CTypography.Paragraph>
+        A design is a plan or specification for the construction of an object or system or for the
+        implementation of an activity or process, or the result of that plan or specification in the
+        form of a prototype, product or process. The verb to design expresses the process of
+        developing a design.
       </CTypography.Paragraph>
-      <CTypography.Paragraph style={{ maxWidth: "16em" }} copyable
-        ellipsis={{ css: true, rows: 1, showTooltip: { type: "popover" } }}>
-        For an after-hours pickup, contact the duty officer in advance to confirm the entrance and collection time.
+      <CTypography.Paragraph>
+        In some cases, the direct construction of an object without an explicit prior plan (such as
+        in craftwork, some engineering, coding, and graphic design) may also be considered{" "}
+        <CTypography.Text bold>to be a design activity.</CTypography.Text>
       </CTypography.Paragraph>
-      <CTypography.Paragraph spacing="close">
-        Pickup code <CTypography.Text code copyable copyText="4518">4518</CTypography.Text>
+      <CTypography.Title heading={2}>Cedar Design</CTypography.Title>
+      <CTypography.Paragraph>
+        The component library defines a set of default particle variables, and a custom theme is to{" "}
+        <CTypography.Text mark>customize</CTypography.Text> and{" "}
+        <CTypography.Text underline>overwrite</CTypography.Text> this variable list.
+      </CTypography.Paragraph>
+      <CTypography.Paragraph blockquote>
+        A design is a plan or specification for the construction of an object or system or for the
+        implementation of an activity or process, or the result of that plan or specification in the
+        form of a <CTypography.Text code>prototype</CTypography.Text>,{" "}
+        <CTypography.Text code>product</CTypography.Text> or{" "}
+        <CTypography.Text code>process</CTypography.Text>. The verb to design expresses the process
+        of developing a design.
+      </CTypography.Paragraph>
+      <CTypography.Paragraph mark underline delete>
+        A design is a plan or specification for the construction of an object or system or for the
+        implementation of an activity or process.
+      </CTypography.Paragraph>
+      <CTypography.Paragraph>
+        <ul>
+          <li>
+            Architectural blueprints
+            <ul>
+              <li>Architectural blueprints</li>
+            </ul>
+          </li>
+          <li>Engineering drawings</li>
+          <li>Business processes</li>
+        </ul>
+      </CTypography.Paragraph>
+      <CTypography.Paragraph>
+        <ol>
+          <li>Architectural blueprints</li>
+          <li>Engineering drawings</li>
+          <li>Business processes</li>
+        </ol>
       </CTypography.Paragraph>
     </CTypography>
   );

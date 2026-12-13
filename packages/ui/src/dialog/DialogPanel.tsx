@@ -17,7 +17,7 @@ export interface DialogPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, "
   message?: ReactNode;
   messageAlign?: "left" | "center" | "right";
   titleAlign?: "start" | "center";
-  type?: "info" | "success" | "warning" | "error";
+  status?: "info" | "success" | "warning" | "danger";
   simple?: boolean;
   fullscreen?: boolean;
   draggable?: boolean;
@@ -50,7 +50,7 @@ interface PanelState {
 }
 
 export function DialogPanel({
-  dialogPrefix: prefix, panelRef, actions, pending, onHeaderPointerDown, title, message, children, type, simple, fullscreen, draggable,
+  dialogPrefix: prefix, panelRef, actions, pending, onHeaderPointerDown, title, message, children, status, simple, fullscreen, draggable,
   hideTitle, topDivider, bottomDivider, titleAlign = "center", messageAlign = "left",
   closable = true, closeButtonAriaLabel = "Close dialog", confirmButton = true, cancelButton = true,
   confirmButtonText, cancelButtonText, confirmButtonProps, cancelButtonProps, confirmButtonDisabled,
@@ -77,12 +77,12 @@ export function DialogPanel({
   return <div {...attrs} ref={panelRef} role="dialog" aria-modal="true" data-modal-focus-root="" tabIndex={-1}
     aria-busy={!!pending || undefined} aria-label={attrs["aria-label"] ?? ariaLabel ?? (typeof title === "string" ? title : undefined)}
     aria-labelledby={attrs["aria-labelledby"] ?? (!attrs["aria-label"] && !ariaLabel && !hideTitle && title != null && typeof title !== "string" ? titleId : undefined)}
-    className={[prefix, simple && prefix + "-simple", fullscreen && prefix + "-fullscreen",
+    className={[prefix, status && prefix + "--status-" + status, simple && prefix + "-simple", fullscreen && prefix + "-fullscreen",
       draggable && !fullscreen && prefix + "-draggable", className].filter(Boolean).join(" ")}>
     {!hideTitle && (title != null || closable) && <div onPointerDown={onHeaderPointerDown}
       className={prefix + "-header" + (topDivider ? " " + prefix + "-header--divider" : "")}>
       {title != null && <div id={titleId} className={prefix + "-title " + prefix + "-title-align-" + titleAlign}>
-        {type && <span className={prefix + "-title-icon"}><MessageIcon name={type === "error" ? "danger" : type}/></span>}{title}
+        {status && <span className={prefix + "-title-icon"}><MessageIcon name={status}/></span>}{title}
       </div>}
       {closable && <button type="button" className={prefix + "-close-btn"} aria-label={closeButtonAriaLabel}
         onClick={event => actions.close(event.nativeEvent)}><MessageIcon name="close"/></button>}

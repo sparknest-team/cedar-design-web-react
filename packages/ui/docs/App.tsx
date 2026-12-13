@@ -3,7 +3,7 @@ import { IconGithub, IconLanguage, IconPalette } from "@cedar-design/icons-react
 import { ComponentExamples, ExampleChapters, ExampleOutline, componentLinks } from "./ComponentExamples";
 import { DocsNavigation, DocsSearch, type DocsSearchItem } from "@sparknest/ui-doc-preview-react";
 import "@sparknest/ui-doc-preview-react/style.css";
-import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useState, type MouseEvent } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import navigation from "./component-navigation.json";
 import { dedicatedComponentPages, docsHref, i18nGuideRoute, isPracticeRoute, localizeDocsPath, mcpGuideRoute, quickstartRoute, readDocsLocation, referenceGuideRoute, styleGuideRoute, styleGuideSection, toolsRoute } from "./doc-routes";
 import brandLogo from "./brand-logo.svg";
@@ -166,17 +166,66 @@ export default function Docs() {
       document.getElementById(anchor)?.scrollIntoView();
     }
   }, [anchor, examplesPage, hash, page, temporalPage]);
+  const tocRef = useRef<HTMLElement>(null);
+  const [activeOutlineId, setActiveOutlineId] = useState("");
+  useEffect(() => {
+    function resolveAnchorId(href: string) {
+      const value = href.replace(/^#/, "");
+      return temporalRoute(value)?.anchor ?? value.split("/").at(-1) ?? "";
+    }
+    function syncActive() {
+      const nav = tocRef.current;
+      if (!nav) return;
+      const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("a[href^='#']"));
+      if (!links.length) {
+        setActiveOutlineId("");
+        return;
+      }
+      const ids = links.map((link) => resolveAnchorId(link.getAttribute("href") ?? "")).filter(Boolean);
+      let current = ids[0] ?? "";
+      for (const id of ids) {
+        const target = document.getElementById(id);
+        if (!target) continue;
+        if (target.getBoundingClientRect().top <= 120) {
+          current = id;
+        } else {
+          break;
+        }
+      }
+      setActiveOutlineId(current);
+    }
+    let raf = 0;
+    function onScroll() {
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        raf = 0;
+        syncActive();
+      });
+    }
+    syncActive();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, [page, temporalEnglish, hash]);
   const [dark, setDark] = useState(() => readPreference("theme") === "dark");
   const [rtl, setRtl] = useState(() => readPreference("direction") === "rtl");
   useLayoutEffect(() => {
     const root = document.documentElement;
+    const mode = dark ? "dark" : "light";
     root.lang = temporalEnglish ? "en-US" : "zh-CN";
     root.dir = rtl ? "rtl" : "ltr";
-    root.setAttribute("cedar-theme", dark ? "dark" : "light");
+    root.setAttribute("cedar-theme", mode);
+    root.dataset.theme = mode;
+    root.dataset.docsBrand = "default";
+    root.style.setProperty("color-scheme", mode);
     try {
       localStorage.setItem("cedar-react-docs-language", root.lang);
       localStorage.setItem("cedar-react-docs-direction", root.dir);
-      localStorage.setItem("cedar-react-docs-theme", dark ? "dark" : "light");
+      localStorage.setItem("cedar-react-docs-theme", mode);
     } catch {
       // The current selection still applies when browser storage is unavailable.
     }
@@ -282,7 +331,7 @@ export default function Docs() {
         <div className="mobile-components">
           <label>
             {temporalEnglish ? "Find a component" : "查找组件"}
-            <select value={href(componentRoute(nestedComponentRoutes.get(page) ?? page))} onChange={event => navigate(event.target.value)}>
+            <select className="mobile-components-select" value={href(componentRoute(nestedComponentRoutes.get(page) ?? page))} onChange={event => navigate(event.target.value)}>
               {groupedNavigation.map(group => (
                 <optgroup key={group.id} label={temporalEnglish ? group.en : group.label}>
                   {group.links.map(link => <option key={link.route} value={href(componentRoute(link.route))}>{temporalEnglish ? link.name : link.label}</option>)}
@@ -305,8 +354,8 @@ export default function Docs() {
         {page.startsWith("components/") ? <ComponentExamples route={page} english={temporalEnglish} /> : temporalPage ? <TemporalPage key={temporalPage} page={temporalPage} english={temporalEnglish} /> : page === "layout" ? <LayoutPage english={temporalEnglish} /> : page === "input" ? (
           <InputPage english={temporalEnglish} />
         ) : (
-          <main id="button" lang={temporalEnglish ? "en-US" : "zh-CN"}>
-            <h1>{temporalEnglish ? "Button" : "Button 按钮"}</h1>
+          <main id="button" className="ds-md-doc" lang={temporalEnglish ? "en-US" : "zh-CN"}>
+            <h1 className="ds-md-heading ds-md-h1">{temporalEnglish ? "Button" : "Button 按钮"}</h1>
             <p className="lead">{temporalEnglish
               ? "Trigger an action with a button. Use a link button for navigation."
               : "按钮用来触发操作，链接按钮用来导航。"}</p>
@@ -314,17 +363,17 @@ export default function Docs() {
             <ComponentApi page="button" english={temporalEnglish} />
           </main>
         )}
-        <nav className="toc" onClick={repeatOutlineJump} aria-label={temporalEnglish ? "On this page" : "本页目录"}>
+        <nav ref={tocRef} className="toc" onClick={repeatOutlineJump} aria-label={temporalEnglish ? "On this page" : "本页目录"}>
           {examplesPage ? (
             <>
-              <ExampleOutline id={exampleComponent} english={temporalEnglish} route={page} />
+              <ExampleOutline id={exampleComponent} english={temporalEnglish} route={page} activeId={activeOutlineId} />
               {hasComponentApi(exampleComponent, temporalEnglish) &&
-                <a href={"#" + page + "/" + exampleComponent + "-api"}>API</a>}
+                <a href={"#" + page + "/" + exampleComponent + "-api"} className={activeOutlineId === exampleComponent + "-api" ? "active" : undefined}>API</a>}
             </>
           ) : temporalPage || page === "button" || page === "input" ? (
             <>
-              <ExampleOutline id={page} english={temporalEnglish} route={temporalPage ? undefined : "components/" + page} />
-              <a href={temporalPage ? "#" + temporalPage + "-api" : "#" + componentRoute(page) + "/" + page + "-api"}>API</a>
+              <ExampleOutline id={page} english={temporalEnglish} route={temporalPage ? undefined : "components/" + page} activeId={activeOutlineId} />
+              <a href={temporalPage ? "#" + temporalPage + "-api" : "#" + componentRoute(page) + "/" + page + "-api"} className={activeOutlineId === (temporalPage ? temporalPage + "-api" : page + "-api") ? "active" : undefined}>API</a>
             </>
           ) : null}
         </nav>

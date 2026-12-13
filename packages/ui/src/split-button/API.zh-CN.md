@@ -11,7 +11,8 @@
 | `disabled` | `boolean` | `false` | 同时禁用主操作按钮与菜单触发按钮。也可通过 `buttonProps.disabled` 或 `triggerButtonProps.disabled` 单独禁用其中一个按钮。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 按钮组尺寸；省略时继承 `ConfigProvider` 尺寸或使用 `'md'`。 |
 | `variant` | `'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'` | `'outline'` | 按钮组外观变体。 |
-| `status` | `'default' \| 'primary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'default'` | 按钮组语义状态。 |
+| `shape` | `'default' \| 'rounded' \| 'pill'` | `'default'` | 分裂按钮组圆角形态。 |
+| `status` | `'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'default'` | 按钮组语义状态。 |
 | `color` | `string` | - | 按钮组自定义主色。 |
 | `textColor` | `string` | - | 按钮组自定义文字颜色。 |
 | `elevation` | `boolean \| number` | `false` | 按钮组阴影海拔层级。 |

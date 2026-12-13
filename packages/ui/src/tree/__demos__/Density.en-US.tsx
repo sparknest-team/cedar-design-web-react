@@ -84,7 +84,7 @@ export default function Density() {
         <div style={{ marginBottom: 20 }}>
           <CRadioGroup
             aria-label="Tree size"
-            variant="button"
+            variant="enclosed"
             value={size}
             onValueChange={(next) => {
               if (

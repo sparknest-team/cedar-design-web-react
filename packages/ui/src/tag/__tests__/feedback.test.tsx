@@ -190,13 +190,22 @@ it("ignores clicks and key activation in portalled tag content", () => {
 });
 
 it("applies the configured tag prefix to modifiers and child elements", () => {
-  render(<ConfigProvider prefixCls="custom"><Tag checkable closable nowrap icon="!" size="sm">Draft</Tag></ConfigProvider>);
+  render(<ConfigProvider prefixCls="custom"><Tag checkable closable nowrap icon="!" size="sm" shape="pill">Draft</Tag></ConfigProvider>);
   const tag = screen.getByRole("checkbox");
   expect(tag.classList.contains("custom-tag")).toBe(true);
+  expect(tag.classList.contains("custom-tag--variant-tonal")).toBe(true);
+  expect(tag.classList.contains("custom-tag--shape-pill")).toBe(true);
   expect(tag.classList.contains("custom-tag--size-sm")).toBe(true);
   expect(tag.querySelector(".custom-tag__icon")).toBeTruthy();
   expect(screen.getByText("Draft").className).toBe("custom-tag__text");
   expect(screen.getByRole("button").className).toBe("custom-tag__close-btn");
+});
+
+it.each(["default", "standard", "text", "outline", "tonal"] as const)("renders tag surface variant %s and control shapes", variant => {
+  const view = render(<Tag variant={variant} shape="rounded">Label</Tag>);
+  const tag = view.getByText("Label").closest(".c-tag")!;
+  expect(tag.classList.contains("c-tag--variant-" + variant)).toBe(true);
+  expect(tag.classList.contains("c-tag--shape-rounded")).toBe(true);
 });
 
 it("removes conditional title and action layout while preserving numeric content", () => {

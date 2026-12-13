@@ -8,10 +8,10 @@ Import `Tag`, `TagProps`, `TagInstance`, `TagColor`, and `TagVariant` from `@ced
 | --- | --- | --- | --- |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Size of the tag. |
 | `status` | `'default' \| 'primary' \| 'success' \| 'warning' \| 'danger'` | `'default'` | Semantic status color applied when `color` is not specified. |
-| `variant` | `'default' \| 'outline'` | `'default'` | Visual style variant: filled (`default`) or bordered (`outline`). |
+| `variant` | `'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'` | `'tonal'` | Surface appearance variant (`default` is solid filled; `tonal` is soft translucent). |
 | `color` | `TagColor \| string` | `-` | Preset palette color (`'red'`, `'orangered'`, `'orange'`, `'gold'`, `'lime'`, `'green'`, `'cyan'`, `'blue'`, `'brand'`, `'purple'`, `'pinkpurple'`, `'magenta'`, `'gray'`) or a custom CSS color string. |
 | `textColor` | `string` | `-` | Custom text color of the tag. |
-| `round` | `boolean` | `false` | Renders the tag with a pill-shaped rounded border. |
+| `shape` | `'default' \| 'rounded' \| 'pill'` | `'default'` | Outer corner shape of the tag. |
 | `nowrap` | `boolean` | `false` | Prevents text wrapping inside the tag. |
 | `checkable` | `boolean` | `false` | Enables checkable selection interaction (exposes `role="checkbox"` and `Enter` / `Space` keyboard toggling). |
 | `value` | `boolean` | `-` | Controlled checked state when `checkable` is enabled. |

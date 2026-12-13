@@ -16,8 +16,11 @@
 | `showHistory` | `boolean` | `false` | 是否显示历史颜色色板。 |
 | `historyColors` | `readonly string[]` | - | 历史颜色列表。 |
 | `disabled` | `boolean` | `false` | 是否禁用取色面板与触发器；在表单内未指定时继承表单禁用状态。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `disabledAlpha` | `boolean` | `false` | 是否禁用透明（Alpha）通道滑块与透明度输出。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 内置触发按钮尺寸（`hideTrigger={false}` 时生效）。 |
+| `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | 内置触发按钮表面变体；省略时继承 `InputGroup`，默认回退到 `'outline'`。 |
+| `error` | `boolean` | - | 是否显式呈现错误状态；省略时继承表单校验状态。 |
 | `showText` | `boolean` | `false` | 是否在内置触发按钮中显示当前格式化颜色文本。 |
 | `hideTrigger` | `boolean` | `true` | 为 `true` 时直接渲染内联取色面板；设为 `false` 时渲染触发器加下拉弹层面板。 |
 | `triggerProps` | `Omit<TriggerProps, 'children' \| 'content'>` | - | `hideTrigger={false}` 时透传给弹层 `Trigger` 的定位与打开状态配置。 |

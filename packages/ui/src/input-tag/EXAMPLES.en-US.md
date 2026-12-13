@@ -1,5 +1,11 @@
 ## Basic examples
 
+### Basic usage
+
+Basic usage of InputTag.
+
+<demo src="./__demos__/InputTagBasic.en-US.tsx"></demo>
+
 ### Add and edit tags
 
 Try direct entry and a draft editor with the same field.
@@ -7,6 +13,10 @@ Try direct entry and a draft editor with the same field.
 <demo src="./__demos__/InputTagDemo.en-US.tsx"></demo>
 
 ## Appearance and states
+
+### Appearance configuration comparison
+
+<demo src="__demos__/Appearance.en-US.tsx"></demo>
 
 ### Tag input sizes and states
 

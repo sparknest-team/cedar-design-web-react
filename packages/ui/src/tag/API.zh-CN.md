@@ -8,10 +8,10 @@
 | --- | --- | --- | --- |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 标签尺寸。 |
 | `status` | `'default' \| 'primary' \| 'success' \| 'warning' \| 'danger'` | `'default'` | 语义状态色；未指定 `color` 时生效。 |
-| `variant` | `'default' \| 'outline'` | `'default'` | 标签外观变体，支持填充（`default`）或描边（`outline`）样式。 |
+| `variant` | `'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'` | `'tonal'` | 标签表面外观变体（`default` 为实心填充，`tonal` 为柔和半透明底）。 |
 | `color` | `TagColor \| string` | `-` | 预设调色板名称（如 `'red'`、`'orangered'`、`'orange'`、`'gold'`、`'lime'`、`'green'`、`'cyan'`、`'blue'`、`'brand'`、`'purple'`、`'pinkpurple'`、`'magenta'`、`'gray'`）或任意自定义 CSS 颜色值。 |
 | `textColor` | `string` | `-` | 自定义标签文字颜色。 |
-| `round` | `boolean` | `false` | 是否展示为圆角胶囊形状。 |
+| `shape` | `'default' \| 'rounded' \| 'pill'` | `'default'` | 标签圆角形态。 |
 | `nowrap` | `boolean` | `false` | 是否禁止标签文本换行并启用单行截断包裹。 |
 | `checkable` | `boolean` | `false` | 是否启用可选中交互（启用后根节点具备 `role="checkbox"` 与键盘 `Enter` / 空格切换能力）。 |
 | `value` | `boolean` | `-` | `checkable` 开启时的受控选中状态。 |

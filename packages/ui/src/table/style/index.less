@@ -777,7 +777,7 @@
     .c-table-container {
       border-top: var(~"--c-table-border-width") var(~"--c-table-border-style")
         var(~"--c-table-border-color");
-      border-left: var(~"--c-table-border-width") var(~"--c-table-border-style")
+      border-inline-start: var(~"--c-table-border-width") var(~"--c-table-border-style")
         var(~"--c-table-border-color");
     }
 
@@ -811,7 +811,7 @@
 
   &-border:not(&-border-cell) {
     .c-table-container {
-      border-right: var(~"--c-table-border-width")
+      border-inline-end: var(~"--c-table-border-width")
         var(~"--c-table-border-style") var(~"--c-table-border-color");
     }
   }
@@ -819,40 +819,40 @@
   &-border-cell {
     .c-table-th,
     .c-table-td:not(.c-table-tr-expand) {
-      border-right: var(~"--c-table-border-width")
+      border-inline-end: var(~"--c-table-border-width")
         var(~"--c-table-border-style") var(~"--c-table-border-color");
     }
 
     .c-table-th-resizing,
     .c-table-td-resizing:not(.c-table-tr-expand) {
-      border-right-color: var(~"--c-table-resizing-border-color");
+      border-inline-end-color: var(~"--c-table-resizing-border-color");
     }
   }
 
   &-border-header-cell {
     .c-table-th {
-      border-right: var(~"--c-table-border-width")
+      border-inline-end: var(~"--c-table-border-width")
         var(~"--c-table-border-style") var(~"--c-table-border-color");
       border-bottom: var(~"--c-table-border-width")
         var(~"--c-table-border-style") var(~"--c-table-border-color");
     }
     .c-table-th-resizing,
     .c-table-td-resizing:not(.c-table-tr-expand) {
-      border-right-color: var(~"--c-table-resizing-border-color");
+      border-inline-end-color: var(~"--c-table-resizing-border-color");
     }
   }
 
   &-border&-border-header-cell {
     thead {
       .c-table-tr:first-child .c-table-th:last-child {
-        border-right: 0;
+        border-inline-end: 0;
       }
     }
   }
 
   &-border-body-cell {
     .c-table-td:not(:last-child):not(.c-table-tr-expand) {
-      border-right: var(~"--c-table-border-width")
+      border-inline-end: var(~"--c-table-border-width")
         var(~"--c-table-border-style") var(~"--c-table-border-color");
     }
   }

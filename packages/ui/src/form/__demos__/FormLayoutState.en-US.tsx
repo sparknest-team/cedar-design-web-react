@@ -18,7 +18,7 @@ const modeOptions = [
   { label: "Double click", value: "dblclick" },
 ];
 
-const contentAlignOptions = ["start", "end", "left", "center", "right"].map(value => ({
+const contentAlignOptions = (["start", "center", "end"] as const).map(value => ({
   label: value,
   value,
 }));
@@ -55,7 +55,7 @@ export default function FormLayoutState() {
           <CRadioGroup
             aria-label="Form layout"
             options={layoutOptions}
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={layout}
             onValueChange={next => {
@@ -80,7 +80,7 @@ export default function FormLayoutState() {
           <CRadioGroup
             aria-label="Edit mode"
             options={modeOptions}
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={mode}
             onValueChange={next => {
@@ -92,11 +92,11 @@ export default function FormLayoutState() {
           <CRadioGroup
             aria-label="Content alignment"
             options={contentAlignOptions}
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={contentAlign}
             onValueChange={next => {
-              if (next === "start" || next === "end" || next === "left" || next === "center" || next === "right") {
+              if (next === "start" || next === "center" || next === "end") {
                 setContentAlign(next);
               }
             }}
@@ -121,7 +121,7 @@ export default function FormLayoutState() {
         contentAlign={contentAlign}
         editMode={mode}
         readPretty={readPretty}
-        labelAlign="left"
+        labelAlign="start"
         labelColFlex="6rem"
       >
         <CFormItem field="name" label="Name" required>

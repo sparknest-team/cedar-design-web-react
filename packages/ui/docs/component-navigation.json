@@ -243,11 +243,6 @@
       "name": "Switch 开关"
     },
     {
-      "id": "segmented",
-      "group": "entry",
-      "name": "Segmented 分段控制器"
-    },
-    {
       "id": "slider",
       "group": "entry",
       "name": "Slider 滑块"

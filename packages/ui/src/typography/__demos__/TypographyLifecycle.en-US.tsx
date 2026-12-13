@@ -1,35 +1,30 @@
-import { useState } from "react";
+import { Activity, useState } from "react";
 
 export default function TypographyLifecycle() {
-  const [shown, setShown] = useState(true);
-  const [disabled, setDisabled] = useState(false);
+  const [active, setActive] = useState(true);
+  const [mounted, setMounted] = useState(true);
   const [copies, setCopies] = useState(0);
 
   return (
-    <CSpace direction="column" align="flex-start" size={12}>
-      <CSpace wrap align="center" size={12}>
-        <CButton size="sm" onClick={() => setShown(value => !value)}>
-          {shown ? "Hide text" : "Show text"}
-        </CButton>
-        <CCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>
-          Disable operations
-        </CCheckbox>
+    <div>
+      <CSpace wrap size={8}>
+        <CButton onClick={() => setActive(value => !value)}>Toggle Activity</CButton>
+        <CButton onClick={() => setMounted(value => !value)}>Unmount / Mount</CButton>
       </CSpace>
-      {shown && (
-        <div style={{ maxWidth: 200 }}>
-          <CTypography.Paragraph
-            ellipsis={{ css: true, rows: 1 }}
-            editable
+      <p>
+        Copy notifications: {copies}. Copy repeatedly and wait 3 seconds, or hide and reveal after copying.
+      </p>
+      {mounted && (
+        <Activity mode={active ? "visible" : "hidden"}>
+          <CTypography.Text
             copyable
-            disabled={disabled}
-            copyDelay={800}
+            ellipsis={{ rows: 1, expandable: true }}
             onCopy={() => setCopies(value => value + 1)}
           >
-            This paragraph stays truncated when editing and copying are disabled.
-          </CTypography.Paragraph>
-        </div>
+            Typography measurement and copy feedback lifecycle example: repeated copies keep only the latest feedback, and hiding or unmounting cancels pending work.
+          </CTypography.Text>
+        </Activity>
       )}
-      <output aria-live="polite">{`Successful copies: ${copies}`}</output>
-    </CSpace>
+    </div>
   );
 }

@@ -11,12 +11,15 @@ Import `Color`, `ColorProps`, and `ColorInstance` from `@cedar-design/ui-react/c
 | `format` | `'hex' \| 'rgb'` | - | Output color format (`'hex'` or `'rgb'`). |
 | `disabledAlpha` | `boolean` | `false` | Disables editing the opacity (alpha) channel. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Built-in color trigger size. |
+| `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | Trigger surface variant; inherits `InputGroup` when omitted and falls back to `'outline'`. |
+| `error` | `boolean` | - | Explicit error state; inherits form validation state when omitted. |
 | `showText` | `boolean` | `false` | Displays the formatted color string inside the trigger. |
 | `showPreset` | `boolean` | `false` | Shows preset color swatches in the picker panel. |
 | `presetColors` | `readonly string[]` | - | Custom preset swatch colors. |
 | `showHistory` | `boolean` | `false` | Shows recently used history swatches in the picker panel. |
 | `historyColors` | `readonly string[]` | - | History swatch color strings. |
 | `disabled` | `boolean` | - | Disables the field; inherits form state when omitted. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `readOnly` | `boolean` | - | Makes the field read-only; inherits form state when omitted. |
 | `colorPickerProps` | `Partial<ColorPickerProps>` | `{}` | Additional options forwarded to the underlying `ColorPicker`. |
 | `aria-label` | `string` | - | Accessible label naming the color field. |

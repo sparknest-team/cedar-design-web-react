@@ -16,7 +16,7 @@ export default function AlertAppearanceDemo() {
         <CFormItem layout="vertical" size="sm" label="variant">
           <CRadioGroup
             aria-label="variant"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={["default", "text", "tonal", "outline", "standard"]}
             value={variant}
@@ -26,7 +26,7 @@ export default function AlertAppearanceDemo() {
         <CFormItem layout="vertical" size="sm" label="status">
           <CRadioGroup
             aria-label="status"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...choices.status]}
             value={status}

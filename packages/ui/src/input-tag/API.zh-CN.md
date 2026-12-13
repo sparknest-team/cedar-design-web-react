@@ -36,13 +36,10 @@
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | - | 字段尺寸。 |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | - | 字段外观变体。 |
 | `hint` | `boolean` | - | 是否启用浮动占位提示。 |
-| `line` | `boolean` | `true` | 是否显示聚焦底线。 |
 | `error` | `boolean` | - | 是否显示错误状态外观。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `loading` | `boolean` | `false` | 是否显示加载等待状态。 |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | 加载指示器模式。 |
-| `textColor` | `string` | - | 自定义字段文字颜色。 |
-| `focusColor` | `string` | - | 自定义聚焦态颜色。 |
-| `blurColor` | `string` | - | 自定义失焦态颜色。 |
 | `placeholder` | `string` | - | 输入框占位文本。 |
 | `disabled` | `boolean` | - | 是否禁用字段；未设置时继承分组或表单状态。 |
 | `readOnly` | `boolean` | - | 是否将字段设为只读；未设置时继承分组或表单状态。 |

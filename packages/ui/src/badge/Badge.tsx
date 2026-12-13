@@ -32,7 +32,12 @@ const BadgeControl = forwardRef<BadgeInstance, BadgeProps>(function Badge(props,
   const offset: CSSProperties = {}
   if (!inline && Number.isFinite(offsetX) && offsetX !== 0) offset[position.includes('left') ? 'marginLeft' : 'marginRight'] = offsetX
   if (Number.isFinite(offsetY) && offsetY !== 0) offset[inline ? (inlinePosition === 'start' ? 'marginBlockStart':'marginBlockEnd') : position.startsWith('bottom') ? 'marginBottom':'marginTop'] = offsetY
-  const paint: CSSProperties = variant === 'outline' ? {borderColor:color,color:textColor || color} : {backgroundColor:color,color:textColor}
+  const paint: CSSProperties =
+    variant === 'outline'
+      ? { borderColor: color, color: textColor || color }
+      : variant === 'tonal'
+        ? { backgroundColor: color ? `color-mix(in srgb, ${color} 15%, transparent)` : undefined, color: textColor || color }
+        : { backgroundColor: color, color: textColor }
   const classes = [
     n(), n(inline ? '--mode-inline' : '--mode-floating'),
     n(inline ? '--inline-position-'+inlinePosition : '--position-'+position),

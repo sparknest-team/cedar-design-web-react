@@ -1,14 +1,14 @@
 ## Basic examples
 
+### Basic usage
+
+<demo src="./__demos__/basic.en-US.tsx"></demo>
+
 ### Control Sizes
 
 Change the size and appearance to compare field heights, clear actions, and single-line selected tags.
 
 <demo src="../field-decorator/__demos__/ControlSizes.en-US.tsx"></demo>
-
-### Basic usage
-
-<demo src="./__demos__/basic.en-US.tsx"></demo>
 
 ### Name and password fields
 

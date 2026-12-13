@@ -47,7 +47,7 @@ export default function FormFieldSpecialized() {
         <CRadioGroup
           aria-label="字段展示方式"
           options={presentations}
-          variant="button"
+          variant="enclosed"
           size="sm"
           value={editMode}
           editMode="direct"

@@ -11,6 +11,9 @@ A native form reset restores uncontrolled defaults without emitting selection ca
 | `checked` | `boolean \| CheckboxValue[] \| null` | - | Controlled standalone model supporting a boolean (checked state) or an array collection (adding/removing this checkbox's `value`). Inside a group, `CheckboxGroup` owns the model. |
 | `defaultChecked` | `boolean \| CheckboxValue[] \| null` | `false` | Initial uncontrolled standalone model. |
 | `value` | `CheckboxValue` (`string \| number \| boolean`) | `true` | Value represented by this checkbox in collection models or `CheckboxGroup`. |
+| `variant` | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` | Visual variant; group setting takes precedence |
+| `size` | `ComponentSize` | `undefined` | Segment control size (`xs`–`xl`); inherits group or form when omitted |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color when checked; inherits group when omitted |
 | `indeterminate` | `boolean` | `false` | Mixed state; the native input owns its `checked` and `indeterminate` properties and returns to the committed state after a canceled native click. |
 | `disabled` | `boolean` | - | Disables the checkbox; inherits group or form state when omitted. |
 | `readOnly` | `boolean` | - | Makes the checkbox read-only while keeping the input focusable. |
@@ -76,7 +79,11 @@ Access instance methods through `ref` (`CheckboxInstance`).
 | `value` | `CheckboxValue[] \| null` | - | Controlled array of selected values. |
 | `defaultValue` | `CheckboxValue[]` | `[]` | Initial uncontrolled array of selected values. |
 | `max` | `number` | - | Upper limit on the number of selected items (non-negative integer). |
+| `variant` | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` | Group visual variant |
+| `size` | `ComponentSize` | `undefined` | Group segment size (`xs`–`xl`); inherits form when omitted |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color inherited by checked items |
 | `orientation` | `'horizontal' \| 'vertical'` | - | Horizontal or vertical layout orientation. |
+| `block` | `boolean` | `false` | Whether to stretch to the parent width; equal-width items in horizontal segmented variants. |
 | `options` | `ChoiceOptions` | - | Accepts primitives, option records, or an async loader receiving `""` and `{ signal }`. |
 | `fieldNames` | `ChoiceFieldNames` | - | Maps custom keys for `value`, `label`, `disabled`, `readonly`, and `indeterminate`. |
 | `disabled` | `boolean` | - | Disables all group options; inherits form state when omitted. |

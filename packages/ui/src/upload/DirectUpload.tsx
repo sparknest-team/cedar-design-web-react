@@ -3,6 +3,7 @@ import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { eventOriginatesWithin } from "../_utils/event-origin";
 import {forwardRef,Fragment,useCallback,useImperativeHandle,useRef,useState,type AriaAttributes,type ReactNode,type Ref} from "react";
 import {elevationClass} from "@cedar-design/shared-react";
+import type {SemanticStatus} from "../_utils/constant";
 import {useRippleRef} from "../ripple";
 import {useFormField,mergeDescription,useFormErrorDescription} from "../form/context";
 import {useI18n} from "../locale";
@@ -17,6 +18,7 @@ import type {UploadCapture,UploadItemSlotProps,UploadExpose,UploadFileItem,Uploa
 export interface DirectUploadProps extends Omit<UseUploaderOptions,"onPreview">,UploadStyleProps,AriaAttributes {
   id?:string;
   ref?:Ref<UploadExpose>;
+  status?:SemanticStatus;
   readPretty?:boolean;
   emptyText?:string;
   emptyValues?:readonly unknown[];
@@ -72,6 +74,8 @@ export const DirectUpload = forwardRef<UploadExpose, UploadControlProps>(functio
   const reading=props.readPretty ?? settings.readPretty ?? false;
   const disabled=reading || (props.disabled ?? settings.disabled);
   const readOnly=props.readOnly ?? settings.readOnly;
+  const status=props.status ?? settings.status;
+  const error=settings.invalid;
   const blocked=!!(disabled || readOnly);
   const [media,setMedia]=useState<PreviewState|null>(null);
   const lease=useRef<(()=>void)|undefined>(undefined);
@@ -227,7 +231,7 @@ export const DirectUpload = forwardRef<UploadExpose, UploadControlProps>(functio
       </div>}</Fragment>;
   })}</div>;
   return <div {...aria} aria-busy={uploader.guardPending || props["aria-busy"]} role="group" aria-labelledby={props["aria-labelledby"] ?? (props["aria-label"]?undefined:settings.labelId)}
-    aria-describedby={description} className={["c-upload","c-upload--"+(props.listType ?? "text"),props.className].filter(Boolean).join(" ")} style={props.style}>
+    aria-describedby={description} className={["c-upload","c-upload--"+(props.listType ?? "text"),status && "c-upload--status-"+status,error && "c-upload--error",disabled && "c-upload--disabled",props.className].filter(Boolean).join(" ")} style={props.style}>
     <input id={controlId} ref={uploader.inputRef} className="c-upload__input" type="file" disabled={blocked}
       aria-describedby={description} accept={props.accept} capture={props.capture || undefined} multiple={props.multiple || props.directory}
       {...(props.directory?{webkitdirectory:""}:{})} onChange={uploader.handleInputChange}/>

@@ -6,6 +6,8 @@ Show a title, message body, and footer action.
 
 <demo src="./__demos__/NotificationBasics.en-US.tsx"></demo>
 
+## Appearance and states
+
 ### Appearance and same-ID updates
 
 Compare statuses and variants, then update a running export.

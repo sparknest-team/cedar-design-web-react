@@ -12,6 +12,12 @@
 
 <demo src="./__demos__/TriggerPosition.en-US.tsx"></demo>
 
+## Appearance and states
+
+### Appearance configuration comparison
+
+<demo src="__demos__/Appearance.en-US.tsx"></demo>
+
 ## Selection and validation
 
 ### Drag and drop

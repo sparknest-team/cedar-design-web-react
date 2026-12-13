@@ -1637,26 +1637,6 @@
         "default": "./es/themes/dark/index.cjs"
       }
     },
-    "./themes/maple-dark": {
-      "import": {
-        "types": "./es/themes/maple-dark/index.d.ts",
-        "default": "./es/themes/maple-dark/index.js"
-      },
-      "require": {
-        "types": "./es/themes/maple-dark/index.d.cts",
-        "default": "./es/themes/maple-dark/index.cjs"
-      }
-    },
-    "./themes/maple-light": {
-      "import": {
-        "types": "./es/themes/maple-light/index.d.ts",
-        "default": "./es/themes/maple-light/index.js"
-      },
-      "require": {
-        "types": "./es/themes/maple-light/index.d.cts",
-        "default": "./es/themes/maple-light/index.cjs"
-      }
-    },
     "./infinite-scroll": {
       "import": {
         "types": "./es/infinite-scroll/index.d.ts",
@@ -1800,30 +1780,6 @@
     "./radio/style.css": {
       "types": "./es/style.d.ts",
       "default": "./es/radio/style.css"
-    },
-    "./segmented": {
-      "import": {
-        "types": "./es/segmented/index.d.ts",
-        "default": "./es/segmented/index.js"
-      },
-      "require": {
-        "types": "./es/segmented/index.d.cts",
-        "default": "./es/segmented/index.cjs"
-      }
-    },
-    "./segmented/style": {
-      "import": {
-        "types": "./es/segmented/style/index.d.ts",
-        "default": "./es/segmented/style/index.js"
-      },
-      "require": {
-        "types": "./es/segmented/style/index.d.cts",
-        "default": "./es/segmented/style/index.cjs"
-      }
-    },
-    "./segmented/style.css": {
-      "types": "./es/style.d.ts",
-      "default": "./es/segmented/style.css"
     },
     "./rate": {
       "import": {
@@ -2622,7 +2578,7 @@
     "@cedar-design/icons-react": "workspace:*",
     "@cedar-design/shared-react": "workspace:*",
     "@cedar-design/use-react": "workspace:*",
-    "@sparknest/ui-doc-preview-react": "^0.3.2",
+    "@sparknest/ui-doc-preview-react": "^0.5.0",
     "@types/lodash-es": "4.17.12",
     "lodash-es": "4.18.1"
   },

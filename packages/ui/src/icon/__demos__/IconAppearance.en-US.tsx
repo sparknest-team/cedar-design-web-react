@@ -1,37 +1,21 @@
-import { useState } from "react";
-
 export default function IconAppearance() {
-  const [size, setSize] = useState(" 24 ");
-  const [color, setColor] = useState("#2379a8");
-
   return (
-    <CSpace direction="column" align="flex-start" size={12}>
-      <CSpace wrap align="center" size={12}>
-        <span>Icon size</span>
-        <CRadioGroup
-          variant="button"
-          size="sm"
-          aria-label="Icon size"
-          value={size}
-          options={[
-            { label: "24px", value: " 24 " },
-            { label: "32px", value: "32" },
-            { label: "1.5rem", value: "1.5rem" },
-          ]}
-          onValueChange={next => { if (typeof next === "string") setSize(next); }}
-        />
-        <span>Icon color</span>
-        <CColor
-          size="sm"
-          aria-label="Icon color"
-          value={color}
-          showText
-          onValueChange={next => { if (next) setColor(next); }}
-        />
-      </CSpace>
-      <p style={{ margin: 0 }}>
-        <CIcon role="img" aria-label="Favorite marker" size={size} color={color}><CIconStar /></CIcon>
-      </p>
-    </CSpace>
+    <div style={{ display: "grid", gap: 24, minWidth: 0, maxWidth: "100%" }}>
+      <section style={{ minWidth: 0, maxWidth: "100%" }} data-comparison-scene="size">
+        <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>Icon Size</h4>
+        <CSpace wrap align="center" size={24}>
+          <CIcon size={20}><CIconCheckCircle /></CIcon>
+          <CIcon size={28}><CIconCheckCircle /></CIcon>
+          <CIcon size={36}><CIconCheckCircle /></CIcon>
+        </CSpace>
+      </section>
+      <section style={{ minWidth: 0, maxWidth: "100%" }} data-comparison-scene="color">
+        <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>Icon Color</h4>
+        <CSpace wrap align="center" size={24}>
+          <CIcon size={28} color="var(--c-color-primary)"><CIconCheckCircle /></CIcon>
+          <CIcon size={28} color="var(--c-color-success)"><CIconCheckCircle /></CIcon>
+        </CSpace>
+      </section>
+    </div>
   );
 }

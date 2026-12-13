@@ -9,7 +9,7 @@ export default function StepsWithoutLines() {
     <>
       <CRadioGroup
         aria-label="当前步骤状态"
-        variant="button"
+        variant="enclosed"
         style={{ marginBottom: 16 }}
         value={status}
         options={statuses}

@@ -1,14 +1,14 @@
 ## 基础示例
 
+### 基础用法
+
+<demo src="./__demos__/basic.zh-CN.tsx"></demo>
+
 ### 表单控件尺寸对照
 
 切换尺寸和外观，比较同一行的控件高度、清空按钮和不换行的已选标签。
 
 <demo src="../field-decorator/__demos__/ControlSizes.zh-CN.tsx"></demo>
-
-### 基础用法
-
-<demo src="./__demos__/basic.zh-CN.tsx"></demo>
 
 ### 姓名与密码组合
 

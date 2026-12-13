@@ -10,6 +10,7 @@ import {
   forwardRef,
   useId,
   useImperativeHandle,
+  useContext,
   useRef,
   useState,
   type ComponentPropsWithRef,
@@ -34,6 +35,7 @@ import { preservesLockedDateEndpoints, sameDateInput } from "./use-date-selectio
 import { FieldDecorator } from "../_components/FieldDecorator";
 import { FieldClearButton } from "../_components/FieldClearButton";
 import type { InputProps } from "../input/props";
+import { InputGroupContext } from "../input/context";
 import { useRangeFieldLabel, useFieldEmptyValues, useFormField, mergeDescription } from "../form/context";
 import { useI18n } from "../locale";
 import {
@@ -59,14 +61,11 @@ type Decoration = Pick<
   InputProps,
   | "size"
   | "variant"
+  | "status"
   | "hint"
-  | "line"
   | "error"
   | "loading"
   | "loadingMode"
-  | "textColor"
-  | "focusColor"
-  | "blurColor"
   | "prefix"
   | "suffix"
 >;
@@ -157,15 +156,12 @@ function Field({
     separator,
     readOnly,
     size,
-    variant = "outline",
-    hint = false,
-    line,
+    variant,
+    status,
+    hint,
     error,
     loading,
     loadingMode,
-    textColor,
-    focusColor,
-    blurColor,
     prefix,
     suffix,
     ...rest
@@ -181,9 +177,13 @@ function Field({
     : panelOptions?.dayStartOfWeek;
   const { className, style, id, onFocus, onBlur, onClick, inputAttrs: _removedInputAttrs, ...attrs } =
     rootProps as typeof rootProps & { inputAttrs?: unknown };
+  const group = useContext(InputGroupContext);
   const { settings, controlId } = useFormField(id);
   useFieldEmptyValues(settings, emptyValues);
   const fieldError = error ?? settings.invalid;
+  const fieldStatus = status ?? group?.status ?? settings.status;
+  const resolvedVariant = variant ?? group?.variant ?? "outline";
+  const resolvedSize = size ?? group?.size ?? settings.size ?? "md";
   const rangeLabel = useRangeFieldLabel(controlId);
   const groupLabel = range && !renderSelected ? rangeLabel : undefined;
   const { locale, t, i18nMessage } = useI18n();
@@ -195,8 +195,8 @@ function Field({
   const [local, setLocal] = useState<DateSelection>(props.defaultValue);
   const controlled = Object.hasOwn(props, "value"),
     value = controlled ? props.value : local;
-  const readonly = readOnly ?? props.readonly ?? settings.readOnly ?? false;
-  const disabled = props.disabled ?? settings.disabled ?? false;
+  const readonly = readOnly ?? props.readonly ?? group?.readOnly ?? settings.readOnly ?? false;
+  const disabled = props.disabled ?? group?.disabled ?? settings.disabled ?? false;
   const locks = [0, 1].map((i) =>
     Array.isArray(disabled) ? !!disabled[i] : !!disabled,
   );
@@ -396,7 +396,7 @@ function Field({
         {renderRead ? renderRead({ value, text: summary }) : summary}
       </div>
     );
-  const showHint = !(settings.hasOuterLabel ?? settings.labelId) && hint;
+  const showHint = !(settings.hasOuterLabel ?? settings.labelId) && Boolean(hint ?? group?.hint);
   if (mode !== "direct")
     return (
       <div className={className} style={style}>
@@ -555,17 +555,14 @@ function Field({
           decorativeHint
           className={"c-picker-field " + (range ? "c-date-range" : "c-date")}
           id={controlId}
-          size={size ?? settings.size ?? "md"}
-          variant={variant}
+          size={resolvedSize}
+          variant={resolvedVariant}
+          status={fieldStatus}
           disabled={disabledByFieldset || (range ? locks.every(Boolean) : !!locks[0])}
           readOnly={readonly}
           hint={showHint}
-          line={line}
           error={fieldError}
           loading={loading} loadingMode={loadingMode}
-          textColor={textColor}
-          focusColor={focusColor}
-          blurColor={blurColor}
           filled={texts.some(Boolean)}
           focused={focused}
           composing={false}

@@ -24,7 +24,7 @@ If a custom button callback synchronously replaces the `beforeConfirm` or `befor
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `type` | `'info' \| 'success' \| 'warning' \| 'error'` | `'info'` | Semantic status type and default status icon. |
+| `status` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | Semantic status and default status icon. |
 | `confirmButtonText` | `string` | `-` | Confirm button label; defaults to the active locale message. |
 | `cancelText` | `string` | `-` | Cancel button label; defaults to the active locale message. |
 | `confirmButtonLoading` | `boolean` | `false` | Loading state of the confirm button. |
@@ -40,7 +40,7 @@ If a custom button callback synchronously replaces the `beforeConfirm` or `befor
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | Trigger element wrapped by `Popconfirm`. |
 | `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | Custom trigger renderer; spread `scope.bindReference()` onto the actual trigger element. |
 | `content` | `ReactNode` | Confirmation message body content. |
-| `icon` | `ReactNode` | Custom leading icon overriding the default icon for `type`. |
+| `icon` | `ReactNode` | Custom leading icon overriding the default icon for `status`. |
 
 ### Event Callbacks
 

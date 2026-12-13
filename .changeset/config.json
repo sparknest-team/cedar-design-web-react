@@ -25,7 +25,6 @@
   "ignore": [
     "@cedar-design/cli-react",
     "@cedar-design/shared-react",
-    "@cedar-design/ui-playground-react",
     "@cedar-design/use-react",
     "cedar-vscode-extension-react"
   ]

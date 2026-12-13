@@ -1,14 +1,12 @@
-import { useState } from "react";
-
 export default function TypographyTitles() {
-  const [compact, setCompact] = useState(false);
-
   return (
-    <CSpace direction="column" align="flex-start" size={12}>
-      <CCheckbox checked={compact} onValueChange={next => setCompact(next === true)}>
-        使用四级标题
-      </CCheckbox>
-      <CTypography.Title heading={compact ? 4 : 2}>产品更新</CTypography.Title>
-    </CSpace>
+    <CTypography>
+      <CTypography.Title>H1. The Pragmatic Romanticism</CTypography.Title>
+      <CTypography.Title heading={2}>H2. The Pragmatic Romanticism</CTypography.Title>
+      <CTypography.Title heading={3}>H3. The Pragmatic Romanticism</CTypography.Title>
+      <CTypography.Title heading={4}>H4. The Pragmatic Romanticism</CTypography.Title>
+      <CTypography.Title heading={5}>H5. The Pragmatic Romanticism</CTypography.Title>
+      <CTypography.Title heading={6}>H6. The Pragmatic Romanticism</CTypography.Title>
+    </CTypography>
   );
 }

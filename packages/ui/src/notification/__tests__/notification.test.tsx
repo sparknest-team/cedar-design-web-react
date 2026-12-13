@@ -57,14 +57,15 @@ it('exposes the alert node and releases the deadline immediately on manual dismi
 it('uses the Cedar status and close glyphs when the slots have no overrides', () => {
   const glyphs = {
     default: 'info-circle-fill', info: 'info-circle-fill', success: 'check-circle-fill',
-    warning: 'exclamation-circle-fill', error: 'close-circle-fill',
+    warning: 'exclamation-circle-fill', danger: 'close-circle-fill',
   } as const
-  const sample = (type: keyof typeof glyphs) =>
-    <ul><NotificationComponent type={type} duration={0} closable /></ul>
+  const sample = (status: keyof typeof glyphs) =>
+    <ul><NotificationComponent status={status} duration={0} closable /></ul>
   const view = render(sample('default'))
-  for (const type of Object.keys(glyphs) as (keyof typeof glyphs)[]) {
-    view.rerender(sample(type))
-    expect(screen.getByRole('alert').querySelector('.c-notification-icon .c-icon-' + glyphs[type])).toBeTruthy()
+  expect(screen.getByRole('alert').classList.contains('c-notification--variant-standard')).toBe(true)
+  for (const status of Object.keys(glyphs) as (keyof typeof glyphs)[]) {
+    view.rerender(sample(status))
+    expect(screen.getByRole('alert').querySelector('.c-notification-icon .c-icon-' + glyphs[status])).toBeTruthy()
     expect(screen.getByRole('button').querySelector('.c-icon-close')).toBeTruthy()
   }
 })

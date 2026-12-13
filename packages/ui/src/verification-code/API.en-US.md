@@ -15,20 +15,18 @@ The root element accepts native `HTMLAttributes<HTMLDivElement>` attributes (inc
 | `formatter` | `(inputValue: string, index: number, value: string) => string \| boolean` | `-` | Per-character formatter and validator (`VerificationCodeFormatter`); return a string to replace the character or `false` to skip it. |
 | `masked` | `boolean` | `false` | Mask entered characters visually. |
 | `maskSymbol` | `string` | `'•'` | Masking symbol shown when `masked` is enabled (uses the first character). |
-| `gutter` | `number \| string` | `-` | Spacing between adjacent cells (numbers are treated as `px`). |
+| `gutter` | `number \| string` | `-` | Spacing between adjacent cells (numbers are treated as `px`; `0` or `'0px'` enables compact collapsed-border mode). |
 | `align` | `'start' \| 'center' \| 'end'` | `'center'` | Horizontal alignment of the cell group (`VerificationCodeAlign`). |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Cell input size (inherits from an enclosing `Form` when omitted). |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | Cell input visual variant (`VerificationCodeVariant`). |
 | `disabled` | `boolean` | `-` | Disable interaction (inherits from form context when omitted). |
 | `readOnly` | `boolean` | `-` | Make cells read-only (inherits from form context when omitted). |
 | `error` | `boolean` | `-` | Display error styling (inherits from form validation state when omitted). |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `ariaLabel` | `string` | `-` | Accessible name for the group (or pass native `aria-label`); a named group includes the cell position (such as `1/6`) in each cell's accessible label. |
 | `autoFocus` | `boolean` | `false` | Focus the target cell automatically on mount. |
 | `allowPaste` | `boolean` | `true` | Allow pasting text into the verification code cells. |
 | `pasteTransform` | `(text: string) => string` | `-` | Transform pasted text before filtering by `type`. |
-| `textColor` | `string` | `-` | Custom text color for cell inputs. |
-| `focusColor` | `string` | `-` | Custom border/highlight color when a cell is focused. |
-| `blurColor` | `string` | `-` | Custom color when a cell is blurred. |
 | `editMode` | `'direct' \| 'click' \| 'dblclick'` | `'direct'` | Editing mode: `'direct'` edits in place; `'click'` and `'dblclick'` edit a draft in a popup and publish it on confirmation. Dismissing the editor also discards queued input and paste events from that editor. |
 | `open` | `boolean` | `-` | Controlled popup visibility in popup editing modes. |
 | `defaultOpen` | `boolean` | `false` | Initial popup visibility in uncontrolled popup editing modes. |

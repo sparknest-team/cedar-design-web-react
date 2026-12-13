@@ -2,21 +2,25 @@ import { useState } from "react";
 
 const variants = ["filled", "outline", "standard"] as const;
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
+const statuses = ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"] as const;
 const departments = [
   { label: "研发", value: "dev" },
   { label: "设计", value: "design" },
   { label: "运营", value: "ops", disabled: true },
 ];
 
-export default function AppearanceStates() {
+export default function Appearance() {
   const [variant, setVariant] = useState<(typeof variants)[number]>("filled");
   const [size, setSize] = useState<(typeof sizes)[number]>("md");
+  const [status, setStatus] = useState<(typeof statuses)[number]>("default");
   const [axis, setAxis] = useState("variant");
   const [value, setValue] = useState("design");
   const samples =
     axis === "variant"
-      ? variants.map((sample) => ({ label: sample, variant: sample, size }))
-      : sizes.map((sample) => ({ label: sample, variant, size: sample }));
+      ? variants.map((sample) => ({ label: sample, variant: sample, size, status }))
+      : axis === "size"
+      ? sizes.map((sample) => ({ label: sample, variant, size: sample, status }))
+      : statuses.map((sample) => ({ label: sample, variant, size, status: sample }));
 
   return (
     <CSpace direction="column" size={16}>
@@ -24,7 +28,7 @@ export default function AppearanceStates() {
         <CFormItem layout="vertical" size="sm" label="variant">
           <CRadioGroup
             aria-label="variant"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...variants]}
             value={variant}
@@ -34,18 +38,28 @@ export default function AppearanceStates() {
         <CFormItem layout="vertical" size="sm" label="size">
           <CRadioGroup
             aria-label="size"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...sizes]}
             value={size}
             onValueChange={(next) => setSize(next as typeof size)}
           />
         </CFormItem>
+        <CFormItem layout="vertical" size="sm" label="status">
+          <CRadioGroup
+            aria-label="status"
+            variant="enclosed"
+            size="sm"
+            options={[...statuses]}
+            value={status}
+            onValueChange={(next) => setStatus(next as typeof status)}
+          />
+        </CFormItem>
       </CForm>
       <p>选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。</p>
       <CRadioGroup
         aria-label="对比配置"
-        options={["variant", "size"]}
+        options={["variant", "size", "status"]}
         value={axis}
         onValueChange={(next) => setAxis(String(next))}
       />
@@ -74,16 +88,7 @@ export default function AppearanceStates() {
                 {`${axis}=${sample.label}`}
               </code>
             </p>
-            <CSelect
-              style={{ contain: "inline-size", containIntrinsicInlineSize: "72px" }}
-              aria-label={axis + "=" + sample.label}
-              variant={sample.variant}
-              size={sample.size}
-              options={departments}
-              value={value}
-              onValueChange={next => setValue(typeof next === "string" ? next : "")}
-              clearable
-            />
+            <CSelect style={{ contain: "inline-size", containIntrinsicInlineSize: "72px" }} aria-label={axis + "=" + sample.label} variant={sample.variant} size={sample.size} status={sample.status} options={departments} value={value} onValueChange={(next) => setValue(typeof next === "string" ? next : "")} clearable />
           </section>
         ))}
       </div>

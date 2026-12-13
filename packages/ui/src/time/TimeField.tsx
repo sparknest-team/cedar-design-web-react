@@ -5,7 +5,7 @@ import { panelPresentation, popupPresentation, type TimePanelPresentationProps, 
 import { splitDirectPickerAttributes, type InputFormAttributes } from "../_utils/input-form-attributes";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { timeProps, timeRangeProps } from "./props";
-import { forwardRef, Fragment, useCallback, useId, useImperativeHandle, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { forwardRef, Fragment, useCallback, useContext, useId, useImperativeHandle, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { isTabStop } from "../_utils/focusable";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { useDirectPickerOpen } from "../_components/picker-field/use-direct-picker-open";
@@ -18,6 +18,7 @@ import { useI18n } from "../locale";
 import type { TriggerProps } from "../trigger";
 import { InternalTrigger } from "../trigger/Trigger";
 import type { InputProps } from "../input/props";
+import { InputGroupContext } from "../input/context";
 import { RangeEndpointContext } from "./range-endpoint";
 import { HostedTimePanel, sameTimeInput, TimePicker, TimeRangePicker, type TimePickerProps, type TimeRangePickerProps } from "./TimePicker";
 import { getTimeCommitValue, type TimeCommitRules } from "./time-commit";
@@ -34,7 +35,7 @@ function resolveTimeEmptyValue<T>(configured: EmptyValue<T> | undefined, fallbac
     configured === undefined ? fallback : configured;
   return Array.isArray(value) ? value.slice() as T : value;
 }
-type Decoration=Pick<InputProps,"size"|"variant"|"hint"|"line"|"loading"|"loadingMode"|"error"|"prefix"|"suffix"|"textColor"|"focusColor"|"blurColor"|"renderClearIcon">;
+type Decoration=Pick<InputProps,"size"|"variant"|"status"|"hint"|"loading"|"loadingMode"|"error"|"prefix"|"suffix"|"renderClearIcon">;
 interface Common extends Omit<HTMLAttributes<HTMLDivElement>,"onChange"|"onSelect"|"defaultValue"|"prefix"|"children">, Decoration, TimeCommitRules, InputFormAttributes {
   ref?:Ref<TimeInstance>; open?:boolean; defaultOpen?:boolean; onOpenChange?:(open:boolean)=>void;
   clearable?:boolean; onClear?:()=>void; disabled?:boolean; readOnly?:boolean; inputEditable?:boolean;
@@ -74,7 +75,7 @@ function Field(props:Props & {instanceRef:Ref<TimeInstance>}) {
     onClear,readOnly,disabled,inputEditable=true,hideDisabledOptions,disableConfirm,popupProps,popupContainer,
     openTriggerTarget="field",placeholder,readPretty,emptyValues,emptyText,renderExtra,renderSuffixIcon,renderActions:_actions,format,defaultFormat,
     use12Hours,step,min,max,disabledHours,disabledMinutes,disabledSeconds,showNextDay,renderRead:_read,onValueChange:_update,onChange:_change,onSelect:_select,
-    size,variant="outline",hint=false,line,loading,loadingMode,error,prefix,suffix,textColor,focusColor,blurColor,
+    size,variant,status,hint,loading,loadingMode,error,prefix,suffix,
     renderClearIcon,id,className,style,"aria-label":label,"aria-describedby":describedBy,"aria-labelledby":labelledBy,...rest}=props;
   const {separator=" ~ ",renderSeparator,timePickerProps,timeRangePickerProps,rangeGrouping,...fieldAttrs}=rest as typeof rest &
     Pick<TimeProps,"timePickerProps"> & Pick<TimeRangeProps,"timeRangePickerProps"|"separator"|"renderSeparator"|"rangeGrouping">;
@@ -82,9 +83,13 @@ function Field(props:Props & {instanceRef:Ref<TimeInstance>}) {
   const attrs = children == null && !renderSelected ? directRoot : fieldAttrs;
   const presentation=range ? timeRangePickerProps : timePickerProps;
   const rules={format,defaultFormat,use12Hours,step,min,max,disabledHours,disabledMinutes,disabledSeconds,showNextDay};
+  const group = useContext(InputGroupContext);
   const {settings,controlId}=useFormField(id);
   useFieldEmptyValues(settings, emptyValues);
   const fieldError = error ?? settings.invalid;
+  const resolvedVariant = variant ?? group?.variant ?? "outline";
+  const resolvedSize = size ?? group?.size ?? settings.size ?? "md";
+  const resolvedStatus = status ?? group?.status ?? settings.status;
   const rangeLabel = useRangeFieldLabel(controlId);
   const groupLabel = range && !renderSelected ? rangeLabel : undefined;
   const labelEndpoints = groupLabel && settings.labelTarget && label == null && labelledBy == null;
@@ -97,8 +102,8 @@ function Field(props:Props & {instanceRef:Ref<TimeInstance>}) {
   const sides=range?[0,1]:[0];
   const placeholders=sides.map(i=>typeof placeholder==="string"?placeholder:placeholder?placeholder[i]??"":t(range?(i===0?"datePicker.startTime":"datePicker.endTime"):"datePicker.placeholder.time"));
   const texts=sides.map(i=>formatTimeValue(values[i],rules) ?? "");
-  const locked=disabled ?? settings.disabled ?? false;
-  const readonly=readOnly ?? settings.readOnly ?? false;
+  const locked=disabled ?? group?.disabled ?? settings.disabled ?? false;
+  const readonly=readOnly ?? group?.readOnly ?? settings.readOnly ?? false;
   const blocked=locked||readonly;
   const mode=editMode ?? settings.editMode ?? "direct";
   const editor=useRef<FieldEditorHandle>(null);
@@ -281,9 +286,9 @@ function Field(props:Props & {instanceRef:Ref<TimeInstance>}) {
         setOpen(true);
       }}>
       {children ?? (
-      <FieldDecorator size={size ?? settings.size ?? "md"} variant={variant} hint={!(settings.hasOuterLabel ?? settings.labelId) && hint} line={line} disabled={locked || disabledByFieldset} readOnly={readonly}
+      <FieldDecorator size={resolvedSize} variant={resolvedVariant} status={resolvedStatus} hint={!(settings.hasOuterLabel ?? settings.labelId) && Boolean(hint ?? group?.hint)} disabled={locked || disabledByFieldset} readOnly={readonly}
         filled={!empty} focused={focused} composing={composing} loading={loading} loadingMode={loadingMode} error={fieldError} placeholder={placeholders[0]}
-        textColor={textColor} focusColor={focusColor} blurColor={blurColor} prefix={prefix}
+        prefix={prefix}
         suffix={<>{suffix}<button type="button" className="c-picker-field__open-trigger" data-field-open-trigger="" aria-expanded={open} aria-haspopup="dialog" onMouseDown={e=>e.preventDefault()} aria-label={placeholders.join(separator)} disabled={blocked}
           onClick={e=>{e.stopPropagation();finishText(false);setOpen(!open);}}>{renderSuffixIcon ? renderSuffixIcon({focus:focused,popupOpen:open}) : <IconClockCircle aria-hidden="true" />}</button></>}
         clearButton={clearable && !blocked && !empty && <FieldClearButton label={t("common.clear")} renderIcon={renderClearIcon}

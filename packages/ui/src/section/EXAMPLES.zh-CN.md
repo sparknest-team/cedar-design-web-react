@@ -27,3 +27,9 @@
 Section 内的字段继承 Form 的行内布局，空间不足时换行。填写字段后可直接提交。
 
 <demo src="./__demos__/SectionInlineForm.zh-CN.tsx"></demo>
+
+## 外观与状态
+
+### 外观配置对比
+
+<demo src="__demos__/Appearance.zh-CN.tsx"></demo>

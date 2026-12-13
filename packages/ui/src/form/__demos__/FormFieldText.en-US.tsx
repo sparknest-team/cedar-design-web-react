@@ -26,7 +26,7 @@ export default function FormFieldText() {
       <section aria-label="Text and numeric fields">
         <CForm.Item layout="vertical" label="Field presentation">
           <CRadioGroup aria-label="Field presentation" options={presentations}
-            variant="button" size="sm" value={editMode} editMode="direct"
+            variant="enclosed" size="sm" value={editMode} editMode="direct"
             onValueChange={mode => {
               if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
             }}/>

@@ -180,7 +180,6 @@
 | `scrollbar` | [已接入](../packages/ui/src/scrollbar/index.ts) | [1](../packages/ui/src/scrollbar/__tests__/scrollbar.test.tsx) | 有/有 | 5/5 | 有 |
 | `search` | [已接入](../packages/ui/src/search/index.ts) | [1](../packages/ui/src/search/__tests__/search.test.tsx) | 有/有 | 10/10 | 有 |
 | `section` | [已接入](../packages/ui/src/section/index.ts) | [1](../packages/ui/src/section/__tests__/section.test.tsx) | 有/有 | 5/5 | 有 |
-| `segmented` | [已接入](../packages/ui/src/segmented/index.ts) | [1](../packages/ui/src/segmented/__tests__/segmented.test.tsx) | 有/有 | 5/5 | 有 |
 | `select` | [已接入](../packages/ui/src/select/index.ts) | [10](../packages/ui/src/select/__tests__/popup-draft.test.tsx) | 有/有 | 31/31 | 有 |
 | `skeleton` | [已接入](../packages/ui/src/skeleton/index.ts) | [1](../packages/ui/src/skeleton/__tests__/skeleton.test.tsx) | 有/有 | 5/5 | 有 |
 | `slider` | [已接入](../packages/ui/src/slider/index.ts) | [2](../packages/ui/src/slider/__tests__/slider.test.tsx) | 有/有 | 10/10 | 有 |

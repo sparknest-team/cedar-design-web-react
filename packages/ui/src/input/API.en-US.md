@@ -16,14 +16,11 @@ Import `Input`, `InputPassword`, `InputGroup`, `InputGroupLabel`, and their type
 | `disabled` | `boolean` | - | Resolves from `Input`, `Input.Group`, then `Form.Item` and `Form`. A late composition result cannot update the value while a native `fieldset` disables the input; disabling a native `fieldset` also closes any deferred editor, discards its draft, and cancels a pending commit (controls inside the first `legend` follow the native HTML exception). |
 | `readOnly` | `boolean` | - | Resolves from `Input`, `Input.Group`, then `Form.Item` and `Form`. Read-only inputs remain focusable; setting `disabled` or `readOnly` during IME composition clears uncommitted text while preserving the accepted value. |
 | `error` | `boolean` | - | Applies error presentation; inherits form validation error state when omitted. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `hint` | `boolean` | - | Enables floating hint presentation (suppressed automatically when an outer form label is present). |
-| `line` | `boolean` | `true` | Controls focus-line and border visibility. |
 | `placeholder` | `string` | - | Native input placeholder hint. |
 | `autoFocus` | `boolean` | `false` | Requests initial focus on mount. |
 | `enterKeyHint` | `InputHTMLAttributes<HTMLInputElement>['enterKeyHint']` | - | Soft-keyboard Enter key label hint. |
-| `textColor` | `string` | - | Custom input text color. |
-| `focusColor` | `string` | - | Custom field color while focused. |
-| `blurColor` | `string` | - | Custom field color while unfocused. |
 | `clearable` | `boolean` | `false` | Shows a clear button when the field is editable and non-empty. |
 | `emptyValue` | `string \| null \| (() => string \| null)` | - | Value emitted when clearing the field. |
 | `emptyValues` | `readonly unknown[]` | - | Overrides the entire inherited empty-values list for display and built-in required validation. |
@@ -114,6 +111,7 @@ Cancelling a deferred popup editor discards queued input, paste, keyboard, and c
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | - | Default size inherited by child controls. |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | - | Default visual variant inherited by child controls. |
 | `disabled` | `boolean` | - | Default disabled state inherited by child controls. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color inherited by grouped controls |
 | `readOnly` | `boolean` | - | Default read-only state inherited by child controls. |
 | `hint` | `boolean` | - | Default floating hint setting inherited by child controls. |
 

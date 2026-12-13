@@ -49,7 +49,7 @@ export default function ResizableOrderColumns() {
     <div style={{ width: 760, maxWidth: "100%" }}>
       <CSpace wrap>
         <CRadioGroup
-          variant="button"
+          variant="enclosed"
           aria-label="table-layout"
           value={layout}
           onValueChange={(v) => setLayout(v === "auto" ? "auto" : "fixed")}

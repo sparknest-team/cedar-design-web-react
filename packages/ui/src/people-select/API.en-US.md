@@ -33,6 +33,10 @@ Import `PeopleSelect`, `PeopleSelectProps`, and `PeopleSelectInstance` from `@ce
 | `defaultOpen` | `boolean` | `false` | Initial uncontrolled open state. |
 | `popupContainer` | `PopupContainer` | `-` | Mount target for the dropdown or popup editor. |
 | `disabled` | `boolean` | `-` | Disables interaction. A disabled native `fieldset` cancels interactive directory searches, while calling `refresh()` can still update selected labels while disabled. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Field size; inherits `InputGroup` or form size when omitted. |
+| `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | Field surface variant; inherits `InputGroup` when omitted and falls back to `'outline'`. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
+| `error` | `boolean` | `-` | Explicit error state; inherits form validation state when omitted. |
 | `readOnly` | `boolean` | `-` | Makes the field read-only. |
 | `readPretty` | `boolean` | `-` | Renders the read-only presentation; inherits from form context when omitted. |
 | `emptyText` | `string` | `-` | Placeholder text in read or label mode when empty (falls back to `'-'`). |

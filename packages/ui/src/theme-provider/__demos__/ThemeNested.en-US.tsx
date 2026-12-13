@@ -57,7 +57,7 @@ export default function ThemeNested() {
           Use nested accent
         </CCheckbox>
       </CSpace>
-      <CThemeProvider theme={Themes.maple.dark} styleVars={{ "--c-button-primary-color": "#00657f" }}
+      <CThemeProvider theme={Themes.default.dark} styleVars={{ "--c-button-primary-color": "#00657f" }}
         tag="section" aria-label="Outer theme" style={panel}>
         <p>Dark brand preset</p>
         <CThemeProvider theme={boundary === "inherit" ? undefined : "light"}

@@ -12,8 +12,10 @@ Calling `event.preventDefault()` in `onClick` cancels the toggle for pointer, `E
 | `defaultValue` | `SwitchValue` | `uncheckedValue` | Initial state value in uncontrolled mode; falls back to `uncheckedValue` when omitted. |
 | `checkedValue` | `SwitchValue` | `true` | Value representing the checked state (boolean, string, or number). |
 | `uncheckedValue` | `SwitchValue` | `false` | Value representing the unchecked state (boolean, string, or number). |
-| `variant` | `'circle' \| 'round' \| 'line' \| 'tonal'` | `'circle'` | Visual style variant of the switch. |
+| `shape` | `'default' \| 'rounded' \| 'pill'` | `'default'` | Track and thumb corner shape. |
+| `variant` | `'default' \| 'outline' \| 'tonal' \| 'line'` | `'default'` | Visual style variant of the switch. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Switch size; inherits from context when omitted (`xs` maps to `sm`, `xl` maps to `lg`). |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color when checked; preserves default look when omitted. |
 | `ripple` | `boolean` | `true` | Enables ripple feedback on the handle when activated. |
 | `handleElevation` | `boolean \| number` | `true` | Shadow elevation on the handle; `true` equals `2`, `false` disables shadow, and numbers are clamped to `0–24`. |
 | `checkedColor` | `string` | `-` | Custom track color when checked. |
