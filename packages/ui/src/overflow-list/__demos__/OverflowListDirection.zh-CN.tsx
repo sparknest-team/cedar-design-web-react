@@ -11,7 +11,7 @@ export default function WorkflowDirection() {
       <CSpace wrap align="center" size={12}>
         <span>折叠方向</span>
         <CRadioGroup
-          variant="button"
+          variant="enclosed"
           size="sm"
           aria-label="折叠方向"
           value={from}

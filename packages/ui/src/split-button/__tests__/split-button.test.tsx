@@ -113,12 +113,41 @@ it("uses the local prefix and labels the trigger with an older locale dictionary
   expect(screen.getByRole("button", {name: "More actions"})).toBeTruthy();
 });
 
-it.each(["default", "standard", "tonal", "outline", "text"] as const)("passes the %s variant to both buttons", variant => {
-  const view = render(<SplitButton variant={variant}>Export</SplitButton>);
+it.each(["default", "standard", "tonal", "outline", "text"] as const)("passes the %s variant and shape to both buttons", variant => {
+  const view = render(<SplitButton variant={variant} shape="pill">Export</SplitButton>);
+  const group = view.container.querySelector(".c-split-button")!;
+  expect(group.classList.contains("c-button-group--shape-pill")).toBe(true);
   const buttons = screen.getAllByRole("button");
   expect(buttons).toHaveLength(2);
-  for (const button of buttons) expect(button.classList.contains("c-button--variant-" + variant)).toBe(true);
+  for (const button of buttons) {
+    expect(button.classList.contains("c-button--variant-" + variant)).toBe(true);
+    expect(button.classList.contains("c-button--shape-pill")).toBe(true);
+  }
   expect(buttons[1].querySelector("svg.c-icon-menu-down")?.getAttribute("aria-hidden")).toBe("true");
   view.rerender(<SplitButton variant={variant} icon={<span>+</span>}>Export</SplitButton>);
   expect(buttons[1].querySelector("svg")).toBeNull();
+});
+
+it("keeps disabled outline/standard borders neutral and yields partial-disabled seams to enabled buttons", async () => {
+  const [{ readFile }, path, { createRequire }] = await Promise.all([
+    import("node:fs/promises"),
+    import("node:path"),
+    import("node:module"),
+  ]);
+  const less = createRequire(import.meta.url)("less") as {
+    render(input: string, options?: { filename?: string }): Promise<{ css: string }>;
+  };
+  const buttonLess = path.resolve(import.meta.dirname, "../../button/style/index.less");
+  const splitLess = path.resolve(import.meta.dirname, "../style/index.less");
+  const [{ css: buttonCss }, { css: splitCss }] = await Promise.all([
+    less.render(await readFile(buttonLess, "utf8"), { filename: buttonLess }),
+    less.render(await readFile(splitLess, "utf8"), { filename: splitLess }),
+  ]);
+  expect(buttonCss).toContain(".c-button--variant-outline.c-button--status-default");
+  expect(buttonCss).not.toContain(".c-button--variant-outline.c-button--status-default:not(.c-button--disabled)");
+  expect(buttonCss).toMatch(/\.c-button--variant-standard\s*\{\s*border-color:\s*var\(--c-sys-color-border-default\)/);
+  expect(buttonCss).toContain(".c-button__border");
+  expect(buttonCss).toContain(".c-button__border-state");
+  expect(splitCss).toContain("margin-inline-start: calc(-1 * var(--c-internal-button-border-width));");
+  expect(splitCss).toContain("border-inline-end-color: transparent;");
 });

@@ -1,6 +1,7 @@
 import { createPortal, flushSync } from "react-dom";
 import { useState } from "react";
 import { ConfigProvider } from "../../config-provider";
+import { InputGroup } from "../../input";
 import TreeSelect from "..";
 import {act,cleanup,fireEvent,render,waitFor} from "@testing-library/react";
 import {afterEach,expect,it,vi} from "vitest";
@@ -601,3 +602,14 @@ it.each(["replace", "lock", "fieldset", "unmount", "unchanged"] as const)(
     expect(cleared).toHaveBeenCalledTimes(action === "unchanged" ? 1 : 0);
   },
 );
+
+it("defaults TreeSelect variant to outline, inherits InputGroup variant, and respects explicit overrides", () => {
+  const view = render(<TreeSelect aria-label="Standalone" data={data} />);
+  expect(view.getByRole("combobox", { name: "Standalone" }).closest(".c-field-decorator")?.classList.contains("c-field-decorator--variant-outline")).toBe(true);
+  view.rerender(<InputGroup variant="filled">
+    <TreeSelect aria-label="Inherited" data={data} />
+    <TreeSelect aria-label="Explicit" variant="standard" data={data} />
+  </InputGroup>);
+  expect(view.getByRole("combobox", { name: "Inherited" }).closest(".c-field-decorator")?.classList.contains("c-field-decorator--variant-filled")).toBe(true);
+  expect(view.getByRole("combobox", { name: "Explicit" }).closest(".c-field-decorator")?.classList.contains("c-field-decorator--variant-standard")).toBe(true);
+});

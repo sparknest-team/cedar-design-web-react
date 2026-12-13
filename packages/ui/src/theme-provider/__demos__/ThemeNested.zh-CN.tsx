@@ -57,7 +57,7 @@ export default function ThemeNested() {
           使用嵌套强调色
         </CCheckbox>
       </CSpace>
-      <CThemeProvider theme={Themes.maple.dark} styleVars={{ "--c-button-primary-color": "#00657f" }}
+      <CThemeProvider theme={Themes.default.dark} styleVars={{ "--c-button-primary-color": "#00657f" }}
         tag="section" aria-label="外层主题" style={panel}>
         <p>深色品牌预设</p>
         <CThemeProvider theme={boundary === "inherit" ? undefined : "light"}

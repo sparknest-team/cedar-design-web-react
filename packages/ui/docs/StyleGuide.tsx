@@ -16,12 +16,12 @@ export default function StyleGuide({ english, section }: { english: boolean; sec
   const locale = english ? "en-US" : "zh-CN";
 
   return (
-    <main className="guide-page" lang={locale}>
-      <h1>{english ? "Styles and themes" : "样式与主题"}</h1>
+    <main className="guide-page ds-md-doc" lang={locale}>
+      <h1 className="ds-md-heading ds-md-h1">{english ? "Styles and themes" : "样式与主题"}</h1>
       <StyleTopicLinks english={english} />
       <ComponentApi page="style" english={english} />
       <section id="utilities" className="example-card">
-        <h2>{english ? "Theme-aware utilities" : "随主题变化的工具类"}</h2>
+        <h2 className="ds-md-heading ds-md-h2">{english ? "Theme-aware utilities" : "随主题变化的工具类"}</h2>
         <Demo />
         <DemoSource locale={locale} source={english ? englishSource : chineseSource} collapsible />
       </section>

@@ -1,12 +1,20 @@
-import { IconProvider } from "@cedar-design/ui-react/icon";
-
-const icons = {IconCheckCircle: CIconCheckCircle};
+import { IconCheckCircleFill } from "@cedar-design/icons-react";
 
 export default function IconBasic() {
   return (
-    <IconProvider icons={icons}>
-      <p><CIcon name="check-circle" aria-hidden="true" /> 订单已核对</p>
-      <p><CIconInfoCircle title="配送信息" /> 请核对配送地址。</p>
-    </IconProvider>
+    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 32 }}>
+      <div>
+        <p style={{ margin: "0 0 12px", fontSize: 14 }}>Resolver 自动按需导入</p>
+        <CIcon size={40} color="red">
+          <CIconCheckCircleFill />
+        </CIcon>
+      </div>
+      <div>
+        <p style={{ margin: "0 0 12px", fontSize: 14 }}>手动按需导入</p>
+        <CIcon size={40} color="red">
+          <IconCheckCircleFill />
+        </CIcon>
+      </div>
+    </div>
   );
 }

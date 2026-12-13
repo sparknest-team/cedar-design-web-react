@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import * as icons from "@cedar-design/icons-react";
 import Message from "@cedar-design/ui-react/message";
 import "@cedar-design/ui-react/message/style";
@@ -19,56 +19,107 @@ const groups = [
 ] as const;
 
 export default function IconCatalog() {
-  const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [feedback, setFeedback] = useState("");
-  const buckets = new Map<string, string[]>();
-  if (open) {
-    for (const name of iconNames) {
-      if (!name.includes(query.trim().toLowerCase())) continue;
-      const group = groups.find(([, pattern]) => pattern.test(name))![0];
-      const names = buckets.get(group) ?? [];
-      names.push(name);
-      buckets.set(group, names);
-    }
-  }
-  async function copy(symbol: string, name: string) {
-    const snippet = `import { ${symbol} } from "@cedar-design/icons-react/icon-${name}";
+  const keyword = query.trim().toLowerCase();
 
-export default function Example() { return <${symbol} />; }`;
+  const buckets = useMemo(() => {
+    const map = new Map<string, string[]>();
+    for (const name of iconNames) {
+      if (keyword && !name.includes(keyword)) continue;
+      const group = groups.find(([, pattern]) => pattern.test(name))![0];
+      const names = map.get(group) ?? [];
+      names.push(name);
+      map.set(group, names);
+    }
+    return map;
+  }, [keyword]);
+
+  async function copy(symbol: string, name: string) {
+    const snippet = `import { ${symbol} } from "@cedar-design/icons-react/icon-${name}";\n\nexport default function Example() { return <${symbol} />; }`;
     try {
       await navigator.clipboard.writeText(snippet);
-      setFeedback("已复制 " + symbol);
-      Message.success("已复制 " + symbol);
+      Message.success(`已复制 <C${symbol} />`);
     } catch {
-      setFeedback(snippet);
       Message.error("复制失败，请检查浏览器剪贴板权限");
     }
   }
-  return <details onToggle={event => setOpen(event.currentTarget.open)}>
-    <summary>图标目录 ({iconNames.length})</summary>
-    <div style={{ marginTop: 12 }}>
-      <CInput clearable prefix={<CIconSearch />} placeholder="搜索图标名称" aria-label="搜索图标" value={query} onValueChange={next => setQuery(next ?? "")} />
+
+  return (
+    <div>
+      <CInput
+        value={query}
+        clearable
+        prefix={<CIconSearch />}
+        placeholder="搜索图标名称"
+        aria-label="搜索图标名称"
+        onValueChange={value => setQuery(value ?? "")}
+      />
+      {!buckets.size && <p style={{ margin: "16px 0 0" }}>没有匹配的图标。</p>}
+      {groups.map(([group]) => {
+        const names = buckets.get(group);
+        if (!names?.length) return null;
+        return (
+          <section key={group} style={{ marginTop: 24 }}>
+            <h3 style={{ margin: "0 0 12px", fontSize: 16 }}>
+              {group}
+              <small style={{ marginLeft: 6, color: "var(--c-color-text-3)", fontWeight: "normal" }}>
+                {names.length}
+              </small>
+            </h3>
+            <div
+              style={{
+                width: "100%",
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 168px), 1fr))",
+                gap: 16,
+              }}
+            >
+              {[...names].sort().map(name => {
+                const symbol = "Icon" + name.split("-").map(part => part[0].toUpperCase() + part.slice(1)).join("");
+                const Glyph = glyphs[symbol as keyof typeof glyphs];
+                return (
+                  <CButton
+                    key={name}
+                    variant="outline"
+                    style={{
+                      minHeight: 132,
+                      height: "auto",
+                      justifyContent: "center",
+                      lineHeight: 1.5,
+                      color: "var(--c-color-text-1)",
+                      background: "var(--c-color-bg-2)",
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      minWidth: 0,
+                      padding: "20px 14px",
+                      borderRadius: 8,
+                    }}
+                    onClick={() => void copy(symbol, name)}
+                  >
+                    <span style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+                      <Glyph size={40} />
+                      <span
+                        style={{
+                          width: "100%",
+                          fontSize: 13,
+                          textAlign: "center",
+                          overflowWrap: "anywhere",
+                          whiteSpace: "normal",
+                          marginTop: 12,
+                          lineHeight: 1.5,
+                        }}
+                      >
+                        {name}
+                      </span>
+                    </span>
+                  </CButton>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
     </div>
-    <pre role="status">{feedback}</pre>
-    {open && !buckets.size && <p>没有匹配的图标。</p>}
-    {groups.map(([group]) => {
-      const names = buckets.get(group);
-      if (!names) return null;
-      return <section key={group}><h3>{group} ({names.length})</h3>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(9rem, 1fr))", gap: 12 }}>
-          {names.sort().map(name => {
-            const symbol = "Icon" + name.split("-").map(part => part[0].toUpperCase() + part.slice(1)).join("");
-            const Glyph = glyphs[symbol as keyof typeof glyphs];
-            return <CButton key={name} variant="outline" style={{ height: "auto", minHeight: 112, padding: "14px 10px" }} onClick={() => void copy(symbol, name)}>
-              <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, whiteSpace: "normal", overflowWrap: "anywhere" }}>
-                <Glyph size={40} />
-                <span>{name}</span>
-              </span>
-            </CButton>;
-          })}
-        </div>
-      </section>;
-    })}
-  </details>;
+  );
 }

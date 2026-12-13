@@ -27,3 +27,9 @@ Size controls spacing and the heading level sets the HTML heading. An empty body
 Fields inside Section inherit the inline Form layout and wrap when space runs out. Fill both fields and submit the form.
 
 <demo src="./__demos__/SectionInlineForm.en-US.tsx"></demo>
+
+## Appearance and states
+
+### Appearance configuration comparison
+
+<demo src="__demos__/Appearance.en-US.tsx"></demo>

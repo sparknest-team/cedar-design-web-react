@@ -1,25 +1,43 @@
 import { useState } from "react";
 
-const variants = ["circle", "round", "line", "tonal"] as const;
+const shapes = ["default", "rounded", "pill"] as const;
+const variants = ["default", "outline", "tonal", "line"] as const;
 const sizes = ["sm", "md", "lg"] as const;
+const statuses = ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"] as const;
 
 export default function Appearance() {
-  const [variant, setVariant] = useState<(typeof variants)[number]>("circle");
+  const [shape, setShape] = useState<(typeof shapes)[number]>("default");
+  const [variant, setVariant] = useState<(typeof variants)[number]>("default");
   const [size, setSize] = useState<(typeof sizes)[number]>("md");
+  const [status, setStatus] = useState<(typeof statuses)[number]>("primary");
   const [axis, setAxis] = useState("variant");
-  const [value, setValue] = useState(false);
+  const [value, setValue] = useState(true);
   const samples =
-    axis === "variant"
-      ? variants.map((sample) => ({ label: sample, variant: sample, size }))
-      : sizes.map((sample) => ({ label: sample, variant, size: sample }));
+    axis === "shape"
+      ? shapes.map((sample) => ({ label: sample, shape: sample, variant, size, status }))
+      : axis === "variant"
+      ? variants.map((sample) => ({ label: sample, shape, variant: sample, size, status }))
+      : axis === "size"
+      ? sizes.map((sample) => ({ label: sample, shape, variant, size: sample, status }))
+      : statuses.map((sample) => ({ label: sample, shape, variant, size, status: sample }));
 
   return (
     <CSpace direction="column" size={16}>
       <CForm layout="vertical">
+        <CFormItem layout="vertical" size="sm" label="shape">
+          <CRadioGroup
+            aria-label="shape"
+            variant="enclosed"
+            size="sm"
+            options={[...shapes]}
+            value={shape}
+            onValueChange={(next) => setShape(next as typeof shape)}
+          />
+        </CFormItem>
         <CFormItem layout="vertical" size="sm" label="variant">
           <CRadioGroup
             aria-label="variant"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...variants]}
             value={variant}
@@ -29,18 +47,28 @@ export default function Appearance() {
         <CFormItem layout="vertical" size="sm" label="size">
           <CRadioGroup
             aria-label="size"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...sizes]}
             value={size}
             onValueChange={(next) => setSize(next as typeof size)}
           />
         </CFormItem>
+        <CFormItem layout="vertical" size="sm" label="status">
+          <CRadioGroup
+            aria-label="status"
+            variant="enclosed"
+            size="sm"
+            options={[...statuses]}
+            value={status}
+            onValueChange={(next) => setStatus(next as typeof status)}
+          />
+        </CFormItem>
       </CForm>
       <p>选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。</p>
       <CRadioGroup
         aria-label="对比配置"
-        options={["variant", "size"]}
+        options={["shape", "variant", "size", "status"]}
         value={axis}
         onValueChange={(next) => setAxis(String(next))}
       />
@@ -69,8 +97,7 @@ export default function Appearance() {
                 {`${axis}=${sample.label}`}
               </code>
             </p>
-            <CSwitch aria-label={axis + "=" + sample.label} variant={sample.variant} size={sample.size}
-              value={value} onValueChange={next => setValue(next === true)} />
+            <CSwitch aria-label={axis + "=" + sample.label} shape={sample.shape} variant={sample.variant} size={sample.size} status={sample.status} value={value} onValueChange={(next) => setValue(next === true)} />
           </section>
         ))}
       </div>

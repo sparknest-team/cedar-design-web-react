@@ -24,7 +24,7 @@
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `type` | `'info' \| 'success' \| 'warning' \| 'error'` | `'info'` | 确认框语义类型与默认图标状态。 |
+| `status` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | 确认框语义状态与默认图标状态。 |
 | `confirmButtonText` | `string` | `-` | 确认按钮文案，默认读取当前语言环境配置。 |
 | `cancelText` | `string` | `-` | 取消按钮文案，默认读取当前语言环境配置。 |
 | `confirmButtonLoading` | `boolean` | `false` | 确认按钮的手动加载状态。 |
@@ -40,7 +40,7 @@
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | 默认触发元素节点。 |
 | `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | 自定义触发器渲染函数；需将 `scope.bindReference()` 返回的属性绑定到实际触发元素上。 |
 | `content` | `ReactNode` | 气泡确认框正文提示内容。 |
-| `icon` | `ReactNode` | 自定义提示图标，覆盖 `type` 对应的默认状态图标。 |
+| `icon` | `ReactNode` | 自定义提示图标，覆盖 `status` 对应的默认状态图标。 |
 
 ### 事件回调
 

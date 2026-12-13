@@ -1,4 +1,5 @@
 "use client";
+import { IconEdit } from "@cedar-design/icons-react/icon-edit";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { useRef, useState, type RefObject } from "react";
 import { Input } from "../input";
@@ -114,9 +115,7 @@ export function EditOperation({source,active,disabled,editText,editTooltipProps,
   return <Tooltip content={name} {...editTooltipProps}>
     <button ref={edit} type="button" className="c-typography-operation-edit" disabled={disabled} aria-label={name}
       onClick={event=>{event.stopPropagation();cancelRestore.current();request(true);onEditStart?.();}}>
-      <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <path d="m4 15-1 6 6-1L21 8l-5-5Z M13 6l5 5"/>
-      </svg>
+      <IconEdit />
     </button>
   </Tooltip>;
 }

@@ -15,20 +15,18 @@
 | `formatter` | `(inputValue: string, index: number, value: string) => string \| boolean` | `-` | 字符格式化与过滤函数（`VerificationCodeFormatter`）；返回字符串替换当前格字符，返回 `false` 忽略本次字符。 |
 | `masked` | `boolean` | `false` | 是否遮蔽已输入字符。 |
 | `maskSymbol` | `string` | `'•'` | 开启 `masked` 时用于展示的遮蔽符（取首个字符）。 |
-| `gutter` | `number \| string` | `-` | 相邻输入格之间的间距（数字按 `px` 计算）。 |
+| `gutter` | `number \| string` | `-` | 相邻输入格之间的间距（数字按 `px` 计算；设为 `0` 或 `'0px'` 时启用紧凑叠边模式）。 |
 | `align` | `'start' \| 'center' \| 'end'` | `'center'` | 输入格组在容器内的对齐方式（`VerificationCodeAlign`）。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 输入格尺寸（可继承外层 `Form` 尺寸）。 |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | 输入格外观变体（`VerificationCodeVariant`）。 |
 | `disabled` | `boolean` | `-` | 是否禁用（默认继承表单 `disabled` 状态）。 |
 | `readOnly` | `boolean` | `-` | 是否只读（默认继承表单 `readOnly` 状态）。 |
 | `error` | `boolean` | `-` | 是否显示错误状态（默认继承表单校验错误状态）。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `ariaLabel` | `string` | `-` | 为验证码组提供无障碍名称（也可通过原生 `aria-label` 设置）；带名称时单格无障碍名称会自动包含位置（如 `1/6`）。 |
 | `autoFocus` | `boolean` | `false` | 挂载后是否自动聚焦到首个待输入格。 |
 | `allowPaste` | `boolean` | `true` | 是否允许在输入格内粘贴填充验证码。 |
 | `pasteTransform` | `(text: string) => string` | `-` | 粘贴文本在按 `type` 过滤前的转换函数。 |
-| `textColor` | `string` | `-` | 自定义单格输入文字颜色。 |
-| `focusColor` | `string` | `-` | 自定义单格聚焦边框或高亮颜色。 |
-| `blurColor` | `string` | `-` | 自定义单格失焦颜色。 |
 | `editMode` | `'direct' \| 'click' \| 'dblclick'` | `'direct'` | 编辑模式：`'direct'` 直接原地编辑；`'click'` 与 `'dblclick'` 通过弹层编辑草稿并在确认后发布。取消编辑后，紧随其后的旧输入和粘贴事件也会被丢弃。 |
 | `open` | `boolean` | `-` | 弹层编辑模式下的受控弹层状态。 |
 | `defaultOpen` | `boolean` | `false` | 弹层编辑模式下的非受控初始弹层状态。 |

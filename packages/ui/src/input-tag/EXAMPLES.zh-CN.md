@@ -1,5 +1,11 @@
 ## 基础示例
 
+### 基础用法
+
+标签输入框的基本用法。
+
+<demo src="./__demos__/InputTagBasic.zh-CN.tsx"></demo>
+
 ### 添加和编辑标签
 
 在同一个字段中体验直接输入和弹层草稿。
@@ -7,6 +13,10 @@
 <demo src="./__demos__/InputTagDemo.zh-CN.tsx"></demo>
 
 ## 外观与状态
+
+### 外观配置对比
+
+<demo src="__demos__/Appearance.zh-CN.tsx"></demo>
 
 ### 标签输入尺寸与状态
 

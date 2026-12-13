@@ -45,7 +45,7 @@ export default function CheckedStrategies() {
     <div style={{ display: "grid", gap: 16, justifyItems: "start" }}>
       <CRadioGroup
         aria-label="回填策略"
-        variant="button"
+        variant="enclosed"
         value={checkedStrategy}
         onValueChange={(next) => {
           if (next === "all" || next === "parent" || next === "child") {

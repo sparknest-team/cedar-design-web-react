@@ -18,7 +18,7 @@ const modeOptions = [
   { label: "双击编辑", value: "dblclick" },
 ];
 
-const contentAlignOptions = ["start", "end", "left", "center", "right"].map(value => ({
+const contentAlignOptions = (["start", "center", "end"] as const).map(value => ({
   label: value,
   value,
 }));
@@ -55,7 +55,7 @@ export default function FormLayoutState() {
           <CRadioGroup
             aria-label="表单布局"
             options={layoutOptions}
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={layout}
             onValueChange={next => {
@@ -80,7 +80,7 @@ export default function FormLayoutState() {
           <CRadioGroup
             aria-label="编辑模式 editMode"
             options={modeOptions}
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={mode}
             onValueChange={next => {
@@ -92,11 +92,11 @@ export default function FormLayoutState() {
           <CRadioGroup
             aria-label="内容对齐 contentAlign"
             options={contentAlignOptions}
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={contentAlign}
             onValueChange={next => {
-              if (next === "start" || next === "end" || next === "left" || next === "center" || next === "right") {
+              if (next === "start" || next === "center" || next === "end") {
                 setContentAlign(next);
               }
             }}
@@ -109,7 +109,7 @@ export default function FormLayoutState() {
         </CFormItem>
       </CForm>
       <p style={{ margin: 0, overflowWrap: "anywhere" }}>
-        组合切换表单布局与 direct / click / dblclick 编辑方式，并独立开关 readPretty；通过 contentAlign 切换内容左、中、右对齐；备注还可单独设置布局。
+        组合切换表单布局与 direct / click / dblclick 编辑方式，并独立开关 readPretty；通过 contentAlign 切换内容起点、居中、终点对齐；备注还可单独设置布局。
         <br />
         {layoutDescriptions[layout]}
         <br />
@@ -121,7 +121,7 @@ export default function FormLayoutState() {
         contentAlign={contentAlign}
         editMode={mode}
         readPretty={readPretty}
-        labelAlign="left"
+        labelAlign="start"
         labelColFlex="6rem"
       >
         <CFormItem field="name" label="姓名" required>

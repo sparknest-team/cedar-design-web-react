@@ -2390,11 +2390,6 @@
     "symbol": "_SectionComponent"
   },
   {
-    "name": "CSegmented",
-    "path": "@cedar-design/ui-react/segmented",
-    "symbol": "_SegmentedComponent"
-  },
-  {
     "name": "CSelect",
     "path": "@cedar-design/ui-react/select",
     "symbol": "_SelectComponent"

@@ -19,8 +19,8 @@
 | `offsetY` | `number` | `0` | 角标的垂直偏移像素值。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 角标尺寸。 |
 | `status` | `'default' \| 'primary' \| 'secondary' \| 'info' \| 'success' \| 'warning' \| 'danger' \| 'accent'` | `'danger'` | 角标语义状态色。 |
-| `variant` | `'default' \| 'outline'` | `'default'` | 角标视觉变体。 |
-| `color` | `string` | - | 自定义角标背景色（`outline` 变体下作为边框色及回退文字色）。 |
+| `variant` | `'default' \| 'outline' \| 'tonal'` | `'default'` | 角标视觉变体。 |
+| `color` | `string` | - | 自定义角标背景色（`outline` 变体下作为边框色及回退文字色，`tonal` 变体下自动派生半透明浅底与文字色）。 |
 | `textColor` | `string` | - | 自定义角标文字颜色。 |
 
 ### 渲染属性

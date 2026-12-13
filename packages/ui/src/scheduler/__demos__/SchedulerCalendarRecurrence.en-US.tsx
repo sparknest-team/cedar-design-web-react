@@ -75,7 +75,7 @@ export default function CalendarRecurrence() {
               aria-label="Monthly and yearly recurrence"
               value={preset}
               options={presets}
-              variant="button"
+              variant="enclosed"
               size="sm"
               onValueChange={(v) => {
                 setPreset(String(v));

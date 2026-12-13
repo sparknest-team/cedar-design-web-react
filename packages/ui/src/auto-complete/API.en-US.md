@@ -34,6 +34,7 @@ Disabling a native `fieldset` closes direct suggestions (including suggestions m
 | `readOnly` | `boolean` | - | Makes the field read-only; inherits group or form state when omitted. |
 | `readPretty` | `boolean` | - | Enables read-pretty presentation; inherits form state when omitted. |
 | `error` | `boolean` | - | Displays error styling on the field. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `placeholder` | `string` | - | Input placeholder text. |
 | `clearable` | `boolean` | - | Shows a clear button when editable and non-empty. |
 | `emptyValue` | `string \| null \| (() => string \| null)` | - | Override value emitted when clearing the field. |
@@ -42,10 +43,6 @@ Disabling a native `fieldset` closes direct suggestions (including suggestions m
 | `loading` | `boolean` | `false` | Displays loading feedback; remote candidate loading also marks the field busy automatically. |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | Loading indicator mode: inline spinner or bottom progress line. |
 | `hint` | `boolean` | - | Enables floating hint presentation. |
-| `line` | `boolean` | `true` | Shows or hides the focus underline. |
-| `textColor` | `string` | - | Custom input text color. |
-| `focusColor` | `string` | - | Custom accent color while focused. |
-| `blurColor` | `string` | - | Custom border/underline color while unfocused. |
 | `maxLength` | `number \| { length: number; errorOnly?: boolean }` | - | Maximum character limit; candidate selection also normalizes text using this limit and custom word functions. |
 | `showWordLimit` | `boolean` | - | Displays the character counter. |
 | `wordLength` | `(value: string) => number` | - | Custom character counting function. |

@@ -4,6 +4,12 @@
 
 <demo src="__demos__/KeywordSearch.zh-CN.tsx"></demo>
 
+## 外观与状态
+
+### 外观配置对比
+
+<demo src="__demos__/Appearance.zh-CN.tsx"></demo>
+
 ## 数据与选项
 
 ### 搜索按钮

@@ -17,7 +17,7 @@ export default function Advanced() {
       </CSpace>
       <CDialog open={open} onOpenChange={setOpen} footer={mode !== "footer"} hideTitle={mode === "title"}
         aria-label={mode === "title" ? "Dialog without a visible title" : undefined}
-        type={mode === "title" ? "warning" : mode === "unmount" ? undefined : "info"} unmountOnClose={mode === "unmount"}
+        status={mode === "title" ? "warning" : mode === "unmount" ? undefined : "info"} unmountOnClose={mode === "unmount"}
         title={mode === "footer" ? "Read Only" : mode === "body" ? "Custom Body" : "Unmount on Close"}
         messageAlign={mode === "body" ? "center" : undefined}
         bodyStyle={mode === "body" ? { padding: "16px 20px", background: "rgba(22, 93, 255, 0.08)", borderRadius: 8, fontWeight: 500 } : undefined}>

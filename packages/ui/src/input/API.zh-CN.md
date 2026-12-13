@@ -16,14 +16,11 @@
 | `disabled` | `boolean` | - | 依次读取 `Input`、`Input.Group`、`Form.Item` 和 `Form`。原生 `fieldset` 禁用输入框期间，迟到的输入法结果不会改写当前值；同时延迟编辑层会关闭并丢弃草稿，等待中的提交会取消（首个 `legend` 内的控件遵循原生例外）。 |
 | `readOnly` | `boolean` | - | 依次读取 `Input`、`Input.Group`、`Form.Item` 和 `Form`。只读输入框仍可获得焦点；输入法组字期间切换到禁用或只读会丢弃未完成的组字文本并保留已接受的值。 |
 | `error` | `boolean` | - | 是否显示错误状态外观；未指定时继承表单校验错误状态。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `hint` | `boolean` | - | 是否启用浮动占位提示（存在外层表单标签时自动抑制重复浮动标签）。 |
-| `line` | `boolean` | `true` | 是否显示聚焦底线或边框线。 |
 | `placeholder` | `string` | - | 原生输入提示文本。 |
 | `autoFocus` | `boolean` | `false` | 挂载时是否请求初始焦点。 |
 | `enterKeyHint` | `InputHTMLAttributes<HTMLInputElement>['enterKeyHint']` | - | 移动端软键盘回车键提示。 |
-| `textColor` | `string` | - | 自定义输入文本颜色。 |
-| `focusColor` | `string` | - | 自定义聚焦时的字段强调色。 |
-| `blurColor` | `string` | - | 自定义未聚焦时的字段边线色。 |
 | `clearable` | `boolean` | `false` | 字段可编辑且非空时是否显示清空按钮。 |
 | `emptyValue` | `string \| null \| (() => string \| null)` | - | 指定清空操作产出的目标值。 |
 | `emptyValues` | `readonly unknown[]` | - | 整体覆盖继承的空值列表，用于空态展示与表单必填校验。 |
@@ -114,6 +111,7 @@
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | - | 为组内子控件提供的默认尺寸。 |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | - | 为组内子控件提供的默认外观变体。 |
 | `disabled` | `boolean` | - | 为组内子控件提供的默认禁用状态。 |
+| `status` | `SemanticStatus` | `undefined` | 组合内输入控件继承的语义色彩状态 |
 | `readOnly` | `boolean` | - | 为组内子控件提供的默认只读状态。 |
 | `hint` | `boolean` | - | 为组内子控件提供的默认浮动提示设置。 |
 

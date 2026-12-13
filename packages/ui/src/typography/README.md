@@ -1,26 +1,21 @@
-# 配送说明
+# Typography 排版
 
-点击取件码旁的复制按钮，可单独复制号码。
+用于展示标题、段落、文本内容，并提供省略、复制与内联编辑能力。
 
 ```tsx
-import { useState } from "react";
-
-export default function PickupInstructions() {
-  const [title, setTitle] = useState("配送说明");
+export default function TypographyBasic() {
   return (
     <CTypography>
-      <CTypography.Title heading={3} editable editText={title} onEditTextChange={setTitle} aria-label="配送说明">
-        {title}
-      </CTypography.Title>
-      <CTypography.Paragraph style={{ maxWidth: "20em" }} ellipsis={{ rows: 2, expandable: true, showTooltip: true }}>
-        请在前台出示取件码。若前台无人值守，请使用大厅右侧的对讲机联系值班人员，并在领取包裹前核对收件人姓名。
+      <CTypography.Title>Design system</CTypography.Title>
+      <CTypography.Paragraph>
+        The component library defines a set of default particle variables, and a custom theme is to{" "}
+        <CTypography.Text mark>customize</CTypography.Text> and{" "}
+        <CTypography.Text underline>overwrite</CTypography.Text> this variable list.
       </CTypography.Paragraph>
-      <CTypography.Paragraph style={{ maxWidth: "16em" }} copyable
-        ellipsis={{ css: true, rows: 1, showTooltip: { type: "popover" } }}>
-        如需在非营业时间取件，请提前联系值班人员，确认入口和取件时间。
-      </CTypography.Paragraph>
-      <CTypography.Paragraph spacing="close">
-        取件码 <CTypography.Text code copyable copyText="4518">4518</CTypography.Text>
+      <CTypography.Paragraph blockquote>
+        Build a <CTypography.Text code>prototype</CTypography.Text>,{" "}
+        <CTypography.Text code>product</CTypography.Text> or{" "}
+        <CTypography.Text code>process</CTypography.Text>.
       </CTypography.Paragraph>
     </CTypography>
   );

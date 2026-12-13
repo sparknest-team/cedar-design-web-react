@@ -19,8 +19,8 @@ Import `Badge`, `BadgeProps`, and `BadgeInstance` from `@cedar-design/ui-react/b
 | `offsetY` | `number` | `0` | Vertical pixel offset for the badge indicator. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Badge indicator size. |
 | `status` | `'default' \| 'primary' \| 'secondary' \| 'info' \| 'success' \| 'warning' \| 'danger' \| 'accent'` | `'danger'` | Semantic status color. |
-| `variant` | `'default' \| 'outline'` | `'default'` | Visual appearance variant. |
-| `color` | `string` | - | Custom indicator background color (or border/text color in `outline` variant). |
+| `variant` | `'default' \| 'outline' \| 'tonal'` | `'default'` | Visual appearance variant. |
+| `color` | `string` | - | Custom indicator background color (border/text color for `outline`; translucent soft fill/text color for `tonal`). |
 | `textColor` | `string` | - | Custom indicator text color. |
 
 ### Render Props

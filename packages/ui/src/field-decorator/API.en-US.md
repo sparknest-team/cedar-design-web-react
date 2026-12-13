@@ -20,15 +20,12 @@ A composite control can supply its own accessible name—for example, `Date` use
 | `disabled` | `boolean` | `false` | Applies disabled shell styling; set native disabled state and accessible descriptions on the actual control. |
 | `readOnly` | `boolean` | `false` | Applies read-only shell styling; set native `readOnly` on the actual control. |
 | `error` | `boolean` | `false` | Applies error shell styling. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color controlling border, underline, surface and focus ring |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Field wrapper size. |
 | `variant` | `'outline' \| 'filled' \| 'standard'` | `'outline'` | Visual shell variant. |
-| `line` | `boolean` | `true` | Shows the border or underline; set to `false` to hide it. |
 | `clearable` | `boolean` | `false` | Shows a clear button when the field is editable (neither disabled nor read-only) and filled. |
 | `loading` | `boolean` | `false` | Marks the wrapper busy while keeping the control's disabled state independent. |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | `'default'` renders an inline indicator (customizable via `loadingIcon`); `'line'` renders a bottom progress line. |
-| `textColor` | `string` | - | Custom shell text color. |
-| `focusColor` | `string` | - | Custom border or line color while focused. |
-| `blurColor` | `string` | - | Custom border or line color while unfocused. |
 | `cursor` | `CSSProperties['cursor']` | - | Custom CSS cursor on the wrapper when not disabled. |
 
 ### Render Props

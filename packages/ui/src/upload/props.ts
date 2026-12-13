@@ -1,4 +1,5 @@
 import { fieldEditModeProp } from "../_components/field-edit-mode";
+import { fieldStatusProp } from "../field-decorator/props";
 import { popupContainerProp } from "../_utils/popup-container-prop";
 import type {UploadProps} from "./Upload";
 
@@ -23,6 +24,7 @@ export const uploadProps = {
   draggable: Boolean,
   disabled: {type:Boolean,default:undefined},
   readOnly: {type:Boolean,default:undefined},
+  status: fieldStatusProp,
   elevation: {type:[Boolean,Number],default:false},
   ripple: {type:Boolean,default:true},
   requestChoose: Function,

@@ -49,18 +49,15 @@ export const Input = forwardRef<InputInstance, InputProps>(
       type = "text",
       size: _size,
       variant: _variant,
+      status: _status,
       disabled: _disabled,
       readOnly: _readOnly,
       hint: _hint,
       error = false,
       clearable = false,
       renderClearIcon,
-      line = true,
       prefix,
       suffix,
-      textColor,
-      focusColor,
-      blurColor,
       ariaLabel,
       loading = false,
       loadingMode = "default",
@@ -328,7 +325,7 @@ export const Input = forwardRef<InputInstance, InputProps>(
       const labelledBy = native["aria-labelledby"] ?? (name ? undefined : settings.labelId);
       return <div className={[n(), className].filter(Boolean).join(" ")} style={style} onClick={handleClick}>
         <InputEditor key={editMode} editorRef={editor}
-          options={{ ...props, onClick: undefined, ariaLabel: name, "aria-labelledby": labelledBy, editMode, open, defaultOpen, beforeCommit, onOpenChange, popupContainer }}
+          options={{ ...props, error: original.error, onClick: undefined, ariaLabel: name, "aria-labelledby": labelledBy, editMode, open, defaultOpen, beforeCommit, onOpenChange, popupContainer }}
           value={raw} text={type === "password" && display ? "••••••" : display}
           blocked={blocked} id={id}
           publish={(next, event) => { publish(next, event); onCommit?.(next, event); settings.notify?.("change"); }}
@@ -425,14 +422,10 @@ export const Input = forwardRef<InputInstance, InputProps>(
           filled={!!(composing ? draft : display)}
           focused={focused}
           composing={composing}
-          line={line}
           error={error || !!overLimit}
           loading={loading}
           loadingMode={loadingMode}
           loadingIcon={loadingIcon}
-          textColor={textColor}
-          focusColor={focusColor}
-          blurColor={blurColor}
         >
           <input
             {...native}
@@ -521,7 +514,7 @@ export const Input = forwardRef<InputInstance, InputProps>(
 );
 function EditorField({ options, id, inputRef, draft, update, pending, confirm, canEdit }: EditorFieldProps) {
   const parent = useContext(FormFieldContext);
-  return <FormFieldContext.Provider value={{...parent, notify: undefined, registerEmptyValues: undefined}}>
+  return <FormFieldContext.Provider value={{...parent, notify: undefined, registerEmptyValues: undefined, status: undefined, feedbackStatus: undefined, invalid: false}}>
     <TextEditorContext.Provider value={{ input: inputRef, canEdit }}>
       <Input {...options} instanceRef={undefined} editMode="direct" className={undefined} style={undefined}
         id={id} ref={inputRef} value={draft} loading={pending || options.loading} disabled={pending || options.disabled}

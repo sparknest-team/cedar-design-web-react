@@ -26,7 +26,7 @@
 | `actionType` | `'search' \| 'cancel'` | `'cancel'` | 尾部动作按钮行为类型：触发搜索或取消搜索 |
 | `actionText` | `string` | `-` | 尾部动作按钮文案 |
 | `selectStyle` | `CSSProperties` | `-` | 前置字段选择器的内联样式 |
-| `shape` | `'round' \| 'square'` | `'square'` | 搜索框外框圆角外形 |
+| `shape` | `'default' \| 'rounded' \| 'pill'` | `'default'` | 搜索框外框圆角形态 |
 | `background` | `string` | `-` | 外层容器背景色 |
 | `inputBackground` | `string` | `-` | 输入区域背景色 |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | 内部输入框外观变体 |
@@ -37,6 +37,7 @@
 | `disabled` | `boolean` | `undefined` | 是否禁用组件 |
 | `readOnly` | `boolean` | `undefined` | 是否只读 |
 | `error` | `boolean` | `undefined` | 是否呈现错误状态 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `editMode` | `'direct' \| 'click' \| 'dblclick'` | `'direct'` | 编辑方式 |
 | `readPretty` | `boolean` | `undefined` | 是否以阅读态渲染 |
 | `ariaLabel` | `string` | `-` | 搜索输入框的可访问名称（省略时依次回退 `aria-label` 与 `label`） |

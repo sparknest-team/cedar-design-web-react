@@ -50,12 +50,10 @@ export interface DirectCodeProps
       InputProps,
       | "size"
       | "variant"
+      | "status"
       | "disabled"
       | "readOnly"
       | "error"
-      | "textColor"
-      | "focusColor"
-      | "blurColor"
     > {
   value?: string | null;
   defaultValue?: string;
@@ -99,12 +97,10 @@ export const DirectCode = forwardRef<VerificationCodeExpose, DirectCodeProps & {
       ariaLabel,
       size,
       variant,
+      status,
       disabled,
       readOnly,
       error,
-      textColor,
-      focusColor,
-      blurColor,
       onChange,
       onInput,
       onFinish,
@@ -130,6 +126,7 @@ export const DirectCode = forwardRef<VerificationCodeExpose, DirectCodeProps & {
       locked = readOnly ?? settings.readOnly,
       invalid = error ?? settings.invalid;
     const resolvedSize = size ?? settings.size ?? "md",
+      resolvedStatus = status ?? settings.status,
       label = ariaLabel ?? attrs["aria-label"];
     const cells = useRef<(HTMLInputElement | null)[]>([]);
     const lifecycle = useRef({ mounted: false, generation: 0, composing: false, focused: false });
@@ -240,6 +237,8 @@ export const DirectCode = forwardRef<VerificationCodeExpose, DirectCodeProps & {
         className={[
           base,
           base + "--size-" + resolvedSize,
+          resolvedStatus && base + "--status-" + resolvedStatus,
+          (gutter === 0 || (typeof gutter === "string" && /^0(?:px)?$/i.test(gutter.trim()))) && base + "--compact",
           base +
             "--align-" +
             (["start", "center", "end"].includes(align) ? align : "center"),
@@ -321,12 +320,10 @@ export const DirectCode = forwardRef<VerificationCodeExpose, DirectCodeProps & {
                         editMode="direct"
                         size={resolvedSize}
                         variant={variant}
+                        status={resolvedStatus}
                         disabled={inactive}
                         readOnly={locked}
                         error={invalid}
-                        textColor={textColor}
-                        focusColor={focusColor}
-                        blurColor={blurColor}
                         hint={false}
                         clearable={false}
                         ariaLabel={

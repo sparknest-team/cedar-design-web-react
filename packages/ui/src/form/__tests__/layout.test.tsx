@@ -1,14 +1,15 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { ConfigProvider } from "../../config-provider";
 import { Switch } from "../../switch";
 import { Form } from "../index";
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 it("applies responsive grid columns, item overrides and nested field IDs", () => {
-  const view = render(<Form layout="horizontal" id="prefs" labelAlign="left" contentAlign="end"
+  const view = render(<Form layout="horizontal" id="prefs" labelAlign="start" contentAlign="end"
     labelColProps={{span:6, md:4}} wrapperColProps={{span:18}} labelColStyle={{color:"red"}}>
     <Form.Item field="rows[0].value" label="First" contentClass="first-body"><input /></Form.Item>
-    <Form.Item label="Second" labelColFlex="8rem" labelAlign="right" contentAlign="center" labelColStyle={{color:"blue"}}
+    <Form.Item label="Second" labelColFlex="8rem" labelAlign="end" contentAlign="center" labelColStyle={{color:"blue"}}
       rowClass="second-row" required asteriskPosition="end"><input /></Form.Item>
     <Form.Item layout="vertical" label="Vertical"><input /></Form.Item>
   </Form>);
@@ -16,14 +17,18 @@ it("applies responsive grid columns, item overrides and nested field IDs", () =>
   expect(first.className).toContain("c-col--span-6");
   expect(first.className).toContain("c-col--span-md-4");
   expect(first.style.color).toBe("red");
-  expect(first.style.justifyContent).toBe("left");
+  expect(first.style.justifyContent).toBe("flex-start");
   expect(view.container.querySelector("#prefs-rows_0_value")?.className).toContain("c-col--span-18");
   expect(view.container.querySelector<HTMLElement>(".first-body")?.style.justifyContent).toBe("flex-end");
-  const second = screen.getByText("Second").parentElement!;
+  const secondLabel = screen.getByText("Second");
+  const second = secondLabel.parentElement!;
   expect(second.style.flex).toBe("0 0 8rem");
   expect(second.style.color).toBe("blue");
-  expect(second.style.justifyContent).toBe("right");
-  expect(second.textContent).toBe("Second*");
+  expect(second.style.justifyContent).toBe("flex-end");
+  const secondSymbol = secondLabel.querySelector("strong.c-form-item-label-required-symbol");
+  expect(secondSymbol?.querySelector("svg")).toBeTruthy();
+  expect(secondLabel.lastElementChild).toBe(secondSymbol);
+  expect(secondLabel.firstChild?.textContent).toBe("Second");
   expect(second.closest(".second-row")?.className).toContain("c-row--nowrap");
   expect(screen.getByText("Vertical").parentElement!.className).not.toContain("c-col--span-");
 });
@@ -72,4 +77,48 @@ it("measures the tooltip button and keeps it independent of the native label and
   expect(submit).not.toHaveBeenCalled();
   view.rerender(tree());
   expect(column.style.flexBasis).toBe("50px");
+});
+
+it("renders the required symbol markup from required or rules, respects hideAsterisk/readPretty, and syncs help/config classes", () => {
+  const view = render(
+    <ConfigProvider size="lg">
+      <Form rules={{ fromFormRule: [{ required: true }] }}>
+        <Form.Item label="Start required" required showColon help="Helpful hint">
+          <input />
+        </Form.Item>
+        <Form.Item field="fromFormRule" label="Rule required" asteriskPosition="end" showColon>
+          <input />
+        </Form.Item>
+        <Form.Item label="Hidden asterisk" required hideAsterisk>
+          <input />
+        </Form.Item>
+        <Form.Item label="Read pretty" required readPretty>
+          <Switch />
+        </Form.Item>
+      </Form>
+    </ConfigProvider>,
+  );
+
+  expect(view.container.querySelector("form")?.classList.contains("c-form-size-lg")).toBe(true);
+  expect(view.container.querySelector(".c-form-item-content-wrapper > .c-form-item-content")).toBeTruthy();
+
+  const startLabel = screen.getByText(/Start required/);
+  const startItem = startLabel.closest(".c-form-item")!;
+  expect(startItem.classList.contains("c-form-item-has-help")).toBe(true);
+  const startSymbol = startLabel.querySelector("strong.c-form-item-label-required-symbol");
+  expect(startSymbol?.getAttribute("aria-hidden")).toBe("true");
+  expect(startSymbol?.querySelector("svg")).toBeTruthy();
+  expect(startLabel.firstElementChild).toBe(startSymbol);
+  expect(startLabel.textContent).toBe("Start required:");
+
+  const ruleLabel = screen.getByText(/Rule required/);
+  expect(ruleLabel.closest(".c-form-item")?.classList.contains("c-form-item-has-help")).toBe(false);
+  const ruleSymbol = ruleLabel.querySelector("strong.c-form-item-label-required-symbol");
+  expect(ruleSymbol?.querySelector("svg")).toBeTruthy();
+  expect(ruleLabel.childNodes[0]?.textContent).toBe("Rule required");
+  expect(ruleLabel.childNodes[1]).toBe(ruleSymbol);
+  expect(ruleLabel.childNodes[2]?.textContent).toBe(":");
+
+  expect(screen.getByText("Hidden asterisk").querySelector(".c-form-item-label-required-symbol")).toBeNull();
+  expect(screen.getByText("Read pretty").querySelector(".c-form-item-label-required-symbol")).toBeNull();
 });

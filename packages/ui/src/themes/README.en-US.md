@@ -4,14 +4,10 @@
 import { useState } from "react";
 import { Themes } from "@cedar-design/ui-react/themes";
 
-type Family = "default" | "maple";
 export default function BrandPreview() {
-  const [family, setFamily] = useState<Family>("default");
-  return <CThemeProvider theme={Themes[family].light}>
-    <select aria-label="Color theme" value={family} onChange={event => setFamily(event.target.value as Family)}>
-      <option value="default">Default</option>
-      <option value="maple">Maple</option>
-    </select>
+  const [dark, setDark] = useState(false);
+  return <CThemeProvider theme={dark ? Themes.default.dark : Themes.default.light}>
+    <label><input type="checkbox" checked={dark} onChange={event => setDark(event.target.checked)} />Dark preset</label>
     <CButton status="primary">{"Preview"}</CButton>
   </CThemeProvider>;
 }

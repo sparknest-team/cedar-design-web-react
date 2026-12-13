@@ -61,7 +61,7 @@ export default function FormFieldPresentation() {
           aria-label="Form Presentation"
           value={editMode}
           options={modeOptions}
-          variant="button"
+          variant="enclosed"
           size="sm"
           onValueChange={value => {
             if (value === "direct" || value === "click" || value === "dblclick") setEditMode(value);

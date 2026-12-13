@@ -38,7 +38,7 @@ export default function PopconfirmGuard() {
       <CFormItem layout="vertical" size="sm" label="mode">
         <CRadioGroup aria-label="mode" value={mode} onValueChange={value => setMode(String(value))}
           options={[{ label: "Promise", value: "promise" }, { label: "done 回调", value: "done" }]}
-          variant="button" size="sm" />
+          variant="enclosed" size="sm" />
       </CFormItem>
       <CButton onClick={() => setOpen(true)}>打开</CButton>
       <CPopconfirm open={open} onOpenChange={setOpen} beforeConfirm={check} onGuardError={() => setStatus("错误")}>

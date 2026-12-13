@@ -2,54 +2,54 @@
 
 ### 基础用法
 
-在新标签页打开示例网站。
+链接的基本用法。
 
 <demo src="./__demos__/LinkDemo.zh-CN.tsx"></demo>
 
 ## 外观与状态
 
-### 链接尺寸与状态
+### 链接尺寸与语义颜色
 
-对照尺寸与语义颜色。
+比较五档尺寸和八种语义颜色，文字、图标与加载图标同步缩放。
 
 <demo src="./__demos__/LinkAppearance.zh-CN.tsx"></demo>
 
-### 链接导航与下载
+### 链接模式
 
-使用 href 和 target 打开链接。
+设置 `href` 后渲染为可导航链接；使用 `target="_blank"` 时建议同时设置 `rel="noopener noreferrer"`。
 
 <demo src="./__demos__/LinkNativeAttributes.zh-CN.tsx"></demo>
 
-### 下划线规则
+### 下划线
 
-比较始终、交互时及完全隐藏。
+通过 `underline` 设置下划线的显示策略。
 
 <demo src="./__demos__/LinkUnderlineModes.zh-CN.tsx"></demo>
 
 ### 禁用状态
 
-禁用链接不可激活。
+禁用状态下不会触发导航或点击事件。
 
 <demo src="./__demos__/LinkDisabledNavigation.zh-CN.tsx"></demo>
 
-### 悬停背景
+### 悬浮态底色
 
-对照开关对悬停背景的影响。
+开启 `hoverable` 后增加内边距与悬浮/按下底色，不影响下划线策略；键盘聚焦使用 `:focus-visible` 显示焦点轮廓。
 
 <demo src="./__demos__/LinkHoverBackground.zh-CN.tsx"></demo>
 
 ## 内容与展示
 
-### 链接图标
+### 图标
 
-比较默认图标与自定义装饰图标。
+通过 `icon` 设置带图标的链接，设为 `true` 时显示默认链接图标，也可传入自定义图标节点。
 
 <demo src="./__demos__/LinkDecorativeIcons.zh-CN.tsx"></demo>
 
 ## 交互与控制
 
-### 加载与原生下载
+### 加载中状态
 
-第一次激活准备报告，就绪后再次激活即可下载。
+设置 `loading` 让链接处于加载中状态并阻止点击与跳转；首次激活准备报告，完成后再次激活交给浏览器原生下载。
 
 <demo src="./__demos__/LinkReportDownload.zh-CN.tsx"></demo>

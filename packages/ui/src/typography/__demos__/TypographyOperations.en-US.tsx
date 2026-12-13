@@ -1,24 +1,14 @@
 import { useState } from "react";
 
 export default function TypographyOperations() {
-  const [text, setText] = useState("Release notes");
-  const [copied, setCopied] = useState("");
+  const [text, setText] = useState("Click the icon to edit this text.");
 
   return (
-    <CSpace direction="column" align="flex-start" size={8}>
-      <CTypography.Title
-        heading={4}
-        aria-label="Document title"
-        editable
-        editText={text}
-        onEditTextChange={setText}
-        copyable
-        copyText={text}
-        onCopy={setCopied}
-      >
+    <CTypography>
+      <CTypography.Paragraph copyable>Click the icon to copy this text.</CTypography.Paragraph>
+      <CTypography.Paragraph editable editText={text} onEditTextChange={setText}>
         {text}
-      </CTypography.Title>
-      <output aria-live="polite">{copied && `Copied: ${copied}`}</output>
-    </CSpace>
+      </CTypography.Paragraph>
+    </CTypography>
   );
 }

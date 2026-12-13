@@ -10,7 +10,7 @@ export default function SpaceLayout() {
       <CForm layout="vertical">
         <CFormItem layout="vertical" size="sm" label="direction">
           <CRadioGroup
-            variant="button"
+            variant="enclosed"
             size="sm"
             aria-label="direction"
             value={direction}
@@ -20,7 +20,7 @@ export default function SpaceLayout() {
         </CFormItem>
         <CFormItem layout="vertical" size="sm" label="align">
           <CRadioGroup
-            variant="button"
+            variant="enclosed"
             size="sm"
             aria-label="align"
             value={align}

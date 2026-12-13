@@ -38,7 +38,6 @@ import "./collapse/style";
 import "./ellipsis/style";
 import "./checkbox/style";
 import "./radio/style";
-import "./segmented/style";
 import "./rate/style";
 import "./icon/style";
 import "./grid/style";

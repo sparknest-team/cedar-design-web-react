@@ -26,7 +26,7 @@ Import `Search`, `SearchProps`, `SearchField`, `SearchResult`, and `SearchInstan
 | `actionType` | `'search' \| 'cancel'` | `'cancel'` | Trailing action button behavior: submit search or cancel and clear |
 | `actionText` | `string` | `-` | Custom text label for the trailing action button |
 | `selectStyle` | `CSSProperties` | `-` | Inline styles applied to the leading field selector |
-| `shape` | `'round' \| 'square'` | `'square'` | Outer border-radius shape |
+| `shape` | `'default' \| 'rounded' \| 'pill'` | `'default'` | Outer border-radius shape |
 | `background` | `string` | `-` | Outer container background |
 | `inputBackground` | `string` | `-` | Inner input area background |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | Inner input visual variant |
@@ -37,6 +37,7 @@ Import `Search`, `SearchProps`, `SearchField`, `SearchResult`, and `SearchInstan
 | `disabled` | `boolean` | `undefined` | Disables the search control |
 | `readOnly` | `boolean` | `undefined` | Makes the search control read-only |
 | `error` | `boolean` | `undefined` | Applies error styling |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `editMode` | `'direct' \| 'click' \| 'dblclick'` | `'direct'` | Editing mode |
 | `readPretty` | `boolean` | `undefined` | Renders the read-only presentation |
 | `ariaLabel` | `string` | `-` | Accessible name for the search input (falls back to `aria-label` and `label`) |

@@ -5,7 +5,7 @@ export default function Simple() {
   return (
     <>
       <CButton onClick={() => setOpen(true)}>Open Simple Dialog</CButton>
-      <CDialog open={open} onOpenChange={setOpen} simple type="info" title="Simple Dialog"
+      <CDialog open={open} onOpenChange={setOpen} simple status="info" title="Simple Dialog"
         message="A compact dialog for short and focused information." />
     </>
   );

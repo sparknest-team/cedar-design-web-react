@@ -1,40 +1,32 @@
 import { Activity, useState } from "react";
 import { IconProvider } from "@cedar-design/ui-react/icon";
 
-const icons = {IconCheckCircle: CIconCheckCircle, IconCloseCircle: CIconCloseCircle};
+const icons = {
+  IconArrowLeft: CIconArrowLeft,
+  IconArrowRight: CIconArrowRight,
+};
 
 export default function IconLifecycle() {
-  const [visible, setVisible] = useState(true);
-  const [name, setName] = useState("check-circle");
+  const [active, setActive] = useState(true);
+  const [name, setName] = useState("arrow-left");
+  const [duration, setDuration] = useState(300);
 
   return (
     <IconProvider icons={icons}>
-      <CSpace direction="column" align="flex-start" size={12}>
-        <CSpace wrap align="center" size={12}>
-          <CButton size="sm" onClick={() => setVisible(value => !value)}>
-            {visible ? "Hide icon" : "Show icon"}
-          </CButton>
-          <span>Registered name</span>
-          <CRadioGroup
-            variant="button"
-            size="sm"
-            aria-label="Registered name"
-            value={name}
-            options={[
-              { label: "Checked", value: "check-circle" },
-              { label: "Closed", value: "close-circle" },
-              { label: "Unregistered", value: "unregistered" },
-            ]}
-            onValueChange={next => { if (typeof next === "string") setName(next); }}
-          />
-        </CSpace>
-        <Activity mode={visible ? "visible" : "hidden"}>
-          <CSpace align="center" size={8}>
-            <CIcon name={name} size={28} transition={240} aria-hidden="true" />
-            <span>{name === "unregistered" ? "No icon registered" : name}</span>
-          </CSpace>
+      <CSpace wrap align="center" size={12}>
+        <CButton onClick={() => setName(value => (value === "arrow-left" ? "arrow-right" : "arrow-left"))}>
+          Switch name
+        </CButton>
+        <CButton onClick={() => setName("unregistered")}>Unregistered name</CButton>
+        <CButton onClick={() => setActive(value => !value)}>Toggle active</CButton>
+        <CButton onClick={() => setDuration(value => (value ? 0 : 300))}>Toggle duration {duration}ms</CButton>
+        <Activity mode={active ? "visible" : "hidden"}>
+          <CIcon name={name} transition={duration} size={32} aria-hidden="true" />
         </Activity>
       </CSpace>
+      <p style={{ margin: "12px 0 0" }}>
+        Hidden changes commit on reveal without replaying old animations; unregistered names render no glyph.
+      </p>
     </IconProvider>
   );
 }

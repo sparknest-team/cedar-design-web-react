@@ -54,12 +54,9 @@
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | - | 字段尺寸，未设置时继承分组、表单或全局配置。 |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | - | 字段外观变体。 |
 | `hint` | `boolean` | - | 是否启用浮动提示外观。 |
-| `line` | `boolean` | `true` | 是否显示底部聚焦线。 |
-| `textColor` | `string` | - | 自定义文字颜色。 |
-| `focusColor` | `string` | - | 自定义聚焦态主题色。 |
-| `blurColor` | `string` | - | 自定义非聚焦态边框/底线色。 |
 | `textAlign` | `'left' \| 'center' \| 'right'` | - | 字段文本水平对齐方式。 |
 | `error` | `boolean` | - | 是否显示错误状态外观。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `placeholder` | `string` | - | 未选择时的占位提示文本。 |
 | `clearable` | `boolean` | `false` | 是否允许点击清空已选值。 |
 | `showTags` | `boolean` | `true` | 多选时是否以 `Tag` 标签展示已选项；设为 `false` 时使用分隔文本展示。 |

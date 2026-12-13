@@ -1,6 +1,7 @@
 @import './token.less';
 
 .c-color-picker {
+  position: relative;
   display: inline-flex;
   border: 0;
   font: inherit;
@@ -8,6 +9,22 @@
   box-sizing: border-box;
   background-color: var(~'--c-color-picker-input-bg-color');
   border-radius: var(~'--c-color-picker-input-border-radius');
+
+  &__border,
+  &__border-state {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    border: var(--c-field-border-width) solid transparent;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  &__border-state {
+    opacity: 0;
+    transition:
+      opacity var(--c-field-hint-duration),
+      border-color var(--c-field-hint-duration);
+  }
 
   &-sr-only {
     position: absolute;
@@ -37,6 +54,58 @@
   &:hover {
     background-color: var(~'--c-color-fill-3');
     cursor: pointer;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &--variant-outline {
+    background-color: var(--c-field-variant-outline-background);
+    > .c-color-picker__border {
+      border-color: var(--c-field-variant-outline-border-color);
+    }
+
+    &:hover:not(.c-color-picker-disabled) {
+      background-color: var(--c-field-variant-outline-background);
+      > .c-color-picker__border-state {
+        opacity: 1;
+        border-color: var(--c-field-variant-outline-border-color-hover);
+      }
+    }
+
+    &:is(.c-color-picker--open, :focus-visible):not(.c-color-picker-disabled) > .c-color-picker__border-state {
+      opacity: 1;
+      border-color: var(--c-field-variant-outline-border-color-focus);
+    }
+  }
+
+  &--variant-filled:is(.c-color-picker--open, :focus-visible):not(.c-color-picker-disabled) {
+    background-color: var(--c-field-variant-filled-background-focus);
+    > .c-color-picker__border-state {
+      opacity: 1;
+      border: 0;
+      border-bottom: var(--c-field-variant-standard-line-size-focus) solid var(--c-field-variant-standard-line-color-focus);
+    }
+  }
+
+  &--variant-standard {
+    background-color: transparent;
+    border-radius: 0;
+    > .c-color-picker__border,
+    > .c-color-picker__border-state {
+      border: 0;
+      border-bottom: var(--c-field-variant-standard-line-size) solid var(--c-field-variant-standard-line-color);
+    }
+
+    &:is(:hover, .c-color-picker--open, :focus-visible):not(.c-color-picker-disabled) {
+      background-color: transparent;
+      > .c-color-picker__border-state {
+        opacity: 1;
+        border-bottom-width: var(--c-field-variant-standard-line-size-focus);
+        border-bottom-color: var(--c-field-variant-standard-line-color-focus);
+      }
+    }
   }
 
   .size-mixin(@size) {
@@ -69,14 +138,91 @@
     .size-mixin(lg);
   }
 
+  &-size-xl {
+    .size-mixin(xl);
+  }
+
   &&-disabled {
     background-color: var(~'--c-color-picker-input-bg-color');
     cursor: not-allowed;
+    > .c-color-picker__border-state {
+      opacity: 0;
+    }
+
+    &.c-color-picker--variant-outline {
+      background-color: var(--c-field-variant-outline-background);
+      > .c-color-picker__border {
+        border-color: var(--c-field-variant-outline-border-color-disabled);
+      }
+    }
+
+    &.c-color-picker--variant-standard {
+      background-color: transparent;
+      > .c-color-picker__border {
+        border-bottom-color: var(--c-field-variant-standard-line-color-disabled);
+      }
+    }
 
     .c-color-picker-value {
       color: var(~'--c-color-picker-value-font-color-disabled');
     }
   }
+
+  &--error:not(&-disabled) {
+    > .c-color-picker__border,
+    > .c-color-picker__border-state {
+      opacity: 1;
+      border-color: var(--c-color-picker-error-color);
+    }
+
+    &.c-color-picker--variant-filled > .c-color-picker__border {
+      border-color: transparent;
+    }
+    &.c-color-picker--variant-filled > .c-color-picker__border-state {
+      border-color: transparent;
+      border-bottom: var(--c-field-variant-standard-line-size-focus) solid var(--c-color-picker-error-color);
+    }
+
+    &.c-color-picker--variant-standard {
+      > .c-color-picker__border,
+      > .c-color-picker__border-state {
+        border: 0;
+        border-bottom: var(--c-field-variant-standard-line-size-focus) solid var(--c-color-picker-error-color);
+      }
+    }
+  }
+
+  .color-picker-status(@status) {
+    &--status-@{status}:not(&-disabled):not(&--error) {
+      background-color: color-mix(in srgb, var(~'--c-color-picker-status-@{status}-color') 10%, var(~'--c-color-picker-input-bg-color'));
+      > .c-color-picker__border,
+      > .c-color-picker__border-state {
+        opacity: 1;
+        border-color: var(~'--c-color-picker-status-@{status}-color');
+      }
+
+      &.c-color-picker--variant-outline {
+        background-color: var(--c-field-variant-outline-background);
+      }
+
+      &.c-color-picker--variant-standard {
+        background-color: transparent;
+        > .c-color-picker__border,
+        > .c-color-picker__border-state {
+          border: 0;
+          border-bottom: var(--c-field-variant-standard-line-size-focus) solid var(~'--c-color-picker-status-@{status}-color');
+        }
+      }
+    }
+  }
+
+  .color-picker-status(primary);
+  .color-picker-status(secondary);
+  .color-picker-status(tertiary);
+  .color-picker-status(info);
+  .color-picker-status(success);
+  .color-picker-status(warning);
+  .color-picker-status(danger);
 }
 
 .c-color-picker-panel {
@@ -84,6 +230,24 @@
   background-color: var(~'--c-color-picker-panel-bg-color');
   border-radius: var(~'--c-color-picker-panel-border-radius');
   box-shadow: var(~'--c-color-picker-panel-box-shadow');
+
+  &--error {
+    box-shadow: 0 0 0 1px var(--c-color-picker-error-color), var(~'--c-color-picker-panel-box-shadow');
+  }
+
+  .panel-status(@status) {
+    &--status-@{status}:not(&--error) {
+      box-shadow: 0 0 0 1px var(~'--c-color-picker-status-@{status}-color'), var(~'--c-color-picker-panel-box-shadow');
+    }
+  }
+
+  .panel-status(primary);
+  .panel-status(secondary);
+  .panel-status(tertiary);
+  .panel-status(info);
+  .panel-status(success);
+  .panel-status(warning);
+  .panel-status(danger);
 
   .c-color-picker-palette {
     position: relative;
@@ -284,11 +448,6 @@
 
   .c-color-picker-select {
     width: var(~'--c-color-picker-panel-format-select-width');
-
-    .c-field-decorator {
-      --c-field-padding-horizontal: var(--c-sys-space-2);
-      --c-field-content-gap: var(--c-sys-space-2);
-    }
   }
 
   .c-color-picker-input-alpha {

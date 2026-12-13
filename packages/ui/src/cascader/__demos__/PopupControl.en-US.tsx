@@ -16,7 +16,7 @@ export default function PopupControl() {
   return <div style={{ display: "grid", gap: 12 }}>
     <CSpace wrap size={8}>
       <span>Popup placement</span>
-      <CSegmented aria-label="Popup placement" value={placement}
+      <CRadioGroup aria-label="Popup placement" variant="enclosed" value={placement}
         options={[{ label: "Below", value: "bottom-start" }, { label: "Above", value: "top-start" }]}
         onChange={next => setPlacement(next === "top-start" ? "top-start" : "bottom-start")} />
     </CSpace>

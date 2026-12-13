@@ -8,15 +8,14 @@ import { useMessageTimer } from '../message/useMessageTimer'
 
 import { surfaceVariants, type SurfaceVariant } from '../_utils/surface-variants'
 
-const statuses = ['default', 'info', 'success', 'warning', 'error'] as const
-export type NotificationType = (typeof statuses)[number]
-export type NotificationStatus = NotificationType
+export const notificationStatuses = ['default', 'info', 'success', 'warning', 'danger'] as const
+export type NotificationStatus = (typeof notificationStatuses)[number]
 export type NotificationVariant = SurfaceVariant
 export type NotificationContent = ReactNode | (() => ReactNode)
 export type NotificationInstance = HTMLLIElement
-export interface NotificationProps extends Omit<ComponentPropsWithRef<'li'>, 'title' | 'type' | 'content' | 'onClose'> {
+export interface NotificationProps extends Omit<ComponentPropsWithRef<'li'>, 'title' | 'content' | 'onClose'> {
   variant?: NotificationVariant
-  type?: NotificationStatus
+  status?: NotificationStatus
   title?: NotificationContent
   content?: NotificationContent
   footer?: NotificationContent
@@ -31,15 +30,15 @@ export interface NotificationProps extends Omit<ComponentPropsWithRef<'li'>, 'ti
   onClose?: () => void
 }
 export const notificationProps = {
-  variant: { type: String, validator: (value: NotificationVariant) => surfaceVariants.includes(value) },
-  type: { type: String, default: 'default', validator: (value: NotificationType) => statuses.includes(value) }, showIcon: { type: Boolean, default: true }, closable: Boolean,
+  variant: { type: String, default: 'standard', validator: (value: NotificationVariant) => surfaceVariants.includes(value) },
+  status: { type: String, default: 'default', validator: (value: NotificationStatus) => notificationStatuses.includes(value) }, showIcon: { type: Boolean, default: true }, closable: Boolean,
   duration: { type: Number, default: 3000, validator: (value: number) => value >= 0 }, resetOnUpdate: Boolean,
   closeButtonAriaLabel: { type: String, default: 'Close notification' },
 } as const
 function render(value: NotificationContent) {
   return typeof value === 'function' ? value() : value
 }
-export const NotificationSurface = forwardRef<NotificationInstance, NotificationProps & { open: boolean }>(function NotificationSurface({ open, type = 'default', variant, showIcon = true, closable = false, duration = 3000,
+export const NotificationSurface = forwardRef<NotificationInstance, NotificationProps & { open: boolean }>(function NotificationSurface({ open, status = 'default', variant = 'standard', showIcon = true, closable = false, duration = 3000,
   resetOnUpdate = false, closeButtonAriaLabel = 'Close notification', title, children, content, footer, icon,
   closeIcon, closeIconElement, className, onClose, ...attrs }, ref) {
   const prefix = useConfig().prefixCls ?? 'c'
@@ -63,9 +62,9 @@ export const NotificationSurface = forwardRef<NotificationInstance, Notification
     else if (mounted.current) timer.restart()
     mounted.current = true
   })
-  return <li {...attrs} ref={ref} role="alert" className={[base, base+'-'+type, variant && base+'--variant-'+variant, closable && base+'-closable',className].filter(Boolean).join(' ')}>
+  return <li {...attrs} ref={ref} role="alert" className={[base, base+'-'+status, variant && base+'--variant-'+variant, closable && base+'-closable',className].filter(Boolean).join(' ')}>
     {showIcon && <div className={base+'-left'}><div className={base+'-icon'}>
-      {icon == null ? alertIcons[type === 'error' ? 'danger' : type === 'default' ? 'info' : type] : render(icon)}
+      {icon == null ? alertIcons[status === 'default' ? 'info' : status] : render(icon)}
     </div></div>}
     <div className={base+'-right'}>
       {(children != null || title != null) && <div className={base+'-title'}>{children ?? render(title)}</div>}

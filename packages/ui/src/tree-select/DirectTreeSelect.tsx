@@ -5,13 +5,14 @@ import { useSelectInputKeyDown } from "../select/use-select-input-key-down";
 import { useSearchComposition } from "../_utils/use-search-composition";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { fieldsetDisablesControl, useFieldsetDisabled } from "../_utils/use-fieldset-disabled";
-import {useCallback, useId, useRef, useState, type KeyboardEventHandler, type FocusEventHandler, type RefObject, type ReactNode, type AriaAttributes, type ComponentProps, type ReactElement, type KeyboardEvent} from "react";
+import {useCallback, useContext, useId, useRef, useState, type KeyboardEventHandler, type FocusEventHandler, type RefObject, type ReactNode, type AriaAttributes, type ComponentProps, type ReactElement, type KeyboardEvent} from "react";
 import {FieldEditor, type EditorOptions, type FieldEditorHandle} from "../_components/FieldEditor";
 import {cloneEditorValue, sameEditorSnapshot} from "../_components/clone-editor-value";
 import {SelectedOptions} from "../_components/SelectedOptions";
 import {FieldClearButton} from "../_components/FieldClearButton";
 import {usePopupOwnership} from "../cascader/search-ownership";
 import {FieldDecorator, type FieldDecoratorProps} from "../field-decorator";
+import {InputGroupContext} from "../input/context";
 import {useFormErrorDescription} from "../form/context";
 import {Tag} from "../tag";
 import {Trigger, type TriggerProps} from "../trigger";
@@ -73,8 +74,9 @@ export interface DirectTreeSelectProps extends Omit<ComponentProps<typeof TreeSe
   disabled?: boolean;
   readOnly?: boolean;
   placeholder?: string;
-  border?: boolean;
   size?: FieldDecoratorProps["size"];
+  variant?: FieldDecoratorProps["variant"];
+  status?: FieldDecoratorProps["status"];
   error?: boolean;
   loadingMode?: FieldDecoratorProps["loadingMode"];
   maxTagCount?: number;
@@ -94,6 +96,7 @@ export interface DirectTreeSelectProps extends Omit<ComponentProps<typeof TreeSe
 
 export function DirectTreeSelect(props: DirectTreeSelectProps) {
   const {t, i18nMessage} = useI18n();
+  const group = useContext(InputGroupContext);
   const {describe} = useFormErrorDescription();
   const treeId = useId();
   const [focused, setFocused] = useState(false);
@@ -377,7 +380,7 @@ export function DirectTreeSelect(props: DirectTreeSelectProps) {
       if (iconOnly && !(event.target as Element).closest("[data-field-open-trigger]")) event.stopPropagation();
     }}>
       <FieldDecorator value={text || query} focused={focused || open} disabled={disabled} readOnly={props.readOnly} loading={props.loading}
-        loadingMode={props.loadingMode} size={props.size} error={props.error} variant={props.border === false ? "standard" : "outline"}
+        loadingMode={props.loadingMode} size={props.size ?? group?.size} status={props.inlineEditor ? undefined : (props.status ?? group?.status)} error={props.error} variant={props.variant ?? group?.variant ?? "outline"}
         prefix={props.prefix} loadingIcon={props.loadingIcon} renderClearIcon={props.renderClearIcon}
         suffix={<>
           {props.inlineEditor && open && searchable && query && <FieldClearButton

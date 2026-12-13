@@ -16,14 +16,11 @@
 | `disabled` | `boolean` | `false` | 是否禁用文本域。输入法组字期间切换为禁用会丢弃未完成的组字文本，保留已接受的值。 |
 | `readOnly` | `boolean` | `false` | 是否只读。输入法组字期间切换为只读会丢弃未完成的组字文本，保留已接受的值。 |
 | `error` | `boolean` | `false` | 是否显示错误状态样式（未显式传入时继承表单字段校验状态）。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `hint` | `boolean` | `false` | 是否启用浮动提示标签布局。 |
-| `line` | `boolean` | `true` | 是否显示底部装饰线。 |
 | `loading` | `boolean` | `false` | 是否显示加载状态指示器。 |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | 加载反馈样式模式。 |
 | `placeholder` | `string` | `-` | 输入占位提示文本。 |
-| `textColor` | `string` | `-` | 自定义输入文本颜色。 |
-| `focusColor` | `string` | `-` | 聚焦状态下的自定义高亮颜色。 |
-| `blurColor` | `string` | `-` | 非聚焦状态下的自定义边框或线条颜色。 |
 | `ariaLabel` | `string` | `-` | 输入区的无障碍名称快捷属性。 |
 | `aria-label` | `string` | `-` | 原生无障碍名称属性，用于为输入区命名。 |
 | `aria-describedby` | `string` | `-` | 原生无障碍描述关联 ID，会自动与表单字段描述和错误提示合并。 |

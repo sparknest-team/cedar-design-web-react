@@ -38,6 +38,7 @@
 | `variant` | `'filled' \| 'outline' \| 'standard'` | - | 字段视觉外观变体。 |
 | `hint` | `boolean` | - | 是否启用浮动提示标签。 |
 | `error` | `boolean` | - | 是否展示错误状态外观。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `loading` | `boolean` | `false` | 是否显示加载状态反馈。 |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | 加载指示器模式。 |
 | `placeholder` | `string` | - | 未输入时的占位提示文本。 |

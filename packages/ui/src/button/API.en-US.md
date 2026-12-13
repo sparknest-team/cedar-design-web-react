@@ -14,7 +14,7 @@ Import `Button`, `ButtonGroup`, and their types from `@cedar-design/ui-react/but
 | `href` | `string` | - | Target URL when `component="a"`. Disabled and loading states block activation and remove the effective `href`. |
 | `form` | `string` | - | Associates a submit or reset button with an external form by its ID. |
 | `formAction` | `string \| ((formData: FormData) => void \| Promise<void>)` | - | Overrides the form submission target; React 19 accepts a function to override the form action for that submitter. |
-| `round` | `boolean` | `false` | Enables pill-rounded corners. |
+| `shape` | `"default" \| "rounded" \| "pill" \| "circle"` | - | Outer corner shape; inherits `ButtonGroup` when omitted and falls back to `"default"`. |
 | `block` | `boolean` | `false` | Expands the button to fill the available width. |
 | `disabled` | `boolean` | - | Blocks activation. An omitted value inherits `ButtonGroup`, and an explicit `false` overrides a disabled group. Native buttons also follow `fieldset` rules, including the first `legend` exception. |
 | `loading` | `boolean` | `false` | Displays busy feedback, sets `aria-busy="true"`, and blocks activation. The caller owns the loading state. |
@@ -67,6 +67,7 @@ Disabled and loading states block activation and remove the effective `href`.
 | `status` | `SemanticStatus` | `'default'` | Default semantic status inherited by child buttons. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | - | Default size inherited by child buttons; inherits `ConfigProvider` when omitted. |
 | `variant` | `'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'` | `'outline'` | Default visual variant inherited by child buttons. |
+| `shape` | `'default' \| 'rounded' \| 'pill'` | `'default'` | Default outer corner shape inherited by child buttons. |
 | `color` | `string` | - | Default base color inherited by child buttons. |
 | `textColor` | `string` | - | Default text color inherited by child buttons. |
 | `disabled` | `boolean` | `false` | Default disabled state applied to child buttons; an explicit `disabled={false}` on a child overrides it. |

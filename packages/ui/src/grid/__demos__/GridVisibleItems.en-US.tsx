@@ -16,7 +16,7 @@ export default function GridVisibleItems() {
       <CSpace align="center">
         <span>Columns</span>
         <CRadioGroup
-          variant="button"
+          variant="enclosed"
           size="sm"
           aria-label="Columns"
           value={cols}

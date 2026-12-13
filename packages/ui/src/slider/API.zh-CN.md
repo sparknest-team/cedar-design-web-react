@@ -21,6 +21,7 @@
 | `disabled` | `boolean` | - | 是否禁用滑块交互。原生 `fieldset` 禁用时，滑块退出 Tab 顺序，当前正在进行的拖动会以最后提出的值结束；首个 `legend` 内的控件遵循原生例外仍可操作。 |
 | `readOnly` | `boolean` | - | 是否设为只读状态（保持可聚焦但阻止修改值）。 |
 | `error` | `boolean` | - | 是否展示错误校验状态样式与无障碍标记。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 
 ### 提示、外观与无障碍
 

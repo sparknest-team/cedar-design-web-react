@@ -16,6 +16,7 @@
 | `clearable` | `boolean` | `false` | 重复选择同一分值时是否清空，同时控制延迟编辑弹层中的清空按钮 |
 | `emptyValue` | `(number \| null) \| (() => number \| null)` | `undefined` | 清空时写入的分值（直排模式省略时为 `0`，延迟编辑弹层清空动作省略时回退为 `defaultValue`） |
 | `disabled` | `boolean` | `undefined` | 是否禁用评分交互 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `readOnly` | `boolean` | `undefined` | 是否只读 |
 | `icon` | `string \| ComponentType` | `-` | 全量激活态图标（已注册图标名、内置符号名或组件） |
 | `emptyIcon` | `string \| ComponentType` | `-` | 空态图标（已注册图标名、内置符号名或组件） |

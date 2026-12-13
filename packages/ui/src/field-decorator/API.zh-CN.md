@@ -20,15 +20,12 @@
 | `disabled` | `boolean` | `false` | 是否应用禁用外观；原生禁用状态与无障碍说明需同步设置在实际控件上。 |
 | `readOnly` | `boolean` | `false` | 是否应用只读外观；原生只读属性需设置在实际控件上。 |
 | `error` | `boolean` | `false` | 是否应用错误状态边框与色彩外观。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；控制外框、底线、填充与聚焦光环色 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 字段外壳尺寸。 |
 | `variant` | `'outline' \| 'filled' \| 'standard'` | `'outline'` | 字段外壳视觉变体。 |
-| `line` | `boolean` | `true` | 是否显示边框或底部聚焦线；设为 `false` 可隐藏线条。 |
 | `clearable` | `boolean` | `false` | 当字段可编辑（非禁用且非只读）且有值时，是否显示清空按钮。 |
 | `loading` | `boolean` | `false` | 设置外壳的忙碌加载反馈；内部控件是否禁用仍独立控制。 |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | 加载指示模式：`'default'` 显示可自定义图标的行内指示器，`'line'` 在控件底部显示进度线。 |
-| `textColor` | `string` | - | 自定义外壳文字颜色。 |
-| `focusColor` | `string` | - | 自定义聚焦态边框或底线颜色。 |
-| `blurColor` | `string` | - | 自定义未聚焦态边框或底线颜色。 |
 | `cursor` | `CSSProperties['cursor']` | - | 未禁用状态下外壳的鼠标指针样式。 |
 
 ### 渲染属性
