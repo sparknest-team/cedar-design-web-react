@@ -1,0 +1,24 @@
+# @cedar-design/ui-react
+
+## 0.2.0
+
+### Minor Changes
+
+- [#3](https://github.com/sparknest-team/cedar-design-web-react/pull/3) [`9268cdc`](https://github.com/sparknest-team/cedar-design-web-react/commit/9268cdc30e2280388b2d3b71041185f091c9c39b) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Unify `shape` geometry props, Naive UI-style dual-border-overlay collapsing across `Button` / `ButtonGroup` / `SplitButton` / `InputGroup` / `FieldDecorator` / `VerificationCode` / `Tabs` / `Collapse` / `Transfer` / `Table`, add `variant="outline"` to `Radio` and `Checkbox`, retire legacy brand skin presets, and isolate popup draft form status.
+
+- [#3](https://github.com/sparknest-team/cedar-design-web-react/pull/3) [`9268cdc`](https://github.com/sparknest-team/cedar-design-web-react/commit/9268cdc30e2280388b2d3b71041185f091c9c39b) Thanks [@sparknest-team](https://github.com/sparknest-team)! - **Breaking Change:** Remove the `Segmented` (`CSegmented`) component, its subpath exports (`@cedar-design/ui-react/segmented`, `@cedar-design/ui-react/segmented/style`), styles, and auto-import resolver entries.
+  
+  Single-choice segmented controls are now unified under `RadioGroup` (`variant="enclosed"` / `variant="capsule"`), and both `RadioGroup` and `CheckboxGroup` now support the `block` prop to stretch to full parent width with equal-width items in horizontal segmented layouts.
+  
+  ### Migration Guide
+  
+  - Replace `<Segmented value={val} options={options} onChange={onChange} />` with `<RadioGroup variant="enclosed" value={val} options={options} onChange={onChange} />` (or `variant="capsule"` for pill-shaped segments).
+  - Keep `block` directly on `<RadioGroup variant="enclosed" block ... />` (also supported on `CheckboxGroup`).
+  - Replace `renderLabel={({ data }) => ...}` directly with `RadioGroup`'s `renderLabel={({ data, checked }) => ...}`.
+  - Replace subpath imports `@cedar-design/ui-react/segmented` and `@cedar-design/ui-react/segmented/style` with `@cedar-design/ui-react/radio` and `@cedar-design/ui-react/radio/style`.
+
+### Patch Changes
+
+- [#1](https://github.com/sparknest-team/cedar-design-web-react/pull/1) [`695a4cf`](https://github.com/sparknest-team/cedar-design-web-react/commit/695a4cf513122d57b00a22b4e2a7bc40168007fb) Thanks [@sparknest-team](https://github.com/sparknest-team)! - DateRangePicker defaults to paired calendars. Its footer switches to time columns with overlay scrollbars. The start and end headings display the formatted draft times. Selecting a heading or a time option activates that endpoint. In the paired calendar, Now orders an editable reversed range before confirmation using the configured exchangeTime policy.
+  
+  DateRange and TimeRange use a two-line endpoint switch in endpoint mode. Their standalone picker examples are available from the field documentation pages.
