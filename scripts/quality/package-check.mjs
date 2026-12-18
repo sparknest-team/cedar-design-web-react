@@ -245,10 +245,10 @@ for (const suffix of ["popup-padding-left", "popup-padding-right", "popup-paddin
 }
 const messageCss = await readFile(path.join(folder, "es/message/style.css"), "utf8");
 for (const stylesheet of [css, messageCss]) {
-  if (!stylesheet.includes("--c-color-info-light-1: rgb(var(--c-blue-1))") ||
-      !stylesheet.includes("--c-color-info-light-1: rgba(var(--c-blue-6), 0.2)") ||
-      !stylesheet.includes("--c-message-tonal-info-bg: color-mix(in srgb, var(--c-sys-color-status-info) 12%, transparent)") ||
-      !stylesheet.includes("--c-message-tonal-info-bg: color-mix(in srgb, var(--c-sys-color-status-info) 18%, transparent)")) {
+  if (!stylesheet.includes("--c-color-info-light-1: var(--c-blue-1)") ||
+      !stylesheet.includes("--c-color-info-light-1: color-mix(in srgb, var(--c-blue-6) 20%, transparent)") ||
+      !stylesheet.includes("--c-message-tonal-info-bg: color-mix(in srgb, var(--c-sys-color-status-info) var(--c-sys-recipe-tonal-mix), transparent)") ||
+      !stylesheet.includes("--c-internal-message-tonal-bg: var(--c-message-tonal-info-bg)")) {
     throw new Error("The tonal info Message requires its background tokens in both themes");
   }
 }
