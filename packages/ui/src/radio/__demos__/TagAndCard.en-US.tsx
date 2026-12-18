@@ -35,7 +35,7 @@ const cardStyles = `
 .cedar-demo-radio-card-checked,
 .cedar-demo-radio-card:hover .cedar-demo-radio-card-mask,
 .cedar-demo-radio-card-checked .cedar-demo-radio-card-mask {
-  border-color: rgb(var(--primary-6));
+  border-color: var(--primary-6);
 }
 
 .cedar-demo-radio-card-checked {
@@ -44,11 +44,11 @@ const cardStyles = `
 
 .cedar-demo-radio-card:hover .cedar-demo-radio-card-title,
 .cedar-demo-radio-card-checked .cedar-demo-radio-card-title {
-  color: rgb(var(--primary-6));
+  color: var(--primary-6);
 }
 
 .cedar-demo-radio-card-checked .cedar-demo-radio-card-mask-dot {
-  background-color: rgb(var(--primary-6));
+  background-color: var(--primary-6);
 }
 `;
 

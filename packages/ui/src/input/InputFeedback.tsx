@@ -18,5 +18,5 @@ export function InputFeedback({ status }: { status: FieldState["feedbackStatus"]
   const { n } = createNamespace("input-feedback", prefixCls);
   const Icon = status && feedbackIcons[status];
   if (!Icon) return null;
-  return <span className={[n(), n("--" + status)].join(" ")} aria-hidden="true"><Icon /></span>;
+  return <span className={[n(), n("--status-" + status), n("--" + status)].join(" ")} aria-hidden="true"><Icon /></span>;
 }

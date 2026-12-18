@@ -112,7 +112,7 @@ export const MessageComponent = forwardRef<MessageInstance, MessageProps>(functi
       onClick={event => event.stopPropagation()} />}
     {phase !== 'closed' && <div {...theme} {...attrs} {...(!open ? inertAttribute : {})}
       aria-hidden={open ? attrs["aria-hidden"] : true} onClickCapture={captureClick} style={{ ...theme?.style, ...style, '--c-internal-message-z-index': level } as CSSProperties} ref={setSurface} dir={origin ? direction : dir ?? config.dir} role="alert"
-      className={[prefix, prefix+'--variant-'+variant, prefix+'-'+status, closable && prefix+'-closable',
+      className={[prefix, prefix+'--variant-'+variant, prefix+'--status-'+status, prefix+'-'+status, closable && prefix+'-closable',
         popupContainer !== false && prefix+'-standalone', popupContainer !== false && prefix+'-standalone-'+position, className].filter(Boolean).join(' ')}>
       {showIcon && <span className={prefix+'-icon'}>
         {icon || icon === 0 ? renderFeedbackContent(icon) : <MessageIcon name={loading ? 'loading' : status === 'default' || status === 'primary' ? 'info' : status}/>}

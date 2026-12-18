@@ -90,7 +90,8 @@ const AlertControl = forwardRef<AlertInstance, AlertProps>(function Alert({
   const level = elevation === false ? false : Number.isFinite(elevation) ? elevation : 2;
   if (phase === "closed") return null;
   return <div role="alert" {...attrs} ref={attach}
-    className={[n(), n("--" + status), n("--" + (variant === "default" || variant === "text" ? "variant-" + variant : variant)), hasTitle && n("--with-title"),
+    className={[n(), n("--status-" + status), n("--variant-" + variant), n("--" + status),
+      variant !== "default" && variant !== "text" && n("--" + variant), hasTitle && n("--with-title"),
       banner && n("--banner"), center && n("--center"), elevationClass(level, prefixCls),
       phase === "leaving" && "c-alert-leave-leave-active c-alert-leave-leave-to", className].filter(Boolean).join(" ")}
     style={{ ...(color ? {backgroundColor: color} : {}), ...style }}>

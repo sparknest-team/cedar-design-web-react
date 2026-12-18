@@ -35,7 +35,7 @@ const cardStyles = `
 .cedar-demo-checkbox-card-checked,
 .cedar-demo-checkbox-card:hover .cedar-demo-checkbox-card-mask,
 .cedar-demo-checkbox-card-checked .cedar-demo-checkbox-card-mask {
-  border-color: rgb(var(--primary-6));
+  border-color: var(--primary-6);
 }
 
 .cedar-demo-checkbox-card-checked {
@@ -44,11 +44,11 @@ const cardStyles = `
 
 .cedar-demo-checkbox-card:hover .cedar-demo-checkbox-card-title,
 .cedar-demo-checkbox-card-checked .cedar-demo-checkbox-card-title {
-  color: rgb(var(--primary-6));
+  color: var(--primary-6);
 }
 
 .cedar-demo-checkbox-card-checked .cedar-demo-checkbox-card-mask-dot {
-  background-color: rgb(var(--primary-6));
+  background-color: var(--primary-6);
 }
 `;
 
