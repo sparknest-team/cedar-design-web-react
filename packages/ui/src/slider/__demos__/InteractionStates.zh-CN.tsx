@@ -13,6 +13,6 @@ export default function InteractionStates() {
       <CCheckbox checked={readOnly} onValueChange={next => setReadOnly(next === true)}>readonly</CCheckbox>
       <CCheckbox checked={error} onValueChange={next => setError(next === true)}>error</CCheckbox>
     </CSpace>
-    <CSlider value={value} onValueChange={setValue} disabled={disabled} readOnly={readOnly} error={error} />
+    <CSlider value={value} onValueChange={setValue} disabled={disabled} readOnly={readOnly} status={error ? "danger" : undefined} />
   </CSpace>;
 }

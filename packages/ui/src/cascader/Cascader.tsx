@@ -31,7 +31,7 @@ export interface CascaderExpose {
   blur(): void;
   refresh(): Promise<void>;
 }
-export type CascaderAppearance = Pick<FieldDecoratorProps, "size" | "variant" | "status" | "hint" | "error" | "loadingMode"> & { textAlign?: "left" | "right" | "center" };
+export type CascaderAppearance = Pick<FieldDecoratorProps, "size" | "variant" | "status" | "hint" | "loadingMode"> & { textAlign?: "left" | "right" | "center" };
 export interface CascaderProps extends CascaderAppearance, CascaderFieldEvents, CascaderFieldRenderers, Omit<CascaderPanelStateProps, "value" | "defaultValue" | "onChange" | "onValueChange" | "options">, EditorOptions<FieldValue>, CascaderSearchProps {
   renderOption?: CascaderPanelProps["renderOption"];
   virtualListProps?: CascaderPanelProps["virtualListProps"];
@@ -165,7 +165,7 @@ const CascaderField = forwardRef<CascaderExpose, CascaderProps>(function Cascade
   const choices = choicesFor(value);
   const selectedItems = itemsFor(choices);
   const text = selectedItems.map(item => item.label).join(props.separator ?? ",");
-  const invalid = props["aria-invalid"] ?? ((props.error ?? settings.invalid) || undefined);
+  const invalid = props["aria-invalid"] ?? (group.status === "danger" ? true : undefined);
   const names = {
     "aria-label": props["aria-label"], "aria-labelledby": props["aria-labelledby"] ?? settings.labelId,
     "aria-describedby": mergeDescription(props["aria-describedby"], settings.descriptionId),
@@ -267,7 +267,7 @@ const CascaderField = forwardRef<CascaderExpose, CascaderProps>(function Cascade
     onOpenChange={props.onOpenChange} popupContainer={props.popupContainer} triggerProps={props.triggerProps}
     autoFitPopupWidth={props.autoFitPopupWidth} unmountOnClose={props.unmountOnClose}
     disabled={group.disabled} readOnly={group.readOnly}
-    invalid={invalid} appearance={{size:group.size,variant:group.variant,status:group.status,hint:group.hint,error:props.error ?? settings.invalid,loadingMode:props.loadingMode,textAlign:props.textAlign}}
+    invalid={invalid} appearance={{size:group.size,variant:group.variant,status:group.status,hint:group.hint,loadingMode:props.loadingMode,textAlign:props.textAlign}}
     items={selectedItems} showTags={!!props.multiple && (props.showTags ?? true)} separator={props.separator}
     maxTagCount={props.maxTagCount} tagNowrap={props.tagNowrap}
     onRemove={key => publish(choicesFor(readValue()).filter(choice => tree.selectionKey(choice) !== key))}
@@ -287,7 +287,7 @@ const CascaderField = forwardRef<CascaderExpose, CascaderProps>(function Cascade
       const editor = renderEditor(draft, update, pending, controlId, readDraft, undefined, undefined, undefined, canInteract);
       if (!props.multiple) return editor;
       const draftChoices = choicesFor(draft);
-      return <div className="c-selection-editor c-selection-editor--cascader">
+      return <div className="c-selection-editor c-selection-editor--cascader c-selection-editor--desktop">
         <SelectedOptions items={itemsFor(draftChoices)} renderLabel={props.renderLabel} disabled={pending || busy}
           onRemove={item => update(choicesFor(readDraft()).filter(choice => tree.selectionKey(choice) !== item.key))}
           onClear={event => clearSelectedPaths(event, readDraft, update, canInteract)}>

@@ -169,7 +169,9 @@ export function TimeGrid({previewEvent,columns,events,startHour,endHour,step,dra
             const offset=overlapEventLimit/group.items[0].columns*100;
             return <div key={id} className={cls("overlap-more-position")} style={{top:(group.start-start)/duration*100+"%",height:(group.end-group.start)/duration*100+"%",insetInlineStart:offset+"%",width:(100-offset)+"%"}}>
               <Popover trigger="click" open={expanded===id && !disabled} title={label} onOpenChange={open=>setExpanded(open ? id : "")}
-                content={<div className={cls("overlap-more-content")}>{group.items.map(({event})=><Button key={event.id} variant="text" block className={cls("month-more-event")} disabled={disabled} aria-pressed={selectionMode ? selectedKeys.includes(event.id) : undefined} onClick={()=>{setExpanded("");onSelect(event);}}>
+                content={<div className={cls("overlap-more-content")}>{group.items.map(({event})=><Button key={event.id} variant="text" block
+                  className={selectionMode && selectedKeys.includes(event.id) ? cls("month-more-event") + " " + cls("event--selected") : cls("month-more-event")}
+                  disabled={disabled} aria-pressed={selectionMode ? selectedKeys.includes(event.id) : undefined} onClick={()=>{setExpanded("");onSelect(event);}}>
                   {event.start!=null && time.format(schedulerDate(event.start))} {event.title}</Button>)}</div>}>
                 <Button variant="text" size="xs" block disabled={disabled} className={cls("overlap-more")}>{label}</Button></Popover></div>;
           })}</div></div>;

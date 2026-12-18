@@ -1,6 +1,6 @@
 .c-checkbox-group--segment {
   --c-internal-checkbox-segment-current-radius: var(--c-internal-checkbox-segment-radius);
-  --c-internal-checkbox-segment-item-radius: ~"min(var(--c-internal-checkbox-segment-current-radius), max(2px, calc(var(--c-internal-checkbox-segment-current-radius) - var(--c-internal-checkbox-segment-gap))))";
+  --c-internal-checkbox-segment-item-radius: ~'min(var(--c-internal-checkbox-segment-current-radius), max(2px, calc(var(--c-internal-checkbox-segment-current-radius) - var(--c-internal-checkbox-segment-gap))))';
   --c-internal-checkbox-segment-item-height: calc(
     var(--c-internal-checkbox-segment-height) - var(--c-internal-checkbox-segment-gap) * 2
   );
@@ -32,8 +32,8 @@
   .c-checkbox-group--size-@{size},
   .c-checkbox--segment.c-checkbox--size-@{size},
   .c-checkbox--variant-outline.c-checkbox--size-@{size} {
-    --c-internal-checkbox-segment-height: var(~"--c-sys-control-height-@{size}");
-    --c-internal-checkbox-segment-font-size: var(~"--c-sys-font-size-@{size}");
+    --c-internal-checkbox-segment-height: var(~'--c-sys-control-height-@{size}');
+    --c-internal-checkbox-segment-font-size: var(~'--c-sys-font-size-@{size}');
     --c-internal-checkbox-segment-padding: @padding;
     --c-internal-checkbox-segment-gap: @gap;
   }
@@ -93,10 +93,10 @@
     background: var(--c-internal-checkbox-segment-bg);
   }
   .status(@status) {
-    &.c-checkbox--status-@{status}.c-checkbox--checked:not(.c-checkbox--error):not(.c-checkbox--disabled),
-    &.c-checkbox--status-@{status}.c-checkbox--indeterminate:not(.c-checkbox--error):not(.c-checkbox--disabled) {
-      color: var(~"--c-checkbox-status-@{status}-text-color");
-      background: var(--c-internal-checkbox-instance-checked-color, var(~"--c-checkbox-status-@{status}-color"));
+    &.c-checkbox--status-@{status}.c-checkbox--checked:not(.c-checkbox--disabled),
+    &.c-checkbox--status-@{status}.c-checkbox--indeterminate:not(.c-checkbox--disabled) {
+      color: var(~'--c-checkbox-status-@{status}-text-color');
+      background: var(--c-internal-checkbox-instance-checked-color, var(~'--c-checkbox-status-@{status}-color'));
     }
   }
   .status(default);
@@ -107,8 +107,8 @@
   .status(success);
   .status(warning);
   .status(danger);
-  &.c-checkbox--error:not(.c-checkbox--disabled) {
-    box-shadow: inset 0 0 0 var(--c-internal-checkbox-focus-width) var(--c-checkbox-control-color-error);
+  &.c-checkbox--status-danger:not(.c-checkbox--disabled) {
+    box-shadow: inset 0 0 0 var(--c-internal-checkbox-focus-width) var(--c-checkbox-status-danger-color);
   }
   &.c-checkbox--disabled {
     color: var(--c-checkbox-label-text-color-disabled);
@@ -248,17 +248,17 @@
   }
 
   .outline-status(@status) {
-    &.c-checkbox--status-@{status}.c-checkbox--checked:not(.c-checkbox--error):not(.c-checkbox--disabled),
-    &.c-checkbox--status-@{status}.c-checkbox--indeterminate:not(.c-checkbox--error):not(.c-checkbox--disabled) {
+    &.c-checkbox--status-@{status}.c-checkbox--checked:not(.c-checkbox--disabled),
+    &.c-checkbox--status-@{status}.c-checkbox--indeterminate:not(.c-checkbox--disabled) {
       color: var(--c-checkbox-label-text-color);
       background: color-mix(
         in srgb,
-        var(--c-internal-checkbox-instance-checked-color, var(~"--c-checkbox-status-@{status}-color")) 14%,
+        var(--c-internal-checkbox-instance-checked-color, var(~'--c-checkbox-status-@{status}-color')) 14%,
         transparent
       );
       > .c-checkbox__border-state {
         opacity: 1;
-        border-color: var(--c-internal-checkbox-instance-checked-color, var(~"--c-checkbox-status-@{status}-color"));
+        border-color: var(--c-internal-checkbox-instance-checked-color, var(~'--c-checkbox-status-@{status}-color'));
       }
     }
   }
@@ -271,11 +271,11 @@
   .outline-status(warning);
   .outline-status(danger);
 
-  &.c-checkbox--error:not(.c-checkbox--disabled) {
+  &.c-checkbox--status-danger:not(.c-checkbox--disabled) {
     z-index: 3;
     > .c-checkbox__border-state {
       opacity: 1;
-      border-color: var(--c-checkbox-control-color-error);
+      border-color: var(--c-checkbox-status-danger-color);
     }
   }
 

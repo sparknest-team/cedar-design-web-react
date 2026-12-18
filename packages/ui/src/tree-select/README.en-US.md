@@ -12,7 +12,7 @@ Set `editMode="click"` or `"dblclick"` to edit in a dialog. With `needConfirm`, 
 
 In multiple selection, a positive `maxTagCount` limits the visible tags. The field displays the remaining count as `+N`. Removing a visible tag reveals the next selected item.
 
-The field inherits `size` and `error` from the form. Set `border={false}` for the standard field style. Set `loading` with `loadingMode="line"` to show progress along the field line.
+The field inherits `size` and `status` from the form. Set `border={false}` for the standard field style. Set `loading` with `loadingMode="line"` to show progress along the field line.
 
 Use `onValueChange` to update a controlled selection. When you also supply `onChange`, both callbacks receive the same value in that order. Canceling a draft that requires confirmation skips both callbacks.
 

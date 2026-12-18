@@ -12,7 +12,7 @@
 
 多选时，正数 `maxTagCount` 限制字段内显示的标签数，其余选项以 `+N` 显示。移除可见标签后，下一个已选项会补上。
 
-`size` 和 `error` 默认继承表单。设置 `border={false}` 使用标准样式；设置 `loading` 和 `loadingMode="line"` 在线条上显示加载状态。
+`size` 和 `status` 默认继承表单。设置 `border={false}` 使用标准样式；设置 `loading` 和 `loadingMode="line"` 在线条上显示加载状态。
 
 受控用法可通过 `onValueChange` 更新选中值。如果同时提供 `onChange`，两个回调依次收到相同的值。需要确认时，取消草稿不会触发这两个回调。
 

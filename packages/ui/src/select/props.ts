@@ -25,7 +25,7 @@ export const selectProps = {
   autoFitPopupWidth:{type:Boolean,default:true},multiple:Boolean,value:[String,Number,Boolean,Object,Array],
   defaultValue:{type:[String,Number,Boolean,Object,Array],default:({multiple=false}={})=>multiple ? [] : ""},
   inputValue:String,defaultInputValue:{type:String,default:""},size:componentSizeProp,variant:fieldVariantProp,status:fieldDecoratorProps.status,placeholder:String,
-  disabled:inheritedBoolean,error:inheritedBoolean,emptyValue:{default:undefined},clearable:{type:Boolean,default:true},
+  disabled:inheritedBoolean,emptyValue:{default:undefined},clearable:{type:Boolean,default:true},
   filterable:{type:[Boolean,Object],default:({multiple=false}={})=>multiple},creatable:Boolean,
   maxTagCount:{type:Number,default:0,validator:nonnegativeCount},popupContainer: popupContainerProp,
   defaultActiveFirstOption:{type:Boolean,default:true},open:inheritedBoolean,defaultOpen:Boolean,unmountOnClose:Boolean,

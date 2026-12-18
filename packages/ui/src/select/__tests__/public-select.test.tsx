@@ -172,7 +172,7 @@ it("opens a virtual menu at the selected row and wraps to an unmounted keyboard 
 
 it("applies field decoration and sends native focus and blur to the form once each", () => {
   const focus=vi.fn(),blur=vi.fn(),notify=vi.fn();
-  render(<FormFieldContext.Provider value={{size:"xl",invalid:true,labelId:"field-label",descriptionId:"field-help",notify}}>
+  render(<FormFieldContext.Provider value={{size:"xl",status:"danger",labelId:"field-label",descriptionId:"field-help",notify}}>
     <label id="field-label">Warehouse</label>
     <Select variant="filled" textAlign="right" aria-describedby="extra-help" prefix="From" suffix="km"
       onFocus={focus} onBlur={blur} options={["Depot"]}/>

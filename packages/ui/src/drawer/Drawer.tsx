@@ -7,7 +7,7 @@ import type { DialogProps, DialogInstance } from "../dialog/Dialog";
 import { useDialogActions } from "../dialog/useDialogActions";
 import { useI18n } from "../locale";
 import { MessageIcon } from "../message/MessageIcon";
-import { Overlay, type OverlayInstance } from "../overlay";
+import { useOverlayLayer } from "../overlay/useOverlayLayer";
 import { useOverlayPhase } from "../overlay/phase";
 import { useModalKeyboard } from "../overlay/useModalKeyboard";
 
@@ -32,7 +32,6 @@ const DrawerControl = forwardRef<DrawerInstance, DrawerProps>(function Drawer({
   onOpen, onOpened, onClose, onClosed, onKeyEscape, onClickOverlay, beforeClose, onGuardError, onConfirm, onCancel,
   className, style, dir, ...attrs
 }, ref) {
-  const layer = useRef<OverlayInstance>(null);
   const [panel, setPanel] = useState<HTMLDivElement | null>(null);
   const [backdrop, setBackdrop] = useState<HTMLDivElement | null>(null);
   const { t } = useI18n();
@@ -47,13 +46,31 @@ const DrawerControl = forwardRef<DrawerInstance, DrawerProps>(function Drawer({
     close: event => { void request("close", event); },
   };
   useImperativeHandle(ref, () => ({ ...actions, close }));
-  useModalKeyboard(shown, panel, layer, closeOnRouteChange, request);
-  const { phase } = useOverlayPhase(shown, panel, {onOpen, onOpened, onClose, onClosed}, "slide-" + placement + "-drawer", "transform");
+  const { phase, ever } = useOverlayPhase(shown, panel, {onOpen, onOpened, onClose, onClosed}, "slide-" + placement + "-drawer", "transform");
   useOverlayPhase(shown, backdrop, {}, overlayAnimationName);
+  const visible = shown || phase === "closing";
+  const rendered = shown || phase !== "closed" || (!unmountOnClose && ever);
+  const layer = useOverlayLayer({
+    shown: visible,
+    visible,
+    lockScroll,
+    popupContainer,
+    zIndex,
+    dir,
+    onEscape(event) {
+      if (!isOpen()) return;
+      onKeyEscape?.(event);
+      if (escToClose) {
+        event.preventDefault();
+        actions.close(event);
+      }
+    },
+  });
+  useModalKeyboard(shown, panel, layer.instanceRef, closeOnRouteChange, request);
   const pressed = useRef(false);
   useLayoutEffect(() => { pressed.current = false; }, [shown]);
   const labelled = header === true && title != null && typeof title !== "string" && !ariaLabel && !attrs["aria-label"];
-  const container = panel?.closest(".c-drawer-container")?.parentElement?.parentElement;
+  const container = layer.host?.parentElement;
   const absolute = popupContainer === false || (container && container !== panel?.ownerDocument.body);
   const horizontal = placement === "right" || placement === "left";
 
@@ -70,41 +87,41 @@ const DrawerControl = forwardRef<DrawerInstance, DrawerProps>(function Drawer({
       {confirm ? confirmButtonText || t("drawer.confirmButtonText") : cancelButtonText || t("drawer.cancelText")}
     </Button>;
   }
-  return <Overlay ref={layer} open={shown || phase === "closing"} escToClose={false} overlayClosable={false}
-    lockScroll={lockScroll} zIndex={zIndex} popupContainer={popupContainer} unmountOnClose={unmountOnClose}
-    dir={dir} className={["c-drawer-container", className].filter(Boolean).join(" ")}
-    style={{position: absolute ? "absolute" : undefined, ...style}}
-    onKeyEscape={event => { if (!isOpen()) return; onKeyEscape?.(event); if (escToClose) { event.preventDefault(); actions.close(event); } }}>
-    {overlay && <div ref={setBackdrop} role="presentation" className={["c-drawer-overlay",overlayClass].filter(Boolean).join(" ")}
-      style={overlayStyle} onPointerDown={event => { pressed.current = isOpen() && event.target === event.currentTarget; }}
-      onPointerCancel={() => { pressed.current = false; }} onClick={event => {
-        const valid = pressed.current && event.target === event.currentTarget;
-        pressed.current = false;
-        if (!valid || !isOpen() || !layer.current?.isTopLayer(event.nativeEvent)) return;
-        onClickOverlay?.(event.nativeEvent);
-        if (overlayClosable) actions.close(event.nativeEvent);
-      }}/>}
-    <div {...attrs} ref={setPanel} role="dialog" tabIndex={-1} aria-modal="true" data-modal-focus-root=""
-      aria-busy={!!pending || undefined} aria-label={attrs["aria-label"] ?? ariaLabel ?? (typeof title === "string" ? title : undefined)}
-      aria-labelledby={attrs["aria-labelledby"] ?? (labelled ? titleId : undefined)}
-      className={["c-drawer", drawerClass].filter(Boolean).join(" ")}
-      style={{[placement]: 0, ...drawerStyle, ...(horizontal ? {width} : {height})}}>
-      {header !== false && <div className={"c-drawer-header" + (topDivider ? " c-drawer-header--divider" : "")}>
-        {header === true ? <>
-          {title != null && <div className="c-drawer-title" id={labelled ? titleId : undefined}>{title}</div>}
-          {closable && <button type="button" aria-label={closeButtonAriaLabel} className="c-drawer-close-btn"
-            onClick={event => actions.close(event.nativeEvent)}><MessageIcon name="close"/></button>}
-        </> : header}
-      </div>}
-      <div className={["c-drawer-body", bodyClass].filter(Boolean).join(" ")} style={bodyStyle}>
-        {pending && (pending === "close" || !footer || typeof footer === "function") && <MessageIcon name="loading"/>}
-        {children}
+  return layer.renderLayer(rendered ? (
+    <div {...layer.theme} ref={layer.setNode} dir={layer.readingDirection}
+      className={["c-drawer-container", className].filter(Boolean).join(" ")}
+      style={{ ...layer.containerStyle, position: absolute ? "absolute" : undefined, ...style, ...(visible ? {} : { display: "none" }) }}>
+      {overlay && <div ref={setBackdrop} role="presentation" className={["c-drawer-overlay",overlayClass].filter(Boolean).join(" ")}
+        style={overlayStyle} onPointerDown={event => { pressed.current = isOpen() && event.target === event.currentTarget; }}
+        onPointerCancel={() => { pressed.current = false; }} onClick={event => {
+          const valid = pressed.current && event.target === event.currentTarget;
+          pressed.current = false;
+          if (!valid || !isOpen() || !layer.isTopLayer(event.nativeEvent)) return;
+          onClickOverlay?.(event.nativeEvent);
+          if (overlayClosable) actions.close(event.nativeEvent);
+        }}/>}
+      <div {...attrs} ref={setPanel} role="dialog" tabIndex={-1} aria-modal="true" data-modal-focus-root=""
+        aria-busy={!!pending || undefined} aria-label={attrs["aria-label"] ?? ariaLabel ?? (typeof title === "string" ? title : undefined)}
+        aria-labelledby={attrs["aria-labelledby"] ?? (labelled ? titleId : undefined)}
+        className={["c-drawer", drawerClass].filter(Boolean).join(" ")}
+        style={{[placement]: 0, ...drawerStyle, ...(horizontal ? {width} : {height})}}>
+        {header !== false && <div className={"c-drawer-header" + (topDivider ? " c-drawer-header--divider" : "")}>
+          {header === true ? <>
+            {title != null && <div className="c-drawer-title" id={labelled ? titleId : undefined}>{title}</div>}
+            {closable && <button type="button" aria-label={closeButtonAriaLabel} className="c-drawer-close-btn"
+              onClick={event => actions.close(event.nativeEvent)}><MessageIcon name="close"/></button>}
+          </> : header}
+        </div>}
+        <div className={["c-drawer-body", bodyClass].filter(Boolean).join(" ")} style={bodyStyle}>
+          {pending && (pending === "close" || !footer || typeof footer === "function") && <MessageIcon name="loading"/>}
+          {children}
+        </div>
+        {footer && <div className={"c-drawer-footer" + (bottomDivider ? " c-drawer-footer--divider" : "")}>
+          {typeof footer === "function" ? footer(actions) : <>{cancelButton && button("cancel")}{button("confirm")}</>}
+        </div>}
       </div>
-      {footer && <div className={"c-drawer-footer" + (bottomDivider ? " c-drawer-footer--divider" : "")}>
-        {typeof footer === "function" ? footer(actions) : <>{cancelButton && button("cancel")}{button("confirm")}</>}
-      </div>}
     </div>
-  </Overlay>;
+  ) : null);
 });
 
 export const DrawerComponent = withPropsDefaults<DrawerProps, DrawerInstance>(DrawerControl, drawerProps);

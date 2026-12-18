@@ -6,7 +6,7 @@ export default function DemoTextareaStatus() {
       <CTextarea variant="standard" placeholder="标准外观" />
       <CTextarea defaultValue="Readonly value" readOnly />
       <CTextarea placeholder="Disabled status" disabled />
-      <CTextarea placeholder="Error status" error />
+      <CTextarea placeholder="Error status" status="danger" />
     </CSpace>
   );
 }

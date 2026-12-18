@@ -35,6 +35,7 @@ import { preservesLockedDateEndpoints, sameDateInput } from "./use-date-selectio
 import { FieldDecorator } from "../_components/FieldDecorator";
 import { FieldClearButton } from "../_components/FieldClearButton";
 import type { InputProps } from "../input/props";
+import { InputFeedback } from "../input/InputFeedback";
 import { InputGroupContext } from "../input/context";
 import { useRangeFieldLabel, useFieldEmptyValues, useFormField, mergeDescription } from "../form/context";
 import { useI18n } from "../locale";
@@ -63,7 +64,6 @@ type Decoration = Pick<
   | "variant"
   | "status"
   | "hint"
-  | "error"
   | "loading"
   | "loadingMode"
   | "prefix"
@@ -159,7 +159,6 @@ function Field({
     variant,
     status,
     hint,
-    error,
     loading,
     loadingMode,
     prefix,
@@ -180,8 +179,8 @@ function Field({
   const group = useContext(InputGroupContext);
   const { settings, controlId } = useFormField(id);
   useFieldEmptyValues(settings, emptyValues);
-  const fieldError = error ?? settings.invalid;
   const fieldStatus = status ?? group?.status ?? settings.status;
+  const resolvedInvalid = attrs["aria-invalid"] ?? (fieldStatus === "danger" ? true : undefined);
   const resolvedVariant = variant ?? group?.variant ?? "outline";
   const resolvedSize = size ?? group?.size ?? settings.size ?? "md";
   const rangeLabel = useRangeFieldLabel(controlId);
@@ -526,7 +525,7 @@ function Field({
               ref: openButton, id: controlId, type: "button" as const, disabled: blocked || disabledByFieldset,
               "aria-label": label, "aria-labelledby": labelledBy, "aria-describedby": description,
               "aria-haspopup": "dialog", "aria-expanded": open, "aria-controls": open ? popupId : undefined,
-              "aria-invalid": fieldError || attrs["aria-invalid"], "aria-required": attrs["aria-required"],
+              "aria-invalid": resolvedInvalid, "aria-required": attrs["aria-required"],
               onKeyDown(event) {
                 if (blocked || open || event.defaultPrevented || event.repeat || event.nativeEvent.isComposing ||
                     event.keyCode === 229 || event.key !== "ArrowDown") return;
@@ -561,7 +560,6 @@ function Field({
           disabled={disabledByFieldset || (range ? locks.every(Boolean) : !!locks[0])}
           readOnly={readonly}
           hint={showHint}
-          error={fieldError}
           loading={loading} loadingMode={loadingMode}
           filled={texts.some(Boolean)}
           focused={focused}
@@ -604,6 +602,7 @@ function Field({
                 {renderSuffixIcon ? renderSuffixIcon({focus: focused, popupOpen: open}) : <IconCalendar aria-hidden="true" />}
               </button>
               {suffix}
+              <InputFeedback status={settings.feedbackStatus} />
             </>
           }
         >
@@ -658,7 +657,7 @@ function Field({
                         : labelledBy
                     }
                     aria-describedby={description}
-                    aria-invalid={fieldError || native["aria-invalid"]}
+                    aria-invalid={native["aria-invalid"] ?? (fieldStatus === "danger" ? true : undefined)}
                     placeholder={placeholders[i]}
                     value={text}
                     readOnly={!editable}

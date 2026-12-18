@@ -21,7 +21,6 @@ export const colorProps = {
   size: { type: String, default: undefined, validator: (value: string) => componentSizes.some(size => size === value) },
   variant: { ...fieldVariantProp, default: undefined },
   status: { type: String, validator: (value: SemanticStatus) => semanticStatuses.includes(value) },
-  error: { type: Boolean, default: undefined },
   showText: Boolean, showPreset: Boolean, showHistory: Boolean, historyColors: Array, presetColors: Array,
   disabled: { type: Boolean, default: undefined }, readOnly: { type: Boolean, default: undefined },
   disabledAlpha: colorPickerProps.disabledAlpha, colorPickerProps: { type: Object, default: () => ({}) },

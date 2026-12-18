@@ -54,7 +54,6 @@ Disabling an enclosing native `fieldset` closes the direct menu, including a men
 | `maxTagCount` | `number` | `-` | Maximum number of selected tags rendered before collapsing remaining items into a `+N` tag. |
 | `loading` | `boolean` | `false` | Display loading state (combined with remote root loader activity). |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | Loading indicator display style. |
-| `error` | `boolean` | `-` | Display validation error state (inherits from form context when omitted). |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `disabled` | `boolean` | `-` | Disable interaction (inherits from form context when omitted). |
 | `readOnly` | `boolean` | `-` | Make the field read-only (inherits from form context when omitted). |

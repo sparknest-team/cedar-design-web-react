@@ -15,7 +15,7 @@ interface CandidateListProps {
   onHighlight: (option: TagCandidate) => void;
   onSelect: (option: TagCandidate,event: Event) => void;
 }
-export function CandidateList({id,inline,groups,busy,active,scrollActive,onHighlight,onSelect}: CandidateListProps) {
+export function CandidateList({id,inline: _inline,groups,busy,active,scrollActive,onHighlight,onSelect}: CandidateListProps) {
   const config = useConfig();
   const viewport = useRef<HTMLDivElement>(null);
   const activeRow = useRef<HTMLLIElement>(null);
@@ -41,7 +41,7 @@ export function CandidateList({id,inline,groups,busy,active,scrollActive,onHighl
       <span className="c-select-option-content">{option.label}</span>
     </li>;
   }
-  return <div className={inline ? "c-select-dropdown c-input-editor__candidates" : "c-select-dropdown"}>
+  return <div className="c-select-dropdown">
     {busy ? <Loading className="c-select-dropdown-loading"/> : groups.length === 0 &&
       <div className="c-select-dropdown-empty">{config.renderEmpty?.({component:"select"}) ?? <Empty/>}</div>}
     <div ref={viewport} className="c-select-dropdown-list-wrapper" hidden={busy || groups.length === 0}>

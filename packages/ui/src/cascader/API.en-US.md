@@ -55,7 +55,6 @@ Disabling a native `fieldset` closes the direct menu (including a menu mounted o
 | `variant` | `'filled' \| 'outline' \| 'standard'` | - | Field visual variant. |
 | `hint` | `boolean` | - | Enables floating hint presentation. |
 | `textAlign` | `'left' \| 'center' \| 'right'` | - | Horizontal text alignment inside the field. |
-| `error` | `boolean` | - | Displays error styling on the field. |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `placeholder` | `string` | - | Placeholder shown when no selection is present. |
 | `clearable` | `boolean` | `false` | Shows a clear button when a removable selection exists. |

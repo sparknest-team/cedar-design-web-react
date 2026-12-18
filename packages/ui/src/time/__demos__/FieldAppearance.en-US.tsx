@@ -30,7 +30,7 @@ export default function FieldAppearance() {
         variant={variant}
         placeholder="Choose time"
         hint={hint}
-        error={error}
+        status={error ? "danger" : undefined}
       />
       <output>{String(value ?? "")}</output>
     </CSpace>

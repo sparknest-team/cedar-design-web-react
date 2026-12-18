@@ -15,7 +15,6 @@
 | `variant` | `'filled' \| 'outline' \| 'standard'` | - | 输入框外观变体；优先采用最接近字段的配置，默认 `'outline'`。 |
 | `disabled` | `boolean` | - | 依次读取 `Input`、`Input.Group`、`Form.Item` 和 `Form`。原生 `fieldset` 禁用输入框期间，迟到的输入法结果不会改写当前值；同时延迟编辑层会关闭并丢弃草稿，等待中的提交会取消（首个 `legend` 内的控件遵循原生例外）。 |
 | `readOnly` | `boolean` | - | 依次读取 `Input`、`Input.Group`、`Form.Item` 和 `Form`。只读输入框仍可获得焦点；输入法组字期间切换到禁用或只读会丢弃未完成的组字文本并保留已接受的值。 |
-| `error` | `boolean` | - | 是否显示错误状态外观；未指定时继承表单校验错误状态。 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `hint` | `boolean` | - | 是否启用浮动占位提示（存在外层表单标签时自动抑制重复浮动标签）。 |
 | `placeholder` | `string` | - | 原生输入提示文本。 |

@@ -30,7 +30,6 @@ export interface ColorPickerProps extends Omit<HTMLAttributes<HTMLElement>, "onC
   size?: ComponentSize;
   variant?: ColorPickerVariant;
   status?: SemanticStatus;
-  error?: boolean;
   showText?: boolean;
   showHistory?: boolean;
   showPreset?: boolean;
@@ -50,7 +49,6 @@ export const colorPickerProps = {
   value: String, defaultValue: String, format: String, size: { ...componentSizeProp, default: undefined },
   variant: { ...fieldVariantProp, default: undefined },
   status: { type: String, validator: (value: SemanticStatus) => semanticStatuses.includes(value) },
-  error: { type: Boolean, default: undefined },
   showText: Boolean, showHistory: Boolean, showPreset: Boolean, disabled: Boolean,
   disabledAlpha: Boolean, hideTrigger: { type: Boolean, default: true }, triggerProps: Object,
   historyColors: Array, presetColors: { type: Array, default: () => [...colors] },

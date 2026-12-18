@@ -409,3 +409,35 @@ it.each([false, true])("preserves selections disabled by the direct clear factor
   expect(updated).toHaveBeenCalledExactlyOnceWith(multiple ? ["north"] : "north");
   expect(clear).toHaveBeenCalledOnce();
 });
+
+it("renders single-hyphen dropdown classes and header/footer modifiers", () => {
+  const { rerender } = render(
+    <Select
+      editMode="direct"
+      defaultOpen
+      options={["Beijing", "Shanghai"]}
+      header={<div>Header</div>}
+      footer={<div>Footer</div>}
+    />,
+  );
+  const listbox = screen.getByRole("listbox");
+  const dropdown = listbox.closest(".c-select-dropdown");
+  expect(dropdown).toBeTruthy();
+  expect(document.querySelector(".c-select__dropdown")).toBeNull();
+  expect(dropdown?.classList.contains("c-select-dropdown-has-header")).toBe(true);
+  expect(dropdown?.classList.contains("c-select-dropdown-has-footer")).toBe(true);
+
+  rerender(
+    <Select
+      editMode="direct"
+      defaultOpen
+      options={[]}
+      header={<div>Header</div>}
+      footer={<div>Footer</div>}
+    />,
+  );
+  const emptyDropdown = document.querySelector(".c-select-dropdown");
+  expect(emptyDropdown).toBeTruthy();
+  expect(emptyDropdown?.classList.contains("c-select-dropdown-has-header")).toBe(false);
+  expect(emptyDropdown?.classList.contains("c-select-dropdown-has-footer")).toBe(false);
+});

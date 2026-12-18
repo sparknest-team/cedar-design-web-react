@@ -20,7 +20,7 @@ export default function ShadowTreeSelectDescription() {
     <div ref={attachShadow} />
     {shadow && createPortal(
       <CForm layout="vertical">
-        <CForm.Item label="收货站" validateStatus="error" help="请选择可接收这笔订单的站点。">
+        <CForm.Item label="收货站" validateStatus="danger" help="请选择可接收这笔订单的站点。">
           <CTreeSelect data={depots} multiple filterable needConfirm editMode="click"
             open={open} onOpenChange={setOpen} popupContainer={shadow.ownerDocument.body}
             aria-label="收货站" aria-describedby={hint} />

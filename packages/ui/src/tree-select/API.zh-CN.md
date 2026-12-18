@@ -54,7 +54,6 @@
 | `maxTagCount` | `number` | `-` | 多选模式下最多展示的已选标签数量，超出部分折叠为 `+N` 标签。 |
 | `loading` | `boolean` | `false` | 是否处于加载状态（与远程根加载器状态合并）。 |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | 加载指示器展示模式。 |
-| `error` | `boolean` | `-` | 是否显示错误状态（默认继承表单校验状态）。 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `disabled` | `boolean` | `-` | 是否禁用组件（默认继承表单 `disabled`）。 |
 | `readOnly` | `boolean` | `-` | 是否设为只读（默认继承表单 `readOnly`）。 |

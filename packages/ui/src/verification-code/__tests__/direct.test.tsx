@@ -98,12 +98,16 @@ it("handles a paste event without clipboard data and preserves the current code"
   expect(cells.map(cell => cell.value)).toEqual(["1", "2", "", ""]);
 });
 
-it("updates native keyboard hints and error state on each code cell", () => {
-  const view = render(<DirectCode length={3} type="digit" error aria-invalid="grammar"/>);
+it("updates native keyboard hints and danger status on each code cell", () => {
+  const view = render(<DirectCode length={3} type="digit" status="danger" />);
   const cells = view.getAllByRole("textbox") as HTMLInputElement[];
   for (const input of cells) {
     expect(input.inputMode).toBe("numeric");
     expect(input.getAttribute("aria-invalid")).toBe("true");
+  }
+  view.rerender(<DirectCode length={3} type="digit" status="danger" aria-invalid="grammar"/>);
+  for (const input of cells) {
+    expect(input.getAttribute("aria-invalid")).toBe("grammar");
   }
   view.rerender(<DirectCode length={3} type="alphanumeric" aria-invalid="grammar"/>);
   for (const input of cells) {

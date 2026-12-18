@@ -1,21 +1,19 @@
-# Inherited form state
+# Form
 
-[React API reference](./API.en-US.md)
+Collects, validates, and submits field data together with `FormItem`. Labels are rendered by `FormItem`'s `label` prop, while controls provide placeholder text only. Input and selection fields default to the `outline` variant.
 
-Use `setFields` to display a server error. The form retains the error if validation throws. A successful retry clears it. [Retry field validation](__demos__/RetryFieldValidation.en-US.tsx)
+[React API reference](./API.en-US.md) · [Examples by section](./EXAMPLES.en-US.md)
 
-When `Activity` in React 19.2 or later hides a `noStyle` field, the parent removes its visible validation feedback. Use `setFields` while the field is hidden to change the feedback it shows when visible again. [Validation for fields hidden by Activity](__demos__/ActivityValidation.en-US.tsx)
-
-When an Input or Slider editor opens in another DOM root, its form error or plain-text help is provided inside the editor. To reference a custom hint element, mount the editor in the same root as that hint. [Form descriptions across Shadow DOM](__demos__/ShadowEditorDescription.en-US.tsx)
+## Inherited form state
 
 ```tsx
 import { useId, useState } from "react";
 import { useFormItem } from "@cedar-design/ui-react/form";
 
 function DeliveryNote({ id, value, onChange }: { id: string; value: string; onChange(value: string): void }) {
-  const { mergedDisabled, mergedReadonly, mergedError, eventHandlers } = useFormItem();
+  const { mergedDisabled, mergedReadonly, mergedStatus, eventHandlers } = useFormItem();
   return <input id={id} aria-label="Delivery note" disabled={mergedDisabled} readOnly={mergedReadonly}
-    aria-invalid={mergedError || undefined} value={value} onBlur={eventHandlers?.onBlur}
+    aria-invalid={mergedStatus === "danger" || undefined} value={value} onBlur={eventHandlers?.onBlur}
     onChange={event => { onChange(event.currentTarget.value); eventHandlers?.onInput?.(event); }} />;
 }
 
@@ -75,6 +73,12 @@ For example, on a form with `id="order"`, `scrollToField("rows[0].name")` locate
 In horizontal layout, `autoLabelWidth` aligns all measured labels to the widest visible label. Set `labelColFlex` on a single Form.Item to give it its own width. Use `labelAlign` for the label and `contentAlign` for the control.
 
 Import `formProps` and `formItemProps` from the package root or the `/form` subpath. Set defaults with `Form.setPropsDefaults` or `Form.Item.setPropsDefaults`. Enable `feedback` on an item to show its validation status in Input, InputNumber, and Textarea.
+
+## Accessibility and advanced notes
+
+- Use `setFields` to display a server error. The form retains the error if validation throws. A successful retry clears it. [Retry field validation](__demos__/RetryFieldValidation.en-US.tsx)
+- When `Activity` in React 19.2 or later hides a `noStyle` field, the parent removes its visible validation feedback. Use `setFields` while the field is hidden to change the feedback it shows when visible again. [Validation for fields hidden by Activity](__demos__/ActivityValidation.en-US.tsx)
+- When an Input or Slider editor opens in another DOM root, its form error or plain-text help is provided inside the editor. To reference a custom hint element, mount the editor in the same root as that hint. [Form descriptions across Shadow DOM](__demos__/ShadowEditorDescription.en-US.tsx)
 
 ## TypeScript
 

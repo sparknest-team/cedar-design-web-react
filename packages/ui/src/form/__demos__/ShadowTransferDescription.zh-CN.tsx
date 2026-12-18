@@ -14,7 +14,7 @@ export default function ShadowTransferDescription() {
     <div ref={attachShadow} />
     {shadow && createPortal(
       <CForm layout="vertical">
-        <CForm.Item label="审核人" validateStatus="error" help="发送申请前请添加审核人。">
+        <CForm.Item label="审核人" validateStatus="danger" help="发送申请前请添加审核人。">
           <CTransfer showSearch data={[{ value: "alice", label: "小林" }, { value: "bob", label: "小周" }]} editMode="click"
             open={open} onOpenChange={setOpen} popupContainer={shadow.ownerDocument.body}
             aria-label="审核人" sourceSearchProps={{ "aria-describedby": hint }} />

@@ -1,9 +1,11 @@
-import "../../scrollbar/style";
+import "../../_components/selected-options/style";
+import "../../_components/field-presentation/style";
+import "../../style/index.less";
+import "../../_components/selection-field/style";
 import "../../empty/style";
-import "../../tree/style";
+import "../../scrollbar/style";
 import "../../trigger/style";
-import "../../field-decorator/style";
-import "../../tag/style";
+import "../../tree/style";
 import "../../loading/style";
-import "../../_components/field-editor.less";
+import "../../select/style";
 import "./index.less";

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { FormItemValidateStatus } from "@cedar-design/ui-react/form";
 
-const statuses: FormItemValidateStatus[] = ["success", "warning", "error", "validating"];
+const statuses: FormItemValidateStatus[] = ["success", "warning", "danger", "validating"];
 
 export default function FormPresentationStatus() {
   const [status, setStatus] = useState<FormItemValidateStatus>("warning");

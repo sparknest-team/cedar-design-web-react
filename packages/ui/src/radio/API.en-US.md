@@ -16,7 +16,6 @@ Native form reset restores the uncontrolled default, keeps the accepted controll
 | `status` | `SemanticStatus` | `undefined` | Semantic status color when checked; inherits group when omitted |
 | `disabled` | `boolean` | `undefined` | Disables the control and makes it unavailable |
 | `readOnly` | `boolean` | `undefined` | Makes the control read-only; read-only controls stay focusable and protect their selection |
-| `error` | `boolean` | `undefined` | Applies error styling and `aria-invalid` |
 | `name` | `string` | `-` | Native input `name`; inherits from the enclosing group when not overridden on the item |
 | `form` | `string` | `-` | Native `form` attribute targeting the radio input |
 | `required` | `boolean` | `-` | Native `required` attribute targeting the radio input |
@@ -83,7 +82,6 @@ Native form reset restores the uncontrolled default, keeps the accepted controll
 | `name` | `string` | `-` | Shared `name` applied to native radio inputs in the group unless overridden on an item |
 | `disabled` | `boolean` | `undefined` | Disables all radios in the group |
 | `readOnly` | `boolean` | `undefined` | Makes the group read-only |
-| `error` | `boolean` | `undefined` | Marks the group as invalid |
 | `ariaLabel` | `string` | `-` | Accessible name for the `radiogroup` element (native `aria-label` is also supported) |
 | `editMode` | `'direct' \| 'click' \| 'dblclick'` | `'direct'` | Editing mode; use `'click'` or `'dblclick'` for deferred editing. Consecutive interactions in an open editor each use the latest draft, and canceling discards queued click and keyboard events |
 | `open` | `boolean` | `undefined` | Controlled visibility of the deferred editor popup |

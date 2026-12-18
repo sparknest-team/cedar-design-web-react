@@ -40,7 +40,7 @@ export const Input = forwardRef<InputInstance, InputProps>(
     useFieldEmptyValues(settings, original.emptyValues);
     const props = { ...original, editMode: original.editMode ?? settings.editMode,
       readPretty: original.readPretty ?? settings.readPretty, emptyText: original.emptyText ?? settings.emptyText,
-      emptyValues: original.emptyValues ?? settings.emptyValues, error: original.error ?? settings.invalid,
+      emptyValues: original.emptyValues ?? settings.emptyValues,
       "aria-describedby": describe(mergeDescription(original["aria-describedby"])),
     };
     const {
@@ -53,7 +53,6 @@ export const Input = forwardRef<InputInstance, InputProps>(
       disabled: _disabled,
       readOnly: _readOnly,
       hint: _hint,
-      error = false,
       clearable = false,
       renderClearIcon,
       prefix,
@@ -325,7 +324,7 @@ export const Input = forwardRef<InputInstance, InputProps>(
       const labelledBy = native["aria-labelledby"] ?? (name ? undefined : settings.labelId);
       return <div className={[n(), className].filter(Boolean).join(" ")} style={style} onClick={handleClick}>
         <InputEditor key={editMode} editorRef={editor}
-          options={{ ...props, error: original.error, onClick: undefined, ariaLabel: name, "aria-labelledby": labelledBy, editMode, open, defaultOpen, beforeCommit, onOpenChange, popupContainer }}
+          options={{ ...props, onClick: undefined, ariaLabel: name, "aria-labelledby": labelledBy, editMode, open, defaultOpen, beforeCommit, onOpenChange, popupContainer }}
           value={raw} text={type === "password" && display ? "••••••" : display}
           blocked={blocked} id={id}
           publish={(next, event) => { publish(next, event); onCommit?.(next, event); settings.notify?.("change"); }}
@@ -411,6 +410,7 @@ export const Input = forwardRef<InputInstance, InputProps>(
       >
         <FieldDecorator
           {...merged}
+          status={overLimit ? "danger" : merged.status}
           id={id}
           prefix={prefix}
           suffix={
@@ -422,7 +422,6 @@ export const Input = forwardRef<InputInstance, InputProps>(
           filled={!!(composing ? draft : display)}
           focused={focused}
           composing={composing}
-          error={error || !!overLimit}
           loading={loading}
           loadingMode={loadingMode}
           loadingIcon={loadingIcon}
@@ -446,7 +445,7 @@ export const Input = forwardRef<InputInstance, InputProps>(
             aria-label={
               ariaLabel ?? native["aria-label"]
             }
-            aria-invalid={error || overLimit ? true : native["aria-invalid"]}
+            aria-invalid={overLimit ? true : (native["aria-invalid"] ?? (merged.status === "danger" ? true : undefined))}
             aria-busy={loading || native["aria-busy"]}
             placeholder={merged.hint ? undefined : placeholder}
             onChange={change}
@@ -514,7 +513,7 @@ export const Input = forwardRef<InputInstance, InputProps>(
 );
 function EditorField({ options, id, inputRef, draft, update, pending, confirm, canEdit }: EditorFieldProps) {
   const parent = useContext(FormFieldContext);
-  return <FormFieldContext.Provider value={{...parent, notify: undefined, registerEmptyValues: undefined, status: undefined, feedbackStatus: undefined, invalid: false}}>
+  return <FormFieldContext.Provider value={{...parent, notify: undefined, registerEmptyValues: undefined, status: undefined, feedbackStatus: undefined}}>
     <TextEditorContext.Provider value={{ input: inputRef, canEdit }}>
       <Input {...options} instanceRef={undefined} editMode="direct" className={undefined} style={undefined}
         id={id} ref={inputRef} value={draft} loading={pending || options.loading} disabled={pending || options.disabled}

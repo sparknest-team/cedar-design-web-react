@@ -34,7 +34,6 @@ Disabling an enclosing native `fieldset` dismisses suggestions and cancels queue
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Field size; inherits `InputGroup` or form size when omitted. |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | Field surface variant; inherits `InputGroup` when omitted and falls back to `'outline'`. |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
-| `error` | `boolean` | - | Explicit error state; inherits form validation state when omitted. |
 | `readOnly` | `boolean` | - | Makes the field read-only; inherits form state when omitted. |
 | `loading` | `boolean` | `false` | Displays loading state on the field. |
 | `placeholder` | `string` | - | Input placeholder text. |
