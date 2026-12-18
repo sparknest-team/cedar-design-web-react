@@ -2,12 +2,6 @@
 
 从 `@cedar-design/ui-react/form` 导入 `Form`、`FormItem`、相关 Hooks 和表单类型，从 `@cedar-design/ui-react/form/style` 导入样式。
 
-校验器抛错或返回的 `Promise` 被拒绝时，失焦等事件触发的自动校验以及表单提交会通过所属窗口的 `reportError` 报告异常（环境不支持该方法时回退到控制台），加载反馈清理后仍可再次校验或提交；主动调用 `validate()`、`validateField()` 时，由调用者自行处理返回 `Promise` 的拒绝。
-
-校验执行期间，若模型中的嵌套值或字段校验规则发生变化（包括原地修改规则对象并触发重新渲染），旧的校验结果不会更新字段反馈，也不会发布提交结果。提交校验期间打开字段延迟编辑器同样会使该次提交失效，即使编辑器在校验完成前已经关闭。
-
-提交与重置由收到事件的原生 `form` 处理；对话框等弹层中通过 React Portal 渲染的独立表单各自处理自己的提交与重置，表单外的按钮可通过原生 `form` 属性关联到目标表单。
-
 ### Form 属性
 
 | 属性 | 类型 | 默认值 | 说明 |
@@ -87,7 +81,7 @@
 | `asteriskPosition` | `'start' \| 'end'` | `'start'` | 必填星号位于标签起始侧或末尾侧。 |
 | `rules` | `FormRule \| FormRule[]` | - | 当前表单项专属校验规则，优先级高于 `Form` 的 `rules`。 |
 | `validateTrigger` | `ValidateTrigger \| readonly ValidateTrigger[]` | `'change'` | 触发自动校验的事件时机，支持 `'change'`、`'input'`、`'focus'`、`'blur'`、`'clear'` 或数组组合；传空数组 `[]` 仅在手动校验与表单提交时校验。 |
-| `validateStatus` | `'success' \| 'warning' \| 'error' \| 'validating'` | - | 显式覆盖当前表单项展示的校验状态。 |
+| `validateStatus` | `'success' \| 'warning' \| 'danger' \| 'validating'` | - | 显式覆盖当前表单项展示的校验状态。 |
 | `feedback` | `boolean` | `false` | 是否在支持反馈的字段上开启校验状态反馈标识。 |
 
 ### FormItem 渲染属性
@@ -109,7 +103,13 @@
 
 | 方法 | 参数 / 返回值 | 说明 |
 | --- | --- | --- |
-| `useFormItem` | `(options?: FormItemControlOptions) => ReturnType<typeof useFormItem>` | 在自定义表单控件内读取继承的尺寸、禁用、只读与错误状态，并获取转发 `'change'`、`'input'`、`'focus'`、`'blur'`、`'clear'` 校验事件的 `eventHandlers`。 |
+| `useFormItem` | `(options?: FormItemControlOptions) => ReturnType<typeof useFormItem>` | 在自定义表单控件内读取继承的尺寸、禁用、只读与语义状态（`mergedStatus`、`feedback`），并获取转发 `'change'`、`'input'`、`'focus'`、`'blur'`、`'clear'` 校验事件的 `eventHandlers`。 |
 | `useFormErrorDescription` | `() => { id?: string; text?: string; describe: (ariaDescribedBy?: unknown) => string \| undefined }` | 将可见的表单错误或显式 `help` 文案关联合并到自定义控件的 `aria-describedby` 可访问描述上。 |
 | `Form.setPropsDefaults` | `(defaults: Partial<FormProps>) => void` | 设置 `Form` 组件的全局默认属性。 |
 | `FormItem.setPropsDefaults` | `(defaults: Partial<FormItemProps>) => void` | 设置 `FormItem`（同 `Form.Item.setPropsDefaults`）的全局默认属性。 |
+
+### 使用说明与边界行为
+
+- 校验器抛错或返回的 `Promise` 被拒绝时，失焦等事件触发的自动校验以及表单提交会通过所属窗口的 `reportError` 报告异常（环境不支持该方法时回退到控制台），加载反馈清理后仍可再次校验或提交；主动调用 `validate()`、`validateField()` 时，由调用者自行处理返回 `Promise` 的拒绝。
+- 校验执行期间，若模型中的嵌套值或字段校验规则发生变化（包括原地修改规则对象并触发重新渲染），旧的校验结果不会更新字段反馈，也不会发布提交结果。提交校验期间打开字段延迟编辑器同样会使该次提交失效，即使编辑器在校验完成前已经关闭。
+- 提交与重置由收到事件的原生 `form` 处理；对话框等弹层中通过 React Portal 渲染的独立表单各自处理自己的提交与重置，表单外的按钮可通过原生 `form` 属性关联到目标表单。

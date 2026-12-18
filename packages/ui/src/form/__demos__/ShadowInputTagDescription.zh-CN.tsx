@@ -19,7 +19,7 @@ export default function ShadowInputTagDescription() {
       <div ref={attachRoot} />
       {root && createPortal(
         <CForm layout="vertical">
-          <CForm.Item label="取件路线" validateStatus="error" help="请选择经过仓库的路线。">
+          <CForm.Item label="取件路线" validateStatus="danger" help="请选择经过仓库的路线。">
             <CInputTag editMode="click" options={routes} open={open}
               onOpenChange={setOpen} popupContainer={root.ownerDocument.body} />
           </CForm.Item>

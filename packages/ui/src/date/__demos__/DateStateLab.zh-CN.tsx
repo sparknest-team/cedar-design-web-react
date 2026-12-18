@@ -23,7 +23,7 @@ export default function DateStateLab() {
         valueFormat="YYYY-MM-DD"
         disabled={disabled}
         readOnly={readOnly}
-        error={error}
+        status={error ? "danger" : undefined}
       />
     </CSpace>
   );

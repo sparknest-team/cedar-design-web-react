@@ -78,7 +78,6 @@ const InputTagComponent = forwardRef<InputTagInstance, InputTagProps>(function I
     onChange?.(next,event);
   }
   const common = {...props,...group,id,multiple,cachedOptions,emptyValues:configuredEmpty,
-    error: props.error ?? form.invalid,
     onResolveOptions: rememberResolvedOptions,
     onSelect: ((key,option)=>{
       setLabels(previous=>new Map(previous).set(key,option.raw));
@@ -102,7 +101,7 @@ const InputTagComponent = forwardRef<InputTagInstance, InputTagProps>(function I
     publish={(next,event)=>commit(next,event.nativeEvent)} publishShortcut={commit}
     renderField={(draft,update,pending,_confirm,_select,_readDraft,canInteract)=><FormFieldContext.Provider value={{descriptionId:form.descriptionId}}>
       <TextEditorContext.Provider value={{ input, canEdit: () => canInteract(true) }}>
-        <TagField {...common} status={props.status ?? inputGroup?.status} error={props.error}
+        <TagField {...common} status={props.status ?? inputGroup?.status}
           ref={input} value={draft} localModel inlineCandidates canInteract={canInteract} disabled={pending || group.disabled} onChange={update}/>
       </TextEditorContext.Provider>
     </FormFieldContext.Provider>}/>;

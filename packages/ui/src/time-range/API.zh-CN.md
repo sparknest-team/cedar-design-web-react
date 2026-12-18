@@ -40,7 +40,6 @@
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 控件尺寸，同时应用于直输字段和延迟编辑入口。 |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | 直输字段外观变体。 |
 | `hint` | `boolean` | `false` | 直输字段是否启用浮动提示布局。 |
-| `error` | `boolean` | `false` | 直输字段是否显示错误态（未传时继承表单字段校验状态）。 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `loading` | `boolean` | `false` | 显示加载反馈，同时保持编辑入口可打开。 |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | 加载状态指示器样式模式。 |

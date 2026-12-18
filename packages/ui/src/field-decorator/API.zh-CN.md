@@ -19,7 +19,6 @@
 | `composing` | `boolean` | `false` | 内部控件是否正在进行输入法组合输入（组字期间浮动标签同样上浮）。 |
 | `disabled` | `boolean` | `false` | 是否应用禁用外观；原生禁用状态与无障碍说明需同步设置在实际控件上。 |
 | `readOnly` | `boolean` | `false` | 是否应用只读外观；原生只读属性需设置在实际控件上。 |
-| `error` | `boolean` | `false` | 是否应用错误状态边框与色彩外观。 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；控制外框、底线、填充与聚焦光环色 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 字段外壳尺寸。 |
 | `variant` | `'outline' \| 'filled' \| 'standard'` | `'outline'` | 字段外壳视觉变体。 |

@@ -13,6 +13,6 @@ export default function InteractionStates() {
       <CCheckbox checked={error} onValueChange={next => setError(next === true)}>error</CCheckbox>
     </CSpace>
     <CRadio modelValue={value} value="design" onValueChange={setValue}
-      disabled={disabled} readOnly={readOnly} error={error}>Design</CRadio>
+      disabled={disabled} readOnly={readOnly} status={error ? "danger" : undefined}>Design</CRadio>
   </CSpace>;
 }

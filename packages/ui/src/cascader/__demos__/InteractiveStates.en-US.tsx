@@ -19,7 +19,7 @@ export default function InteractiveStates() {
         <CCheckbox checked={error} onValueChange={next => setError(next === true)}>error</CCheckbox>
       </CSpace>
       <CCascader clearable options={options} value={value} onValueChange={setValue}
-        disabled={disabled} readOnly={readOnly} error={error} />
+        disabled={disabled} readOnly={readOnly} status={error ? "danger" : undefined} />
     </CSpace>
   );
 }

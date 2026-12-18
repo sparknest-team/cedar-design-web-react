@@ -41,7 +41,7 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
     useFieldEmptyValues(settings, original.emptyValues);
     const props = { ...original, editMode: original.editMode ?? settings.editMode,
       readPretty: original.readPretty ?? settings.readPretty, emptyText: original.emptyText ?? settings.emptyText,
-      emptyValues: original.emptyValues ?? settings.emptyValues, error: original.error ?? settings.invalid,
+      emptyValues: original.emptyValues ?? settings.emptyValues,
       "aria-describedby": describe(mergeDescription(original["aria-describedby"])),
     };
     const {
@@ -54,7 +54,6 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
       disabled: _disabled,
       readOnly: _readOnly,
       hint: _hint,
-      error = false,
       clearable = false,
       renderClearIcon,
       prefix,
@@ -322,9 +321,9 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
           normalize={next => modelModifiers?.trim ? next?.trim() ?? null : next}
           publish={submit} publishShortcut={(next, _native, source) => submit(next, source)}
           renderField={(draftValue, update, pending, _confirm, _select, _readDraft, canInteract) =>
-            <FormFieldContext.Provider value={{ ...settings, notify: undefined, registerEmptyValues: undefined, status: undefined, feedbackStatus: undefined, invalid: false }}>
+            <FormFieldContext.Provider value={{ ...settings, notify: undefined, registerEmptyValues: undefined, status: undefined, feedbackStatus: undefined }}>
               <TextEditorContext.Provider value={{ input: attachInput, canEdit: () => canInteract(true) }}>
-                <Textarea {...props} error={original.error} instanceRef={undefined} aria-labelledby={labelledBy} className={undefined}
+                <Textarea {...props} instanceRef={undefined} aria-labelledby={labelledBy} className={undefined}
                   style={undefined} editMode="direct" id={id} ref={attachInput} value={draftValue}
                   loading={pending || loading} onValueChange={undefined} onChange={value => update(value)}
                   onCommit={undefined} disabled={pending || merged.disabled}/>
@@ -400,6 +399,7 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
       >
         <FieldDecorator
           {...merged}
+          status={overLimit ? "danger" : merged.status}
           hintCenter={false}
           id={id}
           prefix={prefix}
@@ -408,7 +408,6 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
           filled={!!display}
           focused={focused}
           composing={composing}
-          error={error || !!overLimit}
           loading={loading}
           loadingMode={loadingMode}
         >
@@ -425,7 +424,7 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
             aria-label={
               ariaLabel ?? native["aria-label"]
             }
-            aria-invalid={error || overLimit ? true : native["aria-invalid"]}
+            aria-invalid={overLimit ? true : (native["aria-invalid"] ?? (merged.status === "danger" ? true : undefined))}
             aria-busy={loading || native["aria-busy"]}
             placeholder={merged.hint ? undefined : placeholder}
             onChange={change}

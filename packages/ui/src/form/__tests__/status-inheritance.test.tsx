@@ -97,7 +97,7 @@ it("follows status precedence Control > Group > FormItem(validateStatus) and upd
       <FormItem label="ValidateSuccess" validateStatus="success">
         <Input aria-label="validate-success" />
       </FormItem>
-      <FormItem label="ValidateError" validateStatus="error">
+      <FormItem label="ValidateError" validateStatus="danger">
         <Input aria-label="validate-error" />
         <Radio value="a">A</Radio>
         <Checkbox value="a">A</Checkbox>
@@ -118,7 +118,7 @@ it("follows status precedence Control > Group > FormItem(validateStatus) and upd
   await act(async () => {
     await formRef.current?.validate();
   });
-  expect(dynamicInput.closest(".c-field-decorator--status-success")).toBeTruthy();
+  expect(dynamicInput.closest(".c-field-decorator--status-success")).toBeNull();
 
   act(() => {
     formRef.current?.clearValidate("username");
@@ -173,17 +173,17 @@ it("isolates outer FormItem status, error, and feedback from popup draft editors
   try {
     render(
       <Form editMode="click">
-        <FormItem label="Input" validateStatus="error" feedback><Input defaultOpen popupContainer={host} /></FormItem>
+        <FormItem label="Input" validateStatus="danger" feedback><Input defaultOpen popupContainer={host} /></FormItem>
         <FormItem label="Textarea" validateStatus="warning" feedback><Textarea defaultOpen popupContainer={host} /></FormItem>
-        <FormItem label="InputNumber" validateStatus="error"><InputNumber defaultOpen popupContainer={host} /></FormItem>
+        <FormItem label="InputNumber" validateStatus="danger"><InputNumber defaultOpen popupContainer={host} /></FormItem>
         <FormItem label="InputTag" validateStatus="warning"><InputTag defaultOpen popupContainer={host} /></FormItem>
         <FormItem label="Mention" validateStatus="warning"><Mention defaultOpen popupContainer={host} /></FormItem>
         <FormItem label="AutoComplete" validateStatus="warning"><AutoComplete defaultOpen popupContainer={host} /></FormItem>
-        <FormItem label="Select" validateStatus="error"><Select defaultOpen popupContainer={host} options={[{ label: "A", value: "a" }]} /></FormItem>
-        <FormItem label="RadioGroup" validateStatus="error"><RadioGroup defaultOpen popupContainer={host} options={[{ label: "A", value: "a" }]} /></FormItem>
+        <FormItem label="Select" validateStatus="danger"><Select defaultOpen popupContainer={host} options={[{ label: "A", value: "a" }]} /></FormItem>
+        <FormItem label="RadioGroup" validateStatus="danger"><RadioGroup defaultOpen popupContainer={host} options={[{ label: "A", value: "a" }]} /></FormItem>
         <FormItem label="Slider" validateStatus="warning"><Slider defaultOpen popupContainer={host} /></FormItem>
         <FormItem label="Rate" validateStatus="warning"><Rate defaultOpen popupContainer={host} /></FormItem>
-        <FormItem label="VerificationCode" validateStatus="error"><VerificationCode length={4} defaultOpen popupContainer={host} /></FormItem>
+        <FormItem label="VerificationCode" validateStatus="danger"><VerificationCode length={4} defaultOpen popupContainer={host} /></FormItem>
         <FormItem label="Color" validateStatus="warning"><Color defaultOpen popupContainer={host} /></FormItem>
       </Form>,
     );
@@ -195,4 +195,117 @@ it("isolates outer FormItem status, error, and feedback from popup draft editors
   } finally {
     host.remove();
   }
+});
+
+it("keeps auto-pass success borders neutral while applying explicit success borders and validating feedback without control loading", async () => {
+  const formRef = createRef<FormInstance>();
+  let resolveAsync!: () => void;
+  const model = { name: "Ada", city: "bj", note: "", explicit: "ok" };
+  const view = render(
+    <Form ref={formRef} model={model}>
+      <FormItem field="name" label="Name" rules={{ required: true, message: "Name required" }} feedback>
+        <Input aria-label="auto-input" />
+      </FormItem>
+      <FormItem field="city" label="City" rules={{ required: true, message: "City required" }} feedback>
+        <Select aria-label="auto-select" options={[{ label: "Beijing", value: "bj" }]} />
+      </FormItem>
+      <FormItem field="note" label="AsyncNote" rules={{
+        validator: (_value, callback) => new Promise<void>(resolve => {
+          resolveAsync = () => { callback(); resolve(); };
+        }),
+      }} feedback>
+        <Select aria-label="async-select" options={[{ label: "A", value: "a" }]} />
+        <Cascader aria-label="async-cascader" options={[{ label: "A", value: "a" }]} />
+        <TreeSelect aria-label="async-tree-select" data={[{ key: "a", title: "A" }]} />
+      </FormItem>
+      <FormItem field="explicit" label="Explicit" validateStatus="success" feedback>
+        <Input aria-label="explicit-success" />
+      </FormItem>
+      <FormItem label="StaticValidating" validateStatus="validating" feedback>
+        <Select aria-label="static-validating-select" options={[{ label: "A", value: "a" }]} />
+      </FormItem>
+    </Form>,
+  );
+
+  // Explicit validateStatus="success" applies success border + icon
+  const explicitDec = view.getByLabelText("explicit-success").closest(".c-field-decorator")!;
+  expect(explicitDec.classList.contains("c-field-decorator--status-success")).toBe(true);
+  expect(explicitDec.querySelector(".c-input-feedback--success")).toBeTruthy();
+
+  // Static validateStatus="validating" renders feedback icon without Select loading
+  const staticValDec = view.getByLabelText("static-validating-select").closest(".c-field-decorator")!;
+  expect(staticValDec.querySelector(".c-input-feedback--validating")).toBeTruthy();
+  expect(staticValDec.classList.contains("c-field-decorator--status-danger")).toBe(false);
+  expect(view.getByLabelText("static-validating-select").closest(".c-select--loading")).toBeNull();
+
+  // First set danger on note, then start async validation -> border clears and no select/cascader/tree-select loading
+  await act(async () => {
+    formRef.current?.setFields({ note: { status: "danger", message: "Prior danger" } });
+  });
+  const asyncSelectDec = view.getByLabelText("async-select").closest(".c-field-decorator")!;
+  expect(asyncSelectDec.classList.contains("c-field-decorator--status-danger")).toBe(true);
+
+  let pending!: Promise<unknown>;
+  act(() => {
+    pending = formRef.current!.validateField(["name", "city", "note"]);
+  });
+
+  // Pending async validation clears danger border, shows validating icon, does not trigger loading
+  expect(asyncSelectDec.classList.contains("c-field-decorator--status-danger")).toBe(false);
+  expect(asyncSelectDec.querySelector(".c-input-feedback--validating")).toBeTruthy();
+  expect(view.getByRole("combobox", { name: "async-select" }).closest(".c-select--loading")).toBeNull();
+  expect(view.getByRole("combobox", { name: "async-cascader" }).closest(".c-cascader--loading")).toBeNull();
+  expect(view.getByRole("combobox", { name: "async-tree-select" }).closest(".c-tree-select--loading")).toBeNull();
+
+  await act(async () => {
+    resolveAsync();
+    await pending;
+  });
+
+  // Auto-validated pass on required Input & Select keeps border neutral while rendering success feedback icon
+  const autoInputDec = view.getByLabelText("auto-input").closest(".c-field-decorator")!;
+  const autoSelectDec = view.getByLabelText("auto-select").closest(".c-field-decorator")!;
+  expect(autoInputDec.classList.contains("c-field-decorator--status-success")).toBe(false);
+  expect(autoSelectDec.classList.contains("c-field-decorator--status-success")).toBe(false);
+  expect(autoInputDec.querySelector(".c-input-feedback--success")).toBeTruthy();
+  expect(autoSelectDec.querySelector(".c-input-feedback--success")).toBeTruthy();
+
+  // Explicit setFields({ status: "success" }) applies success border
+  act(() => {
+    formRef.current?.setFields({ name: { status: "success" } });
+  });
+  expect(autoInputDec.classList.contains("c-field-decorator--status-success")).toBe(true);
+});
+
+it("propagates danger status and aria-invalid while allowing control status='default' override, and renders InputFeedback across all field controls", () => {
+  const view = render(
+    <Form>
+      <FormItem label="DangerOverride" validateStatus="danger" feedback>
+        <Input aria-label="danger-input" />
+        <Input aria-label="override-default-input" status="default" />
+      </FormItem>
+      <FormItem label="AllControls" validateStatus="danger" feedback>
+        <Input aria-label="fb-input" />
+        <Textarea aria-label="fb-textarea" />
+        <InputNumber aria-label="fb-number" />
+        <InputTag aria-label="fb-tag" />
+        <Select aria-label="fb-select" options={[{ label: "A", value: "a" }]} />
+        <Cascader aria-label="fb-cascader" options={[{ label: "A", value: "a" }]} />
+        <TreeSelect aria-label="fb-treeselect" data={[{ key: "a", title: "A" }]} />
+        <DateField editMode="direct" aria-label="fb-date" />
+        <Time editMode="direct" aria-label="fb-time" />
+      </FormItem>
+    </Form>,
+  );
+
+  const dangerInput = view.getByLabelText("danger-input");
+  expect(dangerInput.getAttribute("aria-invalid")).toBe("true");
+  expect(dangerInput.closest(".c-field-decorator--status-danger")).toBeTruthy();
+
+  const overrideInput = view.getByLabelText("override-default-input");
+  expect(overrideInput.getAttribute("aria-invalid")).toBeNull();
+  expect(overrideInput.closest(".c-field-decorator--status-danger")).toBeNull();
+
+  const feedbackContainer = view.getByText("AllControls").closest(".c-form-item")!;
+  expect(feedbackContainer.querySelectorAll(".c-field-decorator .c-input-feedback--danger")).toHaveLength(9);
 });

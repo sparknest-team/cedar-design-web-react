@@ -17,7 +17,6 @@ A native form reset restores uncontrolled defaults without emitting selection ca
 | `indeterminate` | `boolean` | `false` | Mixed state; the native input owns its `checked` and `indeterminate` properties and returns to the committed state after a canceled native click. |
 | `disabled` | `boolean` | - | Disables the checkbox; inherits group or form state when omitted. |
 | `readOnly` | `boolean` | - | Makes the checkbox read-only while keeping the input focusable. |
-| `error` | `boolean` | - | Displays error styling on the checkbox. |
 | `uninjectGroupContext` | `boolean` | `false` | When `true` at mount, opts a child checkbox out of an enclosing `CheckboxGroup`. |
 | `iconSize` | `number \| string` | - | Custom checkbox icon size. |
 | `checkedColor` | `string` | - | Custom icon color when checked or indeterminate. |
@@ -88,7 +87,6 @@ Access instance methods through `ref` (`CheckboxInstance`).
 | `fieldNames` | `ChoiceFieldNames` | - | Maps custom keys for `value`, `label`, `disabled`, `readonly`, and `indeterminate`. |
 | `disabled` | `boolean` | - | Disables all group options; inherits form state when omitted. |
 | `readOnly` | `boolean` | - | Makes all group options read-only; inherits form state when omitted. |
-| `error` | `boolean` | - | Applies error styling across the group. |
 | `name` | `string` | - | Shared native `name` inherited by child checkboxes without their own `name`. |
 | `aria-label` | `string` | - | Accessible label on the group root element. |
 | `ariaLabel` | `string` | - | CamelCase alias for `aria-label`. |

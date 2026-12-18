@@ -47,7 +47,6 @@ interface ControlProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "va
   uncheckedIcon?: ReactNode;
   ripple?: boolean;
   handleElevation?: boolean | number;
-  fieldInvalid?: boolean;
   controlled?: boolean;
   onPendingChange?: (pending: boolean) => void;
   onClick?: (event: Activation) => void;
@@ -59,7 +58,7 @@ const SwitchControl = forwardRef<SwitchInstance, ControlProps>(function SwitchCo
   value, readValue, checkedValue = true, uncheckedValue = false, readOnly, loading, disabled,
   shape = "default", variant = "default", size, status, checkedColor, uncheckedColor, loadingColor, beforeChange, checkedText,
   uncheckedText, checkedIcon, uncheckedIcon, ripple = true, handleElevation = true, onClick,
-  onChange, canInteract, controlled, fieldInvalid, onPendingChange, onKeyDown, onFocus, onBlur, style, className, ...attrs
+  onChange, canInteract, controlled, onPendingChange, onKeyDown, onFocus, onBlur, style, className, ...attrs
 }, ref) {
   const { describe } = useFormErrorDescription();
   const inherited = useConfig().size;
@@ -117,7 +116,7 @@ const SwitchControl = forwardRef<SwitchInstance, ControlProps>(function SwitchCo
     "--c-switch-loading-color": loadingColor, ...style } as CSSProperties;
   const classes = ["c-switch", shape !== "default" && "c-switch--shape-" + shape, "c-switch--variant-" + variant, "c-switch--size-" + resolvedSize,
     status && "c-switch--status-" + status,
-    checked && "c-switch--checked", busy && "c-switch--loading", disabled && "c-switch--disabled", fieldInvalid && "c-switch--error", className].filter(Boolean).join(" ");
+    checked && "c-switch--checked", busy && "c-switch--loading", disabled && "c-switch--disabled", className].filter(Boolean).join(" ");
   return <button {...attrs} ref={ref} type="button" role="switch" aria-checked={checked} aria-busy={busy || attrs["aria-busy"]}
     aria-describedby={describe(attrs["aria-describedby"])}
     aria-readonly={readOnly || attrs["aria-readonly"]} aria-disabled={disabled || attrs["aria-disabled"]}
@@ -148,7 +147,7 @@ const SwitchControl = forwardRef<SwitchInstance, ControlProps>(function SwitchCo
 });
 
 type PresentedValue = SwitchValue | null;
-export interface SwitchProps extends Omit<ControlProps, "value" | "readValue" | "controlled" | "fieldInvalid" | "onPendingChange" | "onChange" | "canInteract">, EditorOptions<PresentedValue> {
+export interface SwitchProps extends Omit<ControlProps, "value" | "readValue" | "controlled" | "onPendingChange" | "onChange" | "canInteract">, EditorOptions<PresentedValue> {
   value?: PresentedValue;
   defaultValue?: SwitchValue;
   readPretty?: boolean;
@@ -170,11 +169,12 @@ const PresentedSwitch = forwardRef<SwitchInstance, SwitchProps>(function Switch(
     open, defaultOpen, onOpenChange, beforeCommit, popupContainer, placeholder,
     value, defaultValue, uncheckedValue = false, onValueChange, onChange, ...localControl
   } = props;
+  const resolvedStatus = localControl.status ?? settings.status;
   const control = { ...localControl, disabled: localControl.disabled ?? settings.disabled,
     readOnly: localControl.readOnly ?? settings.readOnly,
     size: localControl.size ?? (settings.size === "xs" ? "sm" : settings.size === "xl" ? "lg" : settings.size),
-    status: localControl.status ?? settings.status,
-    "aria-invalid": settings.invalid || localControl["aria-invalid"],
+    status: resolvedStatus,
+    "aria-invalid": localControl["aria-invalid"] ?? (resolvedStatus === "danger" ? true : undefined),
     "aria-describedby": mergeDescription(localControl["aria-describedby"], settings.descriptionId),
   };
   const { current, readCurrent, publish: publishValue } = useChoiceModel(
@@ -196,7 +196,7 @@ const PresentedSwitch = forwardRef<SwitchInstance, SwitchProps>(function Switch(
       {control.loading && <Loading size="sm" className="c-pending-feedback" aria-hidden="true"/>}
     </div>;
   }
-  if (editMode === "direct") return <SwitchControl {...control} fieldInvalid={settings.invalid} id={id} ref={ref} value={current} readValue={readCurrent} controlled={value !== undefined} uncheckedValue={uncheckedValue} onChange={publish}
+  if (editMode === "direct") return <SwitchControl {...control} id={id} ref={ref} value={current} readValue={readCurrent} controlled={value !== undefined} uncheckedValue={uncheckedValue} onChange={publish}
     onFocus={event => { control.onFocus?.(event); settings.notify?.("focus"); }}
     onBlur={event => { control.onBlur?.(event); settings.notify?.("blur"); }} />;
   const clear = () => typeof emptyValue === "function" ? emptyValue() : emptyValue === undefined ? uncheckedValue : emptyValue;
@@ -207,7 +207,7 @@ const PresentedSwitch = forwardRef<SwitchInstance, SwitchProps>(function Switch(
       options={{ ...control, "aria-labelledby": control["aria-labelledby"] ?? (control["aria-label"] ? undefined : settings.labelId), editMode, open, defaultOpen, onOpenChange, beforeCommit, popupContainer, placeholder }}
       clear={clearable ? clear : undefined} publishShortcut={publish} publish={(next, event) => publish(next, event.nativeEvent)}
       resetControlOnClose guardControlEvents
-      renderField={(draft, update, pending, _confirm, _select, readDraft, canInteract) => <SwitchControl {...control} fieldInvalid={settings.invalid} className={undefined} style={undefined}
+      renderField={(draft, update, pending, _confirm, _select, readDraft, canInteract) => <SwitchControl {...control} status={localControl.status} aria-invalid={localControl["aria-invalid"]} className={undefined} style={undefined}
         ref={ref} id={id} value={draft} readValue={readDraft} uncheckedValue={uncheckedValue} disabled={pending || control.disabled}
         canInteract={canInteract} onPendingChange={setLocked} onChange={update}/>} />
   </div>;

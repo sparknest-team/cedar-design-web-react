@@ -216,17 +216,20 @@ it("skips the change guard when the click listener unmounts the switch", () => {
 });
 
 it.each(["default", "outline", "tonal", "line"] as const)("reflects field validation on the %s switch", variant => {
-  const tree = (invalid: boolean) => (
-    <FormItem validateStatus={invalid ? "error" : "success"} label="Delivery">
-      <Switch variant={variant} aria-invalid="grammar" />
+  const tree = (invalid: boolean, ariaInvalid?: "grammar") => (
+    <FormItem validateStatus={invalid ? "danger" : "success"} label="Delivery">
+      <Switch variant={variant} aria-invalid={ariaInvalid} />
     </FormItem>
   );
   const view = render(tree(true));
   const button = screen.getByRole("switch");
-  expect(button.classList.contains("c-switch--error")).toBe(true);
+  expect(button.classList.contains("c-switch--status-danger")).toBe(true);
   expect(button.getAttribute("aria-invalid")).toBe("true");
-  view.rerender(tree(false));
-  expect(button.classList.contains("c-switch--error")).toBe(false);
+  view.rerender(tree(true, "grammar"));
+  expect(button.classList.contains("c-switch--status-danger")).toBe(true);
+  expect(button.getAttribute("aria-invalid")).toBe("grammar");
+  view.rerender(tree(false, "grammar"));
+  expect(button.classList.contains("c-switch--status-danger")).toBe(false);
   expect(button.getAttribute("aria-invalid")).toBe("grammar");
 });
 

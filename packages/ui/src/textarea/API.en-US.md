@@ -15,7 +15,6 @@ Import `Textarea`, `TextareaProps`, `TextareaInstance`, `TextareaHandle`, `Texta
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | Field decorator visual variant. |
 | `disabled` | `boolean` | `false` | Disables the textarea. Setting `disabled` during IME composition clears uncommitted text and preserves the accepted value. |
 | `readOnly` | `boolean` | `false` | Makes the textarea read-only. Setting `readOnly` during IME composition clears uncommitted text and preserves the accepted value. |
-| `error` | `boolean` | `false` | Displays error styling (inherits form field validation state when omitted). |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `hint` | `boolean` | `false` | Enables floating hint layout. |
 | `loading` | `boolean` | `false` | Displays loading feedback. |

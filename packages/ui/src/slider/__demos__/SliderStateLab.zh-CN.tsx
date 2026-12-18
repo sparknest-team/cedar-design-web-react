@@ -23,7 +23,7 @@ export default function SliderStateLab() {
       <CButton onClick={() => slider.current?.focus(1)}>聚焦上限</CButton>
       <CSlider ref={slider} range showInput step={5} ariaLabel={["最低评分", "最高评分"]}
         value={score} onValueChange={setScore} disabled={disabled} readOnly={readOnly} readPretty={reading}
-        error={invalid} editMode={deferred ? "click" : "direct"} beforeCommit={() => !reject}
+        status={invalid ? "danger" : undefined} editMode={deferred ? "click" : "direct"} beforeCommit={() => !reject}
         clearable emptyValue={null} emptyText="未设置" />
       <output aria-live="polite">已保存范围: {score === null ? "—" : String(score)}</output>
     </div>

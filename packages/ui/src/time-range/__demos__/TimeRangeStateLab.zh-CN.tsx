@@ -21,7 +21,7 @@ export default function TimeRangeStateLab() {
         format="HH:mm"
         disabled={disabled}
         readOnly={readOnly}
-        error={error}
+        status={error ? "danger" : undefined}
       />
     </CSpace>
   );

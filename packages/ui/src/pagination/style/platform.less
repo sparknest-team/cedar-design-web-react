@@ -1,38 +1,27 @@
-.c-pagination .c-field-decorator { height: var(--c-pagination-control-size); }
+.c-pagination .c-field-decorator {
+  height: var(--c-pagination-control-size);
+}
+.c-pagination--compact .c-field-decorator {
+  height: ~'max(var(--c-pagination-control-size), var(--c-pagination-touch-size))';
+}
 .c-pagination__input .c-field-decorator { padding-inline: 0; }
-.c-pagination__size-select {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--c-pagination-item-gap);
-  padding: 0;
-  white-space: nowrap;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  min-height: var(--c-pagination-control-size);
-  border: 0;
-  box-shadow: inset 0 calc(-1 * var(--c-field-variant-standard-line-size)) var(--c-field-variant-standard-line-color);
-  &[aria-expanded=true] {
-    box-shadow: inset 0 calc(-1 * var(--c-field-variant-standard-line-size-focus)) var(--c-field-variant-standard-line-color-focus);
+.c-pagination__options .c-field-decorator { padding-inline: 0; }
+
+// Let the selected label size the trigger; keep the focusable input over it.
+.c-pagination__options {
+  .c-selection-field:not(.c-selection-field--multiple) .c-selection-field__selection {
+    position: static;
+    flex: none;
+    white-space: nowrap;
+  }
+  .c-selection-field__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+  }
+  .c-field-decorator__suffix {
+    padding-inline-start: var(--c-pagination-item-gap);
   }
 }
-.c-pagination__size-arrow {
-  flex: none;
-  font-size: var(--c-field-icon-size);
-  width: 1em;
-  height: 1em;
-}
-.c-pagination__size-select[aria-expanded=true] .c-pagination__size-arrow { transform: rotate(180deg); }
-.c-pagination__size-select:disabled { cursor: default; }
-.c-pagination__size-list {
-  max-height: min(var(--c-select-popup-max-height), 100dvh);
-  overflow-y: auto;
-}
-
-.c-pagination--compact .c-field-decorator,
-.c-pagination--compact .c-pagination__size-select {
-  min-height: ~'max(var(--c-pagination-control-size), var(--c-pagination-touch-size))';
-}
-.c-pagination .c-pagination__step-icon:dir(rtl) { display:inline-block; transform:scaleX(-1); }

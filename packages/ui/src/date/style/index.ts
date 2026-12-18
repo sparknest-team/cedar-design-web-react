@@ -1,3 +1,1 @@
-import "../../style/index.less";
-import "../../button/style";
-import "./index.less";
+import "../picker/style";

@@ -33,7 +33,6 @@ Disabling a native `fieldset` closes direct suggestions (including suggestions m
 | `disabled` | `boolean` | - | Disables the field; inherits group or form state when omitted. |
 | `readOnly` | `boolean` | - | Makes the field read-only; inherits group or form state when omitted. |
 | `readPretty` | `boolean` | - | Enables read-pretty presentation; inherits form state when omitted. |
-| `error` | `boolean` | - | Displays error styling on the field. |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `placeholder` | `string` | - | Input placeholder text. |
 | `clearable` | `boolean` | - | Shows a clear button when editable and non-empty. |

@@ -33,7 +33,6 @@
 | `disabled` | `boolean` | - | 是否禁用；未设置时继承分组或表单状态。 |
 | `readOnly` | `boolean` | - | 是否只读；未设置时继承分组或表单状态。 |
 | `readPretty` | `boolean` | - | 是否启用纯阅读态展示；未设置时继承表单状态。 |
-| `error` | `boolean` | - | 是否展示错误状态外观。 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `placeholder` | `string` | - | 输入框占位提示文本。 |
 | `clearable` | `boolean` | - | 是否在可编辑且非空时显示清空按钮。 |

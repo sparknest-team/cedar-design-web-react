@@ -49,7 +49,7 @@ export const cascaderProps = {
   disabled: inherited,
   readOnly: inherited,
   readPretty: inherited,
-  loading: Boolean, loadingMode: fieldAppearance.loadingMode, size: String, variant: {...fieldVariantProp, default: undefined}, status: fieldAppearance.status, error: inherited,
+  loading: Boolean, loadingMode: fieldAppearance.loadingMode, size: String, variant: {...fieldVariantProp, default: undefined}, status: fieldAppearance.status,
   hint: fieldAppearance.hint, textAlign:String,
   emptyText: String,
   emptyValues: Array,

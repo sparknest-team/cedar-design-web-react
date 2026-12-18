@@ -18,7 +18,7 @@ it("associates the native input with its label and validates the committed tag m
     return <Form model={{tags}}>
       <span id="help-tags">Enter a city</span>
       <Form.Item label="Cities" field="tags" validateTrigger={["clear","blur"]} rules={{required:true,message:"Add a city"}}>
-        <TagField value={tags} clearable aria-invalid={false} aria-describedby="help-tags"
+        <TagField value={tags} clearable aria-describedby="help-tags"
           onChange={value=>{changed(value);setTags(value);}} onClear={cleared}
           renderClearIcon={({buttonProps})=><button {...buttonProps}>Erase</button>}/>
       </Form.Item>
@@ -39,7 +39,7 @@ it("associates the native input with its label and validates the committed tag m
   await user.type(input,"Rome{Enter}");
   await user.tab();
   await waitFor(()=>expect(screen.queryByText("Add a city")).toBeNull());
-  expect(input.getAttribute("aria-invalid")).toBe("false");
+  expect(input.getAttribute("aria-invalid")).toBeNull();
   expect(changed.mock.calls).toEqual([[[]],[["Rome"]]]);
 });
 
@@ -66,34 +66,38 @@ it("inherits disabled and read-only state and recognizes a configured single emp
   expect(screen.queryByText("Erase")).toBeNull();
 });
 
-it("uses the effective error state in a direct field and isolates popup draft from outer Form.Item status", () => {
-  const field = (mode: "direct" | "click", error?: boolean, ref?: RefObject<InputTagInstance | null>) => (
-    <Form.Item validateStatus="error" help="Check the tags">
-      <InputTag ref={ref} editMode={mode} error={error} aria-label="Tags" aria-invalid="grammar" />
+it("uses the effective status in a direct field and isolates popup draft from outer Form.Item status", () => {
+  const field = (mode: "direct" | "click", status?: "danger" | "default", ref?: RefObject<InputTagInstance | null>, ariaInvalid?: "grammar") => (
+    <Form.Item validateStatus="danger" help="Check the tags">
+      <InputTag ref={ref} editMode={mode} status={status} aria-label="Tags" aria-invalid={ariaInvalid} />
     </Form.Item>
   );
   const direct = render(field("direct"));
   const directInput = screen.getByRole("textbox", { name: "Tags" });
   expect(directInput.getAttribute("aria-invalid")).toBe("true");
-  expect(directInput.closest(".c-field-decorator--error")).toBeTruthy();
+  expect(directInput.closest(".c-field-decorator--status-danger")).toBeTruthy();
 
-  direct.rerender(field("direct", false));
+  direct.rerender(field("direct", undefined, undefined, "grammar"));
   expect(directInput.getAttribute("aria-invalid")).toBe("grammar");
-  expect(directInput.closest(".c-field-decorator--error")).toBeNull();
+  expect(directInput.closest(".c-field-decorator--status-danger")).toBeTruthy();
+
+  direct.rerender(field("direct", "default", undefined, "grammar"));
+  expect(directInput.getAttribute("aria-invalid")).toBe("grammar");
+  expect(directInput.closest(".c-field-decorator--status-danger")).toBeNull();
   expect(directInput.getAttribute("aria-describedby")).toBeTruthy();
   direct.unmount();
 
   const ref = createRef<InputTagInstance>();
-  const draft = render(field("click", undefined, ref));
+  const draft = render(field("click", undefined, ref, "grammar"));
   act(() => ref.current?.focus());
   const draftInput = screen.getByRole("textbox", { name: "Tags" });
   expect(draftInput.getAttribute("aria-invalid")).toBe("grammar");
-  expect(draftInput.closest(".c-field-decorator--error")).toBeNull();
+  expect(draftInput.closest(".c-field-decorator--status-danger")).toBeNull();
   expect(draftInput.getAttribute("aria-describedby")).toBeTruthy();
 
-  draft.rerender(field("click", true, ref));
+  draft.rerender(field("click", "danger", ref));
   expect(draftInput.getAttribute("aria-invalid")).toBe("true");
-  expect(draftInput.closest(".c-field-decorator--error")).toBeTruthy();
+  expect(draftInput.closest(".c-field-decorator--status-danger")).toBeTruthy();
 });
 
 it("keeps the popup's native tag input described by current form feedback in its own DOM root", async () => {

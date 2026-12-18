@@ -75,7 +75,6 @@ export const DirectUpload = forwardRef<UploadExpose, UploadControlProps>(functio
   const disabled=reading || (props.disabled ?? settings.disabled);
   const readOnly=props.readOnly ?? settings.readOnly;
   const status=props.status ?? settings.status;
-  const error=settings.invalid;
   const blocked=!!(disabled || readOnly);
   const [media,setMedia]=useState<PreviewState|null>(null);
   const lease=useRef<(()=>void)|undefined>(undefined);
@@ -230,8 +229,8 @@ export const DirectUpload = forwardRef<UploadExpose, UploadControlProps>(functio
         </div>
       </div>}</Fragment>;
   })}</div>;
-  return <div {...aria} aria-busy={uploader.guardPending || props["aria-busy"]} role="group" aria-labelledby={props["aria-labelledby"] ?? (props["aria-label"]?undefined:settings.labelId)}
-    aria-describedby={description} className={["c-upload","c-upload--"+(props.listType ?? "text"),status && "c-upload--status-"+status,error && "c-upload--error",disabled && "c-upload--disabled",props.className].filter(Boolean).join(" ")} style={props.style}>
+  return <div {...aria} aria-invalid={props["aria-invalid"] ?? (status === "danger" ? true : undefined)} aria-busy={uploader.guardPending || props["aria-busy"]} role="group" aria-labelledby={props["aria-labelledby"] ?? (props["aria-label"]?undefined:settings.labelId)}
+    aria-describedby={description} className={["c-upload","c-upload--"+(props.listType ?? "text"),status && "c-upload--status-"+status,disabled && "c-upload--disabled",props.className].filter(Boolean).join(" ")} style={props.style}>
     <input id={controlId} ref={uploader.inputRef} className="c-upload__input" type="file" disabled={blocked}
       aria-describedby={description} accept={props.accept} capture={props.capture || undefined} multiple={props.multiple || props.directory}
       {...(props.directory?{webkitdirectory:""}:{})} onChange={uploader.handleInputChange}/>

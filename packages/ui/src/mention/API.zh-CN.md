@@ -34,7 +34,6 @@
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 字段尺寸；省略时继承 `InputGroup` 或表单尺寸。 |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | 字段表面变体；省略时继承 `InputGroup`，默认回退到 `'outline'`。 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
-| `error` | `boolean` | - | 是否显式呈现错误状态；省略时继承表单校验状态。 |
 | `readOnly` | `boolean` | - | 是否将字段设为只读；未设置时继承表单状态。 |
 | `loading` | `boolean` | `false` | 是否显示加载状态。 |
 | `placeholder` | `string` | - | 输入占位提示文本。 |

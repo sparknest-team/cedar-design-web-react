@@ -10,11 +10,11 @@ export default function InputTagAppearanceStates() {
       <CCheckbox checked={suppress} onValueChange={(next) => setSuppress(next === true)}>
         Override inherited error appearance
       </CCheckbox>
-      <CForm.Item validateStatus="error" help="Review the tags.">
+      <CForm.Item validateStatus="danger" help="Review the tags.">
         <CInputTag
           aria-label="Tags for review"
           defaultValue={["Review"]}
-          error={suppress ? false : undefined}
+          status={suppress ? "default" : undefined}
           aria-invalid="grammar"
         />
       </CForm.Item>

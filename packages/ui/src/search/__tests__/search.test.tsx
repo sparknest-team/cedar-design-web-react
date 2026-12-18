@@ -158,7 +158,7 @@ it("associates a custom label with the keyword input and keeps custom action con
 });
 
 it("forwards native input attributes and inherits the form reading presentation", () => {
-  const props={value:"Ada",error:true,name:"keyword",autoComplete:"off","aria-describedby":"help"};
+  const props={value:"Ada",status:"danger" as const,name:"keyword",autoComplete:"off","aria-describedby":"help"};
   const view=render(<Search {...props}/>);
   const input=screen.getByRole("textbox");
   expect(input.getAttribute("aria-invalid")).toBe("true");

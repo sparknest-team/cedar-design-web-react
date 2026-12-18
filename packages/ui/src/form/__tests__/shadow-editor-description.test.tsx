@@ -19,7 +19,7 @@ it.each(["open", "closed"] as const)("keeps deferred slider descriptions local t
   const contents = (popupContainer: HTMLElement, help?: string) => (
     <Form ref={form} model={model}>
       <p id="budget-hint">Budget for this quarter</p>
-      <Form.Item field="budget" label="Budget" validateStatus={help ? "error" : undefined} help={help}>
+      <Form.Item field="budget" label="Budget" validateStatus={help ? "danger" : undefined} help={help}>
         <Slider open editMode="click" popupContainer={popupContainer} range showInput showTooltip={false}
           aria-describedby="budget-hint" ariaLabel={["Minimum budget", "Maximum budget"]} />
       </Form.Item>
@@ -79,7 +79,7 @@ it.each([["Input", Input], ["Input.Password", Input.Password], ["Textarea", Text
     document.body.append(host, externalHint);
     const model = {note: "Ready"};
     const contents = (popupContainer: HTMLElement, help?: string) => <Form model={model}>
-      <Form.Item field="note" label="Dispatch note" validateStatus={help ? "error" : undefined} help={help}>
+      <Form.Item field="note" label="Dispatch note" validateStatus={help ? "danger" : undefined} help={help}>
         <Field open editMode="click" popupContainer={popupContainer} value={model.note}
           aria-describedby={"format-hint\tformat-hint"} />
       </Form.Item>
@@ -121,7 +121,7 @@ it("associates form feedback with the portaled InputTag search field", () => {
   shadow.append(mount, localPopup);
   document.body.append(host);
   const tree = (popupContainer: HTMLElement, help?: string) => <Form>
-    <Form.Item label="Pickup routes" validateStatus={help ? "error" : undefined} help={help}>
+    <Form.Item label="Pickup routes" validateStatus={help ? "danger" : undefined} help={help}>
       <InputTag editMode="click" open popupContainer={popupContainer} />
     </Form.Item>
   </Form>;
