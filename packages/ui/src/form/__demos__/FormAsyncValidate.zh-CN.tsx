@@ -69,8 +69,8 @@ export default function FormAsyncValidate() {
 
   function setStatus() {
     formRef.current?.setFields({
-      name: { status: "error", message: "模拟服务端用户名错误" },
-      post: { status: "error", message: "模拟服务端岗位错误" },
+      name: { status: "danger", message: "模拟服务端用户名错误" },
+      post: { status: "danger", message: "模拟服务端岗位错误" },
     });
     setResult("服务端错误已展示");
   }

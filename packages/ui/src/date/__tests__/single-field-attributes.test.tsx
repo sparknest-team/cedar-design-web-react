@@ -46,24 +46,26 @@ it("exports single-field property definitions without the old native attribute b
 });
 
 it.each([DateField, DateRange, Time, TimeRange])("keeps the field appearance and native validation state in sync", Field => {
-  const tree = (invalid: boolean, error?: boolean) => (
-    <FormItem validateStatus={invalid ? "error" : "success"}>
-      <Field editMode="direct" error={error} aria-invalid="spelling" />
+  const tree = (invalid: boolean, status?: "danger" | "default", ariaInvalid?: "spelling") => (
+    <FormItem validateStatus={invalid ? "danger" : "success"}>
+      <Field editMode="direct" status={status} aria-invalid={ariaInvalid} />
     </FormItem>
   );
   const view = render(tree(true));
   const inputs = view.getAllByRole("combobox");
-  const check = (invalid: boolean) => {
+  const check = (invalid: boolean, expectedAria: string | null) => {
     for (const input of inputs) {
-      expect(input.getAttribute("aria-invalid")).toBe(invalid ? "true" : "spelling");
-      expect(input.closest(".c-field-decorator--error") !== null).toBe(invalid);
+      expect(input.getAttribute("aria-invalid")).toBe(expectedAria);
+      expect(input.closest(".c-field-decorator--status-danger") !== null).toBe(invalid);
     }
   };
-  check(true);
-  view.rerender(tree(true, false));
-  check(false);
-  view.rerender(tree(false, true));
-  check(true);
+  check(true, "true");
+  view.rerender(tree(true, undefined, "spelling"));
+  check(true, "spelling");
+  view.rerender(tree(true, "default"));
+  check(false, null);
+  view.rerender(tree(false, "danger"));
+  check(true, "true");
   view.rerender(tree(false));
-  check(false);
+  check(false, null);
 });

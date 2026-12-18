@@ -63,7 +63,9 @@ export function MonthView({dir,previewEvent,days,date,weekdayCount,locale,messag
         </EventCard>)}
         {items.length>monthLimit && <Popover trigger="click" title={label} contentClass="c-scheduler__month-more-content"
           open={openDay===key && !disabled} onOpenChange={next=>setOpenDay(next ? key : "")}
-          content={items.map(event=><Button key={event.id} variant="text" block disabled={disabled} className="c-scheduler__month-more-event" aria-pressed={selectionMode ? selectedKeys.includes(event.id) : undefined}
+          content={items.map(event=><Button key={event.id} variant="text" block disabled={disabled}
+            className={selectionMode && selectedKeys.includes(event.id) ? "c-scheduler__month-more-event c-scheduler__event--selected" : "c-scheduler__month-more-event"}
+            aria-pressed={selectionMode ? selectedKeys.includes(event.id) : undefined}
             onClick={()=>{setOpenDay("");onSelect(event);}}>{eventText(event)}</Button>)}>
           <Button variant="text" size="sm" className="c-scheduler__month-more" disabled={disabled}>
             {messages.moreEvents.replace("{count}",String(items.length-monthLimit))}</Button></Popover>}

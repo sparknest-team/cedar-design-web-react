@@ -73,7 +73,7 @@ export default function FormAsyncRace() {
         <CButton disabled={!pending} onClick={() => complete(true)}>Return newest result</CButton>
         <CButton disabled={!mounted} onClick={() => {
           lastRun.current++;
-          form.current?.setFields({ name: { status: "error", message: "Server rejected this username" } });
+          form.current?.setFields({ name: { status: "danger", message: "Server rejected this username" } });
           setResult("Server error set");
         }}>Set server error</CButton>
         <CButton onClick={() => {

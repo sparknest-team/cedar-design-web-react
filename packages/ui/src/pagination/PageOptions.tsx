@@ -6,6 +6,7 @@ import { createNamespace, type ComponentSize } from "../_utils/constant";
 import { useI18n } from "../locale";
 import { IconCheck } from "@cedar-design/icons-react/icon-check";
 import { IconDown } from "@cedar-design/icons-react/icon-down";
+import { FieldDecorator } from "../field-decorator";
 import { Trigger } from "../trigger";
 
 export interface PaginationPageSizeProps {
@@ -36,6 +37,8 @@ export function PageOptions({
 }: PageOptionsProps) {
   const { prefixCls } = useConfig();
   const { n } = createNamespace("pagination", prefixCls);
+  const { n: sf } = createNamespace("selection-field", prefixCls);
+  const selectPrefix = createNamespace("select", prefixCls).n();
   const { t } = useI18n();
   const label = t("pagination.countPerPage");
   const values = sizeOptions.filter(
@@ -76,7 +79,7 @@ export function PageOptions({
     toggle(false);
     onChange(value);
   }
-  function keyDown(event: KeyboardEvent<HTMLButtonElement>) {
+  function keyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (blocked || event.defaultPrevented || event.nativeEvent.isComposing || event.keyCode === 229) return;
     switch (event.key) {
       case "ArrowDown":
@@ -116,20 +119,20 @@ export function PageOptions({
         placement={selectProps?.placement ?? "bottom-start"}
         popupContainer={selectProps?.popupContainer}
         content={
-          <div className="c-select-dropdown">
+          <div className={`${selectPrefix}-dropdown`}>
             <ul
               role="listbox"
               aria-label={label}
               ref={listRef}
               id={listId}
-              className={n("size-list") + " c-select-dropdown-list c-select-dropdown-list-wrapper"}
+              className={`${n("size-list")} ${selectPrefix}-dropdown-list ${selectPrefix}-dropdown-list-wrapper`}
             >
               {values.map((value, index) => (
                 <li
                   className={[
-                    "c-select-option",
-                    index === selectedIndex && "c-select-option-selected",
-                    index === activeIndex && "c-select-option-active",
+                    `${selectPrefix}-option`,
+                    index === selectedIndex && `${selectPrefix}-option-selected`,
+                    index === activeIndex && `${selectPrefix}-option-active`,
                   ].filter(Boolean).join(" ")}
                   role="option"
                   key={index}
@@ -140,40 +143,56 @@ export function PageOptions({
                   onMouseEnter={() => highlightRow(index)}
                   onClick={() => select(value)}
                 >
-                  <span className="c-select-option-content">{value} {label}</span>
-                  {index === selectedIndex && <span aria-hidden="true" className="c-select-option-check"><IconCheck /></span>}
+                  <span className={`${selectPrefix}-option-content`}>{value} {label}</span>
+                  {index === selectedIndex && <span aria-hidden="true" className={`${selectPrefix}-option-check`}><IconCheck /></span>}
                 </li>
               ))}
             </ul>
           </div>
         }
       >
-        <button
-          type="button"
-          role="combobox"
-          className={[
-            n("size-select"),
-            n("size-select--" + size),
-            selectProps?.className,
-          ]
-            .filter(Boolean)
-            .join(" ")}
+        <FieldDecorator
+          className={[sf(), selectProps?.className].filter(Boolean).join(" ")}
           style={selectProps?.style}
-          aria-label={label}
-          aria-expanded={expanded}
-          aria-haspopup="listbox"
-          aria-controls={expanded ? listId : undefined}
-          aria-activedescendant={
-            expanded && active !== undefined
-              ? listId + "-" + activeIndex
-              : undefined
-          }
+          variant="standard"
+          size={size}
           disabled={blocked}
-          onKeyDown={keyDown}
+          focused={expanded}
+          decorativeHint
+          value={pageSize + " " + label}
+          suffix={
+            <span
+              className={[sf("icon"), expanded && sf("icon--open")].filter(Boolean).join(" ")}
+              aria-hidden="true"
+            >
+              <IconDown />
+            </span>
+          }
         >
-          <span>{pageSize} {label}</span>
-          <IconDown aria-hidden="true" className={n("size-arrow")} />
-        </button>
+          <span className={sf("content")}>
+            <span className={sf("selection")}>
+              <span className={sf("label")}>{pageSize} {label}</span>
+            </span>
+            <input
+              type="text"
+              readOnly
+              role="combobox"
+              className={[sf("input"), sf("input--with-value")].join(" ")}
+              aria-label={label}
+              aria-expanded={expanded}
+              aria-haspopup="listbox"
+              aria-controls={expanded ? listId : undefined}
+              aria-activedescendant={
+                expanded && active !== undefined
+                  ? listId + "-" + activeIndex
+                  : undefined
+              }
+              disabled={blocked}
+              value=""
+              onKeyDown={keyDown}
+            />
+          </span>
+        </FieldDecorator>
       </Trigger>
     </span>
   );

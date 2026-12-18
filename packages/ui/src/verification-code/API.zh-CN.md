@@ -21,7 +21,6 @@
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | 输入格外观变体（`VerificationCodeVariant`）。 |
 | `disabled` | `boolean` | `-` | 是否禁用（默认继承表单 `disabled` 状态）。 |
 | `readOnly` | `boolean` | `-` | 是否只读（默认继承表单 `readOnly` 状态）。 |
-| `error` | `boolean` | `-` | 是否显示错误状态（默认继承表单校验错误状态）。 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `ariaLabel` | `string` | `-` | 为验证码组提供无障碍名称（也可通过原生 `aria-label` 设置）；带名称时单格无障碍名称会自动包含位置（如 `1/6`）。 |
 | `autoFocus` | `boolean` | `false` | 挂载后是否自动聚焦到首个待输入格。 |

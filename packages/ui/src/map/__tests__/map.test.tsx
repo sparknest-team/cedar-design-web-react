@@ -334,7 +334,7 @@ it("passes the selected field scope to the map inside the picker", async () => {
 
 it("keeps form validation and error descriptions on the address field",()=>{
   const notify=vi.fn();
-  const field=(invalid:boolean)=><FormFieldContext.Provider value={{invalid,descriptionId:invalid ? "error" : undefined,notify}}>
+  const field=(invalid:boolean)=><FormFieldContext.Provider value={{status: invalid ? "danger" : undefined,descriptionId:invalid ? "error" : undefined,notify}}>
     <MapSelect value={{address:"Depot"}} aria-describedby="help" popupContainer={false}/>
   </FormFieldContext.Provider>;
   const page=render(field(true)), trigger=page.getByRole("button");

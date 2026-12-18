@@ -20,7 +20,7 @@ export default function DateRangeStateLab() {
         onValueChange={setValue}
         valueFormat="YYYY-MM-DD"
         readOnly={readOnly}
-        error={error}
+        status={error ? "danger" : undefined}
       />
     </CSpace>
   );

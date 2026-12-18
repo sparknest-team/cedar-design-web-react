@@ -36,7 +36,6 @@
 | `loadingMode` | `'default' \| 'line'` | `'default'` | 加载指示器呈现方式 |
 | `disabled` | `boolean` | `undefined` | 是否禁用组件 |
 | `readOnly` | `boolean` | `undefined` | 是否只读 |
-| `error` | `boolean` | `undefined` | 是否呈现错误状态 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `editMode` | `'direct' \| 'click' \| 'dblclick'` | `'direct'` | 编辑方式 |
 | `readPretty` | `boolean` | `undefined` | 是否以阅读态渲染 |

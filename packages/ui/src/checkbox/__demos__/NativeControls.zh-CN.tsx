@@ -13,7 +13,7 @@ export default function NativeControls() {
     <CCheckbox indeterminate aria-label="部分选中" />
     <CCheckbox defaultChecked readOnly>只读已选</CCheckbox>
     <CCheckbox disabled>禁用</CCheckbox>
-    <CCheckbox error>错误状态</CCheckbox>
+    <CCheckbox status="danger">错误状态</CCheckbox>
     <CCheckbox.Group name="permissions" aria-label="权限" max={2} value={choices} onValueChange={setChoices}
       options={[
         { label: "读取", value: "read" },

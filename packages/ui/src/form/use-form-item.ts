@@ -16,7 +16,6 @@ export interface FormItemControlOptions {
   status?: SemanticStatus;
   disabled?: boolean;
   readOnly?: boolean;
-  error?: boolean;
   uninject?: boolean;
 }
 
@@ -46,7 +45,7 @@ export function useFormItem(options: FormItemControlOptions = {}) {
     };
     return {
       eventHandlers, disabled: !!state.disabled, readonly: !!state.readOnly, size: state.size, status: state.status,
-      error: !!state.invalid, feedback: state.feedbackStatus, hasOuterLabel: Boolean(state.hasOuterLabel ?? state.labelId),
+      feedback: state.feedbackStatus, hasOuterLabel: Boolean(state.hasOuterLabel ?? state.labelId),
       updateValidateState(field: string, value: {status: FeedbackStatus | ""; message: string}, owner = feedbackSource.id) {
         const sources = feedbackSource.entries.get(field) ?? new Map<symbol, FeedbackEntry>();
         sources.delete(owner);
@@ -63,7 +62,6 @@ export function useFormItem(options: FormItemControlOptions = {}) {
     mergedStatus: options.status ?? state?.status,
     mergedDisabled: options.disabled ?? state?.disabled ?? false,
     mergedReadonly: options.readOnly ?? state?.readOnly ?? false,
-    mergedError: options.error ?? state?.invalid ?? false,
     feedback: formItemCtx.feedback,
     eventHandlers: formItemCtx.eventHandlers,
   };

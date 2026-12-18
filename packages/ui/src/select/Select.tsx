@@ -104,7 +104,7 @@ const SelectField = forwardRef<SelectInstance, SelectProps>(function SelectField
     if (!controlled) setLocalValue(next);
     props.onValueChange?.(next);
   }
-  const merged={...props,value,onValueChange,id:controlId,editMode,size:props.size ?? settings.size,status:editMode==="direct"?props.status ?? settings.status:props.status,error:editMode==="direct"?props.error ?? settings.invalid:props.error,readPretty:props.readPretty ?? settings.readPretty,
+  const merged={...props,value,onValueChange,id:controlId,editMode,size:props.size ?? settings.size,status:props.status,readPretty:props.readPretty ?? settings.readPretty,
     emptyText:props.emptyText ?? settings.emptyText,disabled:props.disabled ?? settings.disabled,
     readOnly:props.readOnly ?? settings.readOnly,emptyValues,
     "aria-labelledby":props["aria-labelledby"] ?? settings.labelId,"aria-describedby":mergeDescription(props["aria-describedby"],settings.descriptionId),

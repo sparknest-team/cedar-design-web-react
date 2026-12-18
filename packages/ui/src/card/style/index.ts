@@ -3,4 +3,6 @@ import "../../divider/style";
 import "../../button/style";
 import "../../icon/style";
 import "../../ripple/style";
+import "../../style/elevation/index.less";
+import "../../context/lock.less";
 import "./index.less";

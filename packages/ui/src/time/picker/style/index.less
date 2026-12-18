@@ -1,4 +1,4 @@
-@import '../../../scrollbar/style/index.less';
+@import '../../../_components/picker-field/range-grouping.less';
 @import './token.less';
 
 .c-timepicker {
@@ -101,7 +101,7 @@
   &-range-wrapper {
     display: flex;
     gap: var(~'--c-time-picker-range-gap');
-    align-items: center;
+    align-items: flex-end;
     padding: var(~'--c-time-picker-range-wrapper-padding');
   }
 
@@ -165,6 +165,12 @@
         overflow: hidden;
       }
     }
+    .c-timepicker-column ul {
+      padding-block: ~'max(0px, calc((var(--c-time-picker-column-height) - var(--c-time-picker-cell-height)) / 2 - var(--c-time-picker-cell-spacing)))';
+      &::after {
+        display: none;
+      }
+    }
     .c-scrollbar-container {
       height: 100%;
       overflow: hidden auto;
@@ -176,18 +182,44 @@
   }
 
   &-range-separator {
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
+    block-size: var(~'--c-time-picker-column-height');
+    margin-block-end: 1px; // Align with the wheel inside the panel border.
     color: var(~'--c-color-text-3');
     font-size: var(~'--c-time-picker-footer-extra-font-size');
     line-height: var(~'--c-time-picker-range-panel-title-line-height');
   }
 }
 
-.c-time-field-popover .c-timepicker-container {
-  .c-timepicker-range-panel { flex: 1; min-width: 0; }
-  .c-timepicker-range-panel-body > .c-timepicker { width: 100%; min-width: 0; }
-  .c-timepicker-range-panel .c-timepicker-column { flex: 1; min-width: 0; }
-  .c-timepicker-range-panel .c-timepicker-cell-inner { padding-inline: 0; text-align: center; }
+.c-timepicker-container:has(> .c-timepicker-range > .c-range-grouping-summary) {
+  box-sizing: border-box;
+  min-inline-size: ~'min(250px, calc(100vw - var(--c-time-picker-popover-gap)))';
+  max-inline-size: 100%;
 }
 
-@import '../../style/popover.less';
+.c-time-field-popover .c-timepicker-container {
+  box-sizing: border-box;
+  max-width: calc(100vw - var(--c-time-picker-popover-gap));
+  max-height: min(100dvh, var(--c-trigger-available-height, 100dvh));
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+  --c-time-picker-column-height: ~'min(var(--c-time-picker-popover-column-max-height), calc(50dvh - var(--c-time-picker-popover-body-reserve)))';
+
+  .c-timepicker-footer-btn-wrapper {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 1;
+    background-color: var(--c-color-bg-popup);
+  }
+
+  .c-timepicker-range-panel {
+    flex: 1;
+    min-width: 0;
+  }
+  .c-timepicker-range-panel-body > .c-timepicker {
+    width: 100%;
+    min-width: 0;
+  }
+}

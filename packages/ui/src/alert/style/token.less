@@ -1,4 +1,4 @@
-@import "../../style/theme/local-scope.less";
+@import '../../style/theme/local-scope.less';
 @import '../../style/theme/index.less';
 
 :root {
@@ -63,7 +63,7 @@
   --c-alert-standard-default-content: var(--c-sys-color-content-secondary);
   --c-alert-standard-default-icon: var(--c-sys-color-content-secondary);
 
-  // ---- tonal ----（与 standard 同浅填充，无描边）
+  // ---- tonal ----（半透明浅底，无描边）
   --c-alert-tonal-info-bg: color-mix(in srgb, var(--c-sys-color-status-info) 12%, transparent);
   --c-alert-tonal-info-title: var(--c-sys-color-content-primary);
   --c-alert-tonal-info-content: var(--c-sys-color-content-secondary);
@@ -116,7 +116,7 @@
   --c-alert-outline-default-icon: var(--c-sys-color-content-secondary);
 }
 
-:root[cedar-theme="dark"] {
+:root[cedar-theme='dark'] {
   --c-alert-default-default-bg: rgb(var(--c-gray-9));
   --c-alert-default-default-color: var(--c-sys-color-content-on-bright);
   --c-alert-tonal-default-bg: color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent);

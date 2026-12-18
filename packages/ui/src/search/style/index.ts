@@ -1,11 +1,7 @@
 import "../../style/index.less";
-import "../../loading/style/index.less";
-import "../../button/style/index.less";
-import "../../button/style/react.less";
-import "../../field-decorator/style/index.less";
-import "../../input/style/index.less";
-import "../../trigger/style/index.less";
-import "../../menu/style/index.less";
-import "../../select/style/index.less";
-import "../../scrollbar/style/index.less";
+import "../../button/style";
+import "../../input/style";
+import "../../menu/style";
+import "../../select/style";
+import "../../icon/style";
 import "./index.less";

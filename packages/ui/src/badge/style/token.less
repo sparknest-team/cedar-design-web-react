@@ -1,4 +1,4 @@
-@import "../../style/theme/local-scope.less";
+@import '../../style/theme/local-scope.less';
 :root {
   --c-badge-font-weight: var(--c-sys-font-weight-medium);
 
@@ -95,26 +95,54 @@
   --c-badge-variant-tonal-text-color: var(--c-sys-color-content-danger);
   --c-badge-variant-tonal-status-info-bg-color: color-mix(in srgb, var(--c-sys-color-content-info) 12%, transparent);
   --c-badge-variant-tonal-status-info-text-color: var(--c-sys-color-content-info);
-  --c-badge-variant-tonal-status-success-bg-color: color-mix(in srgb, var(--c-sys-color-content-success) 12%, transparent);
+  --c-badge-variant-tonal-status-success-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-success) 12%,
+    transparent
+  );
   --c-badge-variant-tonal-status-success-text-color: var(--c-sys-color-content-success);
-  --c-badge-variant-tonal-status-warning-bg-color: color-mix(in srgb, var(--c-sys-color-content-warning) 12%, transparent);
+  --c-badge-variant-tonal-status-warning-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-warning) 12%,
+    transparent
+  );
   --c-badge-variant-tonal-status-warning-text-color: var(--c-sys-color-content-warning);
-  --c-badge-variant-tonal-status-danger-bg-color: color-mix(in srgb, var(--c-sys-color-content-danger) 12%, transparent);
+  --c-badge-variant-tonal-status-danger-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-danger) 12%,
+    transparent
+  );
   --c-badge-variant-tonal-status-danger-text-color: var(--c-sys-color-content-danger);
-  --c-badge-variant-tonal-status-primary-bg-color: color-mix(in srgb, var(--c-sys-color-content-brand) 12%, transparent);
+  --c-badge-variant-tonal-status-primary-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-brand) 12%,
+    transparent
+  );
   --c-badge-variant-tonal-status-primary-text-color: var(--c-sys-color-content-brand);
-  --c-badge-variant-tonal-status-default-bg-color: color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent);
+  --c-badge-variant-tonal-status-default-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-primary) 8%,
+    transparent
+  );
   --c-badge-variant-tonal-status-default-text-color: var(--c-sys-color-content-primary);
-  --c-badge-variant-tonal-status-secondary-bg-color: color-mix(in srgb, var(--c-sys-color-content-secondary) 7%, transparent);
+  --c-badge-variant-tonal-status-secondary-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-secondary) 7%,
+    transparent
+  );
   --c-badge-variant-tonal-status-secondary-text-color: var(--c-sys-color-content-secondary);
-  --c-badge-variant-tonal-status-tertiary-bg-color: color-mix(in srgb, var(--c-sys-color-content-tertiary) 5%, transparent);
+  --c-badge-variant-tonal-status-tertiary-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-tertiary) 5%,
+    transparent
+  );
   --c-badge-variant-tonal-status-tertiary-text-color: var(--c-sys-color-content-tertiary);
   --c-badge-border-color: var(--c-sys-color-surface-default);
   --c-badge-offset: 2px;
   --c-badge-ring-width: 2px;
 }
 
-:root[cedar-theme="dark"] {
+:root[cedar-theme='dark'] {
   --c-badge-status-default-bg-color: rgb(var(--c-gray-9));
   --c-badge-status-default-text-color: var(--c-sys-color-content-on-bright);
   --c-badge-status-secondary-bg-color: rgb(var(--c-gray-4));
@@ -122,12 +150,40 @@
   --c-badge-status-tertiary-text-color: var(--c-sys-color-content-primary);
   --c-badge-status-danger-bg-color: var(--c-sys-color-status-danger);
   --c-badge-variant-tonal-bg-color: color-mix(in srgb, var(--c-sys-color-content-danger) 18%, transparent);
-  --c-badge-variant-tonal-status-default-bg-color: color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent);
-  --c-badge-variant-tonal-status-primary-bg-color: color-mix(in srgb, var(--c-sys-color-content-brand) 18%, transparent);
-  --c-badge-variant-tonal-status-secondary-bg-color: color-mix(in srgb, var(--c-sys-color-content-on-dark) 8%, transparent);
-  --c-badge-variant-tonal-status-tertiary-bg-color: color-mix(in srgb, var(--c-sys-color-content-on-dark) 4%, transparent);
+  --c-badge-variant-tonal-status-default-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-on-dark) 12%,
+    transparent
+  );
+  --c-badge-variant-tonal-status-primary-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-brand) 18%,
+    transparent
+  );
+  --c-badge-variant-tonal-status-secondary-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-on-dark) 8%,
+    transparent
+  );
+  --c-badge-variant-tonal-status-tertiary-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-on-dark) 4%,
+    transparent
+  );
   --c-badge-variant-tonal-status-info-bg-color: color-mix(in srgb, var(--c-sys-color-content-info) 18%, transparent);
-  --c-badge-variant-tonal-status-success-bg-color: color-mix(in srgb, var(--c-sys-color-content-success) 18%, transparent);
-  --c-badge-variant-tonal-status-warning-bg-color: color-mix(in srgb, var(--c-sys-color-content-warning) 18%, transparent);
-  --c-badge-variant-tonal-status-danger-bg-color: color-mix(in srgb, var(--c-sys-color-content-danger) 18%, transparent);
+  --c-badge-variant-tonal-status-success-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-success) 18%,
+    transparent
+  );
+  --c-badge-variant-tonal-status-warning-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-warning) 18%,
+    transparent
+  );
+  --c-badge-variant-tonal-status-danger-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-danger) 18%,
+    transparent
+  );
 }

@@ -25,7 +25,6 @@ export const treeSelectProps = {
   size: String,
   variant: {...fieldVariantProp, default: undefined},
   status: fieldStatusProp,
-  error: inherited,
   maxTagCount: Number,
   emptyValue: {default: undefined},
   emptyValues: Array,

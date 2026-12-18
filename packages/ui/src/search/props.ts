@@ -61,7 +61,7 @@ export const searchProps = {
   buttonProps:Object,label:String,shape:{type:String,default:"default",validator:(value:SearchShape)=>searchShapes.includes(value)},background:String,inputBackground:String,
   actionText:String,actionType:{type:String,default:"cancel"},showAction:Boolean,searchIcon:{type:String,default:"search"},
   ...fieldLoadingProps, variant:{...inputProps.variant,default:"outline"},clearable:inputProps.clearable,modelModifiers:inputProps.modelModifiers,
-  editMode: fieldEditModeProp,readPretty:inheritedBoolean,disabled:inheritedBoolean,readOnly:inheritedBoolean,error:inheritedBoolean,
+  editMode: fieldEditModeProp,readPretty:inheritedBoolean,disabled:inheritedBoolean,readOnly:inheritedBoolean,
   emptyValues:Array,emptyText:String,emptyValue:{default:undefined},ariaLabel:String,type:inputProps.type,
   placeholder:String,maxLength:inputProps.maxLength,autoFocus:Boolean,enterKeyHint:String,size:inputProps.size,status:inputProps.status,
 } as const satisfies Partial<Record<keyof SearchProps,unknown>>;

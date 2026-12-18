@@ -36,7 +36,6 @@ Import `Search`, `SearchProps`, `SearchField`, `SearchResult`, and `SearchInstan
 | `loadingMode` | `'default' \| 'line'` | `'default'` | Loading indicator mode |
 | `disabled` | `boolean` | `undefined` | Disables the search control |
 | `readOnly` | `boolean` | `undefined` | Makes the search control read-only |
-| `error` | `boolean` | `undefined` | Applies error styling |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `editMode` | `'direct' \| 'click' \| 'dblclick'` | `'direct'` | Editing mode |
 | `readPretty` | `boolean` | `undefined` | Renders the read-only presentation |

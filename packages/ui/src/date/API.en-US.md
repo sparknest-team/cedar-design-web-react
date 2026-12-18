@@ -35,7 +35,6 @@ On the field, supplying the `value` prop opts into controlled mode even when its
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | - | Size applied to both the direct field and the delayed editor trigger. |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | - | Direct field visual variant. |
 | `hint` | `boolean` | - | Enables floating hint presentation on the direct field. |
-| `error` | `boolean` | - | Displays error styling on the direct field. |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `loading` | `boolean` | `false` | Shows loading feedback while keeping the editor trigger available. |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | Loading indicator mode. |

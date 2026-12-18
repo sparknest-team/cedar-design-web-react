@@ -10,11 +10,11 @@ export default function InputTagAppearanceStates() {
       <CCheckbox checked={suppress} onValueChange={(next) => setSuppress(next === true)}>
         覆盖继承的错误外观
       </CCheckbox>
-      <CForm.Item validateStatus="error" help="请复核标签。">
+      <CForm.Item validateStatus="danger" help="请复核标签。">
         <CInputTag
           aria-label="待复核标签"
           defaultValue={["待复核"]}
-          error={suppress ? false : undefined}
+          status={suppress ? "default" : undefined}
           aria-invalid="grammar"
         />
       </CForm.Item>

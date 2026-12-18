@@ -1,24 +1,21 @@
-@import "../../style/theme/local-scope.less";
+@import '../../style/theme/local-scope.less';
 :root {
   --c-radio-control-color: var(--c-sys-color-border-default);
   --c-radio-control-size: 14px;
   --c-radio-control-color-disabled: var(--c-sys-color-content-disabled);
   --c-radio-control-color-error: var(--c-sys-color-content-danger);
   --c-radio-control-color-checked: var(--c-sys-color-action-primary);
-  --c-radio-action-padding: calc(
-    (var(~"--c-internal-radio-mask-height") / 2) -
-      (var(~"--c-radio-control-size") / 2)
-  );
+  --c-radio-action-padding: calc((var(~'--c-internal-radio-mask-height') / 2) - (var(~'--c-radio-control-size') / 2));
 
   --c-radio-label-text-color: var(--c-sys-color-content-primary);
   --c-radio-label-text-color-disabled: var(--c-sys-color-content-disabled);
-  --c-radio-label-font-size: var(~"--c-font-size-body-3");
-  --c-radio-label-gap: var(~"--c-spacing-4");
+  --c-radio-label-font-size: var(~'--c-font-size-body-3');
+  --c-radio-label-gap: var(~'--c-spacing-4');
 
-  --c-internal-radio-mask-height: var(~"--c-size-6");
-  --c-radio-group-gap: var(~"--c-spacing-8");
+  --c-internal-radio-mask-height: var(~'--c-size-6');
+  --c-radio-group-gap: var(~'--c-spacing-8');
 
-  --c-radio-animation-duration: var(~"--c-transition-duration-3");
+  --c-radio-animation-duration: var(~'--c-transition-duration-3');
 
   --c-radio-status-default-color: var(--c-color-black);
   --c-radio-status-default-bg-color: var(--c-radio-status-default-color);
@@ -46,7 +43,7 @@
   --c-radio-status-danger-text-color: var(--c-sys-color-content-on-dark);
 }
 
-:root[cedar-theme="dark"] {
+:root[cedar-theme='dark'] {
   --c-radio-status-default-color: rgb(var(--c-gray-9));
   --c-radio-status-default-text-color: var(--c-sys-color-content-on-bright);
   --c-radio-status-secondary-color: rgb(var(--c-gray-4));

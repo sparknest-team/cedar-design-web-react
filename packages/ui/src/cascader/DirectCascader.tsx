@@ -6,12 +6,13 @@ import type { TriggerInstance, TriggerProps } from "../trigger";
 import { useSearchComposition } from "../_utils/use-search-composition";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { fieldsetDisablesControl, useFieldsetDisabled } from "../_utils/use-fieldset-disabled";
-import { Fragment, useCallback, useId, useImperativeHandle, useRef, useState } from "react";
-import type { KeyboardEvent, AriaAttributes, MouseEvent, ReactNode, Ref } from "react";
+import { Fragment, useCallback, useContext, useId, useImperativeHandle, useRef, useState } from "react";
+import type { CSSProperties, KeyboardEvent, AriaAttributes, MouseEvent, ReactNode, Ref } from "react";
 import { usePopupOwnership } from "./search-ownership";
 import { FieldDecorator, type FieldDecoratorProps } from "../field-decorator";
 import { FieldClearButton } from "../_components/FieldClearButton";
-import { useFormErrorDescription } from "../form/context";
+import { FormFieldContext, useFormErrorDescription } from "../form/context";
+import { InputFeedback } from "../input/InputFeedback";
 import type { CascaderAppearance } from "./Cascader";
 import type { CascaderValue } from "./options";
 import { Tag, type TagProps } from "../tag";
@@ -85,6 +86,7 @@ function DirectMenu({ render, id, commitSelection, canInteract, query, listId, a
 
 export function DirectCascader(props: DirectProps) {
   const { t } = useI18n();
+  const { feedbackStatus } = useContext(FormFieldContext);
   const { describe } = useFormErrorDescription();
   const referenceNames = { ...props.names, "aria-describedby": describe(props.names["aria-describedby"]) };
   const [focused, setFocused] = useState(false);
@@ -347,12 +349,18 @@ export function DirectCascader(props: DirectProps) {
     <div className={iconOnly ? "c-cascader c-cascader--icon-trigger" : "c-cascader"} onClick={event => {
       const target = event.target as HTMLElement;
       if (target.closest("[data-field-open-trigger]")) return;
-      if (iconOnly || target.closest(".c-cascader-tags") ||
+      if (iconOnly || target.closest(".c-selection-field__selection") ||
           (target.tagName === "INPUT" && (target as HTMLInputElement).selectionStart !== (target as HTMLInputElement).selectionEnd)) {
         event.stopPropagation();
       }
     }}>
       <FieldDecorator {...decoration} id={props.id} tag="div" placeholder={placeholder}
+        className={[
+          "c-selection-field",
+          props.multiple && "c-selection-field--multiple",
+          props.tagNowrap && "c-selection-field--nowrap",
+          iconOnly && "c-selection-field--icon-trigger",
+        ].filter(Boolean).join(" ")}
         style={{textAlign}} value={props.text || query} focused={focused || open}
         disabled={disabled} readOnly={props.readOnly} loading={props.busy} loadingIcon={props.loadingIcon} prefix={props.prefix}
         onFocusCapture={()=>setFocused(true)} onBlurCapture={event=>{
@@ -368,42 +376,66 @@ export function DirectCascader(props: DirectProps) {
         {props.searchable && open ? (props.renderSearchIcon ? props.renderSearchIcon() : <IconSearch aria-hidden="true" />) :
           props.renderArrowIcon ? props.renderArrowIcon({ focus: focused, menuOpen: open }) :
           <IconDown aria-hidden="true" />}
-      </button>}{props.suffix}</>}>
-      {customSelection && <span>{selectedContent}</span>}
-      {tags.length > 0 && <span className={props.tagNowrap ? "c-cascader-tags c-cascader-tags-nowrap" : "c-cascader-tags"}>
-        {shown.map(item => <Tag {...item.tagProps} key={item.key} show size={item.tagProps?.size ?? "sm"}
-          nowrap={props.tagNowrap || item.tagProps?.nowrap} closable={!blocked && item.closable}
-          closeButtonAriaLabel={item.tagProps?.closeButtonAriaLabel ?? t("fieldPresentation.selectionRemove") + " " + item.label}
-          onClose={event => { item.tagProps?.onClose?.(event); if (!event.defaultPrevented && !disabledAtEvent()) props.onRemove(item.key); }}>
-          {props.renderLabel ? props.renderLabel(item) : item.label}
-        </Tag>)}
-        {shown.length < tags.length && <Tag size="sm">+{tags.length - shown.length}</Tag>}
-      </span>}
-      {!customSelection && !tags.length && !query && props.text && (
-        <span className="c-selection-field__selection">{props.text}</span>
-      )}
-      <input {...referenceNames} id={props.id} ref={bindTrigger} type="text" role="combobox" autoComplete="off"
-        {...(props.searchable ? searchInput.inputProps : { value: "" })}
-        className={props.items.length && !query ? "c-selection-field__input--with-value" : decoration.hint ? "c-selection-field__input--hide-placeholder" : undefined}
-        placeholder={placeholder} disabled={disabled} readOnly={!props.searchable || props.readOnly}
-        aria-readonly={props.readOnly || undefined} aria-invalid={props.invalid} aria-busy={props.busy || undefined}
-        aria-autocomplete={props.searchable ? "list" : "none"} aria-expanded={open} aria-haspopup={hasPopup}
-        aria-controls={controls} aria-activedescendant={activeId}
-        onFocus={props.onFocus} onBlur={props.onBlur} onKeyDown={props.searchable ? inputKey : event => {
-          props.onKeyDown?.(event);
-          if (blocked || disabledAtEvent() || props.busy || closeRequest.current || event.defaultPrevented || event.nativeEvent.isComposing || event.keyCode === 229 ||
-            event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
-          removeLastChoice(event);
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            if (!iconOnly) request(!open);
-            return;
-          }
-          if (event.key !== "ArrowDown") return;
-          event.preventDefault();
-          if (open) focusMenu();
-          else { moveFocus.current = true; request(true); }
-        }} />
+      </button>}{props.suffix}<InputFeedback status={feedbackStatus} /></>}>
+        <span
+          className="c-selection-field__content"
+          style={{
+            "--c-internal-selection-text-align": textAlign,
+            "--c-internal-selection-justify": textAlign
+              ? { left: "left", center: "center", right: "right" }[textAlign]
+              : undefined,
+          } as CSSProperties}
+        >
+          {(customSelection || tags.length > 0 || (!query && props.text)) && (
+            <span className="c-selection-field__selection">
+              {customSelection ? (
+                <span className="c-selection-field__label">{selectedContent}</span>
+              ) : tags.length > 0 ? (
+                <>
+                  {shown.map(item => <Tag {...item.tagProps} key={item.key} show
+                    className={["c-selection-field__tag", item.tagProps?.className].filter(Boolean).join(" ")}
+                    size={item.tagProps?.size ?? "sm"}
+                    nowrap={props.tagNowrap || item.tagProps?.nowrap} closable={!blocked && item.closable}
+                    closeButtonAriaLabel={item.tagProps?.closeButtonAriaLabel ?? t("fieldPresentation.selectionRemove") + " " + item.label}
+                    onMouseDown={event => { event.preventDefault(); event.stopPropagation(); }}
+                    onClick={event => event.stopPropagation()}
+                    onClose={event => { item.tagProps?.onClose?.(event); if (!event.defaultPrevented && !disabledAtEvent()) props.onRemove(item.key); }}>
+                    {props.renderLabel ? props.renderLabel(item) : item.label}
+                  </Tag>)}
+                  {shown.length < tags.length && <Tag className="c-selection-field__summary" show size="sm">+{tags.length - shown.length}</Tag>}
+                </>
+              ) : (
+                <span className="c-selection-field__label">{props.text}</span>
+              )}
+            </span>
+          )}
+          <input {...referenceNames} id={props.id} ref={bindTrigger} type="text" role="combobox" autoComplete="off"
+            {...(props.searchable ? searchInput.inputProps : { value: "" })}
+            className={[
+              "c-selection-field__input",
+              props.items.length && !query && "c-selection-field__input--with-value",
+              decoration.hint && "c-selection-field__input--hide-placeholder",
+            ].filter(Boolean).join(" ")}
+            placeholder={placeholder} disabled={disabled} readOnly={!props.searchable || props.readOnly}
+            aria-readonly={props.readOnly || undefined} aria-invalid={props.invalid ?? (decoration.status === "danger" ? true : undefined)} aria-busy={props.busy || undefined}
+            aria-autocomplete={props.searchable ? "list" : "none"} aria-expanded={open} aria-haspopup={hasPopup}
+            aria-controls={controls} aria-activedescendant={activeId}
+            onFocus={props.onFocus} onBlur={props.onBlur} onKeyDown={props.searchable ? inputKey : event => {
+              props.onKeyDown?.(event);
+              if (blocked || disabledAtEvent() || props.busy || closeRequest.current || event.defaultPrevented || event.nativeEvent.isComposing || event.keyCode === 229 ||
+                event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+              removeLastChoice(event);
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                if (!iconOnly) request(!open);
+                return;
+              }
+              if (event.key !== "ArrowDown") return;
+              event.preventDefault();
+              if (open) focusMenu();
+              else { moveFocus.current = true; request(true); }
+            }} />
+        </span>
       </FieldDecorator>
     </div>
   </InlinePresentation>;

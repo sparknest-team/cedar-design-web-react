@@ -296,11 +296,13 @@ it("continues to reset fields inside a detached form", async () => {
   expect(field.value).toBe("Initial");
 });
 
-it.each([Input, Textarea])("restores the explicit native validity state after a field error clears", Field => {
+it.each([Input, Textarea])("preserves explicit aria-invalid and updates default aria-invalid on danger status", Field => {
   const view = render(<Field aria-invalid={false} />);
   const control = view.getByRole("textbox");
   expect(control.getAttribute("aria-invalid")).toBe("false");
-  view.rerender(<Field aria-invalid="spelling" error />);
+  view.rerender(<Field aria-invalid="spelling" status="danger" />);
+  expect(control.getAttribute("aria-invalid")).toBe("spelling");
+  view.rerender(<Field status="danger" />);
   expect(control.getAttribute("aria-invalid")).toBe("true");
   view.rerender(<Field aria-invalid="spelling" />);
   expect(control.getAttribute("aria-invalid")).toBe("spelling");

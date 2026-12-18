@@ -2,12 +2,6 @@
 
 Import `Form`, `FormItem`, custom field hooks, and form types from `@cedar-design/ui-react/form`. Import `@cedar-design/ui-react/form/style` for styles.
 
-When a validator throws or its `Promise` rejects, automatic validation triggered by events such as blur or form submission reports the exception through the owning window's `reportError` (falling back to the console), after which validation feedback settles and the form can be retried. Callers of imperative `validate()` and `validateField()` handle the returned `Promise` rejection themselves.
-
-If a nested model value or a field validation rule changes while validation is running (including an in-place rule mutation applied on a React render), the stale result cannot update field feedback or deliver submission callbacks. Opening a field editor during submit validation also invalidates that submission, even if the editor closes before validation completes.
-
-Submission and reset are handled by the native `form` that receives the event. A separate form rendered through a React portal inside a dialog handles its own events, and external buttons can target a form using the native `form` attribute.
-
 ### Form Props
 
 | Prop | Type | Default | Description |
@@ -87,7 +81,7 @@ A native `<label>` can focus an explicitly linked `Slider` thumb; clicking conte
 | `asteriskPosition` | `'start' \| 'end'` | `'start'` | Places the required asterisk at the `'start'` or `'end'` of the label. |
 | `rules` | `FormRule \| FormRule[]` | - | Item-level validation rules; take precedence over `Form` `rules` for this item. |
 | `validateTrigger` | `ValidateTrigger \| readonly ValidateTrigger[]` | `'change'` | Validation trigger(s) from `'change'`, `'input'`, `'focus'`, `'blur'`, or `'clear'`; pass `[]` to run only on manual validation and form submission. |
-| `validateStatus` | `'success' \| 'warning' \| 'error' \| 'validating'` | - | Overrides the displayed validation status. |
+| `validateStatus` | `'success' \| 'warning' \| 'danger' \| 'validating'` | - | Overrides the displayed validation status. |
 | `feedback` | `boolean` | `false` | Enables status feedback indicators on supporting fields. |
 
 ### FormItem Render Props
@@ -109,7 +103,13 @@ Runtime prop definitions are also exported as `formProps` and `formItemProps`.
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `useFormItem` | `(options?: FormItemControlOptions) => ReturnType<typeof useFormItem>` | Reads inherited field state (`mergedSize`, `mergedDisabled`, `mergedReadonly`, `mergedError`, `feedback`) and returns `eventHandlers` forwarding validation triggers from a custom control. |
+| `useFormItem` | `(options?: FormItemControlOptions) => ReturnType<typeof useFormItem>` | Reads inherited field state (`mergedSize`, `mergedDisabled`, `mergedReadonly`, `mergedStatus`, `feedback`) and returns `eventHandlers` forwarding validation triggers from a custom control. |
 | `useFormErrorDescription` | `() => { id?: string; text?: string; describe: (ariaDescribedBy?: unknown) => string \| undefined }` | Associates visible form errors or explicit `help` content with a custom control’s `aria-describedby` attribute. |
 | `Form.setPropsDefaults` | `(defaults: Partial<FormProps>) => void` | Sets library-instance default props for `Form`. |
 | `FormItem.setPropsDefaults` | `(defaults: Partial<FormItemProps>) => void` | Sets library-instance default props for `FormItem` (`Form.Item.setPropsDefaults`). |
+
+### Usage notes and edge cases
+
+- When a validator throws or its `Promise` rejects, automatic validation triggered by events such as blur or form submission reports the exception through the owning window's `reportError` (falling back to the console), after which validation feedback settles and the form can be retried. Callers of imperative `validate()` and `validateField()` handle the returned `Promise` rejection themselves.
+- If a nested model value or a field validation rule changes while validation is running (including an in-place rule mutation applied on a React render), the stale result cannot update field feedback or deliver submission callbacks. Opening a field editor during submit validation also invalidates that submission, even if the editor closes before validation completes.
+- Submission and reset are handled by the native `form` that receives the event. A separate form rendered through a React portal inside a dialog handles its own events, and external buttons can target a form using the native `form` attribute.

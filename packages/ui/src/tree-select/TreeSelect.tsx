@@ -59,11 +59,11 @@ const TreeSelectControl = forwardRef<TreeSelectInstance, TreeSelectProps>(functi
     focus:() => (editor.current ?? field.current)?.focus(), blur:() => (editor.current ?? field.current)?.blur(),
   }), []);
   return <DirectTreeSelect {...props} id={controlId} data={nodes ?? noData} fieldRef={bindField} editorRef={editor} editMode={props.editMode ?? settings.editMode}
-    readPretty={readPretty} size={props.size ?? settings.size} status={props.status ?? settings.status} error={props.error ?? settings.invalid} disabled={disabled} readOnly={props.readOnly ?? settings.readOnly}
+    readPretty={readPretty} size={props.size ?? settings.size} status={props.status} disabled={disabled} readOnly={props.readOnly ?? settings.readOnly}
     emptyValues={props.emptyValues ?? settings.emptyValues} emptyText={props.emptyText ?? settings.emptyText}
     aria-labelledby={props["aria-labelledby"] ?? (props["aria-label"] ? undefined : settings.labelId)}
     aria-describedby={mergeDescription(props["aria-describedby"], settings.descriptionId)}
-    aria-invalid={props["aria-invalid"] ?? props.error ?? settings.invalid}
+    aria-invalid={props["aria-invalid"]}
     onCustomBlur={() => settings.notify?.("blur")}
     onBlur={event => {props.onBlur?.(event); settings.notify?.("blur");}}
     onChange={next => { onValueChange?.(next); props.onChange?.(next); settings.notify?.("change"); }}

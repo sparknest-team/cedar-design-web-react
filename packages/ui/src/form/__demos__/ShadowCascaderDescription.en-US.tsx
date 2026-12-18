@@ -28,7 +28,7 @@ export default function ShadowCascaderDescription() {
     <div ref={attachShadow} />
     {shadow && createPortal(
       <CForm layout="vertical">
-        <CForm.Item label="Delivery zones" validateStatus="error" help="Choose an eligible delivery zone.">
+        <CForm.Item label="Delivery zones" validateStatus="danger" help="Choose an eligible delivery zone.">
           <CCascader key={popup ? "popup" : "direct"} options={zones} multiple filterable
             editMode={popup ? "click" : "direct"} open={open} onOpenChange={setOpen}
             popupContainer={shadow.ownerDocument.body} aria-label="Delivery zones" />

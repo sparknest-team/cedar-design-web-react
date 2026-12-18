@@ -2,9 +2,9 @@ import { useId, useState } from "react";
 import { useFormItem } from "@cedar-design/ui-react/form";
 
 function DeliveryNote({ id, value, onChange }: { id: string; value: string; onChange(value: string): void }) {
-  const { mergedDisabled, mergedReadonly, mergedError, eventHandlers } = useFormItem();
+  const { mergedDisabled, mergedReadonly, mergedStatus, eventHandlers } = useFormItem();
   return <input id={id} aria-label="配送备注" disabled={mergedDisabled} readOnly={mergedReadonly}
-    aria-invalid={mergedError || undefined} value={value} onBlur={eventHandlers?.onBlur}
+    aria-invalid={mergedStatus === "danger" || undefined} value={value} onBlur={eventHandlers?.onBlur}
     onChange={event => { onChange(event.currentTarget.value); eventHandlers?.onInput?.(event); }} />;
 }
 

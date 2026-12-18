@@ -1,13 +1,6 @@
 @import './token.less';
-@import '../../_components/selected-options.less';
 
 //.select-view(@cascader-prefix-cls);
-
-.c-cascader,
-.c-cascader > .c-field-decorator {
-  width: 100%;
-  min-width: 0;
-}
 
 .c-cascader {
   &-panel {
@@ -278,99 +271,4 @@
   .c-cascader-slide-leave-active {
     transition: none;
   }
-}
-
-.c-cascader-tags {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--c-sys-space-2);
-}
-.c-cascader-tags-nowrap {
-  flex: 1 1 0;
-  flex-wrap: nowrap;
-  min-width: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-
-  > .c-tag {
-    flex: none;
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .c-tag__close-btn {
-    flex: none;
-  }
-}
-.c-cascader .c-cascader-tags-nowrap + input[role="combobox"] {
-  flex: 0 0 var(--c-selection-field-search-min-width, 3em);
-  margin-inline-start: var(--c-selection-field-gap, 4px);
-  &:read-only { flex-basis: var(--c-selection-field-input-min-width, 2px); }
-}
-
-.c-cascader .c-selection-field__selection {
-  position: absolute;
-  inset-inline: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  pointer-events: none;
-}
-
-.c-cascader--icon-trigger .c-selection-field__selection {
-  pointer-events: auto;
-  user-select: text;
-  cursor: text;
-}
-
-.c-cascader .c-selection-field__icon {
-  display: inline-flex;
-  padding: 0;
-}
-
-.c-cascader .c-selection-field__icon--open {
-  transform: rotate(180deg);
-}
-
-.c-cascader .c-field-decorator__middle {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-width: 0;
-}
-
-.c-cascader [role="combobox"],
-.c-cascader [data-field-open-trigger] {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-}
-
-.c-cascader [role="combobox"] {
-  flex: 1;
-  width: 0;
-  min-width: var(--c-selection-field-search-min-width, 3em);
-  padding: 0;
-  outline: none;
-  text-align: inherit;
-}
-
-.c-cascader input[role="combobox"]::placeholder {
-  color: var(--c-field-placeholder-text-color, var(--c-field-blur-color));
-}
-
-.c-cascader input.c-selection-field__input--with-value {
-  min-width: var(--c-selection-field-input-min-width, 2px);
-}
-
-.c-cascader .c-selection-field__input--with-value::placeholder,
-.c-cascader .c-selection-field__input--hide-placeholder::placeholder {
-  opacity: 0;
-}
-
-.c-cascader button:enabled {
-  cursor: pointer;
 }

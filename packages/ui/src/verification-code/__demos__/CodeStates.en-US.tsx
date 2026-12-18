@@ -6,7 +6,7 @@ export default function CodeStates() {
     <CVerificationCode aria-label="Read-only code" length={4} value="1234" readOnly align="start" />
     <CVerificationCode aria-label="Disabled code" length={4} value="1234" disabled align="start" />
     <CVerificationCode aria-label="Code with error" aria-describedby={help}
-      length={4} defaultValue="1234" error align="start" />
+      length={4} defaultValue="1234" status="danger" align="start" />
     <p id={help}>This verification code has expired.</p>
   </div>;
 }

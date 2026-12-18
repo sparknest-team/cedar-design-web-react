@@ -25,8 +25,7 @@ const ColorControl = forwardRef<ColorPickerInstance, ColorProps>(function Color(
   const resolvedSize = attrs.size ?? colorPickerProps?.size ?? group?.size ?? settings.size;
   const resolvedVariant = attrs.variant ?? colorPickerProps?.variant ?? group?.variant ?? "outline";
   const resolvedStatus = attrs.status ?? colorPickerProps?.status ?? group?.status ?? settings.status;
-  const resolvedError = attrs.error ?? colorPickerProps?.error ?? settings.invalid;
-  const picker = { ...colorPickerProps, ...attrs, size: resolvedSize, variant: resolvedVariant, status: resolvedStatus, error: resolvedError, disabled: blocked, onValueChange: undefined };
+  const picker = { ...colorPickerProps, ...attrs, size: resolvedSize, variant: resolvedVariant, status: resolvedStatus, disabled: blocked, onValueChange: undefined };
   if (!(presentation.readPretty ?? settings.readPretty) && (presentation.editMode ?? settings.editMode ?? "direct") === "direct") {
     const trigger = picker.triggerProps;
     return <FormFieldContext.Provider value={{ ...settings, register: undefined, registerEmptyValues: undefined }}>
@@ -46,7 +45,7 @@ const ColorControl = forwardRef<ColorPickerInstance, ColorProps>(function Color(
   }
   return <ChoicePresentation presentation={presentation} value={current} publish={publish}
     id={controlId} attrs={attrs} blocked={blocked} clearFallback={defaultValue}
-    renderControl={(draft, update, pending) => <ColorPicker {...picker} status={attrs.status ?? colorPickerProps?.status ?? group?.status} error={attrs.error ?? colorPickerProps?.error} ref={ref ?? colorPickerProps?.ref} id={undefined}
+    renderControl={(draft, update, pending) => <ColorPicker {...picker} status={attrs.status ?? colorPickerProps?.status ?? group?.status} ref={ref ?? colorPickerProps?.ref} id={undefined}
       style={undefined} className={undefined} hideTrigger value={draft ?? ""} disabled={blocked || pending} onChange={update} />} />;
 });
 

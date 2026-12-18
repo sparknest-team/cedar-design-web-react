@@ -520,8 +520,9 @@ const SchedulerControl = forwardRef<SchedulerInstance, SchedulerProps>(function 
         {!resourceDimensions.length && (!!resources.length || !!remote || !!resolveResources) && <ResourceSelect remote={remote} label={messages.resources} resources={resources}
           value={plainFilter} disabled={disabled} onChange={setPlainFilter} />}
         <div className="c-scheduler__sidebar-title">{messages.unscheduled} <Tag size="sm">{unscheduled.length}</Tag></div>
-        {unscheduled.map(event => <button type="button" key={event.id} className="c-scheduler__event" disabled={disabled}
-          aria-pressed={selectionMode ? selectedKeys.includes(event.id) : undefined} onClick={() => select(event)}>
+        {unscheduled.map(event => <button type="button" key={event.id}
+          className={selectionMode && selectedKeys.includes(event.id) ? "c-scheduler__event c-scheduler__event--selected" : "c-scheduler__event"}
+          disabled={disabled} aria-pressed={selectionMode ? selectedKeys.includes(event.id) : undefined} onClick={() => select(event)}>
           {renderEvent ? renderEvent(event) : event.title}</button>)}
         {!unscheduled.length && <Empty description={messages.empty} />}</>}
       </aside>}

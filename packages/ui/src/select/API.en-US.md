@@ -65,7 +65,6 @@ In a searchable click editor, **Clear search** clears the query and returns focu
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | Visual field variant. |
 | `placeholder` | `string` | - | Placeholder text shown when no value is selected. |
 | `hint` | `boolean` | `false` | Enables floating hint presentation for the placeholder. |
-| `error` | `boolean` | - | Applies validation error presentation (inherits from Form when omitted). |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `textAlign` | `'left' \| 'center' \| 'right'` | - | Text alignment within the field. |
 | `loading` | `boolean` | `false` | Displays loading feedback on the field and list. |

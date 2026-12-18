@@ -1,21 +1,19 @@
-# 表单状态继承
+# Form
 
-[React API 参考](./API.zh-CN.md)
+具有数据收集、校验和提交功能的表单，搭配 `FormItem` 使用。标签由 `FormItem` 的 `label` 属性负责渲染，控件本身只提供占位文案；输入与选择字段默认使用 `outline` 外观。
 
-通过 `setFields` 显示服务端错误。校验请求抛错后，已有错误仍可读取，下一次校验成功后会清除。 [重试字段校验](__demos__/RetryFieldValidation.zh-CN.tsx)
+[React API 参考](./API.zh-CN.md) · [按章节阅读示例](./EXAMPLES.zh-CN.md)
 
-React 19.2 及以上的 `Activity` 隐藏 `noStyle` 字段时，父级会移除它的可见校验说明。隐藏期间可用 `setFields` 更新错误，重新显示时会恢复最新说明。 [隐藏字段的校验反馈](__demos__/ActivityValidation.zh-CN.tsx)
-
-当 Input 或 Slider 的编辑弹层挂载到另一个 DOM 根节点时，表单错误或纯文本帮助说明会在弹层内提供。若要引用自定义提示元素，请将弹层挂载到与提示相同的根节点。 [跨 Shadow DOM 的表单说明](__demos__/ShadowEditorDescription.zh-CN.tsx)
+## 表单状态继承
 
 ```tsx
 import { useId, useState } from "react";
 import { useFormItem } from "@cedar-design/ui-react/form";
 
 function DeliveryNote({ id, value, onChange }: { id: string; value: string; onChange(value: string): void }) {
-  const { mergedDisabled, mergedReadonly, mergedError, eventHandlers } = useFormItem();
+  const { mergedDisabled, mergedReadonly, mergedStatus, eventHandlers } = useFormItem();
   return <input id={id} aria-label="配送备注" disabled={mergedDisabled} readOnly={mergedReadonly}
-    aria-invalid={mergedError || undefined} value={value} onBlur={eventHandlers?.onBlur}
+    aria-invalid={mergedStatus === "danger" || undefined} value={value} onBlur={eventHandlers?.onBlur}
     onChange={event => { onChange(event.currentTarget.value); eventHandlers?.onInput?.(event); }} />;
 }
 
@@ -75,6 +73,12 @@ export default function NotificationSettings() {
 水平布局下，`autoLabelWidth` 会将参与测量的标签列对齐到最宽的可见标签。单个 Form.Item 可用 `labelColFlex` 指定自己的宽度。标签和控件分别通过 `labelAlign`、`contentAlign` 设置对齐方向。
 
 从包根入口或 `/form` 子路径导入 `formProps`、`formItemProps`。使用 `Form.setPropsDefaults` 设置表单默认值，使用 `Form.Item.setPropsDefaults` 设置字段默认值。设置 `feedback` 后，Input、InputNumber 和 Textarea 会随校验状态显示反馈图标。
+
+## 无障碍与进阶说明
+
+- 通过 `setFields` 显示服务端错误。校验请求抛错后，已有错误仍可读取，下一次校验成功后会清除。 [重试字段校验](__demos__/RetryFieldValidation.zh-CN.tsx)
+- React 19.2 及以上的 `Activity` 隐藏 `noStyle` 字段时，父级会移除它的可见校验说明。隐藏期间可用 `setFields` 更新错误，重新显示时会恢复最新说明。 [隐藏字段的校验反馈](__demos__/ActivityValidation.zh-CN.tsx)
+- 当 Input 或 Slider 的编辑弹层挂载到另一个 DOM 根节点时，表单错误或纯文本帮助说明会在弹层内提供。若要引用自定义提示元素，请将弹层挂载到与提示相同的根节点。 [跨 Shadow DOM 的表单说明](__demos__/ShadowEditorDescription.zh-CN.tsx)
 
 ## TypeScript 类型
 

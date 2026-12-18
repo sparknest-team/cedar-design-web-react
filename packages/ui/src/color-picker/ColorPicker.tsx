@@ -12,7 +12,7 @@ import { colorPickerProps, type ColorPickerInstance, type ColorPickerProps } fro
 
 const PickerControl = forwardRef<ColorPickerInstance, ColorPickerProps>(function PickerControl({ value, defaultValue, format, onValueChange, onChange, onOpenChange, disabled,
   disabledAlpha, showHistory, showPreset, presetColors, historyColors, hideTrigger = true, triggerProps,
-  size, variant, status, error, showText, children, className, id, ...attrs }, ref) {
+  size, variant, status, showText, children, className, id, ...attrs }, ref) {
   const group = useContext(InputGroupContext);
   const { settings, controlId } = useFormField(id);
   const { describe } = useFormErrorDescription();
@@ -23,7 +23,7 @@ const PickerControl = forwardRef<ColorPickerInstance, ColorPickerProps>(function
   const resolvedSize = size ?? group?.size ?? settings.size ?? "md";
   const resolvedVariant = variant ?? group?.variant ?? "outline";
   const resolvedStatus = status ?? group?.status ?? settings.status;
-  const invalid = error ?? settings.invalid;
+  const resolvedInvalid = attrs["aria-invalid"] ?? (resolvedStatus === "danger" ? true : undefined);
   const model = useColorValue({ value, defaultValue, format, disabled: blocked, disabledAlpha, onValueChange, onChange });
   const describedBy = describe(attrs["aria-describedby"]);
   const customTrigger = hideTrigger ? undefined : children;
@@ -32,7 +32,6 @@ const PickerControl = forwardRef<ColorPickerInstance, ColorPickerProps>(function
   const panelLabel = settings.labelTarget || attrs.role === "presentation" || attrs.role === "none" ? undefined : fieldLabel;
   const panelClassName = [
     hideTrigger && resolvedStatus && prefix + "-panel--status-" + resolvedStatus,
-    hideTrigger && invalid && prefix + "-panel--error",
     className,
   ].filter(Boolean).join(" ") || undefined;
   const panel = <FormFieldContext.Provider value={{}}>
@@ -42,6 +41,7 @@ const PickerControl = forwardRef<ColorPickerInstance, ColorPickerProps>(function
       role: attrs.role ?? (describedBy || attrs["aria-label"] || attrs["aria-labelledby"] || panelLabel ? "group" : undefined),
       "aria-labelledby": attrs["aria-labelledby"] ?? panelLabel,
       "aria-describedby": describedBy,
+      "aria-invalid": resolvedInvalid,
     } : reference ? { ...attrs, id: id !== reference.props.id ? id : undefined, className } : {})} model={model} format={format} disabled={blocked} disabledAlpha={disabledAlpha}
       showHistory={showHistory} showPreset={showPreset} historyColors={historyColors} presetColors={presetColors} />
   </FormFieldContext.Provider>;
@@ -53,7 +53,7 @@ const PickerControl = forwardRef<ColorPickerInstance, ColorPickerProps>(function
     {reference ?? <button {...attrs} ref={ref as Ref<HTMLButtonElement>} id={controlId} type="button" disabled={blocked}
       aria-label={attrs["aria-label"] ?? labels.trigger}
       aria-labelledby={attrs["aria-labelledby"] ?? (fieldLabel ? fieldLabel + " " + actionId : undefined)}
-      aria-describedby={describedBy} className={[prefix, prefix + "-size-" + resolvedSize, prefix + "--variant-" + resolvedVariant, resolvedStatus && prefix + "--status-" + resolvedStatus, invalid && prefix + "--error", blocked && prefix + "-disabled", className].filter(Boolean).join(" ")}>
+      aria-describedby={describedBy} aria-invalid={resolvedInvalid} className={[prefix, prefix + "-size-" + resolvedSize, prefix + "--variant-" + resolvedVariant, resolvedStatus && prefix + "--status-" + resolvedStatus, blocked && prefix + "-disabled", className].filter(Boolean).join(" ")}>
       {fieldLabel && <span className={prefix + "-sr-only"} id={actionId}>{labels.trigger}</span>}
       <span className={prefix + "-preview"} style={{ backgroundColor: model.formatted }} />
       {showText && <span className={prefix + "-value"}>{model.formatted}</span>}

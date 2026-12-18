@@ -19,7 +19,6 @@ A composite control can supply its own accessible name—for example, `Date` use
 | `composing` | `boolean` | `false` | Marks active IME composition so the floating label stays floated while composing. |
 | `disabled` | `boolean` | `false` | Applies disabled shell styling; set native disabled state and accessible descriptions on the actual control. |
 | `readOnly` | `boolean` | `false` | Applies read-only shell styling; set native `readOnly` on the actual control. |
-| `error` | `boolean` | `false` | Applies error shell styling. |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color controlling border, underline, surface and focus ring |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Field wrapper size. |
 | `variant` | `'outline' \| 'filled' \| 'standard'` | `'outline'` | Visual shell variant. |

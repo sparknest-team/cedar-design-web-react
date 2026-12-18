@@ -486,9 +486,7 @@
   padding: var(--c-scheduler-padding);
   border-bottom: var(--c-scheduler-border-width) solid var(--c-scheduler-border-color);
 }
-.c-scheduler__event--selected,
-.c-scheduler__event[aria-pressed="true"],
-.c-scheduler__month-more-event[aria-pressed="true"] {
+.c-scheduler__event--selected {
   outline: var(--c-scheduler-focus-width) solid var(--c-scheduler-focus-color);
   outline-offset: calc(-1 * var(--c-scheduler-focus-width));
 }
@@ -559,7 +557,21 @@
 .c-scheduler__editor-form {
   display: grid;
   gap: var(--c-scheduler-content-gap, 12px);
-  label, fieldset { display: grid; gap: 4px; min-width: 0; }
-  label:has(> input[type="checkbox"]) { display: flex; align-items: center; }
-  input, textarea, select { max-width: 100%; box-sizing: border-box; font: inherit; }
+  label,
+  fieldset {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  label:has(> input[type='checkbox']) {
+    display: flex;
+    align-items: center;
+  }
+  input,
+  textarea,
+  select {
+    max-width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+  }
 }

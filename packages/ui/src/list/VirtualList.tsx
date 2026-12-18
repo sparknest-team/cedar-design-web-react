@@ -3,8 +3,8 @@ import { createNamespace } from "@cedar-design/shared-react";
 import { useConfig } from "../config-provider/context";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { anchorDirection, observeAnchorDirection } from "../trigger/anchor-direction";
-import { forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState,
-  type ComponentType, type HTMLAttributes, type ReactNode, type Ref, type UIEvent } from "react";
+import { cloneElement, forwardRef, Fragment, isValidElement, useCallback, useImperativeHandle, useMemo, useRef, useState,
+  type ComponentType, type HTMLAttributes, type ReactElement, type ReactNode, type Ref, type UIEvent } from "react";
 
 type ItemKey = number | string;
 export interface ListVirtualListProps<T=unknown> {
@@ -144,7 +144,10 @@ function VirtualListRender<T>({data,options,renderItem,onScroll,tabIndex,classNa
     let live=true;
     const measure=()=>{
       if(!live) return;
-      const entries=rows.map(row=>[keys[Number(row.dataset.virtualListIndex)]!,row.getBoundingClientRect().height] as const);
+      const entries=rows.map((row,position)=>{
+        const index=row.dataset.virtualListIndex!=null ? Number(row.dataset.virtualListIndex) : start+position;
+        return [keys[index]!,row.getBoundingClientRect().height] as const;
+      });
       const canMeasureZero=!!root.current?.getClientRects().length;
       const valid=entries.filter(([,size])=>Number.isFinite(size) && (size>0 || (size===0 && canMeasureZero)));
       if (valid.length) {
@@ -191,7 +194,7 @@ function VirtualListRender<T>({data,options,renderItem,onScroll,tabIndex,classNa
     const viewport = element.clientHeight || element.offsetHeight || view;
     let from = offsets[index]!;
     let to = offsets[index + 1]!;
-    const row = body.current?.querySelector(`:scope > [data-virtual-list-index="${index}"]`);
+    const row = body.current?.querySelector(`:scope > [data-virtual-list-index="${index}"]`) ?? body.current?.children[index - start];
     const rect = row?.getBoundingClientRect();
     if (rect && rect.height > 0 && Number.isFinite(rect.top) && Number.isFinite(rect.bottom)) {
       const origin = element.getBoundingClientRect().top + element.clientTop;
@@ -208,7 +211,7 @@ function VirtualListRender<T>({data,options,renderItem,onScroll,tabIndex,classNa
     command.current = {
       key: keys[index]!, align, element, top, keys, offsets, view, awaitingMount: !row,
     };
-  },[keys,offsets,total,view,scroll,remember]);
+  },[keys,offsets,total,view,scroll,remember,start]);
   useImperativeHandle(ref,()=>({scrollIntoView({key,index,align="top"}) {
     command.current=null;
     const target=index ?? (key===undefined ? -1 : keys.indexOf(key));
@@ -269,9 +272,12 @@ function VirtualListRender<T>({data,options,renderItem,onScroll,tabIndex,classNa
     style={{height,overflow:"auto",overflowAnchor:preserveScrollAnchor ? "none" : undefined}} onScroll={handleScroll}>
     <div ref={body} className={contentClassName} role={contentRole} style={{paddingTop:offsets[start],paddingBottom:total-offsets[end]!}}>
       {data.slice(start,end).map((item,position)=>{
-        const index=start+position,key=keys[index]!;
+        const index=start+position,key=keys[index]!,rendered=renderItem?.({item,index,start,end});
+        if (isValidElement(rendered) && rendered.type !== Fragment) {
+          return cloneElement(rendered as ReactElement<Record<string, unknown>>, { key: typeof key+":"+key, "data-virtual-list-index": index });
+        }
         return <div role="presentation" data-virtual-list-index={index} key={typeof key+":"+key} style={{display:"flow-root"}}>
-          {renderItem?.({item,index,start,end})}
+          {rendered}
         </div>;
       })}
     </div>

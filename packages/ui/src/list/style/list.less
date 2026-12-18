@@ -31,11 +31,3 @@
   &__main { flex: 1; min-width: 0; }
   &__suffix { flex: none; margin-inline-start: var(--c-internal-list-suffix-gap); }
 }
-
-.c-list--virtual [data-virtual-list-index] > .c-list-item {
-  padding: var(--c-internal-list-item-padding);
-}
-.c-list--virtual [data-virtual-list-index]:not(:last-child) > .c-list-item,
-.c-list--virtual [data-virtual-list-index] > .c-list-item:not(:last-child) {
-  border-bottom: var(--c-internal-list-separator-width) solid var(--c-list-border-color);
-}

@@ -17,7 +17,7 @@
 | `onValueChange`、`onChange` | 接收完整的新值。直接编辑时选择即提交，单选完成后收起菜单。 |
 | `editMode`、`needConfirm`、`beforeCommit` | 默认直接编辑，也可以单击或双击进入编辑器。弹层多选默认需要确认，提交守卫可以拒绝提交。 |
 | `size`、`variant`、`hint` | 设置直接编辑字段的尺寸、变体和浮动提示。字段继承输入组的变体和尺寸。浮动提示需显式开启，已有表单标签时使用外部标签。 |
-| `error`、`loadingMode`、`textAlign` | 错误状态默认继承表单校验结果。可用线形加载指示和文本对齐，也可通过 textColor、focusColor、blurColor 配置颜色。 |
+| `status`、`loadingMode`、`textAlign` | 语义状态默认继承表单校验结果。可用线形加载指示和文本对齐，也可通过 textColor、focusColor、blurColor 配置颜色。 |
 
 ## 实例与导出
 

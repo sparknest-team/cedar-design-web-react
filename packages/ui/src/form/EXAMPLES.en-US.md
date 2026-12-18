@@ -1,3 +1,5 @@
+Collects, validates, and submits field data together with `FormItem`. Labels are rendered by `FormItem`'s `label` prop, while controls provide placeholder text only. Input and selection fields default to the `outline` variant.
+
 ## Basic examples
 
 ### Basic usage
@@ -24,7 +26,7 @@ Combine `layout`, `contentAlign`, `direct / click / dblclick` editing, and the i
 
 ### Extra
 
-Use `extra` for auxiliary hints and `help` for custom guidance; validation errors take precedence when in the `error` state.
+Use `extra` for auxiliary hints and `help` for custom guidance; validation errors take precedence when in the `danger` state.
 
 <demo src="__demos__/FormExtra.en-US.tsx"></demo>
 

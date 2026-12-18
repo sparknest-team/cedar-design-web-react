@@ -2,7 +2,7 @@
 
 Import `Slider`, `SliderProps`, and `SliderInstance` from `@cedar-design/ui-react/slider`. The stylesheet is `@cedar-design/ui-react/slider/style`.
 
-When `disabled`, `readOnly`, `error`, or `readPretty` is omitted, the slider inherits that state from the form. Pass `false` to override it.
+When `disabled`, `readOnly`, `status`, or `readPretty` is omitted, the slider inherits that state from the form. Pass `false` for boolean flags or `"default"` for `status` to override it.
 
 ### Value and Range
 
@@ -20,7 +20,6 @@ When `disabled`, `readOnly`, `error`, or `readPretty` is omitted, the slider inh
 | `showInput` | `boolean` | `false` | Whether to display numeric input fields that commit values directly. |
 | `disabled` | `boolean` | - | Disables slider interaction. A disabled native `fieldset` removes the thumbs from the tab order and ends an active drag at its last proposed value; controls in the first `legend` follow the native exception. |
 | `readOnly` | `boolean` | - | Keeps the slider focusable while preventing value changes. |
-| `error` | `boolean` | - | Applies validation error styling and `aria-invalid` semantics. |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 
 ### Tooltip, Appearance and Accessibility

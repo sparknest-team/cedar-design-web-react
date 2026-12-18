@@ -21,8 +21,10 @@
       .c-field-decorator > .c-field-decorator__border:not(fieldset),
       &.c-color-picker > .c-color-picker__border,
       .c-color-picker > .c-color-picker__border,
-      &.c-button--variant-outline:is(.c-button--status-default, .c-button--status-secondary, .c-button--status-tertiary) > .c-button__border,
-      .c-button--variant-outline:is(.c-button--status-default, .c-button--status-secondary, .c-button--status-tertiary) > .c-button__border {
+      &.c-button--variant-outline:is(.c-button--status-default, .c-button--status-secondary, .c-button--status-tertiary)
+        > .c-button__border,
+      .c-button--variant-outline:is(.c-button--status-default, .c-button--status-secondary, .c-button--status-tertiary)
+        > .c-button__border {
         border-inline-start-color: transparent;
       }
     }
@@ -46,7 +48,6 @@
 
   // 多级状态优先级阶梯：disabled/default (0) < status/error (1) < hover (2) < focus/open (3)
   > *:is(
-      .c-field-decorator--error,
       .c-field-decorator--status-primary,
       .c-field-decorator--status-secondary,
       .c-field-decorator--status-tertiary,
@@ -54,7 +55,6 @@
       .c-field-decorator--status-success,
       .c-field-decorator--status-warning,
       .c-field-decorator--status-danger,
-      .c-color-picker--error,
       .c-color-picker--status-primary,
       .c-color-picker--status-secondary,
       .c-color-picker--status-tertiary,
@@ -63,7 +63,6 @@
       .c-color-picker--status-warning,
       .c-color-picker--status-danger,
       :has(
-        .c-field-decorator--error,
         .c-field-decorator--status-primary,
         .c-field-decorator--status-secondary,
         .c-field-decorator--status-tertiary,
