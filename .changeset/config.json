@@ -14,8 +14,7 @@
       "@cedar-design/preset-unocss-react",
       "@cedar-design/resolver-react",
       "@cedar-design/touch-emulator-react",
-      "@cedar-design/ui-react",
-      "@cedar-design/vite-plugins-react"
+      "@cedar-design/ui-react"
     ]
   ],
   "linked": [],
