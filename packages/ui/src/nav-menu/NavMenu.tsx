@@ -343,7 +343,7 @@ const NavMenuRoot=forwardRef<NavMenuExposed,NavMenuProps>(function NavMenuRoot({
     }
   }
   return <ItemContext.Provider value={{active,select:setActiveItem,activate:activateItem,register,disabled,size,popupContainer,popupClass}}><nav {...attrs} ref={root} dir={dir} style={{...style,"--c-nav-menu-icon-size":iconSize+"px",...(compact ? {width:collapsedWidth} : {})} as CSSProperties}
-    className={[base,base+"--"+mode,base+"--"+size,children!=null && base+"--custom-items",compact && base+"--collapsed",className].filter(Boolean).join(" ")}
+    className={[base,base+"--mode-"+mode,base+"--"+mode,base+"--size-"+size,base+"--"+size,children!=null && base+"--custom-items",compact && base+"--collapsed",className].filter(Boolean).join(" ")}
     onKeyDown={e=>{onKeyDown?.(e);if(e.defaultPrevented || disabled || (e.nativeEvent.isComposing || e.nativeEvent.keyCode===229) ||
       !(e.target as HTMLElement).matches("[data-nav-item]"))return;
       if(mode==="vertical" && e.key===backward && focusKey!=null){

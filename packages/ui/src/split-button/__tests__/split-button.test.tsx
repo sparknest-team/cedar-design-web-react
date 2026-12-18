@@ -139,9 +139,11 @@ it("keeps disabled outline/standard borders neutral and yields partial-disabled 
   };
   const buttonLess = path.resolve(import.meta.dirname, "../../button/style/index.less");
   const { css: buttonCss } = await less.render(await readFile(buttonLess, "utf8"), { filename: buttonLess });
-  expect(buttonCss).toContain(".c-button--variant-outline.c-button--status-default");
-  expect(buttonCss).not.toContain(".c-button--variant-outline.c-button--status-default:not(.c-button--disabled)");
-  expect(buttonCss).toMatch(/\.c-button--variant-standard\s*\{\s*border-color:\s*var\(--c-sys-color-border-default\)/);
+  expect(buttonCss).toMatch(/\.c-button--status-default\s*\{[^}]*--c-internal-button-outline-border:\s*var\(--c-button-outline-border-color\)/);
+  expect(buttonCss).toMatch(/\.c-button--status-default\s*\{[^}]*--c-internal-button-disabled-standard-border:\s*var\(--c-sys-color-border-default\)/);
+  expect(buttonCss).not.toContain(".c-button--status-default:not(.c-button--disabled)");
+  expect(buttonCss).toMatch(/\.c-button--variant-outline\s*\{[^}]*border-color:\s*var\(--c-internal-button-outline-border\)/);
+  expect(buttonCss).toMatch(/\.c-button--variant-standard\s*\{[^}]*border-color:\s*var\(--c-internal-button-standard-border\)/);
   expect(buttonCss).toContain(".c-button__border");
   expect(buttonCss).toContain(".c-button__border-state");
   expect(buttonCss).toContain("margin-left: calc(-1 * var(--c-internal-button-border-width));");

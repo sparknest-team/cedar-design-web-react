@@ -29,7 +29,7 @@ export default function ResizeBoxLayout() {
 }
 
 .resizable-layout-demo .c-layout-content {
-  background-color: rgb(var(--brand-6));
+  background-color: var(--brand-6);
 }`}</style>
       <CLayout>
         <CLayout.Header>页头</CLayout.Header>

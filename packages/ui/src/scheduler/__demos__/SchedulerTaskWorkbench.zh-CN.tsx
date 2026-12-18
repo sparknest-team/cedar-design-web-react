@@ -970,7 +970,7 @@ export default function TaskWorkbench() {
         .workbench-detail-task { padding: 8px 0; border-bottom: 1px solid var(--c-color-border); }
         .workbench-punch-list { max-height: 240px; overflow: auto; min-width: 220px; }
         .workbench-punch-list > div { padding: 8px; border-radius: 4px; }
-        .workbench-punch-list [data-nearest="true"] { background: var(--c-color-primary-light-1); outline: 1px solid rgb(var(--c-primary-6)); }
+        .workbench-punch-list [data-nearest="true"] { background: var(--c-color-primary-light-1); outline: 1px solid var(--c-primary-6); }
       `}</style>
       <div ref={host} className="workbench-shell" style={{ display: "flex", minWidth: 0 }}
         onPointerDownCapture={event => {
