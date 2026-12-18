@@ -1,5 +1,15 @@
 # @cedar-design/ui-react
 
+## 0.3.0
+
+### Minor Changes
+
+- [#6](https://github.com/sparknest-team/cedar-design-web-react/pull/6) [`dffc17d`](https://github.com/sparknest-team/cedar-design-web-react/commit/dffc17d746f73951d58d79747bc7ead6dca12eb0) Thanks [@sparknest-team](https://github.com/sparknest-team)! - **Breaking Change:** Remove legacy boolean `error` prop and `'error'` validation status across form and field components in favor of semantic `status="danger"`, establish 1:1 style syncing from `cedar-design-web` via `pnpm sync:styles`, and refactor overlay layer hook and component styles.
+
+### Patch Changes
+
+- [#7](https://github.com/sparknest-team/cedar-design-web-react/pull/7) [`54baf1a`](https://github.com/sparknest-team/cedar-design-web-react/commit/54baf1a7a939b623bcb45ca2b090e91762090de8) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Fix docs navigation drawer, search index items, and exclude unpublished supplemental links.
+
 ## 0.2.0
 
 ### Minor Changes
