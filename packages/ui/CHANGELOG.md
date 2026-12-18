@@ -1,5 +1,11 @@
 # @cedar-design/ui-react
 
+## 0.3.1
+
+### Patch Changes
+
+- [#9](https://github.com/sparknest-team/cedar-design-web-react/pull/9) [`1f4046b`](https://github.com/sparknest-team/cedar-design-web-react/commit/1f4046b910d24c9f6c87e032bc9a8c1f1ae16dd3) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Document npm installation in README and verify automated OIDC trusted publishing.
+
 ## 0.3.0
 
 ### Minor Changes
