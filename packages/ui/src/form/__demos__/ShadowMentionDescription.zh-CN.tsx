@@ -14,7 +14,7 @@ export default function ShadowMentionDescription() {
     <div ref={attachShadow} />
     {shadow && createPortal(
       <CForm layout="vertical">
-        <CForm.Item label="审核人" validateStatus="error" help="发送申请前请添加审核人。">
+        <CForm.Item label="审核人" validateStatus="danger" help="发送申请前请添加审核人。">
           <CMention type="textarea" options={["alice", "bob"]} editMode="click"
             open={open} onOpenChange={setOpen} popupContainer={shadow.ownerDocument.body}
             aria-label="审核人" aria-describedby={hint} />

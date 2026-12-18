@@ -6,12 +6,12 @@ import { Slider, sliderProps } from "../index";
 afterEach(cleanup);
 
 it("keeps inherited field states unset until the slider explicitly overrides them", () => {
-  for (const name of ["disabled", "readOnly", "error", "readPretty"] as const) {
+  for (const name of ["disabled", "readOnly", "readPretty"] as const) {
     expect(sliderProps[name]).toEqual({ type: Boolean, default: undefined });
   }
   const field = (override: boolean) => <Form disabled readOnly readPretty>
-    <Form.Item validateStatus="error">
-      <Slider defaultValue={14} {...(override ? { disabled:false, readOnly:false, error:false, readPretty:false } : {})} />
+    <Form.Item validateStatus="danger">
+      <Slider defaultValue={14} {...(override ? { disabled:false, readOnly:false, status:"default", readPretty:false } : {})} />
     </Form.Item>
   </Form>;
   const view = render(field(false));
@@ -123,10 +123,10 @@ it("commits numeric inputs through the track grid and blurs only owned fields", 
   expect(document.activeElement).toBe(outside);
 });
 
-it("keeps the range label on the group and updates both numeric fields when an error clears", () => {
-  const renderRange = (error: boolean, role?: "region") => <Form><Form.Item label="Budget" htmlFor="budget">
+it("keeps the range label on the group and updates both numeric fields when danger status clears", () => {
+  const renderRange = (invalid: boolean, role?: "region", ariaInvalid?: boolean) => <Form><Form.Item label="Budget" htmlFor="budget">
     <Slider id="budget" range showInput role={role} ariaLabel={["Minimum", "Maximum"]} defaultValue={[20,40]}
-      aria-description="Price in yuan" aria-describedby="budget-help" aria-invalid={false} error={error} />
+      aria-description="Price in yuan" aria-describedby="budget-help" aria-invalid={ariaInvalid} status={invalid ? "danger" : "default"} />
   </Form.Item></Form>;
   const view = render(renderRange(true));
   const group = view.getByRole("group", { name:"Budget" });
@@ -135,13 +135,13 @@ it("keeps the range label on the group and updates both numeric fields when an e
     expect(field.getAttribute("aria-invalid")).toBe("true");
     expect(field.getAttribute("aria-description")).toBe("Price in yuan");
     expect(field.getAttribute("aria-describedby")?.split(" ")).toContain("budget-help");
-    expect(field.closest(".c-field-decorator--error")).not.toBeNull();
+    expect(field.closest(".c-field-decorator--status-danger")).not.toBeNull();
   }
-  view.rerender(renderRange(false, "region"));
+  view.rerender(renderRange(false, "region", false));
   expect(view.getByRole("region").hasAttribute("aria-labelledby")).toBe(false);
   for (const field of controls) {
     expect(field.getAttribute("aria-invalid")).toBe("false");
-    expect(field.closest(".c-field-decorator--error")).toBeNull();
+    expect(field.closest(".c-field-decorator--status-danger")).toBeNull();
   }
 });
 

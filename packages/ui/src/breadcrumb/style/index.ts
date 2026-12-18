@@ -1,3 +1,3 @@
 import "../../style/index.less";
-import "../../trigger/style";
+import "../../menu/style";
 import "./index.less";

@@ -34,7 +34,7 @@ export default function ShadowEditorDescription() {
         <CForm layout="vertical">
           <CForm.Item
             label="预算范围"
-            validateStatus={error ? "error" : undefined}
+            validateStatus={error ? "danger" : undefined}
             help={error ? "最高预算超过审批额度。" : "请选择本季度的预算范围。"}
           >
             <CSlider
@@ -49,23 +49,23 @@ export default function ShadowEditorDescription() {
               popupContainer={shadow.ownerDocument.body}
             />
           </CForm.Item>
-          <CForm.Item label="配送备注" validateStatus="error" help="请在配送备注中填写取件联系人。">
+          <CForm.Item label="配送备注" validateStatus="danger" help="请在配送备注中填写取件联系人。">
             <CInput aria-label="配送备注" defaultValue="上午十点后到四号装卸口" editMode="click"
               open={editor === "note"} onOpenChange={next => changeOpen("note", next)} popupContainer={shadow.ownerDocument.body} />
           </CForm.Item>
-          <CForm.Item label="取件验证码" validateStatus="error" help="验证码已过期，请重新获取。">
+          <CForm.Item label="取件验证码" validateStatus="danger" help="验证码已过期，请重新获取。">
             <CVerificationCode aria-label="取件验证码" length={4} editMode="click"
               open={editor === "code"} onOpenChange={next => changeOpen("code", next)} popupContainer={shadow.ownerDocument.body} />
           </CForm.Item>
-          <CForm.Item label="凭证上传" validateStatus="error" help="请附上凭证后再提交。">
+          <CForm.Item label="凭证上传" validateStatus="danger" help="请附上凭证后再提交。">
             <CUpload aria-label="凭证上传" autoUpload={false} editMode="click"
               open={editor === "upload"} onOpenChange={next => changeOpen("upload", next)} popupContainer={shadow.ownerDocument.body} />
           </CForm.Item>
-          <CForm.Item label="配送评分" validateStatus="error" help="提交前请核对配送评分。">
+          <CForm.Item label="配送评分" validateStatus="danger" help="提交前请核对配送评分。">
             <CRate aria-label="配送评分" defaultValue={2} editMode="click"
               open={editor === "rating"} onOpenChange={next => changeOpen("rating", next)} popupContainer={shadow.ownerDocument.body} />
           </CForm.Item>
-          <CForm.Item label="配送通知" validateStatus="error" help="启用配送通知前请填写接收地址。">
+          <CForm.Item label="配送通知" validateStatus="danger" help="启用配送通知前请填写接收地址。">
             <CSwitch aria-label="配送通知" defaultValue={false} editMode="click"
               open={editor === "alerts"} onOpenChange={next => changeOpen("alerts", next)} popupContainer={shadow.ownerDocument.body} />
           </CForm.Item>

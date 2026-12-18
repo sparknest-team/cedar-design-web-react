@@ -60,7 +60,7 @@ const MapSelectControl=forwardRef<HTMLDivElement,MapSelectProps>(({disabled:expl
     aria-label={attrs["aria-label"] ?? t("common.placeholderSelect")} aria-haspopup="dialog" aria-expanded={draft!==null}
     aria-labelledby={attrs["aria-labelledby"] ?? settings.labelId}
     aria-describedby={mergeDescription(attrs["aria-describedby"],settings.descriptionId)}
-    aria-invalid={attrs["aria-invalid"] ?? (settings.invalid || undefined)}
+    aria-invalid={attrs["aria-invalid"] ?? (settings.status === "danger" ? true : undefined)}
     onFocus={event=>{attrs.onFocus?.(event);settings.notify?.("focus");}}
     onBlur={event=>{attrs.onBlur?.(event);settings.notify?.("blur");}}
     aria-disabled={disabled || resolving || undefined} tabIndex={disabled ? -1 : attrs.tabIndex ?? 0}

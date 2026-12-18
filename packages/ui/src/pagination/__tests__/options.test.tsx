@@ -72,7 +72,7 @@ it("filters invalid sizes, places the popup in the chosen container and selects 
     fireEvent.keyDown(trigger, { key: "Enter" });
     expect(change.mock.calls).toEqual([[50]]);
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
-    expect(trigger.textContent).toBe("20 条/页");
+    expect(trigger.closest(".c-pagination__options")?.textContent).toBe("20 条/页");
   } finally {
     host.remove();
   }
@@ -135,4 +135,21 @@ it("scrolls a long list to the highlighted row without moving focus from the tri
   fireEvent.keyDown(trigger, { key: "Home" });
   expect(list.scrollTop).toBe(0);
   expect(document.activeElement).toBe(trigger);
+});
+
+it("renders single-hyphen select dropdown classes in the page-size popup", () => {
+  render(<PageOptions pageSize={20} sizeOptions={[10, 20, 50]} onChange={() => {}} />);
+  fireEvent.click(screen.getByRole("combobox", { name: "条/页" }));
+  const list = screen.getByRole("listbox");
+  const dropdown = list.closest(".c-select-dropdown");
+  expect(dropdown).toBeTruthy();
+  expect(list.classList.contains("c-select-dropdown-list")).toBe(true);
+  expect(list.classList.contains("c-select-dropdown-list-wrapper")).toBe(true);
+  const options = screen.getAllByRole("option");
+  expect(options[1]?.classList.contains("c-select-option")).toBe(true);
+  expect(options[1]?.classList.contains("c-select-option-selected")).toBe(true);
+  expect(options[1]?.querySelector(".c-select-option-content")).toBeTruthy();
+  expect(options[1]?.querySelector(".c-select-option-check")).toBeTruthy();
+  expect(dropdown?.querySelector('[class*="c-select__"]')).toBeNull();
+  expect(dropdown?.className).not.toContain("c-select__");
 });

@@ -1,4 +1,8 @@
+import "../../style/index.less";
 import "../../transfer/style";
 import "../../drawer/style";
+import "../../dialog/style";
 import "../../checkbox/style";
+import "../../input/style";
+import "../../menu/style";
 import "./index.less";

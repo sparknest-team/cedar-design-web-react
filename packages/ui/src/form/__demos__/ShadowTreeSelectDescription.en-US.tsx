@@ -20,7 +20,7 @@ export default function ShadowTreeSelectDescription() {
     <div ref={attachShadow} />
     {shadow && createPortal(
       <CForm layout="vertical">
-        <CForm.Item label="Receiving depot" validateStatus="error" help="Select a depot that can receive this order.">
+        <CForm.Item label="Receiving depot" validateStatus="danger" help="Select a depot that can receive this order.">
           <CTreeSelect data={depots} multiple filterable needConfirm editMode="click"
             open={open} onOpenChange={setOpen} popupContainer={shadow.ownerDocument.body}
             aria-label="Receiving depot" aria-describedby={hint} />

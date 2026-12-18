@@ -42,7 +42,7 @@ export default function ShadowChoiceDescription() {
     <div ref={attachShadow} />
     {shadow && createPortal(
       <CForm key={kind} layout="vertical">
-        <CForm.Item label="Delivery alerts" validateStatus="error" help="Add a destination before enabling delivery alerts.">{fields[kind]}</CForm.Item>
+        <CForm.Item label="Delivery alerts" validateStatus="danger" help="Add a destination before enabling delivery alerts.">{fields[kind]}</CForm.Item>
       </CForm>, shadow,
     )}
   </section>;

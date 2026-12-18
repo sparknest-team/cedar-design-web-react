@@ -15,7 +15,6 @@
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | 装饰框外观变体。 |
 | `disabled` | `boolean` | `false` | 是否禁用文本域。输入法组字期间切换为禁用会丢弃未完成的组字文本，保留已接受的值。 |
 | `readOnly` | `boolean` | `false` | 是否只读。输入法组字期间切换为只读会丢弃未完成的组字文本，保留已接受的值。 |
-| `error` | `boolean` | `false` | 是否显示错误状态样式（未显式传入时继承表单字段校验状态）。 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `hint` | `boolean` | `false` | 是否启用浮动提示标签布局。 |
 | `loading` | `boolean` | `false` | 是否显示加载状态指示器。 |

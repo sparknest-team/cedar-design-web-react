@@ -5,12 +5,19 @@ import { FieldClearButton } from "../_components/FieldClearButton";
 import { cloneEditorValue, sameEditorSnapshot } from "../_components/clone-editor-value";
 import { eventOriginatesWithin } from "../_utils/event-origin";
 import { SelectedOptions } from "../_components/SelectedOptions";
+import { useSearchComposition } from "../_utils/use-search-composition";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { fieldsetDisablesControl, useFieldsetDisabled } from "../_utils/use-fieldset-disabled";
-import { forwardRef, useCallback, useId, useImperativeHandle, useMemo, useRef, useState, type AriaAttributes, type ButtonHTMLAttributes, type CSSProperties,
+import { useConfig } from "../config-provider/context";
+import { createNamespace } from "../_utils/constant";
+import { forwardRef, useCallback, useContext, useId, useImperativeHandle, useMemo, useRef, useState, type AriaAttributes, type ButtonHTMLAttributes, type CSSProperties,
   type KeyboardEvent, type MouseEvent, type ReactNode, type Ref } from "react";
 import { Tag } from "../tag";
-import { Input, type InputProps } from "../input";
+import { FieldDecorator } from "../field-decorator";
+import type { InputProps } from "../input";
+import { InputFeedback } from "../input/InputFeedback";
+import { FormFieldContext } from "../form/context";
+import { useDecoratedInputGroup } from "../input/context";
 import { Trigger, type TriggerProps } from "../trigger";
 import { useI18n } from "../locale";
 import { SelectMenu, type SelectMenuProps } from "./SelectMenu";
@@ -22,13 +29,12 @@ import { chooseOption, clearSelection, removeSelection, retainedSelectionOnClear
 import { useSelectNavigation } from "./useSelectNavigation";
 import { useSelectInputKeyDown } from "./use-select-input-key-down";
 import { useSelectSource, type SelectOptionsLoader } from "./useSelectSource";
-import { InputInteractionContext } from "../input/context";
 
 type OwnedTriggerKey = "open" | "defaultOpen" | "disabled" | "onOpenChange";
 export type SelectTriggerOptions = Omit<TriggerProps,OwnedTriggerKey> & Partial<Record<OwnedTriggerKey,never>>;
 export interface SelectInstance { focus(): void; blur(): void; refresh(): Promise<void> }
 export interface DirectSelectProps extends AriaAttributes, ExtraOptionProps, SelectMenuProps,
-  Pick<InputProps, "loadingIcon" | "size"|"variant"|"status"|"hint"|"error"|"loadingMode"|
+  Pick<InputProps, "loadingIcon" | "size"|"variant"|"status"|"hint"|"loadingMode"|
     "prefix"|"suffix"|"onFocus"|"onBlur"> {
   openTriggerTarget?:"field"|"icon";
   renderArrowIcon?:(scope:{focus:boolean;menuOpen:boolean})=>ReactNode;
@@ -113,7 +119,6 @@ export const SelectControl = forwardRef<SelectInstance, SelectControlProps>(func
   const { multiple = false, readOnly, filterable = multiple } = props;
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const input = useRef<HTMLInputElement>(null);
-  const searchComposing = useRef(false);
   const triggerButton = useRef<HTMLButtonElement>(null);
   const bindTrigger = useCallback((node: HTMLButtonElement | null) => {
     triggerButton.current = node;
@@ -140,7 +145,6 @@ export const SelectControl = forwardRef<SelectInstance, SelectControlProps>(func
   const opening = useRef<object | undefined>(undefined);
   useLayoutEffect(() => {
     opening.current = open && props.editorOpen !== false ? {} : undefined;
-    if (!opening.current) searchComposing.current = false;
     return () => { opening.current = undefined; };
   }, [open, props.editorOpen]);
   const closeRequest = useRef<symbol | null>(null);
@@ -246,27 +250,55 @@ export const SelectControl = forwardRef<SelectInstance, SelectControlProps>(func
     if (props.editorOpen === false || closeRequest.current || isFieldsetDisabled()) return;
     nav.keyDown(event);
   }
+  const customSingle = !multiple && props.renderLabel && keys.length ? options.byKey.get(keys[0]!) : undefined;
+  const hasCustomSelection = !!props.renderSelected && keys.some(key => options.byKey.has(key));
+  const hideSingleSelection = !multiple && searchable && !!query;
+  const showSelectionBox = !inline && (hasCustomSelection || !!customSingle || tags.length > 0);
+  const inputDisplayValue = multiple || hasCustomSelection || customSingle
+    ? query
+    : searchable && (open || ((iconOnly || retainInputValue) && query))
+      ? query
+      : text;
+  const searchInput = useSearchComposition(
+    inputDisplayValue,
+    !!(blocked || !searchable),
+    nextQuery => {
+      if (blocked || isFieldsetDisabled() || !searchable || nextQuery === query) return;
+      if (!open) {
+        if (iconOnly) searchOnOpen.current = true;
+        else {
+          firstQuery.current = nextQuery;
+          changeOpen(true);
+        }
+      }
+      updateQuery(nextQuery);
+      if (open) source.schedule(nextQuery);
+    },
+    open && props.editorOpen !== false,
+  );
   const onInputKeyDown = useSelectInputKeyDown(open && props.editorOpen !== false, nav.readActiveKey, props.onKeyDown, event => {
     if (!event.defaultPrevented && multiple && !query && event.key === "Backspace" && !event.nativeEvent.isComposing && event.keyCode !== 229) {
       const last = tags.slice().reverse().find(canRemove);
       if (last) { event.preventDefault(); committedRemove.current?.(last.key,event.nativeEvent); }
     }
     if (!((inline || props.escapeToEditor) && event.key==="Escape")) handleMenuKey(event);
-  });
+  }, searchInput.composing);
   const popupRole = props["aria-haspopup"] ?? "listbox";
   const ownsListbox = popupRole === "listbox" && (props["aria-controls"] === undefined || props["aria-controls"] === listId);
   const explicitActive = props["aria-activedescendant"];
   const activeDescendant = explicitActive === undefined
     ? (ownsListbox && open && !busy ? nav.activeId : undefined)
     : explicitActive;
-  const customSingle = !multiple && props.renderLabel && keys.length ? options.byKey.get(keys[0]!) : undefined;
-  const hasCustomSelection = !!props.renderSelected && keys.some(key => options.byKey.has(key));
-  const hideSingleSelection = !multiple && searchable && !!query;
   function label(option:OptionInfo) {
     return props.renderLabel?.(option.raw) ?? props.formatLabel?.(option.raw) ?? option.label;
   }
-  const aria = Object.fromEntries(Object.entries(props).filter(([name]) => name.startsWith("aria-")));
+  const aria = Object.fromEntries(Object.entries(props).filter(([name]) => name.startsWith("aria-"))) as AriaAttributes;
   const controls = props["aria-controls"] ?? (ownsListbox && open && !busy ? listId : undefined);
+  const { prefixCls } = useConfig();
+  const { n: sf } = createNamespace("selection-field", prefixCls);
+  const { n: sel } = createNamespace("select", prefixCls);
+  const { feedbackStatus } = useContext(FormFieldContext);
+  const decorated = useDecoratedInputGroup(props);
   const triggerIcon = searchable && open
     ? props.renderSearchIcon?.() ?? <IconSearch aria-hidden="true" />
     : props.renderArrowIcon?.({focus:focused,menuOpen:open}) ?? <IconDown aria-hidden="true" />;
@@ -277,19 +309,20 @@ export const SelectControl = forwardRef<SelectInstance, SelectControlProps>(func
       label={i18nMessage.fieldPresentation?.clearSearch ?? t("common.clear") + " " + t("fieldPresentation.search")}
       onClear={() => {
         const session = opening.current;
-        if (!session || closeRequest.current || searchComposing.current || isFieldsetDisabled()) return;
+        if (!session || closeRequest.current || searchInput.composing.current || isFieldsetDisabled()) return;
         updateQuery("");
         if (opening.current !== session || isFieldsetDisabled()) return;
         source.schedule("");
         input.current?.focus();
       }} />}
     {!inline && (!busy || props.loadingMode==="line") && <button type="button" data-field-open-trigger=""
-      className={open && !searchable ? "c-select-open-trigger c-select-open-trigger--open" : "c-select-open-trigger"} disabled={disabled || readOnly}
+      className={open && !searchable ? sf("icon") + " " + sf("icon--open") : sf("icon")} disabled={disabled || readOnly}
       aria-label={props.placeholder || t("common.placeholderSelect")} aria-expanded={open} aria-haspopup={popupRole}
       aria-controls={controls} onMouseDown={event=>event.preventDefault()} onClick={()=>input.current?.focus()}>
       {triggerIcon}
     </button>}
     {props.suffix}
+    <InputFeedback status={feedbackStatus} />
   </>;
   const committedClear = useRef<((previous: SelectValue, next: SelectValue, event: Event) => void) | null>(null);
   useLayoutEffect(() => {
@@ -311,7 +344,14 @@ export const SelectControl = forwardRef<SelectInstance, SelectControlProps>(func
     const next = clearSelection(value, options, multiple, props.emptyValue, props.emptyValues);
     committedClear.current?.(previous, next, event.nativeEvent);
   }
-  const menu = <div ref={props.menuRef} className="c-select-dropdown" onPointerDownCapture={event=>{
+  const dropdownPrefix = `${sel()}-dropdown`;
+  const hasHeader = props.header != null && (entries.length > 0 || !!props.showHeaderOnEmpty);
+  const hasFooter = props.footer != null && (entries.length > 0 || !!props.showFooterOnEmpty);
+  const menu = <div ref={props.menuRef} className={[
+      dropdownPrefix,
+      hasHeader && `${dropdownPrefix}-has-header`,
+      hasFooter && `${dropdownPrefix}-has-footer`,
+    ].filter(Boolean).join(" ")} onPointerDownCapture={event=>{
       if (eventOriginatesWithin(event) && (event.target as Element).closest("[data-scrollbar-track]")) nav.cancelInitialScroll();
     }} onMouseDown={event => { if (eventOriginatesWithin(event)) event.preventDefault(); }}>
       <SelectMenu active={open && props.editorOpen !== false} scrollActive={nav.scrollActive} presentation={props} busy={busy} viewportRef={setViewport} onInteract={nav.cancelInitialScroll}
@@ -320,27 +360,36 @@ export const SelectControl = forwardRef<SelectInstance, SelectControlProps>(func
         id={listId} entries={entries} selected={new Set(keys)} multiple={multiple} activeKey={nav.activeKey}
         onActive={nav.setActive} onChoose={choose} renderOption={props.renderOption}/>
     </div>;
-  const fieldPrefix = !inline && (hasCustomSelection || customSingle || tags.length > 0) ? <>
-    {props.prefix}
-    <span className="c-select-values" data-nowrap={props.tagNowrap || undefined}>{hasCustomSelection
-      ? !hideSingleSelection && <span>{props.renderSelected?.()}</span>
-      : <>
-        {props.showTags !== false && visibleTags.map((option,index) => <Tag {...option.tagProps} key={option.key + "/" + index} show
-          size={option.tagProps?.size ?? "sm"} nowrap={props.tagNowrap || option.tagProps?.nowrap}
-          closable={canRemove(option)} closeButtonAriaLabel={option.tagProps?.closeButtonAriaLabel ?? t("common.close") + " " + option.label}
-          onClose={event => {
-            option.tagProps?.onClose?.(event);
-            if (!event.defaultPrevented && committedRemove.current?.(option.key, event.nativeEvent)) input.current?.focus();
-          }}>
-          {label(option)}</Tag>)}
-        {props.showTags !== false && visibleTags.length < tags.length && <span className="c-select-tag-overflow">+{tags.length - visibleTags.length}</span>}
-        {multiple && props.showTags === false && tags.map((option,index) => <span key={option.key + "/" + index}>
-          {label(option)}{index < tags.length-1 ? props.separator ?? "," : ""}</span>)}
-        {customSingle && !hideSingleSelection && <span>{label(customSingle)}</span>}
-      </>}</span>
-  </> : props.prefix;
+  const hasVisibleValue = showSelectionBox || Boolean(inputDisplayValue);
+  const selectionNode = showSelectionBox ? (
+    <span className={sf("selection")}>
+      {hasCustomSelection ? !hideSingleSelection && (
+        <span className={sf("label")}>{props.renderSelected?.()}</span>
+      ) : multiple && props.showTags !== false ? (
+        <>
+          {visibleTags.map((option,index) => <Tag {...option.tagProps} key={option.key + "/" + index} show
+            className={[sf("tag"), option.tagProps?.className].filter(Boolean).join(" ")}
+            size={option.tagProps?.size ?? "sm"} nowrap={props.tagNowrap || option.tagProps?.nowrap}
+            closable={canRemove(option)} closeButtonAriaLabel={option.tagProps?.closeButtonAriaLabel ?? t("common.close") + " " + option.label}
+            onMouseDown={event => { event.preventDefault(); event.stopPropagation(); }}
+            onClick={event => event.stopPropagation()}
+            onClose={event => {
+              option.tagProps?.onClose?.(event);
+              if (!event.defaultPrevented && committedRemove.current?.(option.key, event.nativeEvent)) input.current?.focus();
+            }}>
+            {label(option)}</Tag>)}
+          {visibleTags.length < tags.length && <Tag show size="sm" className={sf("summary")}>+{tags.length - visibleTags.length}</Tag>}
+        </>
+      ) : multiple ? (
+        tags.map((option,index) => <span key={option.key + "/" + index} className={sf("label")}>
+          {label(option)}{index < tags.length-1 ? props.separator ?? "," : ""}</span>)
+      ) : customSingle && !hideSingleSelection ? (
+        <span className={sf("label")}>{label(customSingle)}</span>
+      ) : null}
+    </span>
+  ) : null;
   const reference =
-    <div ref={setAnchor} className={["c-select",props.className].filter(Boolean).join(" ")} style={{...{"--c-select-input-align":props.textAlign},textAlign:props.textAlign,...props.style}}
+    <div ref={setAnchor} className={[sel(),props.className].filter(Boolean).join(" ")} style={{...{"--c-select-input-align":props.textAlign},textAlign:props.textAlign,...props.style}}
       onClick={event=>{
         const target=event.target as HTMLElement;
         if (target.closest("[data-field-open-trigger]")) return;
@@ -349,32 +398,70 @@ export const SelectControl = forwardRef<SelectInstance, SelectControlProps>(func
             (target===input.current && input.current.selectionStart!==input.current.selectionEnd) ||
             (selection && !selection.isCollapsed && selection.containsNode(target,true))) event.stopPropagation();
       }}>
-      <InputInteractionContext.Provider value={{compositionScope:{input,open}}}>
-        <Input {...aria} name={props.name} ref={input} id={props.id} role="combobox" aria-expanded={!!open}
-          aria-haspopup={popupRole} aria-autocomplete={props["aria-autocomplete"] ?? (searchable ? "list" : "none")}
-          aria-busy={busy || props["aria-busy"]} aria-controls={controls}
-          aria-activedescendant={activeDescendant}
-          disabled={disabled} readOnly={readOnly || !searchable} editMode="direct" readPretty={false}
-          size={props.size} variant={props.variant} status={props.status} hint={props.hint} error={props.error}
-          loading={busy} loadingIcon={props.loadingIcon} loadingMode={props.loadingMode} prefix={fieldPrefix} suffix={suffix}
-          onCompositionStart={() => { searchComposing.current = true; }}
-          onCompositionEnd={() => { searchComposing.current = false; }}
-           onFocus={event=>{setFocused(true);props.onFocus?.(event);}} onBlur={event=>{setFocused(false);props.onBlur?.(event);}}
-          placeholder={(multiple && tags.length) || hasCustomSelection || customSingle ? "" : open && searchable ? text || props.placeholder : props.placeholder}
-          value={multiple || hasCustomSelection || customSingle ? query : searchable && (open || ((iconOnly || retainInputValue) && query)) ? query : text} onChange={next => {
-            const nextQuery = next ?? "";
-            if (blocked || isFieldsetDisabled() || !searchable || nextQuery === query) return;
-            if (!open) {
-              if (iconOnly) searchOnOpen.current = true;
-              else {
-                firstQuery.current = nextQuery;
-                changeOpen(true);
-              }
-            }
-            updateQuery(nextQuery);
-            if (open) source.schedule(nextQuery);
-          }} onKeyDown={onInputKeyDown}/>
-      </InputInteractionContext.Provider>
+      <FieldDecorator
+        className={[
+          sf(),
+          multiple && sf("--multiple"),
+          props.tagNowrap && sf("--nowrap"),
+          iconOnly && sf("--icon-trigger"),
+        ].filter(Boolean).join(" ")}
+        size={decorated.size}
+        variant={decorated.variant}
+        status={decorated.status}
+        hint={decorated.hint}
+        decorativeHint
+        disabled={disabled}
+        readOnly={readOnly}
+        focused={focused}
+        composing={searchInput.composing.current}
+        loading={busy}
+        loadingIcon={props.loadingIcon}
+        loadingMode={props.loadingMode}
+        placeholder={props.placeholder}
+        value={hasSelection || query ? (inputDisplayValue || " ") : ""}
+        prefix={props.prefix}
+        suffix={suffix}
+      >
+        <span
+          className={sf("content")}
+          style={{
+            "--c-internal-selection-text-align": props.textAlign,
+            "--c-internal-selection-justify": props.textAlign
+              ? { left: "left", center: "center", right: "right" }[props.textAlign]
+              : undefined,
+          } as CSSProperties}
+        >
+          {selectionNode}
+          <input
+            {...aria}
+            name={props.name}
+            ref={input}
+            id={props.id}
+            type="text"
+            role="combobox"
+            autoComplete="off"
+            aria-expanded={!!open}
+            aria-haspopup={popupRole}
+            aria-autocomplete={props["aria-autocomplete"] ?? (searchable ? "list" : "none")}
+            aria-busy={busy || props["aria-busy"]}
+            aria-controls={controls}
+            aria-activedescendant={activeDescendant}
+            aria-invalid={aria["aria-invalid"] ?? (decorated.status === "danger" ? true : undefined)}
+            className={[
+              sf("input"),
+              hasVisibleValue && sf("input--with-value"),
+              Boolean(props.placeholder) && (decorated.hint || hasVisibleValue) && sf("input--hide-placeholder"),
+            ].filter(Boolean).join(" ")}
+            disabled={disabled}
+            readOnly={readOnly || !searchable}
+            onFocus={event=>{setFocused(true);props.onFocus?.(event);}}
+            onBlur={event=>{setFocused(false);props.onBlur?.(event);}}
+            placeholder={decorated.hint || (multiple && tags.length) || hasCustomSelection || customSingle ? "" : open && searchable ? text || props.placeholder : props.placeholder}
+            {...searchInput.inputProps}
+            onKeyDown={onInputKeyDown}
+          />
+        </span>
+      </FieldDecorator>
     </div>;
   if (inline) {
     const items = keys.map((key, index) => {
@@ -383,7 +470,7 @@ export const SelectControl = forwardRef<SelectInstance, SelectControlProps>(func
       return { key, option, disabled: option?.disabled,
         label: option?.label ?? String(typeof entry === "object" ? entry[options.valueField] : entry) };
     });
-    return <div className="c-selection-editor c-selection-editor--select">
+    return <div className="c-selection-editor c-selection-editor--select c-selection-editor--desktop">
       <SelectedOptions items={items} limit={props.limit} disabled={blocked || busy}
         renderLabel={({ option }) => option && label(option)}
         onRemove={({ key, option }, event) => {
@@ -406,6 +493,7 @@ export const SelectControl = forwardRef<SelectInstance, SelectControlProps>(func
         disabled: !!(disabled || readOnly), "aria-expanded": open, "aria-haspopup": popupRole,
         "aria-controls": controls, "aria-busy": busy || props["aria-busy"],
         "aria-activedescendant": activeDescendant,
+        "aria-invalid": aria["aria-invalid"] ?? (decorated.status === "danger" ? true : undefined),
         onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
           if (!(props.escapeToEditor && event.key === "Escape")) handleMenuKey(event);
         },

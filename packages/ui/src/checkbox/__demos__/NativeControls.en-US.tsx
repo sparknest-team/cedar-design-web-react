@@ -13,7 +13,7 @@ export default function NativeControls() {
     <CCheckbox indeterminate aria-label="Partially selected" />
     <CCheckbox defaultChecked readOnly>Readonly checked</CCheckbox>
     <CCheckbox disabled>Disabled</CCheckbox>
-    <CCheckbox error>Error state</CCheckbox>
+    <CCheckbox status="danger">Error state</CCheckbox>
     <CCheckbox.Group name="permissions" aria-label="Permissions" max={2} value={choices} onValueChange={setChoices}
       options={[
         { label: "Read", value: "read" },

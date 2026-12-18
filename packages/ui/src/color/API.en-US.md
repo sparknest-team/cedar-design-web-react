@@ -12,7 +12,6 @@ Import `Color`, `ColorProps`, and `ColorInstance` from `@cedar-design/ui-react/c
 | `disabledAlpha` | `boolean` | `false` | Disables editing the opacity (alpha) channel. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Built-in color trigger size. |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | Trigger surface variant; inherits `InputGroup` when omitted and falls back to `'outline'`. |
-| `error` | `boolean` | - | Explicit error state; inherits form validation state when omitted. |
 | `showText` | `boolean` | `false` | Displays the formatted color string inside the trigger. |
 | `showPreset` | `boolean` | `false` | Shows preset color swatches in the picker panel. |
 | `presetColors` | `readonly string[]` | - | Custom preset swatch colors. |

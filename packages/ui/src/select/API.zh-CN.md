@@ -65,7 +65,6 @@
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | 字段边框与底色外观变体。 |
 | `placeholder` | `string` | - | 未选择时的占位提示文本。 |
 | `hint` | `boolean` | `false` | 是否启用浮动占位提示样式。 |
-| `error` | `boolean` | - | 是否显示错误校验状态（省略时继承表单字段校验状态）。 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `textAlign` | `'left' \| 'center' \| 'right'` | - | 字段内文本对齐方式。 |
 | `loading` | `boolean` | `false` | 是否显示加载状态。 |

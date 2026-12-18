@@ -55,7 +55,6 @@
 | `variant` | `'filled' \| 'outline' \| 'standard'` | - | 字段外观变体。 |
 | `hint` | `boolean` | - | 是否启用浮动提示外观。 |
 | `textAlign` | `'left' \| 'center' \| 'right'` | - | 字段文本水平对齐方式。 |
-| `error` | `boolean` | - | 是否显示错误状态外观。 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `placeholder` | `string` | - | 未选择时的占位提示文本。 |
 | `clearable` | `boolean` | `false` | 是否允许点击清空已选值。 |

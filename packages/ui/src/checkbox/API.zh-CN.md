@@ -17,7 +17,6 @@
 | `indeterminate` | `boolean` | `false` | 半选（混合）状态；原生输入元素负责已选和半选状态同步，取消原生点击事件后，控件会在事件结束后恢复为已提交的受控勾选与半选状态。 |
 | `disabled` | `boolean` | - | 是否禁用；未设置时继承分组或表单状态。 |
 | `readOnly` | `boolean` | - | 是否只读；只读输入框仍可获得键盘焦点。 |
-| `error` | `boolean` | - | 是否展示错误状态外观。 |
 | `uninjectGroupContext` | `boolean` | `false` | 挂载时设为 `true` 可使该子复选框脱离外层 `CheckboxGroup` 上下文独立管理。 |
 | `iconSize` | `number \| string` | - | 复选图标尺寸。 |
 | `checkedColor` | `string` | - | 选中或半选状态下的自定义图标颜色。 |
@@ -88,7 +87,6 @@
 | `fieldNames` | `ChoiceFieldNames` | - | 映射选项对象中的 `value`、`label`、`disabled`、`readonly` 和 `indeterminate` 字段名。 |
 | `disabled` | `boolean` | - | 整组禁用状态；未设置时继承表单状态。 |
 | `readOnly` | `boolean` | - | 整组只读状态；未设置时继承表单状态。 |
-| `error` | `boolean` | - | 整组错误外观状态。 |
 | `name` | `string` | - | 为未单独指定 `name` 的组内子复选框提供共享的原生 `name`。 |
 | `aria-label` | `string` | - | 复选框组根容器的可访问名称。 |
 | `ariaLabel` | `string` | - | 可访问名称的驼峰属性别名。 |

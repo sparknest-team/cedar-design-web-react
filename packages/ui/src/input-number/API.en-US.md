@@ -37,7 +37,6 @@ Import `InputNumber`, `InputNumberProps`, `InputNumberInstance`, and `InputNumbe
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | - | Field size. |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | - | Field visual variant. |
 | `hint` | `boolean` | - | Enables floating hint presentation. |
-| `error` | `boolean` | - | Displays error styling on the field. |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `loading` | `boolean` | `false` | Displays loading feedback. |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | Loading indicator style. |

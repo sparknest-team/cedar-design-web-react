@@ -1,6 +1,6 @@
 .c-radio-group--segment {
   --c-internal-radio-segment-current-radius: var(--c-internal-radio-segment-radius);
-  --c-internal-radio-segment-item-radius: ~"min(var(--c-internal-radio-segment-current-radius), max(2px, calc(var(--c-internal-radio-segment-current-radius) - var(--c-internal-radio-segment-gap))))";
+  --c-internal-radio-segment-item-radius: ~'min(var(--c-internal-radio-segment-current-radius), max(2px, calc(var(--c-internal-radio-segment-current-radius) - var(--c-internal-radio-segment-gap))))';
   --c-internal-radio-segment-item-height: calc(
     var(--c-internal-radio-segment-height) - var(--c-internal-radio-segment-gap) * 2
   );
@@ -32,8 +32,8 @@
   .c-radio-group--size-@{size},
   .c-radio--segment.c-radio--size-@{size},
   .c-radio--variant-outline.c-radio--size-@{size} {
-    --c-internal-radio-segment-height: var(~"--c-sys-control-height-@{size}");
-    --c-internal-radio-segment-font-size: var(~"--c-sys-font-size-@{size}");
+    --c-internal-radio-segment-height: var(~'--c-sys-control-height-@{size}');
+    --c-internal-radio-segment-font-size: var(~'--c-sys-font-size-@{size}');
     --c-internal-radio-segment-padding: @padding;
     --c-internal-radio-segment-gap: @gap;
   }
@@ -97,9 +97,9 @@
     background: var(--c-internal-radio-segment-bg);
   }
   .status(@status) {
-    &.c-radio--status-@{status}.c-radio--checked:not(.c-radio--error):not(.c-radio--disabled) {
-      color: var(~"--c-radio-status-@{status}-text-color");
-      background: var(--c-internal-radio-instance-checked, var(~"--c-radio-status-@{status}-bg-color"));
+    &.c-radio--status-@{status}.c-radio--checked:not(.c-radio--disabled) {
+      color: var(~'--c-radio-status-@{status}-text-color');
+      background: var(--c-internal-radio-instance-checked, var(~'--c-radio-status-@{status}-bg-color'));
     }
   }
   .status(default);
@@ -110,8 +110,8 @@
   .status(success);
   .status(warning);
   .status(danger);
-  &.c-radio--error:not(.c-radio--disabled) {
-    box-shadow: inset 0 0 0 var(--c-internal-radio-focus-width) var(--c-radio-control-color-error);
+  &.c-radio--status-danger:not(.c-radio--disabled) {
+    box-shadow: inset 0 0 0 var(--c-internal-radio-focus-width) var(--c-radio-status-danger-color);
   }
   &.c-radio--disabled {
     color: var(--c-radio-label-text-color-disabled);
@@ -247,15 +247,15 @@
   }
 
   .outline-status(@status) {
-    &.c-radio--status-@{status}.c-radio--checked:not(.c-radio--error):not(.c-radio--disabled) {
+    &.c-radio--status-@{status}.c-radio--checked:not(.c-radio--disabled) {
       background: color-mix(
         in srgb,
-        var(--c-internal-radio-instance-checked, var(~"--c-radio-status-@{status}-bg-color")) 14%,
+        var(--c-internal-radio-instance-checked, var(~'--c-radio-status-@{status}-bg-color')) 14%,
         transparent
       );
       > .c-radio__border-state {
         opacity: 1;
-        border-color: var(--c-internal-radio-instance-checked, var(~"--c-radio-status-@{status}-color"));
+        border-color: var(--c-internal-radio-instance-checked, var(~'--c-radio-status-@{status}-color'));
       }
     }
   }
@@ -268,11 +268,11 @@
   .outline-status(warning);
   .outline-status(danger);
 
-  &.c-radio--error:not(.c-radio--disabled) {
+  &.c-radio--status-danger:not(.c-radio--disabled) {
     z-index: 3;
     > .c-radio__border-state {
       opacity: 1;
-      border-color: var(--c-radio-control-color-error);
+      border-color: var(--c-radio-status-danger-color);
     }
   }
 

@@ -1300,14 +1300,15 @@ it("positions the editor from its anchor direction and updates it when either el
   try {
     fireEvent.click(trigger);
     const dialog = screen.getByRole("dialog");
+    const overlay = dialog.parentElement!;
     expect(observers.get(anchor)).toBe(observers.get(dialog));
     expect(dialog.closest("[dir]")?.getAttribute("dir")).toBe("rtl");
-    expect([dialog.style.left, dialog.style.top, dialog.style.width]).toEqual(["170px", "90px", "340px"]);
+    expect([overlay.style.left, overlay.style.top, overlay.style.width]).toEqual(["170px", "90px", "340px"]);
     box = new DOMRect(12, 29, 40, 32);
     observers.get(anchor)!();
-    expect([dialog.style.left, dialog.style.top, dialog.style.width]).toEqual(["8px", "29px", "320px"]);
+    expect([overlay.style.left, overlay.style.top, overlay.style.width]).toEqual(["8px", "29px", "320px"]);
     view.container.firstElementChild!.setAttribute("dir", "ltr");
-    await vi.waitFor(() => expect(dialog.style.left).toBe("12px"));
+    await vi.waitFor(() => expect(overlay.style.left).toBe("12px"));
     fireEvent.keyDown(screen.getByRole("textbox"), { key: "Escape" });
     expect(observers.has(dialog)).toBe(false);
   } finally {

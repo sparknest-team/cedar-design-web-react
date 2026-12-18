@@ -16,7 +16,6 @@
 | `status` | `SemanticStatus` | `undefined` | 选中态语义色彩状态；未设置时继承分组 |
 | `disabled` | `boolean` | `undefined` | 是否禁用；禁用控件不可操作 |
 | `readOnly` | `boolean` | `undefined` | 是否只读；只读控件仍可聚焦并保持原选择 |
-| `error` | `boolean` | `undefined` | 是否呈现错误状态 |
 | `name` | `string` | `-` | 原生单选输入的 `name`；子项未指定时继承分组名称 |
 | `form` | `string` | `-` | 原生 `form` 属性，作用于内部单选输入 |
 | `required` | `boolean` | `-` | 原生 `required` 属性，作用于内部单选输入 |
@@ -83,7 +82,6 @@
 | `name` | `string` | `-` | 分组名称；提供时组内未单独覆盖 `name` 的原生输入共用该名称 |
 | `disabled` | `boolean` | `undefined` | 是否整组禁用 |
 | `readOnly` | `boolean` | `undefined` | 是否整组只读 |
-| `error` | `boolean` | `undefined` | 是否整组呈现错误状态 |
 | `ariaLabel` | `string` | `-` | 单选组（`role="radiogroup"`）的可访问名称（也支持原生 `aria-label`） |
 | `editMode` | `'direct' \| 'click' \| 'dblclick'` | `'direct'` | 编辑模式；使用 `'click'` 或 `'dblclick'` 启用延迟编辑。弹层打开后连续操作会逐次更新草稿；取消弹层后已排队的点击和按键会被丢弃 |
 | `open` | `boolean` | `undefined` | 延迟编辑弹层的受控打开状态 |

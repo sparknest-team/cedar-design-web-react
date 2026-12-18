@@ -1,4 +1,6 @@
 "use client";
+import { IconDown } from "@cedar-design/icons-react/icon-down";
+import { IconSearch } from "@cedar-design/icons-react/icon-search";
 import { anchorDirection } from "../trigger/anchor-direction";
 import { useConfig } from "../config-provider/context";
 import { useSelectInputKeyDown } from "../select/use-select-input-key-down";
@@ -13,7 +15,8 @@ import {FieldClearButton} from "../_components/FieldClearButton";
 import {usePopupOwnership} from "../cascader/search-ownership";
 import {FieldDecorator, type FieldDecoratorProps} from "../field-decorator";
 import {InputGroupContext} from "../input/context";
-import {useFormErrorDescription} from "../form/context";
+import {InputFeedback} from "../input/InputFeedback";
+import {FormFieldContext, useFormErrorDescription} from "../form/context";
 import {Tag} from "../tag";
 import {Trigger, type TriggerProps} from "../trigger";
 import {useI18n} from "../locale";
@@ -77,7 +80,6 @@ export interface DirectTreeSelectProps extends Omit<ComponentProps<typeof TreeSe
   size?: FieldDecoratorProps["size"];
   variant?: FieldDecoratorProps["variant"];
   status?: FieldDecoratorProps["status"];
-  error?: boolean;
   loadingMode?: FieldDecoratorProps["loadingMode"];
   maxTagCount?: number;
   openTriggerTarget?: "field" | "icon";
@@ -97,7 +99,10 @@ export interface DirectTreeSelectProps extends Omit<ComponentProps<typeof TreeSe
 export function DirectTreeSelect(props: DirectTreeSelectProps) {
   const {t, i18nMessage} = useI18n();
   const group = useContext(InputGroupContext);
+  const {status: formStatus, feedbackStatus} = useContext(FormFieldContext);
   const {describe} = useFormErrorDescription();
+  const resolvedStatus = props.inlineEditor ? undefined : (props.status ?? group?.status ?? formStatus);
+  const resolvedInvalid = props["aria-invalid"] ?? (resolvedStatus === "danger" ? true : undefined);
   const treeId = useId();
   const [focused, setFocused] = useState(false);
   const keyboard = useRef<TreeKeyboardDelegate>(null);
@@ -379,8 +384,14 @@ export function DirectTreeSelect(props: DirectTreeSelectProps) {
     <div className="c-tree-select" onClick={event => {
       if (iconOnly && !(event.target as Element).closest("[data-field-open-trigger]")) event.stopPropagation();
     }}>
-      <FieldDecorator value={text || query} focused={focused || open} disabled={disabled} readOnly={props.readOnly} loading={props.loading}
-        loadingMode={props.loadingMode} size={props.size ?? group?.size} status={props.inlineEditor ? undefined : (props.status ?? group?.status)} error={props.error} variant={props.variant ?? group?.variant ?? "outline"}
+      <FieldDecorator decorativeHint
+        className={[
+          "c-selection-field",
+          multi && "c-selection-field--multiple",
+          iconOnly && "c-selection-field--icon-trigger",
+        ].filter(Boolean).join(" ")}
+        value={text || query} focused={focused || open} disabled={disabled} readOnly={props.readOnly} loading={props.loading}
+        loadingMode={props.loadingMode} size={props.size ?? group?.size} status={resolvedStatus} variant={props.variant ?? group?.variant ?? "outline"}
         prefix={props.prefix} loadingIcon={props.loadingIcon} renderClearIcon={props.renderClearIcon}
         suffix={<>
           {props.inlineEditor && open && searchable && query && <FieldClearButton
@@ -391,31 +402,49 @@ export function DirectTreeSelect(props: DirectTreeSelectProps) {
               if (canEditQuery()) field?.focus();
             }} />}
           {!props.inlineEditor && (!props.loading || props.loadingMode === "line") && <button type="button" data-field-open-trigger="" disabled={disabled || props.readOnly}
+          className={open && !searchable ? "c-selection-field__icon c-selection-field__icon--open" : "c-selection-field__icon"}
           aria-label={placeholder} aria-haspopup={hasPopup} aria-expanded={open} aria-controls={controls}
           onMouseDown={event => event.preventDefault()} onClick={event => {
             event.stopPropagation(); field?.focus(); request(!open);
-          }}><span aria-hidden="true">{searchable && open ? props.renderSearchIcon?.() ?? "⌕"
-            : props.renderArrowIcon?.({focus: focused, menuOpen: open}) ?? "▾"}</span></button>}{props.suffix}</>}
+          }}>{searchable && open ? props.renderSearchIcon?.() ?? <IconSearch aria-hidden="true" />
+            : props.renderArrowIcon?.({focus: focused, menuOpen: open}) ?? <IconDown aria-hidden="true" />}</button>}{props.suffix}<InputFeedback status={props.inlineEditor ? undefined : feedbackStatus} /></>}
         clearable={!!props.clearable && !blocked && !!selection.keys.length}
         onClear={() => commit(readSelection().clearKeys(),true)}>
-        {customSelection}
-        {!showEditorSelection && selected == null && multi && visibleTags.map(item => <Tag key={typeof item.value + ":" + item.value} size="sm" show
-          closable={!blocked && selection.removable.has(item.value)} closeButtonAriaLabel={t("fieldPresentation.selectionRemove")+" "+item.label}
-          onClose={event => {event.stopPropagation(); commit(readSelection().removeKey(item.value));}}>{props.renderLabel?.(item) ?? item.label}</Tag>)}
-        {!showEditorSelection && selected == null && multi && visibleTags.length < selection.labels.length && <Tag size="sm">+{selection.labels.length - visibleTags.length}</Tag>}
-        <input id={props.id} ref={attachField} aria-busy={props.loading || undefined} {...aria} role="combobox" aria-haspopup={hasPopup} aria-expanded={open}
-          aria-controls={controls}
-          aria-activedescendant={active}
-          aria-autocomplete={searchable ? "list" : "none"} disabled={disabled} readOnly={!searchable || props.readOnly}
-          placeholder={customSelection != null ? "" : (!multi && text) || placeholder} {...searchInput.inputProps}
-          value={searchable ? searchInput.inputProps.value : multi || customSelection != null ? "" : text}
-          onFocus={() => setFocused(true)}
-          onBlur={event => {
-            setFocused(false);
-            props.onBlur?.(event);
-            if (!props.inlineEditor && !retainInputValue && query) updateQuery("");
-          }}
-          onKeyDown={inputKeyDown}/>
+        <span className="c-selection-field__content">
+          {(customSelection != null || (!showEditorSelection && selected == null && multi && visibleTags.length > 0)) && (
+            <span className="c-selection-field__selection">
+              {customSelection != null ? (
+                <span className="c-selection-field__label">{customSelection}</span>
+              ) : (
+                <>
+                  {visibleTags.map(item => <Tag key={typeof item.value + ":" + item.value} className="c-selection-field__tag" size="sm" show
+                    closable={!blocked && selection.removable.has(item.value)} closeButtonAriaLabel={t("fieldPresentation.selectionRemove")+" "+item.label}
+                    onMouseDown={event => { event.preventDefault(); event.stopPropagation(); }}
+                    onClick={event => event.stopPropagation()}
+                    onClose={event => {event.stopPropagation(); commit(readSelection().removeKey(item.value));}}>{props.renderLabel?.(item) ?? item.label}</Tag>)}
+                  {visibleTags.length < selection.labels.length && <Tag className="c-selection-field__summary" show size="sm">+{selection.labels.length - visibleTags.length}</Tag>}
+                </>
+              )}
+            </span>
+          )}
+          <input id={props.id} ref={attachField} aria-busy={props.loading || undefined} {...aria} aria-invalid={resolvedInvalid} role="combobox" aria-haspopup={hasPopup} aria-expanded={open}
+            aria-controls={controls}
+            aria-activedescendant={active}
+            aria-autocomplete={searchable ? "list" : "none"} disabled={disabled} readOnly={!searchable || props.readOnly}
+            className={[
+              "c-selection-field__input",
+              (customSelection != null || (!showEditorSelection && selected == null && multi && visibleTags.length > 0)) && "c-selection-field__input--with-value",
+            ].filter(Boolean).join(" ")}
+            placeholder={customSelection != null ? "" : (!multi && text) || placeholder} {...searchInput.inputProps}
+            value={searchable ? searchInput.inputProps.value : multi || customSelection != null ? "" : text}
+            onFocus={() => setFocused(true)}
+            onBlur={event => {
+              setFocused(false);
+              props.onBlur?.(event);
+              if (!props.inlineEditor && !retainInputValue && query) updateQuery("");
+            }}
+            onKeyDown={inputKeyDown}/>
+        </span>
       </FieldDecorator>
     </div>
   );
@@ -426,19 +455,21 @@ export function DirectTreeSelect(props: DirectTreeSelectProps) {
       disabled: !selection.removable.has(item.value),
       item,
     }));
-    return <SelectedOptions items={items} disabled={!!blocked}
-      renderLabel={({item}) => props.renderLabel?.(item) ?? item.label}
-      onRemove={({item}) => commit(readSelection().removeKey(item.value))}
-      onClear={() => commit(readSelection().clearKeys(), true)}>
-      {control}
-      {content}
-    </SelectedOptions>;
+    return <div className="c-selection-editor c-selection-editor--tree-select c-selection-editor--desktop">
+      <SelectedOptions items={items} disabled={!!blocked}
+        renderLabel={({item}) => props.renderLabel?.(item) ?? item.label}
+        onRemove={({item}) => commit(readSelection().removeKey(item.value))}
+        onClear={() => commit(readSelection().clearKeys(), true)}>
+        {control}
+        {content}
+      </SelectedOptions>
+    </div>;
   }
   if (props.inlineEditor) return <>{control}{content}</>;
   // The renderer spreads these ref and keyboard callbacks onto its focusable element.
   // oxlint-disable-next-line react/refs
   const reference = props.renderTrigger?.({text, open, triggerProps:{
-    ...aria, id:props.id, role:"combobox", ref:attachField, onKeyDown:navigate, disabled, onBlur:props.onCustomBlur, "aria-expanded":open,
+    ...aria, "aria-invalid": resolvedInvalid, id:props.id, role:"combobox", ref:attachField, onKeyDown:navigate, disabled, onBlur:props.onCustomBlur, "aria-expanded":open,
     "aria-disabled":disabled, "aria-readonly":props.readOnly, "aria-haspopup":hasPopup,
     "aria-controls":controls, "aria-activedescendant":active,
   }}) ?? control;

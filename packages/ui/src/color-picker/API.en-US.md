@@ -20,7 +20,6 @@ Import `ColorPicker`, `ColorPickerProps`, and `ColorPickerInstance` from `@cedar
 | `disabledAlpha` | `boolean` | `false` | Disables the opacity (alpha) slider and translucent output. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Size of the built-in trigger button when `hideTrigger` is `false`. |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | Surface variant of the built-in trigger button; inherits `InputGroup` when omitted and falls back to `'outline'`. |
-| `error` | `boolean` | - | Explicit error state; inherits form validation state when omitted. |
 | `showText` | `boolean` | `false` | Displays the formatted color string inside the built-in trigger button. |
 | `hideTrigger` | `boolean` | `true` | Renders an inline color panel when `true`, or a popup trigger with floating panel when `false`. |
 | `triggerProps` | `Omit<TriggerProps, 'children' \| 'content'>` | - | Placement and visibility options forwarded to `Trigger` when `hideTrigger` is `false`. |

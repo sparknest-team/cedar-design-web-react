@@ -1,1 +1,1 @@
-import "../../time/style";
+import "../../time/picker/style";

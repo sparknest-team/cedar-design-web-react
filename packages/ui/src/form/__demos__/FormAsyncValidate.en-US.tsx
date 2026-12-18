@@ -69,8 +69,8 @@ export default function FormAsyncValidate() {
 
   function setStatus() {
     formRef.current?.setFields({
-      name: { status: "error", message: "Simulate server username error" },
-      post: { status: "error", message: "Simulate server role error" },
+      name: { status: "danger", message: "Simulate server username error" },
+      post: { status: "danger", message: "Simulate server role error" },
     });
     setResult("Server error displayed");
   }

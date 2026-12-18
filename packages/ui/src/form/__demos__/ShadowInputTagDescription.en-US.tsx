@@ -19,7 +19,7 @@ export default function ShadowInputTagDescription() {
       <div ref={attachRoot} />
       {root && createPortal(
         <CForm layout="vertical">
-          <CForm.Item label="Pickup route" validateStatus="error" help="Choose a route that serves the warehouse.">
+          <CForm.Item label="Pickup route" validateStatus="danger" help="Choose a route that serves the warehouse.">
             <CInputTag editMode="click" options={routes} open={open}
               onOpenChange={setOpen} popupContainer={root.ownerDocument.body} />
           </CForm.Item>

@@ -3,6 +3,7 @@ import { componentSizes, createNamespace, type ComponentSize } from "../_utils/c
 import { isTabStop } from "../_utils/focusable";
 import { usePortalDirection } from "../config-provider/use-portal-direction";
 import { useConfig } from "../config-provider/context";
+import { allocateZIndex } from "../context/z-index";
 import { hasSelectedText } from "./picker-field/open-trigger";
 import { IconEdit } from "@cedar-design/icons-react/icon-edit";
 import { useI18n } from "../locale";
@@ -20,7 +21,7 @@ import { EditorDescriptionContext, FormFieldContext, replaceFormDescription } fr
 import { useThemeScope } from "../theme-provider/ThemeProvider";
 import { listenPopupEvents } from "../trigger/popup-click";
 import { createPortal } from "react-dom";
-function belongsToPanel(event: SyntheticEvent<HTMLDivElement>) {
+function belongsToPanel(event: SyntheticEvent<HTMLElement>) {
   return (event.target as Element).closest?.('[role="dialog"], [role="alertdialog"], dialog') === event.currentTarget;
 }
 
@@ -44,9 +45,9 @@ export interface FieldEditorHandle { requestOpen(): boolean; focusReference?(): 
 interface FieldEditorProps<V> {
   referenceRef?: (element: HTMLSpanElement | null) => void;
   referenceEvents?: Pick<React.DOMAttributes<HTMLButtonElement>, "onClick" | "onClickCapture" | "onFocus" | "onBlur" | "onKeyDown">;
-  onPanelKeyDown?: React.KeyboardEventHandler<HTMLDivElement>;
+  onPanelKeyDown?: React.KeyboardEventHandler<HTMLElement>;
   editorRef?: Ref<FieldEditorHandle>;
-  focusTarget?: (panel: HTMLDivElement) => HTMLElement | null;
+  focusTarget?: (panel: HTMLElement) => HTMLElement | null;
   onClosed?: () => void;
   options: EditorOptions<V> & { size?: ComponentSize };
   value: V;
@@ -70,7 +71,7 @@ interface FieldEditorProps<V> {
   confirmOnlyWhenChanged?: boolean;
   confirmOncePerSelection?: boolean;
   publishCandidate?: (value: V, event: Event) => void;
-  publishShortcut?: (value: V, event: KeyboardEvent, source: ReactKeyboardEvent<HTMLDivElement>) => void;
+  publishShortcut?: (value: V, event: KeyboardEvent, source: ReactKeyboardEvent<HTMLElement>) => void;
   resetControlOnClose?: boolean;
   guardControlEvents?: boolean;
   renderField: (draft: V, update: (value: V, event?: Event) => void, pending: boolean, confirm: (event: EditorEvent) => void, select: (value: V, event: Event) => void, readDraft: () => V, canInteract: (allowComposition?: boolean) => boolean) => ReactNode;
@@ -96,7 +97,6 @@ function EditorControl<V>({ renderField, draft, update, pending, confirm, select
         notify: undefined,
         status: undefined,
         feedbackStatus: undefined,
-        invalid: false,
       }}
     >
       {renderField(draft, update, pending, confirm, select, readDraft, canInteract)}
@@ -116,6 +116,7 @@ export function FieldEditor<V extends EditorValue>({ referenceRef, referenceEven
   const [localOpen, setLocalOpen] = useState(options.defaultOpen ?? false);
   const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null);
   const [anchor, setAnchor] = useState<HTMLSpanElement | null>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
   const bindAnchor = useCallback((element: HTMLSpanElement | null) => {
     setAnchor(element);
     referenceRef?.(element);
@@ -125,7 +126,7 @@ export function FieldEditor<V extends EditorValue>({ referenceRef, referenceEven
   const open = !blocked && (options.open ?? localOpen);
   const direction = usePortalDirection(anchor);
   const themeScope = useThemeScope();
-  const panel = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLElement>(null);
   const preferredFocus = useRef(focusTarget);
   useLayoutEffect(() => { preferredFocus.current = focusTarget; }, [focusTarget]);
   const config = useConfig();
@@ -285,11 +286,17 @@ export function FieldEditor<V extends EditorValue>({ referenceRef, referenceEven
     if (focusRecovery === session && open && !blocked && !locked && !pending) focusPanel();
   }, [focusRecovery, session, open, blocked, locked, pending]);
   useLayoutEffect(() => {
+    if (open && mounted && overlayRef.current) {
+      overlayRef.current.style.zIndex = String(allocateZIndex(undefined, 3));
+    }
+  }, [open, mounted]);
+  useLayoutEffect(() => {
     const surface = panel.current;
+    const overlayEl = overlayRef.current;
     const view = anchor?.ownerDocument.defaultView;
-    if (!open || !anchor || !surface || !view) return;
+    if (!open || !anchor || !surface || !overlayEl || !view) return;
     function place() {
-      if (!anchor || !surface || !view) return;
+      if (!anchor || !surface || !overlayEl || !view) return;
       const rect = anchor.getBoundingClientRect();
       const style = view.getComputedStyle(anchor);
       const metric = (name: string, fallback: number) =>
@@ -297,11 +304,11 @@ export function FieldEditor<V extends EditorValue>({ referenceRef, referenceEven
       const margin = metric("editor-edge-gap", 8);
       const width = Math.max(0, Math.min(view.innerWidth - margin * 2,
         Math.max(rect.width + metric("editor-action-width", 88), metric("min-width", 280))));
-      surface.style.width = width + "px";
+      overlayEl.style.width = width + "px";
       const height = surface.getBoundingClientRect().height || rect.height;
       const left = direction === "rtl" ? rect.right - width : rect.left;
-      surface.style.left = Math.max(margin, Math.min(left, view.innerWidth - width - margin)) + "px";
-      surface.style.top = Math.max(margin, Math.min(rect.top, view.innerHeight - height - margin)) + "px";
+      overlayEl.style.left = Math.max(margin, Math.min(left, view.innerWidth - width - margin)) + "px";
+      overlayEl.style.top = Math.max(margin, Math.min(rect.top, view.innerHeight - height - margin)) + "px";
     }
     place();
     const observer = view.ResizeObserver && new view.ResizeObserver(place);
@@ -343,7 +350,7 @@ export function FieldEditor<V extends EditorValue>({ referenceRef, referenceEven
       unbindFocus();
     };
   }, [open, doc, trigger, container, publishSelection, confirmOnlyWhenChanged, ownsPopupEvent, request]);
-  function commitShortcut(event: ReactKeyboardEvent<HTMLDivElement>) {
+  function commitShortcut(event: ReactKeyboardEvent<HTMLElement>) {
     if (!publishShortcut || event.defaultPrevented || event.key !== "Enter" || !(event.ctrlKey || event.metaKey) ||
       event.keyCode === 229 || event.nativeEvent.isComposing || composed.current) return;
     event.preventDefault();
@@ -453,11 +460,12 @@ export function FieldEditor<V extends EditorValue>({ referenceRef, referenceEven
     onKeyUpCapture: guardEditorControlEvent,
     onMouseMoveCapture: guardEditorControlEvent,
   } : undefined;
+  const { n } = createNamespace("field-presentation", config.prefixCls);
   const editor = open && mounted ? (
-    <div {...themeScope} dir={direction} className="c-input-editor__layer">
-      <div ref={panel} id={panelId} role="dialog" tabIndex={-1} aria-label={label || t("fieldPresentation.edit")}
+    <div {...themeScope} ref={overlayRef} dir={direction} className={n("overlay")} style={themeScope?.style}>
+      <section ref={panel} id={panelId} role="dialog" tabIndex={-1} aria-label={label || t("fieldPresentation.edit")}
         aria-labelledby={labelledBy} aria-describedby={panelDescription} aria-busy={locked || pending || undefined}
-        className="c-input-editor__panel"
+        className={n("panel") + " " + n("panel--compact")}
         onFocusCapture={event => { editorFocusEvents.current.add(event.nativeEvent); }}
         onKeyDownCapture={event => {
           if (!belongsToPanel(event)) return;
@@ -481,7 +489,7 @@ export function FieldEditor<V extends EditorValue>({ referenceRef, referenceEven
         }}>
         {localDescription && <span id={localDescription.localId} hidden>{descriptionText}</span>}
         <EditorDescriptionContext.Provider value={localDescription}>
-          <div {...(pending ? inertAttribute : {})} {...controlEvents}>
+          <div className={n("body")} {...(pending ? inertAttribute : {})} {...controlEvents}>
             <EditorControl key={fieldRevision} renderField={renderField} draft={draft} readDraft={readDraft} canInteract={canInteract} pending={pending} confirm={confirm} select={(candidate,event) => {
               if (publishCandidate) void commit(next => publishCandidate(next, event), candidate, event);
             }} update={(next, event) => {
@@ -493,36 +501,39 @@ export function FieldEditor<V extends EditorValue>({ referenceRef, referenceEven
             }}/>
           </div>
         </EditorDescriptionContext.Provider>
-        {clear && <Button component="button" htmlType="button" variant="text" onMouseDown={event => event.preventDefault()} disabled={locked || pending} onClick={event => {
-          const owner = clearSession.current;
-          if (!owner || !canInteract()) return;
-          const draft = latestDraft.current;
-          const next = clear(draft, event);
-          const stillOwnsClear = () => clearSession.current === owner && canInteract() && Object.is(latestDraft.current, draft);
-          if (!stillOwnsClear()) return;
-          onStageClear?.(event);
-          if (!stillOwnsClear()) return;
-          selectionConfirmed.current = false;
-          writeDraft(next);
-          setError("");
-          if (commitClearOnSelection && publishSelection) void commit(publishSelection, next, event.nativeEvent);
-        }}>
-          {t("common.clear")}
-        </Button>}
-        {editorError && <div role="alert">{editorError}</div>}
-        <button type="button" disabled={locked || pending} onClick={cancel}>{t("dialog.cancelButtonText")}</button>
-        {!publishSelection && (!confirmOnlyWhenChanged || !equal(draft,value)) && (
-          <Button ref={confirmButton} component="button" htmlType="button" status="primary" loading={pending}
-            disabled={locked || (valid && !valid(draft))} onMouseDown={event => event.preventDefault()} onClick={confirm}>
-            {t("dialog.confirmButtonText")}
-          </Button>
-        )}
-      </div>
+        {editorError && <p role="alert" className={n("error")}>{editorError}</p>}
+        <footer className={n("footer")}>
+          <div className={n("auxiliary")} />
+          {clear && <Button component="button" htmlType="button" variant="text" onMouseDown={event => event.preventDefault()} disabled={locked || pending} onClick={event => {
+            const owner = clearSession.current;
+            if (!owner || !canInteract()) return;
+            const draft = latestDraft.current;
+            const next = clear(draft, event);
+            const stillOwnsClear = () => clearSession.current === owner && canInteract() && Object.is(latestDraft.current, draft);
+            if (!stillOwnsClear()) return;
+            onStageClear?.(event);
+            if (!stillOwnsClear()) return;
+            selectionConfirmed.current = false;
+            writeDraft(next);
+            setError("");
+            if (commitClearOnSelection && publishSelection) void commit(publishSelection, next, event.nativeEvent);
+          }}>
+            {t("common.clear")}
+          </Button>}
+          <button type="button" className={n("close")} aria-label={t("dialog.cancelButtonText")} disabled={locked || pending} onMouseDown={event => event.preventDefault()} onClick={cancel}>×</button>
+          {!publishSelection && (!confirmOnlyWhenChanged || !equal(draft,value)) && (
+            <Button ref={confirmButton} component="button" htmlType="button" status="primary" loading={pending}
+              disabled={locked || (valid && !valid(draft))} onMouseDown={event => event.preventDefault()} onClick={confirm}>
+              <span className={n("confirm-icon")} aria-hidden="true" />
+              <span className={n("sr-only")}>{t("dialog.confirmButtonText")}</span>
+            </Button>
+          )}
+        </footer>
+      </section>
     </div>
   ) : null;
-  const { n } = createNamespace("field-presentation", config.prefixCls);
   const referenceSize = componentSizes.find(size => size === options.size) ?? formSize ?? config.size ?? "md";
-  const referenceClass = ["c-input-editor__reference", n("reference"), n("reference--size-" + referenceSize)].join(" ");
+  const referenceClass = [n("reference"), n("reference--size-" + referenceSize)].join(" ");
   const iconOnly=options.openTriggerTarget==="icon";
   const editText=t("fieldPresentation.edit");
   const actionId=panelId+"-action";

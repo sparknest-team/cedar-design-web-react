@@ -28,7 +28,7 @@ export default function ShadowCascaderDescription() {
     <div ref={attachShadow} />
     {shadow && createPortal(
       <CForm layout="vertical">
-        <CForm.Item label="配送区域" validateStatus="error" help="请选择可配送的区域。">
+        <CForm.Item label="配送区域" validateStatus="danger" help="请选择可配送的区域。">
           <CCascader key={popup ? "popup" : "direct"} options={zones} multiple filterable
             editMode={popup ? "click" : "direct"} open={open} onOpenChange={setOpen}
             popupContainer={shadow.ownerDocument.body} aria-label="配送区域" />

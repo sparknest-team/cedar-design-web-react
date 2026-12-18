@@ -1,6 +1,7 @@
-import "../../_components/field-editor.less";
-import "../../ripple/style";
-import "../../image/style";
-import "../../drawer/style";
+import "../../_components/pending-feedback/style";
+import "../../_components/field-presentation/style";
 import "../../style/index.less";
+import "../../image/style";
+import "../../ripple/style";
+import "../../drawer/style";
 import "./index.less";

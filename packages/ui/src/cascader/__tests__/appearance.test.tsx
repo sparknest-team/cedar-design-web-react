@@ -7,11 +7,11 @@ import Cascader, {cascaderProps} from "../index";
 afterEach(cleanup);
 
 it("inherits group and form settings and applies explicit overrides to the combobox",()=>{
-  const field=(override:boolean)=><FormFieldContext.Provider value={{size:"lg", invalid:true, labelId:"region-label"}}>
+  const field=(override:boolean)=><FormFieldContext.Provider value={{size:"lg", status:"danger", labelId:"region-label"}}>
     <label id="region-label">Region</label>
     <InputGroupContext.Provider value={{variant:"filled",disabled:true}}>
       <Cascader hint placeholder="Pick a region" filterable options={[{value:"e",label:"East"}]}
-        {...(override?{disabled:false,error:false,size:"sm" as const}: {})}/>
+        {...(override?{disabled:false,status:"default" as const,size:"sm" as const}: {})}/>
     </InputGroupContext.Provider>
   </FormFieldContext.Provider>;
   const view=render(field(false));
@@ -47,7 +47,7 @@ it("floats the field hint on focus and keeps the open button in line loading mod
 
 it("preserves the native invalid state on the named control in both direct modes",()=>{
   for(const filterable of [true,false]) {
-    const view=render(<Cascader filterable={filterable} error aria-invalid="grammar" aria-label="District"/>);
+    const view=render(<Cascader filterable={filterable} status="danger" aria-invalid="grammar" aria-label="District"/>);
     expect(view.getByRole("combobox",{name:"District"}).getAttribute("aria-invalid")).toBe("grammar");
     view.unmount();
   }

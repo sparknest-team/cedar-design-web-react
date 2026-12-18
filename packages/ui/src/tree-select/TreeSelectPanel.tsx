@@ -101,8 +101,10 @@ export function TreeSelectPanel({data, keys, readKeys, fieldNames = defaultNames
       const key = rows.find(row => row.data === node)?.key;
       if (key !== undefined) tree.current.checkNode(key, !tree.current.getCheckedNodes({checkedStrategy:"all"}).includes(node));
     }}/>;
-  const classes = ["c-tree-select-dropdown"].concat(dropdownClassName ?? []);
-  if (treeProps?.virtualListProps) classes.push("c-tree-select-dropdown-virtual");
+  const classes = ["c-tree-select-popup"];
+  if (header != null) classes.push("c-tree-select-has-header");
+  if (footer != null) classes.push("c-tree-select-has-footer");
+  if (dropdownClassName) classes.push(...(Array.isArray(dropdownClassName) ? dropdownClassName : [dropdownClassName]));
   const style = treeProps?.virtualListProps ? {...dropdownStyle, maxHeight:"unset", maxBlockSize:"unset"} : dropdownStyle;
   return <div className={classes.join(" ")} style={style}>
     {header != null && (!isEmpty || showHeaderOnEmpty) && <div className="c-tree-select-header">{header}</div>}

@@ -187,7 +187,7 @@ const linkSSR = renderToString(createElement(library.Link, {href:"/guide", loadi
 if (!linkSSR.includes('role="link"') || !linkSSR.includes('aria-busy="true"') || linkSSR.includes('href=')) throw new Error("Link SSR failed");
 for (const component of ["input", "textarea", "transfer"]) {
   const fieldCss = await readFile(path.join(folder, "es", component, "style.css"), "utf8");
-  for (const selector of [".c-input-editor__panel", ".c-button--status-primary", ".c-button__loading", ".c-loading__circle-block"]) {
+  for (const selector of [".c-field-presentation__panel", ".c-button--status-primary", ".c-button__loading", ".c-loading__circle-block"]) {
     if (!fieldCss.includes(selector)) throw new Error(component + " stylesheet is missing " + selector);
   }
 }
@@ -206,7 +206,7 @@ for (const component of ["date", "date-range"]) {
   for (const selector of [
     ".c-date-field-popover .c-date-panel__layout",
     "--c-trigger-available-height",
-    ".c-date-panel__main > .c-date-panel__body",
+    ".c-date-field-popover .c-date-panel__main > :first-child",
   ]) {
     if (!fieldCss.includes(selector)) throw new Error(component + " stylesheet is missing " + selector);
   }
@@ -220,15 +220,15 @@ const cascaderCss = await readFile(path.join(folder, "es/cascader/style.css"), "
 if (!/\.c-input__inner\s*\{[^}]*caret-color:\s*var\(--c-input-caret-color\)/.test(cascaderCss)) {
   throw new Error("Cascader stylesheet is missing the popup search input styles");
 }
-for (const selector of [".c-cascader-panel", '.c-cascader [role="combobox"]', ".c-selected-options__remove"]) {
+for (const selector of [".c-cascader-panel", ".c-selection-field__input", ".c-selected-options__remove"]) {
   if (!cascaderCss.includes(selector)) throw new Error("Cascader stylesheet is missing " + selector);
 }
 const splitCss = await readFile(path.join(folder, "es/split-button/style.css"), "utf8");
 for (const sheet of [css, splitCss]) {
   const bordered = ":is(.c-button--variant-outline, .c-button--variant-standard)";
   for (const selector of [
-    ".c-split-button > " + bordered + " + .c-trigger > " + bordered,
-    ".c-split-button > .c-button--variant-text + .c-trigger > .c-button--variant-text",
+    ".c-button-group--horizontal:dir(ltr) > " + bordered + " + " + bordered,
+    ".c-button-group--horizontal:dir(ltr) > .c-button--variant-text + .c-button--variant-text > .c-button__border",
   ]) {
     if (!sheet.includes(selector)) throw new Error("SplitButton stylesheet is missing " + selector);
   }
@@ -1556,7 +1556,10 @@ try {
       if (!clipped.includes("line-clamp:2") || !clipped.includes('aria-expanded="false"') || !clipped.includes("Delivery")) throw new Error("Ellipsis SSR failed");
       const brandedClip = renderToString(React.createElement(ui.ConfigProvider,{prefixCls:"desk"},
         React.createElement(ellipsis.default,{lineClamp:2,expandTrigger:"click"},"Delivery")));
-      if (!brandedClip.includes("desk-ellipsis--clamp") || !brandedClip.includes("desk-tooltip") || brandedClip.includes("c-ellipsis")) throw new Error("Ellipsis and Tooltip package namespace mismatch");
+      const brandedTooltip = renderToString(React.createElement(ui.ConfigProvider,{prefixCls:"desk"},
+        React.createElement(ellipsis.default,{lineClamp:2,expandTrigger:"click",tooltip:{defaultOpen:true,popupContainer:false}},"Delivery")));
+      if (!brandedClip.includes("desk-ellipsis--clamp") || brandedClip.includes("c-ellipsis") ||
+          !brandedTooltip.includes("desk-tooltip") || brandedTooltip.includes("c-tooltip")) throw new Error("Ellipsis and Tooltip package namespace mismatch");
       const collapse = await load(${JSON.stringify(pkg.name + "/collapse")});
       const validHeading = collapse.collapseItemProps.headingLevel.validator;
       const validPosition = collapse.collapseProps.expandIconPosition.validator;
@@ -1841,7 +1844,7 @@ try {
         ["validating", "loading", "IconLoading"],
         ["warning", "exclamation-circle-fill", "IconExclamationCircleFill"],
         ["success", "check-circle-fill", "IconCheckCircleFill"],
-        ["error", "close-circle-fill", "IconCloseCircleFill"]
+        ["danger", "close-circle-fill", "IconCloseCircleFill"]
       ]) {
         const icon = await load("@cedar-design/icons-react/icon-" + iconPath);
         const feedback = renderToString(React.createElement(root.Form, null,
@@ -1910,7 +1913,7 @@ try {
               !markup.includes("Loading parcels") || markup.includes("loading__circle"))
             throw new Error(component + " read view lost configured Loading feedback");
           const reference = renderToString(React.createElement(field.default, {editMode:"click", loading:true, defaultValue:"Saved"}));
-          if (!reference.includes("c-input-editor__reference") || !reference.includes("c-pending-feedback") ||
+          if (!reference.includes("c-field-presentation__reference") || !reference.includes("c-pending-feedback") ||
               !reference.includes("Loading parcels") || reference.includes("loading__circle"))
             throw new Error(component + " deferred reference lost configured Loading feedback");
         }
@@ -1995,8 +1998,8 @@ try {
     }
     for (const api of [rootESM, rootCJS]) {
       for (const [field, count] of [["Date", 1], ["DateRange", 2], ["Time", 1], ["TimeRange", 2]]) {
-        const markup = renderToString(React.createElement(api.FormItem, { validateStatus: "error" },
-          React.createElement(api[field], { editMode: "direct", error: false, "aria-invalid": "spelling" })));
+        const markup = renderToString(React.createElement(api.FormItem, { validateStatus: "danger" },
+          React.createElement(api[field], { editMode: "direct", status: "default", "aria-invalid": "spelling" })));
         const inputs = (markup.match(/<input[^>]*>/g) ?? []).filter(tag => tag.includes('role="combobox"'));
         if (inputs.length !== count || inputs.some(tag => !tag.includes('aria-invalid="spelling"')))
           throw Error(field + " failed packed field validation precedence");

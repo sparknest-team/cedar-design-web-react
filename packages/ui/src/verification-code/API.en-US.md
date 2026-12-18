@@ -21,7 +21,6 @@ The root element accepts native `HTMLAttributes<HTMLDivElement>` attributes (inc
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | Cell input visual variant (`VerificationCodeVariant`). |
 | `disabled` | `boolean` | `-` | Disable interaction (inherits from form context when omitted). |
 | `readOnly` | `boolean` | `-` | Make cells read-only (inherits from form context when omitted). |
-| `error` | `boolean` | `-` | Display error styling (inherits from form validation state when omitted). |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `ariaLabel` | `string` | `-` | Accessible name for the group (or pass native `aria-label`); a named group includes the cell position (such as `1/6`) in each cell's accessible label. |
 | `autoFocus` | `boolean` | `false` | Focus the target cell automatically on mount. |

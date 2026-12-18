@@ -64,7 +64,6 @@ export const dateProps = {
   disabled: inputProps.disabled,
   readonly: inputProps.readOnly,
   readOnly: inputProps.readOnly,
-  error: inputProps.error,
   clearable: { type: Boolean, default: true },
   placeholder: String,
   separator: { type: String, default: ", " },

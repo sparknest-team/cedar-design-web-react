@@ -1,10 +1,5 @@
 import "../../style/index.less";
-import "../../loading/style/index.less";
-import "../../hover/style/index.less";
-import "../../button/style/index.less";
-import "../../button/style/react.less";
-import "../../ripple/style/index.less";
-import "../../field-decorator/style/index.less";
-import "../../input/style/index.less";
-import "../../radio/style/index.less";
+import "../../button/style";
+import "../../select/style";
+import "../../radio/style";
 import "./index.less";

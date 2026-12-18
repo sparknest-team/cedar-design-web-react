@@ -15,7 +15,7 @@ const inherited={type:Boolean,default:undefined} as const;
 export const timeProps={...constraints,editMode: fieldEditModeProp,beforeCommit:Function,value:[String,Number,Date],defaultValue:[String,Number,Date],emptyValue:{default:undefined},
   open:inherited,defaultOpen:Boolean,clearable:{type:Boolean,default:true},inputEditable:{type:Boolean,default:true},openTriggerTarget: openTriggerTargetProp,
   disabled:inherited,readOnly:inherited,size:{...componentSizeProp,default:undefined},variant:{...fieldVariantProp,default:undefined},status:fieldAppearance.status,placeholder:String,timePickerProps:Object,
-  popupProps:Object,popupContainer: popupContainerProp,hint:Boolean,error:inherited,
+  popupProps:Object,popupContainer: popupContainerProp,hint:Boolean,
   loading:Boolean,loadingMode: fieldAppearance.loadingMode,readPretty:inherited,emptyText:String,emptyValues:Array} as const satisfies Partial<Record<keyof TimeProps,unknown>>;
 const {timePickerProps:_singlePanel,...commonField}=timeProps;
 export const timeRangeProps={...commonField,rangeGrouping:grouping,timeRangePickerProps:Object,value:Array,defaultValue:Array,placeholder:[String,Array],

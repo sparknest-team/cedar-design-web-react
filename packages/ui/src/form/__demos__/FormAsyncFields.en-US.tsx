@@ -82,7 +82,7 @@ export default function FormAsyncFields() {
   function serverError() {
     runRef.current++;
     formRef.current?.setFields({
-      name: { status: "error", message: "Simulated server rejection" },
+      name: { status: "danger", message: "Simulated server rejection" },
     });
     setResult("Server error");
   }

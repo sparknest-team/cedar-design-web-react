@@ -225,7 +225,6 @@ export function ChoicePresentation<V extends ChoiceModel>({
               notify: undefined,
               status: undefined,
               feedbackStatus: undefined,
-              invalid: false,
               editMode: "direct",
               readPretty: false,
             }}

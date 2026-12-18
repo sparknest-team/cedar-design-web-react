@@ -15,7 +15,6 @@ Import `Input`, `InputPassword`, `InputGroup`, `InputGroupLabel`, and their type
 | `variant` | `'filled' \| 'outline' \| 'standard'` | - | Field appearance variant; nearest configured field value wins, defaulting to `'outline'`. |
 | `disabled` | `boolean` | - | Resolves from `Input`, `Input.Group`, then `Form.Item` and `Form`. A late composition result cannot update the value while a native `fieldset` disables the input; disabling a native `fieldset` also closes any deferred editor, discards its draft, and cancels a pending commit (controls inside the first `legend` follow the native HTML exception). |
 | `readOnly` | `boolean` | - | Resolves from `Input`, `Input.Group`, then `Form.Item` and `Form`. Read-only inputs remain focusable; setting `disabled` or `readOnly` during IME composition clears uncommitted text while preserving the accepted value. |
-| `error` | `boolean` | - | Applies error presentation; inherits form validation error state when omitted. |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `hint` | `boolean` | - | Enables floating hint presentation (suppressed automatically when an outer form label is present). |
 | `placeholder` | `string` | - | Native input placeholder hint. |

@@ -17,7 +17,7 @@ export default function ShadowColorDescription() {
     <div ref={attachShadow} />
     {shadow && createPortal(
       <CForm layout="vertical">
-        <CForm.Item label="Brand accent" validateStatus="error" help="Choose a color from the brand palette.">
+        <CForm.Item label="Brand accent" validateStatus="danger" help="Choose a color from the brand palette.">
           <CColor editMode="click" value={value} onValueChange={setValue} showPreset
             presetColors={["#008A65", "#374FAE"]} open={open} onOpenChange={setOpen}
             popupContainer={shadow.ownerDocument.body} aria-label="Brand accent" aria-describedby={hint} />

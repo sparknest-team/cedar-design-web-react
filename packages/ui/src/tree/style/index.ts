@@ -1,4 +1,4 @@
-import '../../style/index.less'
-import '../../ripple/style/index.less'
-import '../../checkbox/style/index.less'
-import './index.less'
+import "../../style/index.less";
+import "../../ripple/style";
+import "../../checkbox/style";
+import "./index.less";
