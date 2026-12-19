@@ -31,7 +31,7 @@ A native form reset restores uncontrolled defaults without emitting selection ca
 | `open` | `boolean` | - | Controlled open state of the deferred editor. |
 | `defaultOpen` | `boolean` | `false` | Initial uncontrolled open state of the deferred editor. |
 | `popupContainer` | `PopupContainer` | - | Mount target for the deferred editor (`false` renders inline). |
-| `beforeCommit` | `BeforeFieldCommit<boolean \| CheckboxValue[] \| null>` | - | Sync or async guard validating a delayed commit. |
+| `beforeCommit` | `FormBeforeFieldCommit<boolean \| CheckboxValue[] \| null>` | - | Sync or async guard validating a delayed commit. |
 | `clearable` | `boolean` | `false` | Enables clearing in field presentation. |
 | `emptyValues` | `readonly unknown[]` | - | Values treated as empty. |
 | `emptyValue` | `boolean \| CheckboxValue[] \| null \| (() => boolean \| CheckboxValue[] \| null)` | - | Value emitted when clearing the field. |
@@ -94,7 +94,7 @@ Access instance methods through `ref` (`CheckboxInstance`).
 | `open` | `boolean` | - | Controlled open state of the deferred editor. |
 | `defaultOpen` | `boolean` | `false` | Initial uncontrolled open state of the deferred editor. |
 | `popupContainer` | `PopupContainer` | - | Mount target for the deferred editor. |
-| `beforeCommit` | `BeforeFieldCommit<CheckboxValue[] \| null>` | - | Validation guard for delayed commits. |
+| `beforeCommit` | `FormBeforeFieldCommit<CheckboxValue[] \| null>` | - | Validation guard for delayed commits. |
 | `clearable` | `boolean` | `false` | Enables clearing in field presentation. |
 | `emptyValues` | `readonly unknown[]` | - | Values treated as empty. |
 | `emptyValue` | `CheckboxValue[] \| null \| (() => CheckboxValue[] \| null)` | - | Value emitted when clearing the group. |

@@ -6,7 +6,7 @@ Import `Descriptions`, `DescriptionsItem`, and their types from `@cedar-design/u
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `data` | `readonly DescData[]` | `[]` | Array of records containing `label`, `value`, and optional `span`; alternatively supply `DescriptionsItem` children. |
+| `data` | `readonly DescriptionsData[]` | `[]` | Array of records containing `label`, `value`, and optional `span`; alternatively supply `DescriptionsItem` children. |
 | `column` | `number \| ResponsiveValue` | `3` | Fixed column count or responsive breakpoint object; responsive counts use the owning document’s viewport. |
 | `layout` | `'horizontal' \| 'vertical' \| 'inline-horizontal' \| 'inline-vertical' \| 'inline-auto'` | `'horizontal'` | Arrangement of labels and values. |
 | `tableLayout` | `'auto' \| 'fixed'` | `'auto'` | CSS `table-layout` mode of the description table. |
@@ -25,8 +25,8 @@ Import `Descriptions`, `DescriptionsItem`, and their types from `@cedar-design/u
 | --- | --- | --- |
 | `title` | `ReactNode` | Optional heading rendered above the description table and linked as its accessible name. |
 | `children` | `ReactNode` | `DescriptionsItem` (`Descriptions.DescriptionsItem`) children. |
-| `renderLabel` | `(scope: { index: number; data: DescData; label: ReactNode \| (() => ReactNode) }) => ReactNode` | Custom renderer for record labels when `data` is used. |
-| `renderValue` | `(scope: { index: number; data: DescData; value: ReactNode \| (() => ReactNode) }) => ReactNode` | Custom renderer for record values when `data` is used. |
+| `renderLabel` | `(scope: { index: number; data: DescriptionsData; label: ReactNode \| (() => ReactNode) }) => ReactNode` | Custom renderer for record labels when `data` is used. |
+| `renderValue` | `(scope: { index: number; data: DescriptionsData; value: ReactNode \| (() => ReactNode) }) => ReactNode` | Custom renderer for record values when `data` is used. |
 
 ### Descriptions Ref
 

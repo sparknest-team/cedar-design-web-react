@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { FieldEditMode } from "@cedar-design/ui-react/form";
+import type { FormFieldEditMode } from "@cedar-design/ui-react/form";
 import type { SelectProps } from "@cedar-design/ui-react/select";
 
 const modeOptions = [
@@ -33,7 +33,7 @@ const outputStyle = {
 } as const;
 
 export default function FormFieldPresentation() {
-  const [editMode, setEditMode] = useState<FieldEditMode>("direct");
+  const [editMode, setEditMode] = useState<FormFieldEditMode>("direct");
   const [readPretty, setReadPretty] = useState(false);
   const [status, setStatus] = useState("");
   const [form, setForm] = useState<{

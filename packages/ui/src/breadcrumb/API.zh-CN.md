@@ -16,7 +16,7 @@
 | `children` | `ReactNode` | 子级 `Breadcrumb.Item`（`BreadcrumbItem`）节点列表。 |
 | `separator` | `ReactNode`，默认 `'/'` | 全局路径分隔符内容，子项可单独覆盖。 |
 | `itemRender` | `(scope: { route: BreadcrumbRoute; routes: BreadcrumbRoute[]; paths: string[] }) => ReactNode` | 使用 `routes` 配置时自定义每一项路径或链接的渲染函数。 |
-| `moreIcon` | `(scope: BreadcrumbMoreIconSlotData) => ReactNode` | 中间项被折叠时的自定义省略图标渲染函数，参数包含 `{ omittedItems, count, start, end }`。 |
+| `moreIcon` | `(scope: BreadcrumbMoreIconSlotProps) => ReactNode` | 中间项被折叠时的自定义省略图标渲染函数，参数包含 `{ omittedItems, count, start, end }`。 |
 
 ### Breadcrumb 事件回调
 

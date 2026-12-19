@@ -1,6 +1,6 @@
 import { fieldValue, withFieldValue } from "./field-path";
 import { Schema, type SchemaRuleType, type ValidateMessagesType } from "b-validate";
-export interface FieldRule<FieldValue = any> {
+export interface FormFieldRule<FieldValue = any> {
   /**
    * @zh 校验的值的类型，默认为 `'string'`
    * @en The type of the value to be checked, the default is `'string'`
@@ -110,9 +110,9 @@ export interface FieldRule<FieldValue = any> {
   validator?: (value: FieldValue | undefined, callback: (error?: string) => void, context?: { model: Readonly<Record<string, unknown>>; field: string }) => void | Promise<void>
 }
 
-export type FormRule = FieldRule;
+export type FormRule = FormFieldRule;
 export type FormRules = Record<string, FormRule | FormRule[]>;
-export interface ValidatedError {
+export interface FormValidatedError {
   field: string;
   label: string;
   value: unknown;
@@ -131,7 +131,7 @@ export interface FieldValidation {
   rules?: FormRule | FormRule[];
 }
 
-export async function validateItem({model, candidate, field, label, required, emptyValues, rules, validateMessages}: FieldValidation): Promise<ValidatedError | undefined> {
+export async function validateItem({model, candidate, field, label, required, emptyValues, rules, validateMessages}: FieldValidation): Promise<FormValidatedError | undefined> {
   const value = candidate ? candidate.value : fieldValue(model, field);
   if (candidate) model = withFieldValue(model ?? {}, field, value);
   const list = rules ? [...(Array.isArray(rules) ? rules : [rules])] : [];

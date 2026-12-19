@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { FieldEditMode, FormContentAlign, FormLayout } from "@cedar-design/ui-react/form";
+import type { FormFieldEditMode, FormContentAlign, FormLayout } from "@cedar-design/ui-react/form";
 
 const layoutOptions = [
   { label: "vertical", value: "vertical" },
@@ -29,7 +29,7 @@ const layoutDescriptions: Record<FormLayout, string> = {
   inline: "字段依次横向排列，空间不足时换行。",
 };
 
-const modeDescriptions: Record<FieldEditMode | "readPretty", string> = {
+const modeDescriptions: Record<FormFieldEditMode | "readPretty", string> = {
   direct: "直接在表单中编辑字段值。",
   click: "单击字段值进入编辑弹层，确认后保存。",
   dblclick: "双击字段值进入编辑弹层，确认后保存。",
@@ -39,7 +39,7 @@ const modeDescriptions: Record<FieldEditMode | "readPretty", string> = {
 export default function FormLayoutState() {
   const [layout, setLayout] = useState<FormLayout>("horizontal");
   const [itemLayout, setItemLayout] = useState<FormLayout | "inherit">("inherit");
-  const [mode, setMode] = useState<FieldEditMode>("direct");
+  const [mode, setMode] = useState<FormFieldEditMode>("direct");
   const [readPretty, setReadPretty] = useState(false);
   const [contentAlign, setContentAlign] = useState<FormContentAlign>("start");
   const [model, setModel] = useState({

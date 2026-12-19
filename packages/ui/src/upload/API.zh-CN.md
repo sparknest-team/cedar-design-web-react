@@ -1,8 +1,8 @@
 ## Upload API
 
-从 `@cedar-design/ui-react/upload` 导入 `Upload`、`UploadProps`、`UploadInstance`、`useUploader` 及相关公开类型（`UploadFileItem`、`UploadStatus`、`UploadListType`、`UploadImageFit`、`UploadResolveType`、`UploadRejectedFile`、`UploadRequestOptions`、`UploadCustomRequest`、`UseUploaderOptions` 等）。样式入口为 `@cedar-design/ui-react/upload/style`。
+从 `@cedar-design/ui-react/upload` 导入 `Upload`、`UploadProps`、`UploadInstance`、`useUploader` 及相关公开类型（`UploadFileItem`、`UploadStatus`、`UploadListType`、`UploadImageFit`、`UploadResolveType`、`UploadRejectedFile`、`UploadRequestOptions`、`UploadCustomRequest`、`UploadUseUploaderOptions` 等）。样式入口为 `@cedar-design/ui-react/upload/style`。
 
-`useUploader(options: UseUploaderOptions)` 同时作为无 UI 上传队列与传输控制 Hook 导出。
+`useUploader(options: UploadUseUploaderOptions)` 同时作为无 UI 上传队列与传输控制 Hook 导出。
 
 ### 文件选择与队列校验属性
 

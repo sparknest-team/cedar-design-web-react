@@ -7,7 +7,6 @@ export type { DateTimePickerOptions } from "./DateTimeColumns";
 export { DateField as Date, DateField as _DateComponent, DateField as default } from "./DateField";
 export type { DateProps, DateInstance, DateSuffixIconScope, DateTriggerScope } from "./DateField";
 export { dateProps, datePickerProps } from "./props";
-export type { DateShortcut as ShortcutType } from "./use-date-panel-tools";
 export type { DateFormatMode as DateType, DateFormatMode as DatePickerType } from "./date-format";
 export type DateWeekStart = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 export type DatePickerInstance = HTMLDivElement;

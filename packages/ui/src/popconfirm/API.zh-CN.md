@@ -38,7 +38,7 @@
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | 默认触发元素节点。 |
-| `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | 自定义触发器渲染函数；需将 `scope.bindReference()` 返回的属性绑定到实际触发元素上。 |
+| `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | 自定义触发器渲染函数；需将 `scope.bindReference()` 返回的属性绑定到实际触发元素上。 |
 | `content` | `ReactNode` | 气泡确认框正文提示内容。 |
 | `icon` | `ReactNode` | 自定义提示图标，覆盖 `status` 对应的默认状态图标。 |
 

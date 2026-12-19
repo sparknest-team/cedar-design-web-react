@@ -9,7 +9,7 @@ import {mapFields,type MapValue} from "./model";
 import {getMapInitData} from "./utils";
 import {startMapSession} from "./sdk-session";
 import type {MapSdk} from "./sdk";
-import type {MapFetch,MapGeocoderHandler,PoiKeys} from "./types";
+import type {MapFetch,MapGeocoderHandler,MapPoiKeys} from "./types";
 
 export interface MapProps extends Omit<HTMLAttributes<HTMLDivElement>,"onChange"|"onError"|"defaultValue"> {
   sdk?:MapSdk;
@@ -23,8 +23,8 @@ export interface MapProps extends Omit<HTMLAttributes<HTMLDivElement>,"onChange"
   fetch?:MapFetch;
   value:MapValue;
   defaultValue?:MapValue;
-  valueKeyScope?:PoiKeys[];
-  valueKeyAlias?:Partial<Record<PoiKeys,string>>;
+  valueKeyScope?:MapPoiKeys[];
+  valueKeyAlias?:Partial<Record<MapPoiKeys,string>>;
   showMapTips?:boolean;
   showName?:boolean;
   showLocateMeButton?:boolean;

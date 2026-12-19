@@ -5,4 +5,4 @@ export type { DialogConfig, DialogMethod, DialogRenderContent, DialogReturn, Dia
 export type DialogMessageAlign = NonNullable<import("./DialogPanel").DialogPanelProps["messageAlign"]>;
 export type DialogTitleAlign = NonNullable<import("./DialogPanel").DialogPanelProps["titleAlign"]>;
 export { dialogProps, dialogStatuses, type DialogStatus } from "./props";
-export type { ActionGuardContext as BeforeHookContext, BeforeHookDone } from "../_utils/before-hook";
+export type { ActionGuardContext as DialogBeforeHookContext, BeforeHookDone as DialogBeforeHookDone } from "../_utils/before-hook";

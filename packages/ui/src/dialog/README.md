@@ -1,6 +1,6 @@
 # Dialog
 
-回调形式的 `beforeClose` 会等待 `done()` 允许关闭，或 `done(false)` 拒绝关闭。React Activity 隐藏弹窗或组件卸载时，可用 `context.signal` 取消等待中的工作。恢复显示后，用户可以重新确认。从 dialog 子入口可导入 `DialogBeforeClose`、`BeforeHookContext` 和 `BeforeHookDone`。
+回调形式的 `beforeClose` 会等待 `done()` 允许关闭，或 `done(false)` 拒绝关闭。React Activity 隐藏弹窗或组件卸载时，可用 `context.signal` 取消等待中的工作。恢复显示后，用户可以重新确认。从 dialog 子入口可导入 `DialogBeforeClose`、`DialogBeforeHookContext` 和 `DialogBeforeHookDone`。
 
 [归档草稿](./__demos__/DialogDemo.zh-CN.tsx)
 

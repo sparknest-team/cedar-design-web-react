@@ -55,7 +55,7 @@
 
 ### NavMenu 实例方法
 
-通过 `ref`（类型 `NavMenuInstance` / `NavMenuExposed`）调用以下方法。
+通过 `ref`（类型 `NavMenuInstance` / `NavMenuExpose`）调用以下方法。
 
 | 方法 | 参数 / 返回值 | 说明 |
 | --- | --- | --- |
@@ -91,13 +91,13 @@
 
 ### NavMenuItem 渲染属性
 
-`NavMenuItemSlotContext` 提供 `{ value, selectedOption, active, open, select, close }`，便于自定义业务面板内部读取状态并提交选择或收起面板。
+`NavMenuItemSlotProps` 提供 `{ value, selectedOption, active, open, select, close }`，便于自定义业务面板内部读取状态并提交选择或收起面板。
 
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
 | `label` | `ReactNode \| ((context: NavMenuRenderContext) => ReactNode)` | 业务入口触发按钮展示文案（未提供 `children` 时使用）。 |
-| `children` | `ReactNode \| ((scope: NavMenuItemSlotContext) => ReactNode)` | 业务入口触发区自定义内容或作用域渲染函数。 |
-| `content` | `ReactNode \| ((scope: NavMenuItemSlotContext) => ReactNode)` | 自定义入口弹出业务面板内容或作用域渲染函数。 |
+| `children` | `ReactNode \| ((scope: NavMenuItemSlotProps) => ReactNode)` | 业务入口触发区自定义内容或作用域渲染函数。 |
+| `content` | `ReactNode \| ((scope: NavMenuItemSlotProps) => ReactNode)` | 自定义入口弹出业务面板内容或作用域渲染函数。 |
 | `renderOptionLabel` | `(context: NavMenuRenderContext) => ReactNode` | 自定义入口面板内 `options` 节点的标签渲染。 |
 | `renderOptionIcon` | `(context: NavMenuRenderContext) => ReactNode` | 自定义入口面板内 `options` 节点的图标渲染。 |
 | `renderOptionExtra` | `(context: NavMenuRenderContext) => ReactNode` | 自定义入口面板内 `options` 节点的附加内容渲染。 |
@@ -112,7 +112,7 @@
 
 ### NavMenuItem 实例方法
 
-通过入口 `ref`（类型 `NavMenuItemInstance` / `NavMenuItemExposed`）调用以下方法。
+通过入口 `ref`（类型 `NavMenuItemInstance` / `NavMenuItemExpose`）调用以下方法。
 
 | 方法 | 参数 / 返回值 | 说明 |
 | --- | --- | --- |

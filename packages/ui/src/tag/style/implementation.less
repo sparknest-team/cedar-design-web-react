@@ -252,7 +252,10 @@
   }
 
   &--checkable&--checked&--variant-standard:not(.c-tag--loading):hover {
-    background-color: var(--c-internal-tag-standard-background-color-hover, var(--c-internal-tag-standard-background-color));
+    background-color: var(
+      --c-internal-tag-standard-background-color-hover,
+      var(--c-internal-tag-standard-background-color)
+    );
     border-color: var(--c-internal-tag-standard-border-hover, var(--c-internal-tag-standard-border-color));
   }
 

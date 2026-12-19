@@ -1,6 +1,6 @@
 # Watermark API
 
-Import `Watermark` and related types (`WatermarkProps`, `WatermarkInstance`, `WatermarkExposed`, `WatermarkFont`, `WatermarkError`) from `@cedar-design/ui-react/watermark` and its stylesheet from `@cedar-design/ui-react/watermark/style`.
+Import `Watermark` and related types (`WatermarkProps`, `WatermarkInstance`, `WatermarkExpose`, `WatermarkFont`, `WatermarkError`) from `@cedar-design/ui-react/watermark` and its stylesheet from `@cedar-design/ui-react/watermark/style`.
 
 `Watermark` places a decorative, pointer-transparent layer over its children. The root `div` accepts native `HTMLAttributes<HTMLDivElement>` attributes (except native `content` and `onError`).
 
@@ -38,7 +38,7 @@ Import `Watermark` and related types (`WatermarkProps`, `WatermarkInstance`, `Wa
 
 ### Watermark Instance Methods
 
-Access `WatermarkInstance` (aliased as `WatermarkExposed`) via `ref`:
+Access `WatermarkInstance` (aliased as `WatermarkExpose`) via `ref`:
 
 | Method | Signature | Description |
 | --- | --- | --- |

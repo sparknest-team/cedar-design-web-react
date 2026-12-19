@@ -6,7 +6,7 @@ import { typographyProps, typographyTextProps, typographyTitleProps, typographyP
 import { Tooltip } from "../tooltip";
 import { Popover } from "../popover";
 import { useI18n } from "../locale";
-import { useMeasurement, type EllipsisConfig } from "./measurement";
+import { useMeasurement, type TypographyEllipsisConfig } from "./measurement";
 import type { SemanticStatus } from "../_utils/constant";
 import { EditOperation, type EditProps } from "./EditOperation";
 import { CopyOperation, type CopyProps } from "./CopyOperation";
@@ -15,7 +15,7 @@ export type TypographyHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 export type TypographyParagraphSpacing = "default" | "close";
 export interface TypographyProps extends HTMLAttributes<HTMLElement> {ref?:Ref<HTMLElement>}
 export interface TypographyBaseProps extends Omit<TypographyProps,"onCopy"|"onChange">, CopyProps, EditProps {
-  ellipsis?: boolean | EllipsisConfig;
+  ellipsis?: boolean | TypographyEllipsisConfig;
   onEllipsis?: (clipped:boolean) => void;
   onExpand?: (expanded:boolean) => void;
   renderExpandNode?: (scope:{expanded:boolean}) => ReactNode;

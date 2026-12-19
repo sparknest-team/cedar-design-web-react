@@ -28,7 +28,7 @@
 | --- | --- | --- | --- |
 | `editMode` | `'direct' \| 'click' \| 'dblclick'` | `-` | 编辑模式，支持直接编辑或单击、双击弹层编辑，未指定时继承表单上下文。 |
 | `needConfirm` | `boolean` | `-` | 延迟编辑模式下是否需要确认后才提交。 |
-| `beforeCommit` | `BeforeFieldCommit` | `-` | 延迟编辑提交前的守卫，接收 `({ value, previousValue }, done, context)`；可返回布尔值、Promise 或调用 `done`，并可通过 `context.signal` 取消异步工作。 |
+| `beforeCommit` | `FormBeforeFieldCommit` | `-` | 延迟编辑提交前的守卫，接收 `({ value, previousValue }, done, context)`；可返回布尔值、Promise 或调用 `done`，并可通过 `context.signal` 取消异步工作。 |
 | `open` | `boolean` | `-` | 受控菜单或编辑弹层展开状态。 |
 | `defaultOpen` | `boolean` | `false` | 非受控初始展开状态。 |
 | `popupContainer` | `PopupContainer` | `-` | 下拉菜单或编辑弹层的挂载容器。 |
@@ -52,8 +52,8 @@
 | --- | --- | --- |
 | `renderOption` | `(person: PeopleSelectOption) => ReactNode` | 自定义下拉列表中的人员候选行内容。 |
 | `renderLabel` | `(person: PeopleSelectOption) => ReactNode` | 自定义字段中单个已选人员的标签内容。 |
-| `renderRead` | `(scope: PeopleSelectReadScope) => ReactNode` | 自定义阅读态与 `isLabel` 模式下的展示内容，参数包含 `{ value, person, people, text }`。 |
-| `renderActions` | `(scope: PeopleSelectActionScope) => ReactNode` | 自定义人员卡片/标签的联系操作区，参数包含 `{ person, disabled }`。 |
+| `renderRead` | `(scope: PeopleSelectReadSlotProps) => ReactNode` | 自定义阅读态与 `isLabel` 模式下的展示内容，参数包含 `{ value, person, people, text }`。 |
+| `renderActions` | `(scope: PeopleSelectActionSlotProps) => ReactNode` | 自定义人员卡片/标签的联系操作区，参数包含 `{ person, disabled }`。 |
 | `children` | `ReactNode` | 可选的声明式 `Select.Option` 子项，用于补充静态人员目录。 |
 
 ### 事件回调

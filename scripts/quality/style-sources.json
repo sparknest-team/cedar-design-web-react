@@ -1,6 +1,6 @@
 {
   "sourceRepository": "loca-spirit/cedar-design-web",
-  "sourceCommit": "154b357352bac33bfbf422d290461172debb20c6",
+  "sourceCommit": "5c746b6b9ed257784f6e05c64ada686f30d02d24",
   "note": "1:1 mirror of packages/ui/src/**/*.{less,css} and packages/ui/reset/index.css from cedar-design-web. Build and check:styles read this React repository exclusively; sync via pnpm sync:styles.",
   "files": [
     {
@@ -21,7 +21,7 @@
     },
     {
       "path": "_components/field-presentation/token.less",
-      "sha256": "f09ff54f3761a0914d58a9d45b1bf4d6ba1ecb3ecde7e24495479dbf1a2559c9"
+      "sha256": "c0978d60c7a1577381fb6bdab004a4e0ebc3954528615c00afbcee754c8685fc"
     },
     {
       "path": "_components/icon-hover/style/mixins.less",
@@ -49,7 +49,7 @@
     },
     {
       "path": "_components/selected-options/style/token.less",
-      "sha256": "8bcf404296ab0c2f2073fbb7f287e368f28ef5bb780ea3f1d387ae8b7659b137"
+      "sha256": "ddf26b8810a9a167e96beef31c7396478cb69427703486168c645af2e30bfe49"
     },
     {
       "path": "_components/selection-field/style/index.less",
@@ -89,7 +89,7 @@
     },
     {
       "path": "auto-complete/style/index.less",
-      "sha256": "2273938d77de15d3ad0550b4e2faeb641d22727f92e8a04696cb20439e3aa885"
+      "sha256": "c86aa63a3d4dcace17ebf9a8e583e70101f2a5251373776ec3ac69fa8096f434"
     },
     {
       "path": "auto-complete/style/token.less",
@@ -185,7 +185,7 @@
     },
     {
       "path": "checkbox/style/checkbox-segment.less",
-      "sha256": "2b557fd845a81e1de95e32b1a421834d088cbb9442e44b1e5acfd1b0945c04fe"
+      "sha256": "480a7e1d0dbe0e844cf59badcd8febb7f11a98fc489244c0bcafda4fe424dc74"
     },
     {
       "path": "checkbox/style/index.less",
@@ -277,7 +277,7 @@
     },
     {
       "path": "date/picker/style/week.less",
-      "sha256": "b7773626e7736acb3d5ed804248c74c90c96c3f6c34020fbc2179db5841f9886"
+      "sha256": "706a275356feb39e00d3db579bb759ac959a10dd4f1297b632628aba9e276daa"
     },
     {
       "path": "date/picker/style/year.less",
@@ -285,7 +285,7 @@
     },
     {
       "path": "descriptions/style/index.less",
-      "sha256": "99c958b14c1bdd12e4a3c5c404dbd4d0fa1007be17924d7a332a492e74370c0d"
+      "sha256": "3c53b0a950123f4f8c5b500e454a2561bea58d7b1e29d999309786dc2255342f"
     },
     {
       "path": "descriptions/style/token.less",
@@ -341,7 +341,7 @@
     },
     {
       "path": "field-decorator/style/field-status.less",
-      "sha256": "0452aa5e1c356d8b956dad11a8f57b902c61da1a265ba2188ec64491e50ec4c6"
+      "sha256": "ff0a6c452910bd17e719b36e4c5739acb93b97bc01c78d4559b02f5e7821fda4"
     },
     {
       "path": "field-decorator/style/index.less",
@@ -417,7 +417,7 @@
     },
     {
       "path": "image/style/preview.less",
-      "sha256": "754bbd1e73fea6ee3c5268ad94b625cc6427e4568a8528e7fdb7e9a7deacc893"
+      "sha256": "ce12f1de6e5178c26f117128a996c3ade21275861ade78fa49c7700067a053dc"
     },
     {
       "path": "image/style/token.less",
@@ -453,7 +453,7 @@
     },
     {
       "path": "input-tag/style/input-tag.less",
-      "sha256": "2a2d2581bcac07459775d123d6dc219da8a87b168ac5855d1422bd306d12df1a"
+      "sha256": "35b233bc6e375f964ee415eb9b21cd0e9f987515e5c2c842752e245c2edfd666"
     },
     {
       "path": "input-tag/style/token.less",
@@ -497,7 +497,7 @@
     },
     {
       "path": "list/style/appearance.less",
-      "sha256": "6e1793beb45ebc40b356cc078193f26733386c2f7fa0c56bee17aaa5b44abd7d"
+      "sha256": "1e411a70c243aac94d9331927476f3c4b2f0286351bd263d7aeb7f2f31220fbc"
     },
     {
       "path": "list/style/index.less",
@@ -513,7 +513,7 @@
     },
     {
       "path": "loading/style/index.less",
-      "sha256": "8a3c8122173e4e93b5fa2ea89a2f896d0370c1086ae87ba2fad4cbba0dd67dc7"
+      "sha256": "fe6489217b11dac4b6e76b4db3a15b6ee2b72ba2d24dfb413dd07e83c323cddc"
     },
     {
       "path": "loading/style/token.less",
@@ -545,7 +545,7 @@
     },
     {
       "path": "message/style/index.less",
-      "sha256": "53cc560418e30d546ae45646a8b0eb10bc25ed1441fc4aa55978304325abfddf"
+      "sha256": "e2220b41235734318f80044140ead02b1d1bfcebefd527eacb6c9a7e20ea9105"
     },
     {
       "path": "message/style/token.less",
@@ -561,11 +561,11 @@
     },
     {
       "path": "notification/style/index.less",
-      "sha256": "f7662e0b0706a19db952b92b211996402eb9d07f514591a9fc8c86644823daa9"
+      "sha256": "b68493e6d00d71590ec1af34953fa8e075bb88edd7607417e7331affbff57164"
     },
     {
       "path": "notification/style/token.less",
-      "sha256": "aa18dfe4a2ccaeb58464fac758e5dca28c135ea72cfe1f5c69a9d598e3dcc398"
+      "sha256": "ffeb9e551eb6dce9335f364451dc86cfe1e48fba196eadede21d8d2892c2b4ea"
     },
     {
       "path": "overflow-list/style/index.less",
@@ -621,7 +621,7 @@
     },
     {
       "path": "people-select/style/index.less",
-      "sha256": "c527a261046173ac5a03c570a2ed6797b64707463e57288e0175b511aad24513"
+      "sha256": "20bf72a19a1c40293bcc5fc13947da8a9978e28a36a25ef448e0145aada303f0"
     },
     {
       "path": "people-select/style/token.less",
@@ -669,11 +669,11 @@
     },
     {
       "path": "radio/style/radio-button-token.less",
-      "sha256": "fc71830557c442381fe482cb590a8f5ab7ef390db0c73b50b9c6d6ea40cf78f4"
+      "sha256": "47564b56b3d9fcbf6ca0b81601cf1bfc9a553427796aad86584faa898457040b"
     },
     {
       "path": "radio/style/radio-button.less",
-      "sha256": "88755e4f4f1930ce22e1524be35fa66453964dcffd5a994e945adc9504d76c31"
+      "sha256": "b19d4a067c3ec3c3fe0b2711863c0da19a43e3386366ae9e32af774bbef21025"
     },
     {
       "path": "radio/style/radio-core-token.less",
@@ -705,7 +705,7 @@
     },
     {
       "path": "resize-box/style/index.less",
-      "sha256": "103354366c3fee341b709aea9afa3021aaecd18888ed4ebd73528ac7cc554180"
+      "sha256": "caece36fde0731d67473623c181438aa9578dd4b0154a2600ea978e1effd1dd2"
     },
     {
       "path": "resize-box/style/token.less",
@@ -713,7 +713,7 @@
     },
     {
       "path": "result/style/index.less",
-      "sha256": "c7ad1a4c23c379f9a9c67cf3821ca13235da3e5b175f6290f4947752ce55d0d9"
+      "sha256": "87b89dc53d3dfa5463bacd3c89163d1d26f7b3c53c9ed4e4dd4a22530a55a366"
     },
     {
       "path": "result/style/token.less",
@@ -777,7 +777,7 @@
     },
     {
       "path": "skeleton/style/implementation.less",
-      "sha256": "5e35283a3cc76d72c2c330c4b139e91210409147be82c3bc4d10c8b0da1e0125"
+      "sha256": "3e700d41c93e4703c931e74f30dbd5439fb3ae0652d4fa91d341fc384fd15016"
     },
     {
       "path": "skeleton/style/index.less",
@@ -833,15 +833,15 @@
     },
     {
       "path": "steps/style/arrow.less",
-      "sha256": "18ea7a00f55df55bd3fbba91114174c7a12e214d8fb43a8ecaa70f34016ea45a"
+      "sha256": "be704f44141468d694e0e734d0acb3d4fc322b42fe31e795d78c5190a50f30a7"
     },
     {
       "path": "steps/style/circle.less",
-      "sha256": "c687f42ca62014f220489c28281633cef34f47ccbd9425a81d03275c4ed01561"
+      "sha256": "3fcbefebfda5b17bdf3419ca5782d2ac52bf4977083744a292ca6d5eb2f04d07"
     },
     {
       "path": "steps/style/dot.less",
-      "sha256": "a212aa608b7e32229f1097c7831883cb549b04ee0893947fa0e6cb0427069663"
+      "sha256": "099919a07827d1276cb9d25806b752c7a4802ff5d3d04fa953c73d9f53441fd9"
     },
     {
       "path": "steps/style/index.less",
@@ -961,7 +961,7 @@
     },
     {
       "path": "table/core/style/index.less",
-      "sha256": "1e110449e003f0e5f2217da56b76b4fe41e3c6b4889f9ede082851af9e9ed061"
+      "sha256": "3de3a469cbcd02f4fcb712ac291c28298cedf84c6859fa7e6d773ecfc343050e"
     },
     {
       "path": "table/core/style/token.less",
@@ -989,7 +989,7 @@
     },
     {
       "path": "tag/style/implementation.less",
-      "sha256": "25491ff0efdc2633aad9a0b8c73e0d5dae49ed46627fff1311aa18442fb68928"
+      "sha256": "b5c822b53f38726bff6a40ef6ac6517afb8d2df257ed2910697b9b49b09bc1f6"
     },
     {
       "path": "tag/style/index.less",
@@ -1017,7 +1017,7 @@
     },
     {
       "path": "time/picker/style/token.less",
-      "sha256": "8359ae3de9e956402e11dfcdfc3eaa470a95e03a9497a458b12c5e5749d7c044"
+      "sha256": "72d1e6ec2b3f74b49321b3b6e66aaac82542dc6252d5eae1df17cfd4afc566a8"
     },
     {
       "path": "timeline/style/horizontal.less",
@@ -1065,7 +1065,7 @@
     },
     {
       "path": "tree/style/index.less",
-      "sha256": "e076405a1faec94dcc701691cefb7b7b5769a1cbbd5ae463ac73ecf2f0ce0508"
+      "sha256": "0eebbbafffdba3adf091b037ee0ffd6526eba62870dbcd4b09918acaebeb19cd"
     },
     {
       "path": "tree/style/token.less",
@@ -1081,7 +1081,7 @@
     },
     {
       "path": "typography/style/index.less",
-      "sha256": "09fa90a130a5bc3c59ddc1524ca18f3bbd8338fff4a019e6c46bce6d3fecc355"
+      "sha256": "e4a45385c9a866c8762868e9a2f14b291cf2f86d5b3ddabe3d351be46b88397c"
     },
     {
       "path": "typography/style/token.less",

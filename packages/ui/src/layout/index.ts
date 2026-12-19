@@ -15,7 +15,7 @@ export {
 export type {
   LayoutProps,
   LayoutInstance,
-  SiderProps,
+  LayoutSiderProps,
   LayoutContentProps,
   LayoutHeaderProps,
   LayoutFooterProps,

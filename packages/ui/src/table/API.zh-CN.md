@@ -71,7 +71,7 @@
 | `renderSummaryCell` | `(scope: { record: TableData; column: TableColumnData; rowIndex: number }) => ReactNode` | 汇总行单元格内容渲染函数。 |
 | `renderExpandRow` | `(record: TableData) => ReactNode` | 可展开行的详情面板渲染函数。 |
 | `renderExpandIcon` | `(expanded: boolean, record: TableData) => ReactNode` | 自定义展开与收起按钮图标渲染函数。 |
-| `renderPagination` | `(scope: TablePaginationScope) => ReactNode` | 仅替换表格管理的分页栏分页器内容，`scope` 提供 `{ page, pageSize, total, onChange, onPageSizeChange }`。 |
+| `renderPagination` | `(scope: TablePaginationSlotProps) => ReactNode` | 仅替换表格管理的分页栏分页器内容，`scope` 提供 `{ page, pageSize, total, onChange, onPageSizeChange }`。 |
 | `renderHead` | `TableHeadRenderer` | 用回调提供的属性替换原生 `<thead>` 元素，自定义结构需保留表头语义。 |
 | `renderHeaderCellElement` | `TableHeaderCellElementRenderer` | 用回调提供的 `{ column, props, surface }` 替换原生 `<th>` 元素，自定义结构需保留表头关联属性。 |
 | `renderBody` | `TableBodyRenderer` | 用回调提供的属性替换原生 `<tbody>` 元素。 |

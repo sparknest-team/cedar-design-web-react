@@ -13,7 +13,7 @@ export interface LoadingOverlayProps extends Pick<LoadingProps, "loading" | "tip
 }
 
 export type LoadingOptions = Omit<LoadingOverlayProps, "host" | "loading"> & { loading: boolean };
-export type ElementLoading = NonNullable<LoadingOverlayProps["host"]>;
+export type LoadingElement = NonNullable<LoadingOverlayProps["host"]>;
 
 const busyHosts = new WeakMap<HTMLElement, { count: number; previous: string | null }>();
 const positionedHosts = new WeakMap<HTMLElement, { count: number; owned: boolean }>();

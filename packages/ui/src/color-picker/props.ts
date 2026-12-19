@@ -8,11 +8,11 @@ import { colors } from "./colors";
 export const colorPickerVariants = fieldVariants;
 export type ColorPickerVariant = (typeof colorPickerVariants)[number];
 
-export type RGB = ReturnType<typeof import("../_utils/color").hsvToRgb>;
-export type HSV = ReturnType<typeof import("../_utils/color").rgbToHsv>;
-export interface Color {
-  hsv: HSV;
-  rgb: RGB;
+export type ColorPickerRGB = ReturnType<typeof import("../_utils/color").hsvToRgb>;
+export type ColorPickerHSV = ReturnType<typeof import("../_utils/color").rgbToHsv>;
+export interface ColorPickerColor {
+  hsv: ColorPickerHSV;
+  rgb: ColorPickerRGB;
   hex: string;
 }
 export interface ColorPickerTriggerSlotProps {

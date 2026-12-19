@@ -26,7 +26,7 @@
 | `open` | `boolean` | - | 受控浮层或延迟编辑器的打开状态。 |
 | `defaultOpen` | `boolean` | `false` | 非受控初始打开状态。 |
 | `popupContainer` | `PopupContainer` | - | 取色浮层或延迟编辑器的挂载位置；传 `false` 原地渲染。 |
-| `beforeCommit` | `BeforeFieldCommit<string \| null \| undefined>` | - | 延迟编辑模式中确认提交前执行的守卫函数，可返回布尔值、`Promise` 或调用 `done`，并可通过 `context.signal` 处理取消。 |
+| `beforeCommit` | `FormBeforeFieldCommit<string \| null \| undefined>` | - | 延迟编辑模式中确认提交前执行的守卫函数，可返回布尔值、`Promise` 或调用 `done`，并可通过 `context.signal` 处理取消。 |
 | `readPretty` | `boolean` | - | 是否开启只读阅读态展示；未设置时继承表单状态。 |
 | `emptyText` | `string` | - | 阅读态下空值的回退展示文案。 |
 | `emptyValues` | `readonly unknown[]` | - | 判定为空值的列表，覆盖继承的表单空值规则。 |

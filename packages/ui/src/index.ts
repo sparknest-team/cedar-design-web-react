@@ -6,7 +6,6 @@ export type {
   ButtonVariant,
   ButtonLoadingMode,
   ButtonGroupProps,
-  ButtonGroupShape,
   ButtonGroupInstance,
   LoadingType,
 } from "./button";
@@ -46,7 +45,7 @@ export * from "./alert";
 export * from "./locale";
 export * from "./config-provider";
 export * from "./empty";
-export { Loading, LoadingOverlay, type LoadingOverlayProps, type LoadingOptions, type ElementLoading } from "./loading";
+export { Loading, LoadingOverlay, type LoadingOverlayProps, type LoadingOptions, type LoadingElement } from "./loading";
 export type { LoadingProps, LoadingSize, LoadingInstance } from "./loading";
 export * from "./avatar";
 export * from "./popover";
@@ -111,7 +110,6 @@ export * from "./field-decorator";
 export * from "./overflow-list";
 
 export * from "./color-picker";
-export type { Color as ColorPickerColor } from "./color-picker";
 export { Color } from "./color";
 export * from "./color";
 

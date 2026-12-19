@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { BeforeFieldCommit, FormInstance, FormRules } from "@cedar-design/ui-react/form";
+import type { FormBeforeFieldCommit, FormInstance, FormRules } from "@cedar-design/ui-react/form";
 
 type Scenario = "success" | "failure" | "reset" | "disabled" | "readonly";
 
@@ -51,7 +51,7 @@ export default function FormPresentationState() {
     pendingRef.current?.finish(false, true);
   }, []);
 
-  const save = useCallback<BeforeFieldCommit>((_payload, _done, { signal }) => {
+  const save = useCallback<FormBeforeFieldCommit>((_payload, _done, { signal }) => {
     return new Promise((resolve, reject) => {
       let timerId: ReturnType<typeof setTimeout> | undefined;
       let settled = false;

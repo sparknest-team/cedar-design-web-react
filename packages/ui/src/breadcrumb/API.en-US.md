@@ -16,7 +16,7 @@ Import `Breadcrumb`, `BreadcrumbItem`, and their types from `@cedar-design/ui-re
 | `children` | `ReactNode` | `Breadcrumb.Item` (`BreadcrumbItem`) children when `routes` is not used. |
 | `separator` | `ReactNode`, default `'/'` | Default separator rendered between items; individual items can override it. |
 | `itemRender` | `(scope: { route: BreadcrumbRoute; routes: BreadcrumbRoute[]; paths: string[] }) => ReactNode` | Custom renderer for each route entry or link when `routes` is provided. |
-| `moreIcon` | `(scope: BreadcrumbMoreIconSlotData) => ReactNode` | Custom overflow icon renderer receiving `{ omittedItems, count, start, end }`. |
+| `moreIcon` | `(scope: BreadcrumbMoreIconSlotProps) => ReactNode` | Custom overflow icon renderer receiving `{ omittedItems, count, start, end }`. |
 
 ### Breadcrumb Event Callbacks
 

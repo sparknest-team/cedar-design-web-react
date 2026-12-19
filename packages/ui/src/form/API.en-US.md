@@ -54,7 +54,7 @@ Access both the native `HTMLFormElement` and the imperative commands below throu
 | `validateField` | `(fields: string \| string[], callback?: (errors: FormValidateErrors) => void) => Promise<FormValidateErrors>` | Validates one or more field paths; resolves to `undefined` when valid or to a keyed error record on failure. |
 | `clearValidate` | `(fields?: string \| string[]) => void` | Clears validation feedback and invalidates pending validation results for the selected fields (or all fields when omitted). |
 | `resetFields` | `(fields?: string \| string[]) => void` | Restores each selected field’s captured initial baseline value and cancels any open draft; a reused item remembers separate initial values per field path. |
-| `setFields` | `(patches: Record<string, FieldData>) => void` | Applies `FieldData` patches (`{ value?, status?, message? }`) to update model values, feedback status, or server messages. |
+| `setFields` | `(patches: Record<string, FormFieldData>) => void` | Applies `FormFieldData` patches (`{ value?, status?, message? }`) to update model values, feedback status, or server messages. |
 | `scrollToField` | `(field: string, options?: FormScrollOptions) => void` | Scrolls to reveal `field` within the form, accepting optional `FormScrollOptions` for alignment and scroll behavior. |
 
 ### FormItem Props
@@ -80,7 +80,7 @@ A native `<label>` can focus an explicitly linked `Slider` thumb; clicking conte
 | `hideAsterisk` | `boolean` | `false` | Hides the visual required asterisk marker. |
 | `asteriskPosition` | `'start' \| 'end'` | `'start'` | Places the required asterisk at the `'start'` or `'end'` of the label. |
 | `rules` | `FormRule \| FormRule[]` | - | Item-level validation rules; take precedence over `Form` `rules` for this item. |
-| `validateTrigger` | `ValidateTrigger \| readonly ValidateTrigger[]` | `'change'` | Validation trigger(s) from `'change'`, `'input'`, `'focus'`, `'blur'`, or `'clear'`; pass `[]` to run only on manual validation and form submission. |
+| `validateTrigger` | `FormValidateTrigger \| readonly FormValidateTrigger[]` | `'change'` | Validation trigger(s) from `'change'`, `'input'`, `'focus'`, `'blur'`, or `'clear'`; pass `[]` to run only on manual validation and form submission. |
 | `validateStatus` | `'success' \| 'warning' \| 'danger' \| 'validating'` | - | Overrides the displayed validation status. |
 | `feedback` | `boolean` | `false` | Enables status feedback indicators on supporting fields. |
 

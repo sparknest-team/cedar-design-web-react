@@ -6,7 +6,7 @@
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `InputTagValue`（`InputTagItem \| InputTagItem[] \| null`） | - | 受控标签值，支持字符串、数字或 `TagData` 标签对象；多选模式下使用数组。 |
+| `value` | `InputTagValue`（`InputTagItem \| InputTagItem[] \| null`） | - | 受控标签值，支持字符串、数字或 `InputTagData` 标签对象；多选模式下使用数组。 |
 | `defaultValue` | `InputTagValue` | - | 非受控初始值（`multiple={true}` 默认 `[]`，单选默认 `null`）。 |
 | `multiple` | `boolean` | `true` | 是否使用多标签数组模型。 |
 | `inputValue` | `string` | - | 受控独立管理当前的输入或搜索词文本。 |
@@ -23,9 +23,9 @@
 | `searchDelay` | `number` | `250` | 触发候选搜索的防抖延迟毫秒数（有限非负数）。 |
 | `autoCommitSingle` | `boolean` | `false` | 当搜索结果仅剩唯一一项可用候选时是否自动提交选中。快速连按方向键会基于最新高亮项移动并跳过禁用项；候选面板关闭后，随后到达的 `Enter` 或点击不会选中已关闭的旧候选。 |
 | `fieldNames` | `InputTagFieldNames` | - | 映射选项记录中的 `value`、`label`、`closable`、`disabled`、`tagProps` 字段名。 |
-| `cachedOptions` | `ReadonlyMap<string \| number, TagData>` | - | 用于反查已选标签元数据的外部选项缓存表。 |
-| `fallbackOption` | `(value: string \| number) => TagData \| null \| undefined` | - | 当前选项与缓存中均不存在某个已选值时，用于构造回退 `TagData` 的函数。 |
-| `formatLabel` | `(data: TagData) => string` | - | 将 `TagData` 格式化为标签纯文本名称。 |
+| `cachedOptions` | `ReadonlyMap<string \| number, InputTagData>` | - | 用于反查已选标签元数据的外部选项缓存表。 |
+| `fallbackOption` | `(value: string \| number) => InputTagData \| null \| undefined` | - | 当前选项与缓存中均不存在某个已选值时，用于构造回退 `InputTagData` 的函数。 |
+| `formatLabel` | `(data: InputTagData) => string` | - | 将 `InputTagData` 格式化为标签纯文本名称。 |
 | `editMode` | `'direct' \| 'click' \| 'dblclick'` | `'direct'` | 编辑模式；`'direct'` 直接原地编辑，`'click'` 与 `'dblclick'` 在弹层中编辑草稿并在确认后发布。候选列表在键盘导航时会自动滚动，候选展开期间也可直接确认已选标签；连续关闭多个标签时按各自点击的位置准确移除。取消弹层编辑后，已排队的输入、粘贴、按键以及选择、移除和清空操作都会被丢弃。 |
 | `open` | `boolean` | - | 延迟编辑弹层的受控打开状态。 |
 | `defaultOpen` | `boolean` | `false` | 延迟编辑弹层的非受控初始打开状态。 |
@@ -47,7 +47,7 @@
 
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
-| `renderLabel` | `(data: TagData) => ReactNode` | 自定义单个已选标签内部的展示内容。 |
+| `renderLabel` | `(data: InputTagData) => ReactNode` | 自定义单个已选标签内部的展示内容。 |
 | `prefix` | `ReactNode` | 字段前侧装饰节点。 |
 | `suffix` | `ReactNode` | 字段后侧装饰节点。 |
 | `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空图标按钮渲染函数。 |

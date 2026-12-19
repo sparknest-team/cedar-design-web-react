@@ -3,7 +3,6 @@ import { controlShapes, type ControlShape } from "../_utils/constant";
 import { buttonProps, type ButtonOwnProps } from "./props";
 
 export const buttonGroupShapes = controlShapes;
-export type ButtonGroupShape = ControlShape;
 
 export type ButtonGroupProps = Pick<
   ButtonOwnProps,
@@ -16,7 +15,7 @@ export type ButtonGroupProps = Pick<
   | "stacked"
   | "elevation"
 > &
-  HTMLAttributes<HTMLDivElement> & { shape?: ButtonGroupShape; vertical?: boolean };
+  HTMLAttributes<HTMLDivElement> & { shape?: ControlShape; vertical?: boolean };
 
 type GroupState = Required<Pick<ButtonGroupProps,
   "status" | "size" | "variant" | "shape" | "disabled" | "stacked" | "vertical" | "elevation"
@@ -29,7 +28,7 @@ export const buttonGroupProps = {
   status: { ...buttonProps.status, default: "default" },
   size: { ...buttonProps.size, default: undefined },
   variant: { ...buttonProps.variant, default: "outline" },
-  shape: { type: String, default: "default", validator: (v: ButtonGroupShape) => buttonGroupShapes.includes(v) },
+  shape: { type: String, default: "default", validator: (v: ControlShape) => buttonGroupShapes.includes(v) },
   color: String,
   textColor: String,
   disabled: Boolean,

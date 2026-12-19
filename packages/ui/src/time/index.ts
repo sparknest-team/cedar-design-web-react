@@ -9,10 +9,10 @@ export type {TimeValue} from "./time-value";
 export type {TimeStep,TimeDisabledRules} from "./time-rules";
 
 export type TimePickerInstance = HTMLDivElement;
-export type TimeReadScope = Parameters<NonNullable<TimeProps["renderRead"]>>[0];
-export type TimeActionsScope = Parameters<NonNullable<TimeProps["renderActions"]>>[0];
+export type TimeReadSlotProps = Parameters<NonNullable<TimeProps["renderRead"]>>[0];
+export type TimeActionsSlotProps = Parameters<NonNullable<TimeProps["renderActions"]>>[0];
 export type { TimeInstance as TimeExpose } from "./TimeField";
-export type TimeSuffixIconScope = Parameters<NonNullable<TimeProps["renderSuffixIcon"]>>[0];
+export type TimeSuffixIconSlotProps = Parameters<NonNullable<TimeProps["renderSuffixIcon"]>>[0];
 export type { TimePanelPresentationProps, TimeWheelPresentationProps, TimePopupPresentationProps } from "./presentation-props";
 
 export type TimeEmits = Pick<TimeProps,

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ColorValue } from "@cedar-design/ui-react/color";
-import type { FieldEditMode } from "@cedar-design/ui-react/form";
+import type { FormFieldEditMode } from "@cedar-design/ui-react/form";
 import type { InputTagValue } from "@cedar-design/ui-react/input-tag";
 import type { TransferTargetItem } from "@cedar-design/ui-react/transfer";
 
@@ -28,7 +28,7 @@ const outputStyle = {
 } as const;
 
 export default function FormFieldSpecialized() {
-  const [editMode, setEditMode] = useState<FieldEditMode>("direct");
+  const [editMode, setEditMode] = useState<FormFieldEditMode>("direct");
   const [model, setModel] = useState<{
     mention: string | null;
     color: ColorValue;

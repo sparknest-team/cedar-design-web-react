@@ -39,9 +39,9 @@ Import `Carousel`, `CarouselItem`, and their types from `@cedar-design/ui-react/
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `children` | `ReactNode` | Slide elements wrapped with `Carousel.Item` (`CarouselItem`). |
-| `renderPrev` | `(scope: CarouselSlotScope) => ReactNode` | Custom renderer for the previous control; `scope` provides `next`, `prev`, `to`, `resize`, `slideNumber`, `length`, and `hovering`. |
-| `renderNext` | `(scope: CarouselSlotScope) => ReactNode` | Custom renderer for the next control; receives the same `CarouselSlotScope`. |
-| `renderIndicator` | `(scope: CarouselSlotScope) => ReactNode` | Custom renderer for the indicators; receives the same `CarouselSlotScope`. |
+| `renderPrev` | `(scope: CarouselSlotProps) => ReactNode` | Custom renderer for the previous control; `scope` provides `next`, `prev`, `to`, `resize`, `slideNumber`, `length`, and `hovering`. |
+| `renderNext` | `(scope: CarouselSlotProps) => ReactNode` | Custom renderer for the next control; receives the same `CarouselSlotProps`. |
+| `renderIndicator` | `(scope: CarouselSlotProps) => ReactNode` | Custom renderer for the indicators; receives the same `CarouselSlotProps`. |
 
 ### Carousel Event Callbacks
 

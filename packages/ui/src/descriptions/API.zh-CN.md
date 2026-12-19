@@ -6,7 +6,7 @@
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `data` | `readonly DescData[]` | `[]` | 包含 `label`、`value` 和可选 `span` 的描述记录数组；也可改用 `DescriptionsItem` 子节点声明。 |
+| `data` | `readonly DescriptionsData[]` | `[]` | 包含 `label`、`value` 和可选 `span` 的描述记录数组；也可改用 `DescriptionsItem` 子节点声明。 |
 | `column` | `number \| ResponsiveValue` | `3` | 单行展示的固定列数或断点对象；响应式列数按组件所属文档的视口宽度计算。 |
 | `layout` | `'horizontal' \| 'vertical' \| 'inline-horizontal' \| 'inline-vertical' \| 'inline-auto'` | `'horizontal'` | 标签与值的排列布局方式。 |
 | `tableLayout` | `'auto' \| 'fixed'` | `'auto'` | 底层表格的 `table-layout` 列宽计算策略。 |
@@ -25,8 +25,8 @@
 | --- | --- | --- |
 | `title` | `ReactNode` | 描述列表顶部标题内容，同时可用于自动关联表格的可访问名称。 |
 | `children` | `ReactNode` | 子级 `DescriptionsItem`（`Descriptions.DescriptionsItem`）节点列表。 |
-| `renderLabel` | `(scope: { index: number; data: DescData; label: ReactNode \| (() => ReactNode) }) => ReactNode` | 使用 `data` 配置时自定义每条记录的标签渲染。 |
-| `renderValue` | `(scope: { index: number; data: DescData; value: ReactNode \| (() => ReactNode) }) => ReactNode` | 使用 `data` 配置时自定义每条记录的值渲染。 |
+| `renderLabel` | `(scope: { index: number; data: DescriptionsData; label: ReactNode \| (() => ReactNode) }) => ReactNode` | 使用 `data` 配置时自定义每条记录的标签渲染。 |
+| `renderValue` | `(scope: { index: number; data: DescriptionsData; value: ReactNode \| (() => ReactNode) }) => ReactNode` | 使用 `data` 配置时自定义每条记录的值渲染。 |
 
 ### Descriptions 实例引用
 

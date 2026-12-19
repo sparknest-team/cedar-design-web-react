@@ -12,8 +12,8 @@
 | --- | --- | --- | --- |
 | `value` | `MapValue`（`Record<string, unknown>`，必填） | - | 受控地址与经纬度模型对象。 |
 | `defaultValue` | `MapValue` | - | 初始化缺省经纬度等字段时使用的回退默认值对象。 |
-| `valueKeyScope` | `PoiKeys[]` | - | 限定需要读取和回写更新的 POI 字段范围（默认包含 `longitude`、`latitude`、`address`、`name`、`adcode`、`countryCode`、`city`、`country`）。 |
-| `valueKeyAlias` | `Partial<Record<PoiKeys, string>>` | - | 将标准 POI 字段名映射为业务模型中的自定义键名。 |
+| `valueKeyScope` | `MapPoiKeys[]` | - | 限定需要读取和回写更新的 POI 字段范围（默认包含 `longitude`、`latitude`、`address`、`name`、`adcode`、`countryCode`、`city`、`country`）。 |
+| `valueKeyAlias` | `Partial<Record<MapPoiKeys, string>>` | - | 将标准 POI 字段名映射为业务模型中的自定义键名。 |
 | `mapType` | `'amaps' \| 'google' \| 'qqmaps'` | `'qqmaps'` | 选择地图服务类型（开启 `isInternational` 时自动使用 `'google'`）。 |
 | `sdk` | `MapSdk` | - | 显式注入实现地图运行时契约的地图 SDK 适配器对象。 |
 | `basePath` | `string` | `'/pe/powerpro'` | 默认逆地理编码与 SDK 服务基础路径前缀。 |

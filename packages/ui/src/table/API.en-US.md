@@ -71,7 +71,7 @@ When React `Activity` hides a table, pending child-row loads are retired. Restor
 | `renderSummaryCell` | `(scope: { record: TableData; column: TableColumnData; rowIndex: number }) => ReactNode` | Custom renderer for summary row cells. |
 | `renderExpandRow` | `(record: TableData) => ReactNode` | Renders detail content for an expanded row. |
 | `renderExpandIcon` | `(expanded: boolean, record: TableData) => ReactNode` | Custom renderer for the row expander icon. |
-| `renderPagination` | `(scope: TablePaginationScope) => ReactNode` | Replaces just the pager within the table-managed footer; `scope` provides `{ page, pageSize, total, onChange, onPageSizeChange }`. |
+| `renderPagination` | `(scope: TablePaginationSlotProps) => ReactNode` | Replaces just the pager within the table-managed footer; `scope` provides `{ page, pageSize, total, onChange, onPageSizeChange }`. |
 | `renderHead` | `TableHeadRenderer` | Replaces the native `<thead>` element using the supplied props while preserving header semantics. |
 | `renderHeaderCellElement` | `TableHeaderCellElementRenderer` | Replaces native `<th>` elements using `{ column, props, surface }`; preserve header association attributes in custom markup. |
 | `renderBody` | `TableBodyRenderer` | Replaces the native `<tbody>` element using the supplied props. |

@@ -31,7 +31,7 @@
 | `emptyText` | `string` | `'-'` | 阅读态（`readPretty`）下空值的回退展示文本。 |
 | `editMode` | `'direct' \| 'click' \| 'dblclick'` | - | 编辑模式；默认使用直排锚定菜单（`'direct'`），设为 `'click'` 或 `'dblclick'` 启用延迟弹层编辑。 |
 | `needConfirm` | `boolean` | - | 延迟编辑模式下是否需要确认才提交草稿（多选默认开启确认）；连续选择和移除均基于最新草稿计算。 |
-| `beforeCommit` | `BeforeFieldCommit<CascaderModel \| null \| undefined>` | - | 延迟编辑提交前的守卫，接收本次提交值和上次提交值，可允许或阻止保存草稿。 |
+| `beforeCommit` | `FormBeforeFieldCommit<CascaderModel \| null \| undefined>` | - | 延迟编辑提交前的守卫，接收本次提交值和上次提交值，可允许或阻止保存草稿。 |
 | `open` | `boolean` | - | 受控面板或编辑器展开状态。关闭请求发出后，旧列和搜索结果不再响应激活操作；若父组件保持受控面板打开，后续交互仍正常生效。 |
 | `defaultOpen` | `boolean` | `false` | 非受控初始展开状态。 |
 | `openTriggerTarget` | `'field' \| 'icon'` | `'field'` | 直排模式下指针点击打开菜单的区域，设为 `'icon'` 时仅点击字段右侧图标展开。 |
@@ -70,7 +70,7 @@
 | `renderOption` | `(option: CascaderOptionInfo) => ReactNode` | 根据规范化选项节点信息自定义候选项内容。 |
 | `renderLabel` | `(item: CascaderTagItem) => ReactNode` | 自定义多选已选标签内容。 |
 | `renderSelected` | `() => ReactNode` | 自定义替换字段内整个已选展示区。 |
-| `renderRead` | `(scope: CascaderReadScope) => ReactNode` | 自定义阅读态（`readPretty`）展示内容，接收 `{ value, text }`。 |
+| `renderRead` | `(scope: CascaderReadSlotProps) => ReactNode` | 自定义阅读态（`readPretty`）展示内容，接收 `{ value, text }`。 |
 | `empty` | `ReactNode` | 无候选项或无匹配搜索结果时的自定义空态内容。 |
 | `prefix` | `ReactNode` | 字段前缀内容。 |
 | `suffix` | `ReactNode` | 字段后缀内容。 |

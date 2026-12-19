@@ -9,7 +9,7 @@ export type {
   TableDraggable,
   TableChangeExtra,
   TablePaginationConfig,
-  TablePaginationScope,
+  TablePaginationSlotProps,
   TableData,
   TableSortable,
   TableFilterData,
