@@ -1,5 +1,13 @@
 # @cedar-design/ui-react
 
+## 0.4.0
+
+### Minor Changes
+
+- [#12](https://github.com/sparknest-team/cedar-design-web-react/pull/12) [`544a851`](https://github.com/sparknest-team/cedar-design-web-react/commit/544a851b748671e514df0333539d8928b44b6794) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Upgrade CSS tokens to W3C DTCG 2025.10 with OKLCH `Themes.fromSeed()`, retire bare RGB channel tokens, and refactor multi-axis components to explicit prefixed BEM modifiers and orthogonal internal custom property registers.
+
+- [#14](https://github.com/sparknest-team/cedar-design-web-react/pull/14) [`8469e2f`](https://github.com/sparknest-team/cedar-design-web-react/commit/8469e2f98b775ee5b1c2108e67dc3d17c8f5d7f7) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Enforce strict zero-abbreviation CSS variable naming across all component tokens and internal registers (`-background-color`, `-border-radius`, `-padding-horizontal`/`-padding-vertical`, property-suffix ordering, full-word internal registers) and bump `@sparknest/*` tooling dependencies to `^1.1.0`.
+
 ## 0.3.1
 
 ### Patch Changes
