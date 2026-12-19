@@ -1,10 +1,36 @@
 ## Basic examples
 
-### Basic usage
+### Date
 
 Use the arrow keys to navigate dates and Escape to close the popup.
 
 <demo src="./__demos__/DateExample.en-US.tsx"></demo>
+
+### Date time
+
+<demo src="./__demos__/DateShowTime.en-US.tsx"></demo>
+
+### Formatted value
+
+Save the same date as a string, `Date` object, or millisecond timestamp and compare the bound values.
+
+<demo src="./__demos__/DateModelFormats.en-US.tsx"></demo>
+
+### Month
+
+<demo src="./__demos__/DateMonth.en-US.tsx"></demo>
+
+### Year
+
+<demo src="./__demos__/DateYear.en-US.tsx"></demo>
+
+### Quarter
+
+<demo src="./__demos__/DateQuarter.en-US.tsx"></demo>
+
+### Week
+
+<demo src="./__demos__/DateWeek.en-US.tsx"></demo>
 
 ## Appearance and date display
 
@@ -16,7 +42,7 @@ Use the arrow keys to navigate dates and Escape to close the popup.
 
 <demo src="../field-decorator/__demos__/ControlSizes.en-US.tsx"></demo>
 
-### Selection types
+### Selection types overview
 
 <demo src="./__demos__/DateTypes.en-US.tsx"></demo>
 
@@ -26,19 +52,7 @@ The display follows the interface language. Month names in `valueFormat` use Eng
 
 <demo src="./__demos__/DateLocaleIsolation.en-US.tsx"></demo>
 
-## Time and selection rules
-
-### Date with time
-
-<demo src="./__demos__/DateShowTime.en-US.tsx"></demo>
-
 ## Value models and input
-
-### Date model formats
-
-Save the same date as a string, `Date` object, or millisecond timestamp and compare the bound values.
-
-<demo src="./__demos__/DateModelFormats.en-US.tsx"></demo>
 
 ### String models for date, month, and month-day range
 

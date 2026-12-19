@@ -1,10 +1,36 @@
 ## 基础示例
 
-### 基本用法
+### 日期
 
 用方向键浏览日期，按 Escape 关闭弹层。
 
 <demo src="./__demos__/DateExample.zh-CN.tsx"></demo>
+
+### 日期时间
+
+<demo src="./__demos__/DateShowTime.zh-CN.tsx"></demo>
+
+### 使用格式化的值
+
+同一个日期可以保存为字符串、`Date` 对象或毫秒时间戳。
+
+<demo src="./__demos__/DateModelFormats.zh-CN.tsx"></demo>
+
+### 月份
+
+<demo src="./__demos__/DateMonth.zh-CN.tsx"></demo>
+
+### 年份
+
+<demo src="./__demos__/DateYear.zh-CN.tsx"></demo>
+
+### 季度
+
+<demo src="./__demos__/DateQuarter.zh-CN.tsx"></demo>
+
+### 周
+
+<demo src="./__demos__/DateWeek.zh-CN.tsx"></demo>
 
 ## 外观与日期展示
 
@@ -16,7 +42,7 @@
 
 <demo src="../field-decorator/__demos__/ControlSizes.zh-CN.tsx"></demo>
 
-### 选择类型
+### 选择类型总览
 
 <demo src="./__demos__/DateTypes.zh-CN.tsx"></demo>
 
@@ -26,19 +52,7 @@
 
 <demo src="./__demos__/DateLocaleIsolation.zh-CN.tsx"></demo>
 
-## 时间与选择规则
-
-### 带时间
-
-<demo src="./__demos__/DateShowTime.zh-CN.tsx"></demo>
-
 ## 值模型与输入
-
-### 模型格式与显示格式
-
-同一个日期可以保存为字符串、`Date` 对象或毫秒时间戳。
-
-<demo src="./__demos__/DateModelFormats.zh-CN.tsx"></demo>
 
 ### 字符串模型：年月日、年月与月日范围
 
