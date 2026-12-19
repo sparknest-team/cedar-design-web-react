@@ -235,7 +235,7 @@ for (const sheet of [css, splitCss]) {
 }
 
 const treeSelectCss = await readFile(path.join(folder, "es/tree-select/style.css"), "utf8");
-for (const suffix of ["popup-padding-left", "popup-padding-right", "popup-padding-vertical", "option-radius", "option-active-background", "highlight-font-weight"]) {
+for (const suffix of ["popup-padding-left", "popup-padding-right", "popup-padding-vertical", "option-border-radius", "option-active-background-color", "highlight-font-weight"]) {
   const token = "--c-tree-select-" + suffix;
   for (const stylesheet of [treeSelectCss, css]) {
     if (!stylesheet.includes(token + ":") || !stylesheet.includes("var(" + token + ")")) {
