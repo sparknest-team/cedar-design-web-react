@@ -1,14 +1,14 @@
 import { useState } from "react";
-import type { SpaceInternalSize } from "@cedar-design/ui-react/space";
+import type { ComponentSize } from "@cedar-design/ui-react";
 
 export default function SpaceSize() {
-  const [size, setSize] = useState<SpaceInternalSize>("md");
+  const [size, setSize] = useState<ComponentSize>("md");
   return (
     <div>
       <div style={{ marginBottom: 20 }}>
         <CRadioGroup
           value={size}
-          onValueChange={(value) => setSize(value as SpaceInternalSize)}
+          onValueChange={(value) => setSize(value as ComponentSize)}
           aria-label="Gap"
         >
           {(["xs", "sm", "md", "lg", "xl"] as const).map((value) => (
