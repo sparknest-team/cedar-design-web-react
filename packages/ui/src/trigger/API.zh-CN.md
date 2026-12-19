@@ -1,6 +1,6 @@
 ## 触发器 API
 
-从 `@cedar-design/ui-react/trigger` 导入 `Trigger` 及相关类型（`TriggerProps`、`TriggerInstance`、`TriggerEvent`、`TriggerPlacement`、`TriggerStrategy`、`TriggerPopupTranslate`、`TriggerReferenceScope`、`Reference`），从 `@cedar-design/ui-react/trigger/style` 导入样式。
+从 `@cedar-design/ui-react/trigger` 导入 `Trigger` 及相关类型（`TriggerProps`、`TriggerInstance`、`TriggerEvent`、`TriggerPlacement`、`TriggerStrategy`、`TriggerPopupTranslate`、`TriggerReferenceSlotProps`、`Reference`），从 `@cedar-design/ui-react/trigger/style` 导入样式。
 
 默认采用 `hover` 触发，触发元素与弹层可位于不同容器。跨同源 `iframe` 定位时会自动计入框架的边框、内边距和缩放。
 
@@ -68,7 +68,7 @@
 | --- | --- | --- |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | 作为触发元素的单个子元素。 |
 | `content` | `ReactNode` | 弹层主体渲染内容。 |
-| `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | 自定义触发元素渲染函数；`scope` 包含当前 `open` 状态及 `bindReference` 绑定函数，用于显式绑定触发事件与无障碍属性。 |
+| `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | 自定义触发元素渲染函数；`scope` 包含当前 `open` 状态及 `bindReference` 绑定函数，用于显式绑定触发事件与无障碍属性。 |
 
 ### 事件回调
 
@@ -84,7 +84,7 @@
 
 ### 实例方法
 
-通过 `ref` 获取 `TriggerInstance`（别名 `TriggerExposed`）：
+通过 `ref` 获取 `TriggerInstance`（别名 `TriggerExpose`）：
 
 | 方法 | 参数 / 返回值 | 说明 |
 | --- | --- | --- |

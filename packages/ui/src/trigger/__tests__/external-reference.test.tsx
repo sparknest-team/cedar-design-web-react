@@ -1,7 +1,7 @@
 import { createRef } from "react";
 import { afterEach, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { Trigger, type TriggerInstance, type TriggerExposed } from "../index";
+import { Trigger, type TriggerInstance, type TriggerExpose } from "../index";
 import { Tooltip } from "../../tooltip";
 import { Popover } from "../../popover";
 
@@ -166,7 +166,7 @@ it("keeps the event recipient in its document when the top trigger closes", () =
 });
 
 it("keeps captured methods aligned with the live attribute selector and retires them on unmount", async () => {
-  const ref = createRef<TriggerExposed>();
+  const ref = createRef<TriggerExpose>();
   const view = render(<><button data-current-anchor="">Old</button><button>New</button>
     <Trigger ref={ref} reference="[data-current-anchor]" trigger="click" content="Details" unmountOnClose>
       <span>Fallback</span>

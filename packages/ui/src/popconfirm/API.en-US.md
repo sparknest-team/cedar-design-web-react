@@ -38,7 +38,7 @@ If a custom button callback synchronously replaces the `beforeConfirm` or `befor
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | Trigger element wrapped by `Popconfirm`. |
-| `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | Custom trigger renderer; spread `scope.bindReference()` onto the actual trigger element. |
+| `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | Custom trigger renderer; spread `scope.bindReference()` onto the actual trigger element. |
 | `content` | `ReactNode` | Confirmation message body content. |
 | `icon` | `ReactNode` | Custom leading icon overriding the default icon for `status`. |
 

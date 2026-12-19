@@ -1,4 +1,4 @@
-import { TableColumnHeaderAction, defaultHeaderActions, type HeaderActionKey, type TableColumnHeaderActionBindings } from "./TableColumnHeaderAction";
+import { TableColumnHeaderAction, defaultHeaderActions, type HeaderActionKey, type TableColumnManagerHeaderActionBindings } from "./TableColumnHeaderAction";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { useCallback, useMemo, useRef, useState, type SetStateAction } from "react";
 import type { TableColumnData } from "../table/types";
@@ -202,7 +202,7 @@ export function useTableColumnManager(options: UseTableColumnManagerOptions) {
   function openEdit(dataIndex: string) {
     setEdit(getEditInitialValues(dataIndex));
   }
-  function columnActions(dataIndex: string): TableColumnHeaderActionBindings {
+  function columnActions(dataIndex: string): TableColumnManagerHeaderActionBindings {
     return {actions:headerActions, onInsert:side => openInsert(dataIndex, side),
       onFreeze:side => freezeColumn(dataIndex, side), onUnfreeze:() => freezeColumn(dataIndex),
       onEdit:() => openEdit(dataIndex), onDelete:() => removeColumn(dataIndex)};

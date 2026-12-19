@@ -5,10 +5,10 @@ import type { SyntheticEvent } from "react";
 import { FormFieldContext } from "./context";
 import type { ComponentSize, SemanticStatus } from "../_utils/constant";
 import type { FeedbackEntry, FeedbackStatus } from "./nested-feedback";
-import type { ValidateTrigger } from "./validate-trigger";
+import type { FormValidateTrigger } from "./validate-trigger";
 
 export type FormItemEventHandler = {
-  [K in ValidateTrigger as `on${Capitalize<K>}`]?: (event?: Event | SyntheticEvent) => void;
+  [K in FormValidateTrigger as `on${Capitalize<K>}`]?: (event?: Event | SyntheticEvent) => void;
 };
 
 export interface FormItemControlOptions {

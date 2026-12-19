@@ -22,7 +22,7 @@ import type { CascaderValue } from "./options";
 import { cascaderChoices, useCascaderOptions, type CascaderModel, type CascaderPanelStateProps } from "./use-panel";
 
 type FieldValue = CascaderModel | null | undefined;
-export interface CascaderReadScope {
+export interface CascaderReadSlotProps {
   value: FieldValue;
   text: string;
 }
@@ -57,7 +57,7 @@ export interface CascaderProps extends CascaderAppearance, CascaderFieldEvents, 
   readPretty?: boolean;
   emptyText?: string;
   emptyValues?: readonly unknown[];
-  renderRead?: (scope: CascaderReadScope) => ReactNode;
+  renderRead?: (scope: CascaderReadSlotProps) => ReactNode;
   empty?: ReactNode;
   expandTrigger?: "click" | "hover";
   separator?: string;

@@ -1,10 +1,10 @@
-import type {PoiKeys} from "./types";
+import type {MapPoiKeys} from "./types";
 
 export type MapValue=Record<string,unknown>;
-export const poiFields:readonly PoiKeys[]=["longitude","latitude","address","name","adcode","countryCode","city","country"];
+export const poiFields:readonly MapPoiKeys[]=["longitude","latitude","address","name","adcode","countryCode","city","country"];
 
-export function mapFields(scope:readonly PoiKeys[]=poiFields,aliases:Partial<Record<PoiKeys,string>>={}) {
-  const key=(field:PoiKeys)=>aliases[field] ?? field;
+export function mapFields(scope:readonly MapPoiKeys[]=poiFields,aliases:Partial<Record<MapPoiKeys,string>>={}) {
+  const key=(field:MapPoiKeys)=>aliases[field] ?? field;
   function scoped(value:MapValue) {
     return Object.fromEntries(scope.map(field=>[key(field),value[key(field)]]));
   }

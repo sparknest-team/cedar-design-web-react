@@ -59,17 +59,17 @@ Import `Anchor`, `AnchorLink`, and the types `AnchorProps`, `AnchorLinkProps`, `
 | --- | --- |
 | `--c-anchor-line-width` | Guide line width; defaults to `2px`. |
 | `--c-anchor-line-slider-height` | Initial active indicator height; defaults to `12px`. |
-| `--c-anchor-color-bg-line` | Guide line color. |
-| `--c-anchor-color-bg-line-active` | Active indicator color. |
+| `--c-anchor-line-background-color` | Guide line color. |
+| `--c-anchor-line-active-background-color` | Active indicator color. |
 | `--c-anchor-color-title` | Text color for idle links. |
 | `--c-anchor-color-title-hover` | Text color for hovered links. |
 | `--c-anchor-color-title-active` | Text color for active links. |
-| `--c-anchor-color-bg-title-hover` | Link hover and active background color. |
+| `--c-anchor-title-hover-background-color` | Link hover and active background color. |
 | `--c-anchor-border-radius-title-hover` | Link background corner radius. |
 | `--c-anchor-font-size-title` | Link font size. |
 | `--c-anchor-font-weight-title-hover` | Link hover font weight. |
 | `--c-anchor-font-weight-title-active` | Link active font weight. |
-| `--c-anchor-title-padding-x` | Horizontal link padding. |
-| `--c-anchor-title-padding-y` | Vertical link padding. |
+| `--c-anchor-title-padding-horizontal` | Horizontal link padding. |
+| `--c-anchor-title-padding-vertical` | Vertical link padding. |
 | `--c-anchor-title-margin-bottom` | Bottom margin on each link item. |
 | `--c-anchor-sub-item--inset` | Nested sub-item indentation offset. |

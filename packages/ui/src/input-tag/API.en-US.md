@@ -6,7 +6,7 @@ Import `InputTag`, `InputTagProps`, and `InputTagInstance` from `@cedar-design/u
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `InputTagValue` (`InputTagItem \| InputTagItem[] \| null`) | - | Controlled tag value accepting strings, numbers, or `TagData` objects (as an array in `multiple` mode). |
+| `value` | `InputTagValue` (`InputTagItem \| InputTagItem[] \| null`) | - | Controlled tag value accepting strings, numbers, or `InputTagData` objects (as an array in `multiple` mode). |
 | `defaultValue` | `InputTagValue` | - | Initial uncontrolled value (`[]` when `multiple` is `true`, `null` otherwise). |
 | `multiple` | `boolean` | `true` | Stores an array of tags when `true`, or a single tag item when `false`. |
 | `inputValue` | `string` | - | Controlled query or entry text managed independently of selected tags. |
@@ -23,9 +23,9 @@ Import `InputTag`, `InputTagProps`, and `InputTagInstance` from `@cedar-design/u
 | `searchDelay` | `number` | `250` | Debounce delay in milliseconds before candidate search runs (finite non-negative number). |
 | `autoCommitSingle` | `boolean` | `false` | Auto-commits when search resolves to a single enabled option. Rapid arrow keys advance from the latest highlight while skipping disabled options, and dismissed candidates ignore queued `Enter` or pointer activation. |
 | `fieldNames` | `InputTagFieldNames` | - | Maps custom property keys for `value`, `label`, `closable`, `disabled`, and `tagProps`. |
-| `cachedOptions` | `ReadonlyMap<string \| number, TagData>` | - | Cached option metadata map used to resolve labels for selected values. |
-| `fallbackOption` | `(value: string \| number) => TagData \| null \| undefined` | - | Supplies fallback `TagData` when a selected value is absent from `options` and `cachedOptions`. |
-| `formatLabel` | `(data: TagData) => string` | - | Formats a `TagData` record into its plain-text label. |
+| `cachedOptions` | `ReadonlyMap<string \| number, InputTagData>` | - | Cached option metadata map used to resolve labels for selected values. |
+| `fallbackOption` | `(value: string \| number) => InputTagData \| null \| undefined` | - | Supplies fallback `InputTagData` when a selected value is absent from `options` and `cachedOptions`. |
+| `formatLabel` | `(data: InputTagData) => string` | - | Formats a `InputTagData` record into its plain-text label. |
 | `editMode` | `'direct' \| 'click' \| 'dblclick'` | `'direct'` | `'direct'` edits in place; `'click'` and `'dblclick'` edit a draft in a popup and publish on confirmation. The candidate list scrolls during keyboard navigation, selected tags can be confirmed while candidates are open, and consecutive removals delete the clicked occurrences. Cancelling the editor discards queued input, paste, and key events as well as selection, removal, and clear actions. |
 | `open` | `boolean` | - | Controlled visibility of the deferred popup editor. |
 | `defaultOpen` | `boolean` | `false` | Initial uncontrolled visibility of the deferred popup editor. |
@@ -47,7 +47,7 @@ Import `InputTag`, `InputTagProps`, and `InputTagInstance` from `@cedar-design/u
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
-| `renderLabel` | `(data: TagData) => ReactNode` | Customizes the content rendered inside each selected tag. |
+| `renderLabel` | `(data: InputTagData) => ReactNode` | Customizes the content rendered inside each selected tag. |
 | `prefix` | `ReactNode` | Leading adornment inside the field. |
 | `suffix` | `ReactNode` | Trailing adornment inside the field. |
 | `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom clear button renderer. |

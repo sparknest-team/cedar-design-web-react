@@ -1,6 +1,6 @@
 ## TreeSelect API
 
-Import `TreeSelect`, `TreeSelectProps`, `TreeSelectValue`, `TreeSelectLabelValue`, `TreeSelectInstance`, `TreeSelectTreeOptions`, `TreeSelectTriggerOptions`, `TreeSelectTriggerScope`, `TreeSelectNodeStatus`, and `TreeSelectReadScope` from `@cedar-design/ui-react/tree-select`. The component stylesheet is `@cedar-design/ui-react/tree-select/style`.
+Import `TreeSelect`, `TreeSelectProps`, `TreeSelectValue`, `TreeSelectLabelValue`, `TreeSelectInstance`, `TreeSelectTreeOptions`, `TreeSelectTriggerOptions`, `TreeSelectTriggerScope`, `TreeSelectNodeStatus`, and `TreeSelectReadSlotProps` from `@cedar-design/ui-react/tree-select`. The component stylesheet is `@cedar-design/ui-react/tree-select/style`.
 
 The virtual dropdown reveals the active row when opened, when virtualization is enabled, or when that row moves in the options. An update that preserves its position respects manual scrolling. The field exposes the active descendant (`aria-activedescendant`) while its row is mounted.
 
@@ -19,7 +19,7 @@ Disabling an enclosing native `fieldset` closes the direct menu, including a men
 | `treeCheckable` | `boolean` | `false` | Enable multiple selection with tree checkboxes. |
 | `treeCheckStrictly` | `boolean` | `false` | Treat parent and child checkboxes independently without cascade propagation. |
 | `treeCheckedStrategy` | `'all' \| 'parent' \| 'child'` | `'all'` | Strategy for reporting checked keys. |
-| `selectable` | `SelectableType \| 'leaf'` | `true` | Restrict selectable nodes; pass `'leaf'` to select leaves only (clicking parent branches toggles expansion), or supply a boolean or predicate. |
+| `selectable` | `TreeSelectableType \| 'leaf'` | `true` | Restrict selectable nodes; pass `'leaf'` to select leaves only (clicking parent branches toggles expansion), or supply a boolean or predicate. |
 | `labelInValue` | `boolean` | `false` | Represent selected items as `{ value, label }` objects (`TreeSelectLabelValue`). |
 | `fallbackOption` | `boolean \| ((key: TreeNodeValue) => TreeNodeData)` | `true` | Display a fallback label or synthesized `TreeNodeData` when a selected value is missing from the candidate tree. |
 | `treeProps` | `TreeSelectTreeOptions` | `-` | Optional nested `Tree` settings such as `showLine`, expansion, and `virtualListProps`; the top-level `TreeSelect` owns candidates, size, selection, and selection events. |

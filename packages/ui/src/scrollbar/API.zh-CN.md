@@ -43,10 +43,10 @@
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
 | `--c-scrollbar-track-size` | `15px` | 纵向轨道宽度和横向轨道高度 |
-| `--c-scrollbar-track-bg-color` | `-` | 外置轨道的背景色 |
+| `--c-scrollbar-track-background-color` | `-` | 外置轨道的背景色 |
 | `--c-scrollbar-track-border-color` | `-` | 轨道边框颜色 |
 | `--c-scrollbar-track-border-size` | `1px` | 轨道边框粗细 |
 | `--c-scrollbar-thumb-bar-size` | `9px` | 滑块宽度或高度 |
 | `--c-scrollbar-thumb-bar-border-radius` | `6px` | 滑块圆角半径 |
-| `--c-scrollbar-thumb-bar-bg-color` | `-` | 滑块在普通空闲状态下的背景色 |
-| `--c-scrollbar-thumb-bar-bg-color-hover` | `-` | 滑块在悬停或拖动状态下的背景色 |
+| `--c-scrollbar-thumb-bar-background-color` | `-` | 滑块在普通空闲状态下的背景色 |
+| `--c-scrollbar-thumb-bar-background-color-hover` | `-` | 滑块在悬停或拖动状态下的背景色 |

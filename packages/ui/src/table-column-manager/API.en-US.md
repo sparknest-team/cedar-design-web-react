@@ -93,7 +93,7 @@ A `ref` on `TableColumnManager` (`TableColumnManagerInstance`) exposes:
 | `resetToDefault` | `() => void` | Resets columns and resized widths back to `defaultColumns`. |
 | `handleColumnResize` | `(dataIndex: string, width: number) => void` | Records user-resized column widths when wired to `Table`'s `onColumnResize`. |
 | `headerActions` | `readonly HeaderActionKey[]` | Active list of header action keys. |
-| `columnActions` | `(dataIndex: string) => TableColumnHeaderActionBindings` | Builds `TableColumnHeaderAction` callback bindings for a specific column `dataIndex`. |
+| `columnActions` | `(dataIndex: string) => TableColumnManagerHeaderActionBindings` | Builds `TableColumnHeaderAction` callback bindings for a specific column `dataIndex`. |
 | `openInsert` | `(dataIndex: string, side: 'left' \| 'right') => void` | Opens the insert-column dialog anchored to `dataIndex` and `side`. |
 | `openEdit` | `(dataIndex: string) => void` | Opens the edit-column dialog for `dataIndex`. |
 

@@ -2,7 +2,7 @@
 
 设置 `hideTrigger={false}`，通过函数子元素渲染自定义触发器。将参数 `describedBy` 传给按钮的 `aria-describedby`，即可关联提示和表单错误。触发器参数类型为 `ColorPickerTriggerSlotProps`。
 
-从 `@cedar-design/ui-react/color-picker` 导入 `RGB`、`HSV` 和颜色数据类型 `Color`。包根也以 `ColorPickerColor` 导出颜色数据类型。
+从 `@cedar-design/ui-react/color-picker` 导入 `ColorPickerRGB`、`ColorPickerHSV` 和颜色数据类型 `ColorPickerColor`（包根也导出同名类型）。
 
 [完整示例](./__demos__/ColorPickerDemo.zh-CN.tsx)
 

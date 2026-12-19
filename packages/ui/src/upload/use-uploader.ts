@@ -12,7 +12,7 @@ import {isAcceptedFile} from "./utils/accept";
 import {createUploadUid} from "./utils/uid";
 import {resolveThumbnailUrl} from "./utils/thumbnail";
 
-export interface UseUploaderOptions extends UploadTransportProps {
+export interface UploadUseUploaderOptions extends UploadTransportProps {
   value?:UploadFileItem[]|null;
   defaultValue?:UploadFileItem[];
   multiple?:boolean;
@@ -39,11 +39,11 @@ function hasFileIdentity(file: FileIdentity, target: FileIdentity) {
   return file.uid === target.uid && file.file === target.file && file.url === target.url;
 }
 
-export function useUploader(options:UseUploaderOptions) {
+export function useUploader(options:UploadUseUploaderOptions) {
   return useUploadControl(options,true);
 }
 
-export function useUploadControl(options:UseUploaderOptions & {canInteract?: () => boolean},active:boolean,keepUrl?:(url:string)=>boolean) {
+export function useUploadControl(options:UploadUseUploaderOptions & {canInteract?: () => boolean},active:boolean,keepUrl?:(url:string)=>boolean) {
   const queue=useUploadQueue(options);
   useVideoDurations(queue,active);
   const guards=usePendingFeedback();
@@ -139,7 +139,7 @@ export function useUploadControl(options:UseUploaderOptions & {canInteract?: () 
   function sameTarget(previous:FileIdentity) {
     return latest.current.queue.getFiles().some(item=>hasFileIdentity(item,previous));
   }
-  function fileLimit(file: File, existing: UploadFileItem[], config: UseUploaderOptions): UploadRejectedFile["reason"] | undefined {
+  function fileLimit(file: File, existing: UploadFileItem[], config: UploadUseUploaderOptions): UploadRejectedFile["reason"] | undefined {
     if (!isAcceptedFile(file, config.accept)) return "accept";
     if (config.maxFileSize !== undefined && file.size > config.maxFileSize) return "max-file-size";
     const total = existing.reduce((sum, item) => sum + (item.size ?? 0), 0);

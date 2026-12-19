@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { FieldEditMode, FormContentAlign, FormLayout } from "@cedar-design/ui-react/form";
+import type { FormFieldEditMode, FormContentAlign, FormLayout } from "@cedar-design/ui-react/form";
 
 const layoutOptions = [
   { label: "vertical", value: "vertical" },
@@ -29,7 +29,7 @@ const layoutDescriptions: Record<FormLayout, string> = {
   inline: "Fields flow alongside one another and wrap when space runs out.",
 };
 
-const modeDescriptions: Record<FieldEditMode | "readPretty", string> = {
+const modeDescriptions: Record<FormFieldEditMode | "readPretty", string> = {
   direct: "Edit values directly in the form.",
   click: "Click a value to edit it in a popover; confirm to save.",
   dblclick: "Double-click a value to edit it in a popover; confirm to save.",
@@ -39,7 +39,7 @@ const modeDescriptions: Record<FieldEditMode | "readPretty", string> = {
 export default function FormLayoutState() {
   const [layout, setLayout] = useState<FormLayout>("horizontal");
   const [itemLayout, setItemLayout] = useState<FormLayout | "inherit">("inherit");
-  const [mode, setMode] = useState<FieldEditMode>("direct");
+  const [mode, setMode] = useState<FormFieldEditMode>("direct");
   const [readPretty, setReadPretty] = useState(false);
   const [contentAlign, setContentAlign] = useState<FormContentAlign>("start");
   const [model, setModel] = useState({

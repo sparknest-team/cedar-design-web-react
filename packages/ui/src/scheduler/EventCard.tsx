@@ -37,7 +37,7 @@ export function EventCard({
     touchAction: "auto",
     "--c-scheduler-event-color": event.color,
     "--c-scheduler-event-accent-color": event.accentColor,
-    "--c-scheduler-event-background": event.backgroundColor,
+    "--c-scheduler-event-background-color": event.backgroundColor,
     "--c-scheduler-event-background-image":
       event.backgroundColor && !pattern
         ? `linear-gradient(${event.backgroundColor}, ${event.backgroundColor})`

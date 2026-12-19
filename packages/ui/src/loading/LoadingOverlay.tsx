@@ -13,7 +13,7 @@ export interface LoadingOverlayProps extends Pick<LoadingProps, "loading" | "tip
 }
 
 export type LoadingOptions = Omit<LoadingOverlayProps, "host" | "loading"> & { loading: boolean };
-export type ElementLoading = NonNullable<LoadingOverlayProps["host"]>;
+export type LoadingElement = NonNullable<LoadingOverlayProps["host"]>;
 
 const busyHosts = new WeakMap<HTMLElement, { count: number; previous: string | null }>();
 const positionedHosts = new WeakMap<HTMLElement, { count: number; owned: boolean }>();
@@ -58,7 +58,7 @@ export function LoadingOverlay({host, loading = false, fullscreen = false, backg
     return () => { releaseBusy(); releaseClass(); };
   }, [host, loading, fullscreen]);
   if (!host || !loading) return null;
-  const style = background ? { "--c-loading-overlay-background": background } as CSSProperties : undefined;
+  const style = background ? { "--c-loading-overlay-background-color": background } as CSSProperties : undefined;
   return createPortal(<div {...themeScope} className={"c-loading-directive" + (fullscreen ? " c-loading-directive--fullscreen" : "")}
     style={{...themeScope?.style, ...style}} onClickCapture={event => {
       if (!event.nativeEvent.composedPath().includes(event.currentTarget)) return;

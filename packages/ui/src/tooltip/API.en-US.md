@@ -31,7 +31,7 @@ Import `Tooltip`, `useTooltip`, and related types (`TooltipProps`, `TooltipInsta
 | --- | --- | --- |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | Single child element used as the tooltip reference. |
 | `content` | `ReactNode` | Tooltip popup content. |
-| `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | Custom reference renderer receiving `{ open, bindReference }`. |
+| `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | Custom reference renderer receiving `{ open, bindReference }`. |
 
 ### Tooltip Event Callbacks
 

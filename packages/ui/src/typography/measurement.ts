@@ -4,7 +4,7 @@ import { useRef, useState, type RefObject } from "react";
 import type { TooltipProps } from "../tooltip";
 import type { PopoverProps } from "../popover";
 
-export interface EllipsisConfig {
+export interface TypographyEllipsisConfig {
   rows?: number;
   expandable?: boolean;
   ellipsisStr?: string;
@@ -79,7 +79,7 @@ function measure(source:HTMLElement, actions:HTMLElement, rows:number, ending:st
   } finally {probe.remove();}
 }
 export function useMeasurement(source:HTMLSpanElement|null,actions:RefObject<HTMLSpanElement|null>,
-  config:EllipsisConfig, enabled:boolean, onEllipsis?: (clipped:boolean)=>void) {
+  config:TypographyEllipsisConfig, enabled:boolean, onEllipsis?: (clipped:boolean)=>void) {
   const [result,setResult] = useState(initial);
   const previous = useRef(false);
   const callback = useRef(onEllipsis);

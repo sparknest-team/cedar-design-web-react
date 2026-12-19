@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { FieldEditMode } from "@cedar-design/ui-react/form";
+import type { FormFieldEditMode } from "@cedar-design/ui-react/form";
 import type { SectionVariant } from "@cedar-design/ui-react/section";
 
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
@@ -64,7 +64,7 @@ const toStringList = (value: unknown) =>
 
 export default function FormSection() {
   const [size, setSize] = useState<(typeof sizes)[number]>("md");
-  const [editMode, setEditMode] = useState<FieldEditMode>("direct");
+  const [editMode, setEditMode] = useState<FormFieldEditMode>("direct");
   const [variant, setVariant] = useState<SectionVariant>("heading-line");
   const [itemDivider, setItemDivider] = useState(true);
   const [showDetails, setShowDetails] = useState(true);

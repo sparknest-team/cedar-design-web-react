@@ -3,18 +3,18 @@ import { eventOriginatesWithin } from "../_utils/event-origin";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import type { Row, TreeNodeData, TreeNodeValue } from "./model";
 
-export type DropPosition = -1 | 0 | 1;
+export type TreeDropPosition = -1 | 0 | 1;
 export interface TreeDragProps {
   draggable?: boolean;
-  allowDrop?: (target: { dropNode: TreeNodeData; dropPosition: DropPosition }) => boolean;
-  onDrop?: (info: { e: DragEvent; dragNode: TreeNodeData; dropNode: TreeNodeData; dropPosition: DropPosition }) => void;
+  allowDrop?: (target: { dropNode: TreeNodeData; dropPosition: TreeDropPosition }) => boolean;
+  onDrop?: (info: { e: DragEvent; dragNode: TreeNodeData; dropNode: TreeNodeData; dropPosition: TreeDropPosition }) => void;
   onDragStart?: (e: DragEvent, node: TreeNodeData) => void;
   onDragEnd?: (e: DragEvent, node: TreeNodeData) => void;
   onDragOver?: (e: DragEvent, node: TreeNodeData) => void;
   onDragLeave?: (e: DragEvent, node: TreeNodeData) => void;
 }
 
-function position(event: ReactDragEvent<HTMLElement>): DropPosition {
+function position(event: ReactDragEvent<HTMLElement>): TreeDropPosition {
   const { top, height } = event.currentTarget.getBoundingClientRect();
   const offset = event.clientY - top;
   if (offset < height / 4) return -1;
@@ -23,7 +23,7 @@ function position(event: ReactDragEvent<HTMLElement>): DropPosition {
 
 export function useTreeDrag(rows: Map<TreeNodeValue, Row>, base: string, props: TreeDragProps) {
   const [source, setSource] = useState<Row>();
-  const [hover, setHover] = useState<{ data: TreeNodeData; position: DropPosition }>();
+  const [hover, setHover] = useState<{ data: TreeNodeData; position: TreeDropPosition }>();
   const session = useRef<{ row: Row } | undefined>(undefined);
   const enabled = (row: Row) => row.data.draggable ?? props.draggable ?? false;
   const currentTree = useRef<{ rows: typeof rows; draggable: boolean | undefined } | undefined>(undefined);
@@ -51,7 +51,7 @@ export function useTreeDrag(rows: Map<TreeNodeValue, Row>, base: string, props: 
       (liveSource.data.draggable ?? current.draggable ?? false) &&
       (liveTarget.data.draggable ?? current.draggable ?? false) && !liveTarget.parents.includes(dragged.key);
   }
-  function accepts(dragged: Row, target: Row, dropPosition: DropPosition) {
+  function accepts(dragged: Row, target: Row, dropPosition: TreeDropPosition) {
     if (!canDropOn(dragged, target)) return false;
     if (!props.allowDrop) return true;
     // The callback can synchronously replace or move either node.

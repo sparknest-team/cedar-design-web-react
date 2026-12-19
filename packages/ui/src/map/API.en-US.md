@@ -12,8 +12,8 @@ Changing `enableGisSearch` clears current suggestions while keeping the search t
 | --- | --- | --- | --- |
 | `value` | `MapValue` (`Record<string, unknown>`, required) | - | Controlled address and coordinate model object. |
 | `defaultValue` | `MapValue` | - | Fallback defaults for missing initial coordinates or fields. |
-| `valueKeyScope` | `PoiKeys[]` | - | Restricts which POI fields are read and updated (`longitude`, `latitude`, `address`, `name`, `adcode`, `countryCode`, `city`, `country` by default). |
-| `valueKeyAlias` | `Partial<Record<PoiKeys, string>>` | - | Maps canonical POI keys to custom application property names. |
+| `valueKeyScope` | `MapPoiKeys[]` | - | Restricts which POI fields are read and updated (`longitude`, `latitude`, `address`, `name`, `adcode`, `countryCode`, `city`, `country` by default). |
+| `valueKeyAlias` | `Partial<Record<MapPoiKeys, string>>` | - | Maps canonical POI keys to custom application property names. |
 | `mapType` | `'amaps' \| 'google' \| 'qqmaps'` | `'qqmaps'` | Selects the map provider (`isInternational` automatically resolves to `'google'`). |
 | `sdk` | `MapSdk` | - | Explicit map SDK adapter implementing the runtime map and search contract. |
 | `basePath` | `string` | `'/pe/powerpro'` | Base service path prefix for default geocoding requests. |

@@ -1,15 +1,15 @@
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { notifyService } from "../_utils/notify-service";
 import { useReducer, useRef, type RefObject } from "react";
-import type { LoadMore, Row, TreeNodeData, TreeNodeValue } from "./model";
+import type { TreeLoadMore, Row, TreeNodeData, TreeNodeValue } from "./model";
 
 interface Request {
   node: TreeNodeData;
-  loader: LoadMore;
+  loader: TreeLoadMore;
   result?: { ok: true } | { ok: false; error: unknown };
 }
 
-export function useNodeLoading(root: RefObject<HTMLDivElement | null>, rows: Map<TreeNodeValue, Row>, loader: LoadMore | undefined,
+export function useNodeLoading(root: RefObject<HTMLDivElement | null>, rows: Map<TreeNodeValue, Row>, loader: TreeLoadMore | undefined,
   onLoaded: (key: TreeNodeValue) => void, onError?: (error: unknown, node: TreeNodeData) => void) {
   const requests = useRef(new Map<TreeNodeValue, Request>());
   const mounted = useRef(false);

@@ -22,18 +22,18 @@ export type { FormLabelAlign, FormContentAlign, FormLayoutProps, FormColProps, F
 import { useNestedFeedback, ranks, type FeedbackStatus } from "./nested-feedback";
 import { fieldValue, snapshotField, withFieldValue } from "./field-path";
 import { isEqual } from "lodash-es";
-import { hasValidateTrigger, type ValidateTrigger } from "./validate-trigger";
-export type { ValidateTrigger } from "./validate-trigger";
+import { hasFormValidateTrigger, type FormValidateTrigger } from "./validate-trigger";
+export type { FormValidateTrigger } from "./validate-trigger";
 import { FormLayoutContext, FormFieldContext, type FormFieldSettings, type FormLayout, type OpenEditor } from "./context";
 import type { SemanticStatus } from "../_utils/constant";
 
 import { useI18n } from "../locale";
-import { validateItem, type FormRule, type FormRules, type ValidatedError } from "./rules";
-export type { FormRule, FormRules, ValidatedError, FieldRule } from "./rules";
-export type FormValidateErrors<E extends Pick<ValidatedError, "field" | "message"> = ValidatedError> = Record<string, E> | undefined;
+import { validateItem, type FormRule, type FormRules, type FormValidatedError } from "./rules";
+export type { FormRule, FormRules, FormValidatedError, FormFieldRule } from "./rules";
+export type FormValidateErrors<E extends Pick<FormValidatedError, "field" | "message"> = FormValidatedError> = Record<string, E> | undefined;
 export type FormItemAsteriskPosition = "start" | "end";
 export type FormItemValidateStatus = "success" | "warning" | "danger" | "validating";
-export function mapValidateStatusToSemanticStatus(
+export function mapFormValidateStatusToSemanticStatus(
   validateStatus?: FormItemValidateStatus | "",
   options?: { explicit?: boolean },
 ): SemanticStatus | undefined {
@@ -42,13 +42,13 @@ export function mapValidateStatusToSemanticStatus(
   if (validateStatus === "success") return options?.explicit !== false ? "success" : undefined;
   return undefined;
 }
-export type FormSubmitError = ValidatedError | FormEditingError;
-export type ValidateStatus = FormItemValidateStatus;
+export type FormSubmitError = FormValidatedError | FormEditingError;
+export type FormValidateStatus = FormItemValidateStatus;
 type Callback = (errors: FormValidateErrors) => void;
 type SubmitEvent = Parameters<NonNullable<FormHTMLAttributes<HTMLFormElement>["onSubmit"]>>[0];
 export interface FormEditingError { field: "editing"; message: string }
 interface SubmitResult { values: Record<string, unknown>; errors: FormValidateErrors }
-export interface FieldData {
+export interface FormFieldData {
   value?: unknown;
   status?: "success" | "warning" | "danger" | "validating" | "";
   message?: string;
@@ -58,7 +58,7 @@ export interface FormInstance extends HTMLFormElement {
   validateField(field: string | string[], callback?: Callback): Promise<FormValidateErrors>;
   scrollToField(field: string, options?: FormScrollOptions): void;
   resetFields(field?: string | string[]): void;
-  setFields(data: Record<string, FieldData>): void;
+  setFields(data: Record<string, FormFieldData>): void;
   clearValidate(field?: string | string[]): void;
 }
 function fieldContainerId(prefix: string | undefined, field: string) {
@@ -76,11 +76,11 @@ function matchesBaseline(baseline: ValidationBaseline, model: Record<string, unk
 interface RegisteredField {
   field: string;
   getScrollTarget(): HTMLElement | null;
-  validate(baseline?: ValidationBaseline): Promise<ValidatedError | undefined>;
+  validate(baseline?: ValidationBaseline): Promise<FormValidatedError | undefined>;
   validateDraft(value: unknown, signal: AbortSignal): Promise<boolean>;
   reconcileValidation(): void;
   baseline(): unknown;
-  setFeedback(data: FieldData): void;
+  setFeedback(data: FormFieldData): void;
   pauseValidation(): void;
   clear(): void;
 }
@@ -130,7 +130,7 @@ export interface FormItemProps extends Omit<HTMLAttributes<HTMLDivElement>, "siz
   required?: boolean;
   tooltip?: string;
   showColon?: boolean;
-  validateTrigger?: ValidateTrigger | readonly ValidateTrigger[];
+  validateTrigger?: FormValidateTrigger | readonly FormValidateTrigger[];
   validateStatus?: FormItemValidateStatus;
 }
 const REQUIRED_SYMBOL_PATH =
@@ -161,9 +161,9 @@ const ItemRoot = forwardRef<HTMLDivElement, FormItemProps>(function FormItem({
   const scrollTarget = useRef<HTMLDivElement>(null);
   useImperativeHandle<HTMLDivElement | null, HTMLDivElement | null>(ref, () => noStyle ? null : wrapper.current, [noStyle]);
   const baselines = useRef(new Map<string, unknown>());
-  const [feedback, setFeedback] = useState<FieldData & { explicit?: boolean }>();
+  const [feedback, setFeedback] = useState<FormFieldData & { explicit?: boolean }>();
   const [pendingValidation, setPendingValidation] = useState<symbol>();
-  const [error, setError] = useState<ValidatedError>();
+  const [error, setError] = useState<FormValidatedError>();
   const nextRules = rules ?? (field ? form?.rules?.[field] : undefined);
   const [ruleState, setRuleState] = useState(() => ({source: nextRules, snapshot: snapshotField(nextRules)}));
   const {source} = ruleState;
@@ -189,10 +189,10 @@ const ItemRoot = forwardRef<HTMLDivElement, FormItemProps>(function FormItem({
   const registered = useRef<RegisteredField | undefined>(undefined);
   const pausedField = useRef<{ field: string } | undefined>(undefined);
   const staleValidation = useRef<symbol | undefined>(undefined);
-  const queued = useRef<{field: string; trigger: ValidateTrigger}[]>([]);
+  const queued = useRef<{field: string; trigger: FormValidateTrigger}[]>([]);
   const [, scheduleValidation] = useReducer((version: number) => version + 1, 0);
-  const notify = useCallback((trigger: ValidateTrigger) => {
-    if (!field || pausedField.current?.field === field || !registerField || !hasValidateTrigger(validateTrigger, trigger)) return;
+  const notify = useCallback((trigger: FormValidateTrigger) => {
+    if (!field || pausedField.current?.field === field || !registerField || !hasFormValidateTrigger(validateTrigger, trigger)) return;
     queued.current.push({field, trigger});
     scheduleValidation();
   }, [field, registerField, validateTrigger]);
@@ -304,7 +304,7 @@ const ItemRoot = forwardRef<HTMLDivElement, FormItemProps>(function FormItem({
   useLayoutEffect(() => {
     const events = queued.current.splice(0);
     for (const event of events) {
-      if (event.field === field && hasValidateTrigger(validateTrigger, event.trigger)) {
+      if (event.field === field && hasFormValidateTrigger(validateTrigger, event.trigger)) {
         observeValidation(registered.current?.validate(), wrapper.current?.ownerDocument ?? form?.getOwnerDocument());
       }
     }
@@ -375,7 +375,7 @@ const ItemRoot = forwardRef<HTMLDivElement, FormItemProps>(function FormItem({
   const single = multipleFields ? undefined : native.target ?? unique[0];
   const grouped = !!labelId && (multipleFields || labelComponent !== "label") && !htmlFor;
   const fieldLabelId = multipleFields && !htmlFor ? undefined : labelId;
-  const resolvedStatus = status ? mapValidateStatusToSemanticStatus(status, { explicit: explicitSuccess }) : parent.status;
+  const resolvedStatus = status ? mapFormValidateStatusToSemanticStatus(status, { explicit: explicitSuccess }) : parent.status;
   const state = useMemo(() => ({
     disabled: disabled ?? parent.disabled, readOnly: readOnly ?? parent.readOnly,
     size: size ?? parent.size, status: resolvedStatus, editMode: editMode ?? parent.editMode, readPretty: readPretty ?? parent.readPretty,
@@ -560,7 +560,7 @@ const FormRoot = forwardRef<FormInstance, FormProps>(function Form({
     }
     if (next && next !== current) publishModel(next);
   }, [invalidate, matched, publishModel]);
-  const setFields = useCallback((data: Record<string, FieldData>) => {
+  const setFields = useCallback((data: Record<string, FormFieldData>) => {
     invalidate();
     const current = currentModel.current;
     let next = current;

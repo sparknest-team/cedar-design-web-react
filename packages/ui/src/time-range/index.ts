@@ -7,8 +7,8 @@ export type {TimeRangePickerProps} from "../time/TimePicker";
 export {timeRangeProps,timeRangePickerProps} from "../time/props";
 
 export type TimeRangePickerInstance = HTMLDivElement;
-export type TimeRangeReadScope = Parameters<NonNullable<TimeRangeProps["renderRead"]>>[0];
-export type TimeRangeActionsScope = Parameters<NonNullable<TimeRangeProps["renderActions"]>>[0];
+export type TimeRangeReadSlotProps = Parameters<NonNullable<TimeRangeProps["renderRead"]>>[0];
+export type TimeRangeActionsSlotProps = Parameters<NonNullable<TimeRangeProps["renderActions"]>>[0];
 export type { TimeInstance as TimeRangeExpose } from "../time/TimeField";
 
 export type TimeRangeEmits = Pick<TimeRangeProps,

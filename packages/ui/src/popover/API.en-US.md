@@ -27,7 +27,7 @@ Import `Popover` from `@cedar-design/ui-react/popover` and its stylesheet from `
 | `title` | `ReactNode` | Heading content; names the popup via `aria-labelledby` when supplied. |
 | `content` | `ReactNode` | Main body content of the popover. |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | Default trigger element wrapped by `Popover`. |
-| `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | Custom reference renderer; spread `scope.bindReference()` onto the rendered trigger element. |
+| `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | Custom reference renderer; spread `scope.bindReference()` onto the rendered trigger element. |
 
 ### Event Callbacks
 

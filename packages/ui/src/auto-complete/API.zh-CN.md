@@ -24,7 +24,7 @@
 | `defaultOpen` | `boolean` | `false` | 非受控初始展开状态。 |
 | `openTriggerTarget` | `'field' \| 'icon'` | `'field'` | 打开面板的点击触发区域。 |
 | `needConfirm` | `boolean` | - | 延迟编辑模式下，是否要求显式确认才提交候选。关闭编辑器时，来自该次编辑会话的后续输入、清空和候选选择事件都会被丢弃；关闭后重新打开远程编辑器会恢复初始查询，上一个草稿的请求结果不会覆盖重开后的候选。 |
-| `beforeCommit` | `BeforeFieldCommit<string \| null>` | - | 延迟编辑提交前的守卫，可返回布尔值、`Promise` 或调用 `done`，并可通过 `context.signal` 处理取消。 |
+| `beforeCommit` | `FormBeforeFieldCommit<string \| null>` | - | 延迟编辑提交前的守卫，可返回布尔值、`Promise` 或调用 `done`，并可通过 `context.signal` 处理取消。 |
 | `popupContainer` | `string \| HTMLElement \| (() => HTMLElement \| null \| undefined) \| false` | - | 浮层或延迟编辑器的挂载目标；传 `false` 时原地渲染。 |
 | `triggerProps` | `TriggerProps` | - | 直排候选浮层的 `Trigger` 透传配置（可用 `AutoCompleteTriggerOptions` 约束类型）。 |
 | `virtualListProps` | `VirtualListProps` | - | 候选下拉列表的虚拟滚动配置。 |

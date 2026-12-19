@@ -4,7 +4,7 @@ import Loading from "../loading";
 import {useConfig} from "../config-provider/context";
 import {Scrollbar, type ListScrollbarProps} from "../scrollbar/Scrollbar";
 import {TreeView, type TreeKeyboardDelegate, type TreeInstance, type TreeProps} from "../tree/Tree";
-import { flatten, type TreeNodeData, type TreeNodeValue, type TreeFieldNames, type SelectableType } from "../tree/model";
+import { flatten, type TreeNodeData, type TreeNodeValue, type TreeFieldNames, type TreeSelectableType } from "../tree/model";
 
 type Owned = "data" | "fieldNames" | "multiple" | "checkable" | "selectable" | "checkStrictly" | "checkedStrategy" |
   "loadMore" | "size" | "filterTreeNode" | "searchValue" | "checkedValues" | "selectedValues" |
@@ -19,7 +19,7 @@ interface PanelProps {
   treeCheckable?: boolean;
   treeCheckStrictly?: boolean;
   treeCheckedStrategy?: TreeProps["checkedStrategy"];
-  selectable?: SelectableType | "leaf";
+  selectable?: TreeSelectableType | "leaf";
   size?: TreeProps["size"];
   treeProps?: Partial<TreeProps>;
   loadMore?: TreeProps["loadMore"];
@@ -47,7 +47,7 @@ interface PanelProps {
 }
 const defaultNames: TreeFieldNames = {};
 const labelField = ["label"] as const;
-const onlyLeaf: SelectableType = (_, info) => info.isLeaf;
+const onlyLeaf: TreeSelectableType = (_, info) => info.isLeaf;
 
 export function TreeSelectPanel({data, keys, readKeys, fieldNames = defaultNames, multiple, treeCheckable, treeCheckStrictly,
   treeCheckedStrategy, selectable = true, size, treeProps, loadMore, onLoadError, query = "", searchFields = labelField,

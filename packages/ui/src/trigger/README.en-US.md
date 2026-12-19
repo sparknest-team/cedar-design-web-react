@@ -40,4 +40,4 @@ Use `popupStyle` to style the positioning element and `animationName` to name th
 
 To style a flipped popup, target its positioning element with a selector such as `[trigger-placement="top-start"]`. Server-rendered markup uses the requested placement. After measuring the available space, the browser updates the attribute to the actual placement.
 
-Use `TriggerExposed` to type a trigger ref. A saved `getReference` or `focusReference` method follows the current anchor, including changes to a CSS attribute selector. After unmount, `getReference()` returns `undefined`.
+Use `TriggerExpose` to type a trigger ref. A saved `getReference` or `focusReference` method follows the current anchor, including changes to a CSS attribute selector. After unmount, `getReference()` returns `undefined`.

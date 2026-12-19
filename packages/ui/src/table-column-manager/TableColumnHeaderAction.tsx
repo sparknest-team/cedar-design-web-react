@@ -13,7 +13,7 @@ const labels = {
 } as const;
 export type HeaderActionKey = keyof typeof labels;
 export const defaultHeaderActions = Object.keys(labels) as HeaderActionKey[];
-export interface TableColumnHeaderActionBindings {
+export interface TableColumnManagerHeaderActionBindings {
   actions?: readonly HeaderActionKey[];
   onInsert: (side: "left" | "right") => void;
   onFreeze: (side: "left" | "right") => void;
@@ -22,7 +22,7 @@ export interface TableColumnHeaderActionBindings {
   onDelete: () => void;
 }
 export function TableColumnHeaderAction({column, actions = defaultHeaderActions, onInsert, onFreeze, onUnfreeze, onEdit, onDelete}:
-  TableColumnHeaderActionBindings & {column?: TableColumnData}) {
+  TableColumnManagerHeaderActionBindings & {column?: TableColumnData}) {
   const {locale} = useI18n();
   const chinese = locale.startsWith("zh");
   const name = typeof column?.title === "string" ? column.title : column?.dataIndex;

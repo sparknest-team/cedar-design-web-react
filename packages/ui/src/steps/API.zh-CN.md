@@ -58,4 +58,4 @@
 
 ### Steps.Step 实例引用
 
-`ref`（类型为 `StepInstance` / `StepsStepInstance`）指向单个步骤项根容器 `HTMLDivElement` 元素。
+`ref`（类型为 `StepInstance`）指向单个步骤项根容器 `HTMLDivElement` 元素。

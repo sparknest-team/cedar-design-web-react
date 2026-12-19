@@ -1,6 +1,6 @@
 # Watermark API
 
-从 `@cedar-design/ui-react/watermark` 导入 `Watermark` 及相关类型（`WatermarkProps`、`WatermarkInstance`、`WatermarkExposed`、`WatermarkFont`、`WatermarkError`），从 `@cedar-design/ui-react/watermark/style` 导入样式。
+从 `@cedar-design/ui-react/watermark` 导入 `Watermark` 及相关类型（`WatermarkProps`、`WatermarkInstance`、`WatermarkExpose`、`WatermarkFont`、`WatermarkError`），从 `@cedar-design/ui-react/watermark/style` 导入样式。
 
 `Watermark` 在子内容上方叠加装饰水印层，指针事件可穿透。根 `div` 接收原生 `HTMLAttributes<HTMLDivElement>` 属性（不含原生 `content` 与 `onError`）。
 
@@ -38,7 +38,7 @@
 
 ### Watermark 实例方法
 
-通过 `ref` 获取 `WatermarkInstance`（别名 `WatermarkExposed`）：
+通过 `ref` 获取 `WatermarkInstance`（别名 `WatermarkExpose`）：
 
 | 方法 | 参数 / 返回值 | 说明 |
 | --- | --- | --- |

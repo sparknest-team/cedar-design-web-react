@@ -1,6 +1,6 @@
 ## Typography API
 
-Import `Typography`, its named subcomponents `TypographyTitle` (`Typography.Title`), `TypographyText` (`Typography.Text`), and `TypographyParagraph` (`Typography.Paragraph`), and `EllipsisConfig` from `@cedar-design/ui-react/typography`, and its stylesheet from `@cedar-design/ui-react/typography/style`.
+Import `Typography`, its named subcomponents `TypographyTitle` (`Typography.Title`), `TypographyText` (`Typography.Text`), and `TypographyParagraph` (`Typography.Paragraph`), and `TypographyEllipsisConfig` from `@cedar-design/ui-react/typography`, and its stylesheet from `@cedar-design/ui-react/typography/style`.
 
 Use `Typography` as an `<article>` container, `Typography.Title` for headings (`<h1>`–`<h6>`), `Typography.Text` for inline or truncated text, and `Typography.Paragraph` for grouped paragraph or blockquote content. All components accept native `HTMLAttributes<HTMLElement>` attributes.
 
@@ -56,7 +56,7 @@ The following props apply to `Typography.Title`, `Typography.Text`, and `Typogra
 | `delete` | `boolean` | `false` | Format text as deleted (`<del>`). |
 | `code` | `boolean` | `false` | Format text as inline code (`<code>`). |
 | `mark` | `boolean \| { color: string }` | `false` | Highlight text (`<mark>`), optionally supplying `{ color }` for a custom background color. |
-| `ellipsis` | `boolean \| EllipsisConfig` | `false` | Enable truncation or supply `EllipsisConfig` for rows, suffix, ellipsis text, CSS mode, expansion, and tooltip/popover hints (see `EllipsisConfig Props`). |
+| `ellipsis` | `boolean \| TypographyEllipsisConfig` | `false` | Enable truncation or supply `TypographyEllipsisConfig` for rows, suffix, ellipsis text, CSS mode, expansion, and tooltip/popover hints (see `TypographyEllipsisConfig Props`). |
 | `editable` | `boolean` | `false` | Enable inline text editing. |
 | `editing` | `boolean` | `-` | Controlled editing session state. |
 | `defaultEditing` | `boolean` | `false` | Initial editing state in uncontrolled mode. |
@@ -93,7 +93,7 @@ Applies to `Typography.Title`, `Typography.Text`, and `Typography.Paragraph`:
 | `onChange` | `(text: string) => void` | Also receives text changes from the inline editor input. |
 | `onCopy` | `(text: string) => void` | Fired after copying succeeds, receiving the copied string. |
 
-### EllipsisConfig Props
+### TypographyEllipsisConfig Props
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

@@ -20,4 +20,4 @@ Set `manager.required` on a default column to keep it selected. Persist the ligh
 
 - [Configure order columns](__demos__/ColumnManagerDemo.en-US.tsx)
 
-Use `TableColumnManagerBindings` for the props returned by the hook and `TableColumnManagerExposed` for the manager ref. `getEditInitialValues` returns an `EditColumnState` with the column and group titles. `InsertColumnContext` identifies the anchor column and insertion side.
+Use `TableColumnManagerBindings` for the props returned by the hook and `TableColumnManagerExpose` for the manager ref. `getEditInitialValues` returns an `EditColumnState` with the column and group titles. `InsertColumnContext` identifies the anchor column and insertion side.

@@ -16,12 +16,12 @@ import { Switcher } from "./Switcher";
 import { useTreeDrag, type TreeDragProps } from "./useTreeDrag";
 import { useNodeLoading } from "./useNodeLoading";
 import { getKey2TreeNode, isNodeSelectable } from "./utils";
-import { flatten, type TreeNodeStatus, type TreeNodeData, type TreeNodeValue as Key, type TreeFieldNames, type FilterTreeNode, type SelectableType, type CheckableType, type CheckedStrategy, type Row, type LoadMore } from "./model";
+import { flatten, type TreeNodeStatus, type TreeNodeData, type TreeNodeValue as Key, type TreeFieldNames, type TreeFilterNode, type TreeSelectableType, type TreeCheckableType, type TreeCheckedStrategy, type Row, type TreeLoadMore } from "./model";
 
 type Target = {node?:TreeNodeData; e?:Event};
 export interface TreeInstance {
   scrollIntoView(options:Omit<ListScrollOptions,"key"> & {value?:Key}):void;
-  getCheckedNodes(options?:{checkedStrategy?:CheckedStrategy;includeHalfChecked?:boolean}):TreeNodeData[];
+  getCheckedNodes(options?:{checkedStrategy?:TreeCheckedStrategy;includeHalfChecked?:boolean}):TreeNodeData[];
   getHalfCheckedNodes():TreeNodeData[];
   checkNode(keys:Key | Key[],checked?:boolean,onlyCheckLeaf?:boolean):void;
   checkAll(checked?:boolean):void;
@@ -37,15 +37,15 @@ export interface TreeProps extends Omit<HTMLAttributes<HTMLDivElement>,"onSelect
   data?:readonly TreeNodeData[];
   fieldNames?:TreeFieldNames;
   virtualListProps?:Omit<ListVirtualListProps,"itemKey">;
-  loadMore?:LoadMore;
+  loadMore?:TreeLoadMore;
   onLoadError?:(error:unknown,node:TreeNodeData)=>void;
   size?:ComponentSize;
-  selectable?:SelectableType;
-  checkable?:CheckableType;
+  selectable?:TreeSelectableType;
+  checkable?:TreeCheckableType;
   checkStrictly?:boolean;
   onlyCheckLeaf?:boolean;
   defaultExpandChecked?:boolean;
-  checkedStrategy?:CheckedStrategy;
+  checkedStrategy?:TreeCheckedStrategy;
   checkedValues?:Key[];
   defaultCheckedValues?:Key[];
   halfCheckedValues?:Key[];
@@ -56,7 +56,7 @@ export interface TreeProps extends Omit<HTMLAttributes<HTMLDivElement>,"onSelect
   showLine?:boolean;
   disableSelectActionOnly?:boolean;
   searchValue?:string;
-  filterTreeNode?:FilterTreeNode;
+  filterTreeNode?:TreeFilterNode;
   defaultExpandAll?:boolean;
   defaultExpandSelected?:boolean;
   autoExpandParent?:boolean;

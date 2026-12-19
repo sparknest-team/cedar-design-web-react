@@ -31,7 +31,7 @@
 | `open` | `boolean` | - | 延迟编辑器的受控展开状态。 |
 | `defaultOpen` | `boolean` | `false` | 延迟编辑器的非受控初始展开状态。 |
 | `popupContainer` | `PopupContainer` | - | 延迟编辑器的挂载容器，传 `false` 原地渲染。 |
-| `beforeCommit` | `BeforeFieldCommit<boolean \| CheckboxValue[] \| null>` | - | 延迟编辑提交前的异步或同步守卫。 |
+| `beforeCommit` | `FormBeforeFieldCommit<boolean \| CheckboxValue[] \| null>` | - | 延迟编辑提交前的异步或同步守卫。 |
 | `clearable` | `boolean` | `false` | 延迟编辑或字段呈现中是否允许清空。 |
 | `emptyValues` | `readonly unknown[]` | - | 判定为空值的列表。 |
 | `emptyValue` | `boolean \| CheckboxValue[] \| null \| (() => boolean \| CheckboxValue[] \| null)` | - | 清空操作产出的目标模型值。 |
@@ -94,7 +94,7 @@
 | `open` | `boolean` | - | 延迟编辑器的受控展开状态。 |
 | `defaultOpen` | `boolean` | `false` | 延迟编辑器的非受控初始展开状态。 |
 | `popupContainer` | `PopupContainer` | - | 延迟编辑器的挂载容器。 |
-| `beforeCommit` | `BeforeFieldCommit<CheckboxValue[] \| null>` | - | 延迟编辑提交前的守卫函数。 |
+| `beforeCommit` | `FormBeforeFieldCommit<CheckboxValue[] \| null>` | - | 延迟编辑提交前的守卫函数。 |
 | `clearable` | `boolean` | `false` | 是否支持清空组选择。 |
 | `emptyValues` | `readonly unknown[]` | - | 判定为空值的列表。 |
 | `emptyValue` | `CheckboxValue[] \| null \| (() => CheckboxValue[] \| null)` | - | 清空操作产出的模型值。 |

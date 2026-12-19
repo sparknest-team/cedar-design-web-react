@@ -1,4 +1,4 @@
-export type PoiKeys = 'longitude' | 'latitude' | 'address' | 'name' | 'adcode' | 'countryCode' | 'city' | 'country'
+export type MapPoiKeys = 'longitude' | 'latitude' | 'address' | 'name' | 'adcode' | 'countryCode' | 'city' | 'country'
 export interface MapGeocoderResult {
   address?: string
   poi?: string
@@ -12,7 +12,7 @@ export interface MapFetch {
   get: (...args: any[]) => any
   post: (...args: any[]) => any
 }
-export interface ModelValueType {
+export interface MapModelValue {
   adcode?: string
   city?: string
   country?: string

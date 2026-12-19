@@ -3,6 +3,6 @@ export type { SelectInstance, SelectInstance as SelectExpose, SelectTriggerOptio
 export { Option, Optgroup, Option as _OptionComponent, Optgroup as _OptgroupComponent, optionProps, optgroupProps } from "./declarative";
 export type { OptionProps, OptgroupProps } from "./declarative";
 export type { SelectOptionsLoader } from "./useSelectSource";
-export type { SelectEmptyValue, SelectOption, SelectOptionData, SelectOptionTagProps, SelectOptionGroup, SelectFieldNames, FilterOption, OptionSearchField } from "./options";
+export type { SelectEmptyValue, SelectOption, SelectOptionData, SelectOptionTagProps, SelectOptionGroup, SelectFieldNames, SelectFilterOption, OptionSearchField } from "./options";
 export type { SelectProps } from "./Select";
 export * from "./props";

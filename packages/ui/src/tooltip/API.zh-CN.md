@@ -31,7 +31,7 @@
 | --- | --- | --- |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | 作为触发元素的单个子元素。 |
 | `content` | `ReactNode` | 提示弹层内容。 |
-| `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | 通过 `{ open, bindReference }` 自定义渲染并绑定触发元素。 |
+| `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | 通过 `{ open, bindReference }` 自定义渲染并绑定触发元素。 |
 
 ### Tooltip 事件回调
 

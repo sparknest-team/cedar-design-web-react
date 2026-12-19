@@ -1,6 +1,6 @@
 ## Trigger API
 
-Import `Trigger` and related types (`TriggerProps`, `TriggerInstance`, `TriggerEvent`, `TriggerPlacement`, `TriggerStrategy`, `TriggerPopupTranslate`, `TriggerReferenceScope`, `Reference`) from `@cedar-design/ui-react/trigger` and its stylesheet from `@cedar-design/ui-react/trigger/style`.
+Import `Trigger` and related types (`TriggerProps`, `TriggerInstance`, `TriggerEvent`, `TriggerPlacement`, `TriggerStrategy`, `TriggerPopupTranslate`, `TriggerReferenceSlotProps`, `Reference`) from `@cedar-design/ui-react/trigger` and its stylesheet from `@cedar-design/ui-react/trigger/style`.
 
 The default trigger mode is `hover`. The reference and popup can use separate containers. Same-origin `iframe` positioning accounts for frame borders, padding, and scaling.
 
@@ -68,7 +68,7 @@ The default trigger mode is `hover`. The reference and popup can use separate co
 | --- | --- | --- |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | Reference element passed as a single child. |
 | `content` | `ReactNode` | Popup body content. |
-| `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | Render a custom reference using `{ open, bindReference }`, spreading `bindReference(props?)` onto the target element. |
+| `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | Render a custom reference using `{ open, bindReference }`, spreading `bindReference(props?)` onto the target element. |
 
 ### Event Callbacks
 
@@ -84,7 +84,7 @@ The default trigger mode is `hover`. The reference and popup can use separate co
 
 ### Instance Methods
 
-Access `TriggerInstance` (aliased as `TriggerExposed`) via `ref`:
+Access `TriggerInstance` (aliased as `TriggerExpose`) via `ref`:
 
 | Method | Signature | Description |
 | --- | --- | --- |

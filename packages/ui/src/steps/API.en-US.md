@@ -58,4 +58,4 @@ Each `Steps.Step` render prop accepts a static `ReactNode` or a renderer functio
 
 ### Steps.Step Ref
 
-`ref` (`StepInstance` / `StepsStepInstance`) points to the step item `HTMLDivElement` element.
+`ref` (`StepInstance`) points to the step item `HTMLDivElement` element.

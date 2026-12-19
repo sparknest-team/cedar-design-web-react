@@ -1,11 +1,11 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, onTestFinished, expect, it, vi } from "vitest";
 import { ConfigProvider } from "../../config-provider";
-import Descriptions, { descriptionsProps, type DescLayout } from "..";
+import Descriptions, { descriptionsProps, type DescriptionsLayout } from "..";
 
 afterEach(cleanup);
 const records = [{label:"A",value:"a"}, {label:"B",value:"b",span:2}, {label:"C",value:"c",span:15}];
-it.each(["horizontal","vertical","inline-horizontal","inline-vertical","inline-auto"] as DescLayout[])(
+it.each(["horizontal","vertical","inline-horizontal","inline-vertical","inline-auto"] as DescriptionsLayout[])(
   "preserves source indices when %s regroups",layout=>{
     const element=(column:number)=><Descriptions data={records} column={column} layout={layout}
       renderValue={({index,data})=><b>{index}{data.value as string}</b>}/>;

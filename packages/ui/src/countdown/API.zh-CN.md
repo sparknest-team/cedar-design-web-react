@@ -1,6 +1,6 @@
 ## Countdown API
 
-从 `@cedar-design/ui-react/countdown` 导入 `Countdown`、`CountdownProps`、`CountdownInstance` 和 `TimeData`。样式入口为 `@cedar-design/ui-react/countdown/style`。
+从 `@cedar-design/ui-react/countdown` 导入 `Countdown`、`CountdownProps`、`CountdownInstance` 和 `CountdownTimeData`。样式入口为 `@cedar-design/ui-react/countdown/style`。
 
 ### Countdown 属性
 
@@ -14,13 +14,13 @@
 
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
-| `children` | `(time: TimeData) => ReactNode` | 自定义时间渲染函数，接收包含 `{ days, hours, minutes, seconds, milliseconds }` 的 `TimeData`（使用后替代内置 `format` 字符串渲染）。 |
+| `children` | `(time: CountdownTimeData) => ReactNode` | 自定义时间渲染函数，接收包含 `{ days, hours, minutes, seconds, milliseconds }` 的 `CountdownTimeData`（使用后替代内置 `format` 字符串渲染）。 |
 
 ### 事件回调
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onChange` | `(time: TimeData) => void` | 倒计时跳帧或重置更新时触发，接收当前拆分后的 `TimeData`。 |
+| `onChange` | `(time: CountdownTimeData) => void` | 倒计时跳帧或重置更新时触发，接收当前拆分后的 `CountdownTimeData`。 |
 | `onEnd` | `() => void` | 倒计时归零结束时触发。 |
 
 ### 实例方法

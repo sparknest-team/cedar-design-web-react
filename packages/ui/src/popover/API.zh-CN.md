@@ -27,7 +27,7 @@
 | `title` | `ReactNode` | 气泡标题内容；标题存在时自动通过 `aria-labelledby` 为气泡命名。 |
 | `content` | `ReactNode` | 气泡主体内容。 |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | 默认包裹的触发元素。 |
-| `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | 定制触发元素渲染，需将 `scope.bindReference()` 属性展开到实际触发节点上。 |
+| `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | 定制触发元素渲染，需将 `scope.bindReference()` 属性展开到实际触发节点上。 |
 
 ### 事件回调
 

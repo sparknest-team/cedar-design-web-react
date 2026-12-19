@@ -59,17 +59,17 @@
 | --- | --- |
 | `--c-anchor-line-width` | 导引线宽度，默认 `2px`。 |
 | `--c-anchor-line-slider-height` | 活动指示条初始高度，默认 `12px`。 |
-| `--c-anchor-color-bg-line` | 导引线背景颜色。 |
-| `--c-anchor-color-bg-line-active` | 活动指示条颜色。 |
+| `--c-anchor-line-background-color` | 导引线背景颜色。 |
+| `--c-anchor-line-active-background-color` | 活动指示条颜色。 |
 | `--c-anchor-color-title` | 普通状态下链接的文字颜色。 |
 | `--c-anchor-color-title-hover` | 悬停状态下链接的文字颜色。 |
 | `--c-anchor-color-title-active` | 活动状态下链接的文字颜色。 |
-| `--c-anchor-color-bg-title-hover` | 链接悬停或高亮时的背景颜色。 |
+| `--c-anchor-title-hover-background-color` | 链接悬停或高亮时的背景颜色。 |
 | `--c-anchor-border-radius-title-hover` | 链接背景圆角。 |
 | `--c-anchor-font-size-title` | 链接字号。 |
 | `--c-anchor-font-weight-title-hover` | 链接悬停状态字重。 |
 | `--c-anchor-font-weight-title-active` | 链接活动状态字重。 |
-| `--c-anchor-title-padding-x` | 链接水平方向内边距。 |
-| `--c-anchor-title-padding-y` | 链接垂直方向内边距。 |
+| `--c-anchor-title-padding-horizontal` | 链接水平方向内边距。 |
+| `--c-anchor-title-padding-vertical` | 链接垂直方向内边距。 |
 | `--c-anchor-title-margin-bottom` | 链接项底部外边距。 |
 | `--c-anchor-sub-item--inset` | 嵌套子级锚点项的缩进偏移。 |

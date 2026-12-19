@@ -8,17 +8,17 @@ import { breakpoints, type Breakpoint } from "../row/context";
 import { useViewportWidth } from "../row/viewport";
 
 const layouts = ["horizontal", "vertical", "inline-horizontal", "inline-vertical", "inline-auto"] as const;
-export type DescLayout = (typeof layouts)[number];
+export type DescriptionsLayout = (typeof layouts)[number];
 type Content = ReactNode | (() => ReactNode);
 type Align = "left" | "right" | "center";
 export type DescriptionsAlign = Align | {label?: Align; value?: Align};
-export interface DescData { label: Content; value: Content; span?: number }
-export interface DescriptionsSlotScope { index: number; data: DescData }
+export interface DescriptionsData { label: Content; value: Content; span?: number }
+export interface DescriptionsSlotProps { index: number; data: DescriptionsData }
 export interface DescriptionsSlots {
   children?: ReactNode;
   title?: ReactNode;
-  renderLabel?: (scope: DescriptionsSlotScope & {label: Content}) => ReactNode;
-  renderValue?: (scope: DescriptionsSlotScope & {value: Content}) => ReactNode;
+  renderLabel?: (scope: DescriptionsSlotProps & {label: Content}) => ReactNode;
+  renderValue?: (scope: DescriptionsSlotProps & {value: Content}) => ReactNode;
 }
 export interface DescriptionsItemSlots { label?: Content; children?: ReactNode }
 export interface DescriptionsItemProps extends DescriptionsItemSlots { span?: number }
@@ -26,9 +26,9 @@ export type DescriptionsInstance = HTMLDivElement;
 export type DescriptionsItemInstance = null;
 export interface DescriptionsProps extends Omit<HTMLAttributes<HTMLDivElement>, "title">, DescriptionsSlots {
   ref?: Ref<DescriptionsInstance>;
-  data?: readonly DescData[];
+  data?: readonly DescriptionsData[];
   column?: number | ResponsiveValue;
-  layout?: DescLayout;
+  layout?: DescriptionsLayout;
   align?: DescriptionsAlign;
   size?: ComponentSize;
   bordered?: boolean;
@@ -41,10 +41,10 @@ function positive(value: unknown): value is number {
   return typeof value === "number" && Number.isInteger(value) && value > 0;
 }
 export const descriptionsProps = {
-  data: {type: Array, default: () => [], validator: (items: DescData[]) => items.every(item => item && (item.span === undefined || positive(item.span)))},
+  data: {type: Array, default: () => [], validator: (items: DescriptionsData[]) => items.every(item => item && (item.span === undefined || positive(item.span)))},
   column: {type: [Number,Object], default: 3, validator: (value: unknown) => positive(value) ||
     (value !== null && typeof value === "object" && !Array.isArray(value) && Object.entries(value).every(([k,v])=>Object.hasOwn(breakpoints,k) && (v === undefined || positive(v))))},
-  title: String, layout: {type: String, default: "horizontal", validator: (value: DescLayout) => layouts.includes(value)},
+  title: String, layout: {type: String, default: "horizontal", validator: (value: DescriptionsLayout) => layouts.includes(value)},
   align: {type: [String,Object], default: "left"}, size: {type:String,validator:(value:ComponentSize)=>componentSizes.includes(value)},
   bordered: Boolean, labelStyle: Object, valueStyle: Object, tableLayout: {type:String,default:"auto",validator:(v:string)=>["auto","fixed"].includes(v)}, ariaLabel: String,
 } as const;
