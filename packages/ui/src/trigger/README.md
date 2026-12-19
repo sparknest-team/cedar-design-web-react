@@ -40,4 +40,4 @@ export default function DeliveryDetails() {
 
 如需针对翻转后的位置设置样式，可在定位层使用 `[trigger-placement="top-start"]` 选择器。服务端先输出指定方向，浏览器测量后会更新为实际方向。
 
-可用 `TriggerExposed` 声明触发器 ref 的类型。保存的 `getReference` 和 `focusReference` 方法始终使用当前锚点，包括通过属性选择器切换的锚点。卸载后，`getReference()` 返回 `undefined`。
+可用 `TriggerExpose` 声明触发器 ref 的类型。保存的 `getReference` 和 `focusReference` 方法始终使用当前锚点，包括通过属性选择器切换的锚点。卸载后，`getReference()` 返回 `undefined`。

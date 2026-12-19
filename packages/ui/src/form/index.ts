@@ -9,8 +9,8 @@ export type FormItemInstance = HTMLDivElement;
 export { useFormItem } from "./use-form-item";
 export type { FormItemControlOptions, FormItemEventHandler } from "./use-form-item";
 
-export type FieldEditMode = NonNullable<FormProps["editMode"]>;
-export type BeforeFieldCommit = CommitGuard<unknown>;
+export type FormFieldEditMode = NonNullable<FormProps["editMode"]>;
+export type FormBeforeFieldCommit = CommitGuard<unknown>;
 export type FormEmits = Pick<FormProps, "onSubmit" | "onSubmitSuccess" | "onSubmitFailed" | "onReset">;
 export type FormSlots = Pick<FormProps, "children">;
 export type FormItemSlots = Pick<FormItemProps, "children" | "label" | "help" | "extra">;

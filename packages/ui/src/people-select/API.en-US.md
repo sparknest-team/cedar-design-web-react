@@ -28,7 +28,7 @@ Import `PeopleSelect`, `PeopleSelectProps`, and `PeopleSelectInstance` from `@ce
 | --- | --- | --- | --- |
 | `editMode` | `'direct' \| 'click' \| 'dblclick'` | `-` | Direct or deferred popup editing mode; inherits from form context when omitted. |
 | `needConfirm` | `boolean` | `-` | Whether deferred popup editing requires explicit confirmation before committing. |
-| `beforeCommit` | `BeforeFieldCommit` | `-` | Deferred edit guard receiving `({ value, previousValue }, done, context)`. May return a boolean or Promise, or call `done`; use `context.signal` to cancel async work. |
+| `beforeCommit` | `FormBeforeFieldCommit` | `-` | Deferred edit guard receiving `({ value, previousValue }, done, context)`. May return a boolean or Promise, or call `done`; use `context.signal` to cancel async work. |
 | `open` | `boolean` | `-` | Controlled open state of the dropdown menu or popup editor. |
 | `defaultOpen` | `boolean` | `false` | Initial uncontrolled open state. |
 | `popupContainer` | `PopupContainer` | `-` | Mount target for the dropdown or popup editor. |
@@ -52,8 +52,8 @@ Import `PeopleSelect`, `PeopleSelectProps`, and `PeopleSelectInstance` from `@ce
 | --- | --- | --- |
 | `renderOption` | `(person: PeopleSelectOption) => ReactNode` | Customizes candidate option rows in the dropdown list. |
 | `renderLabel` | `(person: PeopleSelectOption) => ReactNode` | Customizes selected person labels in the field. |
-| `renderRead` | `(scope: PeopleSelectReadScope) => ReactNode` | Customizes content in `readPretty` and `isLabel` modes; receives `{ value, person, people, text }`. |
-| `renderActions` | `(scope: PeopleSelectActionScope) => ReactNode` | Customizes contact actions for a person; receives `{ person, disabled }`. |
+| `renderRead` | `(scope: PeopleSelectReadSlotProps) => ReactNode` | Customizes content in `readPretty` and `isLabel` modes; receives `{ value, person, people, text }`. |
+| `renderActions` | `(scope: PeopleSelectActionSlotProps) => ReactNode` | Customizes contact actions for a person; receives `{ person, disabled }`. |
 | `children` | `ReactNode` | Optional declarative `Select.Option` elements supplementing the static people catalog. |
 
 ### Event Callbacks

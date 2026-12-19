@@ -65,7 +65,7 @@ export default function ButtonVariants() {
         className="button-variant-card"
         data-background={background}
         elevation={false}
-        style={{ ["--c-card-background" as string]: color, backgroundColor: color }}
+        style={{ ["--c-card-background-color" as string]: color, backgroundColor: color }}
       >
         <CSpace wrap>
           {statuses.map((status) => (

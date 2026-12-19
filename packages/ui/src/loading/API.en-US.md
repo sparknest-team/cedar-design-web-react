@@ -34,7 +34,7 @@ Import `Loading`, `LoadingOverlay`, and their types from `@cedar-design/ui-react
 | `host` | `HTMLElement \| null` (required) | - | Target host element to cover; marks `host` with `aria-busy="true"` while active and restores its previous `aria-busy` attribute when released. |
 | `loading` | `boolean` | `false` | Toggles whether the overlay is active and mounted. |
 | `fullscreen` | `boolean` | `false` | Mounts a viewport-wide overlay on the host document `body` and locks document scrolling while active. |
-| `background` | `string` | - | Custom overlay background color (`--c-loading-overlay-background`). |
+| `background` | `string` | - | Custom overlay background color (`--c-loading-overlay-background-color`). |
 | `type` | `'circle' \| 'wave' \| 'cube' \| 'rect' \| 'disappear'` | `'circle'` | Spinner graphic type. |
 | `size` | `ComponentSize \| number` | `'md'` | Spinner size. |
 | `radius` | `string \| number` | - | Circular indicator radius. |

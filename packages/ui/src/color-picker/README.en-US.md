@@ -2,7 +2,7 @@
 
 Set `hideTrigger={false}` and pass a function as children to render a custom trigger. Forward its `describedBy` argument to the button’s `aria-describedby` to associate hints and form errors with the button. The trigger scope type is `ColorPickerTriggerSlotProps`.
 
-Import `RGB`, `HSV`, and the `Color` data type from `@cedar-design/ui-react/color-picker`. The package root also exports the data type as `ColorPickerColor`.
+Import `ColorPickerRGB`, `ColorPickerHSV`, and `ColorPickerColor` from `@cedar-design/ui-react/color-picker` (also re-exported from the package root).
 
 [Complete example](./__demos__/ColorPickerDemo.en-US.tsx)
 

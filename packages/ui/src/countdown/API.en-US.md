@@ -1,6 +1,6 @@
 ## Countdown API
 
-Import `Countdown`, `CountdownProps`, `CountdownInstance`, and `TimeData` from `@cedar-design/ui-react/countdown`. The stylesheet is `@cedar-design/ui-react/countdown/style`.
+Import `Countdown`, `CountdownProps`, `CountdownInstance`, and `CountdownTimeData` from `@cedar-design/ui-react/countdown`. The stylesheet is `@cedar-design/ui-react/countdown/style`.
 
 ### Countdown Props
 
@@ -14,13 +14,13 @@ Import `Countdown`, `CountdownProps`, `CountdownInstance`, and `TimeData` from `
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
-| `children` | `(time: TimeData) => ReactNode` | Custom render callback receiving `TimeData` (`{ days, hours, minutes, seconds, milliseconds }`) in place of `format`. |
+| `children` | `(time: CountdownTimeData) => ReactNode` | Custom render callback receiving `CountdownTimeData` (`{ days, hours, minutes, seconds, milliseconds }`) in place of `format`. |
 
 ### Event Callbacks
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onChange` | `(time: TimeData) => void` | Fires on timer updates with `TimeData` (`days`, `hours`, `minutes`, `seconds`, `milliseconds`). |
+| `onChange` | `(time: CountdownTimeData) => void` | Fires on timer updates with `CountdownTimeData` (`days`, `hours`, `minutes`, `seconds`, `milliseconds`). |
 | `onEnd` | `() => void` | Runs when the countdown reaches zero. |
 
 ### Instance Methods

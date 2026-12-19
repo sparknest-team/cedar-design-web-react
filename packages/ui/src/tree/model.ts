@@ -26,11 +26,11 @@ export interface TreeNodeData {
   switcherIcon?: (status: TreeNodeStatus) => ReactNode;
 }
 export type TreeFieldNames = Partial<Record<"value" | "label" | "children" | "disabled" | "isLeaf" | "disableCheckbox" | "checkable" | "icon", string>>;
-export type LoadMore = (node: TreeNodeData) => Promise<void>;
-export type FilterTreeNode = (node: TreeNodeData) => boolean;
-export type SelectableType = boolean | ((node: TreeNodeData, info: { level: number; isLeaf: boolean }) => boolean);
-export type CheckableType = SelectableType;
-export type CheckedStrategy = "all" | "parent" | "child";
+export type TreeLoadMore = (node: TreeNodeData) => Promise<void>;
+export type TreeFilterNode = (node: TreeNodeData) => boolean;
+export type TreeSelectableType = boolean | ((node: TreeNodeData, info: { level: number; isLeaf: boolean }) => boolean);
+export type TreeCheckableType = TreeSelectableType;
+export type TreeCheckedStrategy = "all" | "parent" | "child";
 export interface Row {
   tail: boolean;
   parent?: Row;
@@ -46,7 +46,7 @@ export interface Row {
   selectable: boolean;
   icon?: (status: TreeNodeStatus) => ReactNode;
 }
-export function flatten(data: readonly TreeNodeData[], names: TreeFieldNames, selectable: SelectableType, checkable: CheckableType, lazy: boolean) {
+export function flatten(data: readonly TreeNodeData[], names: TreeFieldNames, selectable: TreeSelectableType, checkable: TreeCheckableType, lazy: boolean) {
   const rows: Row[] = [];
   function visit(nodes: readonly TreeNodeData[], parents: TreeNodeValue[], path: string, parent?: Row) {
     nodes.forEach((item,index) => {

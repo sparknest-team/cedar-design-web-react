@@ -235,7 +235,7 @@ for (const sheet of [css, splitCss]) {
 }
 
 const treeSelectCss = await readFile(path.join(folder, "es/tree-select/style.css"), "utf8");
-for (const suffix of ["popup-padding-left", "popup-padding-right", "popup-padding-vertical", "option-radius", "option-active-background", "highlight-font-weight"]) {
+for (const suffix of ["popup-padding-left", "popup-padding-right", "popup-padding-vertical", "option-border-radius", "option-active-background-color", "highlight-font-weight"]) {
   const token = "--c-tree-select-" + suffix;
   for (const stylesheet of [treeSelectCss, css]) {
     if (!stylesheet.includes(token + ":") || !stylesheet.includes("var(" + token + ")")) {
@@ -247,8 +247,8 @@ const messageCss = await readFile(path.join(folder, "es/message/style.css"), "ut
 for (const stylesheet of [css, messageCss]) {
   if (!stylesheet.includes("--c-color-info-light-1: var(--c-blue-1)") ||
       !stylesheet.includes("--c-color-info-light-1: color-mix(in srgb, var(--c-blue-6) 20%, transparent)") ||
-      !stylesheet.includes("--c-message-tonal-info-bg: color-mix(in srgb, var(--c-sys-color-status-info) var(--c-sys-recipe-tonal-mix), transparent)") ||
-      !stylesheet.includes("--c-internal-message-tonal-bg: var(--c-message-tonal-info-bg)")) {
+      !stylesheet.includes("--c-message-tonal-info-background-color: color-mix(in srgb, var(--c-sys-color-status-info) var(--c-sys-recipe-tonal-mix), transparent)") ||
+      !stylesheet.includes("--c-internal-message-tonal-background-color: var(--c-message-tonal-info-background-color)")) {
     throw new Error("The tonal info Message requires its background tokens in both themes");
   }
 }
@@ -371,15 +371,15 @@ try {
     'export const carouselEvents: CarouselEmits = {onChange:(current,previous,manual)=>{void [current,previous,manual];}};',
     'Carousel.setPropsDefaults({autoPlay:{interval:4000,hoverToPause:true}});',
 
-    `import type { BeforeHookContext, BeforeHookDone, DialogAction, DialogBeforeClose } from "${pkg.name}/dialog";`,
-    'export function completeClose(done:BeforeHookDone, context:root.BeforeHookContext) { if (!context.signal.aborted) done(); }',
-    'export const archiveGuard:DialogBeforeClose = (payload:{action:DialogAction}, done:root.BeforeHookDone, context:BeforeHookContext) => completeClose(done, context);',
+    `import type { DialogBeforeHookContext, DialogBeforeHookDone, DialogAction, DialogBeforeClose } from "${pkg.name}/dialog";`,
+    'export function completeClose(done:DialogBeforeHookDone, context:root.DialogBeforeHookContext) { if (!context.signal.aborted) done(); }',
+    'export const archiveGuard:DialogBeforeClose = (payload:{action:DialogAction}, done:root.DialogBeforeHookDone, context:DialogBeforeHookContext) => completeClose(done, context);',
 
     `import { Transfer, type TransferInstance } from "${pkg.name}/transfer";`,
     'export function refreshTransfer(instance:root.TransferInstance | TransferInstance) { return instance.refresh(); }',
     'Transfer.setPropsDefaults({showSearch:true});',
-    `import { ColorPicker, type RGB, type HSV, type Color as PickerColor, type ColorPickerSlots, type ColorPickerTriggerSlotProps } from "${pkg.name}/color-picker";`,
-    'export const redRgb: RGB = {r:255,g:0,b:0}, redHsv: HSV = {h:0,s:1,v:1};',
+    `import { ColorPicker, type ColorPickerRGB, type ColorPickerHSV, type ColorPickerColor as PickerColor, type ColorPickerSlots, type ColorPickerTriggerSlotProps } from "${pkg.name}/color-picker";`,
+    'export const redRgb: ColorPickerRGB = {r:255,g:0,b:0}, redHsv: ColorPickerHSV = {h:0,s:1,v:1};',
     'export const redColor: PickerColor & root.ColorPickerColor = {rgb:redRgb,hsv:redHsv,hex:"FF0000"};',
     'export const triggerDescription = (scope:ColorPickerTriggerSlotProps) => scope.describedBy;',
     'export type CustomColorTrigger = NonNullable<ColorPickerSlots["default"]>;',
@@ -442,16 +442,16 @@ try {
     `import type { FormColProps, FormLabelFlex, FormItemAsteriskPosition, FormItemValidateStatus, FormValidateErrors, FormSubmitError } from "${pkg.name}/form";`,
     'export function layoutOptions(col: FormColProps, flex: FormLabelFlex, star: FormItemAsteriskPosition, status: FormItemValidateStatus): root.FormItemProps { return { labelColProps: col, wrapperColProps: col, labelColFlex: flex, asteriskPosition: star, validateStatus: status }; }',
     'export function validationResult(form: root.FormInstance): Promise<FormValidateErrors> { return form.validate(); }',
-    `import type { FieldData, FieldRule, FormEditingError, FormInstance, FormItemEventHandler, FormItemInstance, ValidateStatus, ValidatedError } from "${pkg.name}/form";`,
-    'export const pickupRule: FieldRule<string> = { validator(value, done, context) { done(value && context?.field ? undefined : "Required"); } };',
+    `import type { FormFieldData, FormFieldRule, FormEditingError, FormInstance, FormItemEventHandler, FormItemInstance, FormValidateStatus, FormValidatedError } from "${pkg.name}/form";`,
+    'export const pickupRule: FormFieldRule<string> = { validator(value, done, context) { done(value && context?.field ? undefined : "Required"); } };',
     'export const fieldEvents: root.FormItemEventHandler = { onClear: event => event?.preventDefault() } satisfies FormItemEventHandler;',
-    'export function setFieldMessage(form: FormInstance, item: FormItemInstance, status: ValidateStatus): Promise<root.FormValidateErrors<ValidatedError>> { const data: FieldData = { status, message: "Already in use" }; form.setFields({ code: data }); item.getAttribute("data-field"); return form.validateField("code"); }',
+    'export function setFieldMessage(form: FormInstance, item: FormItemInstance, status: FormValidateStatus): Promise<root.FormValidateErrors<FormValidatedError>> { const data: FormFieldData = { status, message: "Already in use" }; form.setFields({ code: data }); item.getAttribute("data-field"); return form.validateField("code"); }',
     'export const editorError: root.FormEditingError = { field: "editing", message: "Finish editing" } satisfies FormEditingError;',
     'export const failedSubmit: NonNullable<root.FormProps["onSubmitFailed"]> = ({ errors }) => { const failure: FormSubmitError | undefined = errors.first; return failure?.message; };',
     'export const customErrors: root.FormValidateErrors<{ field: string; message: string; code: number }> = { first: { field: "first", message: "Required", code: 1 } };',
-    `import type { BeforeFieldCommit, FieldEditMode, FormEmits, FormSlots, FormItemSlots } from "${pkg.name}/form";`,
-    'export const formModes: FieldEditMode[] = ["direct", "click", "dblclick"] satisfies root.FieldEditMode[];',
-    'export const beforeSave: BeforeFieldCommit = ({ value, previousValue }, done, { signal, event }) => { if (event?.defaultPrevented || signal.aborted) return false; done(value !== previousValue); };',
+    `import type { FormBeforeFieldCommit, FormFieldEditMode, FormEmits, FormSlots, FormItemSlots } from "${pkg.name}/form";`,
+    'export const formModes: FormFieldEditMode[] = ["direct", "click", "dblclick"] satisfies root.FormFieldEditMode[];',
+    'export const beforeSave: FormBeforeFieldCommit = ({ value, previousValue }, done, { signal, event }) => { if (event?.defaultPrevented || signal.aborted) return false; done(value !== previousValue); };',
     'export const switchGuard: root.SwitchProps = { beforeCommit: beforeSave };',
     'export const formCallbacks = { onSubmit: ({values}, event) => { event.preventDefault(); return values; }, onReset: event => event.preventDefault() } satisfies FormEmits;',
     'export const formContent: FormSlots = { children: "Order" };',
@@ -463,9 +463,9 @@ try {
     'export function layoutNodes(space: SpaceInstance, divider: DividerInstance): [root.SpaceInstance, root.DividerInstance] { return [space, divider]; }',
     'export const spaceComponent: typeof root.Space = Space;',
     'export const dividerComponent: typeof root.Divider = Divider;',
-    `import type { LoadingOptions as RootOverlayOptions, ElementLoading } from "${pkg.name}";`,
+    `import type { LoadingOptions as RootOverlayOptions, LoadingElement } from "${pkg.name}";`,
     `import type { LoadingOptions as EntryOverlayOptions, LoadingOverlayProps } from "${pkg.name}/loading";`,
-    'export function overlayProps(host: ElementLoading, options: RootOverlayOptions): LoadingOverlayProps { const entry: EntryOverlayOptions = options; return { host, ...entry }; }',
+    'export function overlayProps(host: LoadingElement, options: RootOverlayOptions): LoadingOverlayProps { const entry: EntryOverlayOptions = options; return { host, ...entry }; }',
     '// @ts-expect-error reusable overlay options require an explicit loading state',
     'export const missingLoadingState: EntryOverlayOptions = { tip: "Refreshing" };',
     `import type { InputEmits, InputSlots, InputExpose, InputGroupSlots, InputPasswordEmits, InputPasswordSlots, InputPasswordExpose } from "${pkg.name}/input";`,
@@ -519,13 +519,13 @@ try {
     `import type { TableColumnInstance } from "${pkg.name}/table";`,
     'type ColumnHasNoMountedInstance<T extends never> = T;',
     'export type DeclarationRef = ColumnHasNoMountedInstance<TableColumnInstance | root.TableColumnInstance>;',
-    `import type { EditColumnState, InsertColumnContext, TableColumnManagerBindings, TableColumnManagerExposed } from "${pkg.name}/table-column-manager";`,
-    'export function checkManagerBindings(hook: root.UseTableColumnManagerReturn, instance: TableColumnManagerExposed, where: InsertColumnContext): root.EditColumnState { const state: EditColumnState = hook.getEditInitialValues(where.dataIndex); const bindings: TableColumnManagerBindings = hook.managerProps; bindings.onOpenChange(false); bindings.onConfirm(instance.getResult()); return state; }',
+    `import type { EditColumnState, InsertColumnContext, TableColumnManagerBindings, TableColumnManagerExpose } from "${pkg.name}/table-column-manager";`,
+    'export function checkManagerBindings(hook: root.UseTableColumnManagerReturn, instance: TableColumnManagerExpose, where: InsertColumnContext): root.EditColumnState { const state: EditColumnState = hook.getEditInitialValues(where.dataIndex); const bindings: TableColumnManagerBindings = hook.managerProps; bindings.onOpenChange(false); bindings.onConfirm(instance.getResult()); return state; }',
     `import type { SchedulerEditorAction, SchedulerEditorSlotProps, SchedulerEmits } from "${pkg.name}/scheduler";`,
     'export const schedulerNotifications: root.SchedulerEmits = { onEditorRequest(request) { const action: SchedulerEditorAction = request.action; void action; if (request.action === "edit") { const source: "event" = request.source; void source; } } } satisfies SchedulerEmits;',
     'export function editorControls(scope: root.SchedulerEditorSlotProps): SchedulerEditorSlotProps { const action: root.SchedulerEditorAction = scope.action; void action; return scope; }',
-    `import type { TriggerExposed } from "${pkg.name}/trigger";`,
-    'export function triggerMethods(handle: root.TriggerExposed): TriggerExposed { handle.setReference(handle.getReference()); handle.focusReference(); handle.resize(); handle.allowClose(); return handle; }',
+    `import type { TriggerExpose } from "${pkg.name}/trigger";`,
+    'export function triggerMethods(handle: root.TriggerExpose): TriggerExpose { handle.setReference(handle.getReference()); handle.focusReference(); handle.resize(); handle.allowClose(); return handle; }',
     `import type { TreeSelectEmits, TreeSelectSlots } from "${pkg.name}/tree-select";`,
     'export const treeEvents: root.TreeSelectEmits = { onValueChange(value) { void value; } } satisfies TreeSelectEmits;',
     'export const treeSlots: root.TreeSelectSlots = { renderRead({ text }) { return text; }, renderLabel(item) { return item.label; }, renderArrowIcon({ focus, menuOpen }) { return String(focus || menuOpen); } } satisfies TreeSelectSlots;',
@@ -555,9 +555,9 @@ try {
     `import { tooltipProps } from "${pkg.name}/tooltip";`,
     'root.Tooltip.setPropsDefaults({ placement: tooltipProps.placement.default });',
     `import { triggerProps } from "${pkg.name}/trigger";`,
-    `import type { TriggerReferenceScope, TriggerSlots } from "${pkg.name}/trigger";`,
+    `import type { TriggerReferenceSlotProps, TriggerSlots } from "${pkg.name}/trigger";`,
     'import { createElement as element } from "react";',
-    'export const nestedAnchor = ({bindReference}: TriggerReferenceScope) => element("div", null, element("button", bindReference({type:"button" as const}), "Open"));',
+    'export const nestedAnchor = ({bindReference}: TriggerReferenceSlotProps) => element("div", null, element("button", bindReference({type:"button" as const}), "Open"));',
     'export const customTrigger = element(root.Trigger, { renderReference:nestedAnchor } satisfies TriggerSlots);',
     'root.Trigger.setPropsDefaults({ placement: triggerProps.placement.default });',
     `import { avatarProps, avatarGroupProps } from "${pkg.name}/avatar";`,
@@ -2212,8 +2212,8 @@ try {
   ].join("\n"));
   await writeFile(path.join(consumer, "time-types.tsx"), [
     'import {createRef} from "react";',
-    'import {Time, TimePicker, type TimePickerInstance, type TimeExpose, type TimeReadScope, type TimeActionsScope} from "@cedar-design/ui-react/time";',
-    'import {TimeRange, TimeRangePicker, type TimeRangePickerInstance, type TimeRangeExpose, type TimeRangeReadScope, type TimeRangeActionsScope} from "@cedar-design/ui-react/time-range";',
+    'import {Time, TimePicker, type TimePickerInstance, type TimeExpose, type TimeReadSlotProps, type TimeActionsSlotProps} from "@cedar-design/ui-react/time";',
+    'import {TimeRange, TimeRangePicker, type TimeRangePickerInstance, type TimeRangeExpose, type TimeRangeReadSlotProps, type TimeRangeActionsSlotProps} from "@cedar-design/ui-react/time-range";',
     'import type {TimePickerInstance as RootPicker, TimeRangePickerInstance as RootRange} from "@cedar-design/ui-react";',
     'import type {TimePanelPresentationProps,TimePopupPresentationProps,TimeWheelPresentationProps,TimePickerProps} from "@cedar-design/ui-react/time";',
     'const panelOptions: TimePanelPresentationProps<TimePickerProps> = {className:"delivery-panel", title:"Delivery hours"};',
@@ -2229,9 +2229,9 @@ try {
     'const single = createRef<TimePickerInstance>(), range = createRef<TimeRangePickerInstance>();',
     'const singleRoot: RootPicker | null = single.current, rangeRoot: RootRange | null = range.current;',
     'export const panels = [<TimePicker ref={single}/>, <TimeRangePicker ref={range}/>];',
-    'export const fields = [<Time ref={createRef<TimeExpose>()} renderRead={(s:TimeReadScope)=>s.text} renderActions={(s:TimeActionsScope)=><button disabled={!s.canConfirm} onClick={s.confirm}/>}/>, <TimeRange ref={createRef<TimeRangeExpose>()} renderRead={(s:TimeRangeReadScope)=>s.text} renderActions={(s:TimeRangeActionsScope)=><button disabled={!s.canConfirm} onClick={s.confirm}/>}/>];',
-    'import type {TimeSuffixIconScope} from "@cedar-design/ui-react/time";',
-    'export const suffix = <Time renderSuffixIcon={(s:TimeSuffixIconScope)=>s.popupOpen ? "Close" : "Open"}/>;',
+    'export const fields = [<Time ref={createRef<TimeExpose>()} renderRead={(s:TimeReadSlotProps)=>s.text} renderActions={(s:TimeActionsSlotProps)=><button disabled={!s.canConfirm} onClick={s.confirm}/>}/>, <TimeRange ref={createRef<TimeRangeExpose>()} renderRead={(s:TimeRangeReadSlotProps)=>s.text} renderActions={(s:TimeRangeActionsSlotProps)=><button disabled={!s.canConfirm} onClick={s.confirm}/>}/>];',
+    'import type {TimeSuffixIconSlotProps} from "@cedar-design/ui-react/time";',
+    'export const suffix = <Time renderSuffixIcon={(s:TimeSuffixIconSlotProps)=>s.popupOpen ? "Close" : "Open"}/>;',
   ].join("\n"));
   await writeFile(path.join(consumer, "hover-types.tsx"), [
     'import {createRef, type CSSProperties} from "react";',

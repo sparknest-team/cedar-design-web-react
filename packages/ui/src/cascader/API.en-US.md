@@ -31,7 +31,7 @@ Disabling a native `fieldset` closes the direct menu (including a menu mounted o
 | `emptyText` | `string` | `'-'` | Fallback text rendered for empty values in `readPretty` mode. |
 | `editMode` | `'direct' \| 'click' \| 'dblclick'` | - | Defaults to an anchored menu (`'direct'`); use `'click'` or `'dblclick'` for delayed popup editing. |
 | `needConfirm` | `boolean` | - | Requires explicit confirmation before committing delayed edits (defaults to `true` for multiple selection in delayed mode); consecutive selections and removals build on the latest draft. |
-| `beforeCommit` | `BeforeFieldCommit<CascaderModel \| null \| undefined>` | - | Guard receiving the submitted and previous values that can accept or reject saving a delayed draft. |
+| `beforeCommit` | `FormBeforeFieldCommit<CascaderModel \| null \| undefined>` | - | Guard receiving the submitted and previous values that can accept or reject saving a delayed draft. |
 | `open` | `boolean` | - | Controlled open state. Dismissed columns and search results ignore subsequent activation; if the owner keeps a controlled panel open, later interactions work normally. |
 | `defaultOpen` | `boolean` | `false` | Initial uncontrolled open state. |
 | `openTriggerTarget` | `'field' \| 'icon'` | `'field'` | In direct mode, `'icon'` restricts pointer opening to the field's trailing icon. |
@@ -70,7 +70,7 @@ Disabling a native `fieldset` closes the direct menu (including a menu mounted o
 | `renderOption` | `(option: CascaderOptionInfo) => ReactNode` | Renders custom content for a candidate option from its normalized `CascaderOptionInfo`. |
 | `renderLabel` | `(item: CascaderTagItem) => ReactNode` | Customizes individual selected tag labels in multiple mode. |
 | `renderSelected` | `() => ReactNode` | Replaces the entire selected-value area inside the field. |
-| `renderRead` | `(scope: CascaderReadScope) => ReactNode` | Customizes `readPretty` display, receiving `{ value, text }`. |
+| `renderRead` | `(scope: CascaderReadSlotProps) => ReactNode` | Customizes `readPretty` display, receiving `{ value, text }`. |
 | `empty` | `ReactNode` | Custom empty content when there are no options or matching search results. |
 | `prefix` | `ReactNode` | Prefix node inside the field. |
 | `suffix` | `ReactNode` | Suffix node inside the field. |

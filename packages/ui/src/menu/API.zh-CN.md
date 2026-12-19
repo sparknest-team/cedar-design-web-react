@@ -39,7 +39,7 @@
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | 作为菜单触发点的单个子元素。 |
-| `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | 自定义触发点渲染函数；自定义触发点应保留回调中 `scope.bindReference(...)` 提供的绑定属性。 |
+| `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | 自定义触发点渲染函数；自定义触发点应保留回调中 `scope.bindReference(...)` 提供的绑定属性。 |
 | `optionLabel` | `(context: MenuRenderContext) => ReactNode` | 根据 `{ option, active, level }`（原始选项、选中状态与嵌套层级）自定义选项标签。 |
 | `optionIcon` | `(context: MenuRenderContext) => ReactNode` | 根据 `{ option, active, level }` 自定义选项前置图标。 |
 | `optionExtra` | `(context: MenuRenderContext) => ReactNode` | 根据 `{ option, active, level }` 自定义选项右侧附加内容。 |

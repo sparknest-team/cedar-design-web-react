@@ -37,7 +37,7 @@ export interface LayoutHeaderProps extends HTMLAttributes<HTMLElement> {
   bordered?: boolean;
 }
 export type LayoutFooterProps = LayoutHeaderProps;
-export interface SiderProps extends HTMLAttributes<HTMLDivElement> {
+export interface LayoutSiderProps extends HTMLAttributes<HTMLDivElement> {
   bordered?: boolean;
   placement?: "left" | "right";
   collapseMode?: "width" | "transform";
@@ -158,7 +158,7 @@ const LayoutRoot = forwardRef<LayoutInstance, LayoutProps>(function Layout(
     </section>
   );
 });
-const LayoutSiderBase = forwardRef<LayoutSiderInstance, SiderProps>(
+const LayoutSiderBase = forwardRef<LayoutSiderInstance, LayoutSiderProps>(
   function LayoutSider(
     {
       bordered,
@@ -359,7 +359,7 @@ export const LayoutContent = withPropsDefaults<
   LayoutContentProps,
   LayoutContentInstance
 >(LayoutContentBase, { scrollable: Boolean });
-export const LayoutSider = withPropsDefaults<SiderProps, LayoutSiderInstance>(
+export const LayoutSider = withPropsDefaults<LayoutSiderProps, LayoutSiderInstance>(
   LayoutSiderBase,
   {
     bordered: Boolean,

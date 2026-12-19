@@ -24,7 +24,7 @@ Disabling a native `fieldset` closes direct suggestions (including suggestions m
 | `defaultOpen` | `boolean` | `false` | Initial uncontrolled open state. |
 | `openTriggerTarget` | `'field' \| 'icon'` | `'field'` | Pointer target that opens the popup. |
 | `needConfirm` | `boolean` | - | In deferred editing, requires explicit confirmation before committing a candidate. Dismissing the editor discards subsequent input, clear, and selection events from that editor session. Closing and reopening a remote editor resets the query, and responses from the previous draft cannot replace the reopened suggestions. |
-| `beforeCommit` | `BeforeFieldCommit<string \| null>` | - | Deferred edit commit guard that may return a boolean or `Promise`, or call `done`. Use `context.signal` to cancel async work. |
+| `beforeCommit` | `FormBeforeFieldCommit<string \| null>` | - | Deferred edit commit guard that may return a boolean or `Promise`, or call `done`. Use `context.signal` to cancel async work. |
 | `popupContainer` | `string \| HTMLElement \| (() => HTMLElement \| null \| undefined) \| false` | - | Mount target for the dropdown or popup editor; pass `false` for inline rendering. |
 | `triggerProps` | `TriggerProps` | - | Passthrough `Trigger` configuration for the direct suggestion popup (typed via `AutoCompleteTriggerOptions`). |
 | `virtualListProps` | `VirtualListProps` | - | Virtual scrolling configuration for the candidate dropdown list. |

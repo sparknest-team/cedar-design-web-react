@@ -39,9 +39,9 @@
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
 | `children` | `ReactNode` | 使用 `Carousel.Item`（`CarouselItem`）包裹的轮播项节点列表。 |
-| `renderPrev` | `(scope: CarouselSlotScope) => ReactNode` | 自定义“上一张”控制控件，`scope` 包含 `next`、`prev`、`to`、`resize`、`slideNumber`、`length` 和 `hovering`。 |
-| `renderNext` | `(scope: CarouselSlotScope) => ReactNode` | 自定义“下一张”控制控件，`scope` 参数同 `renderPrev`。 |
-| `renderIndicator` | `(scope: CarouselSlotScope) => ReactNode` | 自定义指示器区域，`scope` 参数同 `renderPrev`。 |
+| `renderPrev` | `(scope: CarouselSlotProps) => ReactNode` | 自定义“上一张”控制控件，`scope` 包含 `next`、`prev`、`to`、`resize`、`slideNumber`、`length` 和 `hovering`。 |
+| `renderNext` | `(scope: CarouselSlotProps) => ReactNode` | 自定义“下一张”控制控件，`scope` 参数同 `renderPrev`。 |
+| `renderIndicator` | `(scope: CarouselSlotProps) => ReactNode` | 自定义指示器区域，`scope` 参数同 `renderPrev`。 |
 
 ### Carousel 事件回调
 

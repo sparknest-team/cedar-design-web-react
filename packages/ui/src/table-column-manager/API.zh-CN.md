@@ -93,7 +93,7 @@
 | `resetToDefault` | `() => void` | 将表格列与列宽重置回 `defaultColumns` 初始布局。 |
 | `handleColumnResize` | `(dataIndex: string, width: number) => void` | 配合 `Table` 的 `onColumnResize` 记录用户拖拽后的列宽覆盖。 |
 | `headerActions` | `readonly HeaderActionKey[]` | 当前生效的表头操作菜单键列表。 |
-| `columnActions` | `(dataIndex: string) => TableColumnHeaderActionBindings` | 生成指定列的 `TableColumnHeaderAction` 事件绑定对象。 |
+| `columnActions` | `(dataIndex: string) => TableColumnManagerHeaderActionBindings` | 生成指定列的 `TableColumnHeaderAction` 事件绑定对象。 |
 | `openInsert` | `(dataIndex: string, side: 'left' \| 'right') => void` | 打开锚定在指定列左侧或右侧的插入列弹窗。 |
 | `openEdit` | `(dataIndex: string) => void` | 打开指定列的列名与一级分组标题编辑弹窗。 |
 

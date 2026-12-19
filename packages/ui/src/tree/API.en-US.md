@@ -1,6 +1,6 @@
 ## API
 
-Import `Tree` and public types (`TreeProps`, `TreeInstance`, `TreeNodeData`, `TreeFieldNames`, `TreeNodeStatus`, `TreeNodeValue`, `FilterTreeNode`, `LoadMore`, `SelectableType`, `CheckableType`, `CheckedStrategy`, `DropPosition`) from `@cedar-design/ui-react/tree`. Load `@cedar-design/ui-react/tree/style` for on-demand styles.
+Import `Tree` and public types (`TreeProps`, `TreeInstance`, `TreeNodeData`, `TreeFieldNames`, `TreeNodeStatus`, `TreeNodeValue`, `TreeFilterNode`, `TreeLoadMore`, `TreeSelectableType`, `TreeCheckableType`, `TreeCheckedStrategy`, `TreeDropPosition`) from `@cedar-design/ui-react/tree`. Load `@cedar-design/ui-react/tree/style` for on-demand styles.
 
 `Activity` suspension retires pending node loads and ignores retained expand actions until the tree is visible again. After restoration, a new expansion can load the node. Late failures from a retired load do not report an error for the restored tree.
 
@@ -17,22 +17,22 @@ The root container also accepts native `HTMLAttributes<HTMLDivElement>` attribut
 | `blockNode` | `boolean` | `false` | Expand node title areas to fill the full row width. |
 | `animation` | `boolean` | `true` | Enable branch expansion and collapse transitions. |
 | `virtualListProps` | `Omit<ListVirtualListProps, 'itemKey'>` | `-` | Virtual scrolling options; item identity (`itemKey`) is managed internally by the tree. |
-| `loadMore` | `(node: TreeNodeData) => Promise<void>` | `-` | Asynchronously load children for a non-leaf node (`LoadMore`); leaf status is determined by `isLeaf` when `loadMore` is supplied. |
+| `loadMore` | `(node: TreeNodeData) => Promise<void>` | `-` | Asynchronously load children for a non-leaf node (`TreeLoadMore`); leaf status is determined by `isLeaf` when `loadMore` is supplied. |
 | `searchValue` | `string` | `''` | Active search query matched case-insensitively against node labels (retaining ancestor paths). |
-| `filterTreeNode` | `(node: TreeNodeData) => boolean` | `-` | Predicate for filtering visible nodes (`FilterTreeNode`), retaining matching nodes and their ancestors. |
-| `selectable` | `boolean \| ((node: TreeNodeData, info: { level: number; isLeaf: boolean }) => boolean)` | `true` | Enable node selection globally or via a per-node predicate (`SelectableType`). |
+| `filterTreeNode` | `(node: TreeNodeData) => boolean` | `-` | Predicate for filtering visible nodes (`TreeFilterNode`), retaining matching nodes and their ancestors. |
+| `selectable` | `boolean \| ((node: TreeNodeData, info: { level: number; isLeaf: boolean }) => boolean)` | `true` | Enable node selection globally or via a per-node predicate (`TreeSelectableType`). |
 | `multiple` | `boolean` | `false` | Allow selecting multiple nodes. |
 | `selectedValues` | `TreeNodeValue[]` | `-` | Controlled selected node keys. |
 | `defaultSelectedValues` | `TreeNodeValue[]` | `[]` | Initial selected node keys in uncontrolled mode. |
 | `disableSelectActionOnly` | `boolean` | `false` | Retain normal node styling when `selectable` is disabled on a node. |
 | `actionOnNodeClick` | `'expand'` | `-` | Set `'expand'` to toggle a branch when clicking its node row. |
-| `checkable` | `boolean \| ((node: TreeNodeData, info: { level: number; isLeaf: boolean }) => boolean)` | `false` | Render checkboxes globally or via a per-node predicate (`CheckableType`). |
+| `checkable` | `boolean \| ((node: TreeNodeData, info: { level: number; isLeaf: boolean }) => boolean)` | `false` | Render checkboxes globally or via a per-node predicate (`TreeCheckableType`). |
 | `checkedValues` | `TreeNodeValue[]` | `-` | Controlled checked node keys. |
 | `defaultCheckedValues` | `TreeNodeValue[]` | `[]` | Initial checked node keys in uncontrolled mode. |
 | `halfCheckedValues` | `TreeNodeValue[]` | `-` | Controlled half-checked node keys when `checkStrictly` is `true`. |
 | `checkStrictly` | `boolean` | `false` | Check parent and child nodes independently without cascade propagation. |
 | `onlyCheckLeaf` | `boolean` | `false` | Derive initial or synchronized parent check states from leaf nodes only. |
-| `checkedStrategy` | `'all' \| 'parent' \| 'child'` | `'all'` | Strategy for reported checked keys (`CheckedStrategy`): `'all'`, `'parent'`, or `'child'`. |
+| `checkedStrategy` | `'all' \| 'parent' \| 'child'` | `'all'` | Strategy for reported checked keys (`TreeCheckedStrategy`): `'all'`, `'parent'`, or `'child'`. |
 | `expandedValues` | `TreeNodeValue[]` | `-` | Controlled expanded node keys. |
 | `defaultExpandedValues` | `TreeNodeValue[]` | `-` | Initial expanded node keys in uncontrolled mode. |
 | `defaultExpandAll` | `boolean` | `true` | Expand all branches with child nodes during initialization when `defaultExpandedValues` is omitted. |
@@ -40,7 +40,7 @@ The root container also accepts native `HTMLAttributes<HTMLDivElement>` attribut
 | `defaultExpandChecked` | `boolean` | `false` | Expand ancestor paths of initially checked nodes when `defaultExpandAll` is `false`. |
 | `autoExpandParent` | `boolean` | `true` | Automatically expand ancestor paths of `defaultExpandedValues` during initialization. |
 | `draggable` | `boolean` | `false` | Enable drag-and-drop on tree nodes (can be overridden per node via `TreeNodeData.draggable`). |
-| `allowDrop` | `(target: { dropNode: TreeNodeData; dropPosition: DropPosition }) => boolean` | `-` | Validate candidate drops; `dropPosition` values `-1`, `0`, and `1` mean before, inside, and after `dropNode`. Replacing the source or target node synchronously during `allowDrop` cancels that drop. |
+| `allowDrop` | `(target: { dropNode: TreeNodeData; dropPosition: TreeDropPosition }) => boolean` | `-` | Validate candidate drops; `dropPosition` values `-1`, `0`, and `1` mean before, inside, and after `dropNode`. Replacing the source or target node synchronously during `allowDrop` cancels that drop. |
 
 ### Tree Render Props
 
@@ -61,7 +61,7 @@ The root container also accepts native `HTMLAttributes<HTMLDivElement>` attribut
 | `onCheck` | `(keys: TreeNodeValue[], info: { checked?: boolean; node?: TreeNodeData; checkedNodes: TreeNodeData[]; halfCheckedValues: TreeNodeValue[]; halfCheckedNodes: TreeNodeData[]; e?: Event }) => void` | Fired when checkbox state changes, reporting keys filtered by `checkedStrategy` alongside half-checked keys and nodes. |
 | `onExpand` | `(keys: TreeNodeValue[], info: { expanded?: boolean; node?: TreeNodeData; expandedNodes: TreeNodeData[]; e?: Event }) => void` | Fired when branches expand or collapse. |
 | `onLoadError` | `(error: unknown, node: TreeNodeData) => void` | Fired when `loadMore` rejects, reporting the error with the original `node`. |
-| `onDrop` | `(info: { e: DragEvent; dragNode: TreeNodeData; dropNode: TreeNodeData; dropPosition: DropPosition }) => void` | Fired on an accepted drop with the native event, dragged node, target node, and position (`-1` before, `0` inside, `1` after); each drag accepts at most one drop. |
+| `onDrop` | `(info: { e: DragEvent; dragNode: TreeNodeData; dropNode: TreeNodeData; dropPosition: TreeDropPosition }) => void` | Fired on an accepted drop with the native event, dragged node, target node, and position (`-1` before, `0` inside, `1` after); each drag accepts at most one drop. |
 | `onDragStart` | `(e: DragEvent, node: TreeNodeData) => void` | Fired when dragging starts on a node. |
 | `onDragOver` | `(e: DragEvent, node: TreeNodeData) => void` | Fired while dragging over a node. |
 | `onDragLeave` | `(e: DragEvent, node: TreeNodeData) => void` | Fired when dragging leaves a node. |
@@ -80,7 +80,7 @@ Access `TreeInstance` via `ref`. In controlled mode, imperative mutation methods
 | `selectAll` | `(selected?: boolean) => void` | Request selecting or deselecting all selectable nodes (selects the first selectable node in single-select mode; `selected` defaults to `true`). |
 | `expandNode` | `(keys: TreeNodeValue \| TreeNodeValue[], expanded?: boolean) => void` | Request expanding or collapsing specific branches (`expanded` defaults to `true`); opens only branches whose child data array is already available (use a branch's expander to trigger `loadMore`). |
 | `expandAll` | `(expanded?: boolean) => void` | Request expanding or collapsing all branches whose child data is already available (`expanded` defaults to `true`). |
-| `getCheckedNodes` | `(options?: { checkedStrategy?: CheckedStrategy; includeHalfChecked?: boolean }) => TreeNodeData[]` | Read checked original `TreeNodeData` records, optionally overriding `checkedStrategy` or appending half-checked nodes. |
+| `getCheckedNodes` | `(options?: { checkedStrategy?: TreeCheckedStrategy; includeHalfChecked?: boolean }) => TreeNodeData[]` | Read checked original `TreeNodeData` records, optionally overriding `checkedStrategy` or appending half-checked nodes. |
 | `getHalfCheckedNodes` | `() => TreeNodeData[]` | Read half-checked original `TreeNodeData` records. |
 | `getSelectedNodes` | `() => TreeNodeData[]` | Read selected original `TreeNodeData` records. |
 | `getExpandedNodes` | `() => TreeNodeData[]` | Read expanded original `TreeNodeData` records. |

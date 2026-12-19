@@ -1,4 +1,4 @@
-import type { Row as Node, TreeNodeValue, CheckedStrategy } from "./model";
+import type { Row as Node, TreeNodeValue, TreeCheckedStrategy } from "./model";
 type Key2TreeNode = Map<TreeNodeValue, Node>;
 
 function SetAdd<T>(set: Set<T>): (value: T) => Set<T> {
@@ -129,7 +129,7 @@ export function getCheckedStateByInitKeys(options: {
   return [[...checkedKeySet, ...childCheckedKeySet], [...indeterminateKeySet]]
 }
 
-export function publicCheckedKeys(keys: TreeNodeValue[], rows: Key2TreeNode, strategy: CheckedStrategy) {
+export function publicCheckedKeys(keys: TreeNodeValue[], rows: Key2TreeNode, strategy: TreeCheckedStrategy) {
   if (strategy === "all") return keys;
   const checked = new Set(keys);
   return keys.filter(key => {

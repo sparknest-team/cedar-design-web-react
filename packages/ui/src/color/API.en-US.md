@@ -26,7 +26,7 @@ Import `Color`, `ColorProps`, and `ColorInstance` from `@cedar-design/ui-react/c
 | `open` | `boolean` | - | Controlled open state of the picker popup or deferred editor. |
 | `defaultOpen` | `boolean` | `false` | Initial uncontrolled open state. |
 | `popupContainer` | `PopupContainer` | - | Mount target for the picker popup or deferred editor (`false` renders inline). |
-| `beforeCommit` | `BeforeFieldCommit<string \| null \| undefined>` | - | Guard run before confirming a deferred edit; may return a boolean or `Promise`, or call `done`, and can use `context.signal` for cancellation. |
+| `beforeCommit` | `FormBeforeFieldCommit<string \| null \| undefined>` | - | Guard run before confirming a deferred edit; may return a boolean or `Promise`, or call `done`, and can use `context.signal` for cancellation. |
 | `readPretty` | `boolean` | - | Enables read-pretty presentation; inherits form state when omitted. |
 | `emptyText` | `string` | - | Fallback text displayed for empty values in `readPretty` mode. |
 | `emptyValues` | `readonly unknown[]` | - | Values treated as empty, overriding any inherited form list. |

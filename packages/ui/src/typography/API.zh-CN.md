@@ -1,6 +1,6 @@
 ## 排版 API
 
-从 `@cedar-design/ui-react/typography` 导入 `Typography` 及具名导出的子组件 `TypographyTitle`（`Typography.Title`）、`TypographyText`（`Typography.Text`）、`TypographyParagraph`（`Typography.Paragraph`）与类型 `EllipsisConfig`，从 `@cedar-design/ui-react/typography/style` 导入样式。
+从 `@cedar-design/ui-react/typography` 导入 `Typography` 及具名导出的子组件 `TypographyTitle`（`Typography.Title`）、`TypographyText`（`Typography.Text`）、`TypographyParagraph`（`Typography.Paragraph`）与类型 `TypographyEllipsisConfig`，从 `@cedar-design/ui-react/typography/style` 导入样式。
 
 `Typography` 用于文章容器（`<article>`），`Typography.Title` 用于标题（`<h1>`–`<h6>`），`Typography.Text` 用于行内或块级省略文字，`Typography.Paragraph` 用于段落或引用块。所有组件均支持透传原生 `HTMLAttributes<HTMLElement>` 属性。
 
@@ -56,7 +56,7 @@
 | `delete` | `boolean` | `false` | 是否添加删除线装饰（包裹 `<del>`）。 |
 | `code` | `boolean` | `false` | 是否以行内代码样式显示（包裹 `<code>`）。 |
 | `mark` | `boolean \| { color: string }` | `false` | 是否添加高亮标记（包裹 `<mark>`），可传入 `{ color }` 自定义高亮背景颜色。 |
-| `ellipsis` | `boolean \| EllipsisConfig` | `false` | 启用省略截断，或传入 `EllipsisConfig` 配置行数、后缀、省略标记、CSS 模式、展开与提示（详见下方 `EllipsisConfig 属性`）。 |
+| `ellipsis` | `boolean \| TypographyEllipsisConfig` | `false` | 启用省略截断，或传入 `TypographyEllipsisConfig` 配置行数、后缀、省略标记、CSS 模式、展开与提示（详见下方 `TypographyEllipsisConfig 属性`）。 |
 | `editable` | `boolean` | `false` | 是否启用行内编辑操作。 |
 | `editing` | `boolean` | `-` | 受控的编辑状态。 |
 | `defaultEditing` | `boolean` | `false` | 非受控模式下的初始编辑状态。 |
@@ -93,7 +93,7 @@
 | `onChange` | `(text: string) => void` | 编辑输入框文字变化时同步触发。 |
 | `onCopy` | `(text: string) => void` | 成功复制文本到剪贴板后触发，接收已复制的文本。 |
 
-### EllipsisConfig 属性
+### TypographyEllipsisConfig 属性
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |

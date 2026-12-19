@@ -12,11 +12,11 @@ import {ItemContext} from "./ItemContext";
 import {NavMenuItem} from "./NavMenuItem";
 import {useI18n} from "../locale";
 import {createNavMenuTree,withNavMenuOverflow} from "./tree";
-import type {NavMenuContent,NavMenuExposed,NavMenuFieldNames,NavMenuKey as Key,NavMenuMode,NavMenuNode,
+import type {NavMenuContent,NavMenuExpose,NavMenuFieldNames,NavMenuKey as Key,NavMenuMode,NavMenuNode,
   NavMenuOption,NavMenuRenderContext} from "./types";
 
 export interface NavMenuProps extends Omit<HTMLAttributes<HTMLElement>,"onSelect"|"defaultValue"|"children"> {
-  ref?:Ref<NavMenuExposed>;
+  ref?:Ref<NavMenuExpose>;
   children?:ReactNode;
   responsive?:boolean;
   overflowLabel?:string;
@@ -67,7 +67,7 @@ function move(event:KeyboardEvent<HTMLElement>,items:HTMLElement[],next:string,p
     (index+(event.key===next ? 1 : -1)+items.length)%items.length;
   items[target]?.focus();
 }
-const NavMenuRoot=forwardRef<NavMenuExposed,NavMenuProps>(function NavMenuRoot({children,responsive=true,overflowLabel,activeItem,defaultActiveItem=null,onActiveItemChange,options=empty,fieldNames,value,defaultValue=null,expandedKeys,defaultExpandedKeys=[],
+const NavMenuRoot=forwardRef<NavMenuExpose,NavMenuProps>(function NavMenuRoot({children,responsive=true,overflowLabel,activeItem,defaultActiveItem=null,onActiveItemChange,options=empty,fieldNames,value,defaultValue=null,expandedKeys,defaultExpandedKeys=[],
   defaultExpandAll=false,autoExpandSelected=true,accordion=false,mode="vertical",collapsed,defaultCollapsed=false,
   size="md",disabled=false,indent=24,rootIndent=12,collapsedWidth=56,iconSize=20,popupClass,popupContainer,
   onValueChange,onSelect,onExpandedKeysChange,onCollapsedChange,nodeProps,renderLabel,renderIcon,renderExtra,
@@ -199,7 +199,7 @@ const NavMenuRoot=forwardRef<NavMenuExposed,NavMenuProps>(function NavMenuRoot({
     updateExpanded(accordion ? parents : [...new Set([...expanded,...parents])]);
   }
   const generation = useRef(0);
-  const commands = useRef<NavMenuExposed | null>(null);
+  const commands = useRef<NavMenuExpose | null>(null);
   useLayoutEffect(() => () => { commands.current = null; }, []);
   useLayoutEffect(() => () => { generation.current++; },
     [tree, disabled, compact, mode, responsive, collapsed, localCollapsed, sider?.collapsed]);
@@ -355,4 +355,4 @@ const NavMenuRoot=forwardRef<NavMenuExposed,NavMenuProps>(function NavMenuRoot({
       {[...source.roots,more].map(node=>render(node,false,true))}</div>}</nav></ItemContext.Provider>;
 });
 
-export const NavMenu=Object.assign(withPropsDefaults<NavMenuProps,NavMenuExposed>(NavMenuRoot,navMenuProps),{Item:NavMenuItem});
+export const NavMenu=Object.assign(withPropsDefaults<NavMenuProps,NavMenuExpose>(NavMenuRoot,navMenuProps),{Item:NavMenuItem});

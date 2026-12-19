@@ -1,8 +1,8 @@
 ## Upload API
 
-Import `Upload`, `UploadProps`, `UploadInstance`, `useUploader`, and related public types (`UploadFileItem`, `UploadStatus`, `UploadListType`, `UploadImageFit`, `UploadResolveType`, `UploadRejectedFile`, `UploadRequestOptions`, `UploadCustomRequest`, `UseUploaderOptions`, etc.) from `@cedar-design/ui-react/upload`. The stylesheet is `@cedar-design/ui-react/upload/style`.
+Import `Upload`, `UploadProps`, `UploadInstance`, `useUploader`, and related public types (`UploadFileItem`, `UploadStatus`, `UploadListType`, `UploadImageFit`, `UploadResolveType`, `UploadRejectedFile`, `UploadRequestOptions`, `UploadCustomRequest`, `UploadUseUploaderOptions`, etc.) from `@cedar-design/ui-react/upload`. The stylesheet is `@cedar-design/ui-react/upload/style`.
 
-`useUploader(options: UseUploaderOptions)` is also exported as a headless queue and upload transport hook.
+`useUploader(options: UploadUseUploaderOptions)` is also exported as a headless queue and upload transport hook.
 
 ### File Selection and Queue Validation Props
 

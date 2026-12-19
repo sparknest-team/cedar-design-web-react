@@ -54,7 +54,7 @@
 | `validateField` | `(fields: string \| string[], callback?: (errors: FormValidateErrors) => void) => Promise<FormValidateErrors>` | 校验指定的单个或多个字段路径；通过时解析为 `undefined`，失败时返回对应错误字典。 |
 | `clearValidate` | `(fields?: string \| string[]) => void` | 清理指定字段（省略时为全部字段）的校验反馈，并使这些字段正在进行中的旧校验结果失效。 |
 | `resetFields` | `(fields?: string \| string[]) => void` | 恢复指定字段记录的初始基线值并取消打开中的编辑草稿；复用的表单项会按各个字段路径分别独立记录初值。 |
-| `setFields` | `(patches: Record<string, FieldData>) => void` | 使用 `FieldData`（`{ value?, status?, message? }`）批量写入字段模型值、校验状态或服务端错误提示。 |
+| `setFields` | `(patches: Record<string, FormFieldData>) => void` | 使用 `FormFieldData`（`{ value?, status?, message? }`）批量写入字段模型值、校验状态或服务端错误提示。 |
 | `scrollToField` | `(field: string, options?: FormScrollOptions) => void` | 在表单内滚动定位指定字段，可选传入 `FormScrollOptions` 定制对齐与滚动行为。 |
 
 ### FormItem 属性
@@ -80,7 +80,7 @@
 | `hideAsterisk` | `boolean` | `false` | 必填时是否隐藏视觉星号标记。 |
 | `asteriskPosition` | `'start' \| 'end'` | `'start'` | 必填星号位于标签起始侧或末尾侧。 |
 | `rules` | `FormRule \| FormRule[]` | - | 当前表单项专属校验规则，优先级高于 `Form` 的 `rules`。 |
-| `validateTrigger` | `ValidateTrigger \| readonly ValidateTrigger[]` | `'change'` | 触发自动校验的事件时机，支持 `'change'`、`'input'`、`'focus'`、`'blur'`、`'clear'` 或数组组合；传空数组 `[]` 仅在手动校验与表单提交时校验。 |
+| `validateTrigger` | `FormValidateTrigger \| readonly FormValidateTrigger[]` | `'change'` | 触发自动校验的事件时机，支持 `'change'`、`'input'`、`'focus'`、`'blur'`、`'clear'` 或数组组合；传空数组 `[]` 仅在手动校验与表单提交时校验。 |
 | `validateStatus` | `'success' \| 'warning' \| 'danger' \| 'validating'` | - | 显式覆盖当前表单项展示的校验状态。 |
 | `feedback` | `boolean` | `false` | 是否在支持反馈的字段上开启校验状态反馈标识。 |
 

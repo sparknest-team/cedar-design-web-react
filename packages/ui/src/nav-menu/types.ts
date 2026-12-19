@@ -40,7 +40,7 @@ export interface NavMenuNode {
 
 
 export type NavMenuPopupLayout = 'dropdown' | 'full-width' | 'full-height' | 'full'
-export interface NavMenuExposed {
+export interface NavMenuExpose {
   resize():void;
   close():void;
   setActiveItem(key:NavMenuKey|null):void;

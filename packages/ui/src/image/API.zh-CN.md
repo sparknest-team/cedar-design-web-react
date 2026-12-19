@@ -175,5 +175,5 @@
 
 | 方法 | 参数 / 返回值 | 说明 |
 | --- | --- | --- |
-| `Image.preview` | `(options: UserImagePreviewOptions) => ImagePreviewHandle` | 在浏览器中命令式打开单图或多图预览（支持传图片 URL、URL 数组或完整 `ImagePreviewOptions`，多图支持相同的切图回调），返回与 `ImagePreviewGroupInstance` 一致的操作句柄。 |
-| `previewImage` | `(options: UserImagePreviewOptions) => ImagePreviewHandle` | 与 `Image.preview` 等价的独立函数导出。 |
+| `Image.preview` | `(options: ImagePreviewUserOptions) => ImagePreviewExpose` | 在浏览器中命令式打开单图或多图预览（支持传图片 URL、URL 数组或完整 `ImagePreviewOptions`，多图支持相同的切图回调），返回与 `ImagePreviewGroupInstance` 一致的操作句柄。 |
+| `previewImage` | `(options: ImagePreviewUserOptions) => ImagePreviewExpose` | 与 `Image.preview` 等价的独立函数导出。 |

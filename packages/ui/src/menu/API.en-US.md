@@ -39,7 +39,7 @@ Import `Menu`, `MenuOption`, `MenuProps`, and `MenuInstance` from `@cedar-design
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | Child element used as the menu trigger. |
-| `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | Custom reference renderer; preserve the bindings returned by `scope.bindReference(...)`. |
+| `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | Custom reference renderer; preserve the bindings returned by `scope.bindReference(...)`. |
 | `optionLabel` | `(context: MenuRenderContext) => ReactNode` | Customizes item labels from `{ option, active, level }` (original option record, active state, and nesting level). |
 | `optionIcon` | `(context: MenuRenderContext) => ReactNode` | Customizes item leading icons from `{ option, active, level }`. |
 | `optionExtra` | `(context: MenuRenderContext) => ReactNode` | Customizes item trailing extra content from `{ option, active, level }`. |

@@ -17,14 +17,14 @@ export interface NavMenuItemInstance {
   select(key:NavMenuKey|null,event?:Event):void;
   setOpen(open:boolean):void;
 }
-export interface NavMenuItemSlotContext extends Pick<NavMenuItemInstance,"select"|"close"> {
+export interface NavMenuItemSlotProps extends Pick<NavMenuItemInstance,"select"|"close"> {
   value:NavMenuKey|null;
   selectedOption?:NavMenuOption;
   active:boolean;
   open:boolean;
 }
-type Slot=ReactNode|((scope:NavMenuItemSlotContext)=>ReactNode);
-function ItemSlot({slot,scope}:{slot:Slot;scope:NavMenuItemSlotContext}) {
+type Slot=ReactNode|((scope:NavMenuItemSlotProps)=>ReactNode);
+function ItemSlot({slot,scope}:{slot:Slot;scope:NavMenuItemSlotProps}) {
   return typeof slot==="function" ? slot(scope) : slot;
 }
 export interface NavMenuItemProps extends Omit<HTMLAttributes<HTMLDivElement>,"children"|"content"|"onSelect"|"defaultValue"> {

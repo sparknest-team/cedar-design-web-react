@@ -175,5 +175,5 @@ Access group controls via `ref` (`ImagePreviewGroupInstance`), which also includ
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `Image.preview` | `(options: UserImagePreviewOptions) => ImagePreviewHandle` | Opens a programmatic preview in the browser using `src`, `images`, or `ImagePreviewOptions` (supporting the same multi-image selection callbacks), returning a control handle. |
-| `previewImage` | `(options: UserImagePreviewOptions) => ImagePreviewHandle` | Standalone function alias equivalent to `Image.preview`. |
+| `Image.preview` | `(options: ImagePreviewUserOptions) => ImagePreviewExpose` | Opens a programmatic preview in the browser using `src`, `images`, or `ImagePreviewOptions` (supporting the same multi-image selection callbacks), returning a control handle. |
+| `previewImage` | `(options: ImagePreviewUserOptions) => ImagePreviewExpose` | Standalone function alias equivalent to `Image.preview`. |

@@ -20,4 +20,4 @@
 
 - [配置订单表格列](__demos__/ColumnManagerDemo.zh-CN.tsx)
 
-Hook 返回的组件绑定类型为 `TableColumnManagerBindings`，实例类型为 `TableColumnManagerExposed`。`getEditInitialValues` 返回的 `EditColumnState` 包含列标题与分组标题。`InsertColumnContext` 指定参照列和插入方向。
+Hook 返回的组件绑定类型为 `TableColumnManagerBindings`，实例类型为 `TableColumnManagerExpose`。`getEditInitialValues` 返回的 `EditColumnState` 包含列标题与分组标题。`InsertColumnContext` 指定参照列和插入方向。

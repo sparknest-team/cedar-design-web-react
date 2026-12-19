@@ -1,6 +1,6 @@
 ## TreeSelect API
 
-从 `@cedar-design/ui-react/tree-select` 导入 `TreeSelect`、`TreeSelectProps`、`TreeSelectValue`、`TreeSelectLabelValue`、`TreeSelectInstance`、`TreeSelectTreeOptions`、`TreeSelectTriggerOptions`、`TreeSelectTriggerScope`、`TreeSelectNodeStatus`、`TreeSelectReadScope`。按需样式入口为 `@cedar-design/ui-react/tree-select/style`。
+从 `@cedar-design/ui-react/tree-select` 导入 `TreeSelect`、`TreeSelectProps`、`TreeSelectValue`、`TreeSelectLabelValue`、`TreeSelectInstance`、`TreeSelectTreeOptions`、`TreeSelectTriggerOptions`、`TreeSelectTriggerScope`、`TreeSelectNodeStatus`、`TreeSelectReadSlotProps`。按需样式入口为 `@cedar-design/ui-react/tree-select/style`。
 
 打开虚拟下拉列表、启用虚拟滚动或活动节点的位置变化时，下拉列表会自动滚动到活动节点；节点位置保持不变时，更新会保留手动滚动的位置。活动节点挂载期间，字段暴露对应的活动项引用（`aria-activedescendant`）。
 
@@ -19,7 +19,7 @@
 | `treeCheckable` | `boolean` | `false` | 是否启用树节点复选框多选。 |
 | `treeCheckStrictly` | `boolean` | `false` | 复选框模式下是否使父子节点勾选状态相互独立。 |
 | `treeCheckedStrategy` | `'all' \| 'parent' \| 'child'` | `'all'` | 复选框勾选结果回传策略。 |
-| `selectable` | `SelectableType \| 'leaf'` | `true` | 控制可选节点范围；传 `'leaf'` 仅允许选择末级叶节点（点击父分支自动切换展开），也可传布尔值或判断函数。 |
+| `selectable` | `TreeSelectableType \| 'leaf'` | `true` | 控制可选节点范围；传 `'leaf'` 仅允许选择末级叶节点（点击父分支自动切换展开），也可传布尔值或判断函数。 |
 | `labelInValue` | `boolean` | `false` | 是否在值与提交回调中使用包含 `{ value, label }` 的对象（`TreeSelectLabelValue`）。 |
 | `fallbackOption` | `boolean \| ((key: TreeNodeValue) => TreeNodeData)` | `true` | 当已选值在当前候选树中缺失时，是否保留回显或通过函数构造回显节点。 |
 | `treeProps` | `TreeSelectTreeOptions` | `-` | 透传给内部 `Tree` 的附加配置（如 `showLine`、展开控制、`virtualListProps` 等）；候选数据、尺寸、选中状态与选中事件由顶层 `TreeSelect` 统一管理。 |

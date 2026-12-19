@@ -29,11 +29,11 @@ export default function ListPreview() {
 
 ```tsx
 import { useState } from "react";
-import { LoadingOverlay, type LoadingOptions, type ElementLoading } from "@cedar-design/ui-react/loading";
+import { LoadingOverlay, type LoadingOptions, type LoadingElement } from "@cedar-design/ui-react/loading";
 import "@cedar-design/ui-react/loading/style";
 
 export default function ArticlePreview() {
-  const [host, setHost] = useState<ElementLoading | null>(null);
+  const [host, setHost] = useState<LoadingElement | null>(null);
   const [busy, setBusy] = useState(false);
   const overlay: LoadingOptions = { loading: busy, tip: "Refreshing preview" };
   return (

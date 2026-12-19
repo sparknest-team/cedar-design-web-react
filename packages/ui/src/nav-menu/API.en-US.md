@@ -55,7 +55,7 @@ Retained `NavMenu` and `NavMenuItem` handles always read the latest committed pr
 
 ### NavMenu Instance Methods
 
-Access imperative controls via `ref` (`NavMenuInstance` / `NavMenuExposed`).
+Access imperative controls via `ref` (`NavMenuInstance` / `NavMenuExpose`).
 
 | Method | Signature | Description |
 | --- | --- | --- |
@@ -91,13 +91,13 @@ Access imperative controls via `ref` (`NavMenuInstance` / `NavMenuExposed`).
 
 ### NavMenuItem Render Props
 
-`NavMenuItemSlotContext` provides `{ value, selectedOption, active, open, select, close }` to custom slot functions.
+`NavMenuItemSlotProps` provides `{ value, selectedOption, active, open, select, close }` to custom slot functions.
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `label` | `ReactNode \| ((context: NavMenuRenderContext) => ReactNode)` | Entry trigger label used when `children` is omitted. |
-| `children` | `ReactNode \| ((scope: NavMenuItemSlotContext) => ReactNode)` | Custom entry trigger content or render function. |
-| `content` | `ReactNode \| ((scope: NavMenuItemSlotContext) => ReactNode)` | Custom business panel rendered inside the entry popup. |
+| `children` | `ReactNode \| ((scope: NavMenuItemSlotProps) => ReactNode)` | Custom entry trigger content or render function. |
+| `content` | `ReactNode \| ((scope: NavMenuItemSlotProps) => ReactNode)` | Custom business panel rendered inside the entry popup. |
 | `renderOptionLabel` | `(context: NavMenuRenderContext) => ReactNode` | Customizes option labels inside the entry's `options` tree. |
 | `renderOptionIcon` | `(context: NavMenuRenderContext) => ReactNode` | Customizes option icons inside the entry's `options` tree. |
 | `renderOptionExtra` | `(context: NavMenuRenderContext) => ReactNode` | Customizes option trailing content inside the entry's `options` tree. |
@@ -112,7 +112,7 @@ Access imperative controls via `ref` (`NavMenuInstance` / `NavMenuExposed`).
 
 ### NavMenuItem Instance Methods
 
-Access imperative entry controls via `ref` (`NavMenuItemInstance` / `NavMenuItemExposed`).
+Access imperative entry controls via `ref` (`NavMenuItemInstance` / `NavMenuItemExpose`).
 
 | Method | Signature | Description |
 | --- | --- | --- |
