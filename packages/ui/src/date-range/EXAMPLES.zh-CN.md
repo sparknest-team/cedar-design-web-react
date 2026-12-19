@@ -1,14 +1,38 @@
 ## 基础示例
 
-### 基本用法
+### 日期范围
 
 用方向键浏览日期，按 Escape 关闭弹层。
 
 <demo src="./__demos__/DateRangeExample.zh-CN.tsx"></demo>
 
+### 日期时间范围
+
+<demo src="./__demos__/DateRangeShowTime.zh-CN.tsx"></demo>
+
+### 使用格式化的值
+
+显示月日但需要区分年份时，把年份保留在 `valueFormat` 中。
+
+<demo src="./__demos__/DateRangeStringValues.zh-CN.tsx"></demo>
+
+### 月份范围
+
+<demo src="./__demos__/DateRangeMonth.zh-CN.tsx"></demo>
+
+### 年份范围
+
+<demo src="./__demos__/DateRangeYear.zh-CN.tsx"></demo>
+
 ### 季度范围
 
 <demo src="./__demos__/QuarterRange.zh-CN.tsx"></demo>
+
+### 周范围
+
+<demo src="./__demos__/DateRangeWeek.zh-CN.tsx"></demo>
+
+## 范围分组与规则
 
 ### 范围分组
 
@@ -16,13 +40,19 @@
 
 <demo src="./__demos__/DateRangeGrouping.zh-CN.tsx"></demo>
 
+### 边界和端点禁用
+
+禁用规则检查起点和终点。两个可选端点之间可以跨过禁用日期。
+
+<demo src="./__demos__/DateRangeLimits.zh-CN.tsx"></demo>
+
 ## 外观与日期展示
 
 ### 外观配置对比
 
 <demo src="./__demos__/DateRangeAppearance.zh-CN.tsx"></demo>
 
-### 选择类型
+### 选择类型总览
 
 <demo src="./__demos__/DateRangeTypes.zh-CN.tsx"></demo>
 
@@ -30,25 +60,7 @@
 
 <demo src="./__demos__/DateRangeSeparator.zh-CN.tsx"></demo>
 
-## 时间与范围规则
-
-### 带时间
-
-<demo src="./__demos__/DateRangeShowTime.zh-CN.tsx"></demo>
-
-### 边界和端点禁用
-
-禁用规则检查起点和终点。两个可选端点之间可以跨过禁用日期。
-
-<demo src="./__demos__/DateRangeLimits.zh-CN.tsx"></demo>
-
 ## 值模型与输入
-
-### 字符串模型：年月日、年月与月日范围
-
-显示月日但需要区分年份时，把年份保留在 `valueFormat` 中。
-
-<demo src="./__demos__/DateRangeStringValues.zh-CN.tsx"></demo>
 
 ### 手输与面板选择
 
