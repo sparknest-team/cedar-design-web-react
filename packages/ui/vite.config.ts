@@ -1,7 +1,7 @@
 import AutoImport from "unplugin-auto-import/vite";
 import { CedarResolver } from "../resolver/index.cjs";
 import { defineConfig } from "vite";
-import { demoSourceModules, localizedDocsPages, standaloneDemoSources } from "@sparknest/ui-doc-preview-react/vite";
+import { demoSourceModules, emitLocalizedRouteHtml, localizedDocsPages, standaloneDemoSources } from "@sparknest/ui-doc-preview-react/vite";
 import react from "@vitejs/plugin-react";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -28,6 +28,22 @@ export default defineConfig({
       examplesPattern: (language) => `*/__demos__/*.${language}.tsx`,
       siteTitle: "Cedar Design Web React",
     }),
+    {
+      name: "localized-docs-root-entries",
+      generateBundle: {
+        order: "post",
+        handler(_options, bundle) {
+          const entry = bundle["index.html"];
+          if (entry?.type !== "asset" || typeof entry.source !== "string") return;
+          emitLocalizedRouteHtml(
+            this,
+            entry.source,
+            docLanguages.map((lang) => ({ path: lang, lang, title: "Cedar Design Web React" })),
+            { base: "./", prerender: false, siteTitle: "Cedar Design Web React" },
+          );
+        },
+      },
+    },
     documentationReference(),
     uiSourceEntries,
   ],
