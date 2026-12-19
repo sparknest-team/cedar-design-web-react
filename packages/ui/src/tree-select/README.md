@@ -41,8 +41,8 @@
 | --- | --- |
 | `--c-tree-select-popup-padding-left`、`--c-tree-select-popup-padding-right` | 树列表行内起始与结束内边距，随阅读方向切换 |
 | `--c-tree-select-popup-padding-vertical` | 弹层上下内边距，有页眉或页脚时留在列表一侧 |
-| `--c-tree-select-option-radius` | 选项行圆角 |
-| `--c-tree-select-option-active-background` | 未选中可用行的悬停和键盘定位背景 |
+| `--c-tree-select-option-border-radius` | 选项行圆角 |
+| `--c-tree-select-option-active-background-color` | 未选中可用行的悬停和键盘定位背景 |
 | `--c-tree-select-highlight-font-weight` | 自定义标签中 `.c-tree-select-highlight` 文本的字重 |
 
 ## 使用输入法搜索

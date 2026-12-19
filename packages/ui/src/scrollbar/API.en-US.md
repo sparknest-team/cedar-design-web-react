@@ -43,10 +43,10 @@ Standard `HTMLDivElement` attributes (such as `id`, `dir`, `className`, `style`,
 | Variable | Default | Description |
 | --- | --- | --- |
 | `--c-scrollbar-track-size` | `15px` | Width of the vertical rail and height of the horizontal rail |
-| `--c-scrollbar-track-bg-color` | `-` | Background color of the outer track presentation |
+| `--c-scrollbar-track-background-color` | `-` | Background color of the outer track presentation |
 | `--c-scrollbar-track-border-color` | `-` | Track border color |
 | `--c-scrollbar-track-border-size` | `1px` | Track border thickness |
 | `--c-scrollbar-thumb-bar-size` | `9px` | Thumb bar thickness |
 | `--c-scrollbar-thumb-bar-border-radius` | `6px` | Thumb bar border radius |
-| `--c-scrollbar-thumb-bar-bg-color` | `-` | Thumb color in its idle state |
-| `--c-scrollbar-thumb-bar-bg-color-hover` | `-` | Thumb color on hover or during dragging |
+| `--c-scrollbar-thumb-bar-background-color` | `-` | Thumb color in its idle state |
+| `--c-scrollbar-thumb-bar-background-color-hover` | `-` | Thumb color on hover or during dragging |

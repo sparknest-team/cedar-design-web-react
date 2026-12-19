@@ -80,7 +80,7 @@ const SliderComponent = forwardRef<SliderInstance, SliderProps>(function Slider(
     "--c-slider-active-color": activeColor,
     "--c-slider-track-color": trackColor,
     "--c-slider-thumb-color": thumbColor,
-    "--c-slider-tooltip-background": labelColor,
+    "--c-slider-tooltip-background-color": labelColor,
     "--c-slider-tooltip-color": labelTextColor,
     "--c-slider-track-height": positiveLength(trackHeight, "") || undefined,
     "--c-slider-thumb-size": positiveLength(thumbSize, "") || undefined,

@@ -12,10 +12,10 @@
   &-th, &-td {
     padding: var(--c-table-size-md-padding-vertical, var(--c-spacing-3)) var(--c-table-size-md-padding-horizontal, var(--c-spacing-7));
     text-align: start;
-    background: var(--c-table-body-bg, var(--c-color-bg-2));
+    background: var(--c-table-body-background-color, var(--c-color-bg-2));
     border-bottom: var(--c-table-border-width, var(--c-border-width-1)) solid var(--c-table-border-color, var(--c-color-neutral-3));
   }
-  &-th { background: var(--c-table-header-cell-bg, var(--c-color-neutral-2)); font-weight: var(--c-font-weight-500); }
+  &-th { background: var(--c-table-header-cell-background-color, var(--c-color-neutral-2)); font-weight: var(--c-font-weight-500); }
   &-cell { display: flex; align-items: center; min-width: 0; }
   &-th-main, &-td-content, &-th-title { min-width: 0; max-width: 100%; }
   &-cell-align-center { justify-content: center; text-align: center; }
@@ -29,8 +29,8 @@
   &-sticky thead th { position: sticky; top: 0; z-index: 2; }
   &-sticky thead th.c-table-core-col-fixed-left, &-sticky thead th.c-table-core-col-fixed-right { z-index: 3; }
   &-bordered { border: var(--c-border-width-1) solid var(--c-table-border-color, var(--c-color-neutral-3)); border-radius: var(--c-table-border-radius, var(--c-border-radius-md)); }
-  &-stripe tbody tr:nth-child(even) td { background: var(--c-table-body-stripe-row-bg, var(--c-color-fill-1)); }
-  &-hover tbody tr:hover td { background: var(--c-table-body-row-hover-bg, var(--c-color-fill-2)); }
+  &-stripe tbody tr:nth-child(even) td { background: var(--c-table-body-stripe-row-background-color, var(--c-color-fill-1)); }
+  &-hover tbody tr:hover td { background: var(--c-table-body-row-hover-background-color, var(--c-color-fill-2)); }
   &-size-xs { font-size: var(--c-table-size-xs-font-size, var(--c-font-size-body-1)); }
   &-size-sm { font-size: var(--c-table-size-sm-font-size, var(--c-font-size-body-3)); }
   &-size-lg &-th, &-size-lg &-td { padding-block: var(--c-table-size-lg-padding-vertical, var(--c-spacing-3)); }

@@ -34,7 +34,7 @@
 | `host` | `HTMLElement \| null`（必填） | - | 需要覆盖加载遮罩的目标宿主 DOM 元素；遮罩启用期间会将目标元素标记为 `aria-busy="true"`，释放后恢复该元素原有的 `aria-busy` 属性。 |
 | `loading` | `boolean` | `false` | 是否激活并挂载遮罩层。 |
 | `fullscreen` | `boolean` | `false` | 设为 `true` 时挂载到宿主所属文档 `body` 的全屏视口遮罩，并在激活期间锁定页面背景滚动。 |
-| `background` | `string` | - | 自定义遮罩背景色（写入 `--c-loading-overlay-background`）。 |
+| `background` | `string` | - | 自定义遮罩背景色（写入 `--c-loading-overlay-background-color`）。 |
 | `type` | `'circle' \| 'wave' \| 'cube' \| 'rect' \| 'disappear'` | `'circle'` | 加载指示器类型。 |
 | `size` | `ComponentSize \| number` | `'md'` | 加载指示器尺寸。 |
 | `radius` | `string \| number` | - | 圆形指示器自定义半径。 |

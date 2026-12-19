@@ -247,8 +247,8 @@ const messageCss = await readFile(path.join(folder, "es/message/style.css"), "ut
 for (const stylesheet of [css, messageCss]) {
   if (!stylesheet.includes("--c-color-info-light-1: var(--c-blue-1)") ||
       !stylesheet.includes("--c-color-info-light-1: color-mix(in srgb, var(--c-blue-6) 20%, transparent)") ||
-      !stylesheet.includes("--c-message-tonal-info-bg: color-mix(in srgb, var(--c-sys-color-status-info) var(--c-sys-recipe-tonal-mix), transparent)") ||
-      !stylesheet.includes("--c-internal-message-tonal-bg: var(--c-message-tonal-info-bg)")) {
+      !stylesheet.includes("--c-message-tonal-info-background-color: color-mix(in srgb, var(--c-sys-color-status-info) var(--c-sys-recipe-tonal-mix), transparent)") ||
+      !stylesheet.includes("--c-internal-message-tonal-background-color: var(--c-message-tonal-info-background-color)")) {
     throw new Error("The tonal info Message requires its background tokens in both themes");
   }
 }
