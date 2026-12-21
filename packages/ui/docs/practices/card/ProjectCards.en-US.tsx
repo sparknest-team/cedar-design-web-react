@@ -1,186 +1,144 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Message } from "@cedar-design/ui-react";
 
-type Fields = { name: string; owner: string; plan: string; budget: string };
-type Project = Fields & { id: string; status: "active" | "done"; archived: boolean; completed?: string[]; activity?: { action: string; at?: number }[] };
-type Filters = { keyword: string; status: "" | Project["status"]; archived: boolean; favorites: boolean };
+interface ClusterCard {
+  id: string;
+  name: string;
+  zone: string;
+  powerKw: number;
+  load: number;
+  active: boolean;
+}
 
-const projectsKey = "cedar-react-projects-en-US";
-const favoritesKey = "cedar-react-project-favorites-en-US";
-const defaults: Filters = { keyword: "", status: "", archived: false, favorites: false };
-const blank: Fields = { name: "", owner: "", plan: "", budget: "" };
-const fields = { name: "Project name", owner: "Owner", plan: "Delivery plan", budget: "Budget" };
-const statuses = { active: "In progress", done: "Delivered" };
-const taskIds = ["requirements", "delivery", "acceptance"];
-const samples: Project[] = [
-  { id: "sample-1", name: "Site maintenance", owner: "Hui Lin", plan: "Inspect equipment", budget: "1200", status: "active", archived: false },
-  { id: "sample-2", name: "Dispatch workflow", owner: "Ya Su", plan: "Update the handover checklist", budget: "850", status: "done", archived: false },
-  { id: "sample-3", name: "Transport register", owner: "Nan Zhou", plan: "Review transport records", budget: "750", status: "active", archived: false },
+const initialClusters: ClusterCard[] = [
+  { id: "CL-01", name: "Hongqiao T2 Liquid-Cooled Cluster", zone: "East · Shanghai", powerKw: 720, load: 84, active: true },
+  { id: "CL-02", name: "Binjiang Solar-Storage Microgrid", zone: "East · Hangzhou", powerKw: 480, load: 62, active: true },
+  { id: "CL-03", name: "Nanshan Robotic Swap Array", zone: "South · Shenzhen", powerKw: 600, load: 0, active: false },
 ];
-const actions = { display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" } as const;
-
-function isProject(value: unknown): value is Project {
-  if (!value || typeof value !== "object") return false;
-  const project = value as Partial<Project>;
-  return typeof project.id === "string" && typeof project.archived === "boolean" &&
-    Object.keys(fields).every(field => typeof project[field as keyof Fields] === "string") &&
-    (project.status === "active" || project.status === "done");
-}
-
-function readProjects() {
-  const projects = new Map(samples.map(project => [project.id, project]));
-  try {
-    const stored: unknown = JSON.parse(sessionStorage.getItem(projectsKey) ?? "[]");
-    if (Array.isArray(stored)) for (const project of stored) {
-      if (isProject(project)) projects.set(project.id, project);
-    }
-  } catch {
-    // Use the sample projects when storage is unavailable.
-  }
-  return [...projects.values()];
-}
-
-function readFavorites(): string[] {
-  try {
-    const stored: unknown = JSON.parse(sessionStorage.getItem(favoritesKey) ?? "[]");
-    if (Array.isArray(stored)) return [...new Set(stored.filter((id): id is string => typeof id === "string"))];
-  } catch {
-    // First-time visitors begin without saved favorites.
-  }
-  return [];
-}
-
-function progress(project: Project) {
-  if (project.status === "done") return 100;
-  const completed = project.completed;
-  if (!Array.isArray(completed)) return 0;
-  return Math.round(taskIds.filter(id => completed.includes(id)).length * 100 / taskIds.length);
-}
 
 export default function ProjectCards({ detailHref }: { detailHref?: (id: string) => string } = {}) {
-  const [projects, setProjects] = useState(readProjects);
-  const [favorites, setFavorites] = useState(readFavorites);
-  const [filters, setFilters] = useState(defaults);
-  const [applied, setApplied] = useState(defaults);
-  const [editing, setEditing] = useState<{ id?: string; fields: Fields }>();
-  const [expanded, setExpanded] = useState<string>();
-  const [error, setError] = useState("");
-  const keyword = applied.keyword.trim().toLowerCase();
-  const visible = projects.filter(project => project.archived === applied.archived &&
-    (!applied.status || project.status === applied.status) &&
-    (!applied.favorites || favorites.includes(project.id)) &&
-    (!keyword || [project.id, project.name, project.owner].join(" ").toLowerCase().includes(keyword)));
+  const [clusters, setClusters] = useState(initialClusters);
+  const [keyword, setKeyword] = useState("");
+  const [statusFilter, setStatusFilter] = useState<"all" | "active" | "paused">("all");
+  const [inspecting, setInspecting] = useState<ClusterCard | null>(null);
 
-  function toggleFavorite(id: string) {
-    const saved = readFavorites();
-    const next = saved.includes(id) ? saved.filter(value => value !== id) : [...saved, id];
-    try {
-      sessionStorage.setItem(favoritesKey, JSON.stringify(next));
-      setFavorites(next);
-      setError("");
-    } catch {
-      setError("Favorites could not be saved. Check browser storage.");
-    }
-  }
+  const visible = useMemo(
+    () =>
+      clusters.filter((item) => {
+        if (keyword.trim() && !item.name.toLowerCase().includes(keyword.trim().toLowerCase())) return false;
+        if (statusFilter === "active" && !item.active) return false;
+        if (statusFilter === "paused" && item.active) return false;
+        return true;
+      }),
+    [clusters, keyword, statusFilter],
+  );
 
-  function persist(next: Project[]) {
-    try {
-      sessionStorage.setItem(projectsKey, JSON.stringify(next));
-      setProjects(next);
-      setError("");
-      return true;
-    } catch {
-      setError("The project could not be saved. Check browser storage.");
-      return false;
-    }
-  }
-
-  function saveDetails() {
-    if (!editing) return;
-    const { name, owner, plan, budget } = editing.fields;
-    const updated = { name: name.trim(), owner: owner.trim(), plan: plan.trim(), budget: budget.trim() };
-    if (!updated.name || !updated.owner || !updated.plan ||
-      !/^\d+(?:\.\d{1,2})?$/.test(updated.budget) || !Number.isFinite(Number(updated.budget)) || Number(updated.budget) <= 0) {
-      setError("Complete the required fields and enter a positive budget.");
-      return;
-    }
-    const saved = readProjects();
-    if (editing.id) {
-      if (persist(saved.map(project => project.id === editing.id ? { ...project, ...updated, activity: [{ action: "edit", at: Date.now() }, ...(Array.isArray(project.activity) ? project.activity : [])] } : project))) setEditing(undefined);
-    } else {
-      const created: Project = { ...updated, id: crypto.randomUUID(), status: "active", archived: false, activity: [{ action: "created", at: Date.now() }] };
-      if (persist([...saved, created])) {
-        setEditing(undefined);
-        setFilters(defaults);
-        setApplied(defaults);
-      }
-    }
+  function toggleCluster(id: string, next: boolean) {
+    setClusters((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, active: next, load: next ? 58 : 0 } : item)),
+    );
+    Message.success(`${id} ${next ? "connected to grid" : "switched to standby"}`);
   }
 
   return (
-    <section aria-label="Project card workspace" style={{ display: "grid", gap: 16 }}>
-      <CButton status="primary" style={{ justifySelf: "start" }} onClick={() => { setEditing({ fields: blank }); setError(""); }}>Quick create</CButton>
-      <form style={actions} onSubmit={event => { event.preventDefault(); setApplied(filters); }}>
-        <CInput aria-label="Keyword" value={filters.keyword} editMode="direct"
-          onValueChange={keyword => setFilters(current => ({ ...current, keyword: keyword ?? "" }))} />
-        <label>Project status{" "}
-          <select value={filters.status} onChange={event => {
-            const status = event.target.value as Filters["status"];
-            setFilters(current => ({ ...current, status }));
-          }}>
-            <option value="">All statuses</option>
-            <option value="active">{statuses.active}</option>
-            <option value="done">{statuses.done}</option>
-          </select>
-        </label>
-        <CCheckbox editMode="direct" checked={filters.favorites}
-          onValueChange={checked => setFilters(current => ({ ...current, favorites: checked === true }))}>Favorites only</CCheckbox>
-        <CCheckbox editMode="direct" checked={filters.archived}
-          onValueChange={checked => setFilters(current => ({ ...current, archived: checked === true }))}>Show archived projects</CCheckbox>
-        <CButton status="primary" htmlType="submit">Search projects</CButton>
-        <CButton onClick={() => { setFilters(defaults); setApplied(defaults); }}>Clear filters</CButton>
-      </form>
-      {error && <p role="alert">{error}</p>}
-      {editing && (
-        <form aria-label={editing.id ? "Edit details" : "Quick create"} onSubmit={event => { event.preventDefault(); saveDetails(); }}
-          style={{ display: "grid", gap: 8 }}>
-          <h2>{editing.id ? "Edit details" : "Quick create"}</h2>
-          {(Object.keys(fields) as (keyof Fields)[]).map(field => (
-            <label key={field}>{fields[field]}
-              <CInput editMode="direct" value={editing.fields[field]} onValueChange={value =>
-                setEditing(current => current && { ...current, fields: { ...current.fields, [field]: value ?? "" } })} />
-            </label>
+    <CSpace direction="column" block size="md">
+      <CPageHeader
+        title="Supercharge & Microgrid Resource Cards"
+        subtitle="Monitor cluster power capacity, live load, and grid-dispatch toggles"
+        extra={
+          <CSpace wrap>
+            <CSearch
+              aria-label="Search resource cards"
+              value={keyword}
+              placeholder="Search cluster name"
+              clearable
+              onValueChange={(val) => setKeyword(val ?? "")}
+            />
+            <CRadioGroup
+              aria-label="Cluster status filter"
+              variant="enclosed"
+              value={statusFilter}
+              options={[
+                { label: "All", value: "all" },
+                { label: "Active", value: "active" },
+                { label: "Standby", value: "paused" },
+              ]}
+              onValueChange={(val) => setStatusFilter(val as typeof statusFilter)}
+            />
+          </CSpace>
+        }
+      />
+
+      {visible.length === 0 ? (
+        <CEmpty description="No matching resource cards">
+          <CButton size="sm" variant="outline" onClick={() => { setKeyword(""); setStatusFilter("all"); }}>
+            Reset Filters
+          </CButton>
+        </CEmpty>
+      ) : (
+        <CGrid cols={{ xs: 1, md: 2, xl: 3 }} colGap={16} rowGap={16}>
+          {visible.map((item) => (
+            <CGridItem key={item.id}>
+              <CCard
+                hoverable
+                title={item.name}
+                subtitle={`${item.id} · ${item.zone}`}
+                titleAction={
+                  <CTag color={item.active ? "green" : "gray"}>
+                    {item.active ? "Active" : "Standby"}
+                  </CTag>
+                }
+                footer={
+                  <CSpace align="center">
+                    {detailHref && (
+                      <a className="ds-md-link" data-docs-link href={detailHref(item.id)}>
+                        Archive
+                      </a>
+                    )}
+                    <CButton size="sm" variant="outline" onClick={() => setInspecting(item)}>
+                      Telemetry
+                    </CButton>
+                  </CSpace>
+                }
+              >
+                <CSpace direction="column" block size="sm">
+                  <CSpace align="center" style={{ justifyContent: "space-between", width: "100%" }}>
+                    <span>Rated Capacity: {item.powerKw} kW</span>
+                    <CSwitch
+                      aria-label={`Toggle ${item.name}`}
+                      value={item.active}
+                      onValueChange={(checked) => toggleCluster(item.id, Boolean(checked))}
+                    />
+                  </CSpace>
+                  <CProgress percent={item.load} status={item.load > 80 ? "warning" : "primary"} />
+                </CSpace>
+              </CCard>
+            </CGridItem>
           ))}
-          <div style={actions}>
-            <CButton status="primary" htmlType="submit">Save changes</CButton>
-            <CButton onClick={() => { setEditing(undefined); setError(""); }}>Cancel changes</CButton>
-          </div>
-        </form>
+        </CGrid>
       )}
-      <p role="status">Projects: {visible.length} · Favorites: {favorites.length}</p>
-      {visible.length === 0 ? <p>No projects match the current filters.</p> : (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 16 }}>
-          {visible.map(project => {
-            const saved = favorites.includes(project.id);
-            const id = detailHref?.(project.id);
-            return <CCard key={project.id} title={project.name} headingLevel={2} subtitle={project.owner}
-              titleAction={<CTag status={project.status === "done" ? "success" : "primary"}>{statuses[project.status]}</CTag>}
-              footer={<div style={actions}>
-                {id ? <a data-docs-link href={id}>Open project</a> : <CButton aria-expanded={expanded === project.id}
-                  onClick={() => setExpanded(expanded === project.id ? undefined : project.id)}>Open project</CButton>}
-                <CButton aria-label={"Favorite: " + project.name} aria-pressed={saved} onClick={() => toggleFavorite(project.id)}>
-                  {saved ? "Remove from favorites" : "Add to favorites"}
-                </CButton>
-                {project.archived ? <CButton onClick={() => {
-                  persist(readProjects().map(item => item.id === project.id ? { ...item, archived: false, activity: [{ action: "restore", at: Date.now() }, ...(Array.isArray(item.activity) ? item.activity : [])] } : item));
-                }}>Restore project</CButton> : <CButton onClick={() => { setEditing({ id: project.id, fields: project }); setError(""); }}>Edit details</CButton>}
-              </div>}>
-              <p>{fields.budget} {project.budget}</p>
-              <CProgress percent={progress(project)} aria-label={"Delivery progress: " + project.name} />
-              {expanded === project.id && <p>{project.plan}</p>}
-            </CCard>;
-          })}
-        </div>
-      )}
-    </section>
+
+      <CDrawer
+        open={!!inspecting}
+        title={inspecting ? `Telemetry Snapshot · ${inspecting.name}` : "Telemetry Snapshot"}
+        width={400}
+        footer={false}
+        onOpenChange={(open) => !open && setInspecting(null)}
+      >
+        {inspecting && (
+          <CDescriptions
+            column={1}
+            bordered
+            data={[
+              { label: "Cluster ID", value: inspecting.id },
+              { label: "Zone", value: inspecting.zone },
+              { label: "Rated Power", value: `${inspecting.powerKw} kW` },
+              { label: "Current Load", value: `${inspecting.load}%` },
+              { label: "Gateway Health", value: inspecting.active ? "MQTT Connected (18ms)" : "Standby Muted" },
+            ]}
+          />
+        )}
+      </CDrawer>
+    </CSpace>
   );
 }
