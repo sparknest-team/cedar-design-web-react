@@ -245,12 +245,17 @@ export default function Docs() {
   const searchItems = useMemo<DocsSearchItem[]>(() => {
     const guideCategory = temporalEnglish ? "Guide" : "指南";
     const practiceTitles = {
-      dashboard: temporalEnglish ? "Team dashboard" : "团队工作台",
-      form: temporalEnglish ? "Multi-step form" : "分步表单页",
-      list: temporalEnglish ? "Project search list" : "查询列表页",
-      detail: temporalEnglish ? "Project details" : "项目详情页",
-      card: temporalEnglish ? "Project cards" : "项目卡片页",
-      result: temporalEnglish ? "Results and recovery" : "结果与恢复",
+      dashboard: temporalEnglish ? "Operations Dashboard" : "工作台看板",
+      list: temporalEnglish ? "Query List" : "查询列表页",
+      card: temporalEnglish ? "Resource Cards" : "资源卡片页",
+      detail: temporalEnglish ? "Business Detail" : "业务详情页",
+      form: temporalEnglish ? "Step Form" : "分步表单页",
+      result: temporalEnglish ? "Results & Recovery" : "结果与异常页",
+      alarm: temporalEnglish ? "Alarms & Incident Ops" : "告警与工单运维",
+      approval: temporalEnglish ? "Approvals & Workflow" : "审批与流程流转",
+      warehouse: temporalEnglish ? "Warehouse & Asset Flow" : "仓配与资产流转",
+      strategy: temporalEnglish ? "Hierarchy & Strategy" : "树形分类与策略配置",
+      schedule: temporalEnglish ? "Inspection Scheduling" : "巡检计划与排期",
     } as const;
     const styleTopicTitles = {
       color: temporalEnglish ? "Color utilities" : "颜色工具类",

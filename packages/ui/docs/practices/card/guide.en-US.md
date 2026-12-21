@@ -1,5 +1,16 @@
-# Project cards
+# Resource Cards
 
-Favorite a project, select Favorites only and run the search. Edit the owner or budget and open the project to check the saved values. Clear the filters to see all unarchived projects again.
+Responsive card grid tailored for charging clusters, edge gateways, and compute nodes where visual health metrics outweigh dense tabular columns.
 
-The cards, search list and detail page use the same project records in this tab. Copy the TSX into a React project with the library installed. The example includes its imports, styles, sample data and session storage logic.
+## Recommended Component Combination
+
+| Responsibility | Components | Notes |
+| --- | --- | --- |
+| Search & status filter | `CSearch` + `CRadioGroup` | Lightweight toolbar pairing keyword search with status pills |
+| Responsive grid | `CGrid` + `CCard` | Scales smoothly from 1 to 3 columns across desktop viewports |
+| Telemetry & toggle | `CTag` + `CProgress` + `CSwitch` | Shows live load and dispatch toggle directly on each card |
+
+## Layout & Interaction Best Practices
+
+1. **Restrained card density**: Limit each card to identity, semantic status tag, 1–2 key metrics, and a clear inspect action.
+2. **Immediate toggle feedback**: Inline dispatch switches should update card status in place and emit a concise toast confirmation.

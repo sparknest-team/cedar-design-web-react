@@ -1,232 +1,132 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Message } from "@cedar-design/ui-react";
 
-const storageKey = "cedar-react-projects-zh-CN";
-const draftKey = "cedar-react-project-draft-zh-CN";
-const favoritesKey = "cedar-react-project-favorites-zh-CN";
-const categories = { engineering: "研发", design: "设计", operations: "运营", uncategorized: "未分类" };
-type Category = keyof typeof categories;
-const categoryNames = Object.keys(categories) as Category[];
-const taskLabels = { requirements: "核对需求", delivery: "完成交付", acceptance: "确认验收" };
-const taskIds = Object.keys(taskLabels);
-type Activity = { action: "created" | "delivered" | "archive" | "restore" | "edit" | "note" | "complete" | "reopen"; text?: string; at?: number };
-type Project = {
+interface TaskItem {
   id: string;
-  name: string;
-  owner: string;
-  plan: string;
-  budget: string;
-  status: "active" | "done";
-  archived: boolean;
-  startDate?: string;
-  dueDate?: string;
-  category?: Category;
-  completed?: string[];
-  activity?: Activity[];
-};
+  region: "east" | "south";
+  title: string;
+  station: string;
+  level: "P0" | "P1";
+  done: boolean;
+}
 
-const samples: Project[] = [
-  { id: "sample-1", startDate: "2026-12-01", dueDate: "2026-12-13", category: "engineering", name: "站点运维", owner: "林慧", plan: "巡检设备", budget: "1200", status: "active", archived: false },
-  { id: "sample-2", startDate: "2026-12-01", dueDate: "2026-12-07", category: "design", name: "出库流程", owner: "苏雅", plan: "更新交接清单", budget: "850", status: "done", archived: false },
-  { id: "sample-3", startDate: "2026-12-01", dueDate: "2026-12-18", category: "operations", name: "运输台账", owner: "周楠", plan: "核对运输单据", budget: "750", status: "active", archived: false },
+const initialTasks: TaskItem[] = [
+  { id: "SH-101", region: "east", title: "虹桥枢纽 4 号超充桩液冷流量校准", station: "上海虹桥超充站", level: "P0", done: false },
+  { id: "HZ-108", region: "east", title: "滨江园区储能阵列晚高峰策略下发确认", station: "杭州滨江储能站", level: "P1", done: false },
+  { id: "SZ-204", region: "south", title: "南山科技园换电仓机械臂零点复核", station: "深圳南山换电站", level: "P0", done: false },
 ];
-const actions = { display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" } as const;
-const cardGrid = { display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))" };
-const stack = { display: "grid", gap: 16 };
-
-function isCategory(value: unknown): value is Category {
-  return typeof value === "string" && Object.hasOwn(categories, value);
-}
-
-function isActivity(value: unknown): value is Activity {
-  if (!value || typeof value !== "object") return false;
-  const event = value as Partial<Activity>;
-  return ["created", "delivered", "archive", "restore", "edit", "note", "complete", "reopen"].some(action => action === event.action) &&
-    (event.text === undefined || typeof event.text === "string") &&
-    (event.at === undefined || (typeof event.at === "number" && Number.isFinite(new Date(event.at).getTime())));
-}
-
-function isProject(value: unknown): value is Project {
-  if (!value || typeof value !== "object") return false;
-  const project = value as Partial<Project>;
-  return typeof project.id === "string" && typeof project.name === "string" &&
-    typeof project.owner === "string" && typeof project.plan === "string" &&
-    typeof project.budget === "string" && typeof project.archived === "boolean" &&
-    (project.status === "active" || project.status === "done");
-}
-
-function readProjects() {
-  const projects = new Map(samples.map(project => [project.id, project]));
-  try {
-    const saved: unknown = JSON.parse(sessionStorage.getItem(storageKey) ?? "[]");
-    if (Array.isArray(saved)) for (const project of saved) {
-      if (!isProject(project)) continue;
-      projects.set(project.id, {
-        ...project,
-        startDate: typeof project.startDate === "string" ? project.startDate : projects.get(project.id)?.startDate,
-        dueDate: typeof project.dueDate === "string" ? project.dueDate : projects.get(project.id)?.dueDate,
-        category: isCategory(project.category) ? project.category : projects.get(project.id)?.category ?? "uncategorized",
-        completed: Array.isArray(project.completed) ? project.completed.filter(id => taskIds.includes(id)) : undefined,
-        activity: Array.isArray(project.activity) ? project.activity.filter(isActivity) : undefined,
-      });
-    }
-  } catch {
-    // The sample records remain available when browser storage cannot be read.
-  }
-  return [...projects.values()];
-}
-
-function percent(completed: number, total: number) {
-  return total ? Math.round(completed * 100 / total) : 0;
-}
-
-function activityText(event: Activity) {
-  if (event.action === "created") return "已创建项目";
-  if (event.action === "delivered") return "已交付项目";
-  if (event.action === "archive") return "已归档项目";
-  if (event.action === "restore") return "已恢复项目";
-  if (event.action === "edit") return "已更新项目资料";
-  if (event.action === "note") return event.text;
-  if (event.text && Object.hasOwn(taskLabels, event.text)) {
-    return (event.action === "complete" ? "已完成：" : "已重新打开：") +
-      taskLabels[event.text as keyof typeof taskLabels];
-  }
-}
 
 export default function ProjectDashboard({ detailHref }: { detailHref?: (id: string) => string } = {}) {
-  const [projects, setProjects] = useState(readProjects);
-  const [scope, setScope] = useState<Category | "all">("all");
-  const [selected, setSelected] = useState<string>();
-  const [confirmReset, setConfirmReset] = useState(false);
-  const [notice, setNotice] = useState("");
-  const [error, setError] = useState("");
-  const active = projects.filter(project => !project.archived);
-  const visible = active.filter(project => scope === "all" || project.category === scope);
-  const delivered = visible.filter(project => project.status === "done").length;
-  const budget = visible.reduce((total, project) => {
-    const amount = Number(project.budget);
-    return Number.isFinite(amount) && amount > 0 ? total + amount : total;
-  }, 0);
-  const tasks = visible.filter(project => project.status === "active").slice(0, 4);
-  const events = projects.filter(project => scope === "all" || project.category === scope).flatMap(project => (project.activity ?? []).map(event => ({ project, event })))
-    .sort((a, b) => (b.event.at ?? 0) - (a.event.at ?? 0)).slice(0, 6);
+  const [region, setRegion] = useState<"all" | "east" | "south">("all");
+  const [tasks, setTasks] = useState(initialTasks);
 
-  function deliver(id: string) {
-    const records = readProjects();
-    const project = records.find(item => item.id === id && !item.archived && item.status === "active");
-    if (!project) {
-      setProjects(records);
-      return;
-    }
-    const activity: Activity = { action: "delivered", at: Date.now() };
-    const next = records.map(item => item.id === id
-      ? { ...item, status: "done" as const, completed: taskIds, activity: [activity, ...(item.activity ?? [])] }
-      : item);
-    try {
-      sessionStorage.setItem(storageKey, JSON.stringify(next));
-    } catch {
-      setError("无法保存交付，请检查浏览器存储。");
-      return;
-    }
-    setProjects(next);
-    setError("");
-    setNotice(project.name + "已交付。");
-  }
+  const scopedTasks = useMemo(
+    () => tasks.filter((item) => region === "all" || item.region === region),
+    [region, tasks],
+  );
+  const pendingCount = scopedTasks.filter((item) => !item.done).length;
+  const stationCount = region === "all" ? 48 : region === "east" ? 28 : 20;
+  const onlineRate = Number((98.4 + (scopedTasks.length - pendingCount) * 0.4).toFixed(1));
 
-  function reset() {
-    try {
-      for (const key of [storageKey, draftKey, favoritesKey]) sessionStorage.removeItem(key);
-    } catch {
-      setError("无法重置工作台，请检查浏览器存储。");
-      return;
-    }
-    setProjects(samples);
-    setScope("all");
-    setSelected(undefined);
-    setConfirmReset(false);
-    setError("");
-    setNotice("已还原示例工作台。");
-  }
-
-  function openProject(project: Project) {
-    return detailHref
-      ? <a data-docs-link href={detailHref(project.id)} aria-label={"打开项目：" + project.name}>打开项目</a>
-      : <CButton aria-expanded={selected === project.id}
-          aria-label={"打开项目：" + project.name}
-          onClick={() => setSelected(current => current === project.id ? undefined : project.id)}>打开项目</CButton>;
+  function handleResolve(id: string) {
+    setTasks((prev) => prev.map((item) => (item.id === id ? { ...item, done: true } : item)));
+    Message.success(`工单 ${id} 已派单闭环，运行指标已同步刷新`);
   }
 
   return (
-    <section aria-label="项目工作台" style={stack}>
-      <div style={actions}>
-        {confirmReset ? <>
-          <span>还原示例数据并清除当前标签页的项目、草稿和收藏？</span>
-          <CButton status="danger" onClick={reset}>确认重置工作台</CButton>
-          <CButton onClick={() => setConfirmReset(false)}>取消</CButton>
-        </> : <CButton onClick={() => setConfirmReset(true)}>重置工作台</CButton>}
-      </div>
-      <CCard title="概览" headingLevel={2}>
-        <div style={stack}>
-          <label>业务范围{" "}
-            <select value={scope} onChange={event => {
-              const value = event.target.value;
-              if (value === "all" || isCategory(value)) setScope(value);
-              setSelected(undefined);
-              setNotice("");
-            }}>
-              <option value="all">全部类型</option>
-              {categoryNames.map(key => <option key={key} value={key}>{categories[key]}</option>)}
-            </select>
-          </label>
-          <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 130px), 1fr))" }}>
-            <CStatistic title="范围内项目" value={visible.length} />
-            <CStatistic title="已交付项目" value={delivered} />
-            <CStatistic title="预算（元）" value={budget} precision={2} showGroupSeparator />
-            <CStatistic title="完成率" value={percent(delivered, visible.length)} suffix="%" />
-          </div>
-        </div>
-      </CCard>
-      <div style={cardGrid}>
-        <CCard title="我的待办" headingLevel={2}>
-          <div style={stack}>
-            {tasks.map(project => (
-              <CCard key={project.id} title={project.name} subtitle={project.owner} headingLevel={3} footer={<div style={actions}>
-                {openProject(project)}
-                <CButton onClick={() => deliver(project.id)} aria-label={"标记交付：" + project.name}>标记交付</CButton>
-              </div>}>
-                {project.dueDate && <p>到期日{" "}<time dateTime={project.dueDate}>{project.dueDate}</time></p>}
-                <CProgress aria-label={"交付进度：" + project.name}
-                  percent={percent(new Set(project.completed ?? []).size, taskIds.length)} />
-                {selected === project.id && <p>{project.plan}</p>}
-              </CCard>
-            ))}
-            {tasks.length === 0 && <p>{visible.length ? "该范围内的项目均已交付。" : "该范围内暂无项目。"}</p>}
-          </div>
-        </CCard>
-        <div style={stack}>
-          <CCard title="按类型查看交付" headingLevel={2}>
-            {categoryNames.map(category => {
-              const total = active.filter(project => project.category === category);
-              const count = total.filter(project => project.status === "done").length;
-              return <div key={category}>
-                <p>{categories[category]} · {count} / {total.length}</p>
-                <CProgress aria-label={categories[category]} percent={percent(count, total.length)} />
-              </div>;
-            })}
+    <CSpace direction="column" block size="lg">
+      <CPageHeader
+        title="区域能源运营工作台"
+        subtitle="实时监控场站健康度、容量构成与高优待办队列"
+        extra={
+          <CRadioGroup
+            aria-label="区域范围"
+            variant="enclosed"
+            value={region}
+            options={[
+              { label: "全部大区", value: "all" },
+              { label: "华东集群", value: "east" },
+              { label: "华南集群", value: "south" },
+            ]}
+            onValueChange={(val) => setRegion(val as "all" | "east" | "south")}
+          />
+        }
+      />
+
+      <CGrid cols={{ xs: 1, sm: 2, lg: 4 }} colGap={16} rowGap={16}>
+        <CGridItem>
+          <CCard>
+            <CStatistic title="在网场站总数" value={stationCount} suffix="座" />
           </CCard>
-          <CCard title="最近动态" headingLevel={2}>
-            {events.length ? <ul>{events.map(({ project, event }, index) => (
-              <li key={project.id + "-" + index}>
-                {event.at !== undefined && <>{new Date(event.at).toLocaleString("zh-CN")}{" · "}</>}
-                <span>{project.name}{" · "}{activityText(event)}</span>
-                {" "}{openProject(project)}
-                {selected === project.id && <p>{project.plan}</p>}
-              </li>
-            ))}</ul> : <p>暂无动态。</p>}
+        </CGridItem>
+        <CGridItem>
+          <CCard>
+            <CStatistic title="设备实时在线率" value={onlineRate} precision={1} suffix="%" />
           </CCard>
-        </div>
-      </div>
-      <p role="status">{notice}</p>
-      {error && <p role="alert">{error}</p>}
-    </section>
+        </CGridItem>
+        <CGridItem>
+          <CCard>
+            <CStatistic title="今日累计供电量" value={region === "south" ? 168 : 342} suffix="MWh" />
+          </CCard>
+        </CGridItem>
+        <CGridItem>
+          <CCard>
+            <CStatistic title="待人工介入事项" value={pendingCount} suffix="项" />
+          </CCard>
+        </CGridItem>
+      </CGrid>
+
+      <CGrid cols={{ xs: 1, lg: 12 }} colGap={16} rowGap={16}>
+        <CGridItem span={{ xs: 1, lg: 5 }}>
+          <CSection title="容量负荷构成">
+            <CCard>
+              <CProgressGroup
+                items={[
+                  { label: "快充输出中", value: region === "south" ? 64 : 72 },
+                  { label: "储能调峰备勤", value: 21 },
+                  { label: "例行维护锁止", value: pendingCount * 3 },
+                ]}
+              />
+            </CCard>
+          </CSection>
+        </CGridItem>
+
+        <CGridItem span={{ xs: 1, lg: 7 }}>
+          <CSection title="高优待办队列">
+            <CList bordered>
+              {scopedTasks.map((task) => (
+                <CListItem
+                  key={task.id}
+                  suffix={
+                    <CSpace size="sm">
+                      {detailHref && (
+                        <a className="ds-md-link" data-docs-link href={detailHref(task.id)}>
+                          查看档案
+                        </a>
+                      )}
+                      <CButton
+                        size="sm"
+                        status={task.done ? "default" : "primary"}
+                        variant={task.done ? "outline" : "default"}
+                        disabled={task.done}
+                        onClick={() => handleResolve(task.id)}
+                      >
+                        {task.done ? "已闭环" : "一键处置"}
+                      </CButton>
+                    </CSpace>
+                  }
+                >
+                  <CSpace align="center" size="sm" wrap>
+                    <CTag color={task.level === "P0" ? "red" : "orange"}>{task.level}</CTag>
+                    <strong>{task.title}</strong>
+                    <CTag variant="outline">{task.station}</CTag>
+                  </CSpace>
+                </CListItem>
+              ))}
+            </CList>
+          </CSection>
+        </CGridItem>
+      </CGrid>
+    </CSpace>
   );
 }

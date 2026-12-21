@@ -1,9 +1,16 @@
-# Multi-step form
+# Step Form
 
-Submit the empty form to see required-field validation. Enter a project name and owner, then enter a delivery plan and a positive budget. Save a draft, clear the current form, and restore it from the same browser session.
+Break multi-group creation workflows into 3 focused steps with local draft persistence, pre-submit verification, and non-destructive retry recovery.
 
-On the review screen, simulate a failed submission. Your entries stay in place. Retry the submission and open the project details. Drafts and submitted projects are stored for the current browser session. Find the new project in the search list for the same language.
+## Recommended Component Combination
 
-Form handles field validation, Steps shows progress, and Result presents the outcome. In an application, connect submission to your project interface and clear the saved draft after it succeeds.
+| Responsibility | Components | Notes |
+| --- | --- | --- |
+| Step progress bar | `CSteps` | Keep horizontal wizards within 3 concise steps for instant orientation |
+| Scoped form controls | `CForm` + `CInput` + `CInputNumber` + `CRadioGroup` | Validate only the active step before advancing |
+| Review & recovery | `CDescriptions` + `CAlert` + `CResult` | Summarize parameters before commit and preserve input across network retries |
 
-Use the planning step to set an optional start and due date. The dashboard and project details show the saved due date.
+## Layout & Interaction Best Practices
+
+1. **Local draft persistence**: Allow saving and restoring drafts so operators never lose partially entered fields.
+2. **Non-destructive error handling**: Keep form state intact when gateway errors occur so users can retry with one click.
