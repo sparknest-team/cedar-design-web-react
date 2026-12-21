@@ -1,9 +1,17 @@
-# Team dashboard
+# Operations Dashboard
 
-Filter the dashboard by category to review project counts, completion rate, budgets, tasks, and activity. Mark a pending project delivered, then open its details from recent activity to check that all tasks are complete.
+Aggregate regional operational KPIs, capacity distribution, and priority tasks under a single synchronized filter scope.
 
-Projects, favorites and drafts are shared within this browser tab. Reset workspace restores the sample records and removes changes after confirmation. Older projects without a category appear under Uncategorized.
+## Recommended Component Combination
 
-Copy the TSX into a React project with the UI package installed. It includes sample records and the full workflow. Pass a detail URL builder to open your own project page. Without it, the project plan opens inline.
+| Responsibility | Components | Notes |
+| --- | --- | --- |
+| Header & scope switcher | `CPageHeader` + `CRadioGroup` | Switch regions with compact segmented pills instead of heavy filter forms |
+| KPI summary row | `CGrid` + `CCard` + `CStatistic` | Keep 3 to 4 cards per row for clean alignment and quick scanning |
+| Capacity breakdown | `CSection` + `CProgressGroup` | Express online, peak-shaving, and maintenance shares without chart bloat |
+| Priority queue | `CSection` + `CList` + `CTag` | Surface actionable tasks and recalculate KPIs immediately upon resolution |
 
-Pending projects show the saved due date when one is available. Update the dates in project details.
+## Layout & Interaction Best Practices
+
+1. **Single filter source of truth**: Switching regions must update KPI cards, progress breakdowns, and task queues simultaneously.
+2. **Focused first screen**: Keep the dashboard dedicated to triage and quick dispatch; defer multi-field editing to drawers or list pages.

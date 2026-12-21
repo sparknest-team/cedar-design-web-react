@@ -1,191 +1,225 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Input, Message, Select, type TableColumnData } from "@cedar-design/ui-react";
 
-type Project = { id: string; name: string; owner: string; plan: string; budget: string; status: "active" | "done"; archived: boolean; activity?: { action: string; at?: number }[] };
-type Filters = { keyword: string; status: "" | Project["status"]; archived: boolean };
+interface StationRow {
+  key: string;
+  name: string;
+  region: "华东" | "华南" | "华北";
+  owner: string;
+  load: number;
+  status: "online" | "maintenance";
+}
 
-const storageKey = "cedar-react-projects-zh-CN";
-const defaults: Filters = { keyword: "", status: "", archived: false };
-const samples: Project[] = [
-  { id: "sample-1", name: "站点运维", owner: "林慧", plan: "巡检设备", budget: "1200", status: "active", archived: false },
-  { id: "sample-2", name: "出库流程", owner: "苏雅", plan: "更新交接清单", budget: "850", status: "done", archived: false },
-  { id: "sample-3", name: "运输台账", owner: "周楠", plan: "核对运输单据", budget: "750", status: "active", archived: false },
+const initialRows: StationRow[] = [
+  { key: "ST-101", name: "上海虹桥枢纽超充站", region: "华东", owner: "孟帅", load: 82, status: "online" },
+  { key: "ST-102", name: "深圳南山科技园换电站", region: "华南", owner: "林悦", load: 68, status: "online" },
+  { key: "ST-103", name: "北京亦庄重卡补能港", region: "华北", owner: "周凯", load: 35, status: "maintenance" },
 ];
-const pageSize = 3;
-const fields = { name: "项目名称", owner: "负责人", plan: "执行计划", budget: "预算金额" };
-const statuses = { active: "进行中", done: "已交付" };
-const actions = { display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" } as const;
-
-function isProject(value: unknown): value is Project {
-  if (!value || typeof value !== "object") return false;
-  const project = value as Partial<Project>;
-  return typeof project.id === "string" && typeof project.name === "string" &&
-    typeof project.owner === "string" && typeof project.plan === "string" &&
-    typeof project.budget === "string" && typeof project.archived === "boolean" &&
-    (project.status === "active" || project.status === "done");
-}
-
-function readProjects(): Project[] {
-  try {
-    const stored: unknown = JSON.parse(sessionStorage.getItem(storageKey) ?? "[]");
-    if (Array.isArray(stored)) {
-      const projects = new Map(samples.map(project => [project.id, project]));
-      for (const project of stored) if (isProject(project)) projects.set(project.id, project);
-      return [...projects.values()];
-    }
-  } catch {
-    // Storage may be unavailable when the example is rendered on the server.
-  }
-  return samples;
-}
-
-function csvCell(value: string) {
-  const text = /^[\s]*[=+@-]/.test(value) ? "'" + value : value;
-  return '"' + text.replaceAll('"', '""') + '"';
-}
 
 export default function ProjectList({ detailHref }: { detailHref?: (id: string) => string } = {}) {
-  const [projects, setProjects] = useState(readProjects);
-  const [filters, setFilters] = useState(defaults);
-  const [applied, setApplied] = useState(defaults);
-  const [selected, setSelected] = useState<string[]>([]);
-  const [page, setPage] = useState(0);
-  const [detail, setDetail] = useState<string>();
-  const [edited, setEdited] = useState<Project>();
-  const [error, setError] = useState("");
-  const keyword = applied.keyword.trim().toLowerCase();
-  const visible = projects.filter(project => project.archived === applied.archived &&
-    (!applied.status || project.status === applied.status) &&
-    (!keyword || (project.name + " " + project.owner).toLowerCase().includes(keyword)));
-  const lastPage = Math.max(0, Math.ceil(visible.length / pageSize) - 1);
-  const pageIndex = Math.min(page, lastPage);
-  const pageRows = visible.slice(pageIndex * pageSize, (pageIndex + 1) * pageSize);
-  const current = projects.find(project => project.id === detail);
+  const [rows, setRows] = useState(initialRows);
+  const [filters, setFilters] = useState<{ keyword?: string; region?: string; status?: string }>({});
+  const [editing, setEditing] = useState<StationRow | null>(null);
 
-  function apply(next: Filters) {
-    setApplied(next);
-    setSelected([]);
-    setPage(0);
-  }
+  const filteredRows = useMemo(
+    () =>
+      rows.filter((row) => {
+        const kw = (filters.keyword ?? "").trim().toLowerCase();
+        if (kw && !row.name.toLowerCase().includes(kw) && !row.key.toLowerCase().includes(kw)) return false;
+        if (filters.region && row.region !== filters.region) return false;
+        if (filters.status && row.status !== filters.status) return false;
+        return true;
+      }),
+    [rows, filters],
+  );
 
-  function persist(next: Project[]) {
-    try {
-      sessionStorage.setItem(storageKey, JSON.stringify(next));
-      setProjects(next);
-      setSelected([]);
-      setError("");
-      return true;
-    } catch {
-      setError("无法保存项目，请检查浏览器存储。");
-      return false;
-    }
-  }
+  const columns: TableColumnData[] = [
+    { title: "场站编号", dataIndex: "key", width: 110 },
+    {
+      title: "场站名称",
+      dataIndex: "name",
+      render: ({ record }) =>
+        detailHref ? (
+          <a className="ds-md-link" data-docs-link href={detailHref(String(record.key ?? ""))}>
+            {record.name}
+          </a>
+        ) : (
+          record.name
+        ),
+    },
+    { title: "所属大区", dataIndex: "region", width: 100 },
+    { title: "负责人", dataIndex: "owner", width: 100 },
+    {
+      title: "实时负载",
+      dataIndex: "load",
+      width: 150,
+      render: ({ record }) => <CProgress percent={record.load} size="sm" />,
+    },
+    {
+      title: "运行状态",
+      dataIndex: "status",
+      width: 110,
+      render: ({ record }) => (
+        <CTag color={record.status === "online" ? "green" : "orange"}>
+          {record.status === "online" ? "在网运行" : "维护锁止"}
+        </CTag>
+      ),
+    },
+    {
+      title: "操作",
+      width: 150,
+      render: ({ record }) => (
+        <CSpace size="xs">
+          <CButton size="sm" variant="text" onClick={() => setEditing({ ...(record as StationRow) })}>
+            编辑
+          </CButton>
+          <CPopconfirm
+            content="确认归档该场站记录？"
+            onConfirm={() => {
+              setRows((prev) => prev.filter((item) => item.key !== record.key));
+              Message.success(`已归档 ${record.name}`);
+            }}
+          >
+            <CButton size="sm" variant="text" status="danger">
+              归档
+            </CButton>
+          </CPopconfirm>
+        </CSpace>
+      ),
+    },
+  ];
 
-  function setArchived() {
-    if (persist(projects.map(project => selected.includes(project.id) ?
-      { ...project, archived: !applied.archived, activity: [{ action: applied.archived ? "restore" : "archive", at: Date.now() }, ...(Array.isArray(project.activity) ? project.activity : [])] } : project))) {
-      setDetail(undefined);
-      setSelected([]);
-      setPage(0);
-    }
-  }
-
-  function saveEdit(project: Project) {
-    const updated = { ...project, name: project.name.trim(), owner: project.owner.trim(), plan: project.plan.trim() };
-    if (!updated.name || !updated.owner || !updated.plan ||
-      !/^\d+(?:\.\d{1,2})?$/.test(updated.budget) || !Number.isFinite(Number(updated.budget)) || Number(updated.budget) <= 0) {
-      setError("请填写必填项，并输入有效的正数预算。");
-      return;
-    }
-    if (persist(projects.map(item => item.id === updated.id ? { ...updated, activity: [{ action: "edit", at: Date.now() }, ...(Array.isArray(item.activity) ? item.activity : [])] } : item))) setEdited(undefined);
-  }
-
-  function download() {
-    const rows = [Object.values(fields).concat("状态"), ...visible.map(project =>
-      [project.name, project.owner, project.plan, project.budget, statuses[project.status]])];
-    const csv = rows.map(row => row.map(csvCell).join(",")).join("\r\n");
-    const href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = href;
-    link.download = "projects.csv";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(href), 0);
-  }
-
-  function selection(project: Project) {
-    return <input type="checkbox" aria-label={"选择项目：" + project.name} checked={selected.includes(project.id)}
-      onChange={event => {
-        const checked = event.target.checked;
-        setSelected(previous => checked ? [...previous, project.id] : previous.filter(id => id !== project.id));
-      }} />;
-  }
-
-  function projectActions(project: Project) {
-    return <div style={actions}>
-      <CButton onClick={() => { setDetail(project.id); setEdited(undefined); }}>{"查看"}</CButton>
-      {!project.archived && <CButton onClick={() => { setDetail(project.id); setEdited(project); }}>{"编辑"}</CButton>}
-      {!project.archived && project.status === "active" && <CButton onClick={() => {
-        persist(projects.map(item => item.id === project.id ? { ...item, status: "done", activity: [{ action: "delivered", at: Date.now() }, ...(Array.isArray(item.activity) ? item.activity : [])] } : item));
-      }}>{"标记交付"}</CButton>}
-    </div>;
+  function saveEdit() {
+    if (!editing || !editing.name.trim()) return;
+    setRows((prev) => {
+      const exists = prev.some((item) => item.key === editing.key);
+      return exists ? prev.map((item) => (item.key === editing.key ? editing : item)) : [editing, ...prev];
+    });
+    setEditing(null);
+    Message.success("场站台账已保存");
   }
 
   return (
-    <section aria-label={"项目查询列表"} style={{ display: "grid", gap: 16 }}>
-      <form style={actions} onSubmit={event => { event.preventDefault(); apply(filters); }}>
-        <CInput aria-label={"关键词"} value={filters.keyword} editMode="direct"
-          onValueChange={value => setFilters(current => ({ ...current, keyword: value ?? "" }))} />
-        <label>{"状态"} <select value={filters.status} onChange={event => setFilters(current =>
-          ({ ...current, status: event.target.value as Filters["status"] }))}>
-          <option value="">{"全部状态"}</option><option value="active">{statuses.active}</option><option value="done">{statuses.done}</option>
-        </select></label>
-        <label><input type="checkbox" checked={filters.archived}
-          onChange={event => { const archived = event.target.checked; setFilters(current => ({ ...current, archived })); }} /> {"查看已归档项目"}</label>
-        <CButton htmlType="submit" status="primary">{"查询"}</CButton>
-        <CButton onClick={() => { setFilters(defaults); apply(defaults); }}>{"清空筛选"}</CButton>
-      </form>
-      <div style={actions}>
-        <CButton disabled={selected.length === 0} onClick={setArchived}>{applied.archived ? "恢复所选" : "归档所选"}</CButton>
-        <CButton disabled={visible.length === 0} onClick={download}>{"导出当前结果"}</CButton>
-      </div>
-      {error && <p role="alert">{error}</p>}
-      {visible.length === 0 ? <p role="status">{"没有符合条件的项目。"}</p> : <CTable rowKey="id" pagination={false} data={pageRows} columns={[
-        { title: "选择", dataIndex: "id", width: 74, render: ({ record }) => selection(record as Project) },
-        { title: fields.name, dataIndex: "name" },
-        { title: fields.owner, dataIndex: "owner" },
-        { title: "状态", dataIndex: "status", render: ({ record }) => statuses[(record as Project).status] },
-        { title: "操作", dataIndex: "actions", render: ({ record }) => projectActions(record as Project) },
-      ]} />}
-      <div style={actions}>
-        <CButton disabled={pageIndex === 0} onClick={() => setPage(pageIndex - 1)}>{"上一页"}</CButton>
-        <output aria-label={"当前页"}>{pageIndex + 1} / {lastPage + 1}</output>
-        <CButton disabled={pageIndex === lastPage} onClick={() => setPage(pageIndex + 1)}>{"下一页"}</CButton>
-      </div>
-      {current && (
-        <section aria-label={"项目详情"}>
-          <h2>{"项目详情"}</h2>
-          {edited?.id === current.id ? (
-            <form onSubmit={event => { event.preventDefault(); saveEdit(edited); }}>
-              {(Object.keys(fields) as (keyof typeof fields)[]).map(field => (
-                <label key={field}>{fields[field]}
-                  <CInput aria-label={fields[field]} value={edited[field]} editMode="direct"
-                    onValueChange={value => setEdited(project => project && ({ ...project, [field]: value ?? "" }))} />
-                </label>
-              ))}
-              <div style={actions}>
-                <CButton htmlType="submit" status="primary">{"保存修改"}</CButton>
-                <CButton onClick={() => { setEdited(undefined); setError(""); }}>{"取消修改"}</CButton>
-              </div>
-            </form>
-          ) : (
-            <dl>
-              {(Object.keys(fields) as (keyof typeof fields)[]).map(field =>
-                <div key={field}><dt>{fields[field]}</dt><dd>{current[field]}</dd></div>)}
-            </dl>
-          )}
-          {detailHref && !edited && <a data-docs-link href={detailHref(current.id)}>打开完整项目详情</a>}
-          <CButton onClick={() => { setDetail(undefined); setEdited(undefined); setError(""); }}>{"关闭详情"}</CButton>
-        </section>
-      )}
-    </section>
+    <CSpace direction="column" block size="md">
+      <CPageHeader
+        title="场站资产查询列表"
+        subtitle="支持多维检索、原位抽屉编辑与归档二次确认"
+        extra={
+          <CButton
+            status="primary"
+            variant="default"
+            onClick={() =>
+              setEditing({
+                key: `ST-${104 + rows.length}`,
+                name: "",
+                region: "华东",
+                owner: "孟帅",
+                load: 50,
+                status: "online",
+              })
+            }
+          >
+            新建场站
+          </CButton>
+        }
+      />
+
+      <CCard>
+        <CFilterForm
+          collapsible={false}
+          changeDebounce={0}
+          value={filters}
+          onValueChange={(next) => setFilters(next as typeof filters)}
+          fields={[
+            { field: "keyword", label: "关键词", component: Input, props: { placeholder: "输入场站名称或编号", clearable: true } },
+            {
+              field: "region",
+              label: "大区",
+              component: Select,
+              props: {
+                placeholder: "全部大区",
+                clearable: true,
+                options: [
+                  { label: "华东", value: "华东" },
+                  { label: "华南", value: "华南" },
+                  { label: "华北", value: "华北" },
+                ],
+              },
+            },
+            {
+              field: "status",
+              label: "状态",
+              component: Select,
+              props: {
+                placeholder: "全部状态",
+                clearable: true,
+                options: [
+                  { label: "在网运行", value: "online" },
+                  { label: "维护锁止", value: "maintenance" },
+                ],
+              },
+            },
+          ]}
+          actions={
+            <CButton variant="outline" onClick={() => setFilters({})}>
+              重置筛选
+            </CButton>
+          }
+        />
+      </CCard>
+
+      <CTable
+        data={filteredRows}
+        columns={columns}
+        pagination={false}
+        empty={
+          <CEmpty description="当前筛选条件下无匹配场站">
+            <CButton size="sm" variant="outline" onClick={() => setFilters({})}>
+              清空筛选条件
+            </CButton>
+          </CEmpty>
+        }
+      />
+
+      <CDrawer
+        open={!!editing}
+        title={editing ? `编辑场站 · ${editing.key}` : "编辑场站"}
+        width={420}
+        onOpenChange={(open) => !open && setEditing(null)}
+        onConfirm={saveEdit}
+      >
+        {editing && (
+          <CForm layout="vertical">
+            <CFormItem label="场站名称" required>
+              <CInput
+                aria-label="场站名称"
+                value={editing.name}
+                placeholder="请输入场站名称"
+                onValueChange={(val) => setEditing({ ...editing, name: val ?? "" })}
+              />
+            </CFormItem>
+            <CFormItem label="负责人">
+              <CInput
+                aria-label="负责人"
+                value={editing.owner}
+                onValueChange={(val) => setEditing({ ...editing, owner: val ?? "" })}
+              />
+            </CFormItem>
+            <CFormItem label="运行状态">
+              <CRadioGroup
+                aria-label="抽屉运行状态"
+                variant="enclosed"
+                value={editing.status}
+                options={[
+                  { label: "在网运行", value: "online" },
+                  { label: "维护锁止", value: "maintenance" },
+                ]}
+                onValueChange={(val) => setEditing({ ...editing, status: val as StationRow["status"] })}
+              />
+            </CFormItem>
+          </CForm>
+        )}
+      </CDrawer>
+    </CSpace>
   );
 }

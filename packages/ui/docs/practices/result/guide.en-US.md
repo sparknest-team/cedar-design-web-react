@@ -1,7 +1,16 @@
-# Results and recovery
+# Results & Recovery
 
-Choose a result to preview how a project page handles success, a service error, restricted access, a missing project, or an empty list. Retry a service failure to return to success.
+Standardized feedback templates for submission receipts, partial rollout warnings, 403 permission blocks, and 500 service retries.
 
-Submit a project on the multi-step form, open its result and follow the link to its details. In the empty state, start a new project request. The pages share project records within this tab.
+## Recommended Component Combination
 
-Copy the TSX into a React project with the UI package installed. The example includes the result picker and simulated retry. Supply your own list, form and detail URLs to connect it to other pages. Without URLs, a saved project can be expanded inline.
+| Responsibility | Components | Notes |
+| --- | --- | --- |
+| Primary status visual | `CResult` | Covers `success`, `warning`, `403`, and `500` with concise outcome headlines |
+| Receipt & diagnostics | `CDescriptions` + `CAlert` | Surfaces reference IDs, trace IDs, or offline gateway details |
+| Recovery actions | `CSpace` + `CButton` | Always provide an actionable primary button (retry, request access, or inspect) |
+
+## Layout & Interaction Best Practices
+
+1. **Never render a dead-end error**: Pair every failure status with a diagnostic trace ID and an immediate recovery action.
+2. **Clear button hierarchy**: Use solid `status="primary" variant="default"` for the primary next step and outline buttons for secondary navigation.

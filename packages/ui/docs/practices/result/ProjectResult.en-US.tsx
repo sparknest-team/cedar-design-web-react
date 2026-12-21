@@ -1,106 +1,115 @@
 import { useState } from "react";
+import { Message, type ResultStatus } from "@cedar-design/ui-react";
 
-const projectsKey = "cedar-react-projects-en-US";
-const options = {
-  success: "Success",
-  "500": "Service error",
-  "403": "Access denied",
-  "404": "Project not found",
-  empty: "No projects",
-} as const;
-type Status = keyof typeof options;
-const optionOrder: Status[] = ["success", "500", "403", "404", "empty"];
-type Project = { id: string; name: string };
-const samples: Project[] = [
-  { id: "sample-1", name: "Site maintenance" },
-  { id: "sample-2", name: "Dispatch workflow" },
-  { id: "sample-3", name: "Transport register" },
-];
-type Links = { dashboardHref?: string; listHref?: string; formHref?: string; detailHref?: (id: string) => string };
-const actions = { display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" } as const;
+type Mode = "success" | "warning" | "403" | "500";
 
-function isStatus(value: string | null): value is Status {
-  return value !== null && Object.hasOwn(options, value);
-}
+const configs: Record<Mode, { status: ResultStatus; title: string; subtitle: string; code: string; cta: string }> = {
+  success: {
+    status: "success",
+    title: "Tariff Policy Batch Synced",
+    subtitle: "All 42 online supercharge stations in East Grid have activated the updated schedule.",
+    code: "RECEIPT-2026-8841",
+    cta: "Verify Audit Receipt",
+  },
+  warning: {
+    status: "warning",
+    title: "Partial Rollout (2 Gateways Queued)",
+    subtitle: "40 stations updated immediately; 2 weak-network gateways queued for background retry.",
+    code: "QUEUE-RETRY-02",
+    cta: "Retry Queued Gateways",
+  },
+  "403": {
+    status: "403",
+    title: "Insufficient High-Voltage Dispatch Role",
+    subtitle: "Your account holds East Read-Only Inspector access. Request Regional Dispatch Lead approval.",
+    code: "AUTH-ROLE-EAST-OPS",
+    cta: "Request Role Access",
+  },
+  "500": {
+    status: "500",
+    title: "Telemetry Aggregation Service Timeout",
+    subtitle: "Time-series storage is failing over. Retry connection or share the trace ID with on-call SRE.",
+    code: "TRACE-9920-503",
+    cta: "Retry Connection",
+  },
+};
 
-function isProject(value: unknown): value is Project {
-  return typeof value === "object" && value !== null &&
-    "id" in value && typeof value.id === "string" && "name" in value && typeof value.name === "string";
-}
+export default function ProjectResult({
+  detailHref,
+  listHref,
+}: {
+  detailHref?: (id: string) => string;
+  listHref?: string;
+  formHref?: string;
+  dashboardHref?: string;
+} = {}) {
+  const [mode, setMode] = useState<Mode>("success");
+  const current = configs[mode];
 
-function readProjects(): Project[] {
-  try {
-    const saved: unknown = JSON.parse(sessionStorage.getItem(projectsKey) ?? "[]");
-    return Array.isArray(saved) ? saved.filter(isProject) : [];
-  } catch {
-    return [];
+  function handlePrimaryAction() {
+    if (mode === "500" || mode === "warning") {
+      setMode("success");
+      Message.success("Retry succeeded — all station gateways synchronized");
+    } else {
+      Message.success(`Executed: ${current.cta}`);
+    }
   }
-}
-
-const messages = {
-  "500": ["Could not save", "This example simulates a temporary failure. Retry to continue."],
-  "403": ["Access restricted", "This example simulates restricted access. Return to the team dashboard."],
-  "404": ["Project not found", "Choose a project from the list to open its current details."],
-  empty: ["No projects yet", "Create a request to start a project with a delivery checklist."],
-} as const;
-
-export default function ProjectResult({ dashboardHref, listHref, formHref, detailHref }: Links = {}) {
-  const [projects] = useState(readProjects);
-  const [query] = useState(() => new URLSearchParams(typeof window === "undefined" ? "" : window.location.search));
-  const projectId = query.get("project");
-  const project = projectId
-    ? projects.find(item => item.id === projectId) ?? samples.find(item => item.id === projectId)
-    : projects.filter(item => !samples.some(sample => sample.id === item.id)).at(-1);
-  const [state, setState] = useState<Status>(() => {
-    const requested = query.get("state");
-    if (isStatus(requested) && requested !== "success") return requested;
-    return projectId && !project ? "404" : "success";
-  });
-  const [retries, setRetries] = useState(0);
-  const [expanded, setExpanded] = useState(false);
-  const [title, description] = state === "success"
-    ? [options.success, project ? project.name : "Return to the project list or start a new request."]
-    : messages[state];
 
   return (
-    <section aria-label="Project result" style={{ display: "grid", gap: 16 }}>
+    <CSpace direction="column" block size="md">
+      <CPageHeader
+        title="Results & Exception Recovery"
+        subtitle="Standard feedback templates for receipts, degraded rollouts, 403 blocks, and 500 retries"
+        extra={
+          <CRadioGroup
+            aria-label="Result mode switcher"
+            variant="enclosed"
+            value={mode}
+            options={[
+              { label: "Success", value: "success" },
+              { label: "Partial Warning", value: "warning" },
+              { label: "403 Forbidden", value: "403" },
+              { label: "500 Error", value: "500" },
+            ]}
+            onValueChange={(val) => setMode(val as Mode)}
+          />
+        }
+      />
+
       <CCard>
-        <label>
-          Result to preview{" "}
-          <select value={state} onChange={event => {
-            const next = event.target.value;
-            if (isStatus(next)) setState(next);
-            setExpanded(false);
-            setRetries(0);
-          }}>
-            {optionOrder.map(value => <option key={value} value={value}>{options[value]}</option>)}
-          </select>
-        </label>
+        <CResult
+          status={current.status}
+          title={current.title}
+          subtitle={current.subtitle}
+          extra={
+            <CSpace>
+              <CButton status="primary" variant="default" onClick={handlePrimaryAction}>
+                {current.cta}
+              </CButton>
+              {listHref && (
+                <a className="ds-md-link" data-docs-link href={listHref}>
+                  Back to Station List
+                </a>
+              )}
+              {detailHref && (
+                <a className="ds-md-link" data-docs-link href={detailHref("ST-101")}>
+                  Inspect Linked Order
+                </a>
+              )}
+            </CSpace>
+          }
+        >
+          <CDescriptions
+            bordered
+            column={{ xs: 1, md: 3 }}
+            data={[
+              { label: "Reference / Trace ID", value: current.code },
+              { label: "Timestamp", value: "2026-12-21 17:45:12" },
+              { label: "On-Call Unit", value: "East Grid Dispatch Center · Tier-1" },
+            ]}
+          />
+        </CResult>
       </CCard>
-      <CCard>
-        <CResult status={state} title={title} subtitle={description} extra={
-          <div style={actions}>
-            {state === "500" && <CButton status="primary" onClick={() => {
-              setRetries(count => count + 1);
-              setState(projectId && !project ? "404" : "success");
-            }}>Retry</CButton>}
-            {state === "success" && project && (detailHref
-              ? <a data-docs-link href={detailHref(project.id)}>Open project</a>
-              : <CButton aria-expanded={expanded} onClick={() => setExpanded(current => !current)}>Open project</CButton>)}
-            {state === "403" && dashboardHref && <a data-docs-link href={dashboardHref}>Back to dashboard</a>}
-            {state !== "500" && listHref && <a data-docs-link href={listHref}>Back to project list</a>}
-            {(state === "empty" || state === "success") && formHref &&
-              <a data-docs-link href={formHref}>New project request</a>}
-          </div>
-        } />
-        {state === "success" && expanded && project && (
-          <dl>
-            <dt>Project ID</dt><dd>{project.id}</dd>
-            <dt>Project name</dt><dd>{project.name}</dd>
-          </dl>
-        )}
-      </CCard>
-      <p role="status">{retries > 0 && (state === "404" ? "The retry completed, but the requested project could not be found." : `Retry ${retries} succeeded.`)}</p>
-    </section>
+    </CSpace>
   );
 }

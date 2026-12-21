@@ -1,201 +1,113 @@
 import { useState } from "react";
+import { Message } from "@cedar-design/ui-react";
 
-type Fields = { name: string; owner: string; plan: string; budget: string };
-type Activity = { action: "created" | "delivered" | "archive" | "restore" | "edit" | "complete" | "reopen" | "note"; text?: string; at?: number };
-type Schedule = { startDate: string; dueDate: string };
-type Project = Fields & Partial<Schedule> & {
-  id: string;
-  status: "active" | "done";
-  archived: boolean;
-  completed?: string[];
-  activity?: Activity[];
-};
-
-const storageKey = "cedar-react-projects-zh-CN";
-const fields = { name: "项目名称", owner: "负责人", plan: "执行计划", budget: "预算金额" };
-const tasks = [
-  { id: "requirements", label: "核对需求" },
-  { id: "delivery", label: "完成交付" },
-  { id: "acceptance", label: "确认验收" },
-];
-const samples: Project[] = [
-  { id: "sample-1", startDate: "2026-12-01", dueDate: "2026-12-13", name: "站点运维", owner: "林慧", plan: "巡检设备", budget: "1200", status: "active", archived: false },
-  { id: "sample-2", startDate: "2026-12-01", dueDate: "2026-12-07", name: "出库流程", owner: "苏雅", plan: "更新交接清单", budget: "850", status: "done", archived: false },
-  { id: "sample-3", startDate: "2026-12-01", dueDate: "2026-12-18", name: "运输台账", owner: "周楠", plan: "核对运输单据", budget: "750", status: "active", archived: false },
-];
-const actions = { display: "flex", flexWrap: "wrap", gap: 8 } as const;
-
-function isProject(value: unknown): value is Project {
-  if (!value || typeof value !== "object") return false;
-  const project = value as Partial<Project>;
-  return typeof project.id === "string" && typeof project.archived === "boolean" &&
-    Object.keys(fields).every(field => typeof project[field as keyof Fields] === "string") &&
-    (project.status === "active" || project.status === "done");
-}
-
-function isActivity(value: unknown): value is Activity {
-  if (!value || typeof value !== "object") return false;
-  const activity = value as Partial<Activity>;
-  return ["created", "delivered", "archive", "restore", "edit", "complete", "reopen", "note"].some(action => action === activity.action) &&
-    (activity.text === undefined || typeof activity.text === "string");
-}
-
-function readProjects() {
-  const projects = new Map(samples.map(project => [project.id, project]));
-  try {
-    const stored: unknown = JSON.parse(sessionStorage.getItem(storageKey) ?? "[]");
-    if (Array.isArray(stored)) for (const project of stored) {
-      if (!isProject(project)) continue;
-      projects.set(project.id, {
-        ...project,
-        startDate: typeof project.startDate === "string" ? project.startDate : projects.get(project.id)?.startDate,
-        dueDate: typeof project.dueDate === "string" ? project.dueDate : projects.get(project.id)?.dueDate,
-        completed: Array.isArray(project.completed) ? project.completed.filter(id => tasks.some(task => task.id === id)) : undefined,
-        activity: Array.isArray(project.activity) ? project.activity.filter(isActivity) : undefined,
-      });
-    }
-  } catch {
-    // The sample records remain available when storage is unavailable.
-  }
-  return [...projects.values()];
-}
-
-function activityText(activity: Activity) {
-  if (activity.action === "created") return "已创建项目";
-  if (activity.action === "delivered") return "已交付项目";
-  if (activity.action === "archive") return "已归档项目";
-  if (activity.action === "restore") return "已恢复项目";
-  if (activity.action === "edit") return "已更新项目资料。";
-  if (activity.action === "note") return activity.text;
-  const label = tasks.find(task => task.id === activity.text)?.label;
-  return label && (activity.action === "complete" ? "已完成：" : "已重新打开：") + label;
-}
+const stageTitles = ["单据创建", "出库核验", "在途运输", "场站签收"];
 
 export default function ProjectDetail() {
-  const [projects, setProjects] = useState(readProjects);
-  const [projectId, setProjectId] = useState(() =>
-    typeof window === "undefined" ? "" : new URLSearchParams(window.location.search).get("project") ?? "",
-  );
-  const [draft, setDraft] = useState<Fields & Schedule>();
-  const [note, setNote] = useState("");
-  const [error, setError] = useState("");
-  const project = projects.find(item => item.id === projectId) ?? projects[0];
-  const completed = project.status === "done" ? tasks.map(task => task.id) : project.completed ?? [];
-  const percent = Math.round(tasks.filter(task => completed.includes(task.id)).length * 100 / tasks.length);
+  const [stage, setStage] = useState(2);
+  const [activeTab, setActiveTab] = useState<string | number>("checks");
+  const [checks, setChecks] = useState([
+    { id: "c1", label: "BMS 电芯压差小于 15mV 且绝缘检测合格", done: true },
+    { id: "c2", label: "防震锁扣与温控冷板盲插接口封签完好", done: false },
+  ]);
+  const [logs, setLogs] = useState([
+    { time: "10:30", text: "仓储专员 完成电池包 BMS 静态健康度复检" },
+    { time: "09:15", text: "孟帅 创建 100kWh 电池资产跨仓调拨单 BAT-2026-0892" },
+  ]);
 
-  function save(updates: Partial<Project>, activity: Activity) {
-    const records = readProjects();
-    const latest = records.find(item => item.id === project.id) ?? project;
-    const next = records.map(item => item.id === latest.id ?
-      { ...latest, ...updates, activity: [{ ...activity, at: Date.now() }, ...(latest.activity ?? [])] } : item);
-    try {
-      sessionStorage.setItem(storageKey, JSON.stringify(next));
-    } catch {
-      setError("项目无法保存，请检查浏览器存储。");
-      return false;
-    }
-    setProjects(next);
-    setError("");
-    return true;
+  function advanceStage() {
+    if (stage >= stageTitles.length) return;
+    const next = stage + 1;
+    setStage(next);
+    setLogs((prev) => [{ time: "刚刚", text: `流转节点推进至「${stageTitles[next - 1]}」` }, ...prev]);
+    Message.success(`已推进至：${stageTitles[next - 1]}`);
   }
 
-  function saveDetails() {
-    if (!draft) return;
-    if (draft.startDate && draft.dueDate && draft.dueDate < draft.startDate) {
-      setError("到期日必须等于或晚于开始日期。");
-      return;
+  function toggleCheck(id: string, checked: boolean) {
+    setChecks((prev) => prev.map((item) => (item.id === id ? { ...item, done: checked } : item)));
+    const target = checks.find((item) => item.id === id);
+    if (target) {
+      setLogs((prev) => [
+        { time: "刚刚", text: `${checked ? "完成核验" : "撤回核验"}：${target.label}` },
+        ...prev,
+      ]);
     }
-    const next = { name: draft.name.trim(), owner: draft.owner.trim(), plan: draft.plan.trim(), budget: draft.budget.trim() };
-    if (!next.name || !next.owner || !next.plan ||
-      !/^\d+(?:\.\d{1,2})?$/.test(next.budget) || !Number.isFinite(Number(next.budget)) || Number(next.budget) <= 0) {
-      setError("请填写必填项并输入大于零的预算。");
-      return;
-    }
-    if (save({ ...next, startDate: draft.startDate, dueDate: draft.dueDate }, { action: "edit" })) setDraft(undefined);
   }
 
-  function toggleTask(id: string, checked: boolean) {
-    const next = checked ? [...new Set([...completed, id])] : completed.filter(value => value !== id);
-    save({ completed: next, status: next.length === tasks.length ? "done" : "active" },
-      { action: checked ? "complete" : "reopen", text: id });
-  }
+  const finished = stage >= stageTitles.length;
 
   return (
-    <section aria-label="项目交付详情" style={{ display: "grid", gap: 16 }}>
-      <label>项目{" "}
-        <select value={project.id} onChange={event => {
-          setProjectId(event.target.value);
-          setDraft(undefined);
-          setNote("");
-          setError("");
-        }}>
-          {projects.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
-        </select>
-      </label>
-      {project.archived && <p role="status">请从查询列表恢复项目后再编辑。</p>}
-      {error && <p role="alert">{error}</p>}
-      {draft ? (
-        <form onSubmit={event => { event.preventDefault(); saveDetails(); }} style={{ display: "grid", gap: 8 }}>
-          {(Object.keys(fields) as (keyof Fields)[]).map(field => (
-            <label key={field}>{fields[field]}
-              <CInput aria-label={fields[field]} editMode="direct" value={draft[field]} onValueChange={value =>
-                setDraft(current => current && { ...current, [field]: value ?? "" })} />
-            </label>
-          ))}
-          {(["startDate", "dueDate"] as const).map(field => (
-            <label key={field}>{field === "startDate" ? "开始日期" : "到期日"}{" "}
-              <input type="date" value={draft[field]} onChange={event => {
-                const value = event.target.value;
-                setDraft(current => current && { ...current, [field]: value });
-                setError("");
-              }} />
-            </label>
-          ))}
-          <div style={actions}>
-            <CButton status="primary" htmlType="submit">保存修改</CButton>
-            <CButton onClick={() => { setDraft(undefined); setError(""); }}>取消修改</CButton>
-          </div>
-        </form>
-      ) : (
-        <div>
-          <h2>{project.name}</h2>
-          <dl>
-            <dt>{fields.owner}</dt><dd>{project.owner}</dd>
-            <dt>{fields.plan}</dt><dd>{project.plan}</dd>
-            <dt>{fields.budget}</dt><dd>{project.budget}</dd>
-            {project.startDate && <><dt>开始日期</dt><dd><time dateTime={project.startDate}>{project.startDate}</time></dd></>}
-            {project.dueDate && <><dt>到期日</dt><dd><time dateTime={project.dueDate}>{project.dueDate}</time></dd></>}
-          </dl>
-          <CButton disabled={project.archived} onClick={() => setDraft({
-            name: project.name, owner: project.owner, plan: project.plan, budget: project.budget,
-            startDate: project.startDate ?? "", dueDate: project.dueDate ?? "",
-          })}>编辑资料</CButton>
-        </div>
-      )}
-      <div>
-        <h2>交付任务</h2>
-        <CProgress percent={percent} aria-label="交付进度" />
-        <ul>
-          {tasks.map(task => <li key={task.id}>
-            <CCheckbox editMode="direct" checked={completed.includes(task.id)} disabled={project.archived}
-              onValueChange={checked => toggleTask(task.id, checked === true)}>{task.label}</CCheckbox>
-          </li>)}
-        </ul>
-      </div>
-      <div>
-        <h2>活动记录</h2>
-        <form style={actions} onSubmit={event => {
-          event.preventDefault();
-          const text = note.trim();
-          if (text && !project.archived && save({}, { action: "note", text })) setNote("");
-        }}>
-          <CInput aria-label="跟进备注" editMode="direct" value={note} disabled={project.archived}
-            onValueChange={value => setNote(value ?? "")} />
-          <CButton htmlType="submit" disabled={project.archived || !note.trim()}>添加备注</CButton>
-        </form>
-        {project.activity?.length ? <ul>{project.activity.map((item, index) =>
-          <li key={index}>{activityText(item)}</li>)}</ul> : <p>暂无活动。</p>}
-      </div>
-    </section>
+    <CSpace direction="column" block size="lg">
+      <CPageHeader
+        title="电池流转单详情"
+        subtitle="BAT-2026-0892 · 100kWh 动力电池包跨仓调拨"
+        extra={
+          <CSpace align="center">
+            <CTag color={finished ? "green" : "brand"}>{finished ? "已签收" : stageTitles[stage - 1]}</CTag>
+            <CButton
+              status="primary"
+              variant="default"
+              disabled={finished}
+              onClick={advanceStage}
+            >
+              {finished ? "流转已完成" : "推进下一阶段"}
+            </CButton>
+          </CSpace>
+        }
+      />
+
+      <CCard>
+        <CSteps modelValue={stage} status={finished ? "finish" : "process"}>
+          <CSteps.Step title="单据创建" description="调拨立项" />
+          <CSteps.Step title="出库核验" description="安全检测" />
+          <CSteps.Step title="在途运输" description="干线物流" />
+          <CSteps.Step title="场站签收" description="入站上架" />
+        </CSteps>
+      </CCard>
+
+      <CSection title="基础档案">
+        <CDescriptions
+          bordered
+          column={{ xs: 1, md: 3 }}
+          data={[
+            { label: "调拨单号", value: "BAT-2026-0892" },
+            { label: "资产规格", value: "100kWh 长续航液冷电池包" },
+            { label: "调出仓库", value: "昆山区域中心仓 (A-04)" },
+            { label: "目标场站", value: "上海虹桥枢纽换电站" },
+            { label: "押运负责人", value: "孟帅" },
+            { label: "当前健康度 (SOH)", value: "98.6%" },
+          ]}
+        />
+      </CSection>
+
+      <CCard>
+        <CTabs value={activeTab} onValueChange={setActiveTab}>
+          <CTabs.TabPane name="checks" title={`安全核验清单 (${checks.filter((c) => c.done).length}/${checks.length})`}>
+            <CSpace direction="column" size="sm" style={{ paddingTop: 12 }}>
+              {checks.map((item) => (
+                <CCheckbox
+                  key={item.id}
+                  checked={item.done}
+                  onValueChange={(val) => toggleCheck(item.id, Boolean(val))}
+                >
+                  {item.label}
+                </CCheckbox>
+              ))}
+            </CSpace>
+          </CTabs.TabPane>
+          <CTabs.TabPane name="timeline" title={`审计时间线 (${logs.length})`}>
+            <div style={{ paddingTop: 12 }}>
+              <CTimeline>
+                {logs.map((log, idx) => (
+                  <CTimelineItem key={idx} label={log.time}>
+                    {log.text}
+                  </CTimelineItem>
+                ))}
+              </CTimeline>
+            </div>
+          </CTabs.TabPane>
+        </CTabs>
+      </CCard>
+    </CSpace>
   );
 }

@@ -172,3 +172,14 @@ it("keeps portalled step content independent of tab stops and step selection", (
     container.remove();
   }
 });
+
+it("defaults horizontal contentPlacement to right on web and keeps vertical/arrow right-placed even when bottom is requested", () => {
+  const view = render(<Steps><Step title="A" /><Step title="B" /></Steps>);
+  expect(view.getByRole("list").classList.contains("c-steps-label-horizontal")).toBe(true);
+  view.rerender(<Steps contentPlacement="bottom"><Step title="A" /><Step title="B" /></Steps>);
+  expect(view.getByRole("list").classList.contains("c-steps-label-vertical")).toBe(true);
+  view.rerender(<Steps orientation="vertical" contentPlacement="bottom"><Step title="A" /><Step title="B" /></Steps>);
+  expect(view.getByRole("list").classList.contains("c-steps-label-horizontal")).toBe(true);
+  view.rerender(<Steps type="arrow" contentPlacement="bottom"><Step title="A" /><Step title="B" /></Steps>);
+  expect(view.getByRole("list").classList.contains("c-steps-label-horizontal")).toBe(true);
+});

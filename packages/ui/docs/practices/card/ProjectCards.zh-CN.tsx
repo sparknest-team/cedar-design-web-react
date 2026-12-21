@@ -1,186 +1,144 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Message } from "@cedar-design/ui-react";
 
-type Fields = { name: string; owner: string; plan: string; budget: string };
-type Project = Fields & { id: string; status: "active" | "done"; archived: boolean; completed?: string[]; activity?: { action: string; at?: number }[] };
-type Filters = { keyword: string; status: "" | Project["status"]; archived: boolean; favorites: boolean };
+interface ClusterCard {
+  id: string;
+  name: string;
+  zone: string;
+  powerKw: number;
+  load: number;
+  active: boolean;
+}
 
-const projectsKey = "cedar-react-projects-zh-CN";
-const favoritesKey = "cedar-react-project-favorites-zh-CN";
-const defaults: Filters = { keyword: "", status: "", archived: false, favorites: false };
-const blank: Fields = { name: "", owner: "", plan: "", budget: "" };
-const fields = { name: "项目名称", owner: "负责人", plan: "执行计划", budget: "预算金额" };
-const statuses = { active: "进行中", done: "已交付" };
-const taskIds = ["requirements", "delivery", "acceptance"];
-const samples: Project[] = [
-  { id: "sample-1", name: "站点运维", owner: "林慧", plan: "巡检设备", budget: "1200", status: "active", archived: false },
-  { id: "sample-2", name: "出库流程", owner: "苏雅", plan: "更新交接清单", budget: "850", status: "done", archived: false },
-  { id: "sample-3", name: "运输台账", owner: "周楠", plan: "核对运输单据", budget: "750", status: "active", archived: false },
+const initialClusters: ClusterCard[] = [
+  { id: "CL-01", name: "虹桥 T2 液冷超充集群", zone: "华东 · 上海", powerKw: 720, load: 84, active: true },
+  { id: "CL-02", name: "滨江园区光储充微网", zone: "华东 · 杭州", powerKw: 480, load: 62, active: true },
+  { id: "CL-03", name: "南山科技园换电阵列", zone: "华南 · 深圳", powerKw: 600, load: 0, active: false },
 ];
-const actions = { display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" } as const;
-
-function isProject(value: unknown): value is Project {
-  if (!value || typeof value !== "object") return false;
-  const project = value as Partial<Project>;
-  return typeof project.id === "string" && typeof project.archived === "boolean" &&
-    Object.keys(fields).every(field => typeof project[field as keyof Fields] === "string") &&
-    (project.status === "active" || project.status === "done");
-}
-
-function readProjects() {
-  const projects = new Map(samples.map(project => [project.id, project]));
-  try {
-    const stored: unknown = JSON.parse(sessionStorage.getItem(projectsKey) ?? "[]");
-    if (Array.isArray(stored)) for (const project of stored) {
-      if (isProject(project)) projects.set(project.id, project);
-    }
-  } catch {
-    // Use the sample projects when storage is unavailable.
-  }
-  return [...projects.values()];
-}
-
-function readFavorites(): string[] {
-  try {
-    const stored: unknown = JSON.parse(sessionStorage.getItem(favoritesKey) ?? "[]");
-    if (Array.isArray(stored)) return [...new Set(stored.filter((id): id is string => typeof id === "string"))];
-  } catch {
-    // First-time visitors begin without saved favorites.
-  }
-  return [];
-}
-
-function progress(project: Project) {
-  if (project.status === "done") return 100;
-  const completed = project.completed;
-  if (!Array.isArray(completed)) return 0;
-  return Math.round(taskIds.filter(id => completed.includes(id)).length * 100 / taskIds.length);
-}
 
 export default function ProjectCards({ detailHref }: { detailHref?: (id: string) => string } = {}) {
-  const [projects, setProjects] = useState(readProjects);
-  const [favorites, setFavorites] = useState(readFavorites);
-  const [filters, setFilters] = useState(defaults);
-  const [applied, setApplied] = useState(defaults);
-  const [editing, setEditing] = useState<{ id?: string; fields: Fields }>();
-  const [expanded, setExpanded] = useState<string>();
-  const [error, setError] = useState("");
-  const keyword = applied.keyword.trim().toLowerCase();
-  const visible = projects.filter(project => project.archived === applied.archived &&
-    (!applied.status || project.status === applied.status) &&
-    (!applied.favorites || favorites.includes(project.id)) &&
-    (!keyword || [project.id, project.name, project.owner].join(" ").toLowerCase().includes(keyword)));
+  const [clusters, setClusters] = useState(initialClusters);
+  const [keyword, setKeyword] = useState("");
+  const [statusFilter, setStatusFilter] = useState<"all" | "active" | "paused">("all");
+  const [inspecting, setInspecting] = useState<ClusterCard | null>(null);
 
-  function toggleFavorite(id: string) {
-    const saved = readFavorites();
-    const next = saved.includes(id) ? saved.filter(value => value !== id) : [...saved, id];
-    try {
-      sessionStorage.setItem(favoritesKey, JSON.stringify(next));
-      setFavorites(next);
-      setError("");
-    } catch {
-      setError("收藏无法保存，请检查浏览器存储。");
-    }
-  }
+  const visible = useMemo(
+    () =>
+      clusters.filter((item) => {
+        if (keyword.trim() && !item.name.toLowerCase().includes(keyword.trim().toLowerCase())) return false;
+        if (statusFilter === "active" && !item.active) return false;
+        if (statusFilter === "paused" && item.active) return false;
+        return true;
+      }),
+    [clusters, keyword, statusFilter],
+  );
 
-  function persist(next: Project[]) {
-    try {
-      sessionStorage.setItem(projectsKey, JSON.stringify(next));
-      setProjects(next);
-      setError("");
-      return true;
-    } catch {
-      setError("项目无法保存，请检查浏览器存储。");
-      return false;
-    }
-  }
-
-  function saveDetails() {
-    if (!editing) return;
-    const { name, owner, plan, budget } = editing.fields;
-    const updated = { name: name.trim(), owner: owner.trim(), plan: plan.trim(), budget: budget.trim() };
-    if (!updated.name || !updated.owner || !updated.plan ||
-      !/^\d+(?:\.\d{1,2})?$/.test(updated.budget) || !Number.isFinite(Number(updated.budget)) || Number(updated.budget) <= 0) {
-      setError("请填写必填项并输入大于零的预算。");
-      return;
-    }
-    const saved = readProjects();
-    if (editing.id) {
-      if (persist(saved.map(project => project.id === editing.id ? { ...project, ...updated, activity: [{ action: "edit", at: Date.now() }, ...(Array.isArray(project.activity) ? project.activity : [])] } : project))) setEditing(undefined);
-    } else {
-      const created: Project = { ...updated, id: crypto.randomUUID(), status: "active", archived: false, activity: [{ action: "created", at: Date.now() }] };
-      if (persist([...saved, created])) {
-        setEditing(undefined);
-        setFilters(defaults);
-        setApplied(defaults);
-      }
-    }
+  function toggleCluster(id: string, next: boolean) {
+    setClusters((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, active: next, load: next ? 58 : 0 } : item)),
+    );
+    Message.success(`${id} 已${next ? "恢复并网投运" : "切入待机维护"}`);
   }
 
   return (
-    <section aria-label="项目卡片工作区" style={{ display: "grid", gap: 16 }}>
-      <CButton status="primary" style={{ justifySelf: "start" }} onClick={() => { setEditing({ fields: blank }); setError(""); }}>快速创建</CButton>
-      <form style={actions} onSubmit={event => { event.preventDefault(); setApplied(filters); }}>
-        <CInput aria-label="关键词" value={filters.keyword} editMode="direct"
-          onValueChange={keyword => setFilters(current => ({ ...current, keyword: keyword ?? "" }))} />
-        <label>项目状态{" "}
-          <select value={filters.status} onChange={event => {
-            const status = event.target.value as Filters["status"];
-            setFilters(current => ({ ...current, status }));
-          }}>
-            <option value="">全部状态</option>
-            <option value="active">{statuses.active}</option>
-            <option value="done">{statuses.done}</option>
-          </select>
-        </label>
-        <CCheckbox editMode="direct" checked={filters.favorites}
-          onValueChange={checked => setFilters(current => ({ ...current, favorites: checked === true }))}>只看收藏</CCheckbox>
-        <CCheckbox editMode="direct" checked={filters.archived}
-          onValueChange={checked => setFilters(current => ({ ...current, archived: checked === true }))}>显示已归档项目</CCheckbox>
-        <CButton status="primary" htmlType="submit">查询项目</CButton>
-        <CButton onClick={() => { setFilters(defaults); setApplied(defaults); }}>清除筛选</CButton>
-      </form>
-      {error && <p role="alert">{error}</p>}
-      {editing && (
-        <form aria-label={editing.id ? "编辑资料" : "快速创建"} onSubmit={event => { event.preventDefault(); saveDetails(); }}
-          style={{ display: "grid", gap: 8 }}>
-          <h2>{editing.id ? "编辑资料" : "快速创建"}</h2>
-          {(Object.keys(fields) as (keyof Fields)[]).map(field => (
-            <label key={field}>{fields[field]}
-              <CInput editMode="direct" value={editing.fields[field]} onValueChange={value =>
-                setEditing(current => current && { ...current, fields: { ...current.fields, [field]: value ?? "" } })} />
-            </label>
+    <CSpace direction="column" block size="md">
+      <CPageHeader
+        title="超充与微网资源卡片"
+        subtitle="以卡片视图直观监控集群实时功率、负载水位与并网开关"
+        extra={
+          <CSpace wrap>
+            <CSearch
+              aria-label="搜索资源卡片"
+              value={keyword}
+              placeholder="搜索集群名称"
+              clearable
+              onValueChange={(val) => setKeyword(val ?? "")}
+            />
+            <CRadioGroup
+              aria-label="集群状态过滤"
+              variant="enclosed"
+              value={statusFilter}
+              options={[
+                { label: "全部", value: "all" },
+                { label: "并网中", value: "active" },
+                { label: "待机", value: "paused" },
+              ]}
+              onValueChange={(val) => setStatusFilter(val as typeof statusFilter)}
+            />
+          </CSpace>
+        }
+      />
+
+      {visible.length === 0 ? (
+        <CEmpty description="未找到匹配的集群卡片">
+          <CButton size="sm" variant="outline" onClick={() => { setKeyword(""); setStatusFilter("all"); }}>
+            重置过滤
+          </CButton>
+        </CEmpty>
+      ) : (
+        <CGrid cols={{ xs: 1, md: 2, xl: 3 }} colGap={16} rowGap={16}>
+          {visible.map((item) => (
+            <CGridItem key={item.id}>
+              <CCard
+                hoverable
+                title={item.name}
+                subtitle={`${item.id} · ${item.zone}`}
+                titleAction={
+                  <CTag color={item.active ? "green" : "gray"}>
+                    {item.active ? "并网投运" : "待机维护"}
+                  </CTag>
+                }
+                footer={
+                  <CSpace align="center">
+                    {detailHref && (
+                      <a className="ds-md-link" data-docs-link href={detailHref(item.id)}>
+                        档案页
+                      </a>
+                    )}
+                    <CButton size="sm" variant="outline" onClick={() => setInspecting(item)}>
+                      遥测快照
+                    </CButton>
+                  </CSpace>
+                }
+              >
+                <CSpace direction="column" block size="sm">
+                  <CSpace align="center" style={{ justifyContent: "space-between", width: "100%" }}>
+                    <span>额定总功率：{item.powerKw} kW</span>
+                    <CSwitch
+                      aria-label={`切换 ${item.name}`}
+                      value={item.active}
+                      onValueChange={(checked) => toggleCluster(item.id, Boolean(checked))}
+                    />
+                  </CSpace>
+                  <CProgress percent={item.load} status={item.load > 80 ? "warning" : "primary"} />
+                </CSpace>
+              </CCard>
+            </CGridItem>
           ))}
-          <div style={actions}>
-            <CButton status="primary" htmlType="submit">保存修改</CButton>
-            <CButton onClick={() => { setEditing(undefined); setError(""); }}>取消修改</CButton>
-          </div>
-        </form>
+        </CGrid>
       )}
-      <p role="status">项目数： {visible.length} · 收藏数： {favorites.length}</p>
-      {visible.length === 0 ? <p>没有符合条件的项目。</p> : (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 16 }}>
-          {visible.map(project => {
-            const saved = favorites.includes(project.id);
-            const id = detailHref?.(project.id);
-            return <CCard key={project.id} title={project.name} headingLevel={2} subtitle={project.owner}
-              titleAction={<CTag status={project.status === "done" ? "success" : "primary"}>{statuses[project.status]}</CTag>}
-              footer={<div style={actions}>
-                {id ? <a data-docs-link href={id}>打开项目</a> : <CButton aria-expanded={expanded === project.id}
-                  onClick={() => setExpanded(expanded === project.id ? undefined : project.id)}>打开项目</CButton>}
-                <CButton aria-label={"收藏：" + project.name} aria-pressed={saved} onClick={() => toggleFavorite(project.id)}>
-                  {saved ? "取消收藏" : "加入收藏"}
-                </CButton>
-                {project.archived ? <CButton onClick={() => {
-                  persist(readProjects().map(item => item.id === project.id ? { ...item, archived: false, activity: [{ action: "restore", at: Date.now() }, ...(Array.isArray(item.activity) ? item.activity : [])] } : item));
-                }}>恢复项目</CButton> : <CButton onClick={() => { setEditing({ id: project.id, fields: project }); setError(""); }}>编辑资料</CButton>}
-              </div>}>
-              <p>{fields.budget} {project.budget}</p>
-              <CProgress percent={progress(project)} aria-label={"交付进度：" + project.name} />
-              {expanded === project.id && <p>{project.plan}</p>}
-            </CCard>;
-          })}
-        </div>
-      )}
-    </section>
+
+      <CDrawer
+        open={!!inspecting}
+        title={inspecting ? `遥测快照 · ${inspecting.name}` : "遥测快照"}
+        width={400}
+        footer={false}
+        onOpenChange={(open) => !open && setInspecting(null)}
+      >
+        {inspecting && (
+          <CDescriptions
+            column={1}
+            bordered
+            data={[
+              { label: "集群编号", value: inspecting.id },
+              { label: "所属区域", value: inspecting.zone },
+              { label: "额定功率", value: `${inspecting.powerKw} kW` },
+              { label: "当前负载率", value: `${inspecting.load}%` },
+              { label: "网关状态", value: inspecting.active ? "MQTT 在线 (延迟 18ms)" : "维护静默" },
+            ]}
+          />
+        )}
+      </CDrawer>
+    </CSpace>
   );
 }

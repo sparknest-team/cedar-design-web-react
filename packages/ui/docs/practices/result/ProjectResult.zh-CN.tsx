@@ -1,106 +1,115 @@
 import { useState } from "react";
+import { Message, type ResultStatus } from "@cedar-design/ui-react";
 
-const projectsKey = "cedar-react-projects-zh-CN";
-const options = {
-  success: "操作成功",
-  "500": "服务异常",
-  "403": "无权访问",
-  "404": "项目不存在",
-  empty: "无项目",
-} as const;
-type Status = keyof typeof options;
-const optionOrder: Status[] = ["success", "500", "403", "404", "empty"];
-type Project = { id: string; name: string };
-const samples: Project[] = [
-  { id: "sample-1", name: "站点运维" },
-  { id: "sample-2", name: "出库流程" },
-  { id: "sample-3", name: "运输台账" },
-];
-type Links = { dashboardHref?: string; listHref?: string; formHref?: string; detailHref?: (id: string) => string };
-const actions = { display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" } as const;
+type Mode = "success" | "warning" | "403" | "500";
 
-function isStatus(value: string | null): value is Status {
-  return value !== null && Object.hasOwn(options, value);
-}
+const configs: Record<Mode, { status: ResultStatus; title: string; subtitle: string; code: string; cta: string }> = {
+  success: {
+    status: "success",
+    title: "电价策略批次下发成功",
+    subtitle: "华东大区 42 座在网超充站已完成峰谷费率表同步并生成审计回执。",
+    code: "RECEIPT-2026-8841",
+    cta: "核对策略生效流水",
+  },
+  warning: {
+    status: "warning",
+    title: "策略部分生效（2 座场站离线待补发）",
+    subtitle: "40 座场站已实时生效，2 座场站因隧道弱网已转入后台断点续传队列。",
+    code: "QUEUE-RETRY-02",
+    cta: "立即触发补发",
+  },
+  "403": {
+    status: "403",
+    title: "暂无跨大区高压配电参数修改权限",
+    subtitle: "当前账号仅具备「华东只读巡检员」角色，修改需申请「区域调度主管」授权。",
+    code: "AUTH-ROLE-EAST-OPS",
+    cta: "一键发起权限申请",
+  },
+  "500": {
+    status: "500",
+    title: "边缘遥测聚合服务响应超时",
+    subtitle: "时序数据库节点正在主从切换，请稍后重试或复制诊断单号联系值班 SRE。",
+    code: "TRACE-9920-503",
+    cta: "重新拉取遥测连接",
+  },
+};
 
-function isProject(value: unknown): value is Project {
-  return typeof value === "object" && value !== null &&
-    "id" in value && typeof value.id === "string" && "name" in value && typeof value.name === "string";
-}
+export default function ProjectResult({
+  detailHref,
+  listHref,
+}: {
+  detailHref?: (id: string) => string;
+  listHref?: string;
+  formHref?: string;
+  dashboardHref?: string;
+} = {}) {
+  const [mode, setMode] = useState<Mode>("success");
+  const current = configs[mode];
 
-function readProjects(): Project[] {
-  try {
-    const saved: unknown = JSON.parse(sessionStorage.getItem(projectsKey) ?? "[]");
-    return Array.isArray(saved) ? saved.filter(isProject) : [];
-  } catch {
-    return [];
+  function handlePrimaryAction() {
+    if (mode === "500" || mode === "warning") {
+      setMode("success");
+      Message.success("重试成功，全部节点已恢复正常同步");
+    } else {
+      Message.success(`已执行：${current.cta}`);
+    }
   }
-}
-
-const messages = {
-  "500": ["保存失败", "此处模拟临时服务异常。重试后继续操作。"],
-  "403": ["访问受限", "此处模拟访问受限，请返回团队工作台。"],
-  "404": ["项目不存在", "请从项目列表选择项目并打开当前详情。"],
-  empty: ["暂无项目", "新建申请以创建项目和交付清单。"],
-} as const;
-
-export default function ProjectResult({ dashboardHref, listHref, formHref, detailHref }: Links = {}) {
-  const [projects] = useState(readProjects);
-  const [query] = useState(() => new URLSearchParams(typeof window === "undefined" ? "" : window.location.search));
-  const projectId = query.get("project");
-  const project = projectId
-    ? projects.find(item => item.id === projectId) ?? samples.find(item => item.id === projectId)
-    : projects.filter(item => !samples.some(sample => sample.id === item.id)).at(-1);
-  const [state, setState] = useState<Status>(() => {
-    const requested = query.get("state");
-    if (isStatus(requested) && requested !== "success") return requested;
-    return projectId && !project ? "404" : "success";
-  });
-  const [retries, setRetries] = useState(0);
-  const [expanded, setExpanded] = useState(false);
-  const [title, description] = state === "success"
-    ? [options.success, project ? project.name : "返回项目列表或发起新申请。"]
-    : messages[state];
 
   return (
-    <section aria-label="项目结果" style={{ display: "grid", gap: 16 }}>
+    <CSpace direction="column" block size="md">
+      <CPageHeader
+        title="业务结果与异常恢复"
+        subtitle="覆盖成功回执、部分降级、403 权限申请与 500 故障自愈"
+        extra={
+          <CRadioGroup
+            aria-label="结果态切换"
+            variant="enclosed"
+            value={mode}
+            options={[
+              { label: "提交成功", value: "success" },
+              { label: "部分降级", value: "warning" },
+              { label: "403 无权限", value: "403" },
+              { label: "500 服务异常", value: "500" },
+            ]}
+            onValueChange={(val) => setMode(val as Mode)}
+          />
+        }
+      />
+
       <CCard>
-        <label>
-          选择预览结果{" "}
-          <select value={state} onChange={event => {
-            const next = event.target.value;
-            if (isStatus(next)) setState(next);
-            setExpanded(false);
-            setRetries(0);
-          }}>
-            {optionOrder.map(value => <option key={value} value={value}>{options[value]}</option>)}
-          </select>
-        </label>
+        <CResult
+          status={current.status}
+          title={current.title}
+          subtitle={current.subtitle}
+          extra={
+            <CSpace>
+              <CButton status="primary" variant="default" onClick={handlePrimaryAction}>
+                {current.cta}
+              </CButton>
+              {listHref && (
+                <a className="ds-md-link" data-docs-link href={listHref}>
+                  返回场站列表
+                </a>
+              )}
+              {detailHref && (
+                <a className="ds-md-link" data-docs-link href={detailHref("ST-101")}>
+                  查看关联单据
+                </a>
+              )}
+            </CSpace>
+          }
+        >
+          <CDescriptions
+            bordered
+            column={{ xs: 1, md: 3 }}
+            data={[
+              { label: "追踪/回执编号", value: current.code },
+              { label: "触发时间", value: "2026-12-21 17:45:12" },
+              { label: "责任值班组", value: "华东能源调度中心 · 一线值班组" },
+            ]}
+          />
+        </CResult>
       </CCard>
-      <CCard>
-        <CResult status={state} title={title} subtitle={description} extra={
-          <div style={actions}>
-            {state === "500" && <CButton status="primary" onClick={() => {
-              setRetries(count => count + 1);
-              setState(projectId && !project ? "404" : "success");
-            }}>重试</CButton>}
-            {state === "success" && project && (detailHref
-              ? <a data-docs-link href={detailHref(project.id)}>打开项目</a>
-              : <CButton aria-expanded={expanded} onClick={() => setExpanded(current => !current)}>打开项目</CButton>)}
-            {state === "403" && dashboardHref && <a data-docs-link href={dashboardHref}>返回团队工作台</a>}
-            {state !== "500" && listHref && <a data-docs-link href={listHref}>返回项目列表</a>}
-            {(state === "empty" || state === "success") && formHref &&
-              <a data-docs-link href={formHref}>新建项目申请</a>}
-          </div>
-        } />
-        {state === "success" && expanded && project && (
-          <dl>
-            <dt>项目编号</dt><dd>{project.id}</dd>
-            <dt>项目名称</dt><dd>{project.name}</dd>
-          </dl>
-        )}
-      </CCard>
-      <p role="status">{retries > 0 && (state === "404" ? "重试已完成，但没有找到该项目。" : `第 ${retries} 次重试成功。`)}</p>
-    </section>
+    </CSpace>
   );
 }

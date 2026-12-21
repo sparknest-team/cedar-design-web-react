@@ -287,10 +287,11 @@ const StepsRoot = forwardRef<StepsInstance, StepsProps>(function Steps(
   const current = normalizeIndex(modelValue ?? local);
   const vertical =
     orientation === "vertical" && type !== "arrow" && type !== "navigation";
-  const bottom =
-    type === "dot"
-      ? !vertical
-      : type !== "navigation" && contentPlacement === "bottom";
+  const bottom = vertical
+    ? false
+    : type === "dot"
+      ? true
+      : type !== "navigation" && type !== "arrow" && contentPlacement === "bottom";
   const nodes = flatten(children),
     items = nodes.map((n) => n.child).filter(isItem);
   const enabled = items.flatMap((node, i) =>

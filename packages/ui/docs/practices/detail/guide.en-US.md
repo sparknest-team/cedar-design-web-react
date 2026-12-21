@@ -1,7 +1,17 @@
-# Project details
+# Business Detail
 
-Open a project, make an edit and cancel to see its saved values. Save an edit, complete a delivery task and add a follow-up note. The progress and activity history update as the work changes.
+Canonical detail view for asset transfer orders, station archives, and engineering tickets with lifecycle progress, structured metadata, and audit trails.
 
-The form, search list and detail page use the same project records in this tab. Copy the TSX into a React project with the library installed. The example includes its imports, styles, sample data and session storage logic.
+## Recommended Component Combination
 
-Pending projects show the saved due date when one is available. Update the dates in project details.
+| Responsibility | Components | Notes |
+| --- | --- | --- |
+| Header & primary actions | `CPageHeader` + `CTag` | Displays status badge next to title and primary workflow buttons on the right |
+| Lifecycle progress | `CCard` + `CSteps` | Highlights current workflow stage using 1-based `modelValue` |
+| Structured metadata | `CSection` + `CDescriptions` | Aligns key-value fields in a clean 3-column grid |
+| Checklist & audit log | `CTabs` + `CCheckbox` + `CTimeline` | Separates safety checks and chronological audit records cleanly |
+
+## Layout & Interaction Best Practices
+
+1. **Clear visual hierarchy**: Keep status, lifecycle steps, and core metadata above the fold; group secondary records into `CTabs`.
+2. **Traceable state mutations**: Append an audit entry whenever operators advance stages or complete safety checks.

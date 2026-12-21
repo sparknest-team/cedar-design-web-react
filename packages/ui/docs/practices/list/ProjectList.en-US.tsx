@@ -1,191 +1,225 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Input, Message, Select, type TableColumnData } from "@cedar-design/ui-react";
 
-type Project = { id: string; name: string; owner: string; plan: string; budget: string; status: "active" | "done"; archived: boolean; activity?: { action: string; at?: number }[] };
-type Filters = { keyword: string; status: "" | Project["status"]; archived: boolean };
+interface StationRow {
+  key: string;
+  name: string;
+  region: "East" | "South" | "North";
+  owner: string;
+  load: number;
+  status: "online" | "maintenance";
+}
 
-const storageKey = "cedar-react-projects-en-US";
-const defaults: Filters = { keyword: "", status: "", archived: false };
-const samples: Project[] = [
-  { id: "sample-1", name: "Site maintenance", owner: "Hui Lin", plan: "Inspect equipment", budget: "1200", status: "active", archived: false },
-  { id: "sample-2", name: "Dispatch workflow", owner: "Ya Su", plan: "Update the handover checklist", budget: "850", status: "done", archived: false },
-  { id: "sample-3", name: "Transport register", owner: "Nan Zhou", plan: "Review transport records", budget: "750", status: "active", archived: false },
+const initialRows: StationRow[] = [
+  { key: "ST-101", name: "Hongqiao Supercharge Hub", region: "East", owner: "Liam", load: 82, status: "online" },
+  { key: "ST-102", name: "Nanshan Tech Swap Depot", region: "South", owner: "Maya", load: 68, status: "online" },
+  { key: "ST-103", name: "Yizhuang Heavy-Truck Port", region: "North", owner: "Noah", load: 35, status: "maintenance" },
 ];
-const pageSize = 3;
-const fields = { name: "Project name", owner: "Owner", plan: "Delivery plan", budget: "Budget" };
-const statuses = { active: "In progress", done: "Delivered" };
-const actions = { display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" } as const;
-
-function isProject(value: unknown): value is Project {
-  if (!value || typeof value !== "object") return false;
-  const project = value as Partial<Project>;
-  return typeof project.id === "string" && typeof project.name === "string" &&
-    typeof project.owner === "string" && typeof project.plan === "string" &&
-    typeof project.budget === "string" && typeof project.archived === "boolean" &&
-    (project.status === "active" || project.status === "done");
-}
-
-function readProjects(): Project[] {
-  try {
-    const stored: unknown = JSON.parse(sessionStorage.getItem(storageKey) ?? "[]");
-    if (Array.isArray(stored)) {
-      const projects = new Map(samples.map(project => [project.id, project]));
-      for (const project of stored) if (isProject(project)) projects.set(project.id, project);
-      return [...projects.values()];
-    }
-  } catch {
-    // Storage may be unavailable when the example is rendered on the server.
-  }
-  return samples;
-}
-
-function csvCell(value: string) {
-  const text = /^[\s]*[=+@-]/.test(value) ? "'" + value : value;
-  return '"' + text.replaceAll('"', '""') + '"';
-}
 
 export default function ProjectList({ detailHref }: { detailHref?: (id: string) => string } = {}) {
-  const [projects, setProjects] = useState(readProjects);
-  const [filters, setFilters] = useState(defaults);
-  const [applied, setApplied] = useState(defaults);
-  const [selected, setSelected] = useState<string[]>([]);
-  const [page, setPage] = useState(0);
-  const [detail, setDetail] = useState<string>();
-  const [edited, setEdited] = useState<Project>();
-  const [error, setError] = useState("");
-  const keyword = applied.keyword.trim().toLowerCase();
-  const visible = projects.filter(project => project.archived === applied.archived &&
-    (!applied.status || project.status === applied.status) &&
-    (!keyword || (project.name + " " + project.owner).toLowerCase().includes(keyword)));
-  const lastPage = Math.max(0, Math.ceil(visible.length / pageSize) - 1);
-  const pageIndex = Math.min(page, lastPage);
-  const pageRows = visible.slice(pageIndex * pageSize, (pageIndex + 1) * pageSize);
-  const current = projects.find(project => project.id === detail);
+  const [rows, setRows] = useState(initialRows);
+  const [filters, setFilters] = useState<{ keyword?: string; region?: string; status?: string }>({});
+  const [editing, setEditing] = useState<StationRow | null>(null);
 
-  function apply(next: Filters) {
-    setApplied(next);
-    setSelected([]);
-    setPage(0);
-  }
+  const filteredRows = useMemo(
+    () =>
+      rows.filter((row) => {
+        const kw = (filters.keyword ?? "").trim().toLowerCase();
+        if (kw && !row.name.toLowerCase().includes(kw) && !row.key.toLowerCase().includes(kw)) return false;
+        if (filters.region && row.region !== filters.region) return false;
+        if (filters.status && row.status !== filters.status) return false;
+        return true;
+      }),
+    [rows, filters],
+  );
 
-  function persist(next: Project[]) {
-    try {
-      sessionStorage.setItem(storageKey, JSON.stringify(next));
-      setProjects(next);
-      setSelected([]);
-      setError("");
-      return true;
-    } catch {
-      setError("The project could not be saved. Check browser storage.");
-      return false;
-    }
-  }
+  const columns: TableColumnData[] = [
+    { title: "Station ID", dataIndex: "key", width: 110 },
+    {
+      title: "Station Name",
+      dataIndex: "name",
+      render: ({ record }) =>
+        detailHref ? (
+          <a className="ds-md-link" data-docs-link href={detailHref(String(record.key ?? ""))}>
+            {record.name}
+          </a>
+        ) : (
+          record.name
+        ),
+    },
+    { title: "Region", dataIndex: "region", width: 100 },
+    { title: "Owner", dataIndex: "owner", width: 100 },
+    {
+      title: "Live Load",
+      dataIndex: "load",
+      width: 150,
+      render: ({ record }) => <CProgress percent={record.load} size="sm" />,
+    },
+    {
+      title: "Status",
+      dataIndex: "status",
+      width: 120,
+      render: ({ record }) => (
+        <CTag color={record.status === "online" ? "green" : "orange"}>
+          {record.status === "online" ? "Online" : "Maintenance"}
+        </CTag>
+      ),
+    },
+    {
+      title: "Actions",
+      width: 160,
+      render: ({ record }) => (
+        <CSpace size="xs">
+          <CButton size="sm" variant="text" onClick={() => setEditing({ ...(record as StationRow) })}>
+            Edit
+          </CButton>
+          <CPopconfirm
+            content="Archive this station record?"
+            onConfirm={() => {
+              setRows((prev) => prev.filter((item) => item.key !== record.key));
+              Message.success(`Archived ${record.name}`);
+            }}
+          >
+            <CButton size="sm" variant="text" status="danger">
+              Archive
+            </CButton>
+          </CPopconfirm>
+        </CSpace>
+      ),
+    },
+  ];
 
-  function setArchived() {
-    if (persist(projects.map(project => selected.includes(project.id) ?
-      { ...project, archived: !applied.archived, activity: [{ action: applied.archived ? "restore" : "archive", at: Date.now() }, ...(Array.isArray(project.activity) ? project.activity : [])] } : project))) {
-      setDetail(undefined);
-      setSelected([]);
-      setPage(0);
-    }
-  }
-
-  function saveEdit(project: Project) {
-    const updated = { ...project, name: project.name.trim(), owner: project.owner.trim(), plan: project.plan.trim() };
-    if (!updated.name || !updated.owner || !updated.plan ||
-      !/^\d+(?:\.\d{1,2})?$/.test(updated.budget) || !Number.isFinite(Number(updated.budget)) || Number(updated.budget) <= 0) {
-      setError("Complete the required fields and enter a positive budget.");
-      return;
-    }
-    if (persist(projects.map(item => item.id === updated.id ? { ...updated, activity: [{ action: "edit", at: Date.now() }, ...(Array.isArray(item.activity) ? item.activity : [])] } : item))) setEdited(undefined);
-  }
-
-  function download() {
-    const rows = [Object.values(fields).concat("Status"), ...visible.map(project =>
-      [project.name, project.owner, project.plan, project.budget, statuses[project.status]])];
-    const csv = rows.map(row => row.map(csvCell).join(",")).join("\r\n");
-    const href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = href;
-    link.download = "projects.csv";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(href), 0);
-  }
-
-  function selection(project: Project) {
-    return <input type="checkbox" aria-label={"Select project: " + project.name} checked={selected.includes(project.id)}
-      onChange={event => {
-        const checked = event.target.checked;
-        setSelected(previous => checked ? [...previous, project.id] : previous.filter(id => id !== project.id));
-      }} />;
-  }
-
-  function projectActions(project: Project) {
-    return <div style={actions}>
-      <CButton onClick={() => { setDetail(project.id); setEdited(undefined); }}>{"View"}</CButton>
-      {!project.archived && <CButton onClick={() => { setDetail(project.id); setEdited(project); }}>{"Edit"}</CButton>}
-      {!project.archived && project.status === "active" && <CButton onClick={() => {
-        persist(projects.map(item => item.id === project.id ? { ...item, status: "done", activity: [{ action: "delivered", at: Date.now() }, ...(Array.isArray(item.activity) ? item.activity : [])] } : item));
-      }}>{"Mark delivered"}</CButton>}
-    </div>;
+  function saveEdit() {
+    if (!editing || !editing.name.trim()) return;
+    setRows((prev) => {
+      const exists = prev.some((item) => item.key === editing.key);
+      return exists ? prev.map((item) => (item.key === editing.key ? editing : item)) : [editing, ...prev];
+    });
+    setEditing(null);
+    Message.success("Station ledger updated");
   }
 
   return (
-    <section aria-label={"Project search list"} style={{ display: "grid", gap: 16 }}>
-      <form style={actions} onSubmit={event => { event.preventDefault(); apply(filters); }}>
-        <CInput aria-label={"Keyword"} value={filters.keyword} editMode="direct"
-          onValueChange={value => setFilters(current => ({ ...current, keyword: value ?? "" }))} />
-        <label>{"Status"} <select value={filters.status} onChange={event => setFilters(current =>
-          ({ ...current, status: event.target.value as Filters["status"] }))}>
-          <option value="">{"All statuses"}</option><option value="active">{statuses.active}</option><option value="done">{statuses.done}</option>
-        </select></label>
-        <label><input type="checkbox" checked={filters.archived}
-          onChange={event => { const archived = event.target.checked; setFilters(current => ({ ...current, archived })); }} /> {"Show archived projects"}</label>
-        <CButton htmlType="submit" status="primary">{"Search"}</CButton>
-        <CButton onClick={() => { setFilters(defaults); apply(defaults); }}>{"Clear filters"}</CButton>
-      </form>
-      <div style={actions}>
-        <CButton disabled={selected.length === 0} onClick={setArchived}>{applied.archived ? "Restore selected" : "Archive selected"}</CButton>
-        <CButton disabled={visible.length === 0} onClick={download}>{"Export filtered results"}</CButton>
-      </div>
-      {error && <p role="alert">{error}</p>}
-      {visible.length === 0 ? <p role="status">{"There are no matching projects."}</p> : <CTable rowKey="id" pagination={false} data={pageRows} columns={[
-        { title: "Select", dataIndex: "id", width: 74, render: ({ record }) => selection(record as Project) },
-        { title: fields.name, dataIndex: "name" },
-        { title: fields.owner, dataIndex: "owner" },
-        { title: "Status", dataIndex: "status", render: ({ record }) => statuses[(record as Project).status] },
-        { title: "Actions", dataIndex: "actions", render: ({ record }) => projectActions(record as Project) },
-      ]} />}
-      <div style={actions}>
-        <CButton disabled={pageIndex === 0} onClick={() => setPage(pageIndex - 1)}>{"Previous page"}</CButton>
-        <output aria-label={"Current page"}>{pageIndex + 1} / {lastPage + 1}</output>
-        <CButton disabled={pageIndex === lastPage} onClick={() => setPage(pageIndex + 1)}>{"Next page"}</CButton>
-      </div>
-      {current && (
-        <section aria-label={"Project details"}>
-          <h2>{"Project details"}</h2>
-          {edited?.id === current.id ? (
-            <form onSubmit={event => { event.preventDefault(); saveEdit(edited); }}>
-              {(Object.keys(fields) as (keyof typeof fields)[]).map(field => (
-                <label key={field}>{fields[field]}
-                  <CInput aria-label={fields[field]} value={edited[field]} editMode="direct"
-                    onValueChange={value => setEdited(project => project && ({ ...project, [field]: value ?? "" }))} />
-                </label>
-              ))}
-              <div style={actions}>
-                <CButton htmlType="submit" status="primary">{"Save changes"}</CButton>
-                <CButton onClick={() => { setEdited(undefined); setError(""); }}>{"Cancel changes"}</CButton>
-              </div>
-            </form>
-          ) : (
-            <dl>
-              {(Object.keys(fields) as (keyof typeof fields)[]).map(field =>
-                <div key={field}><dt>{fields[field]}</dt><dd>{current[field]}</dd></div>)}
-            </dl>
-          )}
-          {detailHref && !edited && <a data-docs-link href={detailHref(current.id)}>Open full project details</a>}
-          <CButton onClick={() => { setDetail(undefined); setEdited(undefined); setError(""); }}>{"Close details"}</CButton>
-        </section>
-      )}
-    </section>
+    <CSpace direction="column" block size="md">
+      <CPageHeader
+        title="Station Asset Query List"
+        subtitle="Structured filtering, in-context drawer editing, and guarded archival"
+        extra={
+          <CButton
+            status="primary"
+            variant="default"
+            onClick={() =>
+              setEditing({
+                key: `ST-${104 + rows.length}`,
+                name: "",
+                region: "East",
+                owner: "Liam",
+                load: 50,
+                status: "online",
+              })
+            }
+          >
+            New Station
+          </CButton>
+        }
+      />
+
+      <CCard>
+        <CFilterForm
+          collapsible={false}
+          changeDebounce={0}
+          value={filters}
+          onValueChange={(next) => setFilters(next as typeof filters)}
+          fields={[
+            { field: "keyword", label: "Keyword", component: Input, props: { placeholder: "Search station name or ID", clearable: true } },
+            {
+              field: "region",
+              label: "Region",
+              component: Select,
+              props: {
+                placeholder: "All Regions",
+                clearable: true,
+                options: [
+                  { label: "East", value: "East" },
+                  { label: "South", value: "South" },
+                  { label: "North", value: "North" },
+                ],
+              },
+            },
+            {
+              field: "status",
+              label: "Status",
+              component: Select,
+              props: {
+                placeholder: "All Statuses",
+                clearable: true,
+                options: [
+                  { label: "Online", value: "online" },
+                  { label: "Maintenance", value: "maintenance" },
+                ],
+              },
+            },
+          ]}
+          actions={
+            <CButton variant="outline" onClick={() => setFilters({})}>
+              Reset Filters
+            </CButton>
+          }
+        />
+      </CCard>
+
+      <CTable
+        data={filteredRows}
+        columns={columns}
+        pagination={false}
+        empty={
+          <CEmpty description="No stations match the active filters">
+            <CButton size="sm" variant="outline" onClick={() => setFilters({})}>
+              Clear Filters
+            </CButton>
+          </CEmpty>
+        }
+      />
+
+      <CDrawer
+        open={!!editing}
+        title={editing ? `Edit Station · ${editing.key}` : "Edit Station"}
+        width={420}
+        onOpenChange={(open) => !open && setEditing(null)}
+        onConfirm={saveEdit}
+      >
+        {editing && (
+          <CForm layout="vertical">
+            <CFormItem label="Station Name" required>
+              <CInput
+                aria-label="Station Name"
+                value={editing.name}
+                placeholder="Enter station name"
+                onValueChange={(val) => setEditing({ ...editing, name: val ?? "" })}
+              />
+            </CFormItem>
+            <CFormItem label="Owner">
+              <CInput
+                aria-label="Owner"
+                value={editing.owner}
+                onValueChange={(val) => setEditing({ ...editing, owner: val ?? "" })}
+              />
+            </CFormItem>
+            <CFormItem label="Operating Status">
+              <CRadioGroup
+                aria-label="Drawer operating status"
+                variant="enclosed"
+                value={editing.status}
+                options={[
+                  { label: "Online", value: "online" },
+                  { label: "Maintenance", value: "maintenance" },
+                ]}
+                onValueChange={(val) => setEditing({ ...editing, status: val as StationRow["status"] })}
+              />
+            </CFormItem>
+          </CForm>
+        )}
+      </CDrawer>
+    </CSpace>
   );
 }
