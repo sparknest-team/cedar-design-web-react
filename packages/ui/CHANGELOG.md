@@ -1,5 +1,11 @@
 # @cedar-design/ui-react
 
+## 0.4.1
+
+### Patch Changes
+
+- [#19](https://github.com/sparknest-team/cedar-design-web-react/pull/19) [`b1b14de`](https://github.com/sparknest-team/cedar-design-web-react/commit/b1b14de111b7283adc7be699c7f14d25a5acbb7f) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Pre-reserve root scrollbar padding before applying overflow hidden to prevent scroll position jumps.
+
 ## 0.4.0
 
 ### Minor Changes
