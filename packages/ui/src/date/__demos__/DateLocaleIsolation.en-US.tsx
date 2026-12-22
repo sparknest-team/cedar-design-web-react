@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { cedarEnUS, cedarZhCN } from "@cedar-design/ui-react/locale";
 
 type CalendarDay = string | number | Date | null | undefined;
 type CalendarSelection = CalendarDay | CalendarDay[];
@@ -8,34 +7,44 @@ export default function DateLocaleIsolation() {
   const [first, setFirst] = useState<CalendarSelection>("2021-01-03");
   const [second, setSecond] = useState<CalendarSelection>("2021-01-03");
   const [monday, setMonday] = useState(true);
-  const [alternateLocale, setAlternateLocale] = useState(false);
-  const [month, setMonth] = useState<CalendarSelection>("2025 January 15");
-  const secondStart = monday ? 1 : 2;
+  const [monthModel, setMonthModel] = useState<CalendarSelection>("2025 January 15");
 
   return (
-    <CSpace direction="column" size={12}>
-      <p>Each instance keeps its own first day of the week. Changing the display language preserves the saved English month model.</p>
-      <CDate type="week" aria-label="Week starting on Sunday" value={first} onValueChange={setFirst}
-        editMode="direct" datePickerProps={{ dayStartOfWeek: 0 }} />
-      <CDate type="week" aria-label="Week with an independent first day" value={second} onValueChange={setSecond}
-        editMode="direct" datePickerProps={{ dayStartOfWeek: secondStart }} />
+    <div>
+      <p>Each calendar sets its own first weekday. Change the page language to compare the display and saved values.</p>
+      <CDate
+        aria-label="First week calendar"
+        type="week"
+        value={first}
+        onValueChange={setFirst}
+        datePickerProps={{ dayStartOfWeek: 0 }}
+      />
+      <CDate
+        aria-label="Second week calendar"
+        type="week"
+        value={second}
+        onValueChange={setSecond}
+        datePickerProps={{ dayStartOfWeek: monday ? 1 : 2 }}
+      />
       <CCheckbox checked={monday} onValueChange={(next) => setMonday(next === true)}>
-        Start the second instance on Monday (unchecked uses Tuesday)
+        Start the second calendar on Monday (Tuesday when off)
       </CCheckbox>
-      <CSpace wrap align="flex-start" size={16}>
-        <CDatePicker type="week" value={first} onValueChange={setFirst}
-          pickerValue="2021-01-01" dayStartOfWeek={0} showNowButton={false} />
-        <CDatePicker type="week" value={second} onValueChange={setSecond}
-          pickerValue="2021-01-01" dayStartOfWeek={secondStart} showNowButton={false} />
-      </CSpace>
-      <CCheckbox checked={alternateLocale} onValueChange={(next) => setAlternateLocale(next === true)}>
-        Show month names in Chinese
-      </CCheckbox>
-      <CConfigProvider locale={alternateLocale ? cedarZhCN : cedarEnUS}>
-        <CDate aria-label="Local month name and date model" value={month} onValueChange={setMonth} editMode="direct"
-          inputEditable format="YYYY MMMM DD" valueFormat="YYYY MMMM DD" />
-      </CConfigProvider>
-      <p>Month-name model (stable English protocol): <output>{String(month ?? "")}</output></p>
-    </CSpace>
+      <CDatePicker type="week" value={first} onValueChange={setFirst} pickerValue="2021-01-01" dayStartOfWeek={0} />
+      <CDatePicker
+        type="week"
+        value={second}
+        onValueChange={setSecond}
+        pickerValue="2021-01-01"
+        dayStartOfWeek={monday ? 1 : 2}
+      />
+      <CDate
+        aria-label="English month name model"
+        value={monthModel}
+        onValueChange={setMonthModel}
+        valueFormat="YYYY MMMM DD"
+        format="YYYY MMMM DD"
+      />
+      <p>Saved English month name: {String(monthModel ?? "")}</p>
+    </div>
   );
 }

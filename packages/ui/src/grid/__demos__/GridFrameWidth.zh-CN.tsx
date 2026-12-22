@@ -8,11 +8,9 @@ export default function GridFrameWidth() {
   const [mount, setMount] = useState<HTMLElement | null>(null);
   return (
     <CSpace direction="column" block align="stretch" size={8}>
-      <div>
-        <CButton size="sm" aria-pressed={wide} onClick={() => setWide(value => !value)}>
-          {wide ? "收窄预览" : "展开预览"}
-        </CButton>
-      </div>
+      <CCheckbox checked={wide} onValueChange={value => setWide(value === true)}>
+        展开预览
+      </CCheckbox>
       <div style={{ overflowX: "auto" }}>
         <iframe title="配送网格" onLoad={event => setMount(event.currentTarget.contentDocument?.body ?? null)}
           srcDoc='<!doctype html><html lang="zh-CN"><meta name="viewport" content="width=device-width, initial-scale=1"><body style="margin:0"></body></html>'

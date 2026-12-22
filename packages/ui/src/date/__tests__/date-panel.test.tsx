@@ -101,7 +101,7 @@ it("puts standalone and hosted single date-time panels in the responsive calenda
   expect(calendars).toHaveLength(2);
   for (const calendar of calendars) {
     expect(calendar.querySelector(".c-panel-date-inner")).not.toBeNull();
-    expect(calendar.querySelector(".c-panel-date-timepicker")).not.toBeNull();
+    expect(calendar.querySelector(".c-picker-datetime-bar")).not.toBeNull();
   }
   expect(container.querySelector(".c-picker-range-container-panel-only")).not.toBeNull();
 });
@@ -115,23 +115,32 @@ function endpointButton(description: string) {
 it("uses part grouping in both calendar and clock views when the range panel has no grouping option", () => {
   vi.useFakeTimers({ toFake: ["Date"] });
   try {
-    vi.setSystemTime(new Date(2026, 11, 7, 14));
+    vi.setSystemTime(new Date(2026, 11, 7, 14, 25, 30));
     const select = vi.fn(), change = vi.fn();
-    const { container } = render(<DatePanel range showTime disableConfirm={false}
+    const { container } = render(<DatePanel range showTime showNowButton disableConfirm={false}
       defaultValue={["2026-12-04 16:00:00", "2026-12-05 18:00:00"]} onSelect={select} onChange={change} />);
     expect(container.querySelectorAll(".c-panel-date-inner")).toHaveLength(2);
-    fireEvent.click(screen.getByRole("button", { name: /^选择时间(?: |$)/ }));
+    const outerActions = container.querySelector<HTMLElement>(".c-date-panel-actions")!;
+    expect(within(outerActions).queryByRole("button", { name: "此刻" })).toBeNull();
+    const timeInputs = container.querySelectorAll<HTMLInputElement>(".c-picker-datetime-input--time");
+    expect(timeInputs).toHaveLength(2);
+    fireEvent.click(timeInputs[0]!);
+    fireEvent.click(timeInputs[1]!);
     expect(screen.getAllByRole("listbox")).toHaveLength(6);
-    fireEvent.click(screen.getByRole("button", { name: "选择日期 2026-12-04 – 2026-12-05" }));
+    fireEvent.keyDown(timeInputs[0]!, { key: "Escape" });
+    fireEvent.keyDown(timeInputs[1]!, { key: "Escape" });
     expect(container.querySelectorAll(".c-panel-date-inner")).toHaveLength(2);
+    expect(screen.queryByRole("button", { name: "此刻" })).toBeNull();
     expect(select).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole("button", { name: "此刻" }));
-    const expected = ["2026-12-05 18:00:00", "2026-12-07 14:00:00"];
+    fireEvent.click(timeInputs[1]!);
+    const popover = container.querySelector<HTMLElement>(".c-picker-datetime-popover")!;
+    fireEvent.click(within(popover).getByRole("button", { name: "此刻" }));
+    const expected = ["2026-12-04 16:00:00", "2026-12-05 14:25:30"];
     expect(select.mock.calls.map(([value]) => value)).toEqual([expected]);
     expect(screen.queryByRole("alert")).toBeNull();
     expect(change).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "确定" }));
+    fireEvent.click(within(outerActions).getByRole("button", { name: "确定" }));
     expect(change.mock.calls.map(([value]) => value)).toEqual([expected]);
   } finally { vi.useRealTimers(); }
 });
@@ -278,7 +287,7 @@ it("navigates the actual calendar across a month boundary, stages the civil day 
   const day = screen.getByRole("button", { name: "2024-03-01" });
   fireEvent.click(day);
   expect(onPickerValueChange).toHaveBeenCalledTimes(1);
-  expect(document.querySelector(".c-picker-header-title")?.textContent).toBe("2024-03");
+  expect(document.querySelector(".c-picker-header-title")?.textContent).toBe("2024年 3月");
   expect(onSelect.mock.calls[0]?.[0]).toBe(Date.parse("2024-03-01T08:00:00Z"));
   expect(onChange).not.toHaveBeenCalled();
   fireEvent.click(screen.getByText("save"));
@@ -348,45 +357,82 @@ it("moves the current-day marker at the panel zone's midnight without publishing
   }
 });
 
-it("stages the current date for the unlocked endpoint until explicit confirmation", () => {
+it("never renders outer range Now and controls the time-popover Now button via showNowButton", () => {
+  expect(dateRangePickerProps.showNowButton.default).toBe(true);
+  expect(dateRangeProps.showNowButton.default).toBe(true);
   vi.useFakeTimers();
-  vi.setSystemTime(new Date(2025, 0, 15, 10));
+  vi.setSystemTime(new Date(2025, 0, 15, 10, 20, 30));
   try {
     const change = vi.fn(), select = vi.fn();
-    render(<DateRangePicker value={["2025-01-01","2025-01-20"]} disabled={[true,false]}
-      disableConfirm onSelect={select} onChange={change}/>);
-    fireEvent.click(screen.getByRole("button",{name:/现在|此刻|当前|now/i}));
-    expect(select.mock.calls[0][0]).toEqual(["2025-01-01","2025-01-15"]);
+    const dateOnly = render(<DateRangePicker showNowButton value={["2025-01-01", "2025-01-20"]}
+      disabled={[true, false]} disableConfirm={false} onSelect={select} onChange={change} />);
+    expect(dateOnly.container.querySelector(".c-date-panel-actions")).not.toBeNull();
+    expect(screen.queryByRole("button", { name: /现在|此刻|当前|now/i })).toBeNull();
+    dateOnly.rerender(<DateRangePicker showNowButton value={["2025-01-01", "2025-01-20"]}
+      actions={({ selectNow, nowDisabled }) => (
+        <button data-disabled={String(nowDisabled)} onClick={selectNow}>custom-now</button>
+      )} onSelect={select} onChange={change} />);
+    const customNow = screen.getByRole("button", { name: "custom-now" });
+    expect(customNow.getAttribute("data-disabled")).toBe("true");
+    fireEvent.click(customNow);
+    expect(select).not.toHaveBeenCalled();
     expect(change).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button",{name:/确定|确认|confirm/i}));
-    expect(change.mock.calls[0][0]).toEqual(["2025-01-01","2025-01-15"]);
+    dateOnly.unmount();
+
+    const picker = (showNowButton?: boolean) => (
+      <DateRangePicker showTime showNowButton={showNowButton}
+        value={["2025-01-01 08:00:00", "2025-01-20 18:00:00"]} disabled={[true, false]}
+        disableConfirm={false} onSelect={select} onChange={change} />
+    );
+    const view = render(picker());
+    const outerActions = () => view.container.querySelector<HTMLElement>(".c-date-panel-actions")!;
+    expect(within(outerActions()).queryByRole("button", { name: /现在|此刻|当前|now/i })).toBeNull();
+
+    const timeInputs = () => view.container.querySelectorAll<HTMLInputElement>(".c-picker-datetime-input--time");
+    fireEvent.click(timeInputs()[1]!);
+    const popover = () => view.container.querySelector<HTMLElement>(".c-picker-datetime-popover")!;
+    fireEvent.click(within(popover()).getByRole("button", { name: "此刻" }));
+    expect(select.mock.calls[0]?.[0]).toEqual(["2025-01-01 08:00:00", "2025-01-20 10:20:30"]);
+    expect(change).not.toHaveBeenCalled();
+    fireEvent.click(within(outerActions()).getByRole("button", { name: "确定" }));
+    expect(change.mock.calls[0]?.[0]).toEqual(["2025-01-01 08:00:00", "2025-01-20 10:20:30"]);
+
+    view.rerender(picker(false));
+    fireEvent.click(timeInputs()[1]!);
+    expect(within(popover()).queryByRole("button", { name: /现在|此刻|当前|now/i })).toBeNull();
   } finally { vi.useRealTimers(); }
 });
 
-it.each(["calendar", "shortcut"] as const)("keeps a synchronous %s selection uncommitted after choosing Now", source => {
+it.each(["calendar", "shortcut"] as const)("keeps a synchronous %s selection uncommitted after choosing time-popover Now", source => {
   vi.useFakeTimers({ toFake: ["Date"] });
-  vi.setSystemTime(new Date(2025, 0, 15, 10));
+  vi.setSystemTime(new Date(2025, 0, 15, 10, 15, 0));
   try {
-    const original = ["2025-01-01", "2025-01-20"];
-    const followUp = ["2025-01-01", "2025-01-22"];
+    const original = ["2025-01-01 08:00:00", "2025-01-20 18:00:00"];
+    const followUp = source === "calendar"
+      ? ["2025-01-01 08:00:00", "2025-01-22 10:15:00"]
+      : ["2025-01-01 08:00:00", "2025-01-22 19:00:00"];
     const change = vi.fn(), confirm = vi.fn(), shortcut = vi.fn();
     const select = vi.fn(() => {
       if (select.mock.calls.length === 1) {
-        fireEvent.click(screen.getByRole("button", { name: source === "calendar" ? followUp[1] : "Extend range" }));
+        fireEvent.click(screen.getByRole("button", { name: source === "calendar" ? "2025-01-22" : "Extend range" }));
       }
     });
-    render(<DateRangePicker defaultValue={original} disabled={[true, false]} disableConfirm
+    const { container } = render(<DateRangePicker showTime defaultValue={original} disabled={[true, false]} disableConfirm={false}
       shortcuts={[{ label: "Extend range", value: followUp }]} onSelectShortcut={shortcut}
       onSelect={select} onChange={change} onConfirm={confirm} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "此刻" }));
+    const outerActions = container.querySelector<HTMLElement>(".c-date-panel-actions")!;
+    expect(within(outerActions).queryByRole("button", { name: "此刻" })).toBeNull();
+    const timeInputs = container.querySelectorAll<HTMLInputElement>(".c-picker-datetime-input--time");
+    fireEvent.click(timeInputs[1]!);
+    fireEvent.click(within(container.querySelector<HTMLElement>(".c-picker-datetime-popover")!).getByRole("button", { name: "此刻" }));
 
     expect(select.mock.calls).toHaveLength(2);
     expect(select).toHaveBeenLastCalledWith(followUp, [expect.any(Date), expect.any(Date)], followUp);
     expect(shortcut).toHaveBeenCalledTimes(source === "shortcut" ? 1 : 0);
     expect(change).not.toHaveBeenCalled();
     expect(confirm).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "确定" }));
+    fireEvent.click(within(outerActions).getByRole("button", { name: "确定" }));
     expect(change).toHaveBeenCalledExactlyOnceWith(followUp, [expect.any(Date), expect.any(Date)], followUp);
     expect(confirm).toHaveBeenCalledExactlyOnceWith(followUp, [expect.any(Date), expect.any(Date)], followUp);
   } finally {
@@ -394,23 +440,23 @@ it.each(["calendar", "shortcut"] as const)("keeps a synchronous %s selection unc
   }
 });
 
-it.each([
-  [undefined, "17:37:20", "09:00:00"],
-  [false, "09:00:00", "17:37:20"],
-] as const)("orders a future start and Now before confirmation (exchangeTime=%s)", (exchangeTime, start, end) => {
+it("orders same-day times when time-popover Now moves start past end", () => {
   vi.useFakeTimers();
-  vi.setSystemTime(new Date(2026, 11, 4, 17, 37, 20));
+  vi.setSystemTime(new Date(2026, 11, 7, 17, 37, 20));
   try {
     const change = vi.fn(), select = vi.fn();
-    render(<DateRangePicker showTime disableConfirm={false} exchangeTime={exchangeTime}
-      defaultValue={["2026-12-02 09:00:00", "2026-12-05 18:00:00"]} onSelect={select} onChange={change}/>);
-    fireEvent.click(screen.getByRole("button", {name: "2026-12-10"}));
-    fireEvent.click(screen.getByRole("button", {name: "此刻"}));
-    const expected = [`2026-12-04 ${start}`, `2026-12-10 ${end}`];
+    const { container } = render(<DateRangePicker showNowButton showTime disableConfirm={false}
+      defaultValue={["2026-12-04 09:00:00", "2026-12-04 12:00:00"]} onSelect={select} onChange={change}/>);
+    const outerActions = container.querySelector<HTMLElement>(".c-date-panel-actions")!;
+    expect(within(outerActions).queryByRole("button", { name: "此刻" })).toBeNull();
+    const timeInputs = container.querySelectorAll<HTMLInputElement>(".c-picker-datetime-input--time");
+    fireEvent.click(timeInputs[0]!);
+    fireEvent.click(within(container.querySelector<HTMLElement>(".c-picker-datetime-popover")!).getByRole("button", { name: "此刻" }));
+    const expected = ["2026-12-04 12:00:00", "2026-12-04 17:37:20"];
     expect(select.mock.lastCall?.[0]).toEqual(expected);
     expect(screen.queryByRole("alert")).toBeNull();
     expect(change).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", {name: "确定"}));
+    fireEvent.click(within(outerActions).getByRole("button", { name: "确定" }));
     expect(change.mock.lastCall?.[0]).toEqual(expected);
   } finally { vi.useRealTimers(); }
 });
@@ -433,47 +479,59 @@ it.each([false, true])("completes consecutive calendar selections in one batch (
   expect(change.mock.calls.map(([value]) => value)).toEqual([complete]);
 });
 
-it("keeps an updated endpoint when a selection callback chooses Now for the other endpoint", () => {
+it("keeps an updated endpoint when a selection callback chooses time-popover Now for the other endpoint", () => {
   vi.useFakeTimers({toFake: ["Date"]});
   try {
     vi.setSystemTime(new Date(2026, 9, 22, 12, 0, 0));
     const select = vi.fn(), change = vi.fn();
-    render(<DateRangePicker showTime disableConfirm={false}
+    const { container } = render(<DateRangePicker showTime disableConfirm={false}
       value={["2026-10-20 09:30:00", "2026-10-25 18:00:00"]} onChange={change}
       onSelect={value => {
         select(value);
         if (Array.isArray(value) && value[0] === "2026-10-20 10:30:00" && value[1] === "2026-10-25 18:00:00") {
-          fireEvent.click(screen.getByRole("button", {name: "此刻"}));
+          const popovers = container.querySelectorAll<HTMLElement>(".c-picker-datetime-popover");
+          fireEvent.click(within(popovers[1]!).getByRole("button", {name: "此刻"}));
         }
       }} />);
-    fireEvent.click(screen.getByRole("button", {name: /^选择时间(?: |$)/}));
-    fireEvent.click(screen.getByRole("button", {name: /结束时间.*18:00/}));
+    const outerActions = container.querySelector<HTMLElement>(".c-date-panel-actions")!;
+    expect(within(outerActions).queryByRole("button", {name: "此刻"})).toBeNull();
+    const timeInputs = container.querySelectorAll<HTMLInputElement>(".c-picker-datetime-input--time");
+    fireEvent.click(timeInputs[0]!);
+    fireEvent.click(timeInputs[1]!);
     const startHours = screen.getAllByRole("listbox", {name: "Hours"})[0]!;
     fireEvent.click(within(startHours).getByRole("option", {name: "10"}));
     expect(select.mock.calls.map(([value]) => value)).toEqual([
       ["2026-10-20 10:30:00", "2026-10-25 18:00:00"],
-      ["2026-10-20 10:30:00", "2026-10-22 12:00:00"],
+      ["2026-10-20 10:30:00", "2026-10-25 12:00:00"],
     ]);
     expect(change).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", {name: "确定"}));
-    expect(change.mock.calls.map(([value]) => value)).toEqual([["2026-10-20 10:30:00", "2026-10-22 12:00:00"]]);
+    fireEvent.click(within(outerActions).getByRole("button", {name: "确定"}));
+    expect(change.mock.calls.map(([value]) => value)).toEqual([["2026-10-20 10:30:00", "2026-10-25 12:00:00"]]);
   } finally { vi.useRealTimers(); }
 });
 
-it.each([true, false])("keeps the configured confirmation behavior after replacing a Now draft (immediate=%s)", immediate => {
+it.each([true, false])("keeps the configured confirmation behavior after replacing a time-popover Now draft (immediate=%s)", immediate => {
   vi.useFakeTimers({toFake: ["Date"]});
   try {
     vi.setSystemTime(new Date(2026, 9, 22, 12, 0, 0));
     const change = vi.fn(), confirm = vi.fn();
-    const picker = (value: string[]) => <DateRangePicker rangeGrouping="endpoint" disableConfirm={immediate}
-      value={value} pickerValue={["2026-10-01", "2026-11-01"]} onChange={change} onConfirm={confirm} />;
-    const view = render(picker(["2026-10-20", "2026-10-25"]));
+    const picker = (value: string[]) => <DateRangePicker showTime rangeGrouping="endpoint" disableConfirm={immediate}
+      value={value} pickerValue={["2026-10-01 00:00:00", "2026-11-01 00:00:00"]} onChange={change} onConfirm={confirm} />;
+    const view = render(picker(["2026-10-20 09:00:00", "2026-10-25 18:00:00"]));
 
-    fireEvent.click(screen.getByRole("button", {name: "此刻"}));
-    expect(screen.getByRole("button", {name: "确定"})).toBeTruthy();
-    expect(change).not.toHaveBeenCalled();
+    expect(view.container.querySelector(".c-date-panel-actions") === null).toBe(immediate);
+    fireEvent.click(view.container.querySelector(".c-picker-datetime-input--time")!);
+    const popover = view.container.querySelector<HTMLElement>(".c-picker-datetime-popover")!;
+    fireEvent.click(within(popover).getByRole("button", {name: "此刻"}));
+    expect(change).toHaveBeenCalledTimes(immediate ? 1 : 0);
+    expect(change.mock.calls.map(([value]) => value)).toEqual(
+      immediate ? [["2026-10-20 12:00:00", "2026-10-25 18:00:00"]] : [],
+    );
+    fireEvent.click(within(popover).getByRole("button", {name: "确定"}));
 
-    view.rerender(picker(["2026-10-21", "2026-10-27"]));
+    change.mockClear();
+    confirm.mockClear();
+    view.rerender(picker(["2026-10-21 09:00:00", "2026-10-27 18:00:00"]));
     expect(change).not.toHaveBeenCalled();
     expect(confirm).not.toHaveBeenCalled();
     expect(Boolean(screen.queryByRole("button", {name: "确定"}))).toBe(!immediate);
@@ -482,22 +540,27 @@ it.each([true, false])("keeps the configured confirmation behavior after replaci
     if (!immediate) {
       fireEvent.click(screen.getByRole("button", {name: "确定"}));
     }
-    const expected = [["2026-10-23", "2026-10-27"]];
+    const expected = [["2026-10-23 09:00:00", "2026-10-27 18:00:00"]];
     expect(change.mock.calls.map(([value]) => value)).toEqual(expected);
     expect(confirm.mock.calls.map(([value]) => value)).toEqual(expected);
   } finally { vi.useRealTimers(); }
 });
 
-it("displays a reversed current-date draft and prevents its confirmation", () => {
+it("displays a reversed current-time draft in endpoint mode and prevents its confirmation", () => {
   vi.useFakeTimers();
-  vi.setSystemTime(new Date(2025, 0, 15, 10));
+  vi.setSystemTime(new Date(2025, 0, 15, 10, 0, 0));
   try {
     const change = vi.fn(), select = vi.fn();
-    render(<DateRangePicker rangeGrouping="endpoint" defaultValue={["2025-01-01","2025-01-10"]} onSelect={select} onChange={change}/>);
-    fireEvent.click(screen.getByRole("button",{name:/现在|此刻|当前|now/i}));
-    expect(select.mock.calls[0][0]).toEqual(["2025-01-15","2025-01-10"]);
-    expect(screen.getByRole("alert").textContent).toMatch(/结束日期|End date/);
-    expect((screen.getByRole("button",{name:/确定|确认|confirm/i}) as HTMLButtonElement).disabled).toBe(true);
+    const { container } = render(<DateRangePicker showNowButton showTime rangeGrouping="endpoint" disableConfirm={false}
+      defaultValue={["2025-01-15 08:00:00", "2025-01-15 09:00:00"]} onSelect={select} onChange={change}/>);
+    const outerActions = container.querySelector<HTMLElement>(".c-date-panel-actions")!;
+    expect(within(outerActions).queryByRole("button", {name: /现在|此刻|当前|now/i})).toBeNull();
+    fireEvent.click(container.querySelector(".c-picker-datetime-input--time")!);
+    const popover = container.querySelector<HTMLElement>(".c-picker-datetime-popover")!;
+    fireEvent.click(within(popover).getByRole("button", {name: "此刻"}));
+    expect(select.mock.calls[0]?.[0]).toEqual(["2025-01-15 10:00:00", "2025-01-15 09:00:00"]);
+    expect(screen.getByRole("alert").textContent).toMatch(/结束时间|End time/);
+    expect((within(outerActions).getByRole("button", {name: /确定|确认|confirm/i}) as HTMLButtonElement).disabled).toBe(true);
     expect(change).not.toHaveBeenCalled();
   } finally { vi.useRealTimers(); }
 });
@@ -506,6 +569,7 @@ it("edits each endpoint in one calendar and keeps reversed dates as uncommitted 
   const change = vi.fn(), select = vi.fn();
   const view = render(<DateRangePicker rangeGrouping="endpoint" disableConfirm={false}
     value={["2026-10-20","2026-10-25"]} onChange={change} onSelect={select}/>);
+  expect(screen.queryByRole("button",{name:/现在|此刻|当前|now/i})).toBeNull();
   expect(view.container.querySelectorAll(".c-panel-date-inner")).toHaveLength(1);
   const choose = (date:string) => fireEvent.click(screen.getByRole("button",{name:date}));
   choose("2026-10-28");
@@ -552,46 +616,50 @@ it("supports independent range defaults and allows an explicit grouping override
   } finally { DateRangePicker.setPropsDefaults({rangeGrouping:undefined}); }
 });
 
-it("offers half-hour times for the active endpoint and honors endpoint-specific restrictions", () => {
-  const select=vi.fn(), change=vi.fn();
+it("edits active endpoint times in the top time popover and honors endpoint-specific restrictions", () => {
+  const select = vi.fn(), change = vi.fn();
   render(<DateRangePicker rangeGrouping="endpoint" showTime disableConfirm={false}
-    defaultValue={["2026-12-02 09:17:12","2026-12-05 18:00:00"]} onSelect={select} onChange={change}
-    disabledTime={(_date,side)=>({disabledHours:()=>side==="end" ? [10] : []})}/>);
-  expect(screen.getAllByRole("option")).toHaveLength(48);
-  fireEvent.click(screen.getByRole("option",{name:"09:30"}));
-  expect(select.mock.calls.at(-1)?.[0]).toEqual(["2026-12-02 09:30:00","2026-12-05 18:00:00"]);
+    defaultValue={["2026-12-02 09:17:12", "2026-12-05 18:00:00"]} onSelect={select} onChange={change}
+    disabledTime={(_date, side) => ({ disabledHours: () => side === "end" ? [10] : [] })}/>);
+  fireEvent.click(document.querySelector(".c-picker-datetime-input--time")!);
+  const hourBox = () => screen.getByRole("listbox", { name: "Hours" });
+  expect(within(hourBox()).getByRole("option", { name: "10" }).getAttribute("aria-disabled")).toBe("false");
+  fireEvent.click(within(hourBox()).getByRole("option", { name: "10" }));
+  expect(select.mock.calls.at(-1)?.[0]).toEqual(["2026-12-02 10:17:12", "2026-12-05 18:00:00"]);
+
   fireEvent.click(endpointButton("结束时间"));
-  const excluded=screen.getByRole("option",{name:"10:00"});
+  const excluded = within(hourBox()).getByRole("option", { name: "10" });
   expect(excluded.getAttribute("aria-disabled")).toBe("true");
   fireEvent.click(excluded);
   expect(select).toHaveBeenCalledTimes(1);
-  fireEvent.click(screen.getByRole("option",{name:"18:30"}));
-  expect(select.mock.calls.at(-1)?.[0]).toEqual(["2026-12-02 09:30:00","2026-12-05 18:30:00"]);
-  fireEvent.click(screen.getByRole("button",{name:/^选择时间(?: |$)/}));
+  fireEvent.click(within(hourBox()).getByRole("option", { name: "19" }));
+  expect(select.mock.calls.at(-1)?.[0]).toEqual(["2026-12-02 10:17:12", "2026-12-05 19:00:00"]);
   expect(screen.getAllByRole("listbox")).toHaveLength(3);
   expect(change).not.toHaveBeenCalled();
 });
 
-it("filters shortcut rows per endpoint and selects an exact second only on activation", () => {
+it("filters time popover options per endpoint and selects an exact hour only on activation", () => {
   const onSelect = vi.fn(), onChange = vi.fn();
   render(<DateRangePicker rangeGrouping="endpoint" showTime disableConfirm={false}
     defaultValue={["2026-12-02 08:30:12", "2026-12-05 18:00:00"]}
-    timePickerProps={{hideDisabledOptions:true, step:{hour:2}}}
-    disabledTime={(_date, side) => ({disabledHours:() => side === "end" ? [10] : []})}
+    timePickerProps={{ hideDisabledOptions: true, step: { hour: 2 } }}
+    disabledTime={(_date, side) => ({ disabledHours: () => side === "end" ? [10] : [] })}
     onSelect={onSelect} onChange={onChange}/>);
-  expect(screen.queryByRole("option", {name:"09:30"})).toBeNull();
-  expect(screen.getByRole("option", {name:"08:30", selected:false})).toBeTruthy();
-  expect(screen.queryAllByRole("option", {selected:true})).toHaveLength(0);
+  fireEvent.click(document.querySelector(".c-picker-datetime-input--time")!);
+  const hourBox = () => screen.getByRole("listbox", { name: "Hours" });
+  expect(within(hourBox()).queryByRole("option", { name: "09" })).toBeNull();
+  expect(within(hourBox()).getByRole("option", { name: "08" }).getAttribute("aria-selected")).toBe("true");
   fireEvent.click(endpointButton("结束时间"));
-  expect(screen.queryByRole("option", {name:"10:00"})).toBeNull();
-  const initial = screen.getByRole("option", {name:"18:00", selected:true});
+  expect(within(hourBox()).queryByRole("option", { name: "10" })).toBeNull();
+  const initial = within(hourBox()).getByRole("option", { name: "18" });
+  expect(initial.getAttribute("aria-selected")).toBe("true");
   initial.focus();
-  fireEvent.keyDown(initial, {key:"ArrowDown"});
-  const next = screen.getByRole("option", {name:"18:30"});
+  fireEvent.keyDown(initial, { key: "ArrowDown" });
+  const next = within(hourBox()).getByRole("option", { name: "20" });
   expect(document.activeElement).toBe(next);
   expect(onSelect).not.toHaveBeenCalled();
-  fireEvent.keyDown(next, {key:"Enter"});
-  expect(onSelect.mock.lastCall?.[0]).toEqual(["2026-12-02 08:30:12", "2026-12-05 18:30:00"]);
+  fireEvent.keyDown(next, { key: "Enter" });
+  expect(onSelect.mock.lastCall?.[0]).toEqual(["2026-12-02 08:30:12", "2026-12-05 20:00:00"]);
   expect(onChange).not.toHaveBeenCalled();
 });
 
@@ -610,10 +678,9 @@ it.each([
   fireEvent.click(screen.getByRole("button", {name: "2026-10-21"}));
   const expected = [`2026-10-21 ${start}`, `2026-10-24 ${end}`];
   expect(onSelect.mock.calls.at(-1)?.[0]).toEqual(expected);
-  fireEvent.click(screen.getByRole("button", {name: /^选择时间(?: |$)/}));
-  expect(screen.getAllByRole("listbox")).toHaveLength(6);
+  expect(document.querySelectorAll(".c-picker-datetime-input--time")).toHaveLength(2);
   view.rerender(<DateRangePicker {...props} rangeGrouping="endpoint"/>);
-  expect(screen.getAllByRole("listbox")).toHaveLength(3);
+  expect(document.querySelectorAll(".c-picker-datetime-input--time")).toHaveLength(1);
   expect(onChange).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("button", {name: "确定"}));
   expect(onChange.mock.calls[0]?.[0]).toEqual(expected);
@@ -675,188 +742,96 @@ it("follows a shadow host direction after changing month without committing a da
   }
 });
 
-it("realigns the quick-time column when filtering replaces the option at the same index", () => {
-  const measured: string[] = [];
-  const measure = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-    if (this.matches(".c-range-quick-time [role=option]")) measured.push(this.textContent ?? "");
-    return new DOMRect();
-  });
-  try {
-    const onSelect = vi.fn();
-    const draw = (hour: number) => <DateRangePicker
-      rangeGrouping="endpoint" showTime disableConfirm={false}
-      defaultValue={["2026-12-02 09:17:12", "2026-12-05 18:00:00"]}
-      timePickerProps={{ hideDisabledOptions: true }}
-      disabledTime={() => ({
-        disabledHours: () => Array.from({ length: 24 }, (_, value) => value).filter(value => value !== hour),
-        disabledMinutes: () => [hour === 9 ? 0 : 30],
-      })}
-      onSelect={onSelect}
-    />;
-    const view = render(draw(9));
-    expect(screen.getAllByRole("option").map(option => option.textContent)).toEqual(["09:30"]);
-    expect(measured.at(-1)).toBe("09:30");
-
-    view.rerender(draw(10));
-    expect(screen.getAllByRole("option").map(option => option.textContent)).toEqual(["10:00"]);
-    expect(measured.at(-1)).toBe("10:00");
-    expect(onSelect).not.toHaveBeenCalled();
-  } finally {
-    measure.mockRestore();
-  }
-});
-
-it("scrolls empty endpoints to their last clock without selecting a half-hour shortcut", () => {
+it("remembers the last endpoint clock when value is cleared and re-selected without selecting prematurely", () => {
   vi.useFakeTimers({toFake: ["Date"]});
   vi.setSystemTime(new Date(2026, 11, 4, 9, 17, 12));
-  const measured: string[] = [];
-  const measure = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-    if (this.matches(".c-range-quick-time [role=option]")) measured.push(this.textContent ?? "");
-    return new DOMRect();
-  });
   try {
     const onSelect = vi.fn(), onChange = vi.fn();
     const panel = (value: string[]) => <DateRangePicker value={value} showTime disableConfirm={false}
       rangeGrouping="endpoint" defaultPickerValue="2026-12-01 00:00:00" onSelect={onSelect} onChange={onChange} />;
-    const view = render(panel([]));
-    expect(measured.at(-1)).toBe("09:30");
-    view.rerender(panel(["2026-12-02 11:20:00", "2026-12-05 18:45:00"]));
+    const view = render(panel(["2026-12-02 11:20:00", "2026-12-05 18:45:00"]));
     fireEvent.click(endpointButton("结束时间"));
-    expect(measured.at(-1)).toBe("19:00");
     view.rerender(panel([]));
-    expect(view.container.querySelector(".c-range-quick-time [aria-selected=true]")).toBeNull();
     expect(onSelect).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", {name: "2026-12-04"}));
     expect(onSelect.mock.lastCall?.[0]?.[1]).toBe("2026-12-04 18:45:00");
     expect(onChange).not.toHaveBeenCalled();
   } finally {
-    measure.mockRestore();
     vi.useRealTimers();
   }
 });
 
-it("shows the paired clocks at the requested precision and switches views only from the footer button", () => {
+it("shows the paired clocks at the requested precision in top inputs and opens time popovers independently", () => {
   const change = vi.fn(), select = vi.fn();
   const {container} = render(<DateRangePicker showTime disableConfirm={false} timePickerProps={{format: "HH:mm"}}
     value={["2026-10-20 09:30:17", "2026-10-25 18:45:11"]} onSelect={select} onChange={change} />);
-  expect(container.querySelector(".c-grouped-date-caption")).toBeNull();
-  const toggle = screen.getByRole("button", {name: /^选择时间(?: |$)/});
-  expect(toggle.textContent).toBe("09:30 – 18:45");
-  expect(toggle.getAttribute("aria-label")).toBe("选择时间 09:30 – 18:45");
-  fireEvent.click(toggle.querySelector("svg")!);
+  const timeInputs = container.querySelectorAll<HTMLInputElement>(".c-picker-datetime-input--time");
+  expect(timeInputs[0]!.value).toBe("09:30");
+  expect(timeInputs[1]!.value).toBe("18:45");
+  fireEvent.click(timeInputs[0]!);
+  fireEvent.click(timeInputs[1]!);
   expect(screen.getAllByRole("listbox")).toHaveLength(4);
   expect(screen.queryByRole("listbox", {name: "Seconds"})).toBeNull();
-  const endTitle = within(screen.getByRole("group", {name: "结束时间"})).getByRole("button", {name: /结束时间.*18:45/});
-  fireEvent.click(endTitle);
-  expect(endTitle.getAttribute("aria-pressed")).toBe("true");
-  for (const list of screen.getAllByRole("listbox")) {
-    expect(list.parentElement?.classList.contains("c-scrollbar-container")).toBe(true);
-  }
   expect(change).not.toHaveBeenCalled();
   expect(select).not.toHaveBeenCalled();
-  fireEvent.click(within(screen.getAllByRole("listbox", {name: "Minutes"})[0]).getByRole("option", {name: "32"}));
-  expect(endTitle.getAttribute("aria-pressed")).toBe("false");
-  expect(within(screen.getByRole("group", {name: "开始时间"})).getByRole("button", {name: /开始时间/}).getAttribute("aria-pressed")).toBe("true");
+  fireEvent.click(within(screen.getAllByRole("listbox", {name: "Minutes"})[0]!).getByRole("option", {name: "32"}));
   expect(select.mock.lastCall?.[0]).toEqual(["2026-10-20 09:32:17", "2026-10-25 18:45:11"]);
   expect(change).not.toHaveBeenCalled();
-  fireEvent.click(within(toggle).getByText("2026-10-20 – 2026-10-25"));
+  fireEvent.keyDown(timeInputs[0]!, { key: "Escape" });
+  fireEvent.keyDown(timeInputs[1]!, { key: "Escape" });
   expect(screen.queryAllByRole("listbox")).toHaveLength(0);
-  expect(screen.getByRole("button", {name:/^选择时间(?: |$)/})).toBe(toggle);
 });
 
-it("clears the hover preview when switching views and keeps the selected start", () => {
-  const select = vi.fn(), change = vi.fn();
-  const view = render(<DateRangePicker showTime rangeGrouping="part" disableConfirm={false}
-    defaultPickerValue={["2026-10-01 00:00:00", "2026-11-01 00:00:00"]} onSelect={select} onChange={change} />);
-  const day = (name: string) => screen.getByRole("button", { name });
-  fireEvent.click(day("2026-10-20"));
-  const start = select.mock.lastCall?.[0]?.[0];
-  expect(start).toMatch(/^2026-10-20/);
-  fireEvent.mouseEnter(day("2026-10-25"));
-  expect(day("2026-10-24").classList.contains("c-picker-cell-hover-in-range")).toBe(true);
-
-  const toggle = screen.getByRole("button", { name: /^选择时间(?: |$)/ });
-  act(() => toggle.focus());
-  fireEvent.click(toggle);
-  fireEvent.click(toggle);
-
-  expect(document.activeElement).toBe(toggle);
-  expect(view.container.querySelector(".c-picker-cell-hover-in-range")).toBeNull();
-  expect(select).toHaveBeenCalledTimes(1);
-  expect(change).not.toHaveBeenCalled();
-  fireEvent.mouseEnter(day("2026-10-23"));
-  expect(day("2026-10-22").classList.contains("c-picker-cell-hover-in-range")).toBe(true);
-  fireEvent.click(day("2026-10-23"));
-  expect(select.mock.lastCall?.[0]).toEqual([start, expect.stringMatching(/^2026-10-23/)]);
-  expect(change).not.toHaveBeenCalled();
-});
-
-it("labels both range views in English and falls back for legacy locale messages", () => {
+it("labels top date and time placeholders in English", () => {
   const change = vi.fn();
-  const { selectDate: _selectDate, ...datePicker } = cedarEnUS.datePicker;
-  const draw = (legacy: boolean) => (
-    <ConfigProvider locale={legacy ? { ...cedarEnUS, datePicker: { ...datePicker,
-      placeholder: { ...datePicker.placeholder, date: "Back to dates" } } } : cedarEnUS}>
-      <DateRangePicker showTime defaultValue={["2026-10-20 09:30:00", "2026-10-25 18:45:00"]} onChange={change} />
-    </ConfigProvider>
+  render(
+    <ConfigProvider locale={cedarEnUS}>
+      <DateRangePicker showTime onChange={change} />
+    </ConfigProvider>,
   );
-  const view = render(draw(false));
-  const toggle = screen.getByRole("button", { name: "Select time 09:30:00 – 18:45:00" });
-  expect(toggle.matches(".c-button--variant-tonal.c-button--status-primary")).toBe(true);
-  fireEvent.click(within(toggle).getByText("09:30:00 – 18:45:00"));
-  expect(screen.getByRole("button", { name: "Select date 2026-10-20 – 2026-10-25" })).toBe(toggle);
-  expect(toggle.textContent).toBe("2026-10-20 – 2026-10-25");
-  view.rerender(draw(true));
-  expect(screen.getByRole("button", { name: "Back to dates 2026-10-20 – 2026-10-25" })).toBe(toggle);
-  fireEvent.click(within(toggle).getByText("2026-10-20 – 2026-10-25"));
-  expect(screen.getByRole("button", { name: "Select time 09:30:00 – 18:45:00" })).toBe(toggle);
+  expect(screen.getByPlaceholderText("Start date")).toBeTruthy();
+  expect(screen.getByPlaceholderText("End date")).toBeTruthy();
+  expect(screen.getByPlaceholderText("Start time")).toBeTruthy();
+  expect(screen.getByPlaceholderText("End time")).toBeTruthy();
   expect(change).not.toHaveBeenCalled();
 });
 
-it("keeps the default footer clock format independent of the date display format", () => {
-  const draw = (timeFormat?: string) => <DateRangePicker showTime format="YYYY-MM-DD HH:mm"
+it("honors timePickerProps.format on top time inputs independently of the outer date format", () => {
+  const draw = (timeFormat?: string) => <DateRangePicker showTime format="YYYY/MM/DD HH:mm:ss"
     value={["2026-10-20 09:30:17", "2026-10-25 18:45:28"]}
     timePickerProps={timeFormat ? { format: timeFormat } : undefined} />;
   const view = render(draw());
-  const toggle = screen.getByRole("button", { name: "选择时间 09:30:17 – 18:45:28" });
-  expect(toggle.textContent).toBe("09:30:17 – 18:45:28");
+  const inputs = () => view.container.querySelectorAll<HTMLInputElement>(".c-picker-datetime-input--time");
+  expect([inputs()[0]!.value, inputs()[1]!.value]).toEqual(["09:30:17", "18:45:28"]);
   view.rerender(draw("HH:mm"));
-  expect(screen.getByRole("button", { name: "选择时间 09:30 – 18:45" })).toBe(toggle);
+  expect([inputs()[0]!.value, inputs()[1]!.value]).toEqual(["09:30", "18:45"]);
 });
 
-it("shows the available range clock in the footer and ignores a missing endpoint", () => {
+it("shows the available range clock in top inputs and leaves a missing endpoint blank", () => {
   const start = "2026-10-20 09:30:17";
   const draw = (rangeGrouping: "part" | "endpoint") => <DateRangePicker showTime rangeGrouping={rangeGrouping}
     timePickerProps={{format: "HH:mm"}} value={[start, null]} />;
   const view = render(draw("part"));
-  const toggle = screen.getByRole("button", {name: "选择时间 09:30 – —"});
-  expect(toggle.textContent).toBe("09:30 – —");
-  fireEvent.click(toggle);
-  expect(screen.getByRole("button", {name: "选择日期 2026-10-20 – —"})).toBe(toggle);
-  fireEvent.click(toggle);
+  const inputs = () => view.container.querySelectorAll<HTMLInputElement>(".c-picker-datetime-input--time");
+  expect([inputs()[0]!.value, inputs()[1]!.value]).toEqual(["09:30", ""]);
   view.rerender(draw("endpoint"));
   fireEvent.click(endpointButton("开始时间"));
   expect(endpointButton("开始时间").textContent).toBe("2026-10-20");
-  const endpointToggle = screen.getByRole("button", {name: "选择时间 09:30"});
-  expect(endpointToggle.textContent).toBe("09:30");
-  fireEvent.click(endpointToggle);
-  expect(screen.getByRole("button", {name: "选择日期 2026-10-20"}).textContent).toBe("2026-10-20");
+  expect(inputs()[0]!.value).toBe("09:30");
   fireEvent.click(endpointButton("结束时间"));
-  expect(screen.getByRole("button", {name: "选择日期"})).toBe(endpointToggle);
-  fireEvent.click(endpointToggle);
-  expect(screen.getByRole("button", {name: "选择时间"}).textContent).toBe("选择时间");
+  expect(inputs()[0]!.value).toBe("");
 });
 
-it("uses the date format in time headings while displaying 12-hour selectors", () => {
+it("displays 12-hour selectors in top time popovers when use12Hours is enabled", () => {
   render(<DateRangePicker showTime timePickerProps={{use12Hours:true}}
     defaultValue={["2026-10-20 09:30:17","2026-10-25 18:45:11"]}/>);
-  fireEvent.click(screen.getByRole("button",{name:/^选择时间(?: |$)/}));
+  const inputs = document.querySelectorAll<HTMLInputElement>(".c-picker-datetime-input--time");
+  fireEvent.click(inputs[0]!);
+  fireEvent.click(inputs[1]!);
   expect(screen.getAllByRole("listbox", {name: "AM/PM"})).toHaveLength(2);
-  expect(screen.getByRole("button",{name:/开始时间.*09:30:17/})).toBeTruthy();
-  expect(screen.getByRole("button",{name:/结束时间.*18:45:11/})).toBeTruthy();
 });
 
-it("keeps the selected clock view while time support is toggled and formats endpoint captions independently", () => {
+it("formats endpoint captions independently while time support is toggled", () => {
   const select = vi.fn(), change = vi.fn();
   const panel = (showTime: boolean) => <DateRangePicker showTime={showTime} rangeGrouping="endpoint"
     value={["2026-10-20 09:30:17", "2026-10-25 18:45:11"]} valueFormat="YYYY-MM-DD HH:mm:ss"
@@ -866,40 +841,29 @@ it("keeps the selected clock view while time support is toggled and formats endp
   expect(end.querySelector("span")?.textContent).toBe("2026-10-25");
   expect(end.querySelector("small")).toBeNull();
   fireEvent.click(end);
-  fireEvent.click(screen.getByRole("button", {name: "选择时间 18:45:11"}));
-  expect(screen.getAllByRole("listbox")).toHaveLength(2);
   view.rerender(panel(false));
   expect(end.querySelector("small")).toBeNull();
   expect(view.container.querySelector(".c-panel-date-inner")).toBeTruthy();
   expect(endpointButton("结束日期").getAttribute("aria-pressed")).toBe("true");
   view.rerender(panel(true));
-  expect(screen.getAllByRole("listbox")).toHaveLength(2);
-  expect(within(screen.getByRole("group", {name: "结束时间"})).queryByRole("button")).toBeNull();
   expect(endpointButton("结束时间").getAttribute("aria-pressed")).toBe("true");
   expect(select).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
 });
 
-it.each(["ltr", "rtl"] as const)("navigates between date range time columns with the keyboard in %s", dir => {
+it.each(["ltr", "rtl"] as const)("navigates within a date range time popover with the keyboard in %s", dir => {
   const select = vi.fn();
   const value = ["2026-10-20 09:30:17", "2026-10-25 18:45:11"];
-  const panel = (locked: boolean) => <DateRangePicker dir={dir} showTime rangeGrouping="part" disableConfirm={false}
-    disabled={locked ? [false, true] : false} value={value} onSelect={select}/>;
-  const view = render(panel(false));
-  fireEvent.click(screen.getByRole("button", {name: /^选择时间(?: |$)/}));
-  const start = within(screen.getByRole("group", {name: "开始时间"}));
-  const end = within(screen.getByRole("group", {name: "结束时间"}));
-  const startSeconds = within(start.getByRole("listbox", {name: "Seconds"})).getByRole("option", {name: "17"});
-  const endHours = within(end.getByRole("listbox", {name: "Hours"})).getByRole("option", {name: "18"});
+  render(<DateRangePicker dir={dir} showTime rangeGrouping="part" disableConfirm={false}
+    value={value} onSelect={select}/>);
+  const inputs = document.querySelectorAll<HTMLInputElement>(".c-picker-datetime-input--time");
+  fireEvent.click(inputs[0]!);
+  const startHours = within(screen.getByRole("listbox", {name: "Hours"})).getByRole("option", {name: "09"});
+  const startMinutes = within(screen.getByRole("listbox", {name: "Minutes"})).getByRole("option", {name: "30"});
   const next = dir === "rtl" ? "ArrowLeft" : "ArrowRight";
-  startSeconds.focus();
-  fireEvent.keyDown(startSeconds.firstElementChild!, {key: next});
-  expect(document.activeElement).toBe(endHours);
-  expect(end.getByRole("button").getAttribute("aria-pressed")).toBe("true");
-  view.rerender(panel(true));
-  startSeconds.focus();
-  fireEvent.keyDown(startSeconds, {key: next});
-  expect(document.activeElement).toBe(startSeconds);
+  startHours.focus();
+  fireEvent.keyDown(startHours, {key: next});
+  expect(document.activeElement).toBe(startMinutes);
   expect(select).not.toHaveBeenCalled();
 });
 
@@ -937,7 +901,7 @@ it("applies the single-date Now action with the default confirmation policy", ()
   }
 });
 
-it("keeps a reversed endpoint time as a draft until a shortcut corrects it and the user confirms", () => {
+it("keeps a reversed endpoint time as a draft until the time popover corrects it and the user confirms", () => {
   const change = vi.fn(), select = vi.fn();
   const {container} = render(<DateRangePicker showTime rangeGrouping="endpoint" disableConfirm={false}
     value={["2026-12-02 23:03:00", "2026-12-03 23:00:00"]} onSelect={select} onChange={change} />);
@@ -946,14 +910,15 @@ it("keeps a reversed endpoint time as a draft until a shortcut corrects it and t
   expect(screen.getByRole("alert").textContent).toContain("结束时间不能早于开始时间");
   expect(select.mock.lastCall?.[0]).toEqual(["2026-12-02 23:03:00", "2026-12-02 23:00:00"]);
   expect(change).not.toHaveBeenCalled();
-  fireEvent.click(screen.getByRole("option", {name: "23:30"}));
+  fireEvent.click(container.querySelector(".c-picker-datetime-input--time")!);
+  fireEvent.click(within(screen.getByRole("listbox", {name: "Minutes"})).getByRole("option", {name: "30"}));
   expect(screen.queryByRole("alert")).toBeNull();
   expect(change).not.toHaveBeenCalled();
-  fireEvent.click(screen.getByRole("button", {name: "确定"}));
+  fireEvent.click(screen.getAllByRole("button", {name: "确定"}).at(-1)!);
   expect(change.mock.calls.map(([value]) => value)).toEqual([["2026-12-02 23:03:00", "2026-12-02 23:30:00"]]);
 });
 
-it.each(["picker", "direct field"] as const)("keeps the clock view when the open %s changes range grouping", entry => {
+it.each(["picker", "direct field"] as const)("adapts top time inputs when the open %s changes range grouping", entry => {
   const change = vi.fn();
   const renderEditor = (rangeGrouping?: "endpoint") => {
     const props = {showTime: true, rangeGrouping, disableConfirm: false,
@@ -962,27 +927,26 @@ it.each(["picker", "direct field"] as const)("keeps the clock view when the open
       <DateRange {...props} editMode="direct" open popupContainer={false} />;
   };
   const view = render(renderEditor());
-  fireEvent.click(screen.getByRole("button", {name: /^选择时间(?: |$)/}));
-  expect(screen.getAllByRole("listbox")).toHaveLength(6);
+  expect(document.querySelectorAll(".c-picker-datetime-input--time")).toHaveLength(2);
   view.rerender(renderEditor("endpoint"));
-  expect(screen.getAllByRole("listbox")).toHaveLength(3);
+  expect(document.querySelectorAll(".c-picker-datetime-input--time")).toHaveLength(1);
   fireEvent.click(endpointButton("结束时间"));
-  expect(screen.getAllByRole("listbox")).toHaveLength(3);
+  expect(document.querySelector<HTMLInputElement>(".c-picker-datetime-input--time")?.value).toBe("18:00:00");
   view.rerender(renderEditor());
-  expect(screen.getAllByRole("listbox")).toHaveLength(6);
+  expect(document.querySelectorAll(".c-picker-datetime-input--time")).toHaveLength(2);
   expect(change).not.toHaveBeenCalled();
 });
 
-it("places bottom shortcuts alongside the range clock and keeps side shortcuts outside the footer", () => {
+it("places bottom shortcuts inside the feedback strip and keeps side shortcuts outside", () => {
   const shortcuts = [{label: "Delivery window", value: ["2026-10-20 09:00:00", "2026-10-24 18:00:00"]}];
   const panel = (position: "bottom" | "left") => <DateRangePicker showTime shortcuts={shortcuts} shortcutsPosition={position} />;
   const view = render(panel("bottom"));
   const shortcut = () => screen.getByRole("button", {name: "Delivery window"});
-  expect(shortcut().closest(".c-grouped-date-feedback")?.parentElement?.classList.contains("c-grouped-date-clock")).toBe(true);
+  expect(shortcut().closest(".c-grouped-date-feedback")?.parentElement?.classList.contains("c-grouped-date-current")).toBe(true);
   expect(shortcut().classList.contains("c-button--variant-tonal")).toBe(true);
   expect(shortcut().classList.contains("c-button--size-xs")).toBe(true);
   view.rerender(panel("left"));
-  expect(shortcut().closest(".c-grouped-date-clock")).toBeNull();
+  expect(shortcut().closest(".c-grouped-date-current")).toBeNull();
   expect(shortcut().classList.contains("c-button--variant-text")).toBe(true);
 });
 
@@ -1052,35 +1016,35 @@ it("preserves a canceled calendar navigation and skips disabled days in RTL", ()
 });
 
 
-it.each(["dismiss", "fieldset"] as const)("ignores stale date range footer and endpoint actions after %s", async reason => {
+it.each(["dismiss", "fieldset"] as const)("ignores stale date range time popover and endpoint actions after %s", async reason => {
   const onOpenChange = vi.fn(), onSelect = vi.fn(), onChange = vi.fn();
   const field = <fieldset><DateRange editMode="click" open rangeGrouping="endpoint" showTime
     value={["2026-12-02 09:45:17", "2026-12-03 18:20:22"]} {...{onOpenChange, onSelect, onChange}} /></fieldset>;
   const view = render(field);
   const group = view.container.querySelector("fieldset")!;
-  const dialog = within(screen.getByRole("dialog"));
-  const initial = "选择时间 09:45:17";
-  const toggle = dialog.getByRole("button", {name:initial});
+  const dialogEl = screen.getByRole("dialog");
+  const dialog = within(dialogEl);
+  const timeInput = dialogEl.querySelector<HTMLInputElement>(".c-picker-datetime-input--time")!;
   const end = endpointButton("结束时间");
   expect(end.getAttribute("aria-pressed")).toBe("false");
-  expect(group.contains(toggle)).toBe(false);
+  expect(group.contains(timeInput)).toBe(false);
 
   await act(async () => {
-    if (reason === "dismiss") fireEvent.keyDown(toggle, {key:"Escape"});
+    if (reason === "dismiss") fireEvent.keyDown(timeInput, {key:"Escape"});
     else group.disabled = true;
     fireEvent.click(end);
-    fireEvent.click(toggle);
+    fireEvent.click(timeInput);
     if (reason === "fieldset") group.disabled = false;
   });
   expect(onOpenChange.mock.calls).toEqual(reason === "dismiss" ? [[false]] : []);
-  expect(dialog.getByRole("button", {name:initial})).toBe(toggle);
   expect(end.getAttribute("aria-pressed")).toBe("false");
+  expect(dialog.queryAllByRole("listbox")).toHaveLength(0);
   expect(onSelect).not.toHaveBeenCalled();
   expect(onChange).not.toHaveBeenCalled();
 
   fireEvent.click(end);
   expect(end.getAttribute("aria-pressed")).toBe("true");
-  fireEvent.click(toggle);
+  fireEvent.click(timeInput);
   expect(dialog.getAllByRole("listbox").length).toBeGreaterThan(0);
   expect(onSelect).not.toHaveBeenCalled();
   expect(onChange).not.toHaveBeenCalled();

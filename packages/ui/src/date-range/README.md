@@ -4,8 +4,6 @@
 - [今日标记与范围选择](../date/__demos__/DateCurrentRange.zh-CN.tsx)
 - [响应式日期面板](../date/__demos__/ResponsiveDatePanels.zh-CN.tsx)
 
-[半小时快捷时间](__demos__/QuickTimeChoices.zh-CN.tsx)
-
 [季度范围](__demos__/QuarterRange.zh-CN.tsx)
 
 [日期范围限制](__demos__/DateRangeLimits.zh-CN.tsx)
@@ -65,8 +63,6 @@ export default function DeliveryWindow() {
 
 ## DateRangePicker
 
-[面板配置与交互示例](__demos__/DateRangePickerOptions.zh-CN.tsx)
-
 [单日期与范围面板快捷选项](../date/__demos__/DatePanelTools.zh-CN.tsx)
 
 [独立面板示例](__demos__/DateRangePickerExample.zh-CN.tsx)
@@ -75,16 +71,16 @@ export default function DeliveryWindow() {
 
 [独立面板边界与自定义确认](./__demos__/DateRangeEntryBoundary.zh-CN.tsx)
 
-[端点锁定与面板关闭示例](./__demos__/DateRangeEndpointLocks.zh-CN.tsx)
+[端点锁定示例](./__demos__/DateRangePickerEndpointLock.zh-CN.tsx)
 
 ## 自定义字段按钮
 
-直接编辑时，`renderSuffixIcon` 接收 `focus` 和 `popupOpen`，返回原生打开按钮中的内容。`renderClearIcon` 提供 `buttonProps`，也可调用 `clear(event)`。[自定义打开与清空按钮](./__demos__/DateRangeFieldIcons.zh-CN.tsx)
+直接编辑时，`renderSuffixIcon` 接收 `focus` 和 `popupOpen`，返回原生打开按钮中的内容。`renderClearIcon` 提供 `buttonProps`，也可调用 `clear(event)`。
 
 ## 自定义已选内容
 
-`renderSelected` 可在直接编辑时替换字段默认输入框。实例的 `focus()` 会聚焦已有名称的日历按钮。按 Enter 打开面板。[自定义已选内容](./__demos__/DateRangeSelectedSummary.zh-CN.tsx)
+`renderSelected` 可在直接编辑时替换字段默认输入框。实例的 `focus()` 会聚焦已有名称的日历按钮。按 Enter 打开面板。
 
 ## 自定义触发器
 
-直接编辑时，`renderTrigger` 可替换整个字段触发器。将返回的 `buttonProps` 传给原生按钮，以保留字段名称、键盘操作和面板关联。回调还提供 `value`、`text` 和 `open`。[自定义触发器](__demos__/CustomDateRangeTrigger.zh-CN.tsx)
+直接编辑时，`renderTrigger` 可替换整个字段触发器。将返回的 `buttonProps` 传给原生按钮，以保留字段名称、键盘操作和面板关联。回调还提供 `value`、`text` 和 `open`。

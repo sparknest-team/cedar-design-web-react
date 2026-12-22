@@ -1,46 +1,46 @@
-## Textarea API
+## API
 
 Import `Textarea`, `TextareaProps`, `TextareaInstance`, `TextareaHandle`, `TextareaAutoSize`, `TextareaMaxLength`, `TextareaVariant`, `WordLength`, and `WordSlice` from `@cedar-design/ui-react/textarea`. The stylesheet is `@cedar-design/ui-react/textarea/style`.
 
-### Props
+### Textarea Props
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `value` | `string \| null` | `-` | Controlled text value. A native form reset (`form.reset()`) discards pending IME composition input. |
-| `defaultValue` | `string` | `''` | Initial text value in uncontrolled mode. |
-| `rows` | `number \| string` | `-` | Native row count; accepts a positive integer or numeric string. |
-| `autoSize` | `boolean \| { minRows?: number; maxRows?: number }` | `false` | Grows height automatically with content, optionally bounded by `minRows` and `maxRows`. |
-| `resize` | `boolean` | `true` | Controls native vertical drag resizing. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Control size. |
-| `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | Field decorator visual variant. |
-| `disabled` | `boolean` | `false` | Disables the textarea. Setting `disabled` during IME composition clears uncommitted text and preserves the accepted value. |
-| `readOnly` | `boolean` | `false` | Makes the textarea read-only. Setting `readOnly` during IME composition clears uncommitted text and preserves the accepted value. |
-| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
-| `hint` | `boolean` | `false` | Enables floating hint layout. |
-| `loading` | `boolean` | `false` | Displays loading feedback. |
-| `loadingMode` | `'default' \| 'line'` | `'default'` | Visual mode for loading feedback. |
-| `placeholder` | `string` | `-` | Placeholder text when empty. |
-| `ariaLabel` | `string` | `-` | Shorthand accessible label prop for the textarea. |
-| `aria-label` | `string` | `-` | Native accessible name attribute for the textarea. |
-| `aria-describedby` | `string` | `-` | Native accessible description IDs, merged automatically with form field descriptions and errors. |
-| `maxLength` | `number \| { length: number; errorOnly?: boolean }` | `0` | Maximum length limit; in object form, `errorOnly` keeps over-limit text and reports an error state. |
-| `showWordLimit` | `boolean` | `false` | Displays the character counter. |
-| `wordLength` | `(value: string) => number` | `-` | Custom character counting function. In direct editing, the edit is discarded if `wordLength` synchronously replaces the value, locks the textarea, or unmounts it. |
-| `wordSlice` | `(value: string, maxLength: number) => string` | `-` | Custom slicing function for enforcing `maxLength`. In direct editing, the edit is discarded if `wordSlice` synchronously replaces the value, locks the textarea, or unmounts it. |
-| `modelModifiers` | `{ trim?: boolean }` | `{}` | Text model modifiers (such as trimming whitespace). |
-| `clearable` | `boolean` | `false` | Shows the clear button when non-empty. |
-| `emptyValue` | `string \| null \| (() => string \| null)` | `-` | Value or factory function applied on clear. In direct editing, a clear is cancelled if this function synchronously replaces the value, locks the textarea, or unmounts it. |
-| `emptyValues` | `readonly unknown[]` | `[null, undefined, '']` | Values treated as empty. |
-| `editMode` | `'direct' \| 'click' \| 'dblclick'` | `'direct'` | Editing mode: `direct` edits in place; `click` or `dblclick` opens an editor popup where `Enter` starts a new line and `Ctrl+Enter` or `Command+Enter` confirms the draft. Cancelling discards queued text events and unfinished IME composition. |
-| `open` | `boolean` | `-` | Controlled visibility of the delayed editor popup. |
-| `defaultOpen` | `boolean` | `false` | Initial visibility of the delayed editor popup in uncontrolled mode. |
-| `popupContainer` | `string \| HTMLElement \| false` | `-` | Mount target for the delayed editor popup; pass `false` to mount inline. |
-| `beforeCommit` | `(payload: { value: string \| null; previousValue: string \| null }, done: (allowed?: boolean) => void, context: { signal: AbortSignal }) => void \| boolean \| Promise<void \| boolean>` | `-` | Commit guard receiving `value`, `previousValue`, `done`, and an abort `signal`; return a boolean, return a Promise, or call `done`. |
-| `readPretty` | `boolean` | `false` | Enables the read-only presentation view. |
-| `emptyText` | `string` | `'-'` | Fallback text displayed when empty in `readPretty` or delayed editor trigger view. |
-| `instanceRef` | `Ref<TextareaHandle>` | `-` | Ref receiving the imperative `TextareaHandle` (`textareaRef`, `focus`, `select`, and `blur`). |
+| `value` | Controlled text value. A native form reset (`form.reset()`) discards pending IME composition input. | `string \| null` | `-` |
+| `defaultValue` | Initial text value in uncontrolled mode. | `string` | `''` |
+| `rows` | Native row count; accepts a positive integer or numeric string. | `number \| string` | `-` |
+| `autoSize` | Grows height automatically with content, optionally bounded by `minRows` and `maxRows`. | `boolean \| { minRows?: number; maxRows?: number }` | `false` |
+| `resize` | Controls native vertical drag resizing. | `boolean` | `true` |
+| `size` | Control size. | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` |
+| `variant` | Field decorator visual variant. | `'filled' \| 'outline' \| 'standard'` | `'outline'` |
+| `disabled` | Disables the textarea. Setting `disabled` during IME composition clears uncommitted text and preserves the accepted value. | `boolean` | `false` |
+| `readOnly` | Makes the textarea read-only. Setting `readOnly` during IME composition clears uncommitted text and preserves the accepted value. | `boolean` | `false` |
+| `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `undefined` |
+| `hint` | Enables floating hint layout. | `boolean` | `false` |
+| `loading` | Displays loading feedback. | `boolean` | `false` |
+| `loadingMode` | Visual mode for loading feedback. | `'default' \| 'line'` | `'default'` |
+| `placeholder` | Placeholder text when empty. | `string` | `-` |
+| `ariaLabel` | Shorthand accessible label prop for the textarea. | `string` | `-` |
+| `aria-label` | Native accessible name attribute for the textarea. | `string` | `-` |
+| `aria-describedby` | Native accessible description IDs, merged automatically with form field descriptions and errors. | `string` | `-` |
+| `maxLength` | Maximum length limit; in object form, `errorOnly` keeps over-limit text and reports an error state. | `number \| { length: number; errorOnly?: boolean }` | `0` |
+| `showWordLimit` | Displays the character counter. | `boolean` | `false` |
+| `wordLength` | Custom character counting function. In direct editing, the edit is discarded if `wordLength` synchronously replaces the value, locks the textarea, or unmounts it. | `(value: string) => number` | `-` |
+| `wordSlice` | Custom slicing function for enforcing `maxLength`. In direct editing, the edit is discarded if `wordSlice` synchronously replaces the value, locks the textarea, or unmounts it. | `(value: string, maxLength: number) => string` | `-` |
+| `modelModifiers` | Text model modifiers (such as trimming whitespace). | `{ trim?: boolean }` | `{}` |
+| `clearable` | Shows the clear button when non-empty. | `boolean` | `false` |
+| `emptyValue` | Value or factory function applied on clear. In direct editing, a clear is cancelled if this function synchronously replaces the value, locks the textarea, or unmounts it. | `string \| null \| (() => string \| null)` | `-` |
+| `emptyValues` | Values treated as empty. | `readonly unknown[]` | `[null, undefined, '']` |
+| `editMode` | Editing mode: `direct` edits in place; `click` or `dblclick` opens an editor popup where `Enter` starts a new line and `Ctrl+Enter` or `Command+Enter` confirms the draft. Cancelling discards queued text events and unfinished IME composition. | `'direct' \| 'click' \| 'dblclick'` | `'direct'` |
+| `open` | Controlled visibility of the delayed editor popup. | `boolean` | `-` |
+| `defaultOpen` | Initial visibility of the delayed editor popup in uncontrolled mode. | `boolean` | `false` |
+| `popupContainer` | Mount target for the delayed editor popup; pass `false` to mount inline. | `string \| HTMLElement \| false` | `-` |
+| `beforeCommit` | Commit guard receiving `value`, `previousValue`, `done`, and an abort `signal`; return a boolean, return a Promise, or call `done`. | `(payload: { value: string \| null; previousValue: string \| null }, done: (allowed?: boolean) => void, context: { signal: AbortSignal }) => void \| boolean \| Promise<void \| boolean>` | `-` |
+| `readPretty` | Enables the read-only presentation view. | `boolean` | `false` |
+| `emptyText` | Fallback text displayed when empty in `readPretty` or delayed editor trigger view. | `string` | `'-'` |
+| `instanceRef` | Ref receiving the imperative `TextareaHandle` (`textareaRef`, `focus`, `select`, and `blur`). | `Ref<TextareaHandle>` | `-` |
 
-### Render Props
+### Textarea Slots
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ Import `Textarea`, `TextareaProps`, `TextareaInstance`, `TextareaHandle`, `Texta
 | `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom clear control renderer receiving `{ clear, buttonProps }`. |
 | `renderRead` | `(value: string \| null, text: string) => ReactNode` | Custom renderer for the `readPretty` view. |
 
-### Event Callbacks
+### Textarea Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ Import `Textarea`, `TextareaProps`, `TextareaInstance`, `TextareaHandle`, `Texta
 | `onBlur` | `(event: FocusEvent<HTMLTextAreaElement>) => void` | Called when the native `<textarea>` loses focus. |
 | `onKeyDown` | `(event: KeyboardEvent<HTMLTextAreaElement>) => void` | Called on native `<textarea>` keydown events. |
 
-### Instance Methods
+### Textarea Methods
 
 `ref` (`TextareaInstance`, i.e., `HTMLTextAreaElement`) points directly to the mounted native `<textarea>`. `instanceRef` provides `TextareaHandle`, which exposes `readonly textareaRef: HTMLTextAreaElement | null` along with the methods below (in delayed editing modes, `focus` and `select` request opening the editor if closed):
 
@@ -72,3 +72,65 @@ Import `Textarea`, `TextareaProps`, `TextareaInstance`, `TextareaHandle`, `Texta
 | `focus` | `(options?: FocusOptions) => void` | Focuses the native `<textarea>` element. |
 | `select` | `() => void` | Selects all text inside the `<textarea>`. |
 | `blur` | `() => void` | Blurs the native `<textarea>` element. |
+
+## Types
+
+```ts
+import {
+  Textarea,
+  type TextareaAutoSize,
+  type TextareaEmits,
+  type TextareaExpose,
+  type TextareaHandle,
+  type TextareaInstance,
+  type TextareaMaxLength,
+  type TextareaProps,
+  type TextareaSlots,
+  type TextareaVariant,
+  type WordLength,
+  type WordSlice,
+} from '@cedar-design/ui-react'
+```
+
+```ts
+export type TextareaAutoSize = TextareaAutoSizeOptions
+export type TextareaMaxLength = InputMaxLength
+export type TextareaVariant = InputVariant
+export type TextareaInstance = HTMLTextAreaElement
+```
+
+## CSS Variables
+
+<!-- component-css-variables:start -->
+
+Use these variables to customize the component. Defaults may vary by the selector condition shown. Each variable applies to the corresponding size, variant and interaction states.
+
+<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
+
+| Variable                          | Default / condition                    | Affected styles                 |
+| --------------------------------- | -------------------------------------- | ------------------------------- |
+| `--c-textarea-caret-color`        | `var(--c-field-caret-color)`           | `caret-color`                   |
+| `--c-textarea-counter-color`      | `var(--c-sys-color-content-secondary)` | `color`                         |
+| `--c-textarea-counter-font-size`  | `var(--c-sys-font-size-xs)`            | `font-size`                     |
+| `--c-textarea-counter-margin-top` | `var(--c-sys-space-2)`                 | `margin-block-start`            |
+| `--c-textarea-font-size`          | `var(--c-sys-font-size-md)`            | `font-size`                     |
+| `--c-textarea-height`             | `auto`                                 | `height`                        |
+| `--c-textarea-line-height`        | `var(--c-line-height)`                 | `line-height`                   |
+| `--c-textarea-min-height`         | `var(--c-sys-control-height-xl)`       | `min-height`                    |
+| `--c-textarea-padding-horizontal` | `var(--c-sys-space-3)`                 | `padding`, `padding-inline-end` |
+| `--c-textarea-padding-vertical`   | `var(--c-sys-space-1)`                 | `padding`                       |
+| `--c-textarea-placeholder-color`  | `var(--c-sys-color-content-secondary)` | `color`                         |
+
+</div>
+
+Apply overrides to the rendered component root or the actual popup ancestor. For example, add the following class to that element and replace the value as needed:
+
+```css
+.component-theme {
+  --c-textarea-caret-color: var(--c-field-caret-color);
+}
+```
+
+Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. When rendered through a Portal, ordinary CSS variables inherit from the actual DOM mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
+
+<!-- component-css-variables:end -->

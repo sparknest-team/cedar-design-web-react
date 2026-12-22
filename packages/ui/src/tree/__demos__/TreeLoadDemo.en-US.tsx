@@ -25,7 +25,7 @@ export default function DepartmentTeams() {
   }
 
   return <section>
-    <button type="button" onClick={expandLoaded}>Expand loaded branches</button>
+    <CButton size="sm" onClick={expandLoaded}>Expand loaded branches</CButton>
     <output aria-live="polite">{expanded || "No expanded branches"}</output>
     <CTree ref={tree} aria-label="Departments loaded on demand" data={departments} loadMore={loadTeams} />
   </section>;

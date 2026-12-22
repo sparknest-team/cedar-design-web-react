@@ -5,7 +5,7 @@ export default function Reviewers() {
         <CAvatar>Ada</CAvatar><CAvatar>Kai</CAvatar><CAvatar>Jo</CAvatar>
       </CAvatarGroup>
       <CPopover title="Review status" content="Waiting for feedback.">
-        <button type="button">View status</button>
+        <CButton size="sm">View status</CButton>
       </CPopover>
     </section>
   );

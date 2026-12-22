@@ -20,7 +20,7 @@ export default function CascaderInlineMenu() {
           <CCascaderPanel options={options} value={value} pathMode
             onValueChange={next => { setValue(next); setOpen(false); }} />
         </div>}>
-        <button type="button" aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? id : undefined}>Choose a delivery region</button>
+        <CButton size="sm" aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? id : undefined}>Choose a delivery region</CButton>
       </InlineMenu>
       <p>Selection <output>{Array.isArray(value) ? value.join(" / ") : "No selection"}</output></p>
     </section>

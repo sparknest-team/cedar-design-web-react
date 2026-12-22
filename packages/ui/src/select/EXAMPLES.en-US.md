@@ -1,8 +1,12 @@
+Select one or multiple items from an option list with shared field presentation and controlled state via `value` and `onValueChange`.
+
+In `direct` multi-select mode, the dropdown lists candidate options while the field handles selected tags, single-item removal, and clearing. Confirmation editors retain a selected summary and clear action, keeping changes as a draft until confirmed.
+
 ## Basic examples
 
-### Basic usage
+### Basic
 
-Choose an option, then clear the selection.
+Click to open the option list, select an item to populate the field and close the dropdown, or clear to choose again. This example demonstrates single selection.
 
 <demo src="./__demos__/BasicSelection.en-US.tsx"></demo>
 
@@ -10,131 +14,99 @@ Choose an option, then clear the selection.
 
 ### Appearance configuration comparison
 
+Choose a dimension to compare all its values side by side while keeping other settings and content identical. Change the other settings to inspect combinations; input specimens share one value.
+
+Select inherits source `dir`. Standalone fields align to inline start; FormItem alignment still takes precedence when inherited. Explicit `left` / `right` alignment remains physical. Tags keep their array order and empty-search Backspace removes the last closable value. Dropdowns and picker panels retain source direction, including in a custom `popupContainer`.
+
 <demo src="./__demos__/AppearanceStates.en-US.tsx"></demo>
 
-### Control sizes
-
-Compare five control sizes and three variants, then clear and restore selected values to compare single-line tags.
+### Control Sizes
 
 <demo src="../field-decorator/__demos__/ControlSizes.en-US.tsx"></demo>
 
-### Label for an icon-trigger field
-
-<demo src="./__demos__/IconTriggerFieldLabel.en-US.tsx"></demo>
-
 ## Selection modes and options
 
-### Multiple selection
-
-Compare two ways to present multiple selections.
+### Multiple
 
 <demo src="./__demos__/MultipleSelection.en-US.tsx"></demo>
 
-### Option groups and selection
-
-Choose delivery stops from a group of route options.
-
-<demo src="./__demos__/SelectDemo.en-US.tsx"></demo>
-
 ### Single-selection confirmation
 
-Compare selecting immediately with saving the selection after confirmation.
+Applies only to overlay editing. Single selection commits and closes on choice by default; `needConfirm` keeps a draft until confirmation. Multiple selection defaults to confirmation. Submission still runs form validation and `beforeCommit`; rejection keeps the editor open.
 
 <demo src="./__demos__/SelectSingleConfirmation.en-US.tsx"></demo>
 
-### Identical labels, distinct values
-
-Remove the second selected device to remove ID 2 and keep ID 1.
+### Same Label
 
 <demo src="./__demos__/SelectDistinctValues.en-US.tsx"></demo>
 
-### Allow Create
+### Optgroup
 
-Enter a new city in either the single or multiple selector, then choose it from the menu.
+<demo src="./__demos__/SelectCityGroups.en-US.tsx"></demo>
+
+### Group Spacing
+
+<demo src="./__demos__/SelectGroupSpacing.en-US.tsx"></demo>
+
+### Managing selected items
+
+Confirmation multi-select editors provide a selected count and clear action at the top of the panel. Removable tags update the draft first; canceling or closing restores the previous value, while confirming commits via `onValueChange`. Disabled selections are preserved, actions pause during async confirmation, and the panel clear action is independent of the field clear icon.
+
+### Options Review
+
+<demo src="./__demos__/SelectChildOptions.en-US.tsx"></demo>
+
+### Allow Create
 
 <demo src="./__demos__/SelectCreateOption.en-US.tsx"></demo>
 
 ### Fallback Option
 
-Show missing city values with a custom fallback label in single and multiple selection.
-
 <demo src="./__demos__/SelectFallbackOption.en-US.tsx"></demo>
-
-### Option groups
-
-<demo src="./__demos__/SelectCityGroups.en-US.tsx"></demo>
-
-### Group spacing
-
-Open the menu to compare group title spacing and the starting alignment of labels.
-
-<demo src="./__demos__/SelectGroupSpacing.en-US.tsx"></demo>
-
-### Child component options
-
-<demo src="./__demos__/SelectChildOptions.en-US.tsx"></demo>
 
 ## Search and filtering
 
-### Filterable selection
+### Filterable
 
 <demo src="./__demos__/SelectFilterableCities.en-US.tsx"></demo>
 
-### Retaining a query
-
-Compare what happens to the query when the options close.
-
-<demo src="./__demos__/RetainedQuery.en-US.tsx"></demo>
-
-### Searching with an input method
-
-Enter 上海 in the field or dialog and confirm the input method candidate before selecting a pickup location.
-
-<demo src="./__demos__/PickupSearch.en-US.tsx"></demo>
-
 ### Search Matching
 
-Change the matching fields and case sensitivity, then search for Apple, apple, or USER_A.
+`searchFields` is a readonly `('label' | 'value')[]`, defaulting to `['label']`. Multiple fields use OR matching, case-insensitive by default. `['value', 'label']` searches codes and names; `fieldNames` maps semantic fields to business fields. An empty array matches no items for a nonempty query. Values are compared as strings; object traversal, object values and pinyin matching require a custom `filterOption` callback.
 
 <demo src="./__demos__/SelectSearchMatching.en-US.tsx"></demo>
 
-### Dropdown scrolling
+### Dropdown Scroll
 
 <demo src="./__demos__/SelectDropdownScroll.en-US.tsx"></demo>
 
-### Virtual list
+### Virtual List
 
 <demo src="./__demos__/SelectVirtualScroll.en-US.tsx"></demo>
 
 ## Content and dropdown customization
 
-### Custom selected content
-
-The selected city displays a plus icon next to its name.
-
-<demo src="./__demos__/SelectedSummary.en-US.tsx"></demo>
-
-### Selected tag styles
+### Tag Props
 
 <demo src="./__demos__/SelectTagOptions.en-US.tsx"></demo>
 
-### Custom dropdown header
+### Custom Header
 
 <demo src="./__demos__/SelectMenuRegions.en-US.tsx"></demo>
 
-### Custom dropdown footer
+### Custom Footer
 
 <demo src="./__demos__/SelectMenuFooter.en-US.tsx"></demo>
 
+### Custom Label
+
+<demo src="./__demos__/SelectedSummary.en-US.tsx"></demo>
+
 ### Slots Review
 
+Use the option's plain-text `label` for search, `renderOption` for list content, and `renderLabel` for the selected label. Group options with `{ isGroup: true, label, options }`.
+
 <demo src="./__demos__/SelectPresentationSlots.en-US.tsx"></demo>
-
-### External option actions
-
-Open the list to view North shop hours from a button outside it. Return to the field to choose a pickup location with the arrow keys and Enter.
-
-<demo src="__demos__/ExternalOptionAction.en-US.tsx"></demo>
 
 ## Value model and linked fields
 
@@ -142,112 +114,62 @@ Open the list to view North shop hours from a button outside it. Return to the f
 
 <demo src="./__demos__/SelectSelectionDataFlow.en-US.tsx"></demo>
 
-### Empty recognition and clear output
+### Linkage
 
-Clear each selector and compare the resulting model values.
-
-<demo src="./__demos__/SelectEmptyValues.en-US.tsx"></demo>
-
-### Linked selections
-
-Changing the province clears the city selection and updates its options.
+Demonstrates linked selection fields where changing the primary selection resets and updates the dependent options.
 
 <demo src="./__demos__/SelectLinkedFields.en-US.tsx"></demo>
 
-### Interactive states
+### Custom field names
 
-<demo src="./__demos__/SelectFieldStates.en-US.tsx"></demo>
+Use `fieldNames` to map custom keys in `options` items to `value`, `label`, `disabled`, `tagProps`, and `render`.
+
+### Empty recognition and clear output
+
+This example keeps an empty string as the valid All option and clears to `null`. Compare the selected All option with the cleared state in the model output. Deleting the search query does not remove the selected value. The additional fields show multiple selection clearing to `[]` and a factory explicitly producing `undefined`, each with its own model output.
+
+<demo src="./__demos__/SelectEmptyValues.en-US.tsx"></demo>
 
 ### Interaction state comparison
 
-Open the direct menu, then disable the field or make it read-only. The menu closes and waits for explicit activation after editing is restored.
+Toggle disabled and read-only states, then interact with the same instance. Recovery controls remain outside the target.
 
-<demo src="./__demos__/SelectInteractionGuard.en-US.tsx"></demo>
+<demo src="./__demos__/SelectFieldStates.en-US.tsx"></demo>
 
 ## Async data and search
 
 ### Loading
 
-Toggle loading to compare the default indicator, loading line, and multiple selection.
-
 <demo src="./__demos__/LoadingIndicator.en-US.tsx"></demo>
 
-### Async options and refresh
-
-Check the selected label during a failed request and after refreshing.
-
-<demo src="./__demos__/SelectFocusAndRefresh.en-US.tsx"></demo>
-
-### Remote search
+### Search
 
 <demo src="./__demos__/SelectRemoteResults.en-US.tsx"></demo>
 
-### Remote search and cancellation
-
-Compare queries canceled on close with the query sent again on refresh.
-
-<demo src="./__demos__/SelectSearchCancellation.en-US.tsx"></demo>
-
-### Async device labels
-
-Load the devices to resolve the saved ID to a name. Select up to three devices.
+### Async Devices
 
 <demo src="./__demos__/SelectAsyncDevices.en-US.tsx"></demo>
 
-### Load options on initialization and search
-
-<demo src="./__demos__/SelectRequestOptions.en-US.tsx"></demo>
-
-### Replacing an asynchronous source
-
-Switch catalogs or supply an empty array, then resolve the older request to verify that only the current source provides options.
-
-<demo src="./__demos__/SelectAsyncReplacement.en-US.tsx"></demo>
-
-### Shared asynchronous data source
+### Async Source
 
 <demo src="./__demos__/SelectSharedSource.en-US.tsx"></demo>
 
-### Sharing a loaded option array
+### Async Data
 
-The parent loads one catalog for both fields and passes the same array and loading state to each Select.
-
-<demo src="./__demos__/SelectSharedDevices.en-US.tsx"></demo>
+<demo src="./__demos__/SelectRequestOptions.en-US.tsx"></demo>
 
 ## Configuration and lifecycle
-
-### Copying and editing
-
-<demo src="./__demos__/SelectOpenTarget.en-US.tsx"></demo>
-
-### Custom trigger
-
-Open the list with an application-defined button.
-
-<demo src="./__demos__/CustomTrigger.en-US.tsx"></demo>
 
 ### Passthrough Options
 
 <demo src="./__demos__/SelectPlacementComparison.en-US.tsx"></demo>
 
-### Popup configuration and precedence
-
-Use the external button to control visibility. The nested settings position the 272 px menu above the narrow field. Switch the checkbox to compare mounting targets.
-
-<demo src="./__demos__/SelectPassthrough.en-US.tsx"></demo>
-
 ### Scheduler Lifecycle
 
 <demo src="./__demos__/SelectMenuLifecycle.en-US.tsx"></demo>
 
-### Navigation lifecycle
+### Copying and editing
 
-Open the list and move the highlight with the arrow keys. Close or deactivate the field, then reopen it to verify that the list returns to the saved stop.
+With `openTriggerTarget="icon"`, use the input area to edit or copy and the suffix button to open. Existing text remains copyable when editing or search is disabled.
 
-<demo src="./__demos__/SelectSchedulerLifecycle.en-US.tsx"></demo>
-
-### Scrollbar consumer lifecycle
-
-Use the wheel or drag the thumb to scroll. To close during a drag, focus the field, press Enter to open, then drag the thumb and press Escape while holding the pointer. Reopen the list to inspect its scroll position and counters.
-
-<demo src="./__demos__/SelectScrollLifecycle.en-US.tsx"></demo>
+<demo src="./__demos__/SelectOpenTarget.en-US.tsx"></demo>

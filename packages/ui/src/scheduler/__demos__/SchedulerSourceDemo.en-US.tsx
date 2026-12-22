@@ -14,7 +14,7 @@ export default function AreaRoster() {
   const [area, setArea] = useState("west");
   const { events, loading } = useSchedulerDataSource({ range, resourceIds: [area], requestEvents });
   return <section>
-    <button type="button" onClick={() => setArea(area === "west" ? "east" : "west")}>Switch area</button>
+    <CButton onClick={() => setArea(area === "west" ? "east" : "west")}>Switch area</CButton>
     <h3>{area === "west" ? "West" : "East"}</h3>
     <ul aria-busy={loading}>{events.map(shift => <li key={shift.id}>{shift.title}</li>)}</ul>
   </section>;

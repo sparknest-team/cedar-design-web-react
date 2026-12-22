@@ -2,17 +2,17 @@
 
 [React API reference](./API.en-US.md)
 
-Use `renderSummaryCell` to customize the content of summary rows. It receives the summary record, column and summary-row index. [Page subtotal example](./__demos__/CustomCell.en-US.tsx).
+Use `renderSummaryCell` to customize the content of summary rows. It receives the summary record, column and summary-row index. [Summary row example](./__demos__/TableSummary.en-US.tsx).
 
 Use `renderHead` to customize the visible `<thead>`. Spread the supplied props to retain the generated header rows and sticky behavior. Return `null` to use the default header.
 
-Use `renderHeaderCellElement` to customize a native column header. Spread the supplied `props` to keep the generated ID, column span and sort or resize controls. Return `null` to use the default header. For a split table, `surface` identifies the visible header, data header or summary header. Hidden headers use the renderer’s explicit accessible name or label reference and only the visible header renders controls. [Custom header example](./__demos__/CustomHeader.en-US.tsx).
+Use `renderHeaderCellElement` to customize a native column header. Spread the supplied `props` to keep the generated ID, column span and sort or resize controls. Return `null` to use the default header. For a split table, `surface` identifies the visible header, data header or summary header. Hidden headers use the renderer’s explicit accessible name or label reference and only the visible header renders controls.
 
-Use `renderCellElement` to customize the native `<td>` of a data or summary cell. Spread the supplied `props` to retain content, spans, events and header references. An explicit `headers` value must reference header IDs in the same table. [Custom cell example](./__demos__/CustomCell.en-US.tsx).
+Use `renderCellElement` to customize the native `<td>` of a data or summary cell. Spread the supplied `props` to retain content, spans, events and header references. An explicit `headers` value must reference header IDs in the same table.
 
-Use `renderRow` with `record`, `rowIndex`, and `props` to customize data, nested and summary rows. Spread the supplied props onto a native `<tr>` to preserve cells and table events. Virtual tables omit automatic row positions while this renderer is present. [Custom row example](./__demos__/CustomRow.en-US.tsx).
+Use `renderRow` with `record`, `rowIndex`, and `props` to customize data, nested and summary rows. Spread the supplied props onto a native `<tr>` to preserve cells and table events. Virtual tables omit automatic row positions while this renderer is present. [Custom table elements example](./__demos__/CustomTableElements.en-US.tsx).
 
-Use `renderBody` to customize the generated `<tbody>` for both normal and virtual tables. Spread the supplied props onto the native body to preserve rows, measurements and striping. A virtual table calls the renderer for each mounted row group. With a custom body, the table omits its automatic virtual row count and indices and keeps the cell-to-header associations. [Custom body example](./__demos__/CustomBody.en-US.tsx).
+Use `renderBody` to customize the generated `<tbody>` for both normal and virtual tables. Spread the supplied props onto the native body to preserve rows, measurements and striping. A virtual table calls the renderer for each mounted row group. With a custom body, the table omits its automatic virtual row count and indices and keeps the cell-to-header associations.
 
 Virtual scrolling mounts the visible window and any complete row spans that intersect it. Overlapping spans share a native row group.
 
@@ -45,25 +45,35 @@ export default function WarehouseInventory() {
   return (
     <CConfigProvider locale={cedarEnUS}>
       <section aria-label="Warehouse inventory">
-        <label>
-          <input type="checkbox" checked={shortList} onChange={(event) => setShortList(event.target.checked)} />
-          Show only the first two bins
-        </label>
-        <label>
-          <input type="checkbox" checked={customScrollbar} onChange={event => setCustomScrollbar(event.target.checked)}/>
-          Use custom scrollbar
-        </label>
-        <label>
-          <input type="checkbox" checked={stickyPager} onChange={event => setStickyPager(event.target.checked)}/>
-          Pin pagination
-        </label>
-        {stickyPager && <label>
-          <input type="checkbox" checked={externalPager} onChange={event => setExternalPager(event.target.checked)}/>
-          Move pagination outside the table
-        </label>}
-        <CTable paginationLeft={<label>Inventory note <input /></label>}
-          scrollbar={customScrollbar && { type: "track" }} columnResizable maxHeight={240} data={shortList ? bins.slice(0, 2) : bins} columns={columns} stickyPagination={stickyPager} pagination={stickyPager && {pageSize: 20, container: externalPager ? pagerHost ?? undefined : undefined}} expandable={{}} stickyHeader={12}
-          virtualListProps={{ estimatedSize: 36, buffer: 2 }} />
+        <CSpace wrap style={{ marginBottom: 12 }}>
+          <CCheckbox checked={shortList} onValueChange={(v) => setShortList(v === true)}>
+            Show only the first two bins
+          </CCheckbox>
+          <CCheckbox checked={customScrollbar} onValueChange={(v) => setCustomScrollbar(v === true)}>
+            Use custom scrollbar
+          </CCheckbox>
+          <CCheckbox checked={stickyPager} onValueChange={(v) => setStickyPager(v === true)}>
+            Pin pagination
+          </CCheckbox>
+          {stickyPager && (
+            <CCheckbox checked={externalPager} onValueChange={(v) => setExternalPager(v === true)}>
+              Move pagination outside the table
+            </CCheckbox>
+          )}
+        </CSpace>
+        <CTable
+          paginationLeft={<CInput aria-label="Inventory note" placeholder="Inventory note" />}
+          scrollbar={customScrollbar && { type: "track" }}
+          columnResizable
+          maxHeight={240}
+          data={shortList ? bins.slice(0, 2) : bins}
+          columns={columns}
+          stickyPagination={stickyPager}
+          pagination={stickyPager && { pageSize: 20, container: externalPager ? pagerHost ?? undefined : undefined }}
+          expandable={{}}
+          stickyHeader={12}
+          virtualListProps={{ estimatedSize: 36, buffer: 2 }}
+        />
         <div ref={setPagerHost} />
       </section>
     </CConfigProvider>

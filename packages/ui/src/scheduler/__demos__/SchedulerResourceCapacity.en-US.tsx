@@ -101,7 +101,7 @@ export default function SchedulerResourceCapacity() {
               key={+span.start}
               status={span.exceeded ? "danger" : "success"}
             >
-              {format(span.start)}–{format(span.end)}：{span.load}/
+              {format(span.start)}–{format(span.end)}: {span.load}/
               {span.capacity}{" "}
               {span.exceeded ? "Over capacity" : "Within capacity"}
             </CTag>

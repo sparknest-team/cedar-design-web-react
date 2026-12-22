@@ -1,8 +1,10 @@
+Show a loading indicator on its own, wrapped around content, or attached as an overlay to an existing container via `LoadingOverlay`.
+
 ## Basic examples
 
 ### Basic usage
 
-A standalone indicator announces its text through a status region.
+Display a standalone loading indicator and tip text announced through a status region.
 
 <demo src="./__demos__/LoadingBasic.en-US.tsx"></demo>
 
@@ -10,7 +12,7 @@ A standalone indicator announces its text through a status region.
 
 ### Loading shape, size and color
 
-Compare the size, color and shape of five loading indicators.
+Compare the shape (`type`), size (`size`), and color (`color`) of loading indicators while keeping container masks and overlay mounting separate.
 
 <demo src="./__demos__/LoadingAppearance.en-US.tsx"></demo>
 
@@ -18,14 +20,14 @@ Compare the size, color and shape of five loading indicators.
 
 ### Wrap
 
-Toggle the loading mask on the introduction card.
+Wrap content inside `Loading` and toggle the loading mask on the introduction card via `loading`.
 
 <demo src="./__demos__/LoadingDemo.en-US.tsx"></demo>
 
 ## Content and presentation
 
-### Overlay on an existing element
+### Directive
 
-Attach LoadingOverlay to an existing area as the React equivalent of the Vue directive example.
+In React, attach `LoadingOverlay` to an existing container element via `host` while preserving its content structure. Both examples manage their loading state independently in a vertical `Space`, so closing one does not affect the other mask.
 
 <demo src="./__demos__/OverlayDemo.en-US.tsx"></demo>

@@ -14,7 +14,6 @@ export default function TimeRangeSteps() {
         12 小时面板，模型仍为 HH:mm:ss
       </CCheckbox>
       <CTimeRange
-        aria-label="配送时段"
         value={value}
         onValueChange={setValue}
         format="HH:mm:ss"
@@ -22,7 +21,7 @@ export default function TimeRangeSteps() {
         step={step}
         style={{ width: "100%", maxWidth: 360 }}
       />
-      <span><output aria-label="已保存范围">{value?.join(" / ")}</output></span>
+      <span>{value === undefined ? "undefined" : JSON.stringify(value)}</span>
     </CSpace>
   );
 }

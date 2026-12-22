@@ -11,14 +11,13 @@ export default function CalendarControlled() {
 
   return (
     <CConfigProvider locale={cedarEnUS}>
-      <div style={{display: "flex", flexWrap: "wrap", gap: 12}}>
-        <button type="button" onClick={() => setValue(new Date(2024, 5, 3))}>
+      <div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12}}>
+        <CButton size="sm" onClick={() => setValue(new Date(2024, 5, 3))}>
           Set to June 3, 2024
-        </button>
-        <label>
-          <input type="checkbox" checked={allowSelect} onChange={event => setAllowSelect(event.target.checked)} />
+        </CButton>
+        <CCheckbox checked={allowSelect} onValueChange={checked => setAllowSelect(checked === true)}>
           Allow selecting dates
-        </label>
+        </CCheckbox>
       </div>
       <CCalendar aria-label="Controlled calendar" panel panelWidth={320} style={{maxWidth: "100%"}}
         value={value} allowSelect={allowSelect}

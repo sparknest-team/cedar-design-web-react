@@ -1,8 +1,10 @@
+展示容器内可容纳的项目，并将超出空间的项目折叠汇总到溢出提示中。
+
 ## 基础示例
 
 ### 基础用法
 
-改变容器宽度或计数提示，观察隐藏数量。
+改变容器宽度或切换 `renderOverflow` 计数提示，通过 `onChange` 观察隐藏数量变化。
 
 <demo src="./__demos__/OverflowListDemo.zh-CN.tsx"></demo>
 
@@ -10,14 +12,6 @@
 
 ### 折叠方向
 
-切换逻辑起点与末尾，观察 RTL 下的可见项。设置最少保留数量可保持所有项目。
+通过 `from` 设置从逻辑起点或末尾开始折叠，结合 `dir="rtl"` 观察可见项；将 `min` 设为项目总数可保留全部项目。
 
 <demo src="./__demos__/OverflowListDirection.zh-CN.tsx"></demo>
-
-## 更多示例
-
-### 保留折叠项的编辑草稿
-
-编辑发货备注，收窄列表，再展开。备注保存在父组件中，折叠项恢复时仍显示原来的内容。
-
-<demo src="./__demos__/OverflowDraft.zh-CN.tsx"></demo>

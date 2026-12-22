@@ -6,6 +6,7 @@ export const dialogProps = {
   defaultOpen: Boolean,
   topDivider: Boolean,
   bottomDivider: Boolean,
+  flush: Boolean,
   dir: String,
   width: [Number, String],
   top: [Number, String],

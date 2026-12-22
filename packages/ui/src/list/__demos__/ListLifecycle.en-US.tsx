@@ -20,15 +20,15 @@ export default function ListLifecycle() {
   return (
     <div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-        <button type="button" onClick={() => { setNextParcel(null); setVisible(value => !value); }}>
+        <CButton size="sm" onClick={() => { setNextParcel(null); setVisible(value => !value); }}>
           {visible ? "Hide list" : "Restore position"}
-        </button>
-        <button type="button" disabled={!visible} onClick={() => list.current?.scrollIntoView({ key: 50 })}>
+        </CButton>
+        <CButton size="sm" disabled={!visible} onClick={() => list.current?.scrollIntoView({ key: 50 })}>
           Find parcel 50
-        </button>
-        <button type="button" disabled={visible} onClick={() => { setNextParcel(80); setVisible(true); }}>
+        </CButton>
+        <CButton size="sm" disabled={visible} onClick={() => { setNextParcel(80); setVisible(true); }}>
           Restore and find parcel 80
-        </button>
+        </CButton>
       </div>
       <Activity mode={visible ? "visible" : "hidden"}>
         <CList ref={list} data={rows}

@@ -10,6 +10,8 @@ import { isTabStop } from "../_utils/focusable";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { useDirectPickerOpen } from "../_components/picker-field/use-direct-picker-open";
 import { FieldEditor, type CommitGuard, type FieldEditorHandle } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
+import { useConfig } from "../config-provider/context";
 import { cloneEditorValue } from "../_components/clone-editor-value";
 import { FieldDecorator } from "../_components/FieldDecorator";
 import { FieldClearButton } from "../_components/FieldClearButton";
@@ -84,6 +86,7 @@ function Field(props:Props & {instanceRef:Ref<TimeInstance>}) {
   const attrs = children == null && !renderSelected ? directRoot : fieldAttrs;
   const presentation=range ? timeRangePickerProps : timePickerProps;
   const rules={format,defaultFormat,use12Hours,step,min,max,disabledHours,disabledMinutes,disabledSeconds,showNextDay};
+  const config = useConfig();
   const group = useContext(InputGroupContext);
   const {settings,controlId}=useFormField(id);
   useFieldEmptyValues(settings, emptyValues);
@@ -209,7 +212,7 @@ function Field(props:Props & {instanceRef:Ref<TimeInstance>}) {
     return props.renderRead ? content : text;
   }
   if(pretty) {
-    return <div {...fieldAttrs} id={controlId} className={className} style={style} aria-label={label} aria-labelledby={labelId} aria-describedby={description}>{readContent()}</div>;
+    return <div {...fieldAttrs} id={controlId} className={fieldReadClass(resolvedSize, settings.size, config, className)} style={style} aria-label={label} aria-labelledby={labelId} aria-describedby={description}>{readContent()}</div>;
   }
   const common={...panelPresentation(presentation),...rules,disableConfirm,hideDisabledOptions,renderExtra};
   if(mode!=="direct") {
@@ -221,7 +224,8 @@ function Field(props:Props & {instanceRef:Ref<TimeInstance>}) {
       blocked,referenceAriaDisabled:locked ? true : fieldAttrs["aria-disabled"] ?? null,
       copyValue:cloneEditorValue,equal:sameTimeInput,publish,publishShortcut:publish,confirmOncePerSelection:true,
       valid:(v:typeof model)=>vacant(v) || getTimeCommitValue(v,rules,range)!==undefined};
-    return <div {...fieldAttrs} className={className} style={style}>{props.range ?
+    const timeBase = props.range ? "c-time-range-picker" : "c-time-picker";
+    return <div {...fieldAttrs} className={[timeBase, `${timeBase}--${mode}`, "c-field-presentation-host", className].filter(Boolean).join(" ")} style={style}>{props.range ?
       <FieldEditor<TimeRangeModelValue> {...shared} value={Array.isArray(model) ? model : model==null ? model : undefined}
         options={{...options,beforeCommit:props.beforeCommit}}
         onClosed={resetRangeEditor}

@@ -9,6 +9,7 @@ import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { fieldsetDisablesControl, useFieldsetDisabled } from "../_utils/use-fieldset-disabled";
 import {useCallback, useContext, useId, useRef, useState, type KeyboardEventHandler, type FocusEventHandler, type RefObject, type ReactNode, type AriaAttributes, type ComponentProps, type ReactElement, type KeyboardEvent} from "react";
 import {FieldEditor, type EditorOptions, type FieldEditorHandle} from "../_components/FieldEditor";
+import {fieldReadClass} from "../_components/field-edit-mode";
 import {cloneEditorValue, sameEditorSnapshot} from "../_components/clone-editor-value";
 import {SelectedOptions} from "../_components/SelectedOptions";
 import {FieldClearButton} from "../_components/FieldClearButton";
@@ -99,7 +100,7 @@ export interface DirectTreeSelectProps extends Omit<ComponentProps<typeof TreeSe
 export function DirectTreeSelect(props: DirectTreeSelectProps) {
   const {t, i18nMessage} = useI18n();
   const group = useContext(InputGroupContext);
-  const {status: formStatus, feedbackStatus} = useContext(FormFieldContext);
+  const {status: formStatus, size: formSize, feedbackStatus} = useContext(FormFieldContext);
   const {describe} = useFormErrorDescription();
   const resolvedStatus = props.inlineEditor ? undefined : (props.status ?? group?.status ?? formStatus);
   const resolvedInvalid = props["aria-invalid"] ?? (resolvedStatus === "danger" ? true : undefined);
@@ -107,7 +108,9 @@ export function DirectTreeSelect(props: DirectTreeSelectProps) {
   const [focused, setFocused] = useState(false);
   const keyboard = useRef<TreeKeyboardDelegate>(null);
   const [activeId,setActiveId] = useState<string>();
-  const { dir } = useConfig();
+  const config = useConfig();
+  const { dir, size: configSize } = config;
+  const resolvedSize = props.size ?? group?.size ?? formSize ?? configSize ?? "md";
   const [field,setField] = useState<HTMLElement | null>(null);
   const disabledByFieldset = useFieldsetDisabled(field);
   const disabled = disabledByFieldset || props.disabled;
@@ -312,9 +315,9 @@ export function DirectTreeSelect(props: DirectTreeSelectProps) {
   if (props.readPretty) {
     const value = controlled ? props.value : rawLocal;
     const readText = text || (props.emptyText ?? "-");
-    return <div id={props.id} role="group" className="c-field-presentation__read" {...aria}>
+    return <div className="c-tree-select c-tree-select--read-pretty c-field-presentation-host"><div id={props.id} role="group" className={fieldReadClass(resolvedSize, formSize, config)} {...aria}>
       {props.renderRead ? props.renderRead({value,text}) : readText}
-    </div>;
+    </div></div>;
   }
   if (deferred) {
     const value = controlled ? props.value : rawLocal;
@@ -322,7 +325,7 @@ export function DirectTreeSelect(props: DirectTreeSelectProps) {
       if (!controlled) {setRawLocal(next); setLocal(next);}
       props.onChange?.(next);
     }
-    return <FieldEditor<TreeSelectValue | undefined> editorRef={props.editorRef} referenceRef={attachField} id={props.id ?? treeId}
+    return <div className={`c-tree-select c-tree-select--${props.editMode ?? "click"} c-field-presentation-host`}><FieldEditor<TreeSelectValue | undefined> editorRef={props.editorRef} referenceRef={attachField} id={props.id ?? treeId}
       options={{...props,placeholder,open:requestedOpen,onOpenChange:updateEditorOpen}} value={value} text={text} blocked={!!(props.disabled || props.readOnly)}
       referenceAriaDisabled={props.disabled ? true : props["aria-disabled"] ?? null}
       commitClearOnSelection copyValue={cloneEditorValue} equal={sameEditorSnapshot} valid={() => !props.loading} publish={publish}
@@ -334,7 +337,7 @@ export function DirectTreeSelect(props: DirectTreeSelectProps) {
       } : undefined}
       renderField={(draft,update,pending,_confirm,_select,readDraft,canEdit) => <DirectTreeSelect {...props} editMode="direct" inlineEditor
         editorCanInteract={canEdit} fieldRef={undefined} value={draft ?? null} readDraft={readDraft} open readOnly={pending} clearable={false}
-        inputValue={query} onInputValueChange={updateQuery} onChange={update}/>}/>;
+        inputValue={query} onInputValueChange={updateQuery} onChange={update}/>}/></div>;
   }
   function selectKeys(keys: TreeNodeValue[]) {
     const session = opening.current;
@@ -391,7 +394,7 @@ export function DirectTreeSelect(props: DirectTreeSelectProps) {
           iconOnly && "c-selection-field--icon-trigger",
         ].filter(Boolean).join(" ")}
         value={text || query} focused={focused || open} disabled={disabled} readOnly={props.readOnly} loading={props.loading}
-        loadingMode={props.loadingMode} size={props.size ?? group?.size} status={resolvedStatus} variant={props.variant ?? group?.variant ?? "outline"}
+        loadingMode={props.loadingMode} size={resolvedSize} status={resolvedStatus} variant={props.variant ?? group?.variant ?? "outline"}
         prefix={props.prefix} loadingIcon={props.loadingIcon} renderClearIcon={props.renderClearIcon}
         suffix={<>
           {props.inlineEditor && open && searchable && query && <FieldClearButton

@@ -1,20 +1,26 @@
 import { useState } from "react";
+import type { UploadFileItem } from "@cedar-design/ui-react/upload";
 
 const listTypes = ["text", "picture", "picture-card"] as const;
 const statuses = ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"] as const;
-const sampleUrl = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#e0e7ff"/><circle cx="88" cy="24" r="10" fill="#fbbf24"/><path d="M0 80L40 28L75 68L95 44L120 80Z" fill="#6750a4"/></svg>');
-const initialFiles = [
+const sampleUrl =
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#e0e7ff"/><circle cx="88" cy="24" r="10" fill="#fbbf24"/><path d="M0 80L40 28L75 68L95 44L120 80Z" fill="#6750a4"/></svg>',
+  );
+const initialFiles: UploadFileItem[] = [
   {
     uid: "sample-1",
     name: "示意图.svg",
     type: "image/svg+xml",
     url: sampleUrl,
-    status: "success" as const,
+    status: "success",
     percent: 100,
   },
 ];
 
 export default function Appearance() {
+  const [files, setFiles] = useState<UploadFileItem[]>(initialFiles);
   const [listType, setListType] = useState<(typeof listTypes)[number]>("picture");
   const [status, setStatus] = useState<(typeof statuses)[number]>("default");
   const [axis, setAxis] = useState("status");
@@ -48,7 +54,9 @@ export default function Appearance() {
           />
         </CFormItem>
       </CForm>
-      <p>选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。</p>
+      <p className="demo-config-comparison-hint">
+        选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。
+      </p>
       <CRadioGroup
         aria-label="对比配置"
         options={["listType", "status"]}
@@ -80,7 +88,14 @@ export default function Appearance() {
                 {`${axis}=${sample.label}`}
               </code>
             </p>
-            <CUpload aria-label={axis + "=" + sample.label} defaultValue={initialFiles} autoUpload={false} listType={sample.listType} status={sample.status} />
+            <CUpload
+              aria-label={axis + "=" + sample.label}
+              value={files}
+              onValueChange={setFiles}
+              autoUpload={false}
+              listType={sample.listType}
+              status={sample.status}
+            />
           </section>
         ))}
       </div>

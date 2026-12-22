@@ -1,3 +1,5 @@
+Display determinate or indeterminate task progress as a linear bar or circular ring.
+
 ## Basic examples
 
 ### Basic usage

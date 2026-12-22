@@ -1,32 +1,72 @@
 import { useState } from "react";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
+import type { InputNumberValue } from "@cedar-design/ui-react/input-number";
+
 export default function FormReadingPlaceholders() {
-  const [readPretty, setReadPretty] = useState(true);
-  const [emptyText, setEmptyText] = useState("");
-  const [model, setModel] = useState({ account: "", code: "", nickname: "", quantity: "0" });
-  function change(key: keyof typeof model, value: string | null) {
-    setModel(previous => ({ ...previous, [key]: value ?? "" }));
-  }
+  const [reading, setReading] = useState(true);
+  const [emptyText, setEmptyText] = useState("-");
+  const [model, setModel] = useState<{
+    name: string | null;
+    code: string | null;
+    nickname: string | null;
+    quantity: InputNumberValue;
+  }>({
+    name: null,
+    code: null,
+    nickname: null,
+    quantity: 0,
+  });
+
   return (
-    <CConfigProvider locale={cedarEnUS}>
-      <>
-        <label><input type="checkbox" checked={readPretty} onChange={event => setReadPretty(event.currentTarget.checked)} /> {"Reading mode"}</label>{" "}
-        <label>{"Form placeholder"} <input value={emptyText} placeholder="—" onChange={event => setEmptyText(event.currentTarget.value)} /></label>
-        <CForm model={model} layout="vertical" readPretty={readPretty} emptyText={emptyText || "—"}>
-          <CForm.Item field="account" label={"Account"}>
-            <CInput value={model.account} onValueChange={value => change("account", value)} />
-          </CForm.Item>
-          <CForm.Item field="code" label={"Code"} emptyText={"Code pending"}>
-            <CInput value={model.code} onValueChange={value => change("code", value)} />
-          </CForm.Item>
-          <CForm.Item field="nickname" label={"Display name"}>
-            <CInput emptyText={"No display name"} value={model.nickname} onValueChange={value => change("nickname", value)} />
-          </CForm.Item>
-          <CForm.Item field="quantity" label={"Quantity"}>
-            <CInput type="number" value={model.quantity} onValueChange={value => change("quantity", value)} />
-          </CForm.Item>
-        </CForm>
-      </>
-    </CConfigProvider>
+    <CSpace direction="column" align="stretch">
+      <p>
+        Initially, reading mode shows “-” for Name, overrides for Code and Nickname, and the valid number 0 for Quantity.
+      </p>
+      <CSpace wrap align="center">
+        <CCheckbox checked={reading} onValueChange={next => setReading(next === true)}>
+          Reading mode
+        </CCheckbox>
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="Empty placeholder text"
+          value={emptyText}
+          options={[
+            { label: "Default “-”", value: "-" },
+            { label: "Use “No data”", value: "No data" },
+          ]}
+          onValueChange={next => setEmptyText(String(next))}
+        />
+      </CSpace>
+      <CForm model={model} layout="vertical" readPretty={reading} emptyText={emptyText}>
+        <CFormItem field="name" label="Name: inherits Form">
+          <CInput
+            value={model.name}
+            onValueChange={name => setModel(previous => ({ ...previous, name }))}
+          />
+        </CFormItem>
+        <CFormItem field="code" label="Code: FormItem override" emptyText="Unassigned">
+          <CInput
+            value={model.code}
+            onValueChange={code => setModel(previous => ({ ...previous, code }))}
+          />
+        </CFormItem>
+        <CFormItem field="nickname" label="Nickname: field override" emptyText="Unassigned">
+          <CInput
+            emptyText="Anonymous"
+            value={model.nickname}
+            onValueChange={nickname => setModel(previous => ({ ...previous, nickname }))}
+          />
+        </CFormItem>
+        <CFormItem field="quantity" label="Quantity">
+          <CInputNumber
+            value={model.quantity}
+            onValueChange={quantity => setModel(previous => ({ ...previous, quantity }))}
+          />
+        </CFormItem>
+      </CForm>
+      <p>
+        Current model: <output>{JSON.stringify(model)}</output>
+      </p>
+    </CSpace>
   );
 }

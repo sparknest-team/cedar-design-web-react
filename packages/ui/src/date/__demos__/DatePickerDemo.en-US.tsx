@@ -30,7 +30,7 @@ export default function DeliveryDates() {
         <CDateRangePicker
           value={window}
           renderExtra={() => <p>Choose both dates before saving the delivery window.</p>}
-          actions={({confirm, disabled}) => <button type="button" disabled={disabled} onClick={confirm}>Save delivery window</button>}
+          actions={({confirm, disabled}) => <CButton disabled={disabled} onClick={confirm}>Save delivery window</CButton>}
           disableConfirm={false}
           onChange={(value) => {
             if (

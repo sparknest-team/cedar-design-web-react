@@ -5,14 +5,20 @@ export default function ListSize() {
 
   return (
     <div>
-      <label>
-        行尺寸{" "}
-        <select value={size} onChange={event => setSize(event.target.value as typeof size)}>
-          <option value="sm">小</option>
-          <option value="md">中</option>
-          <option value="lg">大</option>
-        </select>
-      </label>
+      <CRadioGroup
+        variant="enclosed"
+        size="sm"
+        aria-label="行尺寸"
+        value={size}
+        options={[
+          { label: "小", value: "sm" },
+          { label: "中", value: "md" },
+          { label: "大", value: "lg" },
+        ]}
+        onValueChange={next => {
+          if (next === "sm" || next === "md" || next === "lg") setSize(next);
+        }}
+      />
       <CList size={size}>
         <CListItem>前台</CListItem>
         <CListItem>南门</CListItem>

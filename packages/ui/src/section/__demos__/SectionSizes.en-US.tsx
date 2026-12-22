@@ -37,31 +37,73 @@ export default function SectionSizes() {
   return (
     <div>
       <div style={{display: "flex", flexWrap: "wrap", gap: 12, marginBlockEnd: 12}}>
-        <label>Section size <select value={size} onChange={event => setSize(event.target.value as SectionSize)}>
-          {sizes.map(value => <option key={value}>{value}</option>)}
-        </select></label>
-        <label>Heading level <select value={level} onChange={event => setLevel(Number(event.target.value) as SectionHeadingLevel)}>
-          {levels.map(value => <option key={value} value={value}>h{value}</option>)}
-        </select></label>
-        <label>Section variant <select value={variant} onChange={event => setVariant(event.target.value as SectionVariant)}>
-          {variants.map(value => <option key={value}>{value}</option>)}
-        </select></label>
-        <label>Section status <select value={status} onChange={event => setStatus(event.target.value as SectionStatus)}>
-          {statuses.map(value => <option key={value}>{value}</option>)}
-        </select></label>
-        <label>Marker placement <select value={showTitle ? preferredPlacement : "section"} disabled={!showMarker || !showTitle}
-          onChange={event => setPlacement(event.target.value as SectionMarkerPlacement)}>
-          <option value="title">Beside the title</option>
-          <option value="section">Along the section</option>
-        </select></label>
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="Section size"
+          options={[...sizes]}
+          value={size}
+          onValueChange={next => {
+            const found = sizes.find(item => item === next);
+            if (found) setSize(found);
+          }}
+        />
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="Heading level"
+          options={levels.map(value => ({ label: `h${value}`, value }))}
+          value={level}
+          onValueChange={next => {
+            const found = levels.find(item => item === next);
+            if (found) setLevel(found);
+          }}
+        />
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="Section variant"
+          options={[...variants]}
+          value={variant}
+          onValueChange={next => {
+            const found = variants.find(item => item === next);
+            if (found) setVariant(found);
+          }}
+        />
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="Section status"
+          options={[...statuses]}
+          value={status}
+          onValueChange={next => {
+            const found = statuses.find(item => item === next);
+            if (found) setStatus(found);
+          }}
+        />
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="Marker placement"
+          disabled={!showMarker || !showTitle}
+          value={showTitle ? preferredPlacement : "section"}
+          options={[
+            { label: "Beside the title", value: "title" },
+            { label: "Along the section", value: "section" },
+          ]}
+          onValueChange={next => setPlacement(next === "section" ? "section" : "title")}
+        />
       </div>
       <div style={{display: "flex", flexWrap: "wrap", gap: 12, marginBlockEnd: 12}}>
-        <label><input type="checkbox" checked={showTitle} onChange={event => setShowTitle(event.target.checked)} />Show title</label>
-        <label><input type="checkbox" checked={showDescription} onChange={event => setShowDescription(event.target.checked)} />Show description</label>
-        <label><input type="checkbox" checked={showMarker} onChange={event => setShowMarker(event.target.checked)} />Show marker</label>
-        <label><input type="checkbox" checked={showContent} onChange={event => setShowContent(event.target.checked)} />Show body</label>
+        <CCheckbox checked={showTitle} onValueChange={checked => setShowTitle(checked === true)}>Show title</CCheckbox>
+        <CCheckbox checked={showDescription} onValueChange={checked => setShowDescription(checked === true)}>Show description</CCheckbox>
+        <CCheckbox checked={showMarker} onValueChange={checked => setShowMarker(checked === true)}>Show marker</CCheckbox>
+        <CCheckbox checked={showContent} onValueChange={checked => setShowContent(checked === true)}>Show body</CCheckbox>
       </div>
-      <label>Body text <input value={note} onChange={event => setNote(event.target.value)} /></label>
+      <div style={{display: "grid", gap: 4, maxWidth: 360}}>
+        <span>Body text</span>
+        <CInput aria-label="Body text" value={note} onValueChange={next => setNote(next ?? "")} />
+      </div>
       <output aria-live="polite" style={{display: "block", marginBlock: 12}}>
         Size {size} · h{level}
         {metrics.heading && <><br />Title size / gap {metrics.heading}</>}

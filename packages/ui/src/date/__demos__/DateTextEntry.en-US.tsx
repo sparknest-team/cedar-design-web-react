@@ -1,31 +1,39 @@
 import { useState } from "react";
 
+type CalendarDay = string | number | Date | null | undefined;
+type CalendarSelection = CalendarDay | CalendarDay[];
+
 export default function DateTextEntry() {
-  const [date, setDate] = useState("2025-01-15");
-  const [range, setRange] = useState(["2025-01-15", "2025-01-20"]);
+  const [value, setValue] = useState<CalendarSelection>("2025-01-15");
+  const [range, setRange] = useState<CalendarSelection>(["2025-01-15", "2025-01-20"]);
   const [panelOnly, setPanelOnly] = useState(false);
 
   return (
-    <CSpace direction="column" size={12}>
-      <p>Enter a date as DD/MM/YYYY. Press Enter or move focus away to save. Invalid and out-of-range dates restore the saved value.</p>
-      <CDate aria-label="Appointment date" editMode="direct" format="DD/MM/YYYY" valueFormat="YYYY-MM-DD"
-        min="2025-01-10" max="2025-01-25" inputEditable={!panelOnly}
-        value={date} onValueChange={next => { if (typeof next === "string") setDate(next); }} />
-      <p>Saved appointment date: <output aria-label="Saved appointment date">{date}</output></p>
-      <CSpace align="center">
-        <CSwitch aria-label="Calendar panel only" value={panelOnly} onValueChange={(next) => setPanelOnly(next === true)} />
-        <span>Calendar panel only: {String(panelOnly)}</span>
-      </CSpace>
-      <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
-        <legend>Delivery date range</legend>
-        <p>The start date is locked. The end date must be on or after the start.</p>
-        <CDateRange editMode="direct" placeholder={["Start date", "End date"]}
-          format="DD/MM/YYYY" valueFormat="YYYY-MM-DD" disabled={[true, false]} inputEditable={!panelOnly}
-          value={range} onValueChange={next => {
-            if (Array.isArray(next) && next.every((part): part is string => typeof part === "string")) setRange(next);
-          }} />
-        <p>Saved delivery date range: <output aria-label="Saved delivery date range">{range.join(" – ")}</output></p>
-      </fieldset>
-    </CSpace>
+    <div>
+      <p>
+        Enter DD/MM/YYYY and press Enter or leave the field to save. Invalid or out-of-range input reverts to the saved
+        value.
+      </p>
+      <CDate
+        aria-label="Enter date"
+        value={value}
+        onValueChange={setValue}
+        format="DD/MM/YYYY"
+        min="2025-01-10"
+        max="2025-01-25"
+        inputEditable={!panelOnly}
+      />
+      <p>Saved value: {String(value ?? "")}</p>
+      <CSwitch aria-label="Panel selection only" value={panelOnly} onValueChange={(next) => setPanelOnly(next === true)} />
+      <p>Panel selection only: {String(panelOnly)}</p>
+      <CDateRange
+        value={range}
+        onValueChange={setRange}
+        format="DD/MM/YYYY"
+        disabled={[true, false]}
+        inputEditable={!panelOnly}
+      />
+      <p>Start locked. The end must be on or after the start: {JSON.stringify(range)}</p>
+    </div>
   );
 }

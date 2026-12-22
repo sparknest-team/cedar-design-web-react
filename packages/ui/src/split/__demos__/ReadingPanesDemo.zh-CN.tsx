@@ -5,7 +5,7 @@ export default function ReadingPanes() {
   const [rtl, setRtl] = useState(false);
   return (
     <div>
-      <label><input type="checkbox" checked={rtl} onChange={event => setRtl(event.target.checked)} /> RTL</label>
+      <CCheckbox checked={rtl} onValueChange={checked => setRtl(checked === true)}>RTL</CCheckbox>
       <CSplit dir={rtl ? "rtl" : "ltr"} size={size} onSizeChange={setSize} min="100px" max="75%"
         ariaLabel="目录栏宽度" style={{ height: 120 }}
         first={<nav aria-label="目录">目录</nav>}

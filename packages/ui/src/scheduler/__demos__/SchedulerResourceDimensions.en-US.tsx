@@ -81,8 +81,9 @@ export default function SchedulerResourceDimensions() {
           people and switch the row dimension above. Edit either link in the
           task details.
         </CAlert>
-        <CSpace wrap>
+        <CSpace wrap align="center">
           <CButton
+            size="sm"
             onClick={() =>
               setFilters({ station: ["station:north"], person: ["person:lin"] })
             }
@@ -90,6 +91,7 @@ export default function SchedulerResourceDimensions() {
             North Station + Lin
           </CButton>
           <CButton
+            size="sm"
             onClick={() =>
               setFilters({
                 station: ["station:north", "station:south"],
@@ -99,11 +101,20 @@ export default function SchedulerResourceDimensions() {
           >
             Both stations + Chen
           </CButton>
-          <CButton onClick={() => setFilters({})}>
+          <CButton size="sm" onClick={() => setFilters({})}>
             Clear dimension filter
           </CButton>
-          <CButton onClick={() => setAxis("station")}>Group by station</CButton>
-          <CButton onClick={() => setAxis("person")}>Group by person</CButton>
+          <CRadioGroup
+            variant="enclosed"
+            size="sm"
+            aria-label="Row dimension"
+            value={axis}
+            options={[
+              { label: "Group by station", value: "station" },
+              { label: "Group by person", value: "person" },
+            ]}
+            onValueChange={(next) => setAxis(String(next))}
+          />
           <CTag>
             Match {matching.length} / {events.length} tasks
           </CTag>

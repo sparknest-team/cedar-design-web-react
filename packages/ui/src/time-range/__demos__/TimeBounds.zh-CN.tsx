@@ -1,13 +1,10 @@
 import { useState } from "react";
+import type { TimeRangeModelValue } from "@cedar-design/ui-react/time-range";
 
 export default function TimeBounds() {
-  const [value, setValue] = useState(["10:30:38", "10:31:02"]);
+  const [value, setValue] = useState<TimeRangeModelValue>(["10:30:38", "10:31:02"]);
   const [narrow, setNarrow] = useState(false);
-  const options = {
-    format: "HH:mm:ss",
-    min: narrow ? "10:30:40" : "10:30:38",
-    max: "10:31:02",
-  };
+  const min = narrow ? "10:30:40" : "10:30:38";
 
   return (
     <CSpace direction="column" size={12} style={{ width: "100%" }}>
@@ -16,23 +13,20 @@ export default function TimeBounds() {
         将下限调整为 10:30:40
       </CCheckbox>
       <CTimeRange
-        {...options}
-        placeholder={["开始时间", "结束时间"]}
-        editMode="direct"
-        inputEditable
-        clearable={false}
-        value={value}
-        onValueChange={(next) => {
-          if (next?.every((part): part is string => typeof part === "string")) setValue(next);
-        }}
-      />
-      <CTimeRangePicker
-        {...options}
         value={value}
         onValueChange={setValue}
-        disableConfirm={false}
+        format="HH:mm:ss"
+        min={min}
+        max="10:31:02"
       />
-      <p>已提交值：<output>{JSON.stringify(value)}</output></p>
+      <CTimeRangePicker
+        value={Array.isArray(value) ? value : undefined}
+        onValueChange={setValue}
+        format="HH:mm:ss"
+        min={min}
+        max="10:31:02"
+      />
+      <span>{value === undefined ? "undefined" : JSON.stringify(value)}</span>
     </CSpace>
   );
 }

@@ -1,21 +1,9 @@
+`Hover` 通过鼠标进入和离开更新目标元素的行内样式或通知回调；`Hover.Overlay`（`HoverOverlay`）根据显式的 `hovering` 与 `focusing` 状态绘制装饰遮层。两者可与 `useHoverOverlay` 独立组合，遮层不接管点击和键盘语义。
+
 ## 基础示例
 
 ### 悬停与焦点
 
-分别用鼠标悬停和键盘聚焦，查看覆盖层的两种状态。
+将鼠标移入按钮观察悬停状态，再通过 `Tab` 聚焦观察焦点状态。按钮保持自身交互语义，`Hover` 仅处理 `mouseenter` / `mouseleave`，键盘焦点由宿主的 `onFocus` / `onBlur` 传入。
 
 <demo src="./__demos__/HoverDemo.zh-CN.tsx"></demo>
-
-## 更多示例
-
-### 更换悬浮目标
-
-把指针移到预览上，通过按钮更换目标。悬浮状态会跟随当前预览。
-
-<demo src="./__demos__/HoverLifecycle.zh-CN.tsx"></demo>
-
-### 覆盖相关的 CSS 属性
-
-悬停时同时应用 padding 和 paddingLeft。调整基础缩进后移开指针，预览会恢复为新的基础样式。
-
-<demo src="./__demos__/HoverStyleOverrides.zh-CN.tsx"></demo>

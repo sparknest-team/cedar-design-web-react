@@ -1,40 +1,62 @@
 import { useState } from "react";
-import { cedarZhCN } from "@cedar-design/ui-react/locale";
+import type { FormFieldEditMode } from "@cedar-design/ui-react/form";
 import type { UploadFileItem } from "@cedar-design/ui-react/upload";
 
-type EditMode = "direct" | "click" | "dblclick";
-const presentations = [
-  { value: "direct", label: "直接编辑" },
-  { value: "click", label: "单击编辑" },
-  { value: "dblclick", label: "双击编辑" },
-];
+const presentations = ["direct", "click", "dblclick"].map(value => ({ value, label: value }));
 
-type Model = { attachments: UploadFileItem[] };
+const outputStyle = {
+  boxSizing: "border-box",
+  width: "100%",
+  minWidth: 0,
+  maxWidth: "100%",
+  maxHeight: 240,
+  margin: 0,
+  padding: 12,
+  overflow: "auto",
+  whiteSpace: "pre-wrap",
+  overflowWrap: "anywhere",
+  borderRadius: 6,
+  background: "var(--c-color-fill-1)",
+  color: "var(--c-color-text-2)",
+  fontSize: 12,
+  lineHeight: 1.6,
+} as const;
 
 export default function FormFieldUpload() {
-  const [editMode, setEditMode] = useState<EditMode>("direct");
-  const [model, setModel] = useState<Model>({ attachments: [] });
+  const [editMode, setEditMode] = useState<FormFieldEditMode>("direct");
+  const [model, setModel] = useState<{ attachments: UploadFileItem[] }>({ attachments: [] });
 
   return (
-    <CConfigProvider locale={cedarZhCN}>
-      <section aria-label="附件字段">
-        <CForm.Item layout="vertical" label="字段展示方式">
-          <CRadioGroup aria-label="字段展示方式" options={presentations}
-            variant="enclosed" size="sm" value={editMode} editMode="direct"
-            onValueChange={mode => {
-              if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
-            }}/>
-        </CForm.Item>
-        <CForm model={model} editMode={editMode}>
-          <CForm.Item field="attachments" label="附件">
-            <CUpload autoUpload={false} value={model.attachments}
-              onValueChange={attachments => setModel(previous => ({ ...previous, attachments }))}/>
-          </CForm.Item>
-        </CForm>
-        <pre aria-label="当前模型">{JSON.stringify({
-          attachments: model.attachments.map(({ name, status }) => ({ name, status })),
-        }, null, 2)}</pre>
-      </section>
-    </CConfigProvider>
+    <CSpace direction="column" align="stretch" size={16}>
+      <CFormItem layout="vertical" size="sm" label="字段展示方式">
+        <CRadioGroup
+          aria-label="字段展示方式"
+          options={presentations}
+          variant="enclosed"
+          size="sm"
+          value={editMode}
+          editMode="direct"
+          onValueChange={mode => {
+            if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
+          }}
+        />
+      </CFormItem>
+      <CForm model={model} editMode={editMode}>
+        <CFormItem field="attachments" label="附件">
+          <CUpload
+            autoUpload={false}
+            value={model.attachments}
+            onValueChange={attachments => setModel(previous => ({ ...previous, attachments }))}
+          />
+        </CFormItem>
+      </CForm>
+      <pre aria-label="当前模型" style={outputStyle}>
+        {JSON.stringify(
+          { attachments: model.attachments.map(({ uid, name, status }) => ({ uid, name, status })) },
+          null,
+          2,
+        )}
+      </pre>
+    </CSpace>
   );
 }

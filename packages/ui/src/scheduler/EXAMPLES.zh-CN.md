@@ -1,3 +1,13 @@
+日程调度组件，用于日历排期展示与编辑。资源是可选关联，可表示人员、设备或会议室，也可完全不关联资源；内置编辑器与资源筛选，支持通过 `value` 与 `onValueChange` 受控管理日程列表（或用 `defaultValue` 非受控初始化），日期计算、重叠布局、资源分配与规则校验可独立调用，轻量日期展示与选择继续由 Calendar 承担。
+
+| 目标 | 从这里开始 |
+| --- | --- |
+| 只展示或编辑日期与时间 | 基础用法、不关联资源的计划 |
+| 给人员或设备排期 | 资源与任务分配 |
+| 加载后端日程、保存修改 | 按范围远程加载、异步保存与自定义编辑器 |
+| 设置休假、重复与可用时间 | 工作时间与容量、重复日程与日历 |
+| 大规模排期、事务和完整业务 | 大量资源与虚拟滚动、多选与批量事务、业务组合与集成 |
+
 ## 基础示例
 
 ### 基础用法
@@ -5,12 +15,6 @@
 <demo src="./__demos__/SchedulerBasic.zh-CN.tsx"></demo>
 
 ## 视图与布局
-
-### 只读议程
-
-在议程中点击日程可读出标题，排程内容保持原样。
-
-<demo src="./__demos__/ScheduleViewsDemo.zh-CN.tsx"></demo>
 
 ### 布局分组与自定义宽度
 
@@ -45,12 +49,6 @@
 ### 重叠日程错位叠放
 
 <demo src="./__demos__/SchedulerStacks.zh-CN.tsx"></demo>
-
-### 切换时间轴方向
-
-切换资源时间轴的阅读方向，观察时间刻度与同一排程。
-
-<demo src="./__demos__/ScheduleDirection.zh-CN.tsx"></demo>
 
 ## 资源与任务分配
 
@@ -188,6 +186,28 @@
 
 <demo src="./__demos__/SchedulerAtomicSwap.zh-CN.tsx"></demo>
 
+### 批量与事务约定
+
+| 属性 | 说明 | 默认值 |
+| --- | --- | --- |
+| `selectable` | 展示多选模式开关；开启模式后点击卡片切换选中，暂停卡片拖拽 | `false` |
+| `selectedKeys` | 受控选中日程 ID，配合 `onSelectedKeysChange` 更新；共享日程只计一次 | `undefined` |
+| `defaultSelectedKeys` | 非受控初始选中日程 ID；共享日程只计一次 | `[]` |
+| `history` | 开启本地撤销/重做，展示工具栏历史按钮 | `false` |
+| `historyLimit` | 最多保留历史条数，正整数 | `20` |
+| `beforeTransaction` | 一次性校验或保存整笔事务；返回 `false` 取消，抛出异常保留原数据 | `undefined` |
+
+| 实例方法（`ref`） | 说明 |
+| --- | --- |
+| `transaction(changes): Promise<boolean>` | 原子提交多条 `create` / `update` / `remove` / `move` / `resize`；每个 ID 只能出现一次 |
+| `undo(): Promise<boolean>` | 撤销最近一次已接受变更，重新经过规则与保存钩子 |
+| `redo(): Promise<boolean>` | 重做最近一次撤销 |
+| `canUndo` / `canRedo` | 当前是否存在可撤销/可重做的历史记录 |
+
+`onTransaction(events, context)` 与 `onTransactionError(error, context)` 提供事务结果通知，`context` 包含 `action`（`'change' \| 'undo' \| 'redo'`）、`changes`、`previousValue` 和 `value`。单条 `onChange` / `onChangeError` 仅在事务只含一条变更时触发，多条变更不会逐条触发。
+
+通过 `beforeTransaction` 原子保存单条、批量、撤销和重做操作；仅配置 `beforeChange` 时只能处理单条操作，多条批量事务会返回 `transaction-hook-required`。受控模式下，父组件通过 `onValueChange` 接受提案后才记录历史；若拒绝提案或外部改写 `value`，本地历史会清空以避免覆盖外部修改。
+
 ### 拖选、吸附间隔与月历更多日程
 
 <demo src="./__demos__/SelectRange.zh-CN.tsx"></demo>
@@ -204,10 +224,6 @@
 
 <demo src="./__demos__/RemoteResourceDemo.zh-CN.tsx"></demo>
 
-### 资源名称与分页失败后重试
-
-<demo src="./__demos__/SchedulerResourceRetry.zh-CN.tsx"></demo>
-
 ### 按范围远程加载
 
 翻页时按可见日期加载日程。可返回已访问日期观察缓存，模拟加载失败后重试，或快速翻页验证慢响应不会覆盖当前日期。
@@ -217,18 +233,6 @@
 ### 异步保存
 
 <demo src="./__demos__/ScheduleEditorDemo.zh-CN.tsx"></demo>
-
-### 保存失败后重试
-
-修改排班标题后保存。首次保存会失败，再次保存即可提交原草稿。
-
-<demo src="./__demos__/SchedulerSaveRetry.zh-CN.tsx"></demo>
-
-### 按资源加载事件
-
-切换区域，按当前的资源 ID 请求事件。
-
-<demo src="./__demos__/SchedulerSourceDemo.zh-CN.tsx"></demo>
 
 ## 业务组合与集成
 

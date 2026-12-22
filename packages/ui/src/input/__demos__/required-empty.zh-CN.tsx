@@ -7,16 +7,15 @@ export default function RequiredInput() {
 
   return (
     <section aria-label="输入框必填与自定义空值">
-      <label>
-        <input type="checkbox" checked={popup} onChange={event => setPopup(event.target.checked)} />
+      <CCheckbox checked={popup} onValueChange={checked => setPopup(checked === true)}>
         在弹层中编辑
-      </label>
+      </CCheckbox>
       <CForm model={{ code }} emptyValues={[""]} onSubmitSuccess={() => setSaved(code ?? "")}>
         <CForm.Item label="取件码" field="code" required validateTrigger={[]}>
           <CInput aria-label="取件码" value={code} onValueChange={setCode} editMode={popup ? "click" : "direct"}
             clearable emptyValue="unassigned" emptyValues={["", "unassigned"]} />
         </CForm.Item>
-        <button type="submit">保存取件码</button>
+        <CButton size="sm" htmlType="submit">保存取件码</CButton>
       </CForm>
       <p>当前模型 <output>{code}</output></p>
       <p>已保存 <output>{saved}</output></p>

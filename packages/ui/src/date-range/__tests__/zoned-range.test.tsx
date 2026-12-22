@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render } from "@testing-library/react";
+import { cleanup, fireEvent, render, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { DateRangePicker } from "../index";
 import { parseDateValue } from "../../date/date-value";
@@ -65,15 +65,21 @@ it("keeps 02:30 selectable on Lord Howe after the half-hour DST gap", () => {
   const onValueChange = vi.fn();
   const view = render(<DateRangePicker {...common} defaultValue={[start, end]}
     timeZone="Australia/Lord_Howe" disabled={[true, false]} onSelect={onSelect} onValueChange={onValueChange} />);
-  const unavailable = view.queryByRole("option", { name: "02:00" });
-  expect(unavailable?.getAttribute("aria-disabled")).toBe("true");
-  fireEvent.click(unavailable!);
+  fireEvent.click(view.container.querySelector(".c-picker-datetime-input--time")!);
+  const hoursBox = view.getByRole("listbox", { name: "Hours" });
+  const unavailable = within(hoursBox).getByRole("option", { name: "02" });
+  expect(unavailable.getAttribute("aria-disabled")).toBe("false");
+  fireEvent.click(unavailable);
+  const minutesBox = view.getByRole("listbox", { name: "Minutes" });
+  const blockedMin = within(minutesBox).getByRole("option", { name: "00" });
+  expect(blockedMin.getAttribute("aria-disabled")).toBe("true");
+  fireEvent.click(blockedMin);
   expect(onSelect).not.toHaveBeenCalled();
-  fireEvent.click(view.getByRole("option", { name: "02:30" }));
+  fireEvent.click(within(minutesBox).getByRole("option", { name: "30" }));
   const expected = [start, Date.parse("2026-10-03T15:30:00Z")];
   expect(onSelect.mock.calls.map(([value]) => value)).toEqual([expected]);
   expect(onValueChange).not.toHaveBeenCalled();
-  fireEvent.click(view.getByRole("button", { name: "确定" }));
+  fireEvent.click(view.getAllByRole("button", { name: "确定" }).at(-1)!);
   expect(onValueChange.mock.calls.map(([value]) => value)).toEqual([expected]);
 });
 
@@ -90,14 +96,16 @@ it.each([
     const view = render(<DateRangePicker {...common} valueFormat={valueFormat} defaultValue={[asModel(start), asModel(end)]}
       min={Date.parse("2026-11-01T06:10:00Z")} timeZone={mode === "explicit zone" ? "America/New_York" : undefined}
       disabled={[false, true]} onSelect={onSelect} onValueChange={onValueChange} />);
-    const option = view.getByRole("option", {name:"01:30"});
+    fireEvent.click(view.container.querySelector(".c-picker-datetime-input--time")!);
+    const minutesBox = view.getByRole("listbox", { name: "Minutes" });
+    const option = within(minutesBox).getByRole("option", { name: "30" });
     expect(option.getAttribute("aria-disabled")).not.toBe("true");
     fireEvent.click(option);
 
     const expected = [asModel(Date.parse("2026-11-01T06:30:00Z")), asModel(end)];
     expect(onSelect.mock.calls.map(([value]) => value)).toEqual([expected]);
     expect(onValueChange).not.toHaveBeenCalled();
-    fireEvent.click(view.getByRole("button", { name: "确定" }));
+    fireEvent.click(view.getAllByRole("button", { name: "确定" }).at(-1)!);
     expect(onValueChange.mock.calls.map(([value]) => value)).toEqual([expected]);
   } finally {
     cleanup();

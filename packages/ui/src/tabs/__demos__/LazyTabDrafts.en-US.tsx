@@ -5,10 +5,16 @@ export default function LazyTabDrafts() {
       <CTabs tabListAriaLabel="Lazy panels and drafts" lazyLoad activationMode="manual">
         <CTabPane name="overview" title="Overview">Choose a draft panel.</CTabPane>
         <CTabPane name="draft" title="Saved draft">
-          <label>Dispatch note <input defaultValue="" /></label>
+          <div style={{ display: "grid", gap: 4, maxWidth: 280 }}>
+            <span>Dispatch note</span>
+            <CInput aria-label="Dispatch note" defaultValue="" />
+          </div>
         </CTabPane>
         <CTabPane name="estimate" title="Temporary estimate" destroyOnHide>
-          <label>Estimate note <input defaultValue="" /></label>
+          <div style={{ display: "grid", gap: 4, maxWidth: 280 }}>
+            <span>Estimate note</span>
+            <CInput aria-label="Estimate note" defaultValue="" />
+          </div>
         </CTabPane>
       </CTabs>
     </section>

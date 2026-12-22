@@ -13,8 +13,8 @@ const columns: TableColumnData[] = [
     summaryCellStyle: (record) => {
       if (Number(record.salary) > 100000) {
         return {
-          backgroundColor: "var(--brand-6)",
-          color: "#fff",
+          backgroundColor: "var(--c-brand-6)",
+          color: "var(--c-color-white)",
         };
       }
       return {};

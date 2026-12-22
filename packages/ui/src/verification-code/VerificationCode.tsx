@@ -12,6 +12,8 @@ import {
   type ReactNode,
 } from "react";
 import { FieldEditor, type EditorOptions } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
+import { useConfig } from "../config-provider/context";
 import { FormFieldContext, mergeDescription, useFieldEmptyValues } from "../form/context";
 import {
   DirectCode,
@@ -76,6 +78,7 @@ const VerificationCodeComponent = forwardRef<
   },
   ref,
 ) {
+  const config = useConfig();
   const form = useContext(FormFieldContext);
   useFieldEmptyValues(form, emptyValues);
   const register = form.register;
@@ -190,7 +193,7 @@ const VerificationCodeComponent = forwardRef<
       <div
         id={id}
         role="group"
-        className={props.className}
+        className={fieldReadClass(props.size, form.size, config, props.className)}
         style={props.style}
         aria-label={props.ariaLabel ?? props["aria-label"]}
         aria-labelledby={props["aria-labelledby"] ?? form.labelId}
@@ -200,6 +203,7 @@ const VerificationCodeComponent = forwardRef<
       </div>
     );
   return (
+    <div className={["c-verification-code", `c-verification-code--${mode}`, "c-field-presentation-host", props.className].filter(Boolean).join(" ")} style={props.style}>
     <FieldEditor
       options={{
         editMode: mode,
@@ -264,6 +268,7 @@ const VerificationCodeComponent = forwardRef<
         </FormFieldContext.Provider>
       )}
     />
+    </div>
   );
 });
 

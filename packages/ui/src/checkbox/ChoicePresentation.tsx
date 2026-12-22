@@ -9,6 +9,7 @@ import {
 } from "react";
 import { useConfig } from "../config-provider/context";
 import { FieldEditor, type EditorOptions, type FieldEditorHandle } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
 import { FormFieldContext, mergeDescription } from "../form/context";
 import type { CheckboxOption } from "./choice-options";
 
@@ -104,6 +105,7 @@ export function ChoicePresentation<V extends ChoiceModel>({
   id,
   attrs,
   blocked,
+  hostClass,
   choices,
   clearFallback,
   resetControlOnClose,
@@ -123,6 +125,7 @@ export function ChoicePresentation<V extends ChoiceModel>({
     | "aria-describedby"
   >;
   blocked: boolean;
+  hostClass?: string;
   choices?: readonly CheckboxOption[];
   clearFallback: V;
   resetControlOnClose?: boolean;
@@ -134,7 +137,8 @@ export function ChoicePresentation<V extends ChoiceModel>({
     canInteract: (allowComposition?: boolean) => boolean,
   ) => ReactNode;
 }) {
-  const base = (useConfig().prefixCls ?? "c") + "-field-presentation";
+  const config = useConfig();
+  const base = (config.prefixCls ?? "c") + "-field-presentation";
   const form = useContext(FormFieldContext);
   const {
     readPretty,
@@ -172,9 +176,7 @@ export function ChoicePresentation<V extends ChoiceModel>({
     return (
       <div
         id={id}
-        className={[base + "__read", attrs.className]
-          .filter(Boolean)
-          .join(" ")}
+        className={fieldReadClass((attrs as { size?: unknown }).size, form.size, config, attrs.className)}
         style={attrs.style}
         aria-label={label}
         aria-labelledby={labelledBy}
@@ -196,8 +198,9 @@ export function ChoicePresentation<V extends ChoiceModel>({
     publish(next, event);
     form.notify?.("change");
   }
+  const resolvedEditMode = options.editMode ?? form.editMode ?? "click";
   return (
-    <div className={attrs.className} style={attrs.style}>
+    <div className={[hostClass, hostClass && `${hostClass}--${resolvedEditMode}`, base + "-host", attrs.className].filter(Boolean).join(" ")} style={attrs.style}>
       <FieldEditor<V>
         editorRef={editorRef}
         id={id}

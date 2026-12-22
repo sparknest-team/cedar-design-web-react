@@ -11,10 +11,10 @@ export default function TimeRangePanelBehavior() {
 
   return (
     <CSpace direction="column" size={12} style={{ width: "100%" }}>
-      <CCheckbox checked={immediate} onValueChange={(next) => setImmediate(next === true)}>Skip confirmation and commit on selection</CCheckbox>
+      <CCheckbox checked={immediate} onValueChange={(next) => setImmediate(next === true)}>Commit without confirmation</CCheckbox>
       <CCheckbox checked={hideDisabled} onValueChange={(next) => setHideDisabled(next === true)}>Hide disabled hours (00–07)</CCheckbox>
-      <CCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>Read-only (draft cannot be committed)</CCheckbox>
-      <CButton variant="outline" onClick={() => setValue(["11:00", "20:00"])}>Replace model externally</CButton>
+      <CCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>Read only (cannot submit draft)</CCheckbox>
+      <CButton variant="outline" onClick={() => setValue(["11:00", "20:00"])}>Replace value externally</CButton>
       <CTimeRangePicker
         value={value}
         onValueChange={setValue}
@@ -24,11 +24,11 @@ export default function TimeRangePanelBehavior() {
         hideDisabledOptions={hideDisabled}
         disabledHours={disabledHours}
         onConfirm={() => setConfirmations((count) => count + 1)}
-        renderExtra={() => (immediate ? null : <p>Select a draft range, then confirm to save.</p>)}
+        renderExtra={() => <p>For extra information use renderExtra. Select a draft and confirm to submit.</p>}
       />
-      <span>Confirmations: <output>{confirmations}</output></span>
-      <span>Committed range: <output>{value.join(" – ")}</output></span>
-      <p>Selections update the draft first; the committed value updates only after confirmation.</p>
+      <span>Valid confirmations: {confirmations}</span>
+      <span>Committed value: {JSON.stringify(value)}</span>
+      <p>Selection updates the draft. Confirm to update the submitted value above.</p>
     </CSpace>
   );
 }

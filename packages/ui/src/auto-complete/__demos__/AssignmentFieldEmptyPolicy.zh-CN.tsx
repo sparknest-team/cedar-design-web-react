@@ -26,7 +26,7 @@ export default function AssignmentFieldEmptyPolicy() {
           <CVerificationCode aria-label="取件码" value={code} onValueChange={setCode}
             editMode="direct" emptyValues={emptyCodes} />
         </CForm.Item>
-        <button type="submit">保存配送信息</button>
+        <CButton size="sm" htmlType="submit">保存配送信息</CButton>
       </CForm>
       <p>保存状态 <output>{saved ? "已保存" : "待填写"}</output></p>
     </section>

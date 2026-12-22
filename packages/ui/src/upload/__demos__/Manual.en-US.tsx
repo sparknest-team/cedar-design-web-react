@@ -1,38 +1,38 @@
-import { type ComponentRef, useRef, useState } from "react";
-
-type AttachmentItem = {
-  uid: string;
-  name?: string;
-  size?: number;
-  type?: string;
-  file?: File;
-  status: "ready" | "reading" | "uploading" | "success" | "error" | "canceled" | "removed";
-  percent: number;
-};
-
-type RequestOptions = {
-  file: AttachmentItem;
-  onProgress: (event: ProgressEvent & { percent: number }) => void;
-  onSuccess: (response?: unknown) => void;
-  onError: (error?: unknown) => void;
-};
+import { useEffect, useRef, useState } from "react";
+import type {
+  UploadCustomRequest,
+  UploadFileItem,
+  UploadInstance,
+  UploadProgressEvent,
+} from "@cedar-design/ui-react/upload";
 
 export default function Manual() {
-  const uploader = useRef<ComponentRef<typeof CUpload>>(null);
+  const [files, setFiles] = useState<UploadFileItem[]>([]);
+  const uploader = useRef<UploadInstance>(null);
+  const [failOnce, setFailOnce] = useState(false);
+  const timers = useRef(new Set<ReturnType<typeof setInterval>>());
+  const attempts = useRef(new Map<string, number>());
   const sequence = useRef(0);
-  const attempted = useRef(new Set<string>());
-  const [failFirst, setFailFirst] = useState(false);
-  const [files, setFiles] = useState<AttachmentItem[]>([]);
-  const pending = files.some((file) => ["ready", "canceled", "error"].includes(file.status));
-  const completed = files.filter((file) => file.status === "success").length;
+
+  const pending = files.some((file) => ["ready", "error", "canceled"].includes(file.status));
+
+  useEffect(() => {
+    const activeTimers = timers.current;
+    const ref = uploader;
+    return () => {
+      ref.current?.abort();
+      activeTimers.forEach((timer) => clearInterval(timer));
+      activeTimers.clear();
+    };
+  }, []);
 
   function addSample() {
     const id = ++sequence.current;
     const file = new File(["Local upload example."], `example-${id}.txt`, { type: "text/plain" });
-    setFiles((previous) => [
-      ...previous,
+    setFiles((prev) => [
+      ...prev,
       {
-        uid: "sample-" + id,
+        uid: `sample-${id}`,
         name: file.name,
         size: file.size,
         type: file.type,
@@ -43,48 +43,53 @@ export default function Manual() {
     ]);
   }
 
-  function request({ file, onProgress, onError, onSuccess }: RequestOptions) {
-    const reject = failFirst && !attempted.current.has(file.uid);
-    attempted.current.add(file.uid);
+  const request: UploadCustomRequest = ({ file, onProgress, onSuccess, onError }) => {
+    const attempt = (attempts.current.get(file.uid) ?? 0) + 1;
+    attempts.current.set(file.uid, attempt);
+    const reject = failOnce && attempt === 1;
     let percent = 0;
-    const timer = window.setInterval(() => {
+    const timer = setInterval(() => {
       percent += 10;
-      onProgress(Object.assign(new ProgressEvent("progress"), { percent }));
-      if (percent < 100) return;
-      window.clearInterval(timer);
-      if (reject) onError(new Error("Simulated upload failure. Retry to continue."));
-      else onSuccess({ ok: true });
+      onProgress({ percent } as UploadProgressEvent);
+      if (percent >= 100) {
+        stop();
+        if (reject) {
+          onError(new Error("Simulated upload failure; retry to continue"));
+        } else {
+          onSuccess({ ok: true });
+        }
+      }
     }, 150);
-    return { abort: () => window.clearInterval(timer) };
-  }
+    function stop() {
+      clearInterval(timer);
+      timers.current.delete(timer);
+    }
+    timers.current.add(timer);
+    return { abort: stop };
+  };
 
   return (
-    <CSpace direction="column" size={12}>
-      <CCheckbox checked={failFirst} onValueChange={(next) => setFailFirst(next === true)}>
+    <CSpace direction="column">
+      <CCheckbox checked={failOnce} onValueChange={(next) => setFailOnce(next === true)}>
         Fail the first attempt
       </CCheckbox>
       <CUpload
         ref={uploader}
-        aria-label="Attachment queue"
-        multiple
         value={files}
-        onChange={setFiles}
+        onValueChange={setFiles}
+        multiple
         autoUpload={false}
         customRequest={request}
       />
-      <CSpace wrap size={8}>
-        <CButton size="sm" variant="outline" onClick={addSample}>Add sample file</CButton>
-        <CButton size="sm" disabled={!pending} onClick={() => void uploader.current?.submit()}>Start upload</CButton>
-        <CButton
-          size="sm"
-          variant="outline"
-          disabled={!files.some((file) => file.status === "uploading")}
-          onClick={() => uploader.current?.abort()}
-        >
-          Cancel upload
+      <CSpace wrap>
+        <CButton onClick={addSample}>Add a sample</CButton>
+        <CButton disabled={!pending} onClick={() => void uploader.current?.submit()}>
+          Start upload
         </CButton>
       </CSpace>
-      <p role="status" style={{ margin: 0 }}>Completed {completed} / {files.length}</p>
+      <p role="status">
+        Completed: {files.filter((file) => file.status === "success").length} / {files.length}
+      </p>
     </CSpace>
   );
 }

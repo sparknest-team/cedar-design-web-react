@@ -8,17 +8,21 @@ export default function CalendarModes() {
 
   return (
     <CConfigProvider locale={cedarZhCN}>
-      <div style={{display: "flex", flexWrap: "wrap", gap: 12}}>
-        <label>日历视图{" "}
-          <select value={mode} onChange={event => setMode(event.target.value === "year" ? "year" : "month")}>
-            <option value="month">月</option>
-            <option value="year">年</option>
-          </select>
-        </label>
-        <label>
-          <input type="checkbox" checked={compact} onChange={event => setCompact(event.target.checked)} />
+      <div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12}}>
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="日历视图"
+          value={mode}
+          options={[
+            { label: "月", value: "month" },
+            { label: "年", value: "year" },
+          ]}
+          onValueChange={next => setMode(next === "year" ? "year" : "month")}
+        />
+        <CCheckbox checked={compact} onValueChange={checked => setCompact(checked === true)}>
           紧凑面板
-        </label>
+        </CCheckbox>
       </div>
       <div role="region" aria-label="日历预览" tabIndex={compact ? undefined : 0}
         style={{maxWidth: "100%", overflowX: "auto"}}>

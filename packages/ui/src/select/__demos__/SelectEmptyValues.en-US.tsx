@@ -1,13 +1,14 @@
 import { useState } from "react";
-import type { SelectProps } from "@cedar-design/ui-react/select";
+
+type DemoSelectValue = string | number | boolean | Record<string, unknown> | (string | number | boolean | Record<string, unknown>)[] | null | undefined;
 const options = [
   { value: "", label: "All" },
   { value: "active", label: "Active" },
 ];
 export default function SelectEmptyValues() {
-  const [status, setStatus] = useState<SelectProps["value"]>("");
-  const [multiple, setMultiple] = useState<SelectProps["value"]>(["active"]);
-  const [optional, setOptional] = useState<SelectProps["value"]>("active");
+  const [status, setStatus] = useState<DemoSelectValue>("");
+  const [multiple, setMultiple] = useState<DemoSelectValue>(["active"]);
+  const [optional, setOptional] = useState<DemoSelectValue>("active");
   return (
     <CSpace direction="column">
       <p>

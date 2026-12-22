@@ -5,6 +5,7 @@ export type DrawerPlacement = (typeof DRAWER_PLACEMENTS)[number];
 export const drawerProps = {
   topDivider: { type: Boolean, default: false },
   bottomDivider: { type: Boolean, default: false },
+  flush: { type: Boolean, default: false },
   dir: String,
   open: { type: Boolean, default: undefined },
   defaultOpen: { type: Boolean, default: false },

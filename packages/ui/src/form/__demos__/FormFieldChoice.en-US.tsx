@@ -1,59 +1,93 @@
 import { useState } from "react";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
-import type { RadioValue } from "@cedar-design/ui-react/radio";
 import type { CheckboxValue } from "@cedar-design/ui-react/checkbox";
+import type { FormFieldEditMode } from "@cedar-design/ui-react/form";
+import type { RadioValue } from "@cedar-design/ui-react/radio";
 
-type EditMode = "direct" | "click" | "dblclick";
-const presentations = [
-  { value: "direct", label: "Direct editing" },
-  { value: "click", label: "Click to edit" },
-  { value: "dblclick", label: "Double-click to edit" },
+const presentations = ["direct", "click", "dblclick"].map(value => ({ value, label: value }));
+const choices = [
+  { label: "Engineering", value: "dev" },
+  { label: "Design", value: "design" },
+  { label: "Operations", value: "ops" },
 ];
 
-const teams = [
-  { value: "dev", label: "Engineering" },
-  { value: "design", label: "Design" },
-  { value: "ops", label: "Operations" },
-];
-
-type Model = {
-  enabled: boolean;
-  agreed: boolean;
-  teams: CheckboxValue[];
-  role: RadioValue | null;
-};
+const outputStyle = {
+  boxSizing: "border-box",
+  width: "100%",
+  minWidth: 0,
+  maxWidth: "100%",
+  maxHeight: 240,
+  margin: 0,
+  padding: 12,
+  overflow: "auto",
+  whiteSpace: "pre-wrap",
+  overflowWrap: "anywhere",
+  borderRadius: 6,
+  background: "var(--c-color-fill-1)",
+  color: "var(--c-color-text-2)",
+  fontSize: 12,
+  lineHeight: 1.6,
+} as const;
 
 export default function FormFieldChoice() {
-  const [editMode, setEditMode] = useState<EditMode>("direct");
-  const [model, setModel] = useState<Model>({ enabled: true, agreed: true, teams: ["dev", "design"], role: "dev" });
+  const [editMode, setEditMode] = useState<FormFieldEditMode>("direct");
+  const [model, setModel] = useState<{
+    enabled: boolean;
+    agreed: boolean;
+    teams: CheckboxValue[];
+    role: RadioValue | null;
+  }>({
+    enabled: true,
+    agreed: true,
+    teams: ["dev", "design"],
+    role: "dev",
+  });
 
   return (
-    <CConfigProvider locale={cedarEnUS}>
-      <section aria-label="Boolean and choice fields">
-        <CForm.Item layout="vertical" label="Field presentation">
-          <CRadioGroup aria-label="Field presentation" options={presentations}
-            variant="enclosed" size="sm" value={editMode} editMode="direct"
-            onValueChange={mode => {
-              if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
-            }}/>
-        </CForm.Item>
-        <CForm model={model} editMode={editMode}>
-          <CForm.Item field="enabled" label="Enabled">
-            <CSwitch value={model.enabled} onValueChange={enabled => setModel(previous => ({ ...previous, enabled: enabled === true }))}/>
-          </CForm.Item>
-          <CForm.Item field="agreed" label="Acknowledgement">
-            <CCheckbox checked={model.agreed} onValueChange={agreed => setModel(previous => ({ ...previous, agreed: agreed === true }))}>I have read the instructions</CCheckbox>
-          </CForm.Item>
-          <CForm.Item field="teams" label="Collaborating teams">
-            <CCheckboxGroup options={teams} value={model.teams}
-              onValueChange={value => setModel(previous => ({ ...previous, teams: value ?? [] }))}/>
-          </CForm.Item>
-          <CForm.Item field="role" label="Department">
-            <CRadioGroup options={teams} value={model.role} onValueChange={role => setModel(previous => ({ ...previous, role }))}/>
-          </CForm.Item>
-        </CForm>
-        <pre>{JSON.stringify(model, null, 2)}</pre>
-      </section>
-    </CConfigProvider>
+    <CSpace direction="column" align="stretch" size={16}>
+      <CFormItem layout="vertical" size="sm" label="Field presentation">
+        <CRadioGroup
+          aria-label="Field presentation"
+          options={presentations}
+          variant="enclosed"
+          size="sm"
+          value={editMode}
+          editMode="direct"
+          onValueChange={mode => {
+            if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
+          }}
+        />
+      </CFormItem>
+      <CForm model={model} editMode={editMode}>
+        <CFormItem field="enabled" label="Active">
+          <CSwitch
+            value={model.enabled}
+            onValueChange={enabled => setModel(previous => ({ ...previous, enabled: enabled === true }))}
+          />
+        </CFormItem>
+        <CFormItem field="agreed" label="Confirmation">
+          <CCheckbox
+            checked={model.agreed}
+            onValueChange={agreed => setModel(previous => ({ ...previous, agreed: agreed === true }))}
+          >
+            I have read the instructions
+          </CCheckbox>
+        </CFormItem>
+        <CFormItem field="teams" label="Partner department">
+          <CCheckboxGroup
+            options={choices}
+            value={model.teams}
+            onValueChange={teams => setModel(previous => ({ ...previous, teams: teams ?? [] }))}
+          />
+        </CFormItem>
+        <CFormItem field="role" label="Department">
+          <CRadioGroup
+            options={choices}
+            value={model.role}
+            onValueChange={role => setModel(previous => ({ ...previous, role }))}
+          />
+        </CFormItem>
+      </CForm>
+      <pre aria-label="Current model" style={outputStyle}>{JSON.stringify(model, null, 2)}</pre>
+    </CSpace>
   );
 }

@@ -58,9 +58,9 @@ export default function FluidOrderHeight() {
   return (
     <>
       <p style={{ marginBottom: "8px" }}>
-        <code>max-height</code> forces <code>table-layout: fixed</code> (and
-        Element ). The table shrinks to fit short content and scrolls when full.
-        Add or remove rows to compare.{" "}
+        <code>maxHeight</code> forces <code>table-layout: fixed</code>. The
+        table shrinks to fit short content and scrolls when full. Add rows to
+        compare.
       </p>
       <CTable
         columns={columns}

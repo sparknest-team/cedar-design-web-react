@@ -9,10 +9,9 @@ export default function FixedFileMenu() {
   const [fixed, setFixed] = useState(true);
   return (
     <div style={{ maxHeight: 150, overflow: "auto", padding: 12 }}>
-      <label>
-        <input type="checkbox" checked={fixed} onChange={event => setFixed(event.target.checked)} />
+      <CCheckbox checked={fixed} onValueChange={checked => setFixed(checked === true)}>
         固定定位
-      </label>
+      </CCheckbox>
       <p>上下滚动列表，检查菜单是否跟随文件按钮。</p>
       <CMenu strategy={fixed ? "fixed" : "absolute"} updateAtScroll options={actions}>
         <CButton>季度报表</CButton>

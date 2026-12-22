@@ -1,8 +1,9 @@
 import { useState } from "react";
-import type { SelectProps } from "@cedar-design/ui-react/select";
+
+type DemoSelectValue = string | number | boolean | Record<string, unknown> | (string | number | boolean | Record<string, unknown>)[] | null | undefined;
 
 export default function SelectAsyncDevices() {
-  const [value, setValue] = useState<SelectProps["value"]>([2]);
+  const [value, setValue] = useState<DemoSelectValue>([2]);
   const [options, setOptions] = useState<
     { id: number; name: string; disabled: boolean }[]
   >([]);
@@ -41,8 +42,7 @@ export default function SelectAsyncDevices() {
         aria-label="Choose up to three devices"
       />
       <p>
-        Committed value ID: {JSON.stringify(value, null, 2)}.Displayed before
-        loading ID, Show the name after loading.
+        Committed value ID: {JSON.stringify(value)}. Displayed before loading ID, show the name after loading.
       </p>
     </CSpace>
   );

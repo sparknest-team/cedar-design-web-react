@@ -53,13 +53,12 @@ export default function Loading() {
             previewDisabled
             alt="猫"
             loader={
-              <img
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  filter: "blur(5px)",
-                }}
+              <CImage
+                width="100%"
+                height="100%"
+                objectFit="cover"
+                previewDisabled
+                imgProps={{ style: { filter: "blur(5px)" } }}
                 src="https://cedar.show/vue/cat2.jpg"
                 alt=""
               />

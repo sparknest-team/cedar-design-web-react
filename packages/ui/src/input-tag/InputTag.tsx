@@ -6,6 +6,8 @@ import { forwardRef, useCallback, useContext, useId, useImperativeHandle, useMem
 import { cloneEditorValue } from "../_components/clone-editor-value";
 import { TextEditorContext } from "../_components/text-editor-events";
 import { FieldEditor, type EditorOptions, type FieldEditorHandle } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
+import { useConfig } from "../config-provider/context";
 import { FormFieldContext, mergeDescription, useFieldEmptyValues } from "../form/context";
 import { InputGroupContext, useInputGroup } from "../input/context";
 import { TagField, type TagFieldProps } from "./TagField";
@@ -39,6 +41,7 @@ function matchingLabels(items: readonly InputTagItem[], options: readonly InputT
 
 const InputTagComponent = forwardRef<InputTagInstance, InputTagProps>(function InputTag({value,defaultValue,multiple=true,onValueChange,onChange,editMode,readPretty,renderRead,emptyText,
   open,defaultOpen,onOpenChange,popupContainer,beforeCommit,onSelect,...props}, ref) {
+  const config = useConfig();
   const form = useContext(FormFieldContext);
   const inputGroup = useContext(InputGroupContext);
   useFieldEmptyValues(form, props.emptyValues);
@@ -89,12 +92,12 @@ const InputTagComponent = forwardRef<InputTagInstance, InputTagProps>(function I
   const description = mergeDescription(props["aria-describedby"],form.descriptionId);
   if (pretty) {
     const display = text || (emptyText ?? form.emptyText ?? "-");
-    return <div id={id} className={["c-field-presentation__read",props.className].filter(Boolean).join(" ")} style={props.style}
+    return <div id={id} className={fieldReadClass(group.size, form.size, config, props.className)} style={props.style}
       aria-label={props["aria-label"]} aria-labelledby={props["aria-labelledby"]} aria-describedby={description}
       aria-busy={props.loading || props["aria-busy"]}>{renderRead ? renderRead({value:raw,text:display}) : display}</div>;
   }
   const commit = (next:InputTagValue,event:Event)=>{publish(next,event);form.notify?.("change");};
-  return <FieldEditor editorRef={editor} id={id} value={raw} copyValue={cloneEditorValue} text={text} blocked={group.disabled || group.readOnly}
+  return <div className={["c-input-tag", `c-input-tag--${mode}`, "c-field-presentation-host", props.className].filter(Boolean).join(" ")} style={props.style}><FieldEditor editorRef={editor} id={id} value={raw} copyValue={cloneEditorValue} text={text} blocked={group.disabled || group.readOnly}
     focusTarget={() => input.current}
     options={{editMode:mode,open,defaultOpen,onOpenChange,popupContainer,beforeCommit,placeholder:props.placeholder,
       "aria-label":props["aria-label"],"aria-labelledby":props["aria-labelledby"],"aria-describedby":description}}
@@ -104,7 +107,7 @@ const InputTagComponent = forwardRef<InputTagInstance, InputTagProps>(function I
         <TagField {...common} status={props.status ?? inputGroup?.status}
           ref={input} value={draft} localModel inlineCandidates canInteract={canInteract} disabled={pending || group.disabled} onChange={update}/>
       </TextEditorContext.Provider>
-    </FormFieldContext.Provider>}/>;
+    </FormFieldContext.Provider>}/></div>;
 });
 
 export const InputTag = withPropsDefaults<InputTagProps, InputTagInstance>(

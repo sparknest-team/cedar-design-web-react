@@ -37,31 +37,73 @@ export default function SectionSizes() {
   return (
     <div>
       <div style={{display: "flex", flexWrap: "wrap", gap: 12, marginBlockEnd: 12}}>
-        <label>分区尺寸 <select value={size} onChange={event => setSize(event.target.value as SectionSize)}>
-          {sizes.map(value => <option key={value}>{value}</option>)}
-        </select></label>
-        <label>标题层级 <select value={level} onChange={event => setLevel(Number(event.target.value) as SectionHeadingLevel)}>
-          {levels.map(value => <option key={value} value={value}>h{value}</option>)}
-        </select></label>
-        <label>分区风格 <select value={variant} onChange={event => setVariant(event.target.value as SectionVariant)}>
-          {variants.map(value => <option key={value}>{value}</option>)}
-        </select></label>
-        <label>分区状态 <select value={status} onChange={event => setStatus(event.target.value as SectionStatus)}>
-          {statuses.map(value => <option key={value}>{value}</option>)}
-        </select></label>
-        <label>色条位置 <select value={showTitle ? preferredPlacement : "section"} disabled={!showMarker || !showTitle}
-          onChange={event => setPlacement(event.target.value as SectionMarkerPlacement)}>
-          <option value="title">标题旁</option>
-          <option value="section">整个分区</option>
-        </select></label>
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="分区尺寸"
+          options={[...sizes]}
+          value={size}
+          onValueChange={next => {
+            const found = sizes.find(item => item === next);
+            if (found) setSize(found);
+          }}
+        />
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="标题层级"
+          options={levels.map(value => ({ label: `h${value}`, value }))}
+          value={level}
+          onValueChange={next => {
+            const found = levels.find(item => item === next);
+            if (found) setLevel(found);
+          }}
+        />
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="分区风格"
+          options={[...variants]}
+          value={variant}
+          onValueChange={next => {
+            const found = variants.find(item => item === next);
+            if (found) setVariant(found);
+          }}
+        />
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="分区状态"
+          options={[...statuses]}
+          value={status}
+          onValueChange={next => {
+            const found = statuses.find(item => item === next);
+            if (found) setStatus(found);
+          }}
+        />
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="色条位置"
+          disabled={!showMarker || !showTitle}
+          value={showTitle ? preferredPlacement : "section"}
+          options={[
+            { label: "标题旁", value: "title" },
+            { label: "整个分区", value: "section" },
+          ]}
+          onValueChange={next => setPlacement(next === "section" ? "section" : "title")}
+        />
       </div>
       <div style={{display: "flex", flexWrap: "wrap", gap: 12, marginBlockEnd: 12}}>
-        <label><input type="checkbox" checked={showTitle} onChange={event => setShowTitle(event.target.checked)} />显示标题</label>
-        <label><input type="checkbox" checked={showDescription} onChange={event => setShowDescription(event.target.checked)} />显示说明</label>
-        <label><input type="checkbox" checked={showMarker} onChange={event => setShowMarker(event.target.checked)} />显示色条</label>
-        <label><input type="checkbox" checked={showContent} onChange={event => setShowContent(event.target.checked)} />显示正文</label>
+        <CCheckbox checked={showTitle} onValueChange={checked => setShowTitle(checked === true)}>显示标题</CCheckbox>
+        <CCheckbox checked={showDescription} onValueChange={checked => setShowDescription(checked === true)}>显示说明</CCheckbox>
+        <CCheckbox checked={showMarker} onValueChange={checked => setShowMarker(checked === true)}>显示色条</CCheckbox>
+        <CCheckbox checked={showContent} onValueChange={checked => setShowContent(checked === true)}>显示正文</CCheckbox>
       </div>
-      <label>正文文字 <input value={note} onChange={event => setNote(event.target.value)} /></label>
+      <div style={{display: "grid", gap: 4, maxWidth: 360}}>
+        <span>正文文字</span>
+        <CInput aria-label="正文文字" value={note} onValueChange={next => setNote(next ?? "")} />
+      </div>
       <output aria-live="polite" style={{display: "block", marginBlock: 12}}>
         尺寸 {size} · h{level}
         {metrics.heading && <><br />标题字号／间距 {metrics.heading}</>}

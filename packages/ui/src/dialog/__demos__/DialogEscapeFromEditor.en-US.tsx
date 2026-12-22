@@ -12,26 +12,25 @@ export default function DialogEscapeFromEditor() {
 
   return (
     <section>
-      <button type="button" onClick={() => {
+      <CButton size="sm" onClick={() => {
         setEditorOwnsEscape(true);
         setRequests(0);
         setOpen(true);
-      }}>Open delivery notes</button>
+      }}>Open delivery notes</CButton>
       <output>Close requests {requests}</output>
       <CDialog open={open} onOpenChange={setOpen} title="Delivery notes" beforeClose={beforeClose}
         closeButtonAriaLabel="Close delivery notes">
-        <label>
-          Notes editor
-          <input onKeyDown={event => {
+        <div style={{ display: "grid", gap: 4 }}>
+          <span>Notes editor</span>
+          <CInput aria-label="Notes editor" onKeyDown={event => {
             if (event.key === "Escape" && editorOwnsEscape) event.preventDefault();
           }} />
-        </label>
+        </div>
         <p>
-          <label>
-            <input type="checkbox" checked={editorOwnsEscape}
-              onChange={event => setEditorOwnsEscape(event.target.checked)} />
+          <CCheckbox checked={editorOwnsEscape}
+            onValueChange={checked => setEditorOwnsEscape(checked === true)}>
             Handle Escape in the editor
-          </label>
+          </CCheckbox>
         </p>
       </CDialog>
     </section>

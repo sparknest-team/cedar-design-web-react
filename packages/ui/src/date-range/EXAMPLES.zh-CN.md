@@ -1,3 +1,5 @@
+选择开始和结束日期。范围按起止顺序保存；锁定一端时仍可修改另一端。
+
 ## 基础示例
 
 ### 日期范围
@@ -38,7 +40,7 @@
 
 按起止端编辑时，可以单独调整一端。双日历反选时，`exchangeTime` 决定两端的时刻是否一起交换。
 
-<demo src="./__demos__/DateRangeGrouping.zh-CN.tsx"></demo>
+<demo src="./__demos__/RangeGrouping.zh-CN.tsx"></demo>
 
 ### 边界和端点禁用
 
@@ -78,8 +80,6 @@
 
 ### 字段视口与快捷项事件
 
-字段自行管理已选范围，通过 `onValueChange` 通知已确认的变更。示例单独通过 `pickerValue` 和 `onPickerValueChange` 控制日历视口。悬停在快捷项上可预览日期，指针移出后预览保留 100 毫秒。点击快捷项后再确认，即可保存范围。
-
 <demo src="./__demos__/DateRangeFieldTools.zh-CN.tsx"></demo>
 
 ### 字段与嵌入式面板
@@ -100,7 +100,9 @@
 
 ## DateRangePicker {#date-range-picker}
 
-### 基本用法
+### 基础示例
+
+#### 基本用法
 
 <demo src="./__demos__/DateRangePickerExample.zh-CN.tsx"></demo>
 
@@ -110,84 +112,32 @@
 
 <demo src="./__demos__/DateRangePickerGrouping.zh-CN.tsx"></demo>
 
-### 季度范围
+#### 季度范围
 
 <demo src="./__demos__/DateRangePickerQuarter.zh-CN.tsx"></demo>
 
-### 选择类型
+### 日期视图与展示
+
+#### 选择类型
 
 <demo src="./__demos__/DateRangePickerModes.zh-CN.tsx"></demo>
 
-### 窄屏与组合面板
+#### 窄屏与组合面板
 
 <demo src="../date/__demos__/ResponsiveDatePanels.zh-CN.tsx"></demo>
 
-### 禁用部分日期
+### 时间与选择规则
+
+#### 禁用部分日期
 
 <demo src="./__demos__/DateRangePickerDisabledParts.zh-CN.tsx"></demo>
 
-### 带时间
+#### 带时间
 
 <demo src="./__demos__/DateRangePickerShowTime.zh-CN.tsx"></demo>
 
-### 端点锁定
+#### 端点锁定
 
 锁定的一端保留原值。修改另一端导致起止倒置时，修正日期后才能确认。
 
 <demo src="./__demos__/DateRangePickerEndpointLock.zh-CN.tsx"></demo>
-
-## 更多示例
-
-### 锁定范围端点
-
-<demo src="./__demos__/DateRangeEndpointLocks.zh-CN.tsx"></demo>
-
-### 自定义已选日期
-
-<demo src="./__demos__/DateRangeSelectedSummary.zh-CN.tsx"></demo>
-
-### 自定义打开与清空按钮
-
-<demo src="./__demos__/DateRangeFieldIcons.zh-CN.tsx"></demo>
-
-### 图标触发时的只读与禁用状态
-
-<demo src="./__demos__/DateRangeReferenceState.zh-CN.tsx"></demo>
-
-### 自定义日期触发器
-
-<demo src="./__demos__/CustomDateRangeTrigger.zh-CN.tsx"></demo>
-
-### 面板配置
-
-在「内嵌时间配置」中，面板使用 12 小时制。将结束时间从 06:00 PM 改为 06:15 PM，提交的值仍保留 34 秒。
-
-选择「空范围的默认时刻」，再选 12 月 8 日和 10 日。确认后，开始时间为 09:15，结束时间为 17:45。
-
-<demo src="./__demos__/DateRangePickerOptions.zh-CN.tsx"></demo>
-
-### 今日标记与范围选择
-
-<demo src="../date/__demos__/DateCurrentRange.zh-CN.tsx"></demo>
-
-### 半小时快捷时间
-
-<demo src="./__demos__/QuickTimeChoices.zh-CN.tsx"></demo>
-
-### 单日期与范围面板快捷选项
-
-<demo src="../date/__demos__/DatePanelTools.zh-CN.tsx"></demo>
-
-### 分别编辑起止端点
-
-<demo src="./__demos__/DeliveryWindow.zh-CN.tsx"></demo>
-
-### 跨夏令时的日期范围
-
-<demo src="./__demos__/DateRangeTimeZones.zh-CN.tsx"></demo>
-
-### 编辑回拨后第二次出现的时间
-
-编辑以时间戳保存的端点时保留已有的时区偏移。最早时间限制排除了第一次出现的 01:30。
-
-<demo src="./__demos__/DateRangeRepeatedHour.zh-CN.tsx"></demo>

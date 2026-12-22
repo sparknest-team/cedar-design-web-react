@@ -1,21 +1,9 @@
+`Hover` updates target inline styles or notifies a callback on pointer enter and leave, while `Hover.Overlay` (`HoverOverlay`) renders a decorative overlay driven by explicit `hovering` and `focusing` props. They can be composed independently with `useHoverOverlay` without intercepting click or keyboard semantics.
+
 ## Basic examples
 
 ### Hover and focus
 
-Hover with the pointer and focus with the keyboard to see the two overlay states.
+Move the pointer over the button to observe the hover state, then focus with `Tab` to observe the focus state. The button keeps its own semantics: `Hover` handles `mouseenter` / `mouseleave`, while keyboard focus is forwarded via `onFocus` / `onBlur`.
 
 <demo src="./__demos__/HoverDemo.en-US.tsx"></demo>
-
-## Additional examples
-
-### Replace a hover target
-
-Hover over the preview and use the replacement button to switch the target. The hover state follows the current preview.
-
-<demo src="./__demos__/HoverLifecycle.en-US.tsx"></demo>
-
-### Override related CSS properties
-
-Hover over the preview to apply both padding and paddingLeft. Change the base inset, then move the pointer away to see the new base style.
-
-<demo src="./__demos__/HoverStyleOverrides.en-US.tsx"></demo>

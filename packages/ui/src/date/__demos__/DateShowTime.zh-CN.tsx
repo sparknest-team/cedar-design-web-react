@@ -20,7 +20,7 @@ export default function DateShowTime() {
         clearable
       />
       <span>已提交值：{typeof minute === "string" && minute ? minute : "未选择"}</span>
-      <span>秒精度：日期时间默认格式</span>
+      <span>秒精度：Cedar 的日期时间默认格式</span>
       <CDate
         aria-label="秒精度日期时间"
         value={second}

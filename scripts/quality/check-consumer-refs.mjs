@@ -24,7 +24,7 @@ try {
   assert.equal(document.activeElement.getAttribute('role'), 'combobox')
   await act(async () => root.render(createElement(Select, { ...selectProps, editMode: 'click' })))
   assert.equal(selectRef.current, selectHandle)
-  const selectReference = document.querySelector('button[aria-label="Recorded route"]')
+  const selectReference = document.querySelector('[role="button"][aria-label="Recorded route"]')
   await act(async () => selectHandle.focus())
   assert.ok(document.activeElement === selectReference, 'Expected focus on the Select trigger')
   assert.equal(document.querySelector('[role="dialog"]'), null)
@@ -327,7 +327,7 @@ try {
   await act(async () => document.querySelector('button[name="reset-edit"]').click())
   assert.equal(nativeField.current.value, 'A01')
 
-  const reference = document.querySelector('button[aria-label="Customer"]')
+  const reference = document.querySelector('[role="button"][aria-label="Customer"]')
   await act(async () => customerEditor.current.select())
   let draft = customerRef.current
   assert.equal(document.activeElement, draft)

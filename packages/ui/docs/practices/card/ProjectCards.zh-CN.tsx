@@ -91,9 +91,9 @@ export default function ProjectCards({ detailHref }: { detailHref?: (id: string)
                 footer={
                   <CSpace align="center">
                     {detailHref && (
-                      <a className="ds-md-link" data-docs-link href={detailHref(item.id)}>
+                      <CLink data-docs-link href={detailHref(item.id)} status="primary">
                         档案页
-                      </a>
+                      </CLink>
                     )}
                     <CButton size="sm" variant="outline" onClick={() => setInspecting(item)}>
                       遥测快照

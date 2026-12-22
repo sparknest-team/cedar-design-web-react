@@ -14,9 +14,9 @@ export default function ResumeDirectorySearch() {
 
   return (
     <section>
-      <button type="button" onClick={() => setHidden(flag => !flag)}>
+      <CButton size="sm" onClick={() => setHidden(flag => !flag)}>
         {hidden ? "Restore directory" : "Hide directory"}
-      </button>
+      </CButton>
       <Activity mode={hidden ? "hidden" : "visible"}>
         <CAutoComplete editMode="direct" aria-label="Depot lookup" options={load} searchDelay={5000}
           onSelect={value => setSelected(value)} />

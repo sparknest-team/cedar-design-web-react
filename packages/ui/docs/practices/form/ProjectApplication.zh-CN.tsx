@@ -90,9 +90,9 @@ export default function ProjectApplication({ resultHref }: { resultHref?: (id: s
                 再次发起立项
               </CButton>
               {resultHref && (
-                <a className="ds-md-link" data-docs-link href={resultHref(submittedId)}>
+                <CLink data-docs-link href={resultHref(submittedId)} status="primary">
                   查看回执页
-                </a>
+                </CLink>
               )}
             </CSpace>
           }

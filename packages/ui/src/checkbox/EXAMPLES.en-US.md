@@ -1,129 +1,117 @@
+Toggle a standalone boolean or array membership value with `checked` / `onValueChange`, or select multiple options from a `Checkbox.Group` with `value` / `onValueChange`. `defaultChecked` and `defaultValue` initialize uncontrolled state only without writing back to parent state.
+
+Checkbox labels and groups follow source `dir` without reversing value arrays. Space keeps its toggle meaning; `disabled` and `readOnly` behavior remains effective, and changing direction does not select or clear options.
+
 ## Basic examples
 
 ### Basic usage
 
-<demo src="__demos__/CheckboxDemo.en-US.tsx"></demo>
+Basic checkbox usage with a standalone option value.
+
+<demo src="./__demos__/CheckboxDemo.en-US.tsx"></demo>
 
 ## Appearance and states
 
 ### Appearance configuration comparison
 
-<demo src="__demos__/Appearance.en-US.tsx"></demo>
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+<demo src="./__demos__/Appearance.en-US.tsx"></demo>
 
 ## Groups and layout
 
 ### Option declaration comparison
 
-<demo src="__demos__/GroupDeclarations.en-US.tsx"></demo>
+Compare child-component declarations with `options` data. Both use a group model; field mapping and asynchronous data are separate.
 
-### Grid layout
+<demo src="./__demos__/GroupDeclarations.en-US.tsx"></demo>
 
-<demo src="__demos__/GridLayout.en-US.tsx"></demo>
+### Grid
 
-### Group state and read-only mode
+Arrange `Checkbox` items inside `Checkbox.Group` with `Grid` for multi-column layouts while keeping disabled items non-interactive.
 
-<demo src="__demos__/GroupState.en-US.tsx"></demo>
+<demo src="./__demos__/GridLayout.en-US.tsx"></demo>
+
+### Group State
+
+Compare uncontrolled `defaultValue`, controlled `value` + `onValueChange` with `readOnly`, and controlled mode when the parent rejects proposed updates.
+
+<demo src="./__demos__/GroupState.en-US.tsx"></demo>
 
 ## Options and value model
 
-### Boolean and array models
+### Control Value
+
+Compare standalone boolean and array models, `readOnly` and `disabled` behavior, and imperative `toggle` / `focus` / `blur` methods.
 
 <demo src="./__demos__/ControlValue.en-US.tsx"></demo>
 
-### Option data and labels
+### Option Data
 
-<demo src="__demos__/OptionData.en-US.tsx"></demo>
+Map custom option fields via `fieldNames` and customize option labels via `renderLabel` or option-level render functions.
 
-### Controlled and uncontrolled values
+<demo src="./__demos__/OptionData.en-US.tsx"></demo>
 
-<demo src="__demos__/ValueBinding.en-US.tsx"></demo>
+### Controlled Mode
+
+Control the checked state via `checked` and `onValueChange`, or initialize uncontrolled state with `defaultChecked`.
+
+<demo src="./__demos__/ValueBinding.en-US.tsx"></demo>
 
 ## Selection and bulk actions
 
-### Maximum selection
+### Max Checked
 
-<demo src="__demos__/MaxChecked.en-US.tsx"></demo>
+Limit the maximum number of selected items with `max`.
 
-### Indeterminate state
+<demo src="./__demos__/MaxChecked.en-US.tsx"></demo>
 
-<demo src="__demos__/Indeterminate.en-US.tsx"></demo>
+### Checked All Indeterminate
 
-### Group bulk methods
+Display a mixed selection state on a master checkbox using `indeterminate`.
 
-<demo src="__demos__/GroupMethods.en-US.tsx"></demo>
+<demo src="./__demos__/Indeterminate.en-US.tsx"></demo>
+
+### Group Methods
+
+Use group instance methods `checkAll()` and `inverseAll()` while respecting `max`, disabled items, read-only items, and current DOM order.
+
+<demo src="./__demos__/GroupMethods.en-US.tsx"></demo>
 
 ### Interaction state comparison
 
-<demo src="__demos__/InteractionStates.en-US.tsx"></demo>
+Toggle `disabled`, `readOnly`, and `status="danger"`, interact with the checkbox, and restore editing using controls outside the specimen. Error appearance alone does not run validation.
+
+Set `editMode` on the field, `FormItem`, or `Form` in that order of precedence (default `'direct'`). In deferred popup editing, confirm commits the draft and cancel preserves the original value; `beforeCommit` guards saving, and `open` / `defaultOpen` / `onOpenChange` control editor visibility. `renderRead` customizes read-pretty presentation, and `emptyValue` accepts explicit `null` (or `() => null`).
+
+The `options` prop accepts an array or `(query, { signal }) => array/Promise`, handling loading, cancellation, stale-result isolation, and `onLoadError`. Public `focus` / `blur` methods work from initial mount, and `Checkbox.Group` `checkAll` / `inverseAll` mutate values only through an active editor.
+
+<demo src="./__demos__/InteractionStates.en-US.tsx"></demo>
 
 ## Control and slot customization
 
-### Native checkbox states
+### Native Control
 
-<demo src="__demos__/NativeControls.en-US.tsx"></demo>
+Focus with Tab and toggle with Space or Enter; `readOnly` remains focusable while `disabled` prevents interaction and focus. Supply `aria-label` when no visible label is rendered, and use `name` for native form association.
 
-### Tag and card checkboxes
+<demo src="./__demos__/NativeControls.en-US.tsx"></demo>
 
-<demo src="__demos__/TagAndCard.en-US.tsx"></demo>
+### Checked Custom
 
-### Icon size, colors and slots
+Customize the complete checkbox presentation with `renderCheckbox` to build tag or card checkboxes.
 
-<demo src="__demos__/CustomIcons.en-US.tsx"></demo>
+<demo src="./__demos__/TagAndCard.en-US.tsx"></demo>
+
+### Custom Control
+
+Customize icon dimensions (`iconSize`), instance colors (`checkedColor`, `uncheckedColor`), `checkedIcon` / `uncheckedIcon`, or group-level `renderCheckbox` while keeping the same value model and keyboard accessibility.
+
+<demo src="./__demos__/CustomIcons.en-US.tsx"></demo>
 
 ## Async options
 
-### Loading and removing options
+### Async Options
 
-<demo src="__demos__/AsyncSelection.en-US.tsx"></demo>
+Load and remove options asynchronously while preserving existing selections, `max` capacity accounting, and keyboard focus without firing spurious change callbacks.
 
-## Native input attributes and keyboard cancellation
-
-### Associated form, required selection, and submission
-
-<demo src="__demos__/NativeSubmission.en-US.tsx"></demo>
-
-## Additional React examples
-
-### Horizontal and vertical layout
-
-<demo src="__demos__/GroupLayout.en-US.tsx"></demo>
-
-### Draft and committed model
-
-<demo src="__demos__/CheckboxEditorDemo.en-US.tsx"></demo>
-
-### Standalone values and methods
-
-Compare an independent boolean with an array membership value. Use the instance methods to check, uncheck and move focus.
-
-<demo src="./__demos__/CheckboxInstanceActions.en-US.tsx"></demo>
-
-### Native form reset
-
-Edit the schedule, then reset either form. A group option associated with the other form keeps its selection.
-
-<demo src="./__demos__/CheckboxNativeReset.en-US.tsx"></demo>
-
-### Mapped fields and custom labels
-
-Map custom fields onto each option. Boolean, numeric, and empty string values stay distinct. The read-only choice can receive focus and the disabled choice is inactive.
-
-<demo src="__demos__/OptionFields.en-US.tsx"></demo>
-
-### Selection limit and bulk actions
-
-<demo src="__demos__/BulkSelection.en-US.tsx"></demo>
-
-### Select all and mixed state
-
-When some methods are selected, click the master checkbox or press Space to clear them. Activate it again to select all methods.
-
-<demo src="__demos__/SelectAllMixed.en-US.tsx"></demo>
-
-### Custom checkbox
-
-<demo src="__demos__/CustomControl.en-US.tsx"></demo>
-
-### Async options
-
-<demo src="__demos__/CheckboxAsyncOptions.en-US.tsx"></demo>
+<demo src="./__demos__/AsyncSelection.en-US.tsx"></demo>

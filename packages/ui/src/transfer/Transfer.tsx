@@ -2,6 +2,8 @@
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { forwardRef, useId, useImperativeHandle, useRef, useState, type HTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
 import { FieldEditor, type EditorOptions } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
+import { useConfig } from "../config-provider/context";
 import { useOptionSource, type OptionsLoader } from "../_utils/use-option-source";
 import { FormFieldContext, mergeDescription, useFieldEmptyValues, useFormField } from "../form/context";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
@@ -81,6 +83,7 @@ const TransferControl = forwardRef<TransferInstance, TransferProps>(function Tra
     clearable, emptyValue, editMode, open, defaultOpen, onOpenChange, popupContainer,
     beforeCommit, placeholder, openTriggerTarget, data, onLoadError, ...control } = props;
   const popupClass = "c-transfer-editor-" + useId();
+  const config = useConfig();
   const { settings, controlId } = useFormField(control.id);
   useFieldEmptyValues(settings, emptyValues);
   const [local, setLocal] = useState<TransferModel>(() => copy(defaultValue ?? []));
@@ -113,7 +116,7 @@ const TransferControl = forwardRef<TransferInstance, TransferProps>(function Tra
     if (revision === targetRevision.current) settings.notify?.("change");
   }
   if (reading) {
-    return <div id={controlId} className={["c-field-presentation__read", control.className].filter(Boolean).join(" ")}
+    return <div id={controlId} className={fieldReadClass(undefined, settings.size, config, control.className)}
       style={control.style} aria-label={label} aria-labelledby={labelledBy} aria-describedby={describedBy}>
       {renderRead ? renderRead(current, text) : text}
     </div>;
@@ -129,11 +132,11 @@ const TransferControl = forwardRef<TransferInstance, TransferProps>(function Tra
   function clear() {
     return copy(typeof emptyValue === "function" ? emptyValue() : emptyValue === undefined ? [] : emptyValue);
   }
-  return <FieldEditor value={current} id={controlId} text={text} copyValue={copy} equal={equal}
+  return <div className={["c-transfer", `c-transfer--${mode}`, "c-field-presentation-host", control.className].filter(Boolean).join(" ")} style={control.style}><FieldEditor value={current} id={controlId} text={text} copyValue={copy} equal={equal}
     options={{ editMode: mode, open, defaultOpen, onOpenChange, popupContainer, beforeCommit, placeholder, openTriggerTarget,
       "aria-label": label, "aria-labelledby": labelledBy, "aria-describedby": describedBy }}
     blocked={!!((control.disabled ?? settings.disabled) || (control.readOnly ?? settings.readOnly))}
     ownsPopupEvent={event => event.composedPath().some(node => (node as Element).classList?.contains(popupClass))}
-    clear={clearable ? clear : undefined} publish={publish} publishShortcut={publish} renderField={(draft, update, pending, _confirm, _select, readDraft) => renderControl(draft, update, pending, readDraft)}/>;
+    clear={clearable ? clear : undefined} publish={publish} publishShortcut={publish} renderField={(draft, update, pending, _confirm, _select, readDraft) => renderControl(draft, update, pending, readDraft)}/></div>;
 });
 export const Transfer = withPropsDefaults<TransferProps, TransferInstance>(TransferControl, transferProps);

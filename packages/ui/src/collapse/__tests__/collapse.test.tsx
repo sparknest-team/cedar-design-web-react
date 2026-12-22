@@ -213,3 +213,27 @@ it("updates the class prefix and the brand caret while keeping the heading and p
     expect(region.id).toBe(trigger.getAttribute("aria-controls"));
   }
 });
+
+it("propagates flush from Collapse to CollapseItem and allows per-item boolean overrides", () => {
+  const draw = (groupFlush: boolean) => (
+    <Collapse flush={groupFlush} defaultValue={["a", "b", "c"]}>
+      <Collapse.Item name="a" title="Inherited">A</Collapse.Item>
+      <Collapse.Item name="b" title="OptOut" flush={false}>B</Collapse.Item>
+      <Collapse.Item name="c" title="OptIn" flush={true}>C</Collapse.Item>
+    </Collapse>
+  );
+  const view = render(draw(true));
+  const root = view.container.querySelector(".c-collapse")!;
+  expect(root.classList.contains("c-collapse--flush")).toBe(true);
+  let items = view.container.querySelectorAll(".c-collapse-item");
+  expect(items[0]!.classList.contains("c-collapse-item--flush")).toBe(true);
+  expect(items[1]!.classList.contains("c-collapse-item--flush")).toBe(false);
+  expect(items[2]!.classList.contains("c-collapse-item--flush")).toBe(true);
+
+  view.rerender(draw(false));
+  expect(root.classList.contains("c-collapse--flush")).toBe(false);
+  items = view.container.querySelectorAll(".c-collapse-item");
+  expect(items[0]!.classList.contains("c-collapse-item--flush")).toBe(false);
+  expect(items[1]!.classList.contains("c-collapse-item--flush")).toBe(false);
+  expect(items[2]!.classList.contains("c-collapse-item--flush")).toBe(true);
+});

@@ -21,16 +21,18 @@ export default function NotificationTiming() {
   };
   return (
     <section>
-      <button type="button" onClick={() => {
-        setEvents([]);
-        current.current = Notification.info({ id, duration: 4000, ...common, content: "正在生成报告" });
-      }}>显示四秒通知</button>{" "}
-      <button type="button" onClick={() => {
-        current.current = Notification.success({ id, ...common, content: "报告生成完成" });
-      }}>更新内容</button>{" "}
-      <button type="button" onClick={() => {
-        current.current = Notification.success({ id, duration: 4000, ...common, content: "已重置四秒" });
-      }}>重置停留时间</button>
+      <CSpace wrap size={8}>
+        <CButton size="sm" onClick={() => {
+          setEvents([]);
+          current.current = Notification.info({ id, duration: 4000, ...common, content: "正在生成报告" });
+        }}>显示四秒通知</CButton>
+        <CButton size="sm" onClick={() => {
+          current.current = Notification.success({ id, ...common, content: "报告生成完成" });
+        }}>更新内容</CButton>
+        <CButton size="sm" onClick={() => {
+          current.current = Notification.success({ id, duration: 4000, ...common, content: "已重置四秒" });
+        }}>重置停留时间</CButton>
+      </CSpace>
       <output aria-live="polite">{events.join(" → ")}</output>
     </section>
   );

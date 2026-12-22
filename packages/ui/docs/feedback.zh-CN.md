@@ -33,12 +33,12 @@ import { useState } from "react";
 export default function DeliveryTag() {
   const [visible, setVisible] = useState(true);
   return (
-    <section>
-      <button type="button" onClick={() => setVisible(shown => !shown)}>显示或隐藏标签</button>
+    <CSpace align="center">
+      <CButton size="sm" variant="outline" onClick={() => setVisible(shown => !shown)}>显示或隐藏标签</CButton>
       <CTag show={visible} onShowChange={setVisible} closable checkable defaultValue={false}>
         加急配送
       </CTag>
-    </section>
+    </CSpace>
   );
 }
 ```

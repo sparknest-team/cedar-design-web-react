@@ -1,71 +1,85 @@
+Expandable and collapsible content panels for organizing grouped sections, managed via controlled `value` / `onValueChange` or uncontrolled `defaultValue`.
+
 ## Basic examples
 
 ### Basic usage
 
-<demo src="__demos__/CollapseDemo.en-US.tsx"></demo>
+Group complex sections into collapsible panels; multiple panels can be expanded at the same time by default.
+
+<demo src="./__demos__/CollapseDemo.en-US.tsx"></demo>
 
 ## Appearance and states
 
 ### Disabled
 
-<demo src="__demos__/Disabled.en-US.tsx"></demo>
+Set `disabled` on individual items to prevent pointer and keyboard toggling.
+
+<demo src="./__demos__/Disabled.en-US.tsx"></demo>
 
 ## Layout and arrangement
 
 ### Nested
 
-<demo src="__demos__/Nested.en-US.tsx"></demo>
+Nest a child `Collapse` inside a panel body to structure multi-level disclosures.
+
+<demo src="./__demos__/Nested.en-US.tsx"></demo>
 
 ### Offset
 
-<demo src="__demos__/Offset.en-US.tsx"></demo>
+Enable `offset` to add vertical spacing around expanded panels.
+
+<demo src="./__demos__/Offset.en-US.tsx"></demo>
 
 ### Icon Position
 
-Use the two buttons to change the icon position and visibility.
+Set `expandIconPosition` (`left` or `right`, representing physical sides) and `showExpandIcon` to adjust indicator placement and visibility while headers and content inherit the nearest reading direction.
 
-<demo src="__demos__/IconPosition.en-US.tsx"></demo>
+<demo src="./__demos__/IconPosition.en-US.tsx"></demo>
 
 ## Content and presentation
 
 ### Accordion
 
-<demo src="__demos__/Accordion.en-US.tsx"></demo>
+Enable `accordion` so at most one panel stays open at a time; the value model remains an array containing at most one item name.
+
+<demo src="./__demos__/Accordion.en-US.tsx"></demo>
 
 ### Borders and dividers
 
-<demo src="__demos__/Borders.en-US.tsx"></demo>
+Compare outer borders (`bordered`) and inter-panel separators (`divider`) across collapsed and expanded states.
+
+<demo src="./__demos__/Borders.en-US.tsx"></demo>
 
 ### Extra
 
-<demo src="__demos__/Extra.en-US.tsx"></demo>
+Render supplementary actions or metadata via `extra` outside the header button so interacting with it does not toggle expansion.
+
+<demo src="./__demos__/Extra.en-US.tsx"></demo>
 
 ### Expand Icon
 
-<demo src="__demos__/ExpandIcon.en-US.tsx"></demo>
+Customize the indicator graphic based on `expanded`, `disabled`, and `position`; a parent expand-icon renderer is inherited by items without an item-level override.
+
+<demo src="./__demos__/ExpandIcon.en-US.tsx"></demo>
 
 ### Destroy
 
-Collapse a panel to remove its content from the DOM after the transition.
+Enable `destroyOnHide` to unmount a panel's content from the DOM once its closing transition completes.
 
-<demo src="__demos__/DestroyOnHide.en-US.tsx"></demo>
+<demo src="./__demos__/DestroyOnHide.en-US.tsx"></demo>
 
 ## Customization and slots
 
 ### Custom
 
-<demo src="__demos__/CustomStyle.en-US.tsx"></demo>
+Combine borderless mode with custom classes or inline styles to create tailored panel surfaces.
+
+<demo src="./__demos__/CustomStyle.en-US.tsx"></demo>
 
 ## Interaction and control
 
 ### Toggle All
 
-Invert, expand or collapse all panels. Compare each action with its counterpart that skips disabled panels.
+Call `toggleAll` on the component ref to invert, expand all, or collapse all panels, with optional `skipDisabled` handling (no-op in accordion mode).
 
-<demo src="__demos__/ToggleAll.en-US.tsx"></demo>
-
-### Collapsed state after showing the container
-
-This example uses React 19.2 Activity. Edit the draft, select Collapse and hide container, then Show container. The draft panel stays collapsed. Reopening creates a fresh draft from the initial value.
-
-<demo src="./__demos__/CollapseActivity.en-US.tsx"></demo>
+<demo src="./__demos__/ToggleAll.en-US.tsx"></demo>

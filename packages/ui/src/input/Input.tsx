@@ -19,6 +19,7 @@ import {
 } from "react";
 import { FieldClearButton } from "../_components/FieldClearButton";
 import { FieldDecorator } from "../_components/FieldDecorator";
+import { fieldReadClass } from "../_components/field-edit-mode";
 import { captureTextSelection, displayText, normalizeTextInputValue, resolveTextLimit } from "../_utils/text-input-value";
 import { FormFieldContext, useFieldEmptyValues, useFormField, mergeDescription, useFormErrorDescription } from "../form/context";
 import { TextEditorContext, useTextEditorEvents } from "../_components/text-editor-events";
@@ -92,7 +93,8 @@ export const Input = forwardRef<InputInstance, InputProps>(
       ...native
     } = props as typeof props & { inputAttrs?: unknown };
     const { t } = useI18n();
-    const { prefixCls } = useConfig();
+    const config = useConfig();
+    const { prefixCls } = config;
     const { n } = createNamespace("input", prefixCls);
     const merged = useDecoratedInputGroup(props);
     const blocked = merged.disabled || merged.readOnly;
@@ -200,8 +202,8 @@ export const Input = forwardRef<InputInstance, InputProps>(
     if (readPretty) {
       const text = display ? (type === "password" ? "••••••" : display) : emptyText;
       return (
-        <div className={[n(), className].filter(Boolean).join(" ")} style={style} onClick={handleClick}>
-          <div id={id} className={createNamespace("field-presentation", prefixCls).n("read")}
+        <div className={[n(), n("--read-pretty"), createNamespace("field-presentation-host", prefixCls).n(), className].filter(Boolean).join(" ")} style={style} onClick={handleClick}>
+          <div id={id} className={fieldReadClass(merged.size, settings.size, config)}
             aria-label={ariaLabel ?? native["aria-label"]}
             aria-labelledby={native["aria-labelledby"]}
             aria-describedby={native["aria-describedby"]}
@@ -322,7 +324,7 @@ export const Input = forwardRef<InputInstance, InputProps>(
     if (editMode !== "direct") {
       const name = ariaLabel || native["aria-label"];
       const labelledBy = native["aria-labelledby"] ?? (name ? undefined : settings.labelId);
-      return <div className={[n(), className].filter(Boolean).join(" ")} style={style} onClick={handleClick}>
+      return <div className={[n(), n(`--${editMode}`), createNamespace("field-presentation-host", prefixCls).n(), className].filter(Boolean).join(" ")} style={style} onClick={handleClick}>
         <InputEditor key={editMode} editorRef={editor}
           options={{ ...props, onClick: undefined, ariaLabel: name, "aria-labelledby": labelledBy, editMode, open, defaultOpen, beforeCommit, onOpenChange, popupContainer }}
           value={raw} text={type === "password" && display ? "••••••" : display}

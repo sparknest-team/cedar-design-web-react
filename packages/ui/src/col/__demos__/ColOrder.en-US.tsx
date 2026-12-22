@@ -4,11 +4,11 @@ export default function ColOrder() {
   const [reordered, setReordered] = useState(false);
   return (
     <section>
-      <label><input type="checkbox" checked={reordered} onChange={event => setReordered(event.target.checked)} /> Change offset and order</label>
+      <CCheckbox checked={reordered} onValueChange={checked => setReordered(checked === true)}>Change offset and order</CCheckbox>
       <CRow gutter={0} role="group" aria-label="Column order">
-        <CCol span={8} order={0}><button type="button">Review summary</button></CCol>
+        <CCol span={8} order={0}><CButton size="sm">Review summary</CButton></CCol>
         <CCol span={8} offset={reordered ? 2 : 0} order={reordered ? -1 : 0}>
-          <button type="button">Approve delivery</button>
+          <CButton size="sm">Approve delivery</CButton>
         </CCol>
       </CRow>
     </section>

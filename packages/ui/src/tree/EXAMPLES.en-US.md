@@ -1,3 +1,5 @@
+For deeply nested content such as folders, category directories, and organizational structures, Tree clearly displays hierarchical relationships with interactive expand, collapse, and selection capabilities.
+
 ## Basic examples
 
 ### Basic usage
@@ -24,17 +26,17 @@ Enable multi-selection on `CTree` with the `multiple` prop.
 
 ### Checkable
 
-Add checkboxes before nodes with `checkable`, and toggle `checkStrictly` to decouple parent-child check states.
+Add checkboxes before nodes with `checkable`, set initial checked nodes via `defaultCheckedValues`, and toggle `checkStrictly` to decouple parent-child check states.
 
 <demo src="./__demos__/CheckableTree.en-US.tsx"></demo>
 
-### Controlled selection and expansion
+### Control
 
 Control `selectedValues`, `checkedValues`, and `expandedValues` via `onSelect`, `onCheck`, and `onExpand`.
 
 <demo src="./__demos__/ControlledTree.en-US.tsx"></demo>
 
-### Checked strategy
+### Checked Strategy
 
 Configure how checked values are reported back using `checkedStrategy`.
 
@@ -42,27 +44,27 @@ Configure how checked values are reported back using `checkedStrategy`.
 
 ## Node customization
 
-### Node icon
+### Node Icon
 
 Customize node icons globally with `renderIcon` or per node via the `icon` property.
 
 <demo src="./__demos__/NodeIcon.en-US.tsx"></demo>
 
-### Switcher icons
+### Icons
 
-Customize switcher icons via `renderSwitcherIcon` on `CTree` or `switcherIcon` on individual nodes, with node-level settings taking priority.
+Customize switcher and loading icons via `renderSwitcherIcon` / `renderLoadingIcon` on `CTree` or `switcherIcon` / `loadingIcon` on individual nodes, with node-level settings taking priority.
 
 <demo src="./__demos__/CustomIcons.en-US.tsx"></demo>
 
-### Render extra
+### Render Extra
 
-Use `renderExtra` to render custom node actions, alongside function-based `checkable` and `selectable` rules.
+Use `renderExtra` to render custom node actions alongside function-based `checkable` and `selectable` rules.
 
 <demo src="./__demos__/RenderExtra.en-US.tsx"></demo>
 
-### Field names
+### Field Names
 
-Map custom data property names using `fieldNames`.
+Map custom `data` property names using `fieldNames`.
 
 <demo src="./__demos__/FieldNames.en-US.tsx"></demo>
 
@@ -76,9 +78,11 @@ Filter nodes case-insensitively by label via `searchValue` while retaining match
 
 ### Search and filter
 
-When both `searchValue` and `filterTreeNode` are provided, only nodes matching both conditions and their ancestors remain visible.
+`searchValue` performs case-insensitive substring matching against `label` (or the field mapped by `fieldNames.label`), while `filterTreeNode` adds custom node filtering. When both are provided, only nodes matching both conditions and their ancestors remain visible. Filtering does not alter expansion state: expand collapsed ancestor branches to reveal matching descendants.
 
 <demo src="./__demos__/SearchFilterTree.en-US.tsx"></demo>
+
+TreeSelect manages its own search, remote candidate loading, and case-sensitivity rules independently of standalone Tree search props.
 
 ### Draggable
 
@@ -88,40 +92,14 @@ Drop onto the center of a node to move an item into its branch. Drop near the to
 
 ## Async data and virtualization
 
-### Load more
+### Load More
 
-Try expanding all branches, then open Engineering to load its children. Run the same command again to read the newly loaded branch from the saved instance.
+`loadMore(node)` is an application-provided asynchronous loader. The node sets `aria-busy` while pending; on failure, waiting stops and `onLoadError(error, node)` is called so expanding the node again retries. Stale requests for replaced nodes or loaders, or after unmount, neither update nodes nor report stale errors.
 
 <demo src="./__demos__/TreeLoadDemo.en-US.tsx"></demo>
 
-### Virtual list
+### Virtual
 
 Pass `virtualListProps` to enable virtual scrolling for large tree datasets.
 
 <demo src="./__demos__/TreeVirtualDemo.en-US.tsx"></demo>
-
-## Additional examples
-
-### Controlled selection and node actions
-
-Use the button to reveal Inventory and update the controlled selection. Select multiple nodes or open a node's details. The details action keeps the current selection.
-
-<demo src="./__demos__/ControlledDirectory.en-US.tsx"></demo>
-
-### Look up selectable nodes
-
-Combine tree utility helpers to inspect selectable nodes and synchronize selection state.
-
-<demo src="./__demos__/TreeUtilityDirectory.en-US.tsx"></demo>
-
-### Search with custom fields
-
-Combine `fieldNames`, `searchValue`, and `renderExtra` to search a custom-field directory.
-
-<demo src="./__demos__/SearchDirectory.en-US.tsx"></demo>
-
-### Retry a failed branch load
-
-Emit `onLoadError` when an async branch load fails and allow retrying by expanding the node again.
-
-<demo src="./__demos__/TreeLoadRetry.en-US.tsx"></demo>

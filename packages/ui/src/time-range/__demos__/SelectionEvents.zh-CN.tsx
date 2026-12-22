@@ -23,15 +23,13 @@ export default function SelectionEvents() {
       <CCheckbox checked={immediate} onValueChange={(next) => setImmediate(next === true)}>选择后立即提交</CCheckbox>
       <p>select 记录草稿，change 记录提交；取消不改模型，清除返回 undefined。</p>
       <CTimeRange
-        placeholder={["开始时间", "结束时间"]}
         value={value}
         onValueChange={setValue}
-        editMode="direct"
-        format="HH:mm"
-        clearable
+        disableConfirm={immediate}
         readOnly={readOnly}
         disabled={disabled}
-        disableConfirm={immediate}
+        format="HH:mm"
+        clearable
         onSelect={(next, dates) => record("select", next, dates)}
         onChange={(next, dates) => record("change", next, dates)}
         onClear={() => record("clear")}
@@ -40,7 +38,7 @@ export default function SelectionEvents() {
         onFocus={() => record("focus")}
         onBlur={() => record("blur")}
       />
-      <span>模型：<output>{JSON.stringify(value) ?? "undefined"}</output></span>
+      <span>模型: {value === undefined ? "undefined" : JSON.stringify(value)}</span>
       <CButton variant="outline" onClick={() => setValue(["15:30", "18:00"])}>从外部替换模型</CButton>
       <small>外部替换会更新反显，不触发 select 或 change。</small>
       {events.map((event) => (

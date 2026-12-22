@@ -1,40 +1,40 @@
-## Menu API
+## API
 
 Import `Menu`, `MenuOption`, `MenuProps`, and `MenuInstance` from `@cedar-design/ui-react/menu`. The stylesheet is `@cedar-design/ui-react/menu/style`.
 
 ### Menu Props
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `options` | `MenuOptionData[]` | `[]` | Item (`type: 'item'`), group (`'group'`), or divider (`'divider'`) option records. |
-| `fieldNames` | `MenuFieldNames` (`{ label?, value?, children?, disabled? }`) | - | Maps `label`, `value`, `children`, and `disabled` to custom application keys. |
-| `modelValue` | `MenuValue` | - | Controlled selected option value. |
-| `defaultValue` | `MenuValue` | - | Initial uncontrolled selected option value. |
-| `submenuTrigger` | `'click' \| 'hover'` | `'hover'` | Opens nested submenus on click or pointer hover. |
-| `hideOnSelect` | `boolean` | `true` | Closes the menu automatically when an item is selected. If a selection callback closes and reopens the menu, the new opening remains visible. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Menu size token. |
-| `disabled` | `boolean` | `false` | Disables menu interaction. |
-| `reference` | `Reference` (`HTMLElement \| SVGElement \| string`) | - | External element or selector used as the trigger anchor. |
-| `trigger` | `TriggerEvent \| TriggerEvent[]` | `'click'` | Trigger interaction mode such as `'click'`, `'hover'`, or `'contextMenu'`. |
-| `open` | `boolean` | - | Controlled popup open state. |
-| `defaultOpen` | `boolean` | `false` | Initial uncontrolled popup open state. |
-| `placement` | `MenuPlacement` | `'bottom'` | Popup placement relative to the reference element. |
-| `strategy` | `'absolute' \| 'fixed'` | `'absolute'` | Positioning strategy for the floating panel. |
-| `popupContainer` | `PopupContainer` (`string \| HTMLElement \| false`) | - | Mount target for the floating panel (`false` renders inline). |
-| `popupClass` | `PopupClassValue` | - | Additional class names applied to the popup container. |
-| `offsetX` | `number \| string` | `0` | Horizontal coordinate offset of the popup panel. |
-| `offsetY` | `number \| string` | `0` | Vertical coordinate offset of the popup panel. |
-| `popupMaxHeight` | `boolean \| number` | `true` | Constrains maximum panel height (default limit when `true`, or an explicit pixel number); the panel scrolls when constrained. |
-| `elevation` | `boolean \| number` | `true` | Controls floating panel shadow elevation. |
-| `unmountOnClose` | `boolean` | `true` | Unmounts popup panel contents once closed. |
-| `closeOnClickReference` | `boolean` | `true` | Closes an open menu when clicking the trigger reference again. |
-| `autoFitPopupWidth` | `boolean` | `false` | Matches the popup width to the reference element width. |
-| `mouseEnterDelay` | `number` | `100` | Hover open delay in milliseconds. |
-| `mouseLeaveDelay` | `number` | `100` | Hover close delay in milliseconds. |
-| `cover` | `boolean` | `false` | Positions the popup over the reference element. |
-| `alignPoint` | `boolean` | `false` | Aligns the popup to the pointer coordinates (commonly paired with `contextMenu`). |
+| `options` | Item (`type: 'item'`), group (`'group'`), or divider (`'divider'`) option records. | `MenuOptionData[]` | `[]` |
+| `fieldNames` | Maps `label`, `value`, `children`, and `disabled` to custom application keys. | `MenuFieldNames` (`{ label?, value?, children?, disabled? }`) | - |
+| `modelValue` | Controlled selected option value. | `MenuValue` | - |
+| `defaultValue` | Initial uncontrolled selected option value. | `MenuValue` | - |
+| `submenuTrigger` | Opens nested submenus on click or pointer hover. | `'click' \| 'hover'` | `'hover'` |
+| `hideOnSelect` | Closes the menu automatically when an item is selected. If a selection callback closes and reopens the menu, the new opening remains visible. | `boolean` | `true` |
+| `size` | Menu size token. | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` |
+| `disabled` | Disables menu interaction. | `boolean` | `false` |
+| `reference` | External element or selector used as the trigger anchor. | `Reference` (`HTMLElement \| SVGElement \| string`) | - |
+| `trigger` | Trigger interaction mode such as `'click'`, `'hover'`, or `'contextMenu'`. | `TriggerEvent \| TriggerEvent[]` | `'click'` |
+| `open` | Controlled popup open state. | `boolean` | - |
+| `defaultOpen` | Initial uncontrolled popup open state. | `boolean` | `false` |
+| `placement` | Popup placement relative to the reference element. | `MenuPlacement` | `'bottom'` |
+| `strategy` | Positioning strategy for the floating panel. | `'absolute' \| 'fixed'` | `'absolute'` |
+| `popupContainer` | Mount target for the floating panel (`false` renders inline). | `PopupContainer` (`string \| HTMLElement \| false`) | - |
+| `popupClass` | Additional class names applied to the popup container. | `PopupClassValue` | - |
+| `offsetX` | Horizontal coordinate offset of the popup panel. | `number \| string` | `0` |
+| `offsetY` | Vertical coordinate offset of the popup panel. | `number \| string` | `0` |
+| `popupMaxHeight` | Constrains maximum panel height (default limit when `true`, or an explicit pixel number); the panel scrolls when constrained. | `boolean \| number` | `true` |
+| `elevation` | Controls floating panel shadow elevation. | `boolean \| number` | `true` |
+| `unmountOnClose` | Unmounts popup panel contents once closed. | `boolean` | `true` |
+| `closeOnClickReference` | Closes an open menu when clicking the trigger reference again. | `boolean` | `true` |
+| `autoFitPopupWidth` | Matches the popup width to the reference element width. | `boolean` | `false` |
+| `mouseEnterDelay` | Hover open delay in milliseconds. | `number` | `100` |
+| `mouseLeaveDelay` | Hover close delay in milliseconds. | `number` | `100` |
+| `cover` | Positions the popup over the reference element. | `boolean` | `false` |
+| `alignPoint` | Aligns the popup to the pointer coordinates (commonly paired with `contextMenu`). | `boolean` | `false` |
 
-### Menu Render Props
+### Menu Slots
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Import `Menu`, `MenuOption`, `MenuProps`, and `MenuInstance` from `@cedar-design
 | `footer` | `ReactNode` | Custom menu footer content. |
 | `empty` | `ReactNode` | Custom empty state displayed when no menu items are rendered. |
 
-### Menu Event Callbacks
+### Menu Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ Import `Menu`, `MenuOption`, `MenuProps`, and `MenuInstance` from `@cedar-design
 | `onClosed` | `() => void` | Fires after the popup close transition completes. |
 | `onKeyEscape` | `() => void` | Fires when `Escape` is pressed while the menu is open. |
 
-### Menu Instance Methods
+### Menu Methods
 
 `MenuInstance` (accessed via `ref`) also exposes read-only `computedOpen` (whether the menu is currently open), `menu` (underlying `TriggerInstance | null`), and `panel` (`HTMLDivElement | null`).
 
@@ -74,17 +74,17 @@ Import `Menu`, `MenuOption`, `MenuProps`, and `MenuInstance` from `@cedar-design
 
 ### MenuOption Props
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `value` | `MenuValue` | - | Identity value for the standalone menu option. |
-| `disabled` | `boolean` | `false` | Disables interaction on the option. |
-| `highlight` | `boolean` | `false` | Applies active highlight styling regardless of menu selection state. |
-| `ripple` | `boolean` | `true` | Enables click ripple feedback on the option button. |
-| `option` | `MenuOptionData` | - | Underlying option record forwarded to selection handlers. |
-| `childrenTrigger` | `boolean` | `false` | Marks the option as a submenu trigger so clicking does not commit leaf selection. |
-| `uninjectContext` | `boolean` | `false` | Opts out of the enclosing `Menu` selection context. |
+| `value` | Identity value for the standalone menu option. | `MenuValue` | - |
+| `disabled` | Disables interaction on the option. | `boolean` | `false` |
+| `highlight` | Applies active highlight styling regardless of menu selection state. | `boolean` | `false` |
+| `ripple` | Enables click ripple feedback on the option button. | `boolean` | `true` |
+| `option` | Underlying option record forwarded to selection handlers. | `MenuOptionData` | - |
+| `childrenTrigger` | Marks the option as a submenu trigger so clicking does not commit leaf selection. | `boolean` | `false` |
+| `uninjectContext` | Opts out of the enclosing `Menu` selection context. | `boolean` | `false` |
 
-### MenuOption Render Props
+### MenuOption Slots
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
@@ -93,13 +93,13 @@ Import `Menu`, `MenuOption`, `MenuProps`, and `MenuInstance` from `@cedar-design
 | `icon` | `ReactNode \| ((context: MenuRenderContext) => ReactNode)` | Leading icon content for the option. |
 | `suffix` | `ReactNode \| ((context: MenuRenderContext) => ReactNode)` | Trailing content rendered at the end of the option row. |
 
-### MenuOption Event Callbacks
+### MenuOption Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
 | `onClick` | `(event: MouseEvent<HTMLButtonElement>) => void` | Handles option clicks; call `event.preventDefault()` to veto enclosing `Menu` selection. |
 
-### MenuOption Instance Methods
+### MenuOption Methods
 
 `MenuOptionInstance` extends `HTMLButtonElement` and exposes read-only `root`, `isFocusing`, and `optionSelected` states alongside the methods below.
 
@@ -107,3 +107,99 @@ Import `Menu`, `MenuOption`, `MenuProps`, and `MenuInstance` from `@cedar-design
 | --- | --- | --- |
 | `handleClick` | `(event: MouseEvent<HTMLButtonElement>) => void` | Runs the option click pipeline, respecting `disabled` and `event.preventDefault()`. |
 | `handleSelect` | `(event: MouseEvent<HTMLButtonElement>) => void` | Commits this option directly to the enclosing `Menu` selection context. |
+
+## Types
+
+```ts
+import {
+  MenuOption,
+  Menu,
+  type MenuContent,
+  type MenuFieldNames,
+  type MenuInstance,
+  type MenuOptionData,
+  type MenuOptionInstance,
+  type MenuOptionLabel,
+  type MenuOptionLabelRender,
+  type MenuOptionProps,
+  type MenuOptionSlots,
+  type MenuPlacement,
+  type MenuProps,
+  type MenuReference,
+  type MenuRenderContext,
+  type MenuSize,
+  type MenuSlots,
+  type MenuStrategy,
+  type MenuSubmenuTrigger,
+  type MenuValue,
+} from '@cedar-design/ui-react'
+```
+
+```ts
+export type MenuPlacement = TriggerPlacement
+export type MenuReference = TriggerReference
+export type MenuSize = ComponentSize
+export type MenuStrategy = NonNullable<TriggerProps["strategy"]>
+export type MenuSubmenuTrigger = "click" | "hover"
+export type MenuValue = string | number | boolean | object | undefined
+export type MenuOptionLabelRender = (context:MenuRenderContext) => ReactNode
+export type MenuContent = ReactNode | MenuOptionLabelRender
+export type MenuOptionLabel = MenuContent
+```
+
+## CSS Variables
+
+<!-- component-css-variables:start -->
+
+Use these variables to customize the component. Defaults may vary by the selector condition shown. Each variable applies to the corresponding size, variant and interaction states.
+
+<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
+
+| Variable                                          | Default / condition                              | Affected styles                            |
+| ------------------------------------------------- | ------------------------------------------------ | ------------------------------------------ |
+| `--c-menu-backdrop-filter`                        | `var(--c-sys-backdrop-filter-popup)`             | `backdrop-filter`                          |
+| `--c-menu-background-color`                       | `var(--c-sys-color-surface-overlay)`             | `background-color`                         |
+| `--c-menu-border-color`                           | `var(--c-color-fill-3)`                          | `background-color`, `border`, `border-top` |
+| `--c-menu-border-radius`                          | `var(--c-sys-popup-radius)`                      | `border-radius`                            |
+| `--c-menu-border-width`                           | `var(--c-sys-popup-border-width)`                | `border`                                   |
+| `--c-menu-box-shadow`                             | `var(--c-sys-popup-shadow)`                      | `box-shadow`                               |
+| `--c-menu-font-size`                              | `var(--c-sys-font-size-md)`                      | `font-size`                                |
+| `--c-menu-group-title-font-size`                  | `var(--c-sys-font-size-xs)`                      | `font-size`                                |
+| `--c-menu-group-title-height`                     | `var(--c-size-5)`                                | `line-height`                              |
+| `--c-menu-group-title-margin-top`                 | `var(--c-sys-space-4)`                           | `margin-top`                               |
+| `--c-menu-group-title-padding-horizontal`         | `var(--c-sys-space-5)`                           | `padding`                                  |
+| `--c-menu-group-title-text-color`                 | `var(--c-color-text-3)`                          | `color`                                    |
+| `--c-menu-max-height`                             | `var(--c-size-50)`                               | `max-height`                               |
+| `--c-menu-option-background-color`                | `transparent`                                    | `background-color`                         |
+| `--c-menu-option-background-color-disabled`       | `transparent`                                    | `background-color`                         |
+| `--c-menu-option-background-color-hover`          | `var(--c-color-fill-2)`                          | `background-color`                         |
+| `--c-menu-option-background-color-selected`       | `var(--c-color-fill-2)`                          | `background-color`                         |
+| `--c-menu-option-background-color-selected-hover` | `var(--c-menu-option-background-color-selected)` | `background-color`                         |
+| `--c-menu-option-font-weight-selected`            | `var(--c-sys-font-weight-medium)`                | `font-weight`                              |
+| `--c-menu-option-height`                          | `var(--c-size-9)`                                | `line-height`                              |
+| `--c-menu-option-icon-margin-right`               | `var(--c-sys-space-4)`                           | `margin-inline-end`                        |
+| `--c-menu-option-padding-horizontal`              | `var(--c-sys-space-5)`                           | `padding`                                  |
+| `--c-menu-option-suffix-icon-margin-left`         | `var(--c-sys-space-5)`                           | `margin-inline-start`                      |
+| `--c-menu-option-text-color`                      | `var(--c-color-text-2)`                          | `color`                                    |
+| `--c-menu-option-text-color-disabled`             | `var(--c-color-text-4)`                          | `color`                                    |
+| `--c-menu-option-text-color-hover`                | `var(--c-color-text-1)`                          | `color`                                    |
+| `--c-menu-option-text-color-selected`             | `var(--c-color-text-1)`                          | `color`                                    |
+| `--c-menu-padding-vertical`                       | `var(--c-sys-space-2)`                           | `margin`, `margin-top`, `padding`          |
+
+</div>
+
+Apply overrides to the rendered component root or the actual popup ancestor. For example, add the following class to that element and replace the value as needed:
+
+```css
+.component-theme {
+  --c-menu-border-color: var(--c-color-fill-3);
+}
+```
+
+Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. When rendered through a Portal, ordinary CSS variables inherit from the actual DOM mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
+
+<!-- component-css-variables:end -->
+
+### Option state colors
+
+Use `--c-menu-option-background-color-selected` for selected rows and `--c-menu-option-background-color-selected-hover` for their hover background. Disabled colors take precedence over selected, hover and focus styles.

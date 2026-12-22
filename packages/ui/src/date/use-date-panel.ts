@@ -70,6 +70,13 @@ export function useDatePanel(options: DatePanelOptions, canInteract?: () => bool
     handler(value, dates, texts);
   }
   const endpointMode = options.range && options.rangeGrouping === "endpoint";
+  const isPeriodRange = Boolean(
+    options.range &&
+      (options.type === "year" || options.type === "month" || options.type === "quarter"),
+  );
+  const allowReversedRangeDraft = Boolean(
+    pendingNow || endpointMode || isPeriodRange,
+  );
   const selection = useDateSelection({
     rules: options,
     canInteract,
@@ -78,7 +85,7 @@ export function useDatePanel(options: DatePanelOptions, canInteract?: () => bool
     range: options.range,
     multiple: options.multiple,
     disabledParts,
-    allowReversedDraft: pendingNow || endpointMode,
+    allowReversedDraft: allowReversedRangeDraft,
     onReset: () => requireNowConfirmation(false),
     canCommitImmediately: () => options.disableConfirm !== false && !nowAwaitingConfirmation.current,
     emptyValue: options.emptyValue,
@@ -92,7 +99,7 @@ export function useDatePanel(options: DatePanelOptions, canInteract?: () => bool
   });
   function stageSelection(value: DateSelection) {
     const awaiting = nowAwaitingConfirmation.current;
-    return selection.select(value, true, awaiting || !!endpointMode);
+    return selection.select(value, true, awaiting || allowReversedRangeDraft);
   }
   const tools = useDatePanelTools({
     ...options,
@@ -111,7 +118,7 @@ export function useDatePanel(options: DatePanelOptions, canInteract?: () => bool
     tools.endPreview();
     return stageSelection(value);
   }
-  const showNow = !options.multiple && options.showNowButton !== false;
+  const showNow = !options.range && !options.multiple && options.showNowButton !== false;
   function nowCandidate(draft: DateSelection) {
     const now = currentDateValue(options);
     if (!options.range) return { value: now, index: fieldIndex };
@@ -132,8 +139,8 @@ export function useDatePanel(options: DatePanelOptions, canInteract?: () => bool
     return showNow && !blocked && (options.range ? selection.editable(candidate,true) : selection.valid(candidate));
   }
   const draft = selection.draft;
-  const start = (pendingNow || endpointMode) && Array.isArray(draft) && parseDateValue(draft[0], options);
-  const end = (pendingNow || endpointMode) && Array.isArray(draft) && parseDateValue(draft[1], options);
+  const start = allowReversedRangeDraft && Array.isArray(draft) && parseDateValue(draft[0], options);
+  const end = allowReversedRangeDraft && Array.isArray(draft) && parseDateValue(draft[1], options);
   return {
     tools, selection, select, blocked, showNow, setFieldIndex, fieldIndex,
     showConfirm: options.disableConfirm === false || pendingNow,

@@ -1,9 +1,6 @@
 import { useState } from "react";
 
-type CalendarDay = string | number | Date | null | undefined;
-type CalendarSelection = CalendarDay | CalendarDay[];
-
-const initialRange = ["2025-01-15 09:00:00", "2025-01-20 18:00:00"];
+const initial = ["2025-01-15 09:00:00", "2025-01-20 18:00:00"];
 
 function recentRange(months: number) {
   const end = new Date();
@@ -28,27 +25,53 @@ const shortcuts = [
 
 export default function DateRangeFieldTools() {
   const [grouping, setGrouping] = useState<"part" | "endpoint">("part");
-  const [selected, setSelected] = useState<CalendarSelection>(initialRange);
+  const [selected, setSelected] = useState<unknown>(initial);
   const [viewport, setViewport] = useState(["2025-01-01 00:00:00", "2025-02-01 00:00:00"]);
   const [notice, setNotice] = useState("");
-  const [shortcut, setShortcut] = useState("");
-  return <section>
-    <div role="group" aria-label="Range selection mode">
-      <CButton size="sm" variant={grouping === "part" ? "tonal" : "text"} aria-pressed={grouping === "part"}
-        onClick={() => setGrouping("part")}>Select in sequence</CButton>
-      <CButton size="sm" variant={grouping === "endpoint" ? "tonal" : "text"} aria-pressed={grouping === "endpoint"}
-        onClick={() => setGrouping("endpoint")}>Edit each endpoint</CButton>
+  const [shortcutNotice, setShortcutNotice] = useState("");
+
+  return (
+    <div>
+      <CRadioGroup
+        variant="enclosed"
+        size="sm"
+        aria-label="Range selection mode"
+        value={grouping}
+        options={[
+          { label: "Select in sequence", value: "part" },
+          { label: "Edit each endpoint", value: "endpoint" },
+        ]}
+        onValueChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
+      />
+      <CDateRange
+        aria-label="Select date-time range"
+        rangeGrouping={grouping}
+        showTime
+        defaultValue={initial}
+        onValueChange={(value) => setSelected(value)}
+        inputEditable={false}
+        format="DD/MM/YYYY HH:mm:ss"
+        pickerValue={viewport}
+        shortcuts={shortcuts}
+        onPickerValueUpdate={(value) => {
+          if (Array.isArray(value) && value.length === 2 && value.every((part): part is string => typeof part === "string")) {
+            setViewport(value);
+          }
+        }}
+        onPickerValueChange={(_value, _dates, texts) => {
+          setNotice(String(texts));
+        }}
+        onSelectShortcut={(shortcut) => {
+          setShortcutNotice(String(shortcut.label));
+        }}
+      />
+      <p>
+        Selected range: {JSON.stringify(selected)} · Controlled viewport: {JSON.stringify(viewport)}
+      </p>
+      <p>
+        Viewport event: {notice} · Shortcut event: {shortcutNotice}
+      </p>
+      <p>Navigation preserves the selected range. Confirm to apply a shortcut.</p>
     </div>
-    <CDateRange rangeGrouping={grouping} showTime inputEditable={false} disableConfirm={false}
-      format="DD/MM/YYYY HH:mm:ss" valueFormat="YYYY-MM-DD HH:mm:ss"
-      defaultValue={initialRange} onValueChange={setSelected} pickerValue={viewport}
-      onPickerValueChange={(value, _dates, texts) => {
-        if (Array.isArray(value) && value.length === 2 && value.every((part): part is string => typeof part === "string")) setViewport(value);
-        setNotice(String(texts));
-      }}
-      shortcuts={shortcuts} onSelectShortcut={item => setShortcut(String(item.label))} />
-    <p>Selected range · {String(selected)} / Controlled viewport · {viewport.join(" – ")}</p>
-    <p>Viewport event · {notice} / Shortcut event · {shortcut}</p>
-    <p>Navigation preserves the selected range. Confirm to apply a shortcut.</p>
-  </section>;
+  );
 }

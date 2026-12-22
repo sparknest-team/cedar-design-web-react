@@ -128,11 +128,19 @@ export default function SaveOrderColumns() {
       }
     }
   }, [ready, state]);
+  function resetColumns() {
+    try {
+      localStorage.removeItem(storageKey);
+    } catch {
+      // ignore
+    }
+    resetToDefault();
+  }
   return (
     <>
       <CSpace wrap size="12px" justify="flex-end" style={{ marginBottom: 8 }}>
         <CLink onClick={() => open()}>Manage columns</CLink>
-        <CLink onClick={resetToDefault}>Reset columns</CLink>
+        <CLink onClick={resetColumns}>Reset columns</CLink>
       </CSpace>
       <CTable
         columns={columns}

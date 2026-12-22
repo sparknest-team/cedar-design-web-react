@@ -7,13 +7,17 @@ export default function CaretTheme() {
 
   return (
     <div style={{ display: "grid", gap: 12, maxWidth: 360 }}>
-      <label>
-        {"自定义颜色"}{" "}
-        <select value={color} onChange={event => setColor(event.currentTarget.value)}>
-          <option value="#16785e">{"绿色"}</option>
-          <option value="#b93a4b">{"红色"}</option>
-        </select>
-      </label>
+      <CRadioGroup
+        variant="enclosed"
+        size="sm"
+        aria-label="自定义颜色"
+        value={color}
+        options={[
+          { label: "绿色", value: "#16785e" },
+          { label: "红色", value: "#b93a4b" },
+        ]}
+        onValueChange={next => setColor(String(next))}
+      />
       <div>
         <label htmlFor={id + "-default"}>{"默认光标"}</label>
         <CInput id={id + "-default"} defaultValue={"库存编码"} />

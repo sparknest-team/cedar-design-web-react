@@ -7,7 +7,7 @@ export default function EditName() {
   const [name, setName] = useState<string | null>("小林");
   return (
     <CConfigProvider locale={cedarZhCN}>
-      <button type="button" onClick={() => editor.current?.select()}>选中姓名</button>
+      <CButton size="sm" onClick={() => editor.current?.select()}>选中姓名</CButton>
       <CInput instanceRef={editor} aria-label="姓名" editMode="click" value={name} onChange={setName} />
       <p>已保存的姓名：{name}</p>
     </CConfigProvider>

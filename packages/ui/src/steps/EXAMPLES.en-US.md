@@ -1,3 +1,5 @@
+Show the current stage in a sequence of steps.
+
 ## Basic examples
 
 ### Basic usage
@@ -8,13 +10,13 @@ Switch the current step between waiting, in progress, finished, and error.
 
 ## Appearance and states
 
-### Appearance and states
+### Appearance combinations
 
 Compare sizes and the current status with the same steps.
 
 <demo src="./__demos__/StepsAppearance.en-US.tsx"></demo>
 
-### Step types
+### Step types and states
 
 Compare the same progress across four appearances.
 
@@ -28,7 +30,7 @@ Place the content beside or below its node.
 
 <demo src="./__demos__/StepsContentPlacement.en-US.tsx"></demo>
 
-### Vertical layout
+### Vertical steps
 
 Use Back and Next to move through the vertical steps.
 
@@ -42,7 +44,7 @@ The divider separates the steps from the current content.
 
 <demo src="./__demos__/StepsDescriptions.en-US.tsx"></demo>
 
-### Control connectors
+### Hidden connectors
 
 Change the current status with connectors hidden.
 
@@ -50,7 +52,7 @@ Change the current status with connectors hidden.
 
 ## Customization and slots
 
-### Custom nodes and status icons
+### Custom icons
 
 Use home, loading and thumbs-up icons for the three nodes.
 
@@ -58,7 +60,7 @@ Use home, loading and thumbs-up icons for the three nodes.
 
 ## Interaction and control
 
-### Controlled steps and keyboard
+### Changeable steps
 
 Select a step, or use Back and Next to change the displayed content.
 

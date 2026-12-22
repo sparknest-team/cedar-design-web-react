@@ -11,13 +11,20 @@ export default function ChooseMenuTrigger() {
   return (
     <CConfigProvider locale={cedarEnUS}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
-        <label>Trigger
-          <select value={trigger} onChange={event => setTrigger(event.target.value as typeof trigger)}>
-            <option value="click">Click</option>
-            <option value="hover">Hover</option>
-            <option value="focus">Focus</option>
-          </select>
-        </label>
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="Trigger"
+          value={trigger}
+          options={[
+            { label: "Click", value: "click" },
+            { label: "Hover", value: "hover" },
+            { label: "Focus", value: "focus" },
+          ]}
+          onValueChange={next => {
+            if (next === "click" || next === "hover" || next === "focus") setTrigger(next);
+          }}
+        />
         <CMenu key={trigger} trigger={trigger} options={actions}>
           <CButton>File actions</CButton>
         </CMenu>

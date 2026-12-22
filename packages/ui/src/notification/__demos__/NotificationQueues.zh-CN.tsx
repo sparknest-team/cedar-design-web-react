@@ -26,9 +26,11 @@ export default function NotificationQueues() {
 
   return (
     <section aria-label="分位置通知队列">
-      <button type="button" onClick={open}>打开两个角落的通知</button>{" "}
-      <button type="button" onClick={replaceRight}>清空并重建右上角通知</button>{" "}
-      <button type="button" onClick={() => Notification.remove(job)}>按 ID 移除两条通知</button>
+      <CSpace wrap size={8}>
+        <CButton size="sm" onClick={open}>打开两个角落的通知</CButton>
+        <CButton size="sm" onClick={replaceRight}>清空并重建右上角通知</CButton>
+        <CButton size="sm" onClick={() => Notification.remove(job)}>按 ID 移除两条通知</CButton>
+      </CSpace>
       <p role="status">关闭回调次数 {dismissals}</p>
     </section>
   );

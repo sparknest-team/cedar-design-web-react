@@ -2,7 +2,7 @@
 import { cloneEditorValue } from "../_components/clone-editor-value";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { timePickerProps, timeRangePickerProps } from "./props";
-import { createContext, forwardRef, Fragment, useContext, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
+import { createContext, forwardRef, useContext, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { RangeEndpointSwitch } from "../_components/picker-field/RangeEndpointSwitch";
 import { RangeClockPanel } from "./RangeClockPanel";
@@ -143,8 +143,8 @@ const PickerControl = forwardRef<HTMLDivElement, TimePickerProps>(function TimeP
   const footer=<>{renderExtra && <div className={prefix+"-footer-extra-wrapper"}>{renderExtra()}</div>}
     {(!disableConfirm || props.renderActions) && <div className={prefix+"-footer-btn-wrapper"}>
       {props.renderActions ? customActions : <>
-        {!range && <Button size="xs" disabled={rules.disabled} onClick={()=>{const now=formatTimeValue(new Date(),rules);if(now)select(0,now);}}>{t("datePicker.now")}</Button>}
-        <Button size="xs" variant="text" disabled={!canConfirm} onClick={confirmDraft}>{t("datePicker.confirmButtonText")}</Button>
+        {!range && <Button size="xs" variant="outline" disabled={rules.disabled} onClick={()=>{const now=formatTimeValue(new Date(),rules);if(now)select(0,now);}}>{t("datePicker.now")}</Button>}
+        <Button size="xs" status="primary" disabled={!canConfirm} onClick={confirmDraft}>{t("datePicker.confirmButtonText")}</Button>
       </>}
     </div>}</>;
   return <div {...attrs} ref={ref} className={[prefix+"-container",className].filter(Boolean).join(" ")}>
@@ -152,13 +152,12 @@ const PickerControl = forwardRef<HTMLDivElement, TimePickerProps>(function TimeP
       {rangeGrouping==="endpoint" && <RangeEndpointSwitch active={active} onActivate={setActive}
         endpoint={i=>({description:t(i===0?"datePicker.startTime":"datePicker.endTime"), disabled:rules.disabled,
           value:<>{formatTimeValue(sides[i],rules) || "—"}{i===1 && nextDayLabel && <span> {nextDayLabel}</span>}</>})}/>}
-      <div className="c-timepicker-range-wrapper" onKeyDown={moveRangeFocus}>{(rangeGrouping==="endpoint" ? [active] : [0,1]).map((i,position)=>
-      <Fragment key={i}>{position>0 && <span className="c-timepicker-range-separator">{t("datePicker.rangeSeparator")}</span>}
-      <RangeClockPanel label={t(i===0?"datePicker.startTime":"datePicker.endTime")}
+      <div className="c-timepicker-range-wrapper" onKeyDown={moveRangeFocus}>{(rangeGrouping==="endpoint" ? [active] : [0,1]).map((i)=>
+      <RangeClockPanel key={i} label={t(i===0?"datePicker.startTime":"datePicker.endTime")}
         active={i===active} showTitle={rangeGrouping!=="endpoint"} disabled={rules.disabled}
         clock={formatTimeValue(sides[i],rules)} nextDayLabel={i===1 ? nextDayLabel : undefined} onActivate={()=>setActive(i)}>
         <TimeColumns prefix={prefix} rules={rules} value={sides[i]} readValue={() => readTime(i)} overlayScrollbar onSelect={next=>select(i,next)}/>
-      </RangeClockPanel></Fragment>)}</div>{footer}</div> :
+      </RangeClockPanel>)}</div>{footer}</div> :
       <><TimeColumns prefix={prefix} rules={rules} value={single} readValue={() => readTime(0)} onSelect={next=>select(0,next)}/>{footer}</>}
   </div>;
 });

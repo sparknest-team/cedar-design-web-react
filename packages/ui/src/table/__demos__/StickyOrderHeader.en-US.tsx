@@ -34,14 +34,14 @@ export default function StickyOrderHeader() {
       <p
         style={{
           marginBottom: "8px",
-          color: "var(--color-text-3)",
+          color: "var(--c-color-text-3)",
           fontSize: "13px",
         }}
       >
-        <code>sticky-header</code> Relative to page/Stick to the top of the
-        outer scroll container. A number specifies the offset, such as the
-        navigation height. <code>60</code> → <code>top: 60px</code>.Scroll the
-        documentation page to see the effect.{" "}
+        <code>stickyHeader</code> sticks relative to the page or outer scroll
+        container. A number specifies the top offset, such as navigation height{" "}
+        <code>60</code> → <code>top: 60px</code>. Scroll the documentation page
+        to see the effect.
       </p>
       <CTable
         columns={columns}

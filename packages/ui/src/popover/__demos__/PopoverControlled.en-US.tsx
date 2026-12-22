@@ -6,16 +6,17 @@ export default function PopoverControlled() {
   const [proposal, setProposal] = useState(false);
   return (
     <section>
-      <label><input type="checkbox" checked={accept} onChange={event => setAccept(event.target.checked)} /> Accept close requests</label>{" "}
+      <CCheckbox checked={accept} onValueChange={checked => setAccept(checked === true)}>Accept close requests</CCheckbox>{" "}
       <CPopover title="Approval details" open={open} popupContainer={false}
         onOpenChange={next => {
           setProposal(next);
           if (next || accept) setOpen(next);
         }}
-        content={<div>
-          <label>Approval note <input defaultValue="Please review" /></label>
+        content={<div style={{ display: "grid", gap: 4 }}>
+          <span>Approval note</span>
+          <CInput aria-label="Approval note" defaultValue="Please review" />
         </div>}>
-        <button type="button">Edit approval note</button>
+        <CButton size="sm">Edit approval note</CButton>
       </CPopover>
       <output aria-live="polite">Current {String(open)} · Requested {String(proposal)}</output>
     </section>

@@ -6,15 +6,16 @@ const actions = [
 ];
 
 export default function SwitchMenuReference() {
-  const [first, setFirst] = useState<HTMLButtonElement | null>(null);
-  const [second, setSecond] = useState<HTMLButtonElement | null>(null);
+  const [first, setFirst] = useState<HTMLElement | null>(null);
+  const [second, setSecond] = useState<HTMLElement | null>(null);
   const [archived, setArchived] = useState(false);
   return (
     <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-      <button type="button" ref={setFirst}>本月报表</button>
-      <button type="button" ref={setSecond}>历史报表</button>
-      <label><input type="checkbox" checked={archived} onChange={event => setArchived(event.target.checked)} />
-        将菜单绑定到历史报表</label>
+      <CButton size="sm" ref={setFirst}>本月报表</CButton>
+      <CButton size="sm" ref={setSecond}>历史报表</CButton>
+      <CCheckbox checked={archived} onValueChange={checked => setArchived(checked === true)}>
+        将菜单绑定到历史报表
+      </CCheckbox>
       <CMenu reference={(archived ? second : first) ?? undefined} options={actions} />
     </div>
   );

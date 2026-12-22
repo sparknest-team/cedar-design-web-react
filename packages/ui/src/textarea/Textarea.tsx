@@ -20,6 +20,7 @@ import { FieldDecorator } from "../_components/FieldDecorator";
 import { captureTextSelection, displayText, normalizeTextInputValue, resolveTextLimit } from "../_utils/text-input-value";
 import { FormFieldContext, useFieldEmptyValues, useFormField, mergeDescription, useFormErrorDescription } from "../form/context";
 import { FieldEditor } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
 import { TextEditorContext, useTextEditorEvents } from "../_components/text-editor-events";
 import { NativeTextarea } from "./NativeTextarea";
 import { resolveTextareaAutoSize } from "./sizing";
@@ -92,7 +93,8 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
       ...native
     } = props as typeof props & { textareaAttrs?: unknown };
     const { t } = useI18n();
-    const { prefixCls } = useConfig();
+    const config = useConfig();
+    const { prefixCls } = config;
     const { n } = createNamespace("textarea", prefixCls);
     const merged = useDecoratedInputGroup(props);
     const initial = useRef(defaultValue);
@@ -189,7 +191,7 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
       const text = display ? display : emptyText;
       return (
         <div className={[n(), className].filter(Boolean).join(" ")} style={style}>
-          <div id={id} onClick={domClickHandler(onClick)} onClickCapture={domClickHandler(onClickCapture)} className={createNamespace("field-presentation", prefixCls).n("read")}
+          <div id={id} onClick={domClickHandler(onClick)} onClickCapture={domClickHandler(onClickCapture)} className={fieldReadClass(merged.size, settings.size, config)}
             aria-label={ariaLabel ?? native["aria-label"]}
             aria-labelledby={native["aria-labelledby"]}
             aria-describedby={native["aria-describedby"]}
@@ -312,7 +314,7 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
         onCommit?.(next, event);
         settings.notify?.("change");
       }
-      return <div className={[n(), className].filter(Boolean).join(" ")} style={style}>
+      return <div className={[n(), n(`--${editMode}`), "c-field-presentation-host", className].filter(Boolean).join(" ")} style={style}>
         <FieldEditor key={editMode} editorRef={editor} referenceEvents={{ onClick: domClickHandler(onClick), onClickCapture: domClickHandler(onClickCapture) }}
           options={{ ...props, editMode, open, defaultOpen, beforeCommit, onOpenChange, popupContainer,
             "aria-label": name, "aria-labelledby": labelledBy }}

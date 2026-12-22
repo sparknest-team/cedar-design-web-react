@@ -7,7 +7,7 @@ import { CandidateList } from "./CandidateList";
 import { mergeDescription, useFormErrorDescription, useFormField } from "../form/context";
 import { useTextEditorEvents } from "../_components/text-editor-events";
 import { FieldDecorator } from "../_components/FieldDecorator";
-import { useInputGroup } from "../input/context";
+import { useDecoratedInputGroup } from "../input/context";
 import { InputFeedback } from "../input/InputFeedback";
 import { cloneEditorValue, sameEditorSnapshot } from "../_components/clone-editor-value";
 import { FieldClearButton } from "../_components/FieldClearButton";
@@ -61,8 +61,7 @@ export const TagField = forwardRef<HTMLInputElement, TagFieldProps & { canIntera
   const { settings, controlId } = useFormField(id);
   const { describe } = useFormErrorDescription();
   const { t } = useI18n();
-  const group = useInputGroup({size,variant,status,hint,disabled:disabledProp,readOnly:readOnlyProp});
-  const merged = {...group, hint: group.hint ?? true};
+  const merged = useDecoratedInputGroup({size,variant,status,hint,disabled:disabledProp,readOnly:readOnlyProp});
   const {disabled,readOnly} = merged;
   const [local,setLocal] = useState<InputTagValue>(defaultValue === undefined ? multiple ? [] : null : defaultValue);
   const [localText,setLocalText] = useState(defaultInputValue);

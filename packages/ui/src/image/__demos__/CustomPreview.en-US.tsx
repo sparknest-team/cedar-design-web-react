@@ -1,8 +1,10 @@
 import { useState } from "react";
+
 const images = [
   "https://cedar.show/vue/cat.jpg",
   "https://cedar.show/vue/cat2.jpg",
 ];
+
 export default function CustomPreview() {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState(1);
@@ -38,15 +40,12 @@ export default function CustomPreview() {
           </span>
         )}
         actions={() => (
-          <>
-            {" "}
-            <CImagePreviewAction
-              name="Toggle"
-              onClick={() => setCurrent(current === 1 ? 2 : 1)}
-            >
-              +
-            </CImagePreviewAction>{" "}
-          </>
+          <CImagePreviewAction
+            name="Toggle"
+            onClick={() => setCurrent((prev) => (prev === 1 ? 2 : 1))}
+          >
+            +
+          </CImagePreviewAction>
         )}
       />
     </CSpace>

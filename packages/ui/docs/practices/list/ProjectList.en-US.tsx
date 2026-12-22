@@ -40,9 +40,9 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
       dataIndex: "name",
       render: ({ record }) =>
         detailHref ? (
-          <a className="ds-md-link" data-docs-link href={detailHref(String(record.key ?? ""))}>
+          <CLink data-docs-link href={detailHref(String(record.key ?? ""))} status="primary">
             {record.name}
-          </a>
+          </CLink>
         ) : (
           record.name
         ),

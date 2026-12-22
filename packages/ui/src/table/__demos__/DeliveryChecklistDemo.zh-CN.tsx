@@ -13,19 +13,57 @@ const columns: TableCoreColumn[] = [
   { dataIndex: "task", title: "工作项", minWidth: 140 },
   { dataIndex: "days", title: "预计天数", width: 110 },
 ];
-const sorting = [{ dataIndex: "days", sortable: { sortDirections: ["ascend", "descend"] as ("ascend" | "descend")[], defaultSortOrder: "ascend" as const } }];
-const filtering = [{ dataIndex: "status", filterable: {
-  defaultFilteredValue: [] as string[],
-  filter: (values: string[], row: { [key: string]: unknown }) => values.includes(String(row.status)),
-} }];
+const sorting = [
+  {
+    dataIndex: "days",
+    sortable: {
+      sortDirections: ["ascend", "descend"] as ("ascend" | "descend")[],
+      defaultSortOrder: "ascend" as const,
+    },
+  },
+];
+const filtering = [
+  {
+    dataIndex: "status",
+    filterable: {
+      defaultFilteredValue: [] as string[],
+      filter: (values: string[], row: { [key: string]: unknown }) =>
+        values.includes(String(row.status)),
+    },
+  },
+];
 
 export default function DeliveryChecklist() {
   const { sorter, setSorter } = useTableSorting({ columns: sorting });
   const { filters, setFilter } = useTableFilters({ columns: filtering });
-  const data = sortTableData(filterTableData(rows, filters, filtering), sorter, sorting);
-  return <section>
-    <button type="button" onClick={() => setSorter("days", sorter?.direction === "ascend" ? "descend" : "ascend")}>切换耗时排序</button>
-    <label><input type="checkbox" checked={Boolean(filters.status?.length)} onChange={e => setFilter("status", e.target.checked ? ["pending"] : [])} />仅看待办</label>
-    <CTableCore columns={columns} data={data} aria-label="交付清单" />
-  </section>;
+  const data = sortTableData(
+    filterTableData(rows, filters, filtering),
+    sorter,
+    sorting,
+  );
+  return (
+    <section>
+      <CSpace wrap style={{ marginBottom: 12 }}>
+        <CButton
+          onClick={() =>
+            setSorter(
+              "days",
+              sorter?.direction === "ascend" ? "descend" : "ascend",
+            )
+          }
+        >
+          切换耗时排序
+        </CButton>
+        <CCheckbox
+          checked={Boolean(filters.status?.length)}
+          onValueChange={(v) =>
+            setFilter("status", v === true ? ["pending"] : [])
+          }
+        >
+          仅看待办
+        </CCheckbox>
+      </CSpace>
+      <CTableCore columns={columns} data={data} aria-label="交付清单" />
+    </section>
+  );
 }

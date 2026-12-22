@@ -12,8 +12,9 @@ export default function NestedMenuHeight() {
   return (
     <CConfigProvider locale={cedarEnUS}>
       <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-        <label><input type="checkbox" checked={limit} onChange={event => setLimit(event.target.checked)} />
-          Limit to 144 pixels</label>
+        <CCheckbox checked={limit} onValueChange={checked => setLimit(checked === true)}>
+          Limit to 144 pixels
+        </CCheckbox>
         <CMenu options={options} popupMaxHeight={limit ? 144 : false} submenuTrigger="click">
           <CButton>Choose a month</CButton>
         </CMenu>

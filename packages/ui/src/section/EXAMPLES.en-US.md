@@ -1,30 +1,28 @@
+Group a heading, description, actions, and content in a page, drawer, or card. Outside forms, the parent layout controls section spacing. Inside `Form`, `Section` spans all grid columns, adjusts field spacing, and wraps fields horizontally in `inline` layout.
+
 ## Basic examples
 
 ### Plain section
+
+Set `variant="plain"` to hide the heading divider line.
 
 <demo src="./__demos__/SectionPlain.en-US.tsx"></demo>
 
 ### Section with a line
 
-The heading line is the default variant. The header action collapses the body.
+`heading-line` is the default variant, rendering a decorative line after the heading with header actions placed in `extra`.
 
 <demo src="./__demos__/SectionLine.en-US.tsx"></demo>
 
 ### Outlined section with a custom heading
 
-Pass JSX for the title and description. Use the marker to identify the section and switch between an outline and a tonal surface.
+Pass `ReactNode` elements to `title` and `description`. Enable `showMarker` to add an accent marker and set the HTML heading level with `headingLevel`.
 
 <demo src="./__demos__/SectionDemo.en-US.tsx"></demo>
 
-### Section size, heading and content
-
-Size controls spacing and the heading level sets the HTML heading. An empty body string keeps the container, while turning off “Show body” removes it.
-
-<demo src="./__demos__/SectionSizes.en-US.tsx"></demo>
-
 ### Grouping inline form fields
 
-Fields inside Section inherit the inline Form layout and wrap when space runs out. Fill both fields and submit the form.
+Inside `Form`, fields inside `Section` inherit the `inline` layout and wrap when space is limited. Pass `showMarker` explicitly to display the heading marker.
 
 <demo src="./__demos__/SectionInlineForm.en-US.tsx"></demo>
 
@@ -32,4 +30,12 @@ Fields inside Section inherit the inline Form layout and wrap when space runs ou
 
 ### Appearance configuration comparison
 
-<demo src="__demos__/Appearance.en-US.tsx"></demo>
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+<demo src="./__demos__/Appearance.en-US.tsx"></demo>
+
+### Section size, heading and content
+
+`size` controls spacing and `headingLevel` sets the rendered `h1`–`h6` element (`h4` by default). Toggle the heading, description, and body independently, or switch variants, statuses, and marker placement; an empty body string keeps the container, while omitting children removes the body container and its spacing.
+
+<demo src="./__demos__/SectionSizes.en-US.tsx"></demo>

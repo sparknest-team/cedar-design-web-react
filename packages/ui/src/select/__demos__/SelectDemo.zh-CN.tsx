@@ -5,7 +5,7 @@ export default function DeliveryStop() {
   const [alternates,setAlternates] = useState<string[]>(["港湾"]);
   return <section>
     <CSelect filterable
-      renderClearIcon={({ buttonProps }) => <button {...buttonProps} aria-label="清空配送站点">×</button>} openTriggerTarget="icon" placeholder="选择配送站点" scrollbar={{type:"track",disableHorizontal:true}} aria-label="配送站点" value={stop} onValueChange={value => {
+      renderClearIcon={({ buttonProps }) => <CButton {...buttonProps} size="xs" variant="text" aria-label="清空配送站点">×</CButton>} openTriggerTarget="icon" placeholder="选择配送站点" scrollbar={{type:"track",disableHorizontal:true}} aria-label="配送站点" value={stop} onValueChange={value => {
       if (typeof value === "string") setStop(value);
     }}>
       <CSelect.OptGroup label="沿海线路" renderLabel={() => <strong>沿海线路 · 2 站</strong>}>

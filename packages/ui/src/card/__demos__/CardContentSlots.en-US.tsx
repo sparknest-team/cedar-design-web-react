@@ -6,7 +6,7 @@ export default function CardContentSlots() {
   return (
     <CConfigProvider locale={cedarEnUS}>
       <CCard title="Proposal for review" headingLevel={3} subtitle="Next review"
-        titleAction={<button type="button" onClick={() => setPinned(value => !value)} aria-pressed={pinned}>Pin</button>}
+        titleAction={<CCheckbox size="sm" checked={pinned} onValueChange={value => setPinned(value === true)}>Pin</CCheckbox>}
         description="Summarize the current delivery dependencies."
         topDivider bottomDivider footerAlign="start"
         footer={<output aria-live="polite">{pinned ? "Pinned" : "Unpinned"}</output>}>

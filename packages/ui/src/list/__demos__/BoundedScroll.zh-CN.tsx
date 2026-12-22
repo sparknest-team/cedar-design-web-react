@@ -8,10 +8,9 @@ export default function BoundedScroll() {
 
   return (
     <div>
-      <label>
-        <input type="checkbox" checked={native} onChange={event => { setNative(event.target.checked); setTop(0); }} />
+      <CCheckbox checked={native} onValueChange={checked => { setNative(checked === true); setTop(0); }}>
         使用原生滚动条
-      </label>
+      </CCheckbox>
       <CList
         data={rows}
         maxHeight="8rem"

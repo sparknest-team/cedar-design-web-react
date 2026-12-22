@@ -1,32 +1,70 @@
 import { useState } from "react";
-import { cedarZhCN } from "@cedar-design/ui-react/locale";
+import type { InputNumberValue } from "@cedar-design/ui-react/input-number";
+
 export default function FormReadingPlaceholders() {
-  const [readPretty, setReadPretty] = useState(true);
-  const [emptyText, setEmptyText] = useState("");
-  const [model, setModel] = useState({ account: "", code: "", nickname: "", quantity: "0" });
-  function change(key: keyof typeof model, value: string | null) {
-    setModel(previous => ({ ...previous, [key]: value ?? "" }));
-  }
+  const [reading, setReading] = useState(true);
+  const [emptyText, setEmptyText] = useState("-");
+  const [model, setModel] = useState<{
+    name: string | null;
+    code: string | null;
+    nickname: string | null;
+    quantity: InputNumberValue;
+  }>({
+    name: null,
+    code: null,
+    nickname: null,
+    quantity: 0,
+  });
+
   return (
-    <CConfigProvider locale={cedarZhCN}>
-      <>
-        <label><input type="checkbox" checked={readPretty} onChange={event => setReadPretty(event.currentTarget.checked)} /> {"阅读模式"}</label>{" "}
-        <label>{"表单空值文案"} <input value={emptyText} placeholder="—" onChange={event => setEmptyText(event.currentTarget.value)} /></label>
-        <CForm model={model} layout="vertical" readPretty={readPretty} emptyText={emptyText || "—"}>
-          <CForm.Item field="account" label={"账号"}>
-            <CInput value={model.account} onValueChange={value => change("account", value)} />
-          </CForm.Item>
-          <CForm.Item field="code" label={"编码"} emptyText={"编码待分配"}>
-            <CInput value={model.code} onValueChange={value => change("code", value)} />
-          </CForm.Item>
-          <CForm.Item field="nickname" label={"显示名"}>
-            <CInput emptyText={"暂无显示名"} value={model.nickname} onValueChange={value => change("nickname", value)} />
-          </CForm.Item>
-          <CForm.Item field="quantity" label={"数量"}>
-            <CInput type="number" value={model.quantity} onValueChange={value => change("quantity", value)} />
-          </CForm.Item>
-        </CForm>
-      </>
-    </CConfigProvider>
+    <CSpace direction="column" align="stretch">
+      <p>初始阅读模式：姓名显示“-”，编号和昵称使用各自覆盖；数量 0 仍显示 0。</p>
+      <CSpace wrap align="center">
+        <CCheckbox checked={reading} onValueChange={next => setReading(next === true)}>
+          阅读模式
+        </CCheckbox>
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="空值占位文本"
+          value={emptyText}
+          options={[
+            { label: "默认“-”", value: "-" },
+            { label: "使用“暂无”", value: "暂无" },
+          ]}
+          onValueChange={next => setEmptyText(String(next))}
+        />
+      </CSpace>
+      <CForm model={model} layout="vertical" readPretty={reading} emptyText={emptyText}>
+        <CFormItem field="name" label="姓名：继承 Form">
+          <CInput
+            value={model.name}
+            onValueChange={name => setModel(previous => ({ ...previous, name }))}
+          />
+        </CFormItem>
+        <CFormItem field="code" label="编号：覆盖 FormItem" emptyText="未分配">
+          <CInput
+            value={model.code}
+            onValueChange={code => setModel(previous => ({ ...previous, code }))}
+          />
+        </CFormItem>
+        <CFormItem field="nickname" label="昵称：覆盖字段" emptyText="未分配">
+          <CInput
+            emptyText="匿名"
+            value={model.nickname}
+            onValueChange={nickname => setModel(previous => ({ ...previous, nickname }))}
+          />
+        </CFormItem>
+        <CFormItem field="quantity" label="数量">
+          <CInputNumber
+            value={model.quantity}
+            onValueChange={quantity => setModel(previous => ({ ...previous, quantity }))}
+          />
+        </CFormItem>
+      </CForm>
+      <p>
+        当前模型: <output>{JSON.stringify(model)}</output>
+      </p>
+    </CSpace>
   );
 }

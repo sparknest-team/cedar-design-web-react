@@ -6,9 +6,9 @@ export default function RowFrameGutters() {
   const [mount, setMount] = useState<HTMLElement | null>(null);
   return (
     <section>
-      <button type="button" aria-pressed={wide} onClick={() => setWide(value => !value)}>
-        {wide ? "Narrow preview" : "Widen preview"}
-      </button>
+      <CCheckbox checked={wide} onValueChange={value => setWide(value === true)}>
+        Widen preview
+      </CCheckbox>
       <div style={{ overflowX: "auto", marginBlockStart: 8 }}>
         <iframe title="Delivery fields" onLoad={event => setMount(event.currentTarget.contentDocument?.body ?? null)}
           srcDoc='<!doctype html><html lang="en-US"><meta name="viewport" content="width=device-width, initial-scale=1"><body style="margin:0;padding:16px"></body></html>'

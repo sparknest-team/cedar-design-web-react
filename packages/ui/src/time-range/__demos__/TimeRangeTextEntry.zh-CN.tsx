@@ -1,9 +1,8 @@
 import { useState } from "react";
-
-type TimeRangeValue = (string | number | Date | undefined)[] | null | undefined;
+import type { TimeRangeModelValue } from "@cedar-design/ui-react/time-range";
 
 export default function TimeRangeTextEntry() {
-  const [value, setValue] = useState<TimeRangeValue>(["09:00", "10:00"]);
+  const [value, setValue] = useState<TimeRangeModelValue>(["09:00", "10:00"]);
   const [editable, setEditable] = useState(true);
 
   return (
@@ -19,7 +18,7 @@ export default function TimeRangeTextEntry() {
         max="18:00"
         clearable
       />
-      <span>已保存时段：<output>{value === undefined ? "undefined" : JSON.stringify(value)}</output></span>
+      <span>{value === undefined ? "undefined" : JSON.stringify(value)}</span>
     </CSpace>
   );
 }

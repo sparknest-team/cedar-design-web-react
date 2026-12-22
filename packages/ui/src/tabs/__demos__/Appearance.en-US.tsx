@@ -7,14 +7,28 @@ export default function Appearance() {
   const [stretch, setStretch] = useState(false);
   return (
     <section>
-      <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-        <label>Variant <select value={variant} onChange={event => setVariant(event.currentTarget.value as TabsVariant)}>
-          <option value="line">Line</option><option value="card">Card</option>
-          <option value="outline">Outline</option><option value="plain">Plain</option>
-          <option value="capsule">Capsule</option><option value="enclosed">Enclosed</option>
-        </select></label>
-        <label><input type="checkbox" checked={large} onChange={event => setLarge(event.currentTarget.checked)} /> Large size</label>
-        <label><input type="checkbox" checked={stretch} onChange={event => setStretch(event.currentTarget.checked)} /> Fill container height</label>
+      <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="Variant"
+          value={variant}
+          options={[
+            { label: "Line", value: "line" },
+            { label: "Card", value: "card" },
+            { label: "Outline", value: "outline" },
+            { label: "Plain", value: "plain" },
+            { label: "Capsule", value: "capsule" },
+            { label: "Enclosed", value: "enclosed" },
+          ]}
+          onValueChange={next => {
+            if (next === "line" || next === "card" || next === "outline" || next === "plain" || next === "capsule" || next === "enclosed") {
+              setVariant(next);
+            }
+          }}
+        />
+        <CCheckbox checked={large} onValueChange={checked => setLarge(checked === true)}>Large size</CCheckbox>
+        <CCheckbox checked={stretch} onValueChange={checked => setStretch(checked === true)}>Fill container height</CCheckbox>
       </div>
       <CTabs tabListAriaLabel="Delivery progress" variant={variant} size={large ? "lg" : "sm"} justify={stretch} style={{ minHeight: 130 }}>
         <CTabs.TabPane name="overview" title="Overview">The order is confirmed.</CTabs.TabPane>

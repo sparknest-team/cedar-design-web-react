@@ -15,7 +15,7 @@ export default function SectionInlineForm() {
           <CInput value={model.department} onValueChange={department => setModel(previous => ({...previous, department: department ?? ""}))} />
         </CForm.Item>
       </CSection>
-      <button type="submit">保存成员</button>
+      <CButton size="sm" htmlType="submit">保存成员</CButton>
       <output aria-live="polite" aria-label="已保存的成员">{saved}</output>
     </CForm>
   );

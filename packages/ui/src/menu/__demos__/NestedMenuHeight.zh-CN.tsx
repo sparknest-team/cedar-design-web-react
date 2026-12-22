@@ -10,8 +10,9 @@ export default function NestedMenuHeight() {
   const [limit, setLimit] = useState(true);
   return (
     <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-      <label><input type="checkbox" checked={limit} onChange={event => setLimit(event.target.checked)} />
-        限制为 144 像素</label>
+      <CCheckbox checked={limit} onValueChange={checked => setLimit(checked === true)}>
+        限制为 144 像素
+      </CCheckbox>
       <CMenu options={options} popupMaxHeight={limit ? 144 : false} submenuTrigger="click">
         <CButton>选择月份</CButton>
       </CMenu>

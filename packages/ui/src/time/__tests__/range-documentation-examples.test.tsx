@@ -24,7 +24,7 @@ it.each([
   expect(popup().getAllByRole("listbox")).toHaveLength(4);
   fireEvent.keyDown(end, { key: "Escape" });
 
-  fireEvent.click(screen.getByRole("button", { name: endpoint }));
+  fireEvent.click(screen.getByRole("radio", { name: endpoint }));
   fireEvent.keyDown(end, { key: "ArrowDown" });
   expect(popup().getAllByRole("listbox")).toHaveLength(2);
   expect(popup().getByRole("button", { name: "18:00" }).getAttribute("aria-pressed")).toBe("true");
@@ -40,12 +40,12 @@ it.each([
 ] as const)("keeps the draft across standalone panel layouts %#", (Demo, locale, paired, endpoint, output) => {
   render(<ConfigProvider locale={locale}><Demo /></ConfigProvider>);
   expect(screen.getAllByRole("listbox")).toHaveLength(4);
-  fireEvent.click(screen.getByRole("button", { name: endpoint }));
+  fireEvent.click(screen.getByRole("radio", { name: endpoint }));
   fireEvent.click(screen.getByRole("button", { name: "18:00" }));
   expect(screen.getAllByRole("listbox")).toHaveLength(2);
 
   fireEvent.click(within(screen.getByRole("listbox", { name: "Minutes" })).getByRole("option", { name: "15" }));
-  fireEvent.click(screen.getByRole("button", { name: paired }));
+  fireEvent.click(screen.getByRole("radio", { name: paired }));
   expect(screen.getAllByRole("listbox")).toHaveLength(4);
   expect(storedRange(output)).toBe("09:00 – 18:00");
   fireEvent.click(screen.getByRole("button", { name: confirm }));

@@ -1,3 +1,5 @@
+Present labeled read-only fields in a structured layout, commonly used for detail views.
+
 ## Basic examples
 
 ### Basic usage

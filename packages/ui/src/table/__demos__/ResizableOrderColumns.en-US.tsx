@@ -58,7 +58,7 @@ export default function ResizableOrderColumns() {
           <CRadio value="auto">auto</CRadio>
         </CRadioGroup>
         <CCheckbox checked={fit} onValueChange={(v) => setFit(v === true)}>
-          fit：Distribute space to flexible columns
+          fit: Distribute space to flexible columns
         </CCheckbox>
         <CCheckbox
           checked={grouped}

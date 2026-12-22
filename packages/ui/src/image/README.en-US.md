@@ -1,7 +1,5 @@
 # Image preview
 
-- [Preview fullscreen and download](__demos__/ImageDisplayActions.en-US.tsx)
-
 - [Image preview gesture lifecycle](__demos__/ImageInteractionLifecycle.en-US.tsx)
 - [Preview group navigation and reordering](__demos__/ImageGroupLifecycle.en-US.tsx)
 
@@ -18,9 +16,9 @@ export default function RoutePreview() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(true)}>
+      <CButton aria-expanded={open} onClick={() => setOpen(true)}>
         Preview route map
-      </button>
+      </CButton>
       <CImagePreview
         src={routeMap}
         open={open}
@@ -53,8 +51,10 @@ export default function TrailMaps() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(true)}>Open trail maps</button>
-      <button type="button" onClick={() => CImage.preview({ src: maps[1], previewedImgProps: { alt: "Lake trail" } })}>Preview the lake map</button>
+      <CSpace size={12} wrap>
+        <CButton aria-expanded={open} onClick={() => setOpen(true)}>Open trail maps</CButton>
+        <CButton onClick={() => CImage.preview({ src: maps[1], previewedImgProps: { alt: "Lake trail" } })}>Preview the lake map</CButton>
+      </CSpace>
       <CImagePreviewGroup images={maps} open={open} onOpenChange={setOpen} loop
         indicator={({ imageNumber, length }) => <span className="c-image-preview__indicator" dir="ltr">{imageNumber} / {length}</span>}
       />

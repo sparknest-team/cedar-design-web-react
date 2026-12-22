@@ -9,6 +9,6 @@ export default function AccessPhrase() {
         <CInput.Password aria-label="访问口令" defaultValue="demo-pass" defaultVisibility />
       </CInput.Group>
     </CForm>
-    <button type="button" onClick={() => setReading(!reading)}>{reading ? "返回编辑" : "查看只读结果"}</button>
+    <CCheckbox checked={reading} onValueChange={checked => setReading(checked === true)}>查看只读结果</CCheckbox>
   </>;
 }

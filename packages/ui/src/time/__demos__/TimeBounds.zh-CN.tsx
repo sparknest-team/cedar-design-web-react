@@ -1,13 +1,10 @@
 import { useState } from "react";
+import type { TimeModelValue } from "@cedar-design/ui-react/time";
 
 export default function TimeBounds() {
-  const [value, setValue] = useState("10:30:38");
+  const [value, setValue] = useState<TimeModelValue>("10:30:38");
   const [narrow, setNarrow] = useState(false);
-  const options = {
-    format: "HH:mm:ss",
-    min: narrow ? "10:30:40" : "10:30:38",
-    max: "10:31:02",
-  };
+  const min = narrow ? "10:30:40" : "10:30:38";
 
   return (
     <CSpace direction="column" size={12} style={{ width: "100%" }}>
@@ -16,23 +13,21 @@ export default function TimeBounds() {
         将下限调整为 10:30:40
       </CCheckbox>
       <CTime
-        {...options}
         aria-label="时间字段"
-        editMode="direct"
-        inputEditable
-        clearable={false}
-        value={value}
-        onValueChange={(next) => {
-          if (typeof next === "string") setValue(next);
-        }}
-      />
-      <CTimePicker
-        {...options}
         value={value}
         onValueChange={setValue}
-        disableConfirm={false}
+        format="HH:mm:ss"
+        min={min}
+        max="10:31:02"
       />
-      <p>已提交值：<output>{JSON.stringify(value)}</output></p>
+      <CTimePicker
+        value={value ?? undefined}
+        onValueChange={setValue}
+        format="HH:mm:ss"
+        min={min}
+        max="10:31:02"
+      />
+      <span>{String(value ?? "")}</span>
     </CSpace>
   );
 }

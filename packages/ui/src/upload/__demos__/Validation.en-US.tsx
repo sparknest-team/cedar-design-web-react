@@ -1,33 +1,34 @@
 import { useState } from "react";
-
-type RejectedItem = { file: File; reason: string };
+import type { UploadFileItem, UploadRejectedFile } from "@cedar-design/ui-react/upload";
 
 const reasons: Record<string, string> = {
   accept: "Images only",
-  "before-add": "File was rejected",
-  "before-read": "Reading was declined",
-  "max-file-size": "Maximum 2 MiB per image",
-  "max-total-size": "Total size limit exceeded",
-  "max-files": "At most three images",
-  "read-error": "Reading failed",
+  "max-files": "Up to 3 images",
+  "max-file-size": "Up to 2 MiB per image",
 };
 
 export default function Validation() {
-  const [rejected, setRejected] = useState<RejectedItem[]>([]);
+  const [files, setFiles] = useState<UploadFileItem[]>([]);
+  const [feedback, setFeedback] = useState("");
+
+  function handleRejected(items: UploadRejectedFile[]) {
+    setFeedback(items.map((item) => `${item.file.name}: ${reasons[item.reason] || item.reason}`).join("; "));
+  }
+
   return (
-    <CSpace direction="column" size={12}>
+    <CSpace direction="column">
+      <p>Choose up to 3 images, each no larger than 2 MiB. Remove an image to add another.</p>
       <CUpload
-        aria-label="Image attachments"
+        value={files}
+        onValueChange={setFiles}
+        listType="picture"
         accept="image/*"
         multiple
-        draggable
         maxFiles={3}
         maxFileSize={2 * 1024 * 1024}
-        listType="picture"
-        autoUpload={false}
-        onRejected={setRejected}
+        onRejected={handleRejected}
       />
-      <output aria-live="polite">{rejected.map(({ file, reason }) => file.name + ": " + (reasons[reason] ?? reason)).join(" · ")}</output>
+      <p role="status">{feedback}</p>
     </CSpace>
   );
 }

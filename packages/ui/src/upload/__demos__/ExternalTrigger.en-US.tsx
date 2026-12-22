@@ -1,68 +1,53 @@
-import { type ComponentRef, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import type { UploadFileItem, UploadInstance } from "@cedar-design/ui-react/upload";
 
-type AttachmentItem = {
-  uid: string;
-  name?: string;
-  type?: string;
-  url?: string;
-  status: "ready" | "reading" | "uploading" | "success" | "error" | "canceled" | "removed";
-  percent: number;
-};
+const sampleUrl =
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160"><rect width="240" height="160" fill="#e0e7ff"/><circle cx="180" cy="42" r="20" fill="#fbbf24"/><path d="M0 160L80 50L150 140L190 90L240 160Z" fill="#6750a4"/></svg>',
+  );
 
-const positionOptions = [
-  { value: "before", label: "Before the list" },
-  { value: "after", label: "After the list" },
+const initialFiles: UploadFileItem[] = [
+  {
+    uid: "sample-image",
+    name: "landscape.svg",
+    type: "image/svg+xml",
+    url: sampleUrl,
+    status: "success",
+    percent: 100,
+  },
 ];
 
 export default function ExternalTrigger() {
-  const [after, setAfter] = useState(false);
-  const [files, setFiles] = useState<AttachmentItem[]>([
-    {
-      uid: "sample",
-      name: "landscape.svg",
-      type: "image/svg+xml",
-      status: "success",
-      percent: 100,
-      url:
-        "data:image/svg+xml," +
-        encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80"><rect width="120" height="80" fill="skyblue"/><path d="M0 80L42 22L100 80Z" fill="seagreen"/></svg>',
-        ),
-    },
-  ]);
-  const uploader = useRef<ComponentRef<typeof CUpload>>(null);
-  const choose = (
-    <div>
-      <CButton variant="outline" onClick={() => void uploader.current?.chooseFile()}>
-        Choose expense attachments
-      </CButton>
-    </div>
-  );
+  const [files, setFiles] = useState<UploadFileItem[]>(initialFiles);
+  const uploader = useRef<UploadInstance>(null);
+  const [position, setPosition] = useState("before");
+
   return (
-    <CSpace direction="column" size={12}>
-      <CSpace align="center">
-        <span>Button position</span>
-        <CSelect
-          aria-label="Button position"
-          value={after ? "after" : "before"}
-          options={positionOptions}
-          clearable={false}
-          style={{ width: 160 }}
-          onValueChange={(next) => setAfter(next === "after")}
-        />
-      </CSpace>
-      {!after && choose}
+    <CSpace direction="column">
+      <CForm>
+        <CFormItem label="Button position">
+          <CRadioGroup
+            value={position}
+            onValueChange={(next) => setPosition(String(next))}
+            aria-label="Button position"
+          >
+            <CRadio value="before">Before the list</CRadio>
+            <CRadio value="after">After the list</CRadio>
+          </CRadioGroup>
+        </CFormItem>
+      </CForm>
+      {position === "before" && <CButton onClick={() => void uploader.current?.chooseFile()}>Choose files</CButton>}
       <CUpload
         ref={uploader}
-        aria-label="Expense attachments"
-        listType="picture"
+        key="files"
         value={files}
-        onChange={setFiles}
-        showUploadButton={false}
-        autoUpload={false}
+        onValueChange={setFiles}
+        listType="picture"
         multiple
+        showUploadButton={false}
       />
-      {after && choose}
+      {position === "after" && <CButton onClick={() => void uploader.current?.chooseFile()}>Choose files</CButton>}
     </CSpace>
   );
 }

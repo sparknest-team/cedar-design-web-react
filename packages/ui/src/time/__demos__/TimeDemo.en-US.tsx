@@ -9,23 +9,22 @@ export default function PickupSchedule() {
   return <div>
     <CTime name="pickupTime" required aria-label="Pickup time" value={pickup} onValueChange={setPickup} format="HH:mm"
       min="09:00" max="17:30" step={{minute:15}}/>
-    <form onSubmit={event => {
-      event.preventDefault();
-      const hours = new FormData(event.currentTarget).getAll("pickupHours");
+    <CForm onSubmit={(_result, event) => {
+      const hours = new FormData(event.target as HTMLFormElement).getAll("pickupHours");
       setSavedHours(hours.join(" – "));
     }}>
       <CTimeRange name="pickupHours" required emptyValue={() => []} rangeGrouping="endpoint" defaultValue={["22:00", "02:00"]} format="HH:mm" showNextDay
         placeholder={["Start time", "End time"]}/>
-      <button type="submit">Save hours</button>
+      <CButton htmlType="submit">Save hours</CButton>
       <output>{savedHours}</output>
-    </form>
+    </CForm>
     <CTime editMode="dblclick" aria-label="Dispatch cutoff" defaultValue="16:00" format="HH:mm"
       step={{minute:15}}/>
     <CTime value={reminder} onValueChange={setReminder} format="HH:mm" step={{minute:15}}
       open={open} onOpenChange={setOpen}>
-      <button type="button" aria-haspopup="dialog" aria-expanded={open}>
+      <CButton htmlType="button" aria-haspopup="dialog" aria-expanded={open}>
         Reminder {typeof reminder === "string" ? reminder : ""}
-      </button>
+      </CButton>
     </CTime>
   </div>;
 }

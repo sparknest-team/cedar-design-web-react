@@ -1,83 +1,74 @@
 import { useState } from "react";
 
-const types = [
-  { value: "date", label: "date" },
-  { value: "month", label: "month" },
-  { value: "year", label: "year" },
-] as const;
 const positions = [
   { value: "left", label: "left" },
   { value: "right", label: "right" },
   { value: "bottom", label: "bottom" },
 ] as const;
-const dateShortcuts = [{ label: "十月工作日", value: "2026-10-20 09:30:00" }];
-const rangeShortcuts = [{ label: "十月工作日区间", value: ["2026-10-20 09:30:00", "2026-10-22 18:00:00"] }];
+const types = ["date", "month", "year"] as const;
+const shortcuts = [{ label: "本月工作日", value: "2026-10-20 09:30:00" }];
+const rangeShortcuts = [
+  {
+    label: "本月工作日范围",
+    value: ["2026-10-20 09:30:00", "2026-10-22 18:00:00"],
+  },
+];
 
 export default function ResponsiveDatePanels() {
-  const [type, setType] = useState<"date" | "month" | "year">("date");
-  const [shortcutsPosition, setShortcutsPosition] = useState<"left" | "right" | "bottom">("left");
-  const [date, setDate] = useState("2026-10-20 09:30:00");
-  const [range, setRange] = useState(["2026-10-20 09:30:00", "2026-10-22 18:00:00"]);
+  const [selected, setSelected] = useState("2026-10-20 09:30:00");
+  const [selectedRange, setSelectedRange] = useState(["2026-10-20 09:30:00", "2026-10-22 18:00:00"]);
+  const [position, setPosition] = useState<"left" | "right" | "bottom">("left");
 
   return (
-    <CSpace direction="column" size={16}>
-      <CForm layout="vertical">
-        <CFormItem layout="vertical" size="sm" label="日期精度">
-          <CRadioGroup
-            aria-label="日期精度"
-            variant="enclosed"
-            size="sm"
-            options={[...types]}
-            value={type}
-            onValueChange={(next) => setType(next as typeof type)}
-          />
-        </CFormItem>
-        <CFormItem layout="vertical" size="sm" label="独立面板快捷位置">
-          <CRadioGroup
-            aria-label="独立面板快捷位置"
-            variant="enclosed"
-            size="sm"
-            options={[...positions]}
-            value={shortcutsPosition}
-            onValueChange={(next) => setShortcutsPosition(next as typeof shortcutsPosition)}
-          />
-        </CFormItem>
-      </CForm>
-      <section aria-label="独立日期与范围面板">
-        <h4>{type} · DatePicker / DateRangePicker</h4>
-        <CSpace wrap align="flex-start" size={16}>
-          <CDatePicker key={"date-" + type} type={type} disableConfirm={false} />
-          <CDateRangePicker key={"range-" + type} type={type} disableConfirm={false} />
-        </CSpace>
-      </section>
+    <div>
+      <CFormItem layout="vertical" size="sm" label="独立面板快捷位置">
+        <CRadioGroup
+          aria-label="独立面板快捷位置"
+          variant="enclosed"
+          size="sm"
+          options={[...positions]}
+          value={position}
+          onValueChange={(next) => setPosition(next as typeof position)}
+        />
+      </CFormItem>
+
+      {types.map((type) => (
+        <section key={type} aria-label={`独立 ${type} 面板`}>
+          <h4>{type} · DatePicker / DateRangePicker</h4>
+          <CDatePicker type={type} disableConfirm={false} />
+          <CDateRangePicker type={type} disableConfirm={false} />
+        </section>
+      ))}
       <section aria-label="独立日期时间面板">
         <h4>DatePicker · 时间与快捷项</h4>
         <CDatePicker
-          value={date}
+          value={selected}
           showTime
-          shortcuts={dateShortcuts}
-          shortcutsPosition={shortcutsPosition}
+          shortcuts={shortcuts}
+          shortcutsPosition={position}
           disableConfirm={false}
           onValueChange={(value) => {
-            if (typeof value === "string") setDate(value);
+            if (typeof value === "string") setSelected(value);
           }}
         />
-        <p role="status" aria-label="已保存日期时间">{date}</p>
       </section>
+      <p role="status" aria-label="独立日期时间已提交">{selected}</p>
       <section aria-label="独立日期时间范围面板">
         <h4>DateRangePicker · 时间与快捷项</h4>
         <CDateRangePicker
-          value={range}
+          value={selectedRange}
           showTime
           shortcuts={rangeShortcuts}
-          shortcutsPosition={shortcutsPosition}
+          shortcutsPosition={position}
           disableConfirm={false}
           onValueChange={(value) => {
-            if (Array.isArray(value) && value.every((part): part is string => typeof part === "string")) setRange(value);
+            if (Array.isArray(value) && value.every((part): part is string => typeof part === "string")) {
+              setSelectedRange(value);
+            }
           }}
         />
-        <p role="status" aria-label="已保存日期时间范围">{range.join(" – ")}</p>
       </section>
-    </CSpace>
+      <p role="status" aria-label="独立日期时间范围已提交">{JSON.stringify(selectedRange)}</p>
+    </div>
   );
 }

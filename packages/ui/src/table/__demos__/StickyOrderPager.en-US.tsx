@@ -34,14 +34,13 @@ export default function StickyOrderPager() {
       <p
         style={{
           marginBottom: "8px",
-          color: "var(--color-text-3)",
+          color: "var(--c-color-text-3)",
           fontSize: "13px",
         }}
       >
-        <code>sticky-pagination</code> Relative
-        <strong>Page/Outer scroll container</strong>sticks to the bottom. Keep
-        pagination visible below a long list. The number sets the bottom offset.
-        (px).{" "}
+        <code>stickyPagination</code> sticks relative to the{" "}
+        <strong>page or outer scroll container</strong>. Keep pagination visible
+        below a long list; pass a number to set the bottom offset (px).
       </p>
       <CTable
         columns={columns}
