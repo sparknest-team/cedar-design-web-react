@@ -1,5 +1,13 @@
 # @cedar-design/ui-react
 
+## 0.4.2
+
+### Patch Changes
+
+- [#21](https://github.com/sparknest-team/cedar-design-web-react/pull/21) [`defa2ba`](https://github.com/sparknest-team/cedar-design-web-react/commit/defa2bae32af4fb6d3340fe5714113b4e0b3a5c8) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Align Steps vertical layout, icon packaging script, synced upstream styles, and 11-scenario practice demos with `@sparknest/*-react` 1.1.2.
+
+- [#23](https://github.com/sparknest-team/cedar-design-web-react/pull/23) [`d904c0a`](https://github.com/sparknest-team/cedar-design-web-react/commit/d904c0a2c3b8bd4a0c9837f9b2fe8e72394f6357) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Align temporal picker presentations, synced upstream component styles, alignment & AI tooling documentation, MCP server & snapshot tooling, and upgrade `@sparknest/*-react` to `^1.1.4`.
+
 ## 0.4.1
 
 ### Patch Changes
