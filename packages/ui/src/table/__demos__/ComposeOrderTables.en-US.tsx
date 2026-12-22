@@ -49,34 +49,24 @@ export default function ComposeOrderTables() {
   return (
     <div ref={host} style={{ display: "grid", gap: 16 }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-        <button
-          type="button"
+        <CButton
           data-table-action="layout"
           onClick={() => setMode(mode === "fixed" ? "auto" : "fixed")}
         >
-          {"Toggle column layout"}
-        </button>
-        <button
-          type="button"
+          Toggle column layout
+        </CButton>
+        <CButton
           data-table-action="page"
           onClick={() => setPage(page === 1 ? 2 : 1)}
         >
-          {"Toggle current page"}
-        </button>
-        <button
-          type="button"
-          data-table-action="direction"
-          onClick={toggleDirection}
-        >
-          {"Toggle reading direction"}
-        </button>
-        <button
-          type="button"
-          data-table-action="data"
-          onClick={() => setChanged(!changed)}
-        >
-          {"Replace data"}
-        </button>
+          Toggle current page
+        </CButton>
+        <CButton data-table-action="direction" onClick={toggleDirection}>
+          Toggle reading direction
+        </CButton>
+        <CButton data-table-action="data" onClick={() => setChanged(!changed)}>
+          Replace data
+        </CButton>
       </div>
       <section data-table-case="core" style={sectionStyle}>
         <h4>{"Lightweight table"}</h4>

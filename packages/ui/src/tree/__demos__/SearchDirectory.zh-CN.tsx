@@ -11,10 +11,13 @@ const departments = [
 export default function SearchDirectory() {
   const [query, setQuery] = useState("");
   return <div style={{ display: "grid", gap: 10 }}>
-    <label>
-      搜索部门
-      <input type="search" value={query} onChange={event => setQuery(event.currentTarget.value)} />
-    </label>
+    <CInput
+      aria-label="搜索部门"
+      placeholder="搜索部门"
+      clearable
+      value={query}
+      onValueChange={next => setQuery(next ?? "")}
+    />
     <CTree aria-label="部门目录" data={departments} searchValue={query}
       fieldNames={{ value: "code", label: "name", children: "branches" }}
       renderExtra={node => <small>{String(node.code)}</small>} />

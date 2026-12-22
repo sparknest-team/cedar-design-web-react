@@ -139,21 +139,18 @@ export default function CrossFieldSubmit() {
         </CSpace>
       </CForm>
       <p role="status">结果：{result}；提交次数：{submissions}</p>
-      <CSpace wrap>
-        <CButton
-          htmlType="button"
-          aria-pressed={paused}
-          onClick={() => {
-            setPaused(value => {
-              const next = !value;
-              pausedRef.current = next;
-              return next;
-            });
+      <CSpace wrap align="center">
+        <CCheckbox
+          checked={paused}
+          onValueChange={value => {
+            const next = value === true;
+            pausedRef.current = next;
+            setPaused(next);
           }}
         >
           暂停跨字段校验
-        </CButton>
-        <CButton htmlType="button" disabled={!pendingCount} onClick={complete}>
+        </CCheckbox>
+        <CButton size="sm" htmlType="button" disabled={!pendingCount} onClick={complete}>
           返回跨字段结果
         </CButton>
       </CSpace>

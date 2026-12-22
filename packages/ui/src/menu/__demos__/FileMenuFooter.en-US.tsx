@@ -15,8 +15,10 @@ export default function FileMenuFooter() {
   return (
     <CConfigProvider locale={cedarEnUS}>
       <div>
-        <button type="button" onClick={() => { saved.current = menu.current; }}>Save menu instance</button>
-        <button type="button" onClick={readStatus}>Read menu status</button>
+        <CSpace wrap size={8}>
+          <CButton size="sm" onClick={() => { saved.current = menu.current; }}>Save menu instance</CButton>
+          <CButton size="sm" onClick={readStatus}>Read menu status</CButton>
+        </CSpace>
         <CMenu ref={menu} options={actions} footer={
           <div style={{ padding: 8 }}>
             <CButton size="xs" onClick={() => { menu.current?.close(); menu.current?.focusReference(); }}>

@@ -16,7 +16,7 @@ export default function ListActions() {
     }>
       {orders.map(order => (
         <CListItem key={order.id} prefix={order.id} suffix={
-          <button type="button" onClick={() => setPickedUp(order.id)}>领取 {order.id}</button>
+          <CButton size="sm" onClick={() => setPickedUp(order.id)}>领取 {order.id}</CButton>
         }>
           <strong>{order.label}</strong>
         </CListItem>

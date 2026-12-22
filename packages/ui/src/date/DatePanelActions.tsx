@@ -33,7 +33,8 @@ export function DatePanelActions(props: ActionProps) {
         <>
           {props.showNow && (
             <Button
-              variant="text"
+              variant="outline"
+              size="xs"
               disabled={props.nowDisabled}
               onClick={props.onSelectNow}
             >
@@ -43,6 +44,7 @@ export function DatePanelActions(props: ActionProps) {
           {props.showConfirm && (
             <Button
               status="primary"
+              size="xs"
               disabled={!props.canConfirm}
               onClick={props.onConfirm}
             >

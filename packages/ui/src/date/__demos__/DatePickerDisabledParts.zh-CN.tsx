@@ -6,10 +6,8 @@ function range(start: number, end: number) {
   return result;
 }
 
-function isBeforeToday(current: Date) {
-  const startOfToday = new Date();
-  startOfToday.setHours(0, 0, 0, 0);
-  return current.getTime() < startOfToday.getTime();
+function isBeforeNow(current: Date) {
+  return current.getTime() < Date.now();
 }
 
 function getDisabledTime() {
@@ -22,13 +20,14 @@ function getDisabledTime() {
 
 export default function DatePickerDisabledParts() {
   return (
-    <CSpace wrap align="flex-start" size={24}>
-      <CDatePicker disabledDate={isBeforeToday} />
+    <>
+      <CDatePicker style={{ margin: "0 24px 24px 0" }} disabledDate={isBeforeNow} />
       <CDatePicker
+        style={{ marginRight: 24, marginBottom: 24 }}
         showTime
-        disabledDate={isBeforeToday}
+        disabledDate={isBeforeNow}
         disabledTime={getDisabledTime}
       />
-    </CSpace>
+    </>
   );
 }

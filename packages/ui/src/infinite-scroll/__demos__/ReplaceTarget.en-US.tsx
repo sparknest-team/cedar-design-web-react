@@ -18,14 +18,24 @@ export default function ReplaceTarget() {
   }
   return (
     <section>
-      <label>Observed target <select value={alternate ? "b" : "a"} onChange={event => setAlternate(event.target.value === "b")}>
-        <option value="a">Delivery list A</option><option value="b">Delivery list B</option>
-      </select></label>
-      <label><input type="checkbox" checked={active} onChange={event => setActive(event.target.checked)} /> Mount the listener</label>
-      <CButton onClick={() => setStatus("idle")}>Begin another cycle</CButton>
-      <CButton disabled={!active} onClick={() => {
-        setVersions(previous => ({...previous, [selected]: previous[selected] + 1}));
-      }}>Replace the current list</CButton>
+      <CSpace wrap align="center" size={8}>
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="Observed target"
+          value={selected}
+          options={[
+            { label: "Delivery list A", value: "a" },
+            { label: "Delivery list B", value: "b" },
+          ]}
+          onValueChange={next => setAlternate(next === "b")}
+        />
+        <CCheckbox checked={active} onValueChange={checked => setActive(checked === true)}>Mount the listener</CCheckbox>
+        <CButton size="sm" onClick={() => setStatus("idle")}>Begin another cycle</CButton>
+        <CButton size="sm" disabled={!active} onClick={() => {
+          setVersions(previous => ({...previous, [selected]: previous[selected] + 1}));
+        }}>Replace the current list</CButton>
+      </CSpace>
       {active && (
         <CInfiniteScroll target={target} immediate={false} status={status} onStatusChange={setStatus} onLoad={load}
           finished="This check cycle has ended">

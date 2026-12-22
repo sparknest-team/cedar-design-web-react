@@ -11,22 +11,20 @@ export default function ShipmentManifest() {
   const [rotated, setRotated] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={repeat} onChange={event => setRepeat(event.target.checked)} />
-        Repeat watermark
-      </label>
-      <label>
-        <input type="checkbox" checked={image} onChange={event => setImage(event.target.checked)} />
-        Use inspection stamp
-      </label>
-      <label>
-        <input type="checkbox" checked={grayscale} onChange={event => setGrayscale(event.target.checked)} />
-        Grayscale
-      </label>
-      <label>
-        <input type="checkbox" checked={rotated} onChange={event => setRotated(event.target.checked)} />
-        Rotate watermark
-      </label>
+      <CSpace wrap size={12}>
+        <CCheckbox checked={repeat} onValueChange={checked => setRepeat(checked === true)}>
+          Repeat watermark
+        </CCheckbox>
+        <CCheckbox checked={image} onValueChange={checked => setImage(checked === true)}>
+          Use inspection stamp
+        </CCheckbox>
+        <CCheckbox checked={grayscale} onValueChange={checked => setGrayscale(checked === true)}>
+          Grayscale
+        </CCheckbox>
+        <CCheckbox checked={rotated} onValueChange={checked => setRotated(checked === true)}>
+          Rotate watermark
+        </CCheckbox>
+      </CSpace>
       <CWatermark image={image ? seal : undefined} grayscale={grayscale} rotate={rotated ? -22 : 0} content="Internal preview" repeat={repeat} style={{minHeight: 180}}>
         <h3>Shipment manifest</h3>
       </CWatermark>

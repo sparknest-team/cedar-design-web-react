@@ -1,37 +1,92 @@
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { FormInstance } from "@cedar-design/ui-react/form";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
-const initial = { a: "Shared saved value", b: "Shared saved value" };
+
+const outputStyle = {
+  boxSizing: "border-box",
+  width: "100%",
+  minWidth: 0,
+  maxWidth: "100%",
+  maxHeight: 240,
+  margin: 0,
+  padding: 12,
+  overflow: "auto",
+  whiteSpace: "pre-wrap",
+  overflowWrap: "anywhere",
+  borderRadius: 6,
+  background: "var(--c-color-fill-1)",
+  color: "var(--c-color-text-2)",
+  fontSize: 12,
+  lineHeight: 1.6,
+} as const;
 
 export default function FormFieldIdentity() {
+  const id = useId();
   const form = useRef<FormInstance>(null);
+  const [model, setModel] = useState({ a: "A initial", b: "B initial" });
   const [field, setField] = useState<"a" | "b" | "">("a");
-  const [model, setModel] = useState(initial);
-  const [status, setStatus] = useState("");
-  function bind(next: typeof field) {
-    setField(next);
-    setStatus("");
+  const [submissions, setSubmissions] = useState(0);
+  const [result, setResult] = useState("-");
+
+  function reset() {
+    if (field) form.current?.resetFields(field);
   }
+
   return (
-    <CConfigProvider locale={cedarEnUS}>
-      <>
-        <button type="button" disabled={field === "a"} onClick={() => bind("a")}>{"Bind A"}</button>{" "}
-        <button type="button" disabled={field === "b"} onClick={() => bind("b")}>{"Bind B"}</button>{" "}
-        <button type="button" disabled={!field} onClick={() => bind("")}>{"Unbind field"}</button>
-        <CForm ref={form} model={model} layout="vertical" editMode="click"
-          onModelChange={next => setModel({ a: String(next.a ?? ""), b: String(next.b ?? "") })}
-          onSubmitSuccess={() => setStatus("Form submitted")}>
-          <CForm.Item field={field} label={field ? "Field" + " " + field.toUpperCase() : "Unbound field"}
-            required rules={{ required: true, message: "Enter a value." }} validateTrigger={[]}>
-            <CInput value={field ? model[field] : ""} disabled={!field}
-              onValueChange={value => { if (field) setModel(previous => ({ ...previous, [field]: value ?? "" })); }} />
-          </CForm.Item>
-          <button type="button" disabled={!field} onClick={() => form.current?.resetFields(field)}>{"Reset current field"}</button>{" "}
-          <button type="submit">{"Submit form"}</button>
-        </CForm>
-        <p role="status">{status}</p>
-        <pre>{JSON.stringify(model)}</pre>
-      </>
-    </CConfigProvider>
+    <section>
+      <p>The same item retains a separate initial value for each field.</p>
+      <CRadioGroup
+        variant="enclosed"
+        size="sm"
+        aria-label="Bound field"
+        style={{ marginBlockEnd: 12 }}
+        value={field}
+        options={[
+          { label: "Bind A", value: "a" },
+          { label: "Bind B", value: "b" },
+          { label: "Unbind", value: "" },
+        ]}
+        onValueChange={next => {
+          if (next === "a" || next === "b" || next === "") setField(next);
+        }}
+      />
+      <CForm
+        ref={form}
+        model={model}
+        editMode="direct"
+        onModelChange={next => setModel({ a: String(next.a ?? ""), b: String(next.b ?? "") })}
+        onSubmit={({ errors }) => {
+          setSubmissions(count => count + 1);
+          setResult(errors ? "invalid" : "valid");
+        }}
+      >
+        <CFormItem
+          field={field}
+          label={field ? `Field ${field.toUpperCase()}` : "Unbound"}
+          htmlFor={id}
+          required
+          feedback
+          validateTrigger={[]}
+        >
+          {field ? (
+            <CInput
+              id={id}
+              value={model[field]}
+              editMode="direct"
+              onValueChange={value => setModel(previous => ({ ...previous, [field]: value ?? "" }))}
+            />
+          ) : (
+            <span>No bound field</span>
+          )}
+        </CFormItem>
+        <CSpace>
+          <CButton htmlType="button" disabled={!field} onClick={reset}>Reset current</CButton>
+          <CButton htmlType="submit" disabled={!field}>Validate and submit</CButton>
+        </CSpace>
+      </CForm>
+      <p role="status">
+        Field: {field || "-"}; submissions: {submissions}; result: {result}
+      </p>
+      <pre style={outputStyle}>{JSON.stringify(model)}</pre>
+    </section>
   );
 }

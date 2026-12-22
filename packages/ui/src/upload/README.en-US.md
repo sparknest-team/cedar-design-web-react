@@ -32,7 +32,7 @@ Hiding the upload with `Activity` in React 19.2 aborts in-flight requests. Inter
 
 ## Choosing and dropping files
 
-The file chooser and drop zone filter files with `accept` before calling `beforeAdd`. If the async hook fails, `onRejected` reports both the initial file-type rejections and the hook rejections. Files submitted through `addFiles` can still be converted by `beforeAdd` before `accept` is applied. [Expense attachment example](__demos__/InvoiceIntake.en-US.tsx)
+The file chooser and drop zone filter files with `accept` before calling `beforeAdd`. If the async hook fails, `onRejected` reports both the initial file-type rejections and the hook rejections. Files submitted through `addFiles` can still be converted by `beforeAdd` before `accept` is applied. [Expense attachment example](__demos__/UploadDemo.en-US.tsx)
 
 See [all examples](EXAMPLES.en-US.md) for file selection, replacement, preview, controlled queues and confirmation.
 

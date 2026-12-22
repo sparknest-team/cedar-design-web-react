@@ -6,7 +6,7 @@ const photos = [
 
 const slides = photos.map(src => (
   <CCarousel.Item key={src}>
-    <img src={src} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", pointerEvents: "none" }} />
+    <CImage src={src} alt="" width="100%" height="100%" objectFit="cover" previewDisabled style={{ pointerEvents: "none" }} />
   </CCarousel.Item>
 ));
 
@@ -17,11 +17,11 @@ const scenes = [
 
 export default function EffectComparison() {
   return (
-    <div style={{ display: "grid", gap: 24, minWidth: 0, maxWidth: "100%" }}>
+    <div className="demo-comparison" style={{ display: "grid", gap: 24, minWidth: 0, maxWidth: "100%" }}>
       {scenes.map(({ effect, heading }) => (
         <section key={effect} data-comparison-scene={`effect-${effect}`} style={{ minWidth: 0, maxWidth: "100%" }}>
           <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>{heading}</h4>
-          <CCarousel aria-label={heading} effect={effect} height={160}>{slides}</CCarousel>
+          <CCarousel effect={effect} style={{ height: 160 }}>{slides}</CCarousel>
         </section>
       ))}
     </div>

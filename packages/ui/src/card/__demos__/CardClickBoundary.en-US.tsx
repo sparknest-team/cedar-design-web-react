@@ -9,11 +9,11 @@ export default function CardClickBoundary() {
   return (
     <section>
       <CCard title="Delivery details" headingLevel={3} onClick={() => setCardClicks(count => count + 1)}>
-        <button type="button">Click inside the card</button>
+        <CButton size="sm">Click inside the card</CButton>
         {externalHost && createPortal(
-          <button type="button" onClick={() => setOutsideClicks(count => count + 1)}>
+          <CButton size="sm" onClick={() => setOutsideClicks(count => count + 1)}>
             Click outside the card
-          </button>,
+          </CButton>,
           externalHost,
         )}
       </CCard>

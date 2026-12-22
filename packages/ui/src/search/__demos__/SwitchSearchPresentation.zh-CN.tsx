@@ -7,10 +7,9 @@ export default function SwitchSearchPresentation() {
   const [history, setHistory] = useState(["工程 A", "设备 B"]);
   return (
     <div style={{ display: "grid", gap: 8 }}>
-      <label>
-        <input type="checkbox" checked={alternate} onChange={event => setAlternate(event.target.checked)} />
+      <CCheckbox checked={alternate} onValueChange={checked => setAlternate(checked === true)}>
         使用弹层编辑
-      </label>
+      </CCheckbox>
       <CSearch value={keyword} onValueChange={setKeyword} recentSearches={history}
         editMode={alternate ? "click" : "direct"}
         renderLabel={() => <strong>资源</strong>} showAction actionText="取消"

@@ -1,8 +1,9 @@
 import { useState } from "react";
-import type { SelectProps } from "@cedar-design/ui-react/select";
+
+type DemoSelectValue = string | number | boolean | Record<string, unknown> | (string | number | boolean | Record<string, unknown>)[] | null | undefined;
 
 export default function SelectAsyncDevices() {
-  const [value, setValue] = useState<SelectProps["value"]>([2]);
+  const [value, setValue] = useState<DemoSelectValue>([2]);
   const [options, setOptions] = useState<
     { id: number; name: string; disabled: boolean }[]
   >([]);
@@ -41,8 +42,7 @@ export default function SelectAsyncDevices() {
         aria-label="最多选择三个设备"
       />
       <p>
-        已提交 ID：{JSON.stringify(value, null, 2)}。加载前显示
-        ID，加载后自动回显名称。
+        已提交 ID：{JSON.stringify(value)}。加载前显示 ID，加载后自动回显名称。
       </p>
     </CSpace>
   );

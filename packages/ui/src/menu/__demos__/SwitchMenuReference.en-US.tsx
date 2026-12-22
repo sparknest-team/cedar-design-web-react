@@ -7,16 +7,17 @@ const actions = [
 ];
 
 export default function SwitchMenuReference() {
-  const [first, setFirst] = useState<HTMLButtonElement | null>(null);
-  const [second, setSecond] = useState<HTMLButtonElement | null>(null);
+  const [first, setFirst] = useState<HTMLElement | null>(null);
+  const [second, setSecond] = useState<HTMLElement | null>(null);
   const [archived, setArchived] = useState(false);
   return (
     <CConfigProvider locale={cedarEnUS}>
       <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-        <button type="button" ref={setFirst}>Current report</button>
-        <button type="button" ref={setSecond}>Archived report</button>
-        <label><input type="checkbox" checked={archived} onChange={event => setArchived(event.target.checked)} />
-          Attach menu to archived report</label>
+        <CButton size="sm" ref={setFirst}>Current report</CButton>
+        <CButton size="sm" ref={setSecond}>Archived report</CButton>
+        <CCheckbox checked={archived} onValueChange={checked => setArchived(checked === true)}>
+          Attach menu to archived report
+        </CCheckbox>
         <CMenu reference={(archived ? second : first) ?? undefined} options={actions} />
       </div>
     </CConfigProvider>

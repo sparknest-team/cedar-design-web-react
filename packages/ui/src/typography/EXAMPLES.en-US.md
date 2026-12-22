@@ -1,3 +1,5 @@
+Format headings, paragraphs and inline text.
+
 ## Basic examples
 
 ### Basic usage

@@ -1,8 +1,10 @@
 import { Activity, useState } from "react";
+
 const images = [
   "https://cedar.show/vue/cat.jpg",
   "https://cedar.show/vue/cat2.jpg",
 ];
+
 export default function ImageInteractionLifecycle() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(true);
@@ -10,8 +12,10 @@ export default function ImageInteractionLifecycle() {
   const [presses, setPresses] = useState(0);
   return (
     <div>
-      <CButton onClick={() => setOpen(true)}>Open</CButton>
-      <CButton onClick={() => setActive(!active)}>Activate</CButton>
+      <CSpace size={8} wrap>
+        <CButton onClick={() => setOpen(true)}>Open</CButton>
+        <CButton onClick={() => setActive(!active)}>Activate</CButton>
+      </CSpace>
       <p>
         Long presses {presses}. Cancel or deactivate; old input must not replay.
       </p>
@@ -26,7 +30,6 @@ export default function ImageInteractionLifecycle() {
           previewedImgProps={{ alt: "Cat" }}
           actions={
             <>
-              {" "}
               <CImagePreviewAction
                 name="Switch source"
                 onClick={() =>
@@ -42,7 +45,7 @@ export default function ImageInteractionLifecycle() {
                 onClick={() => setActive(false)}
               >
                 Deactivate
-              </CImagePreviewAction>{" "}
+              </CImagePreviewAction>
             </>
           }
         />

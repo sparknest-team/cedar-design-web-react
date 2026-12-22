@@ -5,46 +5,54 @@ type CalendarSelection = CalendarDay | CalendarDay[];
 
 export default function DateSelectionLimits() {
   const [limited, setLimited] = useState(true);
-  const [firstDay, setFirstDay] = useState<0 | 1 | 6>(1);
   const [fieldValue, setFieldValue] = useState<CalendarSelection>("2025-02-12");
   const [panelValue, setPanelValue] = useState<CalendarSelection>("2025-02-12");
-  const bounds = limited ? { min: "2025-02-01", max: "2025-02-28" } : {};
+  const [week, setWeek] = useState<0 | 1 | 6>(1);
 
   return (
-    <CSpace direction="column" size={16}>
-      <p>Allow only February 2025; changing limits or the first day of the week keeps committed dates unchanged.</p>
-      <CSpace wrap>
-        <CButton onClick={() => setLimited((prev) => !prev)}>
-          {limited ? "Remove date limits" : "Restore date limits"}
-        </CButton>
-        <CButton variant={firstDay === 0 ? "tonal" : "outline"} onClick={() => setFirstDay(0)}>Start on Sunday</CButton>
-        <CButton variant={firstDay === 1 ? "tonal" : "outline"} onClick={() => setFirstDay(1)}>Start on Monday</CButton>
-        <CButton variant={firstDay === 6 ? "tonal" : "outline"} onClick={() => setFirstDay(6)}>Start on Saturday</CButton>
-      </CSpace>
-      <section aria-label="Appointment date field">
-        <p>Field: owns input and popup state; pass panel presentation options through datePickerProps.</p>
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <p>Only February 2025 is selectable. Removing the limit keeps the selected value.</p>
+      <CCheckbox checked={limited} onValueChange={(next) => setLimited(next === true)}>
+        Enable date limits
+      </CCheckbox>
+      <CRadioGroup
+        variant="enclosed"
+        size="sm"
+        aria-label="First day of week"
+        value={week}
+        options={[
+          { label: "Start on Sunday", value: 0 },
+          { label: "Start on Monday", value: 1 },
+          { label: "Start on Saturday", value: 6 },
+        ]}
+        onValueChange={(next) => {
+          if (next === 0 || next === 1 || next === 6) setWeek(next);
+        }}
+      />
+      <div>
+        <p>Use datePickerProps to configure the calendar within the field.</p>
         <CDate
-          {...bounds}
-          aria-label="Appointment date field"
-          placeholder="Select date"
-          editMode="direct"
+          aria-label="Choose a date"
+          min={limited ? "2025-02-01" : undefined}
+          max={limited ? "2025-02-28" : undefined}
           value={fieldValue}
           onValueChange={setFieldValue}
-          datePickerProps={{ dayStartOfWeek: firstDay }}
+          datePickerProps={{ dayStartOfWeek: week }}
+          placeholder="Choose a date"
         />
-        <p>Committed value: <output>{JSON.stringify(fieldValue)}</output></p>
-      </section>
-      <section aria-label="Standalone date panel">
-        <p>Standalone panel: embedded directly in the page; selections update a draft until confirmed.</p>
+      </div>
+      <div>
+        <p>Standalone panel: embedded directly in the page without open.</p>
         <CDatePicker
-          {...bounds}
+          min={limited ? "2025-02-01" : undefined}
+          max={limited ? "2025-02-28" : undefined}
           value={panelValue}
           onValueChange={setPanelValue}
-          dayStartOfWeek={firstDay}
+          dayStartOfWeek={week}
           disableConfirm={false}
         />
-        <p>Committed value: <output>{JSON.stringify(panelValue)}</output></p>
-      </section>
-    </CSpace>
+        <p>Saved: {String(panelValue ?? "")}</p>
+      </div>
+    </div>
   );
 }

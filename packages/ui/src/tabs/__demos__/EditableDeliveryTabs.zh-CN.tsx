@@ -31,7 +31,7 @@ export default function EditableDeliveryTabs() {
         {panes.map(pane => <CTabPane key={pane.name} name={pane.name} closable={pane.name !== "overview"} title={<>
           {pane.title}
           {pane.name === "tracking" && noteHost && createPortal(
-            <button type="button" onClick={() => setSaved(count => count + 1)}>保存物流备注</button>, noteHost,
+            <CButton size="sm" onClick={() => setSaved(count => count + 1)}>保存物流备注</CButton>, noteHost,
           )}
         </>}>
           <p>{pane.title}</p>

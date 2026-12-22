@@ -1,18 +1,20 @@
+Select one date. Use `format` for the input text and `valueFormat` for the submitted value.
+
 ## Basic examples
 
 ### Date
 
-Use the arrow keys to navigate dates and Escape to close the popup.
+Use the arrow keys to navigate dates and Escape to close a popup.
 
 <demo src="./__demos__/DateExample.en-US.tsx"></demo>
 
-### Date time
+### Date Time
 
 <demo src="./__demos__/DateShowTime.en-US.tsx"></demo>
 
-### Formatted value
+### Formatted Value
 
-Save the same date as a string, `Date` object, or millisecond timestamp and compare the bound values.
+Save the same date as a string, `Date` object or timestamp and compare the bound values.
 
 <demo src="./__demos__/DateModelFormats.en-US.tsx"></demo>
 
@@ -32,39 +34,39 @@ Save the same date as a string, `Date` object, or millisecond timestamp and comp
 
 <demo src="./__demos__/DateWeek.en-US.tsx"></demo>
 
-## Appearance and date display
+## Appearance and date presentation
 
 ### Appearance configuration comparison
 
 <demo src="./__demos__/DateAppearance.en-US.tsx"></demo>
 
-### Form control size comparison
+### Control Sizes
 
 <demo src="../field-decorator/__demos__/ControlSizes.en-US.tsx"></demo>
 
-### Selection types overview
+### Type Overview
 
 <demo src="./__demos__/DateTypes.en-US.tsx"></demo>
 
-### Locale and week-start isolation
+### Locale Isolation
 
 The display follows the interface language. Month names in `valueFormat` use English so a locale change preserves saved values.
 
 <demo src="./__demos__/DateLocaleIsolation.en-US.tsx"></demo>
 
-## Value models and input
+## Value model and text input
 
-### String models for date, month, and month-day range
+### String Values
 
-Include the year in `valueFormat` when the input shows only month and day but saved dates can span years.
+Include the year in `valueFormat` when the input shows only month and day but the saved dates can span years.
 
 <demo src="./__demos__/DateStringValues.en-US.tsx"></demo>
 
-### Week and quarter text entry
+### Period Text
 
 <demo src="./__demos__/DatePeriodText.en-US.tsx"></demo>
 
-### Date text entry
+### Text Entry
 
 <demo src="./__demos__/DateTextEntry.en-US.tsx"></demo>
 
@@ -74,25 +76,25 @@ Include the year in `valueFormat` when the input shows only month and day but sa
 
 <demo src="./__demos__/DateStateLab.en-US.tsx"></demo>
 
-### Rejected controlled close
+### Rejected Close
 
 <demo src="./__demos__/RejectedClose.en-US.tsx"></demo>
 
-### Shortcuts and controlled calendar viewport
+### Field Panel Tools
 
 <demo src="./__demos__/DateFieldTools.en-US.tsx"></demo>
 
-### Unified fields and commit
+### Field Protocol
 
 <demo src="./__demos__/DateFieldProtocol.en-US.tsx"></demo>
 
-### Field and embedded panel
+### Entry Boundary
 
 Panel selections update a draft. When confirmation is required, cancelling keeps the original value.
 
 <demo src="./__demos__/DateSelectionLimits.en-US.tsx"></demo>
 
-### Passthrough option boundaries and precedence
+### Passthrough Options
 
 <demo src="./__demos__/PopupPlacement.en-US.tsx"></demo>
 
@@ -104,82 +106,56 @@ Use `icon` to select and copy text in the input. Open the panel with the icon or
 
 ## DatePicker {#date-picker}
 
-### Basic usage
+### Basic examples
+
+#### Basic usage
 
 <demo src="./__demos__/DatePickerExample.en-US.tsx"></demo>
 
-### Selection types
+### Date views and presentation
+
+#### Mode
 
 <demo src="./__demos__/DatePickerModes.en-US.tsx"></demo>
 
-### Month labels
+#### Month Labels
 
 <demo src="./__demos__/DatePickerMonthLabels.en-US.tsx"></demo>
 
-### Responsive date panels
+#### Responsive Panels
 
 <demo src="./__demos__/ResponsiveDatePanels.en-US.tsx"></demo>
 
-### Panel with time
+### Time and selection rules
+
+#### Show Time
 
 <demo src="./__demos__/DatePickerShowTime.en-US.tsx"></demo>
 
-### Disabled dates and times
+#### Disabled Parts
 
 <demo src="./__demos__/DatePickerDisabledParts.en-US.tsx"></demo>
 
-### Current date and range selection
+#### Current Range
 
 <demo src="./__demos__/DateCurrentRange.en-US.tsx"></demo>
 
-### Embedded time presentation
+#### Time Presentation
 
 <demo src="./__demos__/DatePickerTimePresentation.en-US.tsx"></demo>
 
-### Preset shortcuts
+### Shortcuts and customization
+
+#### Short Cuts
 
 <demo src="./__demos__/DatePickerShortcuts.en-US.tsx"></demo>
 
-### Extra footer
+#### Footer
 
 <demo src="./__demos__/DatePickerFooter.en-US.tsx"></demo>
 
-### Shortcuts for date and range panels
+#### Panel Tools
 
-Navigating changes the visible month. Selecting and confirming a shortcut updates the selection.
+Navigating changes the visible month. Selecting a shortcut changes the selection.
 
 <demo src="./__demos__/DatePanelTools.en-US.tsx"></demo>
-
-## Additional examples
-
-### Custom selected dates
-
-<demo src="./__demos__/DateSelectedSummary.en-US.tsx"></demo>
-
-### Custom open and clear buttons
-
-<demo src="./__demos__/DateFieldIcons.en-US.tsx"></demo>
-
-### Time zones and daylight saving
-
-<demo src="./__demos__/DateTimeZoneViews.en-US.tsx"></demo>
-
-### Custom date trigger
-
-<demo src="./__demos__/CustomDateTrigger.en-US.tsx"></demo>
-
-### Delivery date fields
-
-<demo src="./__demos__/DateFieldDemo.en-US.tsx"></demo>
-
-### Panel options overview
-
-<demo src="./__demos__/DatePickerOptions.en-US.tsx"></demo>
-
-### Combine an overnight date and time
-
-<demo src="./__demos__/DeliveryDateTimeUtilities.en-US.tsx"></demo>
-
-### Delivery dates and times
-
-<demo src="./__demos__/DatePickerDemo.en-US.tsx"></demo>

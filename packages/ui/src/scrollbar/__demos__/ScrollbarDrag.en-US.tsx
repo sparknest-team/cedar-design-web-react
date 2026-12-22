@@ -4,12 +4,19 @@ export default function ResizableArchive() {
   const [height, setHeight] = useState(130);
   const [position, setPosition] = useState(0);
   return <div>
-    <label>Viewport height
-      <select value={height} onChange={event => setHeight(Number(event.target.value))}>
-        <option value={130}>130 px</option>
-        <option value={190}>190 px</option>
-      </select>
-    </label>
+    <CRadioGroup
+      variant="enclosed"
+      size="sm"
+      aria-label="Viewport height"
+      value={height}
+      options={[
+        { label: "130 px", value: 130 },
+        { label: "190 px", value: 190 },
+      ]}
+      onValueChange={next => {
+        if (typeof next === "number") setHeight(next);
+      }}
+    />
     <CScrollbar role="region" type="track" aria-label="Resizable log" tabIndex={0}
       style={{ height, width: 260, maxWidth: "100%" }}
       onScroll={event => setPosition(Math.round((event.currentTarget as HTMLDivElement).scrollTop))}>

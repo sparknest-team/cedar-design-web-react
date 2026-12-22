@@ -9,10 +9,15 @@ export default function DemoTextareaSlotsDemo() {
       placeholder="Prefix, suffix and custom clear button"
       prefix={<> Description </>}
       suffix={<> Markdown </>}
-      renderClearIcon={({ buttonProps }) => (
-        <button {...buttonProps} aria-label="Clear text">
+      renderClearIcon={({ clear, buttonProps }) => (
+        <CButton
+          htmlType="button"
+          aria-label="Clear text"
+          onMouseDown={buttonProps.onMouseDown}
+          onClick={clear}
+        >
           ×
-        </button>
+        </CButton>
       )}
     />
   );

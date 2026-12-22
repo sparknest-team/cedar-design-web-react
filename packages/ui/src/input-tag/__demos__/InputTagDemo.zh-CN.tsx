@@ -15,7 +15,6 @@ export default function DeliveryCities() {
       <CInputTag
         aria-label="配送城市"
         placeholder="搜索或添加城市"
-        hint={false}
         editMode={dialog ? "click" : "direct"}
         value={cities}
         onValueChange={setCities}

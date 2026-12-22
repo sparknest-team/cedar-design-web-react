@@ -36,6 +36,13 @@ const modeDescriptions: Record<FormFieldEditMode | "readPretty", string> = {
   readPretty: "Show saved values as text. Compare alignment and wrapping with the labels.",
 };
 
+const inlineItemCss = `
+.layout-comparison-form .c-form-item-layout-inline {
+  width: min(100%, 22rem);
+  margin-inline-end: 0;
+}
+`;
+
 export default function FormLayoutState() {
   const [layout, setLayout] = useState<FormLayout>("horizontal");
   const [itemLayout, setItemLayout] = useState<FormLayout | "inherit">("inherit");
@@ -50,6 +57,7 @@ export default function FormLayoutState() {
 
   return (
     <CSpace direction="column" align="stretch" size={16}>
+      <style>{inlineItemCss}</style>
       <CForm layout="vertical" editMode="direct">
         <CFormItem label="Form layout">
           <CRadioGroup
@@ -116,6 +124,7 @@ export default function FormLayoutState() {
         {modeDescriptions[readPretty ? "readPretty" : mode]}
       </p>
       <CForm
+        className="layout-comparison-form"
         model={model}
         layout={layout}
         contentAlign={contentAlign}
@@ -123,6 +132,11 @@ export default function FormLayoutState() {
         readPretty={readPretty}
         labelAlign="start"
         labelColFlex="6rem"
+        onModelChange={next => setModel({
+          name: String(next.name ?? ""),
+          department: String(next.department ?? ""),
+          notes: String(next.notes ?? ""),
+        })}
       >
         <CFormItem field="name" label="Name" required>
           <CInput

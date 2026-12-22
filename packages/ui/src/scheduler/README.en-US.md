@@ -2,7 +2,7 @@
 
 When rows are inserted above the viewport, the virtual resource timeline keeps the first visible resource in view, including when it is at the top of the list. [Virtual timeline example](./__demos__/VirtualScheduleDemo.en-US.tsx).
 
-Scheduler follows the nearest native `dir` or `ConfigProvider` direction. Switching direction preserves the timeline’s inline scroll position and cancels any active drag or resize. [Timeline direction example](./__demos__/ScheduleDirection.en-US.tsx).
+Scheduler follows the nearest native `dir` or `ConfigProvider` direction. Switching direction preserves the timeline’s inline scroll position and cancels any active drag or resize.
 
 Enable `dragToCreate` to select empty time slots in day, week and resource-day views. On a touch screen, hold before dragging to select a range. A quick swipe scrolls the grid, and placing a second finger cancels the selection. [Select a time range](./__demos__/SelectRange.en-US.tsx).
 
@@ -101,11 +101,11 @@ export default function BatchSchedule() {
   const [selected, setSelected] = useState<string[]>([]);
   const [updated, setUpdated] = useState(0);
   return <>
-    <button type="button" disabled={added} onClick={async () => {
+    <CButton disabled={added} onClick={async () => {
       await scheduler.current?.transaction(shifts.map(event => ({
         type: "create", event: { ...event, id: event.id + "-backup", title: event.title + " (backup)" },
       })));
-    }}>Add two backup shifts</button>
+    }}>Add two backup shifts</CButton>
     <CScheduler ref={scheduler} defaultDate="2026-06-09" defaultMode="agenda" defaultValue={shifts} selectable history historyLimit={10}
       selectedKeys={selected} onSelectedKeysChange={setSelected}
       onTransaction={(events, transaction) => {
@@ -158,13 +158,13 @@ export default function ResourceSchedule() {
   const [crossGroup, setCrossGroup] = useState(true);
   const [showProposal, setShowProposal] = useState(false);
   return <>
-    <label><input type="checkbox" checked={crossGroup} onChange={event => setCrossGroup(event.target.checked)} /> Group by location and crew</label>
-    <label><input type="checkbox" checked={showProposal} onChange={event => setShowProposal(event.target.checked)} /> Preview office shift</label>
+    <CCheckbox checked={crossGroup} onValueChange={value => setCrossGroup(value === true)}>Group by location and crew</CCheckbox>
+    <CCheckbox checked={showProposal} onValueChange={value => setShowProposal(value === true)}>Preview office shift</CCheckbox>
     <CScheduler previewEvent={showProposal ? proposal : undefined} defaultDate="2026-06-09" defaultMode="resource-timeline" defaultValue={shifts}
-      renderSidebarExtra={({ startDrag, cancelDrag, disabled }) => <button type="button" draggable={!disabled}
+      renderSidebarExtra={({ startDrag, cancelDrag, disabled }) => <CButton draggable={!disabled}
         disabled={disabled} onDragEnd={cancelDrag} onDragStart={event => startDrag({
           title: "Site inspection", duration: 45, description: "Check the receiving records",
-        }, event)}>Drag inspection template</button>}
+        }, event)}>Drag inspection template</CButton>}
       resources={resources} showResourceLoad resourceDimensions={dimensions} resourceGroupDimensions={crossGroup ? ["room", "team"] : []}
       resourceGroupBy={resource => dimensions.find(dimension => dimension.id === resource.dimensionId)?.label ?? ""} />
   </>;
@@ -224,7 +224,7 @@ const dependencies = [{ id: "handover-after-audit", fromId: "audit", toId: "hand
 export default function RoomTimeline() {
   const [rtl, setRtl] = useState(false);
   return <>
-    <label><input type="checkbox" checked={rtl} onChange={event => setRtl(event.target.checked)} /> Right-to-left layout</label>
+    <CCheckbox checked={rtl} onValueChange={value => setRtl(value === true)}>Right-to-left layout</CCheckbox>
     <CScheduler dir={rtl ? "rtl" : "ltr"} defaultDate="2026-06-09" defaultMode="resource-timeline" defaultScale="hour"
     resources={resources} dependencies={dependencies} defaultValue={shifts} virtualListProps={{ height: 240, estimatedSize: 64, buffer: 3 }} showSidebar={false} />
   </>;
@@ -243,12 +243,16 @@ import type { SchedulerEditorSlotProps } from "@cedar-design/ui-react/scheduler"
 
 function ShiftForm({ event, errorMessage, pending, readonly, save, close }: SchedulerEditorSlotProps) {
   const [title, setTitle] = useState(event.title);
-  return <form onSubmit={e => { e.preventDefault(); save({ ...event, title }); }}>
-    <label>Shift name<input value={title} disabled={pending || readonly} onChange={e => setTitle(e.target.value)} /></label>
-    {errorMessage && <p role="alert">{errorMessage}</p>}
-    <button type="submit" disabled={pending || readonly}>Save name</button>
-    <button type="button" disabled={pending} onClick={close}>Discard edits</button>
-  </form>;
+  return <CForm layout="vertical" onSubmit={() => save({ ...event, title })}>
+    <CFormItem label="Shift name">
+      <CInput value={title} disabled={pending || readonly} onValueChange={value => setTitle(value ?? "")} />
+    </CFormItem>
+    {errorMessage && <CAlert status="danger">{errorMessage}</CAlert>}
+    <CSpace>
+      <CButton htmlType="submit" status="primary" disabled={pending || readonly}>Save name</CButton>
+      <CButton disabled={pending} onClick={close}>Discard edits</CButton>
+    </CSpace>
+  </CForm>;
 }
 
 export default function CustomShiftEditor() {

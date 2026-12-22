@@ -69,8 +69,9 @@ export default function SchedulerResourceDimensions() {
         <CAlert>
           一条任务同时关联站和人。左侧同一维度可多选，站与人之间组合筛选；上方“展示维度”切换资源行。打开任务详情可分别修改站和人，其他维度的关联会保留。
         </CAlert>
-        <CSpace wrap>
+        <CSpace wrap align="center">
           <CButton
+            size="sm"
             onClick={() =>
               setFilters({ station: ["station:north"], person: ["person:lin"] })
             }
@@ -78,6 +79,7 @@ export default function SchedulerResourceDimensions() {
             北站 + 小林
           </CButton>
           <CButton
+            size="sm"
             onClick={() =>
               setFilters({
                 station: ["station:north", "station:south"],
@@ -87,9 +89,18 @@ export default function SchedulerResourceDimensions() {
           >
             两站 + 小陈
           </CButton>
-          <CButton onClick={() => setFilters({})}>清空维度筛选</CButton>
-          <CButton onClick={() => setAxis("station")}>按站展示</CButton>
-          <CButton onClick={() => setAxis("person")}>按人展示</CButton>
+          <CButton size="sm" onClick={() => setFilters({})}>清空维度筛选</CButton>
+          <CRadioGroup
+            variant="enclosed"
+            size="sm"
+            aria-label="展示维度"
+            value={axis}
+            options={[
+              { label: "按站展示", value: "station" },
+              { label: "按人展示", value: "person" },
+            ]}
+            onValueChange={(next) => setAxis(String(next))}
+          />
           <CTag>
             匹配 {matching.length} / {events.length} 条任务
           </CTag>

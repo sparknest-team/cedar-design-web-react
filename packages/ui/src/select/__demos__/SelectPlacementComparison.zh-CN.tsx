@@ -1,13 +1,17 @@
 import { useState } from "react";
-const triggerOptions = {
+import type { SelectTriggerOptions } from "@cedar-design/ui-react/select";
+
+const triggerOptions: SelectTriggerOptions = {
   placement: "top-start",
   popupOffset: 8,
   popupContainer: false,
-} as const;
+};
+
 const options = [
   { value: "USER_A", label: "Apple" },
   { value: "USER_B", label: "Banana" },
 ];
+
 export default function SelectPlacementComparison() {
   const [open, setOpen] = useState(false);
   return (

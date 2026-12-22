@@ -1,3 +1,7 @@
+用于触发操作或页面跳转。五种变体分别是 `default`（实色）、`standard`（浅底加细描边）、`text`（文字）、`outline`（描边）和 `tonal`（浅底无描边）；当 `status` 和 `variant` 均为 `default` 时，按钮为黑底白字。`Button` 和 `ButtonGroup` 默认不带阴影，需要时可显式设置 `elevation`。
+
+禁用配色按变体区分：彩色实心使用淡化状态背景，`text` 与 `outline` 保持透明背景并淡化状态文字，`tonal` 保留浅色背景，中性按钮使用中性禁用色。禁用时暂停 `color` 与 `textColor` 覆盖，并关闭悬停、按压反馈与阴影。
+
 ## 基础示例
 
 ### 八种主题色

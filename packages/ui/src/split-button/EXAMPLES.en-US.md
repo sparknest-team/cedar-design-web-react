@@ -1,8 +1,12 @@
+Pair a primary action with a menu of related actions in a single button group.
+
+Selecting a menu item closes the menu by default; set `hideOnSelect={false}` to keep the popup open across repeated selections. Both segments inherit the same `variant`, `status`, and custom colors by default. Disabled segments reuse Button disabled styling without interactive feedback; group-level `disabled` also removes group elevation, while disabling only the menu trigger prevents opening and closes an uncontrolled open menu.
+
 ## Basic examples
 
 ### Basic usage
 
-Save from the main button or save a copy from the menu.
+Run the primary action from the main button or open related actions from the menu trigger, with individual menu items supporting stable `value` payloads and `disabled` states.
 
 <demo src="./__demos__/SplitButtonDemo.en-US.tsx"></demo>
 
@@ -10,19 +14,19 @@ Save from the main button or save a copy from the menu.
 
 ### Variants
 
-Compare both parts across five button variants.
+Compare both button segments across `default`, `outline`, `tonal`, and `text` visual variants.
 
 <demo src="./__demos__/SplitButtonVariants.en-US.tsx"></demo>
 
 ### Disabled
 
-Disable the main action, the menu, or the whole group.
+Compare disabling the primary action (`buttonProps.disabled`), the menu trigger (`triggerButtonProps.disabled`), or the entire group (`disabled`). Group-level `disabled` takes precedence over segment overrides.
 
 <demo src="./__demos__/SplitButtonDisabledActions.en-US.tsx"></demo>
 
 ### Appearance configuration comparison
 
-Switch sizes and compare primary and warning states.
+Choose an axis to compare its available sizes and semantic statuses side by side while keeping other settings and content unchanged.
 
 <demo src="./__demos__/SplitButtonAppearance.en-US.tsx"></demo>
 
@@ -30,7 +34,9 @@ Switch sizes and compare primary and warning states.
 
 ### Popup
 
-Keep the popup open and choose the same option repeatedly.
+Position the extra-actions menu with `placement` and set `hideOnSelect={false}` to keep the popup open for repeated selections.
+
+The menu trigger defaults to a localized “More actions” accessible name, which can be overridden via `aria-label` or `aria-labelledby` in `triggerButtonProps`. The primary button sits at inline start and the menu trigger at inline end; Up/Down opens the menu and skips disabled options, Home/End jumps to boundaries, Enter selects, and Escape closes and restores focus.
 
 <demo src="./__demos__/SplitButtonRepeatSelection.en-US.tsx"></demo>
 
@@ -38,7 +44,7 @@ Keep the popup open and choose the same option repeatedly.
 
 ### Custom Icon
 
-Render a different icon when the menu is open.
+Customize the menu trigger icon based on the current `open` state via `icon` / `renderIcon`.
 
 <demo src="./__demos__/SplitButtonCustomIcon.en-US.tsx"></demo>
 
@@ -46,7 +52,7 @@ Render a different icon when the menu is open.
 
 ### Controlled
 
-Compare the menu request with the visibility accepted by the application.
+Control menu visibility with `open` and `onOpenChange`, comparing requested open-state transitions with the state accepted by the application.
 
 <demo src="./__demos__/SplitButtonControlledMenu.en-US.tsx"></demo>
 
@@ -54,14 +60,6 @@ Compare the menu request with the visibility accepted by the application.
 
 ### Async Action
 
-While the main button is publishing, use the menu to save a draft.
+`onClick` is a notification callback: the component does not await returned Promises or toggle loading automatically. Control primary-button loading via `buttonProps={{ loading }}` and reset it in `finally`; while the primary action is running, users can still trigger independent menu actions.
 
 <demo src="./__demos__/SplitButtonAsyncAction.en-US.tsx"></demo>
-
-## Additional examples
-
-### Enable a menu after saving its open command
-
-Save the open command while the menu is disabled. Running it keeps the menu closed. Enable the menu and run the same command to open it.
-
-<demo src="./__demos__/SplitButtonRetainedOpen.en-US.tsx"></demo>

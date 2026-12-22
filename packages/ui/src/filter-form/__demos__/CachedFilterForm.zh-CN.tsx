@@ -8,8 +8,8 @@ function QueryEditor({ id, value, onChange, onKeyUp, capture }: {
   capture: (commit: (value: string) => void) => void;
 }) {
   useLayoutEffect(() => { capture(onChange); }, [capture, onChange]);
-  return <input id={id} value={value} onKeyUp={onKeyUp}
-    onChange={event => onChange(event.currentTarget.value)} />;
+  return <CInput id={id} value={value} onKeyUp={onKeyUp}
+    onValueChange={next => onChange(next ?? "")} />;
 }
 
 export default function CachedFilterForm() {
@@ -21,12 +21,14 @@ export default function CachedFilterForm() {
 
   return (
     <section aria-label="缓存筛选表单">
-      <button type="button" onClick={() => setVisible(value => !value)}>
-        {visible ? "隐藏筛选" : "显示筛选"}
-      </button>
-      <button type="button" disabled={visible} onClick={() => queuedEdit.current?.("迟到的建议")}>
-        送达排队结果
-      </button>
+      <CSpace wrap size={8}>
+        <CButton size="sm" onClick={() => setVisible(value => !value)}>
+          {visible ? "隐藏筛选" : "显示筛选"}
+        </CButton>
+        <CButton size="sm" disabled={visible} onClick={() => queuedEdit.current?.("迟到的建议")}>
+          送达排队结果
+        </CButton>
+      </CSpace>
       <Activity mode={visible ? "visible" : "hidden"}>
         <CFilterForm collapsible={false} cols={1} defaultValue={{ query: "本周" }}
           fields={[{ field: "query", label: "关键词", component: QueryEditor,

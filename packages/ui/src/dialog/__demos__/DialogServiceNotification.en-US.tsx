@@ -31,11 +31,13 @@ export default function DialogServiceNotification() {
 
   return (
     <section aria-label="Imperative confirmation notification">
-      <button type="button" disabled={notification === "Sending notification"} onClick={() => void openReview()}>Open dispatch dialog</button>{" "}
-      <button type="button" disabled={notification !== "Sending notification"} onClick={() => {
-        complete.current?.();
-        complete.current = null;
-      }}>Complete notification</button>
+      <CSpace wrap size={8}>
+        <CButton size="sm" disabled={notification === "Sending notification"} onClick={() => void openReview()}>Open dispatch dialog</CButton>
+        <CButton size="sm" disabled={notification !== "Sending notification"} onClick={() => {
+          complete.current?.();
+          complete.current = null;
+        }}>Complete notification</CButton>
+      </CSpace>
       <p role="status">{[result, notification].filter(Boolean).join(" · ")}</p>
     </section>
   );

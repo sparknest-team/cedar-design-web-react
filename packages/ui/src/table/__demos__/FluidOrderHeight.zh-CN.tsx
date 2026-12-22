@@ -58,9 +58,8 @@ export default function FluidOrderHeight() {
   return (
     <>
       <p style={{ marginBottom: "8px" }}>
-        <code>max-height</code> 场景下会强制 <code>table-layout: fixed</code>
-        （与 Element
-        一致）。内容少时表格收缩，超出后表体滚动；可点按钮增减行观察。{" "}
+        <code>maxHeight</code> 场景下会强制 <code>table-layout: fixed</code>
+        。内容少时表格收缩，超出后表体滚动；可点按钮增减行观察。
       </p>
       <CTable
         columns={columns}

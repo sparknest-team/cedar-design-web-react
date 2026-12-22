@@ -49,34 +49,24 @@ export default function ComposeOrderTables() {
   return (
     <div ref={host} style={{ display: "grid", gap: 16 }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-        <button
-          type="button"
+        <CButton
           data-table-action="layout"
           onClick={() => setMode(mode === "fixed" ? "auto" : "fixed")}
         >
-          {"切换列宽布局"}
-        </button>
-        <button
-          type="button"
+          切换列宽布局
+        </CButton>
+        <CButton
           data-table-action="page"
           onClick={() => setPage(page === 1 ? 2 : 1)}
         >
-          {"切换当前页"}
-        </button>
-        <button
-          type="button"
-          data-table-action="direction"
-          onClick={toggleDirection}
-        >
-          {"切换阅读方向"}
-        </button>
-        <button
-          type="button"
-          data-table-action="data"
-          onClick={() => setChanged(!changed)}
-        >
-          {"替换数据"}
-        </button>
+          切换当前页
+        </CButton>
+        <CButton data-table-action="direction" onClick={toggleDirection}>
+          切换阅读方向
+        </CButton>
+        <CButton data-table-action="data" onClick={() => setChanged(!changed)}>
+          替换数据
+        </CButton>
       </div>
       <section data-table-case="core" style={sectionStyle}>
         <h4>{"轻量基础表格"}</h4>

@@ -1,3 +1,5 @@
+Link to sections of a page and highlight the section currently in view.
+
 ## Basic examples
 
 ### Basic usage
@@ -18,13 +20,13 @@ Scroll or select a link, then compare the pinned top offset.
 
 ### Show Line
 
-Toggle the guide line and active background independently.
+Set `showLine={false}` to hide the guide line while controlling the active background independently via `showBackground`.
 
 <demo src="./__demos__/AnchorIndicators.en-US.tsx"></demo>
 
 ### Hash
 
-The embedded page shows the change to its own native fragment.
+Set `changeHash={false}` to scroll to the target section without modifying the page URL fragment.
 
 <demo src="./__demos__/AnchorHash.en-US.tsx"></demo>
 
@@ -32,20 +34,12 @@ The embedded page shows the change to its own native fragment.
 
 ### Boundary
 
-Compare the distance between the target and the scrollport top.
+Configure `boundary` to customize target alignment or pixel offset from the scroll container.
 
 <demo src="./__demos__/AnchorBoundary.en-US.tsx"></demo>
 
 ### Scroll Lifecycle
 
-Changing the scroll container cancels its previous animation.
+Repeated navigation, deactivation, or changing the scroll container or `boundary` cancels the previous scroll animation.
 
 <demo src="./__demos__/AnchorLifecycle.en-US.tsx"></demo>
-
-## Additional examples
-
-### Encoded fragments
-
-Jump to a heading whose ID includes a non-ASCII character. The fragment link stays within its own scroll container.
-
-<demo src="./__demos__/EncodedAnchor.en-US.tsx"></demo>

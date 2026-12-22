@@ -69,11 +69,11 @@ it.each([DateInput, DateRange])("keeps the field reference and lifecycle when gi
   expect(onClose).not.toHaveBeenCalled();
 });
 
-it.each(["direct", "click"] as const)("keeps range grouping and Now visibility on the %s field", editMode => {
+it.each(["direct", "click"] as const)("keeps range grouping and time-popover Now visibility on the %s field", editMode => {
   const change = vi.fn();
   const legacyOptions = { className: "delivery-panel", role: "region", "aria-label": "Delivery calendar", rangeGrouping: "endpoint", showNowButton: false };
   const draw = (explicit = false) => (
-    <DateRange defaultOpen editMode={editMode} value={["2026-12-02", "2026-12-05"]}
+    <DateRange defaultOpen showTime editMode={editMode} value={["2026-12-02 09:00:00", "2026-12-05 18:00:00"]}
       {...(explicit ? { rangeGrouping: "endpoint", showNowButton: false } as const : {})}
       onChange={change} dateRangePickerProps={legacyOptions as unknown as DateRangePickerOptions} />
   );
@@ -81,10 +81,15 @@ it.each(["direct", "click"] as const)("keeps range grouping and Now visibility o
   const panel = screen.getByRole("dialog");
   expect(within(panel).getByRole("region", { name: "Delivery calendar" }).classList.contains("delivery-panel")).toBe(true);
   expect(panel.querySelector(".c-range-grouping-summary")).toBeNull();
-  expect(within(panel).getByRole("button", { name: "此刻" })).toBeTruthy();
+  const outerActions = panel.querySelector<HTMLElement>(".c-date-panel-actions");
+  expect(outerActions ? within(outerActions).queryByRole("button", { name: "此刻" }) : null).toBeNull();
+  fireEvent.click(panel.querySelector(".c-picker-datetime-input--time")!);
+  expect(within(panel.querySelector<HTMLElement>(".c-picker-datetime-popover")!).getByRole("button", { name: "此刻" })).toBeTruthy();
+
   view.rerender(draw(true));
   expect(panel.querySelectorAll(".c-range-grouping-summary button")).toHaveLength(2);
-  expect(within(panel).queryByRole("button", { name: "此刻" })).toBeNull();
+  fireEvent.click(panel.querySelector(".c-picker-datetime-input--time")!);
+  expect(within(panel.querySelector<HTMLElement>(".c-picker-datetime-popover")!).queryByRole("button", { name: "此刻" })).toBeNull();
   expect(change).not.toHaveBeenCalled();
 });
 it("keeps a cleared timestamp sentinel out of the direct field and calendar selection", () => {
@@ -275,20 +280,37 @@ it("configures field and picker defaults independently and evaluates emptyValue 
   }
 });
 
-it("uses the focused range input when selecting the current date and commits only on confirmation", () => {
+it("uses the focused range endpoint when choosing time-popover Now and hides it when showNowButton is false", () => {
   vi.useFakeTimers();
-  vi.setSystemTime(new Date(2025,0,15,10));
+  vi.setSystemTime(new Date(2025, 0, 15, 10, 35, 40));
   try {
     const change = vi.fn();
-    render(<DateRange value={["2025-01-01","2025-01-20"]} onChange={change}
-      placeholder={["Start","End"]} popupContainer={false}/>);
+    const field = (showNowButton?: boolean) => (
+      <DateRange showTime rangeGrouping="endpoint" showNowButton={showNowButton}
+        value={["2025-01-01 08:00:00", "2025-01-20 18:00:00"]} onChange={change}
+        placeholder={["Start", "End"]} popupContainer={false} />
+    );
+    const view = render(field());
     const end = screen.getByPlaceholderText("End");
     fireEvent.focus(end);
-    fireEvent.keyDown(end,{key:"ArrowDown"});
-    fireEvent.click(screen.getByRole("button",{name:"此刻"}));
+    fireEvent.keyDown(end, { key: "ArrowDown" });
+    const dialog = screen.getByRole("dialog");
+    const outerActions = dialog.querySelector<HTMLElement>(".c-date-panel-actions")!;
+    expect(within(outerActions).queryByRole("button", { name: "此刻" })).toBeNull();
+    fireEvent.click(dialog.querySelector(".c-picker-datetime-input--time")!);
+    const popover = () => dialog.querySelector<HTMLElement>(".c-picker-datetime-popover")!;
+    fireEvent.click(within(popover()).getByRole("button", { name: "此刻" }));
     expect(change).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button",{name:"确定"}));
-    expect(change.mock.calls[0][0]).toEqual(["2025-01-01","2025-01-15"]);
+    fireEvent.click(within(outerActions).getByRole("button", { name: "确定" }));
+    expect(change.mock.calls[0]?.[0]).toEqual(["2025-01-01 08:00:00", "2025-01-20 10:35:40"]);
+
+    fireEvent.keyDown(end, { key: "ArrowDown" });
+    view.rerender(field(true));
+    expect(within(screen.getByRole("dialog").querySelector<HTMLElement>(".c-date-panel-actions")!).queryByRole("button", { name: "此刻" })).toBeNull();
+    view.rerender(field(false));
+    const reopened = screen.getByRole("dialog");
+    fireEvent.click(reopened.querySelector(".c-picker-datetime-input--time")!);
+    expect(within(reopened.querySelector<HTMLElement>(".c-picker-datetime-popover")!).queryByRole("button", { name: "此刻" })).toBeNull();
   } finally { vi.useRealTimers(); }
 });
 
@@ -331,7 +353,7 @@ it("allows standalone custom actions to commit an edited value exactly once", ()
   expect(change.mock.calls.map(call => call[0])).toEqual(["2026-04-04"]);
 });
 
-it("renders both months for the endpoint being edited and keeps its clock when returning from the time view", () => {
+it("renders both months for the endpoint being edited and keeps its clock after activating via top time input", () => {
   const change = vi.fn(), select = vi.fn();
   const { container } = render(<DateRangePicker showTime disableConfirm={false} onChange={change} onSelect={select}
     defaultValue={["2026-04-01 09:00:00", "2026-05-12 18:30:00"]}
@@ -339,10 +361,9 @@ it("renders both months for the endpoint being edited and keeps its clock when r
   const sides = () => [...container.querySelectorAll(".c-panel-date")].map(panel =>
     [...new Set([...panel.querySelectorAll("[data-side]")].map(cell => cell.getAttribute("data-side")))]);
   expect(sides()).toEqual([["start"], ["start"]]);
-  fireEvent.click(screen.getByRole("button", {name: /^选择时间(?: |$)/}));
-  const headings = container.querySelectorAll(".c-grouped-time-columns button[aria-pressed]");
-  fireEvent.click(headings[1]!);
-  fireEvent.click(container.querySelector(".c-grouped-date-clock button")!);
+  const timeInputs = container.querySelectorAll<HTMLInputElement>(".c-picker-datetime-input--time");
+  fireEvent.click(timeInputs[1]!);
+  fireEvent.keyDown(timeInputs[1]!, { key: "Escape" });
   expect(sides()).toEqual([["end"], ["end"]]);
   fireEvent.click(screen.getByRole("button", {name: "2026-05-18"}));
   const expected = ["2026-04-01 09:00:00", "2026-05-18 18:30:00"];

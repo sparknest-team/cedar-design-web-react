@@ -141,21 +141,18 @@ export default function CrossFieldSubmit() {
         </CSpace>
       </CForm>
       <p role="status">Result: {result}; Submission count: {submissions}</p>
-      <CSpace wrap>
-        <CButton
-          htmlType="button"
-          aria-pressed={paused}
-          onClick={() => {
-            setPaused(value => {
-              const next = !value;
-              pausedRef.current = next;
-              return next;
-            });
+      <CSpace wrap align="center">
+        <CCheckbox
+          checked={paused}
+          onValueChange={value => {
+            const next = value === true;
+            pausedRef.current = next;
+            setPaused(next);
           }}
         >
           Pause cross-field validation
-        </CButton>
-        <CButton htmlType="button" disabled={!pendingCount} onClick={complete}>
+        </CCheckbox>
+        <CButton size="sm" htmlType="button" disabled={!pendingCount} onClick={complete}>
           Return cross-field result
         </CButton>
       </CSpace>

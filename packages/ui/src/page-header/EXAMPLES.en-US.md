@@ -1,3 +1,7 @@
+The back button only invokes `onBack`; it does not navigate or call browser history. The demos show a Message notification. Handle the destination in your application. The native button supports click, Enter and Space.
+
+Displays the current page title, context and related actions. Use `className` / `style` for application-specific positioning and backgrounds.
+
 ## Basic examples
 
 ### Basic usage

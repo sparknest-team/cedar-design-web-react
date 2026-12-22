@@ -8,6 +8,8 @@ import { DirectSelect, SelectControl, type DirectSelectProps, type SelectInstanc
 import { Option, Optgroup, useOptionCatalog } from "./declarative";
 import { FormFieldContext, useFieldEmptyValues, useFormField, mergeDescription } from "../form/context";
 import { FieldEditor, type EditorOptions, type FieldEditorHandle } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
+import { useConfig } from "../config-provider/context";
 import { optionKey, type OptionInfo, type SelectValue } from "./options";
 import { useSelectSource } from "./useSelectSource";
 import { useFieldsetDisabled } from "../_utils/use-fieldset-disabled";
@@ -20,10 +22,11 @@ export interface SelectProps extends DirectSelectProps, EditorOptions<SelectValu
   renderRead?:(scope:{value:SelectValue;text:string})=>ReactNode;
 }
 const DeferredSelect = forwardRef<SelectInstance, SelectProps & {id:string; committedOptions:CommittedOptionCache; referenceText?:string}>(function DeferredSelect(props, ref) {
+  const config = useConfig();
   const value = props.value;
   const [localOpen,setLocalOpen]=useState(!!props.defaultOpen);
   const open=props.open ?? localOpen;
-  const [reference, setReference] = useState<HTMLSpanElement | null>(null);
+  const [reference, setReference] = useState<HTMLElement | null>(null);
   const disabledByFieldset = useFieldsetDisabled(reference);
   const source = useSelectSource({...props, reference, disabledByFieldset,
     open: open && !disabledByFieldset, disabled: props.disabled || disabledByFieldset || !reference});
@@ -43,9 +46,9 @@ const DeferredSelect = forwardRef<SelectInstance, SelectProps & {id:string; comm
     props.onValueChange?.(next);
     props.onChange?.(next,original);
   }
-  if (props.readPretty) return <div id={props.id} role="group" aria-label={props["aria-label"]} aria-labelledby={props["aria-labelledby"]}
-    aria-describedby={props["aria-describedby"]}>{props.renderRead ? props.renderRead({value,text}) : text || (props.emptyText ?? "-")}</div>;
-  return <FieldEditor editorRef={editor} referenceRef={setReference} id={props.id} text={props.referenceText ?? text} value={value}
+  if (props.readPretty) return <div className={["c-select", "c-select--read-pretty", "c-field-presentation-host", props.className].filter(Boolean).join(" ")} style={props.style}><div id={props.id} role="group" className={fieldReadClass(props.size, undefined, config)} aria-label={props["aria-label"]} aria-labelledby={props["aria-labelledby"]}
+    aria-describedby={props["aria-describedby"]}>{props.renderRead ? props.renderRead({value,text}) : text || (props.emptyText ?? "-")}</div></div>;
+  return <div className={["c-select", `c-select--${props.editMode ?? "click"}`, "c-field-presentation-host", props.className].filter(Boolean).join(" ")} style={props.style}><FieldEditor editorRef={editor} referenceRef={setReference} id={props.id} text={props.referenceText ?? text} value={value}
     focusTarget={inlineSelection ? panel => panel.querySelector(".c-selected-options__options input, .c-selected-options__options [tabindex='0']") : undefined}
     ownsPopupEvent={e=>e.type==="pointerdown" && !!menu.current && e.composedPath().includes(menu.current)}
     blocked={!!(props.readOnly || props.disabled)} referenceAriaDisabled={props.disabled ? true : props["aria-disabled"] ?? null}
@@ -65,7 +68,7 @@ const DeferredSelect = forwardRef<SelectInstance, SelectProps & {id:string; comm
         draftRecords.current=retained;
       }} committedOptions={undefined} onOpenChange={undefined} onValueChange={undefined}
       onChange={update} onChooseCurrent={event=>{if (!confirm) update(readDraft(), event);}}/>}
-  />;
+  /></div>;
 });
 
 const SelectField = forwardRef<SelectInstance, SelectProps>(function SelectField(props, ref) {

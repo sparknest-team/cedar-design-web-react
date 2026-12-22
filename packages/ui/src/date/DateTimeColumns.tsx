@@ -329,7 +329,5 @@ function DateTimeColumn({
       })}
     </ul>
   );
-  return overlayScrollbar
-    ? <Scrollbar outerClass="c-timepicker-column" disableHorizontal style={{ overflow: "hidden auto" }}>{list}</Scrollbar>
-    : <div className="c-timepicker-column">{list}</div>;
+  return <Scrollbar outerClass="c-timepicker-column" disableHorizontal style={{ overflow: "hidden auto" }}>{list}</Scrollbar>;
 }

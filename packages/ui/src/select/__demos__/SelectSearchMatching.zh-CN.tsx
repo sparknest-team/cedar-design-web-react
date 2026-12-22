@@ -1,5 +1,6 @@
 import { useState } from "react";
-import type { SelectProps } from "@cedar-design/ui-react/select";
+
+type DemoSelectValue = string | number | boolean | Record<string, unknown> | (string | number | boolean | Record<string, unknown>)[] | null | undefined;
 const options = [
   { value: "USER_A", label: "Apple" },
   { value: "USER_B", label: "Banana" },
@@ -11,7 +12,7 @@ const modes = [
 export default function SelectSearchMatching() {
   const [mode, setMode] = useState("label");
   const [caseSensitive, setCaseSensitive] = useState(false);
-  const [value, setValue] = useState<SelectProps["value"]>("");
+  const [value, setValue] = useState<DemoSelectValue>("");
   return (
     <CSpace direction="column" align="stretch">
       <CFormItem layout="vertical" size="sm" label="匹配字段">

@@ -12,26 +12,25 @@ export default function DialogEscapeFromEditor() {
 
   return (
     <section>
-      <button type="button" onClick={() => {
+      <CButton size="sm" onClick={() => {
         setEditorOwnsEscape(true);
         setRequests(0);
         setOpen(true);
-      }}>打开配送备注</button>
+      }}>打开配送备注</CButton>
       <output>关闭请求 {requests}</output>
       <CDialog open={open} onOpenChange={setOpen} title="配送备注" beforeClose={beforeClose}
         closeButtonAriaLabel="关闭配送备注">
-        <label>
-          备注编辑器
-          <input onKeyDown={event => {
+        <div style={{ display: "grid", gap: 4 }}>
+          <span>备注编辑器</span>
+          <CInput aria-label="备注编辑器" onKeyDown={event => {
             if (event.key === "Escape" && editorOwnsEscape) event.preventDefault();
           }} />
-        </label>
+        </div>
         <p>
-          <label>
-            <input type="checkbox" checked={editorOwnsEscape}
-              onChange={event => setEditorOwnsEscape(event.target.checked)} />
+          <CCheckbox checked={editorOwnsEscape}
+            onValueChange={checked => setEditorOwnsEscape(checked === true)}>
             编辑器接管 Escape
-          </label>
+          </CCheckbox>
         </p>
       </CDialog>
     </section>

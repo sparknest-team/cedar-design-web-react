@@ -5,10 +5,9 @@ export default function Example() {
   const [loading, setLoading] = useState(false);
   return (
     <section>
-      <label>
-        <input type="checkbox" checked={custom} onChange={event => setCustom(event.target.checked)} />
+      <CCheckbox checked={custom} onValueChange={next => setCustom(next === true)}>
         使用收件箱样式
-      </label>
+      </CCheckbox>
       <CConfigProvider prefixCls={custom ? "inbox" : undefined}>
         <style>{`
           .inbox-space, .inbox-space__group, .inbox-badge__wrapper { display: flex; align-items: center; gap: .5em; }
@@ -18,9 +17,9 @@ export default function Example() {
         `}</style>
         <CSpace size="sm" split="·">
           <CBadge content={12}>消息</CBadge>
-          <button type="button" onClick={() => setLoading(value => !value)}>
+          <CButton size="sm" variant="outline" onClick={() => setLoading(value => !value)}>
             {loading ? '显示内容' : '显示占位'}
-          </button>
+          </CButton>
         </CSpace>
         <CDivider description="消息" />
         <CSkeleton loading={loading} rows={2} title>

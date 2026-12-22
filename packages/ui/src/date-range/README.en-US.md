@@ -4,8 +4,6 @@
 - [Current date and range selection](../date/__demos__/DateCurrentRange.en-US.tsx)
 - [Responsive date panels](../date/__demos__/ResponsiveDatePanels.en-US.tsx)
 
-[Half-hour quick times](__demos__/QuickTimeChoices.en-US.tsx)
-
 [Quarter range](__demos__/QuarterRange.en-US.tsx)
 
 [Date range limits](__demos__/DateRangeLimits.en-US.tsx)
@@ -65,8 +63,6 @@ Use `separator` for the text separator, including in the read view. In direct ed
 
 ## DateRangePicker
 
-[Panel options and interaction example](__demos__/DateRangePickerOptions.en-US.tsx)
-
 [Shortcuts for date and range panels](../date/__demos__/DatePanelTools.en-US.tsx)
 
 [Standalone panel example](__demos__/DateRangePickerExample.en-US.tsx)
@@ -75,16 +71,16 @@ Without an explicit viewport, DateRangePicker opens at the saved start month and
 
 [Standalone panel limits and custom confirmation](./__demos__/DateRangeEntryBoundary.en-US.tsx)
 
-[Endpoint locks and panel closure](./__demos__/DateRangeEndpointLocks.en-US.tsx)
+[Endpoint lock example](./__demos__/DateRangePickerEndpointLock.en-US.tsx)
 
 ## Customize field buttons
 
-In direct edit mode, `renderSuffixIcon` receives `focus` and `popupOpen` and renders inside the native button. `renderClearIcon` provides `buttonProps` and `clear(event)`. [Customize the open and clear buttons](./__demos__/DateRangeFieldIcons.en-US.tsx)
+In direct edit mode, `renderSuffixIcon` receives `focus` and `popupOpen` and renders inside the native button. `renderClearIcon` provides `buttonProps` and `clear(event)`.
 
 ## Customize selected content
 
-`renderSelected` replaces the default input in direct edit mode. The instance’s `focus()` method focuses the named calendar button. Press Enter to open the panel. [Custom selected content](./__demos__/DateRangeSelectedSummary.en-US.tsx)
+`renderSelected` replaces the default input in direct edit mode. The instance’s `focus()` method focuses the named calendar button. Press Enter to open the panel.
 
 ## Custom trigger
 
-In direct edit mode, `renderTrigger` replaces the field trigger. Spread `buttonProps` on a native button to keep its label, keyboard controls, and panel association. The callback also provides `value`, `text`, and `open`. [Custom trigger](__demos__/CustomDateRangeTrigger.en-US.tsx)
+In direct edit mode, `renderTrigger` replaces the field trigger. Spread `buttonProps` on a native button to keep its label, keyboard controls, and panel association. The callback also provides `value`, `text`, and `open`.

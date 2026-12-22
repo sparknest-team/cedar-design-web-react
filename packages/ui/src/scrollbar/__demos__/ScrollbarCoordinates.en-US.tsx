@@ -11,14 +11,16 @@ export default function ManifestCoordinates() {
   }
 
   return <div>
-    <label><input type="checkbox" checked={rtl} onChange={event => {
-      ref.current?.scrollTo(0, 0);
-      setRtl(event.target.checked);
-    }} /> RTL</label>
-    <button type="button" onClick={() => ref.current?.scrollTo({ left: rtl ? -120 : 120, top: 80 })}>
-      Go to coordinates
-    </button>
-    <button type="button" onClick={() => ref.current?.scrollTo(0, 0)}>Reset to zero</button>
+    <CSpace wrap align="center" size={8}>
+      <CCheckbox checked={rtl} onValueChange={checked => {
+        ref.current?.scrollTo(0, 0);
+        setRtl(checked === true);
+      }}>RTL</CCheckbox>
+      <CButton size="sm" onClick={() => ref.current?.scrollTo({ left: rtl ? -120 : 120, top: 80 })}>
+        Go to coordinates
+      </CButton>
+      <CButton size="sm" onClick={() => ref.current?.scrollTo(0, 0)}>Reset to zero</CButton>
+    </CSpace>
     <CScrollbar ref={ref} type="track" role="region" tabIndex={0} dir={rtl ? "rtl" : "ltr"}
       aria-label="Shipping manifest" style={{ height: 135, width: 250, maxWidth: "100%" }}
       onScroll={() => {

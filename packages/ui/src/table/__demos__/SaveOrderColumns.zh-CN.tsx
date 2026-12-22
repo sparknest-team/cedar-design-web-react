@@ -128,11 +128,19 @@ export default function SaveOrderColumns() {
       }
     }
   }, [ready, state]);
+  function resetColumns() {
+    try {
+      localStorage.removeItem(storageKey);
+    } catch {
+      // ignore
+    }
+    resetToDefault();
+  }
   return (
     <>
       <CSpace wrap size="12px" justify="flex-end" style={{ marginBottom: 8 }}>
         <CLink onClick={() => open()}>列管理</CLink>
-        <CLink onClick={resetToDefault}>重置列</CLink>
+        <CLink onClick={resetColumns}>重置列</CLink>
       </CSpace>
       <CTable
         columns={columns}

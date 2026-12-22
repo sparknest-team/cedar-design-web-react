@@ -1,4 +1,5 @@
 import { Activity, useState } from "react";
+
 export default function ImageGroupLifecycle() {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState(1);
@@ -10,12 +11,16 @@ export default function ImageGroupLifecycle() {
   ]);
   return (
     <div>
-      <CButton onClick={() => setOpen(true)}>Open</CButton>
-      <CButton onClick={() => setActive(!active)}>Activate</CButton>
-      <CButton onClick={() => setLoop(!loop)}>Loop</CButton>
-      <CButton onClick={() => setImages((previous) => [...previous].reverse())}>
-        Replace images
-      </CButton>
+      <CSpace size={8} wrap>
+        <CButton onClick={() => setOpen(true)}>Open</CButton>
+        <CButton onClick={() => setActive(!active)}>Activate</CButton>
+        <CButton onClick={() => setLoop(!loop)}>Loop</CButton>
+        <CButton
+          onClick={() => setImages((previous) => [...previous].reverse())}
+        >
+          Replace images
+        </CButton>
+      </CSpace>
       <p>
         Current {current}. Navigate across the loop edge; deactivate, close or
         replace images. Old work must not replay.
@@ -31,7 +36,6 @@ export default function ImageGroupLifecycle() {
           previewedImgProps={{ alt: "Cat" }}
           actions={() => (
             <>
-              {" "}
               <CImagePreviewAction
                 name="Replace images"
                 onClick={() => setImages((previous) => [...previous].reverse())}
@@ -43,7 +47,7 @@ export default function ImageGroupLifecycle() {
                 onClick={() => setActive(false)}
               >
                 Deactivate
-              </CImagePreviewAction>{" "}
+              </CImagePreviewAction>
             </>
           )}
         />

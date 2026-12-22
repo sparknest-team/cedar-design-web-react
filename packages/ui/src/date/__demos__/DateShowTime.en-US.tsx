@@ -9,7 +9,7 @@ export default function DateShowTime() {
 
   return (
     <CSpace direction="column" size="lg">
-      <span>Minute precision with explicit display and model formats</span>
+      <span>Minutes: set both the display and saved formats</span>
       <CDate
         aria-label="Date and time to the minute"
         value={minute}
@@ -19,8 +19,8 @@ export default function DateShowTime() {
         valueFormat="YYYY-MM-DD HH:mm"
         clearable
       />
-      <span>Committed value: {typeof minute === "string" && minute ? minute : "None"}</span>
-      <span>Second precision with the default date-time format</span>
+      <span>Saved value: {typeof minute === "string" && minute ? minute : "No selection"}</span>
+      <span>Seconds: the default date-time format</span>
       <CDate
         aria-label="Date and time to the second"
         value={second}
@@ -28,7 +28,7 @@ export default function DateShowTime() {
         showTime
         clearable
       />
-      <span>Committed value: {typeof second === "string" && second ? second : "None"}</span>
+      <span>Saved value: {typeof second === "string" && second ? second : "No selection"}</span>
     </CSpace>
   );
 }

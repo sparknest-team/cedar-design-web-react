@@ -1,25 +1,39 @@
 import { useState } from "react";
 
+const editModes = ["direct", "click", "dblclick"] as const;
 const variants = ["filled", "outline", "standard"] as const;
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
 const statuses = ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"] as const;
 
-export default function Appearance() {
+export default function DateRangeAppearance() {
+  const [editMode, setEditMode] = useState<(typeof editModes)[number]>("direct");
   const [variant, setVariant] = useState<(typeof variants)[number]>("filled");
   const [size, setSize] = useState<(typeof sizes)[number]>("md");
   const [status, setStatus] = useState<(typeof statuses)[number]>("default");
   const [axis, setAxis] = useState("variant");
   const [value, setValue] = useState(["2026-10-23", "2026-10-25"]);
   const samples =
-    axis === "variant"
-      ? variants.map((sample) => ({ label: sample, variant: sample, size, status }))
+    axis === "editMode"
+      ? editModes.map((sample) => ({ label: sample, editMode: sample, variant, size, status }))
+      : axis === "variant"
+      ? variants.map((sample) => ({ label: sample, editMode, variant: sample, size, status }))
       : axis === "size"
-      ? sizes.map((sample) => ({ label: sample, variant, size: sample, status }))
-      : statuses.map((sample) => ({ label: sample, variant, size, status: sample }));
+      ? sizes.map((sample) => ({ label: sample, editMode, variant, size: sample, status }))
+      : statuses.map((sample) => ({ label: sample, editMode, variant, size, status: sample }));
 
   return (
     <CSpace direction="column" size={16}>
       <CForm layout="vertical">
+        <CFormItem layout="vertical" size="sm" label="editMode">
+          <CRadioGroup
+            aria-label="editMode"
+            variant="enclosed"
+            size="sm"
+            options={[...editModes]}
+            value={editMode}
+            onValueChange={(next) => setEditMode(next as typeof editMode)}
+          />
+        </CFormItem>
         <CFormItem layout="vertical" size="sm" label="variant">
           <CRadioGroup
             aria-label="variant"
@@ -54,7 +68,7 @@ export default function Appearance() {
       <p>选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。</p>
       <CRadioGroup
         aria-label="对比配置"
-        options={["variant", "size", "status"]}
+        options={["variant", "size", "status", "editMode"]}
         value={axis}
         onValueChange={(next) => setAxis(String(next))}
       />
@@ -68,22 +82,22 @@ export default function Appearance() {
         }}
       >
         {samples.map((sample) => (
-          <section key={axis + sample.label} style={{ minWidth: 0, margin: 0 }}>
-            <p style={{ margin: "0 0 8px", color: "inherit" }}>
-              <code
-                style={{
-                  fontFamily:
-                    'ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
-                  fontSize: "0.875em",
-                  padding: "3px 6px",
-                  borderRadius: 4,
-                  color: "var(--c-color-primary)",
-                }}
-              >
-                {`${axis}=${sample.label}`}
-              </code>
+          <section key={axis + sample.label} style={{ minWidth: 0 }}>
+            <p style={{ margin: "0 0 8px" }}>
+              <code>{`${axis}=${sample.label}`}</code>
             </p>
-            <CDateRange aria-label={axis + "=" + sample.label} variant={sample.variant} size={sample.size} status={sample.status} valueFormat="YYYY-MM-DD" value={value} onValueChange={(next) => setValue(Array.isArray(next) ? next.map((item) => (typeof item === "string" ? item : "")) : [])} />
+            <CDateRange
+              aria-label={axis + "=" + sample.label}
+              editMode={sample.editMode}
+              variant={sample.variant}
+              size={sample.size}
+              status={sample.status}
+              valueFormat="YYYY-MM-DD"
+              value={value}
+              onValueChange={(next) =>
+                setValue(Array.isArray(next) ? next.map((item) => (typeof item === "string" ? item : "")) : [])
+              }
+            />
           </section>
         ))}
       </div>

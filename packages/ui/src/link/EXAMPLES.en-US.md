@@ -1,3 +1,5 @@
+Render styled navigation links with semantic colors, underline policies, and loading or disabled states.
+
 ## Basic examples
 
 ### Basic usage

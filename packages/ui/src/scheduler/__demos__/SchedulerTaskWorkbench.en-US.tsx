@@ -998,7 +998,7 @@ export default function TaskWorkbench() {
                           const ids = selected.includes(task.id) ? [...selected] : [task.id];
                           dragging.current = ids;
                           setDeadline(listed(ids).map(item => item.deadline).sort()[0] ?? "");
-                          startDrag({ title: listed(ids).map(item => item.title).join("、"), duration: minutes(ids), metadata: { taskIds: ids } }, event);
+                          startDrag({ title: listed(ids).map(item => item.title).join(", "), duration: minutes(ids), metadata: { taskIds: ids } }, event);
                         }} onDragEnd={() => { endDrag(); cancelDrag(); }}>
                         <strong>{task.title}</strong><span>{label(task.deviceId)}</span>
                         <span>{days < 0 ? `Overdue ${-days} days` : days === 0 ? "Due today" : `Remaining ${days} days`}</span>

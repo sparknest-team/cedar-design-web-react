@@ -120,3 +120,26 @@ it.each([false, true])("completes service dismissal when a confirm notification 
     vi.unstubAllGlobals();
   }
 });
+
+it("toggles c-drawer--flush modifier on component and service drawers", async () => {
+  const view = render(<Drawer open popupContainer={false} title="Details">Rows</Drawer>);
+  const panel = screen.getByRole("dialog");
+  expect(panel.classList.contains("c-drawer--flush")).toBe(false);
+  view.rerender(<Drawer open popupContainer={false} title="Details" flush>Rows</Drawer>);
+  expect(panel.classList.contains("c-drawer--flush")).toBe(true);
+  view.unmount();
+
+  let handle: ReturnType<typeof Drawer.open> | undefined;
+  try {
+    await act(async () => {
+      handle = Drawer.open({ title: "Service Flush", content: "Rows", flush: true });
+    });
+    expect(screen.getByRole("dialog").classList.contains("c-drawer--flush")).toBe(true);
+    await act(async () => {
+      handle?.update({ flush: false });
+    });
+    expect(screen.getByRole("dialog").classList.contains("c-drawer--flush")).toBe(false);
+  } finally {
+    await act(async () => handle?.close());
+  }
+});

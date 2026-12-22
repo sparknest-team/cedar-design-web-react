@@ -55,7 +55,7 @@ const columns: TableColumnData[] = [
             padding: 20,
             background: "var(--c-color-bg-5)",
             border: "1px solid var(--c-color-neutral-3)",
-            borderRadius: "var(--c-border-radius-medium)",
+            borderRadius: "var(--c-border-radius-md)",
             boxShadow: "0 2px 5px rgb(0 0 0 / 10%)",
           }}
         >

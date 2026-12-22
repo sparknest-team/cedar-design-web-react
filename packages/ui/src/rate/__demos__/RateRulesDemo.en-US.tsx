@@ -7,8 +7,10 @@ export default function RatingRules() {
   const [disabled, setDisabled] = useState(false);
   return <section>
     <h3>Ten-point rating</h3>
-    <label><input type="checkbox" checked={readOnly} onChange={e => setReadOnly(e.target.checked)} />Read only</label>
-    <label><input type="checkbox" checked={disabled} onChange={e => setDisabled(e.target.checked)} />Disabled</label>
+    <CSpace wrap size={12}>
+      <CCheckbox checked={readOnly} onValueChange={checked => setReadOnly(checked === true)}>Read only</CCheckbox>
+      <CCheckbox checked={disabled} onValueChange={checked => setDisabled(checked === true)}>Disabled</CCheckbox>
+    </CSpace>
     <p>Use the arrow keys for half-point steps. Click the current score again to clear it.</p>
     <CRate aria-label="Ten-point rating" count={10} clearable allowHalf emptyValue={null}
       value={score} onValueChange={setScore} onHoverChange={setPreview} readOnly={readOnly} disabled={disabled} />

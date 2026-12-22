@@ -1,8 +1,10 @@
+Display a map location with reverse geocoding and place search, supporting an explicit `sdk` map adapter and a safe fallback view when no SDK is configured.
+
 ## Basic examples
 
-### Saved location
+### Basic usage
 
-Show a saved address when a map SDK is unavailable.
+Run without signing in or configuring API keys. When no map SDK is available, the component renders a fallback state, disables search, and does not request geolocation permissions.
 
 <demo src="./__demos__/MapWithoutSdk.en-US.tsx"></demo>
 
@@ -10,22 +12,14 @@ Show a saved address when a map SDK is unavailable.
 
 ### Connect a map SDK
 
-This example implements a local adapter with two places. Search for “depot” and select a result. Toggle International map type to reinitialize the SDK with `google` instead of `amaps`. The effective type also sets the default geocoder endpoint, which `geocoderUrl` can override.
-
-The sample runs offline. A production adapter supplies its own vendor runtime, authorization and cleanup.
+Provide an explicit `MapSdk` adapter through `sdk` containing `Map`, `LngLat`, `MapService`, and `SearchService` without overriding the browser's native `Map`. This offline example implements a local adapter with two places: search for “depot” and select a result to update the address, or toggle International map type to reinitialize the SDK with `google` instead of `amaps`. In production, the application owns vendor runtime loading, authorization, and cleanup.
 
 <demo src="./__demos__/LocalMapAdapter.en-US.tsx"></demo>
 
 ## Data and options
 
-### Address aliases
+### Google
 
-The picker uses `lng`, `lat` and `street` in an order record. Try the other depot coordinates and watch the stored address update while the order number stays the same. The local reverse geocoder uses zero as a valid longitude.
+Configure international maps with `mapType="google"` and `isInternational`; when no SDK is connected, the fallback presentation is preserved. Enabling `isInternational` sets the effective map type to `google` (otherwise `mapType`), which drives both SDK initialization and the default reverse geocoder unless overridden by `geocoderUrl`.
 
-<demo src="./__demos__/AddressAliases.en-US.tsx"></demo>
-
-### Controlled MapSelect
-
-Clear the selected address or restore the initial record.
-
-<demo src="./__demos__/MapDemo.en-US.tsx"></demo>
+<demo src="./__demos__/InternationalMap.en-US.tsx"></demo>

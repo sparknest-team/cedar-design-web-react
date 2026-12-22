@@ -3,6 +3,7 @@ import { createRef, useState } from "react";
 import { Form } from "../../form";
 import { Input } from "../../input";
 import { Loading } from "../../loading";
+import { Switch } from "../../switch";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, expect, it, vi } from "vitest";
@@ -451,10 +452,11 @@ it.each([Input, Textarea])("distinguishes external loading from a pending deferr
   const beforeCommit = () => new Promise<boolean>(resolve => { settle = resolve; });
   const props = { defaultValue: "Saved", ariaLabel: "Notes", editMode: "click" as const, beforeCommit };
   const view = render(<Field {...props} loading/>);
-  const trigger = screen.getByRole("button", {name: "Notes"}) as HTMLButtonElement;
+  const trigger = screen.getByRole("button", {name: "Notes"});
   const feedback = () => trigger.nextElementSibling?.classList.contains("c-pending-feedback");
   expect(feedback()).toBe(true);
-  expect(trigger.disabled).toBe(false);
+  expect(trigger.tagName).toBe("DIV");
+  expect(trigger.getAttribute("aria-disabled")).toBeNull();
   fireEvent.click(trigger);
   const field = screen.getByRole("textbox", {name: "Notes"}) as HTMLTextAreaElement | HTMLInputElement;
   expect(field.disabled).toBe(false);
@@ -463,12 +465,12 @@ it.each([Input, Textarea])("distinguishes external loading from a pending deferr
   fireEvent.change(field, {target: {value: "Edited"}});
   fireEvent.click(screen.getByRole("button", {name: "确定"}));
   expect(feedback()).toBe(true);
-  expect(trigger.disabled).toBe(true);
+  expect(trigger.getAttribute("aria-disabled")).toBe("true");
   expect(field.disabled).toBe(true);
   expect(field.getAttribute("aria-busy")).toBe("true");
   await act(async () => settle(false));
   expect(feedback()).toBe(false);
-  expect(trigger.disabled).toBe(false);
+  expect(trigger.getAttribute("aria-disabled")).toBeNull();
   expect(field.disabled).toBe(false);
   expect(field.value).toBe("Edited");
   expect(field.getAttribute("aria-busy")).not.toBe("true");
@@ -654,4 +656,51 @@ it("discards an active composition when the owner keeps the cancelled editor ope
   fireEvent.input(next, { target: { value: "new" } });
   fireEvent.click(screen.getByRole("button", { name: "确定" }));
   expect(changed).toHaveBeenCalledExactlyOnceWith("new");
+});
+
+it("preserves component BEM host roots on div references and respects click vs dblclick label activation", async () => {
+  const user = userEvent.setup();
+  const view = render(
+    <Form>
+      <Form.Item label="Click notes">
+        <Textarea editMode="click" defaultValue="Hello world" />
+      </Form.Item>
+      <Form.Item label="Double notes">
+        <Textarea editMode="dblclick" defaultValue="Double word" />
+      </Form.Item>
+      <Form.Item label="Enable alerts">
+        <Switch editMode="click" defaultChecked />
+      </Form.Item>
+    </Form>
+  );
+  const clickTrigger = screen.getByRole("button", { name: "Click notes" });
+  expect(clickTrigger.tagName).toBe("DIV");
+  expect(clickTrigger.closest(".c-textarea")?.className).toContain("c-textarea--click");
+  expect(clickTrigger.closest(".c-textarea")?.className).toContain("c-field-presentation-host");
+
+  const switchTrigger = screen.getByRole("button", { name: "Enable alerts" });
+  expect(switchTrigger.tagName).toBe("DIV");
+  expect(switchTrigger.closest(".c-switch")?.className).toContain("c-switch--click");
+  expect(switchTrigger.closest(".c-switch")?.className).toContain("c-field-presentation-host");
+
+  await user.click(view.getByText("Click notes"));
+  await waitFor(() => expect(screen.getByRole("dialog", { name: "Click notes" })).toBeTruthy());
+  fireEvent.keyDown(screen.getByRole("textbox", { name: "Click notes" }), { key: "Escape" });
+
+  const dblTrigger = screen.getByRole("button", { name: "Double notes" });
+  expect(dblTrigger.closest(".c-textarea")?.className).toContain("c-textarea--dblclick");
+  await user.click(view.getByText("Double notes"));
+  await waitFor(() => expect(document.activeElement).toBe(dblTrigger));
+  expect(screen.queryByRole("dialog", { name: "Double notes" })).toBeNull();
+
+  const selection = window.getSelection();
+  const range = document.createRange();
+  range.selectNodeContents(dblTrigger);
+  selection?.removeAllRanges();
+  selection?.addRange(range);
+  expect(selection?.isCollapsed).toBe(false);
+
+  fireEvent.dblClick(dblTrigger);
+  expect(screen.getByRole("dialog", { name: "Double notes" })).toBeTruthy();
+  expect(window.getSelection()?.isCollapsed).toBe(true);
 });

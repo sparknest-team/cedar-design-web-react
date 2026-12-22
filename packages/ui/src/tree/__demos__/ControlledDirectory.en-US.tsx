@@ -14,18 +14,18 @@ export default function ControlledDirectory() {
   const [expanded, setExpanded] = useState<TreeNodeValue[]>(["operations"]);
   const [details, setDetails] = useState("");
   return <section>
-    <button type="button" onClick={() => {
+    <CButton size="sm" onClick={() => {
       setExpanded(["operations"]);
       setSelected(["inventory"]);
-    }}>Open inventory</button>
+    }}>Open inventory</CButton>
     <CTree aria-label="Team directory" data={teams} multiple showLine
       selectedValues={selected} onSelect={setSelected}
       expandedValues={expanded} onExpand={setExpanded}
       renderIcon={({ isLeaf }) => <span aria-hidden="true">{isLeaf ? "•" : "▸"}</span>}
-      renderExtra={node => <button type="button" disabled={node.disabled}
+      renderExtra={node => <CButton size="xs" variant="text" disabled={node.disabled}
         aria-label={"Details for " + node.label} onClick={() => setDetails(String(node.label))}>
         Details
-      </button>} />
+      </CButton>} />
     <p>Selected <output>{selected.join(", ") || "None"}</output></p>
     <p>Details <output>{details || "None"}</output></p>
   </section>;

@@ -1,40 +1,64 @@
 import { useState } from "react";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
+import type { FormFieldEditMode } from "@cedar-design/ui-react/form";
 import type { SliderModelValue } from "@cedar-design/ui-react/slider";
 
-type EditMode = "direct" | "click" | "dblclick";
-const presentations = [
-  { value: "direct", label: "Direct editing" },
-  { value: "click", label: "Click to edit" },
-  { value: "dblclick", label: "Double-click to edit" },
-];
+const presentations = ["direct", "click", "dblclick"].map(value => ({ value, label: value }));
 
-type Model = { progress: SliderModelValue; score: number | null };
+const outputStyle = {
+  boxSizing: "border-box",
+  width: "100%",
+  minWidth: 0,
+  maxWidth: "100%",
+  maxHeight: 240,
+  margin: 0,
+  padding: 12,
+  overflow: "auto",
+  whiteSpace: "pre-wrap",
+  overflowWrap: "anywhere",
+  borderRadius: 6,
+  background: "var(--c-color-fill-1)",
+  color: "var(--c-color-text-2)",
+  fontSize: 12,
+  lineHeight: 1.6,
+} as const;
 
 export default function FormFieldRating() {
-  const [editMode, setEditMode] = useState<EditMode>("direct");
-  const [model, setModel] = useState<Model>({ progress: 40, score: 4 });
+  const [editMode, setEditMode] = useState<FormFieldEditMode>("direct");
+  const [model, setModel] = useState<{ progress: SliderModelValue; score: number | null }>({
+    progress: 40,
+    score: 4,
+  });
 
   return (
-    <CConfigProvider locale={cedarEnUS}>
-      <section aria-label="Progress and rating fields">
-        <CForm.Item layout="vertical" label="Field presentation">
-          <CRadioGroup aria-label="Field presentation" options={presentations}
-            variant="enclosed" size="sm" value={editMode} editMode="direct"
-            onValueChange={mode => {
-              if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
-            }}/>
-        </CForm.Item>
-        <CForm model={model} editMode={editMode}>
-          <CForm.Item field="progress" label="Progress">
-            <CSlider value={model.progress} onValueChange={progress => setModel(previous => ({ ...previous, progress }))}/>
-          </CForm.Item>
-          <CForm.Item field="score" label="Rating">
-            <CRate value={model.score} onValueChange={score => setModel(previous => ({ ...previous, score }))}/>
-          </CForm.Item>
-        </CForm>
-        <pre aria-label="Current model">{JSON.stringify(model, null, 2)}</pre>
-      </section>
-    </CConfigProvider>
+    <CSpace direction="column" align="stretch" size={16}>
+      <CFormItem layout="vertical" size="sm" label="Field presentation">
+        <CRadioGroup
+          aria-label="Field presentation"
+          options={presentations}
+          variant="enclosed"
+          size="sm"
+          value={editMode}
+          editMode="direct"
+          onValueChange={mode => {
+            if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
+          }}
+        />
+      </CFormItem>
+      <CForm model={model} editMode={editMode}>
+        <CFormItem field="progress" label="Progress">
+          <CSlider
+            value={model.progress}
+            onValueChange={progress => setModel(previous => ({ ...previous, progress }))}
+          />
+        </CFormItem>
+        <CFormItem field="score" label="Rating">
+          <CRate
+            value={model.score}
+            onValueChange={score => setModel(previous => ({ ...previous, score }))}
+          />
+        </CFormItem>
+      </CForm>
+      <pre aria-label="Current model" style={outputStyle}>{JSON.stringify(model, null, 2)}</pre>
+    </CSpace>
   );
 }

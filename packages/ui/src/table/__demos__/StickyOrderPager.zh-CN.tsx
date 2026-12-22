@@ -34,12 +34,12 @@ export default function StickyOrderPager() {
       <p
         style={{
           marginBottom: "8px",
-          color: "var(--color-text-3)",
+          color: "var(--c-color-text-3)",
           fontSize: "13px",
         }}
       >
-        <code>sticky-pagination</code> 相对<strong>页面/外层滚动容器</strong>
-        吸底。适合长列表翻页时分页条常驻视口底部；数字为距底部偏移（px）。{" "}
+        <code>stickyPagination</code> 相对<strong>页面/外层滚动容器</strong>
+        吸底。适合长列表翻页时分页条常驻视口底部；数字为距底部偏移（px）。
       </p>
       <CTable
         columns={columns}

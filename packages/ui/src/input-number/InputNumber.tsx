@@ -1,6 +1,6 @@
 "use client";
-import { createNamespace } from "../_utils/constant";
 import { useConfig } from "../config-provider/context";
+import { fieldReadClass } from "../_components/field-edit-mode";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { inputNumberProps } from "./props";
@@ -27,7 +27,7 @@ export interface InputNumberProps extends Omit<NumberFieldProps, "draftRef" | "s
 const InputNumberComponent = forwardRef<HTMLInputElement, InputNumberProps>(function InputNumber(options, ref: Ref<HTMLInputElement>) {
   const { instanceRef, inputAttrs: _removedInputAttrs, editMode, readPretty, emptyText, renderRead, open, defaultOpen, onOpenChange,
   popupContainer, defaultValue, onValueChange, onChange, value, ...props } = options as InputNumberProps & { inputAttrs?: unknown };
-  const { n } = createNamespace("field-presentation", useConfig().prefixCls);
+  const config = useConfig();
   const { settings, controlId } = useFormField(props.id);
   useFieldEmptyValues(settings, props.emptyValues);
   const [local,setLocal] = useState<NumberModel>(defaultValue);
@@ -62,7 +62,7 @@ const InputNumberComponent = forwardRef<HTMLInputElement, InputNumberProps>(func
     onChange?.(next,event);
   }
   if (pretty) return <div id={controlId}
-    className={[n("read"),props.className].filter(Boolean).join(" ")} style={props.style}
+    className={fieldReadClass(size, settings.size, config, props.className)} style={props.style}
     aria-label={label} aria-labelledby={labelledBy} aria-describedby={describedBy} aria-busy={props.loading || undefined}>
     {renderRead ? renderRead(current,text) : empty ? emptyText ?? settings.emptyText ?? "-" : text}
     {props.loading && <Loading size="sm" className="c-pending-feedback" aria-hidden="true"/>}
@@ -79,7 +79,7 @@ const InputNumberComponent = forwardRef<HTMLInputElement, InputNumberProps>(func
     props.onCommit?.(next,event);
     settings.notify?.("change");
   }
-  return <div ref={setOrigin} className={props.className} style={props.style}>
+  return <div ref={setOrigin} className={["c-input-number", `c-input-number--${mode}`, "c-field-presentation-host", props.className].filter(Boolean).join(" ")} style={props.style}>
     <FieldEditor<NumberModel> editorRef={editor} id={controlId} options={{editMode:mode, size, open, defaultOpen, onOpenChange, popupContainer,
       placeholder:props.placeholder, beforeCommit:props.beforeCommit, "aria-label":label,
       "aria-labelledby":labelledBy, "aria-describedby":describedBy}}

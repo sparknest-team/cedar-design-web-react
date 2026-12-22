@@ -88,7 +88,7 @@ export default function Appearance() {
                 {`${axis}=${sample.label}`}
               </code>
             </p>
-            <CSelect style={{ contain: "inline-size", containIntrinsicInlineSize: "72px" }} aria-label={axis + "=" + sample.label} variant={sample.variant} size={sample.size} status={sample.status} options={departments} value={value} onValueChange={(next) => setValue(typeof next === "string" ? next : "")} clearable />
+            <CSelect aria-label={axis + "=" + sample.label} variant={sample.variant} size={sample.size} status={sample.status} options={departments} value={value} onValueChange={(next) => setValue(typeof next === "string" ? next : "")} clearable />
           </section>
         ))}
       </div>

@@ -9,12 +9,11 @@ export default function TimeRangeSteps() {
 
   return (
     <CSpace direction="column" size={12} style={{ width: "100%" }}>
-      <p>Hour step 1, minute step 15, second step 10.</p>
+      <p>Hour step 1, Minute step 15, Second step 10.</p>
       <CCheckbox checked={use12Hours} onValueChange={(next) => setUse12Hours(next === true)}>
-        12-hour panel while preserving HH:mm:ss model
+        12 hour panel. The model remains HH:mm:ss
       </CCheckbox>
       <CTimeRange
-        aria-label="Delivery window"
         value={value}
         onValueChange={setValue}
         format="HH:mm:ss"
@@ -22,7 +21,7 @@ export default function TimeRangeSteps() {
         step={step}
         style={{ width: "100%", maxWidth: 360 }}
       />
-      <span><output aria-label="Saved range">{value?.join(" / ")}</output></span>
+      <span>{value === undefined ? "undefined" : JSON.stringify(value)}</span>
     </CSpace>
   );
 }

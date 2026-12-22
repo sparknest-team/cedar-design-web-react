@@ -9,24 +9,17 @@ export default function DateRangePickerQuarter() {
 
   return (
     <div style={{ display: "grid", justifyItems: "start", gap: 12, maxWidth: "100%" }}>
-      <div>
-        <CButton
-          size="sm"
-          variant={grouping === "endpoint" ? "tonal" : "text"}
-          aria-pressed={grouping === "endpoint"}
-          onClick={() => setGrouping("endpoint")}
-        >
-          按起止
-        </CButton>
-        <CButton
-          size="sm"
-          variant={grouping === "part" ? "tonal" : "text"}
-          aria-pressed={grouping === "part"}
-          onClick={() => setGrouping("part")}
-        >
-          依次选起止
-        </CButton>
-      </div>
+      <CRadioGroup
+        variant="enclosed"
+        size="sm"
+        aria-label="范围分组"
+        value={grouping}
+        options={[
+          { label: "按起止", value: "endpoint" },
+          { label: "依次选起止", value: "part" },
+        ]}
+        onValueChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
+      />
       <CDateRangePicker
         disableConfirm={false}
         value={quarters}

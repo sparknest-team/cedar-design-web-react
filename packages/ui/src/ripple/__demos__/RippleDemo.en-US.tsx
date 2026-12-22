@@ -32,7 +32,7 @@ export default function RippleCounter() {
       </CCheckbox>
       <CRipple color="#4278cc" disabled={disabled}>
         {(ref) => (
-          <button
+          <button data-native-demo
             type="button"
             ref={ref}
             style={surfaceStyle}
@@ -42,7 +42,7 @@ export default function RippleCounter() {
           </button>
         )}
       </CRipple>
-      <button
+      <button data-native-demo
         ref={slowRef}
         type="button"
         style={slowMotion}

@@ -497,3 +497,11 @@ it("retires the current drag when the dialog moves to another document", async (
     frame.remove();
   }
 });
+
+it("toggles c-dialog--flush modifier when flush is enabled", () => {
+  const view = render(<Dialog open popupContainer={false} title="Settings">Rows</Dialog>);
+  const panel = screen.getByRole("dialog");
+  expect(panel.classList.contains("c-dialog--flush")).toBe(false);
+  view.rerender(<Dialog open popupContainer={false} title="Settings" flush>Rows</Dialog>);
+  expect(panel.classList.contains("c-dialog--flush")).toBe(true);
+});

@@ -1,16 +1,38 @@
 import { useState } from "react";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
-import type { CascaderOption, CascaderModel } from "@cedar-design/ui-react/cascader";
+import type { CascaderModel, CascaderOption } from "@cedar-design/ui-react/cascader";
+import type { FormFieldEditMode } from "@cedar-design/ui-react/form";
 import type { TreeSelectValue } from "@cedar-design/ui-react/tree-select";
 
-type EditMode = "direct" | "click" | "dblclick";
-const presentations = [
-  { value: "direct", label: "Direct editing" },
-  { value: "click", label: "Click to edit" },
-  { value: "dblclick", label: "Double-click to edit" },
-];
+const presentations = ["direct", "click", "dblclick"].map(value => ({ value, label: value }));
 
 const regions = [
+  {
+    label: "East China",
+    value: "east",
+    children: [
+      { label: "Shanghai", value: "shanghai" },
+      {
+        label: "Zhejiang",
+        value: "zhejiang",
+        children: [
+          { label: "Hangzhou", value: "hangzhou" },
+          { label: "Ningbo", value: "ningbo" },
+        ],
+      },
+    ],
+  },
+  {
+    label: "North China",
+    value: "north",
+    children: [
+      { label: "Beijing", value: "beijing" },
+      { label: "Tianjin", value: "tianjin" },
+    ],
+  },
+  { label: "South China (unavailable)", value: "south", disabled: true },
+] satisfies CascaderOption[];
+
+const treeOptions = [
   {
     value: "east",
     label: "East China",
@@ -31,56 +53,99 @@ const regions = [
     label: "North China",
     children: [
       { value: "beijing", label: "Beijing" },
-      { value: "tianjin", label: "Tianjin (unavailable)", disabled: true },
+      { value: "tianjin", label: "Tianjin", disabled: true },
     ],
   },
-  { value: "south", label: "South China (unavailable)", disabled: true },
-] satisfies CascaderOption[];
+];
 
-type Model = {
-  region: CascaderModel | null | undefined;
-  regions: CascaderModel | null | undefined;
-  tree: TreeSelectValue;
-  trees: TreeSelectValue;
-};
+const outputStyle = {
+  boxSizing: "border-box",
+  width: "100%",
+  minWidth: 0,
+  maxWidth: "100%",
+  maxHeight: 240,
+  margin: 0,
+  padding: 12,
+  overflow: "auto",
+  whiteSpace: "pre-wrap",
+  overflowWrap: "anywhere",
+  borderRadius: 6,
+  background: "var(--c-color-fill-1)",
+  color: "var(--c-color-text-2)",
+  fontSize: 12,
+  lineHeight: 1.6,
+} as const;
 
 export default function FormFieldTree() {
-  const [editMode, setEditMode] = useState<EditMode>("direct");
-  const [model, setModel] = useState<Model>({ region: "shanghai", regions: ["shanghai", "hangzhou"],
-    tree: "shanghai", trees: ["shanghai", "hangzhou"] });
+  const [editMode, setEditMode] = useState<FormFieldEditMode>("direct");
+  const [model, setModel] = useState<{
+    regions: CascaderModel | null | undefined;
+    region: CascaderModel | null | undefined;
+    tree: TreeSelectValue;
+    trees: TreeSelectValue;
+  }>({
+    regions: ["shanghai", "hangzhou"],
+    region: "shanghai",
+    tree: "shanghai",
+    trees: ["shanghai", "hangzhou"],
+  });
 
   return (
-    <CConfigProvider locale={cedarEnUS}>
-      <section aria-label="Hierarchical fields">
-        <CForm.Item layout="vertical" label="Field presentation">
-          <CRadioGroup aria-label="Field presentation" options={presentations}
-            variant="enclosed" size="sm" value={editMode} editMode="direct"
-            onValueChange={mode => {
-              if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
-            }}/>
-        </CForm.Item>
-        <CForm model={model} editMode={editMode}>
-          <CForm.Item field="region" label="Select one region">
-            <CCascader options={regions} filterable value={model.region}
-              onValueChange={region => setModel(previous => ({ ...previous, region }))}/>
-          </CForm.Item>
-          <CForm.Item field="regions" label="Select multiple regions">
-            <CCascader options={regions} multiple filterable value={model.regions}
-              onValueChange={regions => setModel(previous => ({ ...previous, regions }))}/>
-          </CForm.Item>
-          <CForm.Item field="tree" label="Select one tree node">
-            <CTreeSelect data={regions} filterable value={model.tree}
-              filterTreeNode={(query, node) => String(node.label).toLowerCase().includes(query.toLowerCase())}
-              onValueChange={tree => setModel(previous => ({ ...previous, tree: tree ?? null }))}/>
-          </CForm.Item>
-          <CForm.Item field="trees" label="Select multiple tree nodes">
-            <CTreeSelect data={regions} multiple treeCheckable filterable value={model.trees}
-              filterTreeNode={(query, node) => String(node.label).toLowerCase().includes(query.toLowerCase())}
-              onValueChange={trees => setModel(previous => ({ ...previous, trees: trees ?? [] }))}/>
-          </CForm.Item>
-        </CForm>
-        <pre aria-label="Current model">{JSON.stringify(model, null, 2)}</pre>
-      </section>
-    </CConfigProvider>
+    <CSpace direction="column" align="stretch" size={16}>
+      <CFormItem layout="vertical" size="sm" label="Field presentation">
+        <CRadioGroup
+          aria-label="Field presentation"
+          options={presentations}
+          variant="enclosed"
+          size="sm"
+          value={editMode}
+          editMode="direct"
+          onValueChange={mode => {
+            if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
+          }}
+        />
+      </CFormItem>
+      <CForm model={model} editMode={editMode}>
+        <CFormItem field="region" label="Region">
+          <CCascader
+            options={regions}
+            filterable
+            value={model.region}
+            onValueChange={region => setModel(previous => ({ ...previous, region }))}
+          />
+        </CFormItem>
+        <CFormItem field="regions" label="Select multiple regions">
+          <CCascader
+            options={regions}
+            multiple
+            filterable
+            formatLabel={path => path.map(item => String(item.label ?? "")).join(" / ")}
+            value={model.regions}
+            onValueChange={nextRegions => setModel(previous => ({ ...previous, regions: nextRegions }))}
+          />
+        </CFormItem>
+        <CFormItem field="tree" label="Tree select">
+          <CTreeSelect
+            data={treeOptions}
+            filterable
+            filterTreeNode={(query, node) => String(node.label).toLowerCase().includes(query.toLowerCase())}
+            value={model.tree}
+            onValueChange={tree => setModel(previous => ({ ...previous, tree: tree ?? null }))}
+          />
+        </CFormItem>
+        <CFormItem field="trees" label="Select multiple tree nodes">
+          <CTreeSelect
+            data={treeOptions}
+            multiple
+            treeCheckable
+            filterable
+            filterTreeNode={(query, node) => String(node.label).toLowerCase().includes(query.toLowerCase())}
+            value={model.trees}
+            onValueChange={trees => setModel(previous => ({ ...previous, trees: trees ?? [] }))}
+          />
+        </CFormItem>
+      </CForm>
+      <pre aria-label="Current model" style={outputStyle}>{JSON.stringify(model, null, 2)}</pre>
+    </CSpace>
   );
 }

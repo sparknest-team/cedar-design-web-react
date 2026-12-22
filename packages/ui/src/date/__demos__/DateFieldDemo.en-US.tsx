@@ -47,7 +47,7 @@ export default function DeliveryFields() {
           aria-label="Edit delivery window"
           editMode="click"
           renderExtra={() => <p>Use the confirmation button to save your changes.</p>}
-          actions={({selectNow, nowDisabled}) => <button type="button" disabled={nowDisabled} onClick={selectNow}>Use today for this endpoint</button>}
+          actions={({selectNow, nowDisabled}) => <CButton disabled={nowDisabled} onClick={selectNow}>Use today for this endpoint</CButton>}
           value={editingWindow}
           onChange={(next) => {
             if (

@@ -11,22 +11,20 @@ export default function ShipmentManifest() {
   const [rotated, setRotated] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={repeat} onChange={event => setRepeat(event.target.checked)} />
-        重复水印
-      </label>
-      <label>
-        <input type="checkbox" checked={image} onChange={event => setImage(event.target.checked)} />
-        使用验货章
-      </label>
-      <label>
-        <input type="checkbox" checked={grayscale} onChange={event => setGrayscale(event.target.checked)} />
-        灰度
-      </label>
-      <label>
-        <input type="checkbox" checked={rotated} onChange={event => setRotated(event.target.checked)} />
-        旋转水印
-      </label>
+      <CSpace wrap size={12}>
+        <CCheckbox checked={repeat} onValueChange={checked => setRepeat(checked === true)}>
+          重复水印
+        </CCheckbox>
+        <CCheckbox checked={image} onValueChange={checked => setImage(checked === true)}>
+          使用验货章
+        </CCheckbox>
+        <CCheckbox checked={grayscale} onValueChange={checked => setGrayscale(checked === true)}>
+          灰度
+        </CCheckbox>
+        <CCheckbox checked={rotated} onValueChange={checked => setRotated(checked === true)}>
+          旋转水印
+        </CCheckbox>
+      </CSpace>
       <CWatermark image={image ? seal : undefined} grayscale={grayscale} rotate={rotated ? -22 : 0} content="内部预览" repeat={repeat} style={{minHeight: 180}}>
         <h3>发货清单</h3>
       </CWatermark>

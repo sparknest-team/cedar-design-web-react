@@ -1,5 +1,6 @@
 import { useState } from "react";
-import type { SelectProps } from "@cedar-design/ui-react/select";
+
+type DemoSelectValue = string | number | boolean | Record<string, unknown> | (string | number | boolean | Record<string, unknown>)[] | null | undefined;
 const options = Array.from(
   { length: 200 },
   (_, index) => "Item " + (index + 1),
@@ -7,7 +8,7 @@ const options = Array.from(
 export default function SelectMenuLifecycle() {
   const [active, setActive] = useState(true);
   const [open, setOpen] = useState(false);
-  const [value, setValue] = useState<SelectProps["value"]>("Item 101");
+  const [value, setValue] = useState<DemoSelectValue>("Item 101");
   return (
     <div>
       <CButton onClick={() => setOpen((previous) => !previous)}>

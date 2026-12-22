@@ -19,20 +19,16 @@ export default function DemoPrefixSuffix() {
         style={{ width: "320px" }}
         clearable
         placeholder="自定义清除图标"
-        renderClearIcon={({ buttonProps }) => (
-          <button
-            {...buttonProps}
+        renderClearIcon={({ buttonProps: { type, ...clearProps } }) => (
+          <CButton
+            {...clearProps}
+            htmlType={type}
+            size="xs"
+            variant="text"
             aria-label="清空"
-            style={{
-              border: 0,
-              background: "transparent",
-              color: "var(--color-text-2)",
-              cursor: "pointer",
-              fontSize: 12,
-            }}
           >
             清空
-          </button>
+          </CButton>
         )}
       />
     </CSpace>

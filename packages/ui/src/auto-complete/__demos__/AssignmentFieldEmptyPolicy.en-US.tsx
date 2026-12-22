@@ -26,7 +26,7 @@ export default function AssignmentFieldEmptyPolicy() {
           <CVerificationCode aria-label="Pickup code" value={code} onValueChange={setCode}
             editMode="direct" emptyValues={emptyCodes} />
         </CForm.Item>
-        <button type="submit">Save delivery details</button>
+        <CButton size="sm" htmlType="submit">Save delivery details</CButton>
       </CForm>
       <p>Save status <output>{saved ? "Saved" : "Pending"}</output></p>
     </section>

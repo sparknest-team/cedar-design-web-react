@@ -5,7 +5,7 @@ export default function DeliveryStop() {
   const [alternates,setAlternates] = useState<string[]>(["Harbor"]);
   return <section>
     <CSelect filterable
-      renderClearIcon={({ buttonProps }) => <button {...buttonProps} aria-label="Clear delivery stop">×</button>} openTriggerTarget="icon" placeholder="Choose a delivery stop" scrollbar={{type:"track",disableHorizontal:true}} aria-label="Delivery stop" value={stop} onValueChange={value => {
+      renderClearIcon={({ buttonProps }) => <CButton {...buttonProps} size="xs" variant="text" aria-label="Clear delivery stop">×</CButton>} openTriggerTarget="icon" placeholder="Choose a delivery stop" scrollbar={{type:"track",disableHorizontal:true}} aria-label="Delivery stop" value={stop} onValueChange={value => {
       if (typeof value === "string") setStop(value);
     }}>
       <CSelect.OptGroup label="Coastal route" renderLabel={() => <strong>Coastal route · 2 stops</strong>}>

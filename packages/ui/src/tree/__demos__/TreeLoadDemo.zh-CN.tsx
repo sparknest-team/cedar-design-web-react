@@ -25,7 +25,7 @@ export default function DepartmentTeams() {
   }
 
   return <section>
-    <button type="button" onClick={expandLoaded}>展开已加载分支</button>
+    <CButton size="sm" onClick={expandLoaded}>展开已加载分支</CButton>
     <output aria-live="polite">{expanded || "暂无展开分支"}</output>
     <CTree ref={tree} aria-label="按需加载的部门" data={departments} loadMore={loadTeams} />
   </section>;

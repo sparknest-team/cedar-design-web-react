@@ -9,30 +9,29 @@ export default function OpenTriggerTarget() {
   const [value, setValue] = useState<CalendarSelection>("2026-10-27");
 
   return (
-    <CSpace direction="column" size={12}>
+    <CSpace direction="column">
       <CRadioGroup
         aria-label="Panel trigger"
         value={target}
         onValueChange={(next) => setTarget(next === "field" ? "field" : "icon")}
         options={[
           { label: "Whole field", value: "field" },
-          { label: "Icon only", value: "icon" },
+          { label: "Suffix icon only", value: "icon" },
         ]}
       />
-      <CSpace align="center">
-        <CSwitch aria-label="Allow editing" value={editable} onValueChange={(next) => setEditable(next === true)} />
-        <span>Allow editing</span>
-      </CSpace>
+      <label style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+        <CSwitch aria-label="Allow editing / search" value={editable} onValueChange={(next) => setEditable(next === true)} />
+        <span>Allow editing / search</span>
+      </label>
       <CDate
-        aria-label="Delivery date"
-        placeholder="Delivery date"
+        aria-label="Select date"
+        value={value}
+        onValueChange={setValue}
         editMode="direct"
         openTriggerTarget={target}
         inputEditable={editable}
-        value={value}
-        onValueChange={setValue}
       />
-      <p>Turn editing off to select and copy the current text. In icon-only mode, click the icon or press Arrow Down in the input to open the panel.</p>
+      <p>Disable editing to copy existing text. In icon mode, editing does not open the panel.</p>
     </CSpace>
   );
 }

@@ -7,10 +7,9 @@ export default function SearchLoadingFeedback() {
   return (
     <CConfigProvider locale={cedarEnUS}>
       <div>
-        <label>
-          <input type="checkbox" checked={loading} onChange={event => setLoading(event.target.checked)} />
+        <CCheckbox checked={loading} onValueChange={checked => setLoading(checked === true)}>
           Show loading state
-        </label>
+        </CCheckbox>
         <CSearch label="Ticket keyword" searchButton buttonText="Find" loading={loading}
           onSearch={result => setSubmitted(result.modelValue ?? "")} />
         <output aria-live="polite">{submitted || "—"}</output>

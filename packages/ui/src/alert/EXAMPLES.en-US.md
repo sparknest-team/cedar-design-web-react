@@ -1,3 +1,7 @@
+The five variants are `default` (filled), `standard` (tinted with a subtle border), `text`, `outline`, and `tonal` (tinted without a border).
+
+Use alerts to present status messages and important information that require user attention.
+
 ## Basic examples
 
 ### Basic usage

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import type { FormFieldEditMode } from "@cedar-design/ui-react/form";
-import type { SelectProps } from "@cedar-design/ui-react/select";
 
 const modeOptions = [
   { label: "direct", value: "direct" },
@@ -101,7 +100,7 @@ export default function FormFieldPresentation() {
         </CFormItem>
         <CFormItem field="deviceIds" label="设备" rules={[{ type: "array", required: true, message: "请选择设备" }]}>
           <CSelect
-            value={form.deviceIds as SelectProps["value"]}
+            value={form.deviceIds}
             options={deviceOptions}
             multiple
             filterable

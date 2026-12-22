@@ -34,10 +34,10 @@ export default function OrderFiltersInCard() {
   return <section>
     <CCard variant="outline" title="筛选订单">
       <CFilterForm fields={fields} value={draft} onValueChange={setDraft} cols={2} collapsible={false}
-        actions={<>
-          <button type="button" onClick={reset}>重置</button>
-          <button type="button" onClick={() => setStatus(draft.status)}>查询</button>
-        </>} />
+        actions={<CSpace size={8}>
+          <CButton size="sm" variant="outline" onClick={reset}>重置</CButton>
+          <CButton size="sm" status="primary" onClick={() => setStatus(draft.status)}>查询</CButton>
+        </CSpace>} />
     </CCard>
     <CTable aria-label="匹配订单" columns={columns} data={matches} pagination={false} />
   </section>;

@@ -16,14 +16,9 @@ export default function RipplePreference() {
   }
   return (
     <div>
-      <label>
-        <input
-          type="checkbox"
-          checked={enabled}
-          onChange={(event) => change(event.target.checked)}
-        />
+      <CCheckbox checked={enabled} onValueChange={(next) => change(next === true)}>
         启用涟漪效果
-      </label>
+      </CCheckbox>
       <CButton>预览涟漪</CButton>
     </div>
   );

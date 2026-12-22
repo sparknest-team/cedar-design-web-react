@@ -1,11 +1,12 @@
 import { useState } from "react";
-import type { SelectProps } from "@cedar-design/ui-react/select";
+
+type DemoSelectValue = string | number | boolean | Record<string, unknown> | (string | number | boolean | Record<string, unknown>)[] | null | undefined;
 const options = [
   { value: "hangzhou", label: "杭州" },
   { value: "shanghai", label: "上海" },
   { value: "beijing", label: "北京（禁用）", disabled: true },
 ];
-type Field = { value: SelectProps["value"]; count: number; log: string[] };
+type Field = { value: DemoSelectValue; count: number; log: string[] };
 function emptyField(): Field {
   return { value: undefined, count: 0, log: [] };
 }
@@ -25,7 +26,7 @@ export default function SelectSelectionDataFlow() {
   function record(
     kind: "inline" | "panel",
     event: "open-change" | "change" | "update:modelValue",
-    next: SelectProps["value"] | boolean,
+    next: DemoSelectValue | boolean,
   ) {
     const update = kind === "inline" ? setInline : setPanel;
     update((field) => {

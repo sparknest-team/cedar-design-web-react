@@ -11,7 +11,7 @@ export default function DateTypes() {
   const [quarter, setQuarter] = useState<CalendarSelection>();
 
   return (
-    <CSpace direction="column">
+    <CSpace direction="column" style={{ width: "100%" }}>
       <CDate aria-label="Select date" value={date} onValueChange={setDate} style={{ width: 200 }} clearable />
       <CDate aria-label="Select week" type="week" value={week} onValueChange={setWeek} style={{ width: 200 }} clearable />
       <CDate aria-label="Select month" type="month" value={month} onValueChange={setMonth} style={{ width: 200 }} clearable />

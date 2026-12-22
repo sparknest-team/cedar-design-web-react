@@ -1,3 +1,5 @@
+Communicate an empty view with placeholder artwork, descriptive copy, and follow-up actions when no content is available.
+
 ## Basic examples
 
 ### Basic usage

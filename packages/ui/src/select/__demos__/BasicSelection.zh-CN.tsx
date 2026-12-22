@@ -1,14 +1,22 @@
+import { useState } from "react";
+
 export default function BasicSelection() {
+  const [value, setValue] = useState("Shanghai");
   return (
     <CSpace direction="column">
       <CSelect
-        aria-label="基础单选示例"
+        value={value}
+        onValueChange={(next) => setValue(typeof next === "string" ? next : "")}
         style={{ width: 240 }}
         placeholder="Please select ..."
-        defaultValue="Shanghai"
+        aria-label="基础单选示例"
         clearable
-        options={["Beijing", "Shanghai", "Guangzhou", { value: "Disabled", label: "Disabled", disabled: true }]}
-      />
+      >
+        <COption>Beijing</COption>
+        <COption>Shanghai</COption>
+        <COption>Guangzhou</COption>
+        <COption disabled>Disabled</COption>
+      </CSelect>
     </CSpace>
   );
 }

@@ -1,4 +1,4 @@
-## DateRange API
+## API
 
 Import `DateRange`, `DateRangePicker`, and their prop and instance types from `@cedar-design/ui-react/date-range`. Import `@cedar-design/ui-react/date-range/style` for component styles.
 
@@ -8,57 +8,57 @@ On the field, supplying the `value` prop opts into controlled mode even when its
 
 ### DateRange Props
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `value` | `DateSelection` | - | Controlled date-range value (supplying `value` enables controlled mode even when `undefined`). |
-| `defaultValue` | `DateSelection` | - | Initial uncontrolled date-range value. |
-| `type` | `'date' \| 'year' \| 'quarter' \| 'month' \| 'week'` | `'date'` | Calendar selection granularity. |
-| `showTime` | `boolean` | `false` | Enables selecting times of day for the range endpoints. |
-| `rangeGrouping` | `'part' \| 'endpoint'` | `'part'` | Arranges range editing by logical date/time part (`'part'`) or by start/end endpoint (`'endpoint'`). |
-| `exchangeTime` | `boolean` | - | Controls whether endpoint clock times swap along with dates when reversed endpoints are normalized. |
-| `format` | `string \| ((date: Date) => string)` | - | Display and typed-input parsing format. |
-| `valueFormat` | `string` | - | Serialization format for string models. |
-| `timeZone` | `string` | - | IANA time zone identifier. Editing one endpoint preserves the other unchanged `Date` or timestamp, including its milliseconds and its occurrence in a repeated hour. |
-| `min` | `DateValue` | - | Minimum selectable date or instant. |
-| `max` | `DateValue` | - | Maximum selectable date or instant. |
-| `disabledDate` | `(date: Date, side: DateSide) => boolean` | - | Disables specific dates, receiving the candidate date and current endpoint (`'start'` or `'end'`). |
-| `disabledTime` | `(date: Date, side: DateSide) => DateDisabledTime` | - | Disables specific time units, receiving the candidate date and current endpoint. |
-| `timePickerProps` | `DateTimePickerOptions` | `{}` | Time picker options (`format`, `defaultValue`, `step`, `use12Hours`, `hideDisabledOptions`). |
-| `editMode` | `'direct' \| 'click' \| 'dblclick'` | `'direct'` | Editing presentation mode: direct anchored popup or click/double-click deferred editor. |
-| `open` | `boolean` | - | Controlled open state of the popup or deferred editor. |
-| `defaultOpen` | `boolean` | `false` | Initial uncontrolled open state. |
-| `openTriggerTarget` | `'field' \| 'icon'` | `'field'` | Chooses whether clicking the field or only the trailing icon opens the editor. |
-| `inputEditable` | `boolean` | `true` | Controls whether direct endpoint inputs accept manual typing. |
-| `popupContainer` | `PopupContainer` | - | Mount container set on the field; top-level setting takes precedence, including `false` for inline mounting. |
-| `popupProps` | `DateRangePopupOptions` | `{}` | Direct-mode popup appearance and positioning options (set open state and callbacks on the field). In a short viewport, the direct editor scrolls the panel body and keeps actions visible. |
-| `dateRangePickerProps` | `DateRangePickerOptions` | `{}` | Presentation options forwarded to the hosted range panel; set model, rules, events, `rangeGrouping`, and `showNowButton` directly on `DateRange`. |
-| `disabled` | `boolean \| readonly boolean[]` | - | Disables editing globally or per `[start, end]` endpoint. In direct mode, a disabled native `fieldset` closes the calendar and discards calendar and text drafts; controls in the first `legend` follow the native exception. |
-| `readOnly` | `boolean` | - | Allows reading while preventing edits. |
-| `readPretty` | `boolean` | - | Switches to formatted read-only text presentation. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | - | Size applied to both the direct field and the delayed editor trigger. |
-| `variant` | `'filled' \| 'outline' \| 'standard'` | - | Direct field visual variant. |
-| `hint` | `boolean` | - | Enables floating hint presentation on the direct field. |
-| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
-| `loading` | `boolean` | `false` | Displays loading feedback while keeping the editor trigger available. |
-| `loadingMode` | `'default' \| 'line'` | `'default'` | Loading indicator style. |
-| `placeholder` | `string \| readonly string[]` | - | Shared placeholder string or `[startPlaceholder, endPlaceholder]` tuple. |
-| `separator` | `string` | `' ~ '` | Plain-text separator between start and end inputs. |
-| `clearable` | `boolean` | `true` | Enables the clear control. |
-| `emptyValue` | `DateSelection \| (() => DateSelection)` | - | Value written when clearing. A direct clear is cancelled if the `emptyValue` factory synchronously replaces the controlled value, locks an endpoint, or unmounts the field. |
-| `emptyValues` | `readonly unknown[]` | - | Incoming values treated as empty. |
-| `emptyText` | `string` | `'-'` | Fallback text displayed for empty values in `readPretty` mode. |
-| `beforeCommit` | `CommitGuard<DateSelection>` | - | Guards an explicit editor save, receiving `{ value, previousValue }`, a `done` callback, and a context with an `AbortSignal`. |
-| `disableConfirm` | `boolean` | `false` | Commits a valid range immediately without requiring explicit confirmation when `true`. |
-| `pickerValue` | `DateSelection` | - | Controlled visible calendar viewport value. |
-| `defaultPickerValue` | `DateSelection` | - | Initial uncontrolled visible calendar viewport value. |
-| `shortcuts` | `readonly DateShortcut[]` | `[]` | Preset range shortcuts shown in the panel. |
-| `shortcutsPosition` | `'left' \| 'bottom' \| 'right'` | `'bottom'` | Placement of the shortcuts bar. |
-| `previewShortcut` | `boolean` | `true` | Previews shortcut ranges on hover or focus. |
-| `dayStartOfWeek` | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | `0` | First weekday (`0` for Sunday). |
-| `showCurrent` | `boolean` | `true` | Marks today's date in the grid. |
-| `abbreviation` | `boolean` | `true` | Uses abbreviated weekday labels. |
+| `value` | Controlled date-range value (supplying `value` enables controlled mode even when `undefined`). | `DateSelection` | - |
+| `defaultValue` | Initial uncontrolled date-range value. | `DateSelection` | - |
+| `type` | Calendar selection granularity. | `'date' \| 'year' \| 'quarter' \| 'month' \| 'week'` | `'date'` |
+| `showTime` | Enables selecting times of day for the range endpoints. | `boolean` | `false` |
+| `rangeGrouping` | Arranges range editing by logical date/time part (`'part'`) or by start/end endpoint (`'endpoint'`). | `'part' \| 'endpoint'` | `'part'` |
+| `exchangeTime` | Controls whether endpoint clock times swap along with dates when reversed endpoints are normalized. | `boolean` | - |
+| `format` | Display and typed-input parsing format. | `string \| ((date: Date) => string)` | - |
+| `valueFormat` | Serialization format for string models. | `string` | - |
+| `timeZone` | IANA time zone identifier. Editing one endpoint preserves the other unchanged `Date` or timestamp, including its milliseconds and its occurrence in a repeated hour. | `string` | - |
+| `min` | Minimum selectable date or instant. | `DateValue` | - |
+| `max` | Maximum selectable date or instant. | `DateValue` | - |
+| `disabledDate` | Disables specific dates, receiving the candidate date and current endpoint (`'start'` or `'end'`). | `(date: Date, side: DateSide) => boolean` | - |
+| `disabledTime` | Disables specific time units, receiving the candidate date and current endpoint. | `(date: Date, side: DateSide) => DateDisabledTime` | - |
+| `timePickerProps` | Time picker options (`format`, `defaultValue`, `step`, `use12Hours`, `hideDisabledOptions`). | `DateTimePickerOptions` | `{}` |
+| `editMode` | Editing presentation mode: direct anchored popup or click/double-click deferred editor. | `'direct' \| 'click' \| 'dblclick'` | `'direct'` |
+| `open` | Controlled open state of the popup or deferred editor. | `boolean` | - |
+| `defaultOpen` | Initial uncontrolled open state. | `boolean` | `false` |
+| `openTriggerTarget` | Chooses whether clicking the field or only the trailing icon opens the editor. | `'field' \| 'icon'` | `'field'` |
+| `inputEditable` | Controls whether direct endpoint inputs accept manual typing. | `boolean` | `true` |
+| `popupContainer` | Mount container set on the field; top-level setting takes precedence, including `false` for inline mounting. | `PopupContainer` | - |
+| `popupProps` | Direct-mode popup appearance and positioning options (set open state and callbacks on the field). In a short viewport, the direct editor scrolls the panel body and keeps actions visible. | `DateRangePopupOptions` | `{}` |
+| `dateRangePickerProps` | Presentation options forwarded to the hosted range panel; set model, rules, events, `rangeGrouping`, and `showNowButton` directly on `DateRange`. | `DateRangePickerOptions` | `{}` |
+| `disabled` | Disables editing globally or per `[start, end]` endpoint. In direct mode, a disabled native `fieldset` closes the calendar and discards calendar and text drafts; controls in the first `legend` follow the native exception. | `boolean \| readonly boolean[]` | - |
+| `readOnly` | Allows reading while preventing edits. | `boolean` | - |
+| `readPretty` | Switches to formatted read-only text presentation. | `boolean` | - |
+| `size` | Size applied to both the direct field and the delayed editor trigger. | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | - |
+| `variant` | Direct field visual variant. | `'filled' \| 'outline' \| 'standard'` | - |
+| `hint` | Enables floating hint presentation on the direct field. | `boolean` | - |
+| `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `undefined` |
+| `loading` | Displays loading feedback while keeping the editor trigger available. | `boolean` | `false` |
+| `loadingMode` | Loading indicator style. | `'default' \| 'line'` | `'default'` |
+| `placeholder` | Shared placeholder string or `[startPlaceholder, endPlaceholder]` tuple. | `string \| readonly string[]` | - |
+| `separator` | Plain-text separator between start and end inputs. | `string` | `' ~ '` |
+| `clearable` | Enables the clear control. | `boolean` | `true` |
+| `emptyValue` | Value written when clearing. A direct clear is cancelled if the `emptyValue` factory synchronously replaces the controlled value, locks an endpoint, or unmounts the field. | `DateSelection \| (() => DateSelection)` | - |
+| `emptyValues` | Incoming values treated as empty. | `readonly unknown[]` | - |
+| `emptyText` | Fallback text displayed for empty values in `readPretty` mode. | `string` | `'-'` |
+| `beforeCommit` | Guards an explicit editor save, receiving `{ value, previousValue }`, a `done` callback, and a context with an `AbortSignal`. | `CommitGuard<DateSelection>` | - |
+| `disableConfirm` | Commits a valid range immediately without requiring explicit confirmation when `true`. | `boolean` | `false` |
+| `pickerValue` | Controlled visible calendar viewport value. | `DateSelection` | - |
+| `defaultPickerValue` | Initial uncontrolled visible calendar viewport value. | `DateSelection` | - |
+| `shortcuts` | Preset range shortcuts shown in the panel. | `readonly DateShortcut[]` | `[]` |
+| `shortcutsPosition` | Placement of the shortcuts bar. | `'left' \| 'bottom' \| 'right'` | `'bottom'` |
+| `previewShortcut` | Previews shortcut ranges on hover or focus. | `boolean` | `true` |
+| `dayStartOfWeek` | First weekday (`0` for Sunday). | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | `0` |
+| `showCurrent` | Marks today's date in the grid. | `boolean` | `true` |
+| `abbreviation` | Uses abbreviated weekday labels. | `boolean` | `true` |
 
-### DateRange Render Props
+### DateRange Slots
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ On the field, supplying the `value` prop opts into controlled mode even when its
 | `renderExtra` | `() => ReactNode` | Custom extra content rendered in the panel body. |
 | `actions` | `(scope: DateActionScope) => ReactNode` | Customizes the panel action bar. |
 
-### DateRange Event Callbacks
+### DateRange Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
@@ -90,7 +90,7 @@ On the field, supplying the `value` prop opts into controlled mode even when its
 | `onBlur` | `(event: FocusEvent<HTMLElement>) => void` | Fires when the field loses focus. |
 | `onClick` | `(event: MouseEvent<HTMLElement>) => void` | Fires when the field is clicked. |
 
-### DateRange Instance Methods
+### DateRange Methods
 
 Access focus controls via `ref` (`DateRangeInstance`).
 
@@ -103,36 +103,36 @@ Access focus controls via `ref` (`DateRangeInstance`).
 
 Use `DateRangePicker` or `DateRange.Picker` for a standalone range panel. The calendar grid supports arrow-key focus movement that skips disabled dates, while `Home` and `End` move within the current row; moving focus leaves the selection unchanged.
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `value` | `DateSelection` | - | Controlled range value. |
-| `defaultValue` | `DateSelection` | - | Initial uncontrolled range value. |
-| `disableConfirm` | `boolean` | `true` | Commits a valid selection immediately when `true`; set to `false` for an explicit confirmation step. If the selection callback synchronously replaces the controlled value or switches to explicit confirmation, the original proposal does not commit immediately. |
-| `type` | `'date' \| 'year' \| 'quarter' \| 'month' \| 'week'` | `'date'` | Range selection granularity. |
-| `showTime` | `boolean` | `false` | Enables time selection; consecutive wheel edits use the latest draft and recheck disabled times. |
-| `rangeGrouping` | `'part' \| 'endpoint'` | `'part'` | Arranges range selection by logical part or by endpoint. |
-| `exchangeTime` | `boolean` | - | Swaps endpoint times along with dates when normalizing reversed selections. |
-| `format` | `string \| ((date: Date) => string)` | - | Display format configuration. |
-| `valueFormat` | `string` | - | Serialization format for string models. |
-| `timeZone` | `string` | - | IANA time zone; editing one endpoint preserves the other unchanged `Date` or timestamp including milliseconds and repeated-hour occurrence. |
-| `min` | `DateValue` | - | Minimum selectable date or time. |
-| `max` | `DateValue` | - | Maximum selectable date or time. |
-| `disabledDate` | `(date: Date, side: DateSide) => boolean` | - | Disables specific dates, receiving the candidate date and current endpoint. |
-| `disabledTime` | `(date: Date, side: DateSide) => DateDisabledTime` | - | Disables specific time units, receiving the candidate date and current endpoint. |
-| `timePickerProps` | `DateTimePickerOptions` | - | Configures time columns, clock format, and initial endpoint times (single value or `[start, end]` array). |
-| `pickerValue` | `DateSelection` | - | Controlled visible calendar viewport; follows the value supplied by the caller. |
-| `defaultPickerValue` | `DateSelection` | - | Initial uncontrolled visible viewport; consecutive arrow clicks advance both uncontrolled months per click. |
-| `shortcuts` | `readonly DateShortcut[]` | `[]` | Preset shortcut ranges; if a shortcut factory synchronously replaces the controlled value, its return value is discarded. |
-| `shortcutsPosition` | `'left' \| 'bottom' \| 'right'` | `'bottom'` | Placement of the shortcuts bar. |
-| `previewShortcut` | `boolean` | `true` | Previews shortcut ranges on hover or focus. |
-| `dayStartOfWeek` | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | `0` | First weekday (`0` for Sunday). |
-| `showCurrent` | `boolean` | `true` | Highlights today in the grid. |
-| `abbreviation` | `boolean` | `true` | Uses abbreviated weekday labels. |
-| `disabled` | `boolean \| readonly boolean[]` | `false` | Disables the panel globally or per endpoint. |
-| `readonly` | `boolean` | `false` | Marks the panel read-only. |
-| `emptyValue` | `DateSelection \| (() => DateSelection)` | - | Fallback empty value. |
+| `value` | Controlled range value. | `DateSelection` | - |
+| `defaultValue` | Initial uncontrolled range value. | `DateSelection` | - |
+| `disableConfirm` | Commits a valid selection immediately when `true`; set to `false` for an explicit confirmation step. If the selection callback synchronously replaces the controlled value or switches to explicit confirmation, the original proposal does not commit immediately. | `boolean` | `true` |
+| `type` | Range selection granularity. | `'date' \| 'year' \| 'quarter' \| 'month' \| 'week'` | `'date'` |
+| `showTime` | Enables time selection; consecutive wheel edits use the latest draft and recheck disabled times. | `boolean` | `false` |
+| `rangeGrouping` | Arranges range selection by logical part or by endpoint. | `'part' \| 'endpoint'` | `'part'` |
+| `exchangeTime` | Swaps endpoint times along with dates when normalizing reversed selections. | `boolean` | - |
+| `format` | Display format configuration. | `string \| ((date: Date) => string)` | - |
+| `valueFormat` | Serialization format for string models. | `string` | - |
+| `timeZone` | IANA time zone; editing one endpoint preserves the other unchanged `Date` or timestamp including milliseconds and repeated-hour occurrence. | `string` | - |
+| `min` | Minimum selectable date or time. | `DateValue` | - |
+| `max` | Maximum selectable date or time. | `DateValue` | - |
+| `disabledDate` | Disables specific dates, receiving the candidate date and current endpoint. | `(date: Date, side: DateSide) => boolean` | - |
+| `disabledTime` | Disables specific time units, receiving the candidate date and current endpoint. | `(date: Date, side: DateSide) => DateDisabledTime` | - |
+| `timePickerProps` | Configures time columns, clock format, and initial endpoint times (single value or `[start, end]` array). | `DateTimePickerOptions` | - |
+| `pickerValue` | Controlled visible calendar viewport; follows the value supplied by the caller. | `DateSelection` | - |
+| `defaultPickerValue` | Initial uncontrolled visible viewport; consecutive arrow clicks advance both uncontrolled months per click. | `DateSelection` | - |
+| `shortcuts` | Preset shortcut ranges; if a shortcut factory synchronously replaces the controlled value, its return value is discarded. | `readonly DateShortcut[]` | `[]` |
+| `shortcutsPosition` | Placement of the shortcuts bar. | `'left' \| 'bottom' \| 'right'` | `'bottom'` |
+| `previewShortcut` | Previews shortcut ranges on hover or focus. | `boolean` | `true` |
+| `dayStartOfWeek` | First weekday (`0` for Sunday). | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | `0` |
+| `showCurrent` | Highlights today in the grid. | `boolean` | `true` |
+| `abbreviation` | Uses abbreviated weekday labels. | `boolean` | `true` |
+| `disabled` | Disables the panel globally or per endpoint. | `boolean \| readonly boolean[]` | `false` |
+| `readonly` | Marks the panel read-only. | `boolean` | `false` |
+| `emptyValue` | Fallback empty value. | `DateSelection \| (() => DateSelection)` | - |
 
-### DateRangePicker Render Props
+### DateRangePicker Slots
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
@@ -140,7 +140,7 @@ Use `DateRangePicker` or `DateRange.Picker` for a standalone range panel. The ca
 | `renderExtra` | `() => ReactNode` | Custom extra content rendered in the panel body. |
 | `actions` | `(scope: DateActionScope) => ReactNode` | Custom renderer for the panel action bar. |
 
-### DateRangePicker Event Callbacks
+### DateRangePicker Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
@@ -152,6 +152,75 @@ Use `DateRangePicker` or `DateRange.Picker` for a standalone range panel. The ca
 | `onPickerValueChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | Reports viewport `Date` objects and formatted display text during calendar navigation. |
 | `onSelectShortcut` | `(shortcut: DateShortcut) => void` | Fires when a shortcut range is selected. |
 
-### DateRangePicker Ref
+### DateRangePicker Methods
 
 `ref` (`DateRangePickerInstance`, `HTMLDivElement`) points to the standalone range panel root `div` element.
+
+## Types
+
+```ts
+import {
+  DateRangePicker,
+  DateRange,
+  type DateDisabledTime,
+  type DateRangeEmits,
+  type DateRangeInstance,
+  type DateRangePickerEmits,
+  type DateRangePickerInstance,
+  type DateRangePickerOptions,
+  type DateRangePickerProps,
+  type DateRangePickerType,
+  type DateRangePopupOptions,
+  type DateRangeProps,
+  type DateRangeType,
+  type DateRules,
+  type DateSide,
+  type DateSuffixIconScope,
+  type DateTimePickerOptions,
+  type DateTriggerScope,
+  type DateValue,
+  type DateValueOptions,
+} from '@cedar-design/ui-react'
+```
+
+```ts
+export type DateRangePickerInstance = HTMLDivElement
+export type DateRangeType = NonNullable<import("../date/DateField").DateRangeProps["type"]>
+export type DateRangePickerType = NonNullable<import("../date/DatePicker").DateRangePickerProps["type"]>
+```
+
+## CSS Variables
+
+The table lists range-specific variables. For shared calendar cells and the today indicator, see [Date CSS variables](/en/components/date/#css-variables).
+
+<!-- component-css-variables:start -->
+
+Use these variables to customize the component. Defaults may vary by the selector condition shown. Each variable applies to the corresponding size, variant and interaction states.
+
+<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
+
+| Variable                                                     | Default / condition                                     | Affected styles    |
+| ------------------------------------------------------------ | ------------------------------------------------------- | ------------------ |
+| `--c-date-picker-cell-background-color-hover-in-range`       | `var(--c-color-fill-2)`                                 | `background-color` |
+| `--c-date-picker-cell-background-color-in-range`             | `var(--c-color-primary-light-1)`                        | `background-color` |
+| `--c-date-picker-cell-hover-range-boundary-background-color` | `var(--c-color-fill-2)`                                 | `background-color` |
+| `--c-date-picker-cell-hover-range-boundary-text-color`       | `var(--c-color-text-1)`                                 | `color`            |
+| `--c-date-picker-cell-range-boundary-background-color`       | `var(--c-primary-6)`                                    | `background-color` |
+| `--c-date-picker-cell-range-boundary-text-color`             | `var(--c-color-white)`                                  | `color`            |
+| `--c-date-picker-range-panel-min-width`                      | `224px`                                                 | `min-width`        |
+| `--c-date-picker-range-popover-width`                        | `calc(var(--c-date-picker-panel-date-width) * 2 + 2px)` | `flex`, `width`    |
+| `--c-date-picker-week-range-popover-width`                   | `calc(var(--c-date-picker-panel-week-width) * 2 + 2px)` | `flex`, `width`    |
+
+</div>
+
+Apply overrides to the rendered component root or the actual popup ancestor. For example, add the following class to that element and replace the value as needed:
+
+```css
+.component-theme {
+  --c-date-picker-cell-hover-range-boundary-text-color: var(--c-color-text-1);
+}
+```
+
+Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. When rendered through a Portal, ordinary CSS variables inherit from the actual DOM mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
+
+<!-- component-css-variables:end -->

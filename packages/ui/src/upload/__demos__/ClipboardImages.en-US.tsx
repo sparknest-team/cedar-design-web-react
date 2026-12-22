@@ -1,63 +1,71 @@
 import { useState, type ClipboardEvent } from "react";
-import { useUploader } from "@cedar-design/ui-react/upload";
+import { useUploader, type UploadFileItem } from "@cedar-design/ui-react/upload";
 
-const labels: Record<string, string> = {
-  "max-files": "Accepts up to 3 images",
+const rejectionMessages: Record<string, string> = {
+  "max-files": "Up to 3 images",
   "max-file-size": "Each image must be at most 1 MiB",
-  accept: "Only image files are accepted",
+  accept: "Images only",
 };
 
 export default function ClipboardImages() {
-  const [error, setError] = useState("");
+  const [files, setFiles] = useState<UploadFileItem[]>([]);
+  const [message, setMessage] = useState("");
+
   const uploader = useUploader({
+    value: files,
+    onValueChange: setFiles,
     accept: "image/*",
     maxFiles: 3,
     maxFileSize: 1024 * 1024,
     autoUpload: false,
-    onRejected: (files) => setError(files.map(({ reason }) => labels[reason] ?? "The file could not be read").join(" · ")),
+    onRejected: (rejected) => {
+      setMessage(
+        rejected.map((item) => rejectionMessages[item.reason] ?? "Unable to read the file; choose again").join(", "),
+      );
+    },
   });
 
-  function add(files: File[]) {
-    setError("");
-    void uploader.addFiles(files);
+  function paste(event: ClipboardEvent<HTMLTextAreaElement>) {
+    const incoming = Array.from(event.clipboardData?.files ?? []);
+    if (!incoming.length) return;
+    event.preventDefault();
+    setMessage("");
+    void uploader.addFiles(incoming);
   }
 
-  function paste(event: ClipboardEvent<HTMLTextAreaElement>) {
-    const files = Array.from(event.clipboardData.files);
-    if (!files.length) return;
-    event.preventDefault();
-    add(files);
+  function addExample() {
+    setMessage("");
+    void uploader.addFiles([
+      new File(['<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"/>'], "local-example.svg", {
+        type: "image/svg+xml",
+      }),
+    ]);
+  }
+
+  function reset() {
+    uploader.reset();
+    setMessage("");
   }
 
   return (
-    <CSpace direction="column" size={12} aria-label="Clipboard images">
-      <CTextarea aria-label="Paste an image or text" placeholder="Paste an image or text here" onPaste={paste} />
-      <CSpace wrap size={8}>
-        <CButton
-          size="sm"
-          onClick={() => {
-            const image =
-              '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><rect width="24" height="24" fill="#2563eb"/></svg>';
-            add([new File([image], "local-example.svg", { type: "image/svg+xml" })]);
-          }}
-        >
-          Add a sample image
-        </CButton>
-        <CButton
-          size="sm"
-          variant="outline"
-          onClick={() => {
-            uploader.reset();
-            setError("");
-          }}
-        >
-          Clear attachments
-        </CButton>
-      </CSpace>
-      <p role="status" style={{ margin: 0 }}>
-        Files accepted {uploader.fileList.length} · {error}
+    <CSpace direction="column">
+      <p>
+        Paste clipboard images into the field. Up to 3 images, each at most 1 MiB. Files stay local; ordinary text
+        input is unchanged.
       </p>
-      <ul style={{ margin: 0 }}>{uploader.fileList.map((file) => <li key={file.uid}>{file.name}</li>)}</ul>
+      <CTextarea placeholder="Paste images or text here" onPaste={paste} />
+      <CSpace wrap>
+        <CButton onClick={addExample}>Add a sample image</CButton>
+        <CButton onClick={reset}>Clear files</CButton>
+      </CSpace>
+      <p role="status">
+        Accepted {files.length} files.{message ? ` ${message}` : ""}
+      </p>
+      <ul>
+        {files.map((file) => (
+          <li key={file.uid}>{file.name}</li>
+        ))}
+      </ul>
     </CSpace>
   );
 }

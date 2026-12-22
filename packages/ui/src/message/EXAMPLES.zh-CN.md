@@ -1,8 +1,10 @@
+用于展示轻量级、非模态的全局反馈。
+
 ## 基础示例
 
-### 函数调用
+### 基本使用
 
-在用户操作后显示短暂反馈。
+直接调用 `Message(...)` 或状态快捷方法创建全局提示。
 
 <demo src="./__demos__/MessageBasicService.zh-CN.tsx"></demo>
 
@@ -10,102 +12,88 @@
 
 ### 消息状态
 
-点击不同状态的按钮查看提示。加载示例会在两秒后显示成功消息。
+状态统一为 `default / primary / info / success / warning / danger`。函数方法使用 `Message.error(...)`，组件 `status` 使用标准语义 `danger`；普通提示直接调用 `Message(...)`，不提供 `normal` 别名。
 
 <demo src="./__demos__/MessageStatuses.zh-CN.tsx"></demo>
 
-### 视觉类型
+### 视觉变体
 
-在同一内容下对照五种视觉类型。
+五种变体分别是 `default`（实色）、`standard`（浅底加细描边）、`text`（文字）、`outline`（描边）和 `tonal`（浅底无描边）。
+
+`onClose` / `onClosed` 通知回调抛错不会保留已关闭条目或空队列宿主，资源清理独立于通知回调执行。
 
 <demo src="./__demos__/MessageVariants.zh-CN.tsx"></demo>
 
-### 外观配置对照
+### 外观组合
 
-调整外观、状态、加载和遮罩。
+勾选“显示加载图标”后可按秒设置展示时长，示例默认 3 秒，输入 `0` 表示常驻，并换算为毫秒传入 `duration`。普通消息和加载提示都可单独开启 `overlay` 遮罩；遮罩不透明度从 `0`（全透明）到 `1`（完全不透明），示例预设为 `0.6`。
+
+适用于操作结果的即时反馈。调整变体与状态，用相同内容观察不同组合的实际展示效果。
 
 <demo src="./__demos__/MessageAppearance.zh-CN.tsx"></demo>
 
 ## 布局与排列
 
-### 消息位置
+### 位置
 
-比较顶部、居中和底部队列。
+支持 `top / center / bottom` 三种视口位置。
+
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。内容、图标与关闭按钮间距随阅读方向排列；方向切换不改变消息类型、计时或关闭语义。函数式调用遵循显式配置或文档方向。
 
 <demo src="./__demos__/MessagePositions.zh-CN.tsx"></demo>
 
 ## 内容与展示
 
-### 停留时间
+### 显示时长
 
-消息会在一秒后自动关闭。
+`duration` 单位为毫秒，`0` 表示常驻；`Message.loading(...)` 默认常驻。仅有限正 `duration` 会自动调度关闭，负数和非有限值不调度。
+
+业务展示期限独立于 CSS 进出场动效：重启、悬停暂停、清理或卸载会使旧计时回调失效，关闭状态在回调执行时再次检查，不会用动效 Token 修改业务展示时长。服务等待真实离场完成后再清理条目并调用 `onClosed`；未挂载就 `close` / `clear` 的条目直接清理，此时服务 `onClosed` 仍报告完成。
+
+启用系统减少动态效果时，关闭内置进出场过渡和装饰图标淡入，保留静态位置、颜色和展示时长；自定义图标动效由调用方适配。
 
 <demo src="./__demos__/MessageDuration.zh-CN.tsx"></demo>
 
-### 更新原消息
+### 更新已有提示
 
-再次点击会更新同一条消息的序号，并重新计时两秒。
+同一挂载容器和位置内，相同 `id` 更新原实例，不创建重复 DOM。仅当 `resetOnUpdate` 为 `true` 时，更新会重新计算完整显示时长。
 
 <demo src="./__demos__/MessageUpdateInPlace.zh-CN.tsx"></demo>
 
 ### 悬停暂停
 
-悬停期间暂停计时，移出后继续剩余时间。
+`pauseOnHover` 会保存剩余时间，鼠标离开后从剩余时间继续，而不是重新开始完整时长。
 
 <demo src="./__demos__/MessageHoverPause.zh-CN.tsx"></demo>
 
-### 组件用法
+### 组件调用
 
-使用 Message.Component 控制居中消息及其关闭操作。
+声明式 `Message.Component` 适合由页面状态通过 `open` 与 `onOpenChange` 控制显示，并支持 `icon`、`action` 属性和完整的开关生命周期回调。
+
+`Message.Component` 的 `id`、`className`、`style`、`aria-*` 和原生事件回调透传到实际 `role="alert"` 消息区域；每个属性只应用一次，内部必需角色和样式类保留，`onOpen` 等组件生命周期回调不会绑定为同名 DOM 事件。原生属性随父级更新，内联（`popupContainer={false}`）与 Portal 模式使用同一规则。`dir` 继续决定消息的阅读方向。函数服务的 `id` 仍是更新同一消息的业务标识，不等同于组件的原生 DOM `id`。
 
 <demo src="./__demos__/MessageInline.zh-CN.tsx"></demo>
-
-### 原生属性与焦点
-
-检查内联消息上的原生属性和键盘操作。
-
-<demo src="./__demos__/NativeAttributesDemo.zh-CN.tsx"></demo>
 
 ## 自定义与插槽
 
 ### 自定义图标
 
-提示消息使用自定义笑脸图标。
+通过 `icon` 传入自定义图标节点或渲染函数替换默认状态图标。
 
 <demo src="./__demos__/MessageCustomIcon.zh-CN.tsx"></demo>
 
 ## 交互与控制
 
-### 关闭消息
+### 可关闭
 
-通过有名称的关闭按钮消除提醒。
+设置 `closable` 显示关闭按钮，可通过 `closeButtonAriaLabel` 指定关闭按钮的无障碍名称。
 
 <demo src="./__demos__/MessageClosable.zh-CN.tsx"></demo>
 
-### 加载消息
+### Loading 与多实例
 
-加载提示可通过业务句柄关闭。
+`Message.loading(...)` 默认常驻并返回可主动调用 `close()` 的句柄；多条提示在同一位置队列中按触发顺序堆叠显示，并支持独立关闭。
 
 <demo src="./__demos__/MessageLoading.zh-CN.tsx"></demo>
 
-### 多条消息
-
-同时打开三条消息，一秒后关闭第一条。
-
 <demo src="./__demos__/MessageBatch.zh-CN.tsx"></demo>
-
-### 生命周期事件
-
-区分打开、业务回调和关闭流程。
-
-<demo src="./__demos__/MessageLifecycle.zh-CN.tsx"></demo>
-
-### 通过实例重新计时
-
-打开提示后、倒计时结束前点击「重新计时」，提示会从完整的四秒重新开始。
-
-<demo src="./__demos__/MessageRestartDemo.zh-CN.tsx"></demo>
-
-### 草稿通知
-
-<demo src="./__demos__/MessageDemo.zh-CN.tsx"></demo>

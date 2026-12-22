@@ -1,14 +1,25 @@
-const cities = ["Beijing", "Shanghai", "Guangzhou", { value: "Disabled", label: "Disabled", disabled: true }];
+import { useState } from "react";
 
 export default function SelectedSummary() {
+  const [value, setValue] = useState("Beijing");
   return (
     <CSelect
       aria-label="Select a city"
       style={{ width: 320 }}
       placeholder="Please select ..."
-      defaultValue="Beijing"
-      options={cities}
-      renderLabel={option => <span><CIconPlus aria-hidden="true" />{option.label}</span>}
-    />
+      value={value}
+      onValueChange={(next) => setValue(typeof next === "string" ? next : "")}
+      renderLabel={(data) => (
+        <span>
+          <CIconPlus aria-hidden="true" />
+          {data?.label}
+        </span>
+      )}
+    >
+      <COption>Beijing</COption>
+      <COption>Shanghai</COption>
+      <COption>Guangzhou</COption>
+      <COption disabled>Disabled</COption>
+    </CSelect>
   );
 }

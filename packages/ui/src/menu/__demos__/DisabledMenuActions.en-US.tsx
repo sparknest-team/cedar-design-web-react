@@ -12,8 +12,9 @@ export default function DisabledMenuActions() {
   return (
     <CConfigProvider locale={cedarEnUS}>
       <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-        <label><input type="checkbox" checked={disabled} onChange={event => setDisabled(event.target.checked)} />
-          Disable the menu</label>
+        <CCheckbox checked={disabled} onValueChange={checked => setDisabled(checked === true)}>
+          Disable the menu
+        </CCheckbox>
         <CMenu disabled={disabled} options={actions} onSelect={(_, option) => setLast(String(option.label))}>
           <CButton disabled={disabled}>File actions</CButton>
         </CMenu>

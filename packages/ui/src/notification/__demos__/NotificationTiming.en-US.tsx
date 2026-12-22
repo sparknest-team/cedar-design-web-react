@@ -21,16 +21,18 @@ export default function NotificationTiming() {
   };
   return (
     <section>
-      <button type="button" onClick={() => {
-        setEvents([]);
-        current.current = Notification.info({ id, duration: 4000, ...common, content: "Generating report" });
-      }}>Show four-second notification</button>{" "}
-      <button type="button" onClick={() => {
-        current.current = Notification.success({ id, ...common, content: "Report generated" });
-      }}>Update content</button>{" "}
-      <button type="button" onClick={() => {
-        current.current = Notification.success({ id, duration: 4000, ...common, content: "Reset to four seconds" });
-      }}>Reset duration</button>
+      <CSpace wrap size={8}>
+        <CButton size="sm" onClick={() => {
+          setEvents([]);
+          current.current = Notification.info({ id, duration: 4000, ...common, content: "Generating report" });
+        }}>Show four-second notification</CButton>
+        <CButton size="sm" onClick={() => {
+          current.current = Notification.success({ id, ...common, content: "Report generated" });
+        }}>Update content</CButton>
+        <CButton size="sm" onClick={() => {
+          current.current = Notification.success({ id, duration: 4000, ...common, content: "Reset to four seconds" });
+        }}>Reset duration</CButton>
+      </CSpace>
       <output aria-live="polite">{events.join(" → ")}</output>
     </section>
   );

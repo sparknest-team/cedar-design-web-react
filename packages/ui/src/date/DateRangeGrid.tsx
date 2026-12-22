@@ -1,20 +1,14 @@
 "use client";
 import type { DatePoint } from "./time-zone";
-import { IconCalendar } from "@cedar-design/icons-react/icon-calendar";
-import { IconClockCircle } from "@cedar-design/icons-react/icon-clock-circle";
 import { RangeEndpointSwitch } from "../_components/picker-field/RangeEndpointSwitch";
-import { RangeClockPanel } from "../time/RangeClockPanel";
-import { moveRangeFocus } from "../time/TimeColumns";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
-import { Fragment, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import dayjs from "dayjs";
 import { calendarPeriodStart } from "./calendar-grid-layout";
 import { DateGrid, type GridProps } from "./DateGrid";
-import { DateTimeColumns, resolveDefaultDateClock } from "./DateTimeColumns";
-import { DateRangeQuickTime } from "./DateRangeQuickTime";
-import { Button } from "../button";
+import { resolveDefaultDateClock } from "./DateTimeColumns";
 import { useI18n } from "../locale";
-import { formatDateValue, outputDateValue, parseDateValue } from "./date-value";
+import { formatDateValue, outputDateValue, parseDateValue, type DateValue } from "./date-value";
 import type { DateSelection } from "./use-date-selection";
 import { normalizeDateRange } from "./normalize-date-range";
 
@@ -33,10 +27,9 @@ function usePendingRangeIndex(active: number, onChange?: (index: number) => void
 export function DateRangeGrid(props: GridProps & { feedback?: ReactNode }) {
   const { value, readValue, pickerValue, options, select, navigate } = props;
   function readParts() {
-    const value = readValue();
-    return Array.isArray(value) ? value : [];
+    const current = readValue();
+    return Array.isArray(current) ? current : [];
   }
-  const [clockView, setClockView] = useState(false);
   const { i18nMessage, t } = useI18n();
   const parts = Array.isArray(value) ? value : [];
   const locked = Array.isArray(options.disabled) ? options.disabled : [];
@@ -140,7 +133,18 @@ export function DateRangeGrid(props: GridProps & { feedback?: ReactNode }) {
     const [first, last] = readHeaders(props.readPickerValue());
     return navigateMonths(first ? visibleMonths(first, last) : months, delta);
   }
-  function editPartTime(index: number, time: import("./date-value").DateValue) {
+  function editDirectEndpoint(index: number, candidate: DateValue) {
+    if (props.blocked || locked[index]) return false;
+    setHover(undefined);
+    const [startValue, endValue] = readParts();
+    const next = [startValue, endValue];
+    next[index] = candidate;
+    const accepted = select(next);
+    if (accepted) activate(index);
+    return accepted;
+  }
+  function editPartTime(index: number, time: DateValue) {
+    if (props.blocked || locked[index]) return false;
     const [startValue, endValue] = readParts();
     const next = [startValue, endValue];
     next[index] = time;
@@ -169,57 +173,28 @@ export function DateRangeGrid(props: GridProps & { feedback?: ReactNode }) {
     ? t(index === 0 ? "datePicker.startTime" : "datePicker.endTime")
     : i18nMessage.datePicker.rangePlaceholder[options.type ?? "date"][index];
   const endpoints = [first, last];
-  const clockFormat = options.timePickerProps?.format || "HH:mm:ss";
   function summaryDate(index: number) {
     const point = endpoints[index];
     if (!point) return "";
     if (options.type === "quarter") return point.format("YYYY-[Q]Q");
     return options.showTime ? point.format("YYYY-MM-DD") : formatDateValue(parts[index], options);
   }
-  const current = endpoints[active];
-  const switchValues = endpoints.map((point, index) => clockView ? summaryDate(index) : point?.format(clockFormat));
-  const switchValue = options.rangeGrouping === "endpoint"
-    ? switchValues[active]
-    : switchValues.some(Boolean) ? switchValues.map(value => value || "—").join(" – ") : undefined;
-  const switchAction = clockView
-    ? i18nMessage.datePicker.selectDate ?? t("datePicker.placeholder.date")
-    : t("datePicker.selectTime");
-  const footer = (options.showTime || props.feedback) && (
-    <div className="c-grouped-date-current c-grouped-date-clock">
-      {props.feedback && <div className="c-grouped-date-feedback">{props.feedback}</div>}
-      {options.showTime && <Button variant="tonal" status="primary"
-        aria-label={switchValue ? switchAction + " " + switchValue : switchAction}
-        icon={clockView ? <IconCalendar /> : <IconClockCircle />} onClick={() => {
-          if (!canChangeView()) return;
-          setHover(undefined);
-          setClockView(view => !view);
-        }}>
-        {switchValue || switchAction}
-      </Button>}
+  const footer = props.feedback && (
+    <div className="c-grouped-date-current">
+      <div className="c-grouped-date-feedback">{props.feedback}</div>
     </div>
   );
-  function clockPanel(index: number, selectTime: (time: import("./date-value").DateValue) => boolean) {
-    const point = endpoints[index];
-    const disabled = props.blocked || !!locked[index];
-    return <RangeClockPanel label={label(index)} clock={point?.format(clockFormat)} active={active===index}
-      showTitle={options.rangeGrouping!=="endpoint"} disabled={disabled} onActivate={()=>activate(index)}>
-      <DateTimeColumns current={point ?? left} selected={!!point} readValue={() => readParts()[index]} options={options} overlayScrollbar
-        side={index === 0 ? "start" : "end"} blocked={disabled} select={selectTime}/>
-    </RangeClockPanel>;
-  }
   if (options.rangeGrouping === "endpoint") {
     const blocked = props.blocked || !!locked[active];
     function editEndpoint(day: DateSelection) {
-      if (Array.isArray(day) || blocked) return false;
+      if (Array.isArray(day) || day == null || blocked) return false;
       const [startValue, endValue] = readParts();
       const next = [startValue, endValue];
       next[active] = day;
       return select(next);
     }
-    const clockDay = current ?? left;
     const side = active === 0 ? "start" : "end";
     const remembered = clockFallback(active);
-    const scrollClock = current ?? remembered ?? resolveDefaultDateClock(options, side) ?? mountedClock;
     return <div className="c-picker-range-container c-picker-range-container-panel-only">
       <div className="c-picker-range-panel-wrapper">
         <RangeEndpointSwitch active={active} onActivate={activate}
@@ -228,15 +203,22 @@ export function DateRangeGrid(props: GridProps & { feedback?: ReactNode }) {
             value: summaryDate(index) || "—",
             disabled: props.blocked || !!locked[index],
           })}/>
-        {clockView && options.showTime ? <div className="c-grouped-time-columns c-timepicker-range-wrapper">
-          {clockPanel(active, editEndpoint)}
-        </div> : <div className={options.showTime && (options.type ?? "date") === "date" ? "c-picker-range-wrapper c-range-calendar-with-time" : "c-picker-range-wrapper"}>
-          <DateGrid {...props} pickerValue={viewport[0]} blocked={blocked} hideClock select={editEndpoint}
-            navigate={day => move(0,day)} rangePanel={{side, clockIndex:active, clockFallback:remembered, navigateHeader: day => navigateHeader(0, day), shiftViewport, selectTime:editEndpoint, hover:()=>{}}}/>
-          {options.showTime && (options.type ?? "date") === "date" &&
-            <DateRangeQuickTime date={clockDay} current={current} scrollClock={scrollClock} label={label(active)} side={side}
-              blocked={blocked} options={options} select={editEndpoint}/>}
-        </div>}
+        <div className="c-picker-range-wrapper">
+          <DateGrid {...props} pickerValue={viewport[0]} blocked={blocked} select={editEndpoint}
+            navigate={day => move(0,day)} rangePanel={{
+              side,
+              clockIndex: active,
+              clockFallback: remembered,
+              navigateHeader: day => navigateHeader(0, day),
+              shiftViewport,
+              onActivate: () => activate(active),
+              selectDate: editEndpoint,
+              selectTime: editEndpoint,
+              datePlaceholder: i18nMessage.datePicker.rangePlaceholder.date[active],
+              timePlaceholder: i18nMessage.datePicker.rangePlaceholder.time[active],
+              hover: () => {},
+            }}/>
+        </div>
         {footer}
       </div>
     </div>;
@@ -244,12 +226,7 @@ export function DateRangeGrid(props: GridProps & { feedback?: ReactNode }) {
   return (
     <div className="c-picker-range-container c-picker-range-container-panel-only">
       <div className="c-picker-range-panel-wrapper">
-        {options.showTime && clockView ? <div className="c-grouped-time-columns c-timepicker-range-wrapper" onKeyDown={moveRangeFocus}>
-          {months.map((_, index) => <Fragment key={index}>
-            {index === 1 && <span className="c-timepicker-range-separator">{t("datePicker.rangeSeparator")}</span>}
-            {clockPanel(index, time => editPartTime(index, time))}
-          </Fragment>)}
-        </div> : <div className="c-picker-range">
+        <div className="c-picker-range">
           <div
             className="c-picker-range-wrapper"
             onMouseLeave={() => setHover(undefined)}
@@ -258,14 +235,17 @@ export function DateRangeGrid(props: GridProps & { feedback?: ReactNode }) {
               <DateGrid
                 {...props}
                 key={index}
-                hideClock
                 pickerValue={model(month.format("YYYY-MM-DD"))}
                 rangePanel={{
                   side: index === 0 ? "start" : "end",
                   navigateHeader: day => navigateHeader(index, day),
                   shiftViewport,
                   clockIndex: active,
+                  onActivate: () => activate(index),
+                  selectDate: day => editDirectEndpoint(index, day),
                   selectTime: time => editPartTime(index, time),
+                  datePlaceholder: i18nMessage.datePicker.rangePlaceholder.date[index],
+                  timePlaceholder: i18nMessage.datePicker.rangePlaceholder.time[index],
                   readClock,
                   preview,
                   hover: (day) =>
@@ -278,7 +258,7 @@ export function DateRangeGrid(props: GridProps & { feedback?: ReactNode }) {
               />
             ))}
           </div>
-        </div>}
+        </div>
         {footer}
       </div>
     </div>

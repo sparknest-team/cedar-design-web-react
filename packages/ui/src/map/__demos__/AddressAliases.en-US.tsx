@@ -15,7 +15,7 @@ export default function AddressAliases() {
   return <CConfigProvider locale={cedarEnUS}>
     <CMapSelect aria-label="Order address" value={value} onValueChange={setValue}
       valueKeyAlias={aliases} valueKeyScope={scope} geocoderHandler={lookup} />
-    <button type="button" onClick={() => setValue({ ...initial, lng: 0.2 })}>Use North depot coordinates</button>
+    <CButton size="sm" onClick={() => setValue({ ...initial, lng: 0.2 })}>Use North depot coordinates</CButton>
     <output>{String(value.order)} · {String(value.street ?? "")}</output>
   </CConfigProvider>;
 }

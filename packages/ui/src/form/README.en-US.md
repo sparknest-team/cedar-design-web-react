@@ -11,10 +11,23 @@ import { useId, useState } from "react";
 import { useFormItem } from "@cedar-design/ui-react/form";
 
 function DeliveryNote({ id, value, onChange }: { id: string; value: string; onChange(value: string): void }) {
-  const { mergedDisabled, mergedReadonly, mergedStatus, eventHandlers } = useFormItem();
-  return <input id={id} aria-label="Delivery note" disabled={mergedDisabled} readOnly={mergedReadonly}
-    aria-invalid={mergedStatus === "danger" || undefined} value={value} onBlur={eventHandlers?.onBlur}
-    onChange={event => { onChange(event.currentTarget.value); eventHandlers?.onInput?.(event); }} />;
+  const { mergedDisabled, mergedReadonly, mergedSize, mergedStatus, eventHandlers } = useFormItem();
+  return (
+    <CInput
+      id={id}
+      aria-label="Delivery note"
+      disabled={mergedDisabled}
+      readOnly={mergedReadonly}
+      size={mergedSize}
+      status={mergedStatus}
+      value={value}
+      onBlur={eventHandlers?.onBlur}
+      onValueChange={next => {
+        onChange(next ?? "");
+        eventHandlers?.onInput?.();
+      }}
+    />
+  );
 }
 
 export default function NotificationSettings() {
@@ -26,13 +39,29 @@ export default function NotificationSettings() {
   const [note, setNote] = useState("");
   const [saved, setSaved] = useState(false);
   return (
-    <section>
-      <button type="button" onClick={() => setLocked(previous => !previous)}>
-        {locked ? "Enable editing" : "Lock form"}
-      </button>
-      <CForm layout="horizontal" autoLabelWidth itemDivider labelAlign="start" disabled={locked} scrollToError="start" scrollToErrorOffsetY="12px" model={{ delivery, urgent, note }}
-        onModelChange={next => { setDelivery(next.delivery === true); setUrgent(next.urgent === true); setNote(String(next.note ?? "")); }}
-        onReset={() => setSaved(false)} onSubmitSuccess={() => setSaved(true)}>
+    <CSpace direction="column" align="stretch" size={16}>
+      <div>
+        <CButton onClick={() => setLocked(previous => !previous)}>
+          {locked ? "Enable editing" : "Lock form"}
+        </CButton>
+      </div>
+      <CForm
+        layout="horizontal"
+        autoLabelWidth
+        itemDivider
+        labelAlign="start"
+        disabled={locked}
+        scrollToError="start"
+        scrollToErrorOffsetY="12px"
+        model={{ delivery, urgent, note }}
+        onModelChange={next => {
+          setDelivery(next.delivery === true);
+          setUrgent(next.urgent === true);
+          setNote(String(next.note ?? ""));
+        }}
+        onReset={() => setSaved(false)}
+        onSubmitSuccess={() => setSaved(true)}
+      >
         <CForm.Item field="delivery" tooltip="Get updates when your delivery status changes." label="Delivery updates" help="Unlock the form to change delivery updates.">
           <CSwitch value={delivery} onChange={value => { setDelivery(value === true); setSaved(false); }} />
         </CForm.Item>
@@ -42,18 +71,24 @@ export default function NotificationSettings() {
         <CForm.Item htmlFor={noteId} field="note" label="Delivery note" validateTrigger="blur" rules={{ maxLength: 60, message: "Use at most 60 characters." }}>
           <DeliveryNote id={noteId} value={note} onChange={value => { setNote(value); setSaved(false); }} />
         </CForm.Item>
-        <button type="submit">Save settings</button>
-        <button type="reset">Reset settings</button>
+        <CSpace>
+          <CButton htmlType="submit" status="primary">Save settings</CButton>
+          <CButton htmlType="reset">Reset settings</CButton>
+        </CSpace>
         {saved && <p role="status">Settings saved.</p>}
       </CForm>
       <section aria-label="Delivery contact">
-        <label><input type="checkbox" checked={includePhone} onChange={event => setIncludePhone(event.target.checked)}/> Add a phone number</label>
+        <CCheckbox checked={includePhone} onValueChange={checked => setIncludePhone(checked === true)}>
+          Add a phone number
+        </CCheckbox>
         <CForm.Item label="Delivery contact">
-          <input type="email" aria-label={includePhone ? "Email address" : undefined}/>
-          {includePhone && <input type="tel" aria-label="Phone number"/>}
+          <CSpace wrap>
+            <CInput type="email" aria-label={includePhone ? "Email address" : undefined} />
+            {includePhone && <CInput type="tel" aria-label="Phone number" />}
+          </CSpace>
         </CForm.Item>
       </section>
-    </section>
+    </CSpace>
   );
 }
 ```
@@ -76,9 +111,9 @@ Import `formProps` and `formItemProps` from the package root or the `/form` subp
 
 ## Accessibility and advanced notes
 
-- Use `setFields` to display a server error. The form retains the error if validation throws. A successful retry clears it. [Retry field validation](__demos__/RetryFieldValidation.en-US.tsx)
-- When `Activity` in React 19.2 or later hides a `noStyle` field, the parent removes its visible validation feedback. Use `setFields` while the field is hidden to change the feedback it shows when visible again. [Validation for fields hidden by Activity](__demos__/ActivityValidation.en-US.tsx)
-- When an Input or Slider editor opens in another DOM root, its form error or plain-text help is provided inside the editor. To reference a custom hint element, mount the editor in the same root as that hint. [Form descriptions across Shadow DOM](__demos__/ShadowEditorDescription.en-US.tsx)
+- Use `setFields` to display a server error. The form retains the error if validation throws. A successful retry clears it.
+- When `Activity` in React 19.2 or later hides a `noStyle` field, the parent removes its visible validation feedback. Use `setFields` while the field is hidden to change the feedback it shows when visible again.
+- When an Input or Slider editor opens in another DOM root, its form error or plain-text help is provided inside the editor. To reference a custom hint element, mount the editor in the same root as that hint.
 
 ## TypeScript
 

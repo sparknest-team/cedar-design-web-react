@@ -26,11 +26,18 @@ export default function ZonedRecurrenceDemo() {
           每周一纽约时间 09:00，跨越夏令时切换后 UTC 时间会变化。RRULE
           由独立适配器解析，结果保留真实时间点；议程卡片同时展示所选时区时间。
         </CAlert>
-        <CSpace>
-          <CButton onClick={() => setZone("America/New_York")}>
-            纽约时间
-          </CButton>
-          <CButton onClick={() => setZone("Asia/Shanghai")}>上海时间</CButton>
+        <CSpace wrap align="center">
+          <CRadioGroup
+            variant="enclosed"
+            size="sm"
+            aria-label="展示时区"
+            value={zone}
+            options={[
+              { label: "纽约时间", value: "America/New_York" },
+              { label: "上海时间", value: "Asia/Shanghai" },
+            ]}
+            onValueChange={(next) => setZone(String(next))}
+          />
           <CTag>{zone}</CTag>
         </CSpace>
         <CScheduler

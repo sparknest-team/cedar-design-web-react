@@ -36,22 +36,18 @@ Configure the field and panel independently. For example, `Date.setPropsDefaults
 
 Use the year or month in the calendar header to jump to another period. Choose a year, then a month, and finally the delivery date.
 
-[Panel options and interaction example](__demos__/DatePickerOptions.en-US.tsx)
-
 [Shortcuts for date and range panels](__demos__/DatePanelTools.en-US.tsx)
 
 [Standalone panel example](__demos__/DatePickerExample.en-US.tsx)
 
-[Combine overnight delivery dates and times](./__demos__/DeliveryDateTimeUtilities.en-US.tsx)
-
 ## Customize field buttons
 
-In direct edit mode, `renderSuffixIcon` receives `focus` and `popupOpen` and renders inside the native button. `renderClearIcon` provides `buttonProps` and `clear(event)`. [Customize the open and clear buttons](./__demos__/DateFieldIcons.en-US.tsx)
+In direct edit mode, `renderSuffixIcon` receives `focus` and `popupOpen` and renders inside the native button. `renderClearIcon` provides `buttonProps` and `clear(event)`.
 
 ## Customize selected content
 
-`renderSelected` replaces the default input in direct edit mode. The instance’s `focus()` method focuses the named calendar button. Press Enter to open the panel. [Custom selected content](./__demos__/DateSelectedSummary.en-US.tsx)
+`renderSelected` replaces the default input in direct edit mode. The instance’s `focus()` method focuses the named calendar button. Press Enter to open the panel.
 
 ## Custom trigger
 
-In direct edit mode, `renderTrigger` replaces the field trigger. Spread `buttonProps` on a native button to keep its label, keyboard controls, and panel association. The callback also provides `value`, `text`, and `open`. [Custom trigger](__demos__/CustomDateTrigger.en-US.tsx)
+In direct edit mode, `renderTrigger` replaces the field trigger. Spread `buttonProps` on a native button to keep its label, keyboard controls, and panel association. The callback also provides `value`, `text`, and `open`.

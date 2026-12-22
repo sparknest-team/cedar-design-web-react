@@ -54,7 +54,12 @@ export default function FormChangeSource() {
           onChange={(value, event) => record("switch", value, event)}
         />
       </CSpace>
-      <pre role="status">{JSON.stringify(changes, null, 2)}</pre>
+      <pre
+        role="status"
+        style={{ boxSizing: "border-box", width: "100%", maxHeight: 240, margin: "12px 0 0", padding: 12, overflow: "auto", whiteSpace: "pre-wrap", overflowWrap: "anywhere", borderRadius: 6, background: "var(--c-color-fill-1)", color: "var(--c-color-text-2)", fontSize: 12, lineHeight: 1.6 }}
+      >
+        {JSON.stringify(changes, null, 2)}
+      </pre>
     </section>
   );
 }

@@ -775,6 +775,7 @@ const PresentedCheckbox = forwardRef<CheckboxInstance, CheckboxProps>(
       );
     return (
       <ChoicePresentation
+        hostClass="c-checkbox"
         editorRef={editor}
         presentation={presentation}
         value={current}
@@ -880,6 +881,7 @@ const PresentedGroup = forwardRef<
     );
   return (
     <ChoicePresentation
+      hostClass="c-checkbox-group"
       presentation={presentation}
       value={current}
       publish={publish}

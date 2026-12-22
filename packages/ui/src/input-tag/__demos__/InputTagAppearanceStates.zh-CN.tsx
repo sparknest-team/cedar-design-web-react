@@ -1,23 +1,40 @@
 import { useState } from "react";
 
+const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
+
 export default function InputTagAppearanceStates() {
-  const [suppress, setSuppress] = useState(false);
+  const [size, setSize] = useState<(typeof sizes)[number]>("md");
   return (
-    <CSpace direction="column" size={12}>
-      <CInputTag aria-label="小号标签" size="sm" defaultValue={["普通"]} />
-      <CInputTag aria-label="只读标签" size="lg" readOnly defaultValue={["只读"]} />
-      <CInputTag aria-label="禁用标签" disabled defaultValue={["禁用"]} />
-      <CCheckbox checked={suppress} onValueChange={(next) => setSuppress(next === true)}>
-        覆盖继承的错误外观
-      </CCheckbox>
-      <CForm.Item validateStatus="danger" help="请复核标签。">
-        <CInputTag
-          aria-label="待复核标签"
-          defaultValue={["待复核"]}
-          status={suppress ? "default" : undefined}
-          aria-invalid="grammar"
-        />
-      </CForm.Item>
-    </CSpace>
+    <div style={{ display: "grid", gap: 24, minWidth: 0, maxWidth: "100%" }}>
+      <section style={{ minWidth: 0, maxWidth: "100%" }}>
+        <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>输入框尺寸</h4>
+        <CSpace direction="column" size="lg">
+          <CRadioGroup
+            aria-label="输入框尺寸"
+            variant="enclosed"
+            size="sm"
+            options={[...sizes]}
+            value={size}
+            onValueChange={(next) => setSize(next as (typeof sizes)[number])}
+          />
+          <CInputTag
+            aria-label="可切换尺寸的标签输入"
+            defaultValue={["标签一"]}
+            placeholder="请输入标签"
+            size={size}
+            clearable
+          />
+        </CSpace>
+      </section>
+
+      <section style={{ minWidth: 0, maxWidth: "100%" }}>
+        <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>输入框状态</h4>
+        <CSpace direction="column" size="lg">
+          <CInputTag aria-label="禁用状态" defaultValue={["示例"]} placeholder="请输入" disabled />
+          <CInputTag aria-label="只读状态" defaultValue={["示例"]} placeholder="请输入" readOnly />
+          <CInputTag aria-label="错误状态" defaultValue={["示例"]} placeholder="请输入" status="danger" />
+        </CSpace>
+      </section>
+    </div>
   );
 }

@@ -8,6 +8,8 @@ import { fieldsetDisablesControl, useFieldsetDisabled } from "../_utils/use-fiel
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref, type ReactNode } from "react";
 import { FieldEditor, type EditorOptions, type FieldEditorHandle } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
+import { useConfig } from "../config-provider/context";
 import { SelectedOptions } from "../_components/SelectedOptions";
 import { cloneEditorValue, sameEditorSnapshot } from "../_components/clone-editor-value";
 import { mergeDescription, useFieldEmptyValues, useFormField } from "../form/context";
@@ -71,6 +73,7 @@ export interface CascaderProps extends CascaderAppearance, CascaderFieldEvents, 
   onClear?: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }
 const CascaderField = forwardRef<CascaderExpose, CascaderProps>(function CascaderField(props, ref) {
+  const config = useConfig();
   const { settings, controlId } = useFormField(props.id);
   useFieldEmptyValues(settings, props.emptyValues);
   const { maxTagCount, searchDelay } = props;
@@ -172,7 +175,7 @@ const CascaderField = forwardRef<CascaderExpose, CascaderProps>(function Cascade
   };
   if (props.readPretty ?? settings.readPretty) {
     const readText = text || (props.emptyText ?? settings.emptyText ?? "-");
-    return <div role="group" id={controlId} {...names}>{props.renderRead ? props.renderRead({value, text: readText}) : readText}</div>;
+    return <div role="group" id={controlId} className={fieldReadClass(group.size, settings.size, config)} {...names}>{props.renderRead ? props.renderRead({value, text: readText}) : readText}</div>;
   }
 
   function publish(next: FieldValue) {
@@ -275,7 +278,8 @@ const CascaderField = forwardRef<CascaderExpose, CascaderProps>(function Cascade
     onClear={props.clearable && selectedItems.length > 0 ? clearDirect : undefined}
     renderEditor={(id, commitSelection, canInteract, query, listId, active, focusFallback) =>
       renderEditor(value, next => commitSelection(() => publish(next)), false, id, readValue, query, listId, active, canInteract, focusFallback)} />;
-  return <FieldEditor<FieldValue> referenceRef={attachReference} referenceEvents={{ onFocus: props.onFocus, onBlur: props.onBlur, onKeyDown: props.onKeyDown }}
+  const resolvedEditMode = props.editMode ?? settings.editMode ?? "click";
+  return <div className={`c-cascader c-cascader--${resolvedEditMode} c-field-presentation-host`}><FieldEditor<FieldValue> referenceRef={attachReference} referenceEvents={{ onFocus: props.onFocus, onBlur: props.onBlur, onKeyDown: props.onKeyDown }}
     onPanelKeyDown={props.onKeyDown} editorRef={editor} id={controlId} value={value} text={text}
     options={{ ...props, editMode:props.editMode ?? settings.editMode, ...names }} blocked={!!(group.disabled || group.readOnly)}
     referenceAriaDisabled={group.disabled ? true : null}
@@ -294,7 +298,7 @@ const CascaderField = forwardRef<CascaderExpose, CascaderProps>(function Cascade
           {editor}
         </SelectedOptions>
       </div>;
-    }} />;
+    }} /></div>;
 
 });
 export const Cascader = Object.assign(withPropsDefaults<CascaderProps, CascaderExpose>(CascaderField, cascaderProps), { CascaderPanel });

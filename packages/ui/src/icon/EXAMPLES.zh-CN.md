@@ -1,3 +1,5 @@
+图标以独立 SVG React 组件提供。推荐按需导入使用；需要统一尺寸、颜色或旋转时，使用 `Icon` 容器包裹图标。
+
 ## 基础示例
 
 ### 基础用法
@@ -32,15 +34,33 @@
 
 ### 自定义图标
 
-在子元素内放入自定义 SVG，尺寸和颜色由 Icon 容器统一控制；关闭自定义图案后立即恢复当前注册图标。
+在 `children` 内放入自定义 SVG，尺寸和颜色由 `Icon` 容器统一控制；关闭自定义图案后立即恢复当前注册图标。
 
 <demo src="./__demos__/IconCustom.zh-CN.tsx"></demo>
 
 ### 接入 IconPark 自定义项目
 
-以 SVG Symbol 为例，使用 Icon 包裹带有 `use` 的 SVG。这里将图案内联在示例中，复制后即可运行。
+IconPark 自定义项目生成的 **SVG Symbol JS** 或 **Web Component JS** 可直接作为 `Icon` 的 `children` 接入，无需逐个导出 SVG 或为每个图标生成独立 React 组件。
 
-<demo src="./__demos__/IconSymbols.zh-CN.tsx"></demo>
+在应用的 HTML 入口（如 `index.html`）加载一次项目生成的 Symbol JS 后，即可通过 `<svg>` 与 `<use>` 引用页面中注入的 `<symbol>` 节点：
+
+```tsx
+import type { ComponentProps } from "react";
+import { Icon as CIcon } from "@cedar-design/ui-react";
+import "@cedar-design/ui-react/icon/style";
+
+export function ProjectIcon({ symbol, ...props }: ComponentProps<typeof CIcon> & { symbol: string }) {
+  return (
+    <CIcon {...props}>
+      <svg width="1em" height="1em" aria-hidden="true">
+        <use href={`#${symbol}`} />
+      </svg>
+    </CIcon>
+  );
+}
+```
+
+`CIcon` 不内置远程资源加载；`name` 仅解析通过 `IconProvider` 注册的图标组件，传入 `children` 时优先渲染子内容，并由外层 `size`、`color`、`rotate` 与 `spin` 统一控制容器样式（图形内部需使用 `currentColor` 并保留生成产物中的 `viewBox`）。
 
 ## 交互与控制
 
@@ -49,6 +69,8 @@
 <demo src="./__demos__/IconButtonDemo.zh-CN.tsx"></demo>
 
 ### 动态名称
+
+`name` 使用短横线名称（例如 `arrow-left`），仅查找当前 `IconProvider` 已注册的图标。传入 `children` 时优先显示子内容。
 
 <demo src="./__demos__/IconDemo.zh-CN.tsx"></demo>
 
@@ -59,11 +81,3 @@
 此示例使用 React 19.2 Activity。隐藏时可改变注册名称，恢复后显示最新图标。未注册名称显示为空。
 
 <demo src="./__demos__/IconLifecycle.zh-CN.tsx"></demo>
-
-## 更多示例
-
-### DOM 点击范围
-
-分别点击两个按钮并比较计数。
-
-<demo src="./__demos__/IconClickBoundary.zh-CN.tsx"></demo>

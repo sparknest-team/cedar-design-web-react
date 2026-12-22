@@ -24,11 +24,11 @@ export default function TimeRangePanelBehavior() {
         hideDisabledOptions={hideDisabled}
         disabledHours={disabledHours}
         onConfirm={() => setConfirmations((count) => count + 1)}
-        renderExtra={() => (immediate ? null : <p>选择草稿后点击确认提交。</p>)}
+        renderExtra={() => <p>附加说明使用 renderExtra；选择草稿后点击确认提交。</p>}
       />
-      <span>有效确认次数：<output>{confirmations}</output></span>
-      <span>已提交值：<output>{value.join(" – ")}</output></span>
-      <p>默认选择只修改草稿，点击确认后已提交值才会更新。</p>
+      <span>有效确认次数: {confirmations}</span>
+      <span>已提交值: {JSON.stringify(value)}</span>
+      <p>默认选择只修改草稿，点击确认后上方的已提交值才会更新。</p>
     </CSpace>
   );
 }

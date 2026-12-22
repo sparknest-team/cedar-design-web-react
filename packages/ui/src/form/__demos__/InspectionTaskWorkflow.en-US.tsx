@@ -11,9 +11,19 @@ const priorities = [
   { value: "normal", label: "Normal" },
   { value: "urgent", label: "Urgent" },
 ];
-const titleRule = { validator(value: unknown, done: (error?: string) => void) {
-  done(typeof value === "string" && value.trim() ? undefined : "Enter a task name.");
-} };
+const titleRule = {
+  validator(value: unknown, done: (error?: string) => void) {
+    done(typeof value === "string" && value.trim() ? undefined : "Enter a task name.");
+  },
+};
+
+const stepStyle = (active: boolean) => ({
+  padding: "8px 12px",
+  borderRadius: 8,
+  background: "var(--c-color-fill-1)",
+  color: active ? "var(--c-color-primary)" : undefined,
+  fontWeight: active ? 700 : undefined,
+} as const);
 
 export default function InspectionTaskWorkflow() {
   const [task, setTask] = useState(emptyTask);
@@ -74,70 +84,116 @@ export default function InspectionTaskWorkflow() {
   }
 
   return (
-    <section aria-label="Inspection workflow" style={{ display: "grid", gap: 12 }}>
-      <ol style={{ display: "flex", flexWrap: "wrap", gap: "6px 24px" }}>
-        <li aria-current={stage === "edit" ? "step" : undefined}>Input and validation</li>
-        <li aria-current={stage === "review" ? "step" : undefined}>Review and submit</li>
-        <li aria-current={stage === "saved" ? "step" : undefined}>Submitted record</li>
+    <section aria-label="Inspection workflow" style={{ display: "grid", gap: 12, width: "100%", minWidth: 0 }}>
+      <ol aria-label="Task workflow" style={{ display: "flex", flexWrap: "wrap", gap: 12, listStyle: "none", padding: 0, margin: 0 }}>
+        <li aria-current={stage === "edit" ? "step" : undefined} style={stepStyle(stage === "edit")}>
+          01 Input and validation
+        </li>
+        <li aria-current={stage === "review" ? "step" : undefined} style={stepStyle(stage === "review")}>
+          02 Review and submit
+        </li>
+        <li aria-current={stage === "saved" ? "step" : undefined} style={stepStyle(stage === "saved")}>
+          03 Submitted record
+        </li>
       </ol>
       {stage === "edit" && (
-        <CForm aria-label="Inspection task" ref={form} layout="vertical" model={task}
+        <CForm
+          aria-label="Inspection task"
+          ref={form}
+          layout="vertical"
+          model={task}
           onSubmitFailed={() => setMessage("Complete the required fields before submitting.")}
-          onSubmitSuccess={() => { setRetry(false); setStage("review"); setMessage("Review the task before saving."); }}>
+          onSubmitSuccess={() => {
+            setRetry(false);
+            setStage("review");
+            setMessage("Review the task before saving.");
+          }}
+        >
           <CForm.Item field="title" label="Task name" rules={titleRule} feedback>
-            <CInput editMode="direct" value={task.title}
-              onValueChange={title => setTask(previous => ({ ...previous, title: title ?? "" }))} />
+            <CInput
+              editMode="direct"
+              placeholder="Example: Inspect showroom equipment"
+              value={task.title}
+              onValueChange={title => setTask(previous => ({ ...previous, title: title ?? "" }))}
+            />
           </CForm.Item>
           <CForm.Item field="department" label="Responsible department">
-            <CSelect editMode="direct" options={departments} value={task.department}
+            <CSelect
+              editMode="direct"
+              options={departments}
+              value={task.department}
               onValueChange={department => {
                 if (typeof department === "string") setTask(previous => ({ ...previous, department }));
-              }} />
+              }}
+            />
           </CForm.Item>
           <CForm.Item field="priority" label="Task priority">
-            <CSelect editMode="direct" options={priorities} value={task.priority}
+            <CSelect
+              editMode="direct"
+              options={priorities}
+              value={task.priority}
               onValueChange={priority => {
                 if (typeof priority === "string") setTask(previous => ({ ...previous, priority }));
-              }} />
+              }}
+            />
           </CForm.Item>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <CSpace wrap>
             <CButton htmlType="submit" status="primary">Validate and preview</CButton>
             <CButton onClick={fill}>Fill with sample data</CButton>
-          </div>
+          </CSpace>
         </CForm>
       )}
       {stage === "review" && (
         <section aria-label="Confirm inspection task">
           <h4>Confirm inspection task</h4>
-          <dl>
-            <dt>Task name</dt><dd>{task.title}</dd>
-            <dt>Responsible department</dt><dd>{departments.find(option => option.value === task.department)?.label}</dd>
-            <dt>Task priority</dt><dd>{priorities.find(option => option.value === task.priority)?.label}</dd>
+          <dl style={{ display: "grid", gridTemplateColumns: "80px 1fr", gap: 8 }}>
+            <dt>Task name</dt>
+            <dd style={{ margin: 0, overflowWrap: "anywhere" }}>{task.title}</dd>
+            <dt>Responsible department</dt>
+            <dd style={{ margin: 0, overflowWrap: "anywhere" }}>
+              {departments.find(option => option.value === task.department)?.label}
+            </dd>
+            <dt>Task priority</dt>
+            <dd style={{ margin: 0, overflowWrap: "anywhere" }}>
+              {priorities.find(option => option.value === task.priority)?.label}
+            </dd>
           </dl>
           <CCheckbox checked={failNext} disabled={busy} onValueChange={value => setFailNext(value === true)}>
             Simulate the next save failing
           </CCheckbox>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <CButton status="primary" loading={busy} disabled={busy} onClick={save}>
-              {retry ? "Retry submission" : "Confirm submission"}
-            </CButton>
-            <CButton disabled={busy} onClick={() => { setStage("edit"); setMessage(""); }}>Back to editing</CButton>
+          <div style={{ marginTop: 8 }}>
+            <CSpace wrap>
+              <CButton status="primary" loading={busy} disabled={busy} onClick={save}>
+                {retry ? "Retry submission" : "Confirm submission"}
+              </CButton>
+              <CButton disabled={busy} onClick={() => { setStage("edit"); setMessage(""); }}>
+                Back to editing
+              </CButton>
+            </CSpace>
           </div>
         </section>
       )}
-      {stage === "saved" && <div>
-        <h4>Task created</h4>
-        <p>{saved?.title}</p>
-        <CButton onClick={() => { setStage("edit"); setMessage(""); }}>Continue editing</CButton>
-      </div>}
-      <p role="status">{busy ? "Saving locally…" : message}</p>
-      <details>
-        <summary>View submitted record</summary>
-        <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
-          {saved ? JSON.stringify(saved, null, 2) : "No record has been submitted."}
-        </pre>
-      </details>
-      <div><CButton onClick={reset}>Reset workflow</CButton></div>
+      {stage === "saved" && (
+        <div>
+          <h4>Task created</h4>
+          <p>{saved?.title} · {saved?.priority === "urgent" ? "Handle urgently" : "Default handler"}</p>
+          <CButton onClick={() => { setStage("edit"); setMessage(""); }}>Continue editing</CButton>
+        </div>
+      )}
+      <p role="status" aria-live="polite">{busy ? "Saving locally…" : message}</p>
+      <CCollapse defaultValue={["records"]}>
+        <CCollapseItem name="records" title="View submitted record">
+          <pre style={{ margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+            {saved ? JSON.stringify(saved, null, 2) : "No record has been submitted."}
+          </pre>
+        </CCollapseItem>
+      </CCollapse>
+      <div>
+        <CButton onClick={reset}>Reset workflow</CButton>
+      </div>
+      <small style={{ display: "block", color: "var(--c-color-text-2)" }}>
+        This demo saves locally and shows how to combine validation, confirmation, saving, and recovery.
+      </small>
     </section>
   );
 }

@@ -11,24 +11,17 @@ export default function DateRangePickerGrouping() {
 
   return (
     <div style={{ display: "grid", justifyItems: "start", gap: 12, maxWidth: "100%" }}>
-      <div>
-        <CButton
-          size="sm"
-          variant={grouping === "endpoint" ? "tonal" : "text"}
-          aria-pressed={grouping === "endpoint"}
-          onClick={() => setGrouping("endpoint")}
-        >
-          By endpoint
-        </CButton>
-        <CButton
-          size="sm"
-          variant={grouping === "part" ? "tonal" : "text"}
-          aria-pressed={grouping === "part"}
-          onClick={() => setGrouping("part")}
-        >
-          Select in sequence
-        </CButton>
-      </div>
+      <CRadioGroup
+        variant="enclosed"
+        size="sm"
+        aria-label="Range grouping"
+        value={grouping}
+        options={[
+          { label: "By endpoint", value: "endpoint" },
+          { label: "Select in sequence", value: "part" },
+        ]}
+        onValueChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
+      />
       <CCheckbox checked={withTime} onValueChange={(checked) => setWithTime(checked === true)}>
         Include time
       </CCheckbox>

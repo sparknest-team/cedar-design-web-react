@@ -1,3 +1,5 @@
+Display numeric counts, status dots, or custom markers alongside content or standalone, supporting both `floating` corner placement and `inline` layout modes.
+
 ## Basic examples
 
 ### Basic usage

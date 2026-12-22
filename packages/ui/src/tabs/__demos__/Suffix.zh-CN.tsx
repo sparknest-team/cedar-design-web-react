@@ -5,7 +5,7 @@ export default function Suffix() {
   return (
     <CTabs>
       <CTabs.TabsNavs aria-label="配送进度"
-        suffix={<button type="button" aria-pressed={bookmarked} onClick={() => setBookmarked(value => !value)}> 收藏运单 </button>}>
+        suffix={<CCheckbox size="sm" checked={bookmarked} onValueChange={value => setBookmarked(value === true)}>收藏运单</CCheckbox>}>
         <CTabs.TabNav name="overview" title="概览" />
         <CTabs.TabNav name="tracking" title="物流" />
       </CTabs.TabsNavs>

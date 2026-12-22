@@ -43,8 +43,8 @@ export interface EditorOptions<V> {
 }
 export interface FieldEditorHandle { requestOpen(): boolean; focusReference?(): void; focus(): void; blur(): void }
 interface FieldEditorProps<V> {
-  referenceRef?: (element: HTMLSpanElement | null) => void;
-  referenceEvents?: Pick<React.DOMAttributes<HTMLButtonElement>, "onClick" | "onClickCapture" | "onFocus" | "onBlur" | "onKeyDown">;
+  referenceRef?: (element: HTMLElement | null) => void;
+  referenceEvents?: Pick<React.DOMAttributes<HTMLElement>, "onClick" | "onClickCapture" | "onFocus" | "onBlur" | "onKeyDown">;
   onPanelKeyDown?: React.KeyboardEventHandler<HTMLElement>;
   editorRef?: Ref<FieldEditorHandle>;
   focusTarget?: (panel: HTMLElement) => HTMLElement | null;
@@ -114,10 +114,10 @@ export function FieldEditor<V extends EditorValue>({ referenceRef, referenceEven
   if (!equal(value,suppliedValue)) setValue(suppliedValue);
   const { t } = useI18n();
   const [localOpen, setLocalOpen] = useState(options.defaultOpen ?? false);
-  const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null);
-  const [anchor, setAnchor] = useState<HTMLSpanElement | null>(null);
+  const [trigger, setTrigger] = useState<HTMLElement | null>(null);
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
-  const bindAnchor = useCallback((element: HTMLSpanElement | null) => {
+  const bindAnchor = useCallback((element: HTMLElement | null) => {
     setAnchor(element);
     referenceRef?.(element);
   }, [referenceRef]);
@@ -537,12 +537,15 @@ export function FieldEditor<V extends EditorValue>({ referenceRef, referenceEven
   const iconOnly=options.openTriggerTarget==="icon";
   const editText=t("fieldPresentation.edit");
   const actionId=panelId+"-action";
+  const referenceDisabled = blocked || pending;
   return <>
-    <span ref={bindAnchor} className={n("reference-group")} aria-busy={referenceLoading || pending || undefined}
+    <div ref={bindAnchor} className={n("reference-group")} aria-busy={referenceLoading || pending || undefined}
       title={blocked ? undefined : t(options.editMode === "dblclick" ? "fieldPresentation.doubleClickEdit" : "fieldPresentation.clickEdit")}>
     {iconOnly ? blocked ? <output id={id} role="textbox" aria-readonly="true" aria-disabled={disabledByFieldset ? true : referenceAriaDisabled ?? undefined}
-      aria-label={label} aria-labelledby={labelledBy} aria-describedby={description} className={referenceClass + " " + n("reference--icon")}>
-      {text || options.placeholder || "—"}</output> : <span className={referenceClass + " " + n("reference--icon")}>{text || options.placeholder || "—"}</span> : <button type="button" ref={setTrigger} id={open ? undefined : id} disabled={blocked || pending}
+      aria-label={label} aria-labelledby={labelledBy} aria-describedby={description} className={[referenceClass, n("reference--icon"), !text && n("reference-placeholder")].filter(Boolean).join(" ")}>
+      {text || options.placeholder || "—"}</output> : <div className={[referenceClass, n("reference--icon"), !text && n("reference-placeholder")].filter(Boolean).join(" ")}>{text || options.placeholder || "—"}</div> : <div ref={setTrigger} id={open ? undefined : id} role="button"
+      tabIndex={referenceDisabled ? undefined : 0} aria-disabled={referenceDisabled ? true : undefined}
+      data-field-reference={options.editMode ?? "click"}
       className={referenceClass} aria-label={label}
       aria-labelledby={labelledBy} aria-describedby={description} aria-haspopup="dialog"
       aria-expanded={open} aria-controls={open ? panelId : undefined}
@@ -550,19 +553,26 @@ export function FieldEditor<V extends EditorValue>({ referenceRef, referenceEven
       onFocus={referenceEvents?.onFocus} onBlur={referenceEvents?.onBlur}
       onClick={event => {
         referenceEvents?.onClick?.(event);
-        if (open || options.editMode !== "click") return;
+        if (referenceDisabled || open || options.editMode !== "click") return;
         if (event.detail < 2 && hasSelectedText(event.currentTarget)) return;
         request(true);
       }}
-      onDoubleClick={() => { if (!open && options.editMode === "dblclick") request(true); }}
+      onDoubleClick={event => {
+        if (referenceDisabled || open || options.editMode !== "dblclick") return;
+        const selection = event.currentTarget.ownerDocument.getSelection();
+        if (selection && !selection.isCollapsed && selection.containsNode(event.currentTarget, true)) {
+          selection.removeAllRanges();
+        }
+        request(true);
+      }}
       onKeyDown={event => {
         referenceEvents?.onKeyDown?.(event);
-        if (event.defaultPrevented) return;
-        if (event.key === "Enter" || event.key === "F2") {
+        if (referenceDisabled || event.defaultPrevented) return;
+        if (event.key === "Enter" || event.key === " " || event.key === "F2") {
           event.preventDefault();
           if (!open) request(true);
         }
-      }}><span>{text || options.placeholder || "—"}</span></button>}
+      }}><span className={!text ? n("reference-placeholder") : undefined}>{text || options.placeholder || "—"}</span></div>}
     {(referenceLoading || pending) && <Loading size="sm" className="c-pending-feedback" aria-busy="true"/>}
     {!blocked && <button type="button" ref={iconOnly ? setTrigger : undefined} id={iconOnly && !open ? id : undefined}
       className={n("edit")} title={editText} disabled={locked || pending} aria-label={label ? editText+"："+label : editText}
@@ -580,7 +590,7 @@ export function FieldEditor<V extends EditorValue>({ referenceRef, referenceEven
       {labelledBy?.trim() && <span id={actionId} className={n("sr-only")}>{editText}</span>}
       <IconEdit />
     </button>}
-    </span>
+    </div>
     {editor && (target === false || !container ? editor : createPortal(editor, container))}
   </>;
 }

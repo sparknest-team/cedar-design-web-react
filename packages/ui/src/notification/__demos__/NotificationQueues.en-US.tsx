@@ -26,9 +26,11 @@ export default function NotificationQueues() {
 
   return (
     <section aria-label="Positioned notification queues">
-      <button type="button" onClick={open}>Open notifications in both corners</button>{" "}
-      <button type="button" onClick={replaceRight}>Clear and replace top-right notification</button>{" "}
-      <button type="button" onClick={() => Notification.remove(job)}>Remove both notifications by ID</button>
+      <CSpace wrap size={8}>
+        <CButton size="sm" onClick={open}>Open notifications in both corners</CButton>
+        <CButton size="sm" onClick={replaceRight}>Clear and replace top-right notification</CButton>
+        <CButton size="sm" onClick={() => Notification.remove(job)}>Remove both notifications by ID</CButton>
+      </CSpace>
       <p role="status">Close callbacks {dismissals}</p>
     </section>
   );

@@ -1,63 +1,66 @@
 import { useState, type ClipboardEvent } from "react";
-import { useUploader } from "@cedar-design/ui-react/upload";
+import { useUploader, type UploadFileItem } from "@cedar-design/ui-react/upload";
 
-const labels: Record<string, string> = {
+const rejectionMessages: Record<string, string> = {
   "max-files": "最多接收 3 张图片",
-  "max-file-size": "单张图片不得超过 1 MiB",
+  "max-file-size": "单张图片不能超过 1 MiB",
   accept: "仅支持图片文件",
 };
 
 export default function ClipboardImages() {
-  const [error, setError] = useState("");
+  const [files, setFiles] = useState<UploadFileItem[]>([]);
+  const [message, setMessage] = useState("");
+
   const uploader = useUploader({
+    value: files,
+    onValueChange: setFiles,
     accept: "image/*",
     maxFiles: 3,
     maxFileSize: 1024 * 1024,
     autoUpload: false,
-    onRejected: (files) => setError(files.map(({ reason }) => labels[reason] ?? "未能读取文件").join(" · ")),
+    onRejected: (rejected) => {
+      setMessage(rejected.map((item) => rejectionMessages[item.reason] ?? "文件未能读取，请重新选择").join(", "));
+    },
   });
 
-  function add(files: File[]) {
-    setError("");
-    void uploader.addFiles(files);
+  function paste(event: ClipboardEvent<HTMLTextAreaElement>) {
+    const incoming = Array.from(event.clipboardData?.files ?? []);
+    if (!incoming.length) return;
+    event.preventDefault();
+    setMessage("");
+    void uploader.addFiles(incoming);
   }
 
-  function paste(event: ClipboardEvent<HTMLTextAreaElement>) {
-    const files = Array.from(event.clipboardData.files);
-    if (!files.length) return;
-    event.preventDefault();
-    add(files);
+  function addExample() {
+    setMessage("");
+    void uploader.addFiles([
+      new File(['<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"/>'], "local-example.svg", {
+        type: "image/svg+xml",
+      }),
+    ]);
+  }
+
+  function reset() {
+    uploader.reset();
+    setMessage("");
   }
 
   return (
-    <CSpace direction="column" size={12} aria-label="剪贴板图片">
-      <CTextarea aria-label="粘贴图片或文本" placeholder="在这里粘贴图片或文本" onPaste={paste} />
-      <CSpace wrap size={8}>
-        <CButton
-          size="sm"
-          onClick={() => {
-            const image =
-              '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><rect width="24" height="24" fill="#2563eb"/></svg>';
-            add([new File([image], "local-example.svg", { type: "image/svg+xml" })]);
-          }}
-        >
-          加入示例图片
-        </CButton>
-        <CButton
-          size="sm"
-          variant="outline"
-          onClick={() => {
-            uploader.reset();
-            setError("");
-          }}
-        >
-          清空附件
-        </CButton>
+    <CSpace direction="column">
+      <p>将剪贴板图片粘贴到输入区。最多 3 张，每张不超过 1 MiB；只读取文件，不上传。普通文本粘贴仍按原生输入处理。</p>
+      <CTextarea placeholder="在这里粘贴图片或文本" onPaste={paste} />
+      <CSpace wrap>
+        <CButton onClick={addExample}>加入本地示例图片</CButton>
+        <CButton onClick={reset}>清空列表</CButton>
       </CSpace>
-      <p role="status" style={{ margin: 0 }}>
-        已接收文件数 {uploader.fileList.length} · {error}
+      <p role="status">
+        已接收 {files.length} 个文件。{message}
       </p>
-      <ul style={{ margin: 0 }}>{uploader.fileList.map((file) => <li key={file.uid}>{file.name}</li>)}</ul>
+      <ul>
+        {files.map((file) => (
+          <li key={file.uid}>{file.name}</li>
+        ))}
+      </ul>
     </CSpace>
   );
 }

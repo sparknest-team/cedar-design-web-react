@@ -1,39 +1,55 @@
 import { useState } from "react";
+import type { UploadFileItem, UploadListType } from "@cedar-design/ui-react/upload";
 
-const map =
+const sampleUrl =
   "data:image/svg+xml," +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#e1f3ec"/><path d="M10 65h45V20h50" stroke="#266050" stroke-width="5" fill="none"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160"><rect width="240" height="160" fill="#e0e7ff"/><circle cx="180" cy="42" r="20" fill="#fbbf24"/><path d="M0 160L80 50L150 140L190 90L240 160Z" fill="#6750a4"/></svg>',
   );
 
-const sampleItems = [
-  { uid: "example", name: "Route map.svg", type: "image/svg+xml", url: map, status: "success" as const, percent: 100 },
-];
-
-const layoutOptions = [
-  { value: "text", label: "Text" },
-  { value: "picture", label: "Picture list" },
-  { value: "picture-card", label: "Picture card" },
+const initialFiles: UploadFileItem[] = [
+  {
+    uid: "sample-image",
+    name: "landscape.svg",
+    type: "image/svg+xml",
+    url: sampleUrl,
+    status: "success",
+    percent: 100,
+  },
 ];
 
 export default function ListTypes() {
-  const [type, setType] = useState<"text" | "picture" | "picture-card">("text");
+  const [files, setFiles] = useState<UploadFileItem[]>(initialFiles);
+  const [listType, setListType] = useState<UploadListType>("picture");
+
   return (
-    <CSpace direction="column" size={12}>
-      <CSpace align="center">
-        <span>List layout</span>
-        <CSelect
-          aria-label="List layout"
-          value={type}
-          options={layoutOptions}
-          clearable={false}
-          style={{ width: 160 }}
-          onValueChange={(next) => {
-            if (next === "text" || next === "picture" || next === "picture-card") setType(next);
-          }}
-        />
-      </CSpace>
-      <CUpload aria-label="Expense attachments" defaultValue={sampleItems} listType={type} multiple autoUpload={false} />
+    <CSpace className="upload-list-type-demo" direction="column">
+      <CForm>
+        <CFormItem label="List type">
+          <CRadioGroup
+            value={listType}
+            onValueChange={(next) => setListType(next as UploadListType)}
+            aria-label="List type"
+          >
+            <CRadio value="text">text</CRadio>
+            <CRadio value="picture">picture</CRadio>
+            <CRadio value="picture-card">picture-card</CRadio>
+          </CRadioGroup>
+        </CFormItem>
+      </CForm>
+      <p>
+        Switch the layout while keeping the same file list. Add or remove images, then switch again; preview remains
+        available.
+      </p>
+      <CUpload
+        value={files}
+        onValueChange={setFiles}
+        listType={listType}
+        accept="image/*"
+        multiple
+        imageFit="contain"
+      />
+      <p role="status">Selected images: {files.length}</p>
     </CSpace>
   );
 }

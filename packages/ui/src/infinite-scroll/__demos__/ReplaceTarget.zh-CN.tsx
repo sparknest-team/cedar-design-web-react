@@ -18,14 +18,24 @@ export default function ReplaceTarget() {
   }
   return (
     <section>
-      <label>监听目标 <select value={alternate ? "b" : "a"} onChange={event => setAlternate(event.target.value === "b")}>
-        <option value="a">配送列表 A</option><option value="b">配送列表 B</option>
-      </select></label>
-      <label><input type="checkbox" checked={active} onChange={event => setActive(event.target.checked)} /> 挂载监听器</label>
-      <CButton onClick={() => setStatus("idle")}>开启新一轮检查</CButton>
-      <CButton disabled={!active} onClick={() => {
-        setVersions(previous => ({...previous, [selected]: previous[selected] + 1}));
-      }}>替换当前列表</CButton>
+      <CSpace wrap align="center" size={8}>
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="监听目标"
+          value={selected}
+          options={[
+            { label: "配送列表 A", value: "a" },
+            { label: "配送列表 B", value: "b" },
+          ]}
+          onValueChange={next => setAlternate(next === "b")}
+        />
+        <CCheckbox checked={active} onValueChange={checked => setActive(checked === true)}>挂载监听器</CCheckbox>
+        <CButton size="sm" onClick={() => setStatus("idle")}>开启新一轮检查</CButton>
+        <CButton size="sm" disabled={!active} onClick={() => {
+          setVersions(previous => ({...previous, [selected]: previous[selected] + 1}));
+        }}>替换当前列表</CButton>
+      </CSpace>
       {active && (
         <CInfiniteScroll target={target} immediate={false} status={status} onStatusChange={setStatus} onLoad={load}
           finished="本轮检查已完成">

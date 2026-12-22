@@ -168,7 +168,12 @@ export default function FormPresentationState() {
       <p role="status" aria-label="Save status">
         {result}
       </p>
-      <pre aria-label="Current transaction model">{JSON.stringify(model)}</pre>
+      <pre
+        aria-label="Current transaction model"
+        style={{ boxSizing: "border-box", width: "100%", maxHeight: 240, margin: 0, padding: 12, overflow: "auto", whiteSpace: "pre-wrap", overflowWrap: "anywhere", borderRadius: 6, background: "var(--c-color-fill-1)", color: "var(--c-color-text-2)", fontSize: 12, lineHeight: 1.6 }}
+      >
+        {JSON.stringify(model)}
+      </pre>
     </CSpace>
   );
 }

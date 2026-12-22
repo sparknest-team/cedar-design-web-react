@@ -20,10 +20,19 @@ export default function SelectRange() {
           周视图空白处拖选创建，支持向上拖选；网格 60 分钟，指针吸附 15
           分钟，单击新建默认 45 分钟。月视图每天先显示 2 条，可点击“更多日程”。
         </CAlert>
-        <CSpace>
-          <CButton onClick={() => setMode("week")}>拖选排期</CButton>
-          <CButton onClick={() => setMode("month")}>查看月历更多日程</CButton>
-        </CSpace>
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="日历视图"
+          value={mode}
+          options={[
+            { label: "拖选排期", value: "week" },
+            { label: "查看月历更多日程", value: "month" },
+          ]}
+          onValueChange={(next) => {
+            if (next === "week" || next === "month") setMode(next);
+          }}
+        />
         <CScheduler
           value={events}
           onValueChange={setEvents}

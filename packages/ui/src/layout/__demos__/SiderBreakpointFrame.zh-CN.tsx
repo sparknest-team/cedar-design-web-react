@@ -6,9 +6,9 @@ export default function SiderBreakpointFrame() {
   const [mount, setMount] = useState<HTMLElement | null>(null);
   return (
     <section>
-      <CButton size="sm" aria-pressed={wide} onClick={() => setWide((value) => !value)}>
-        {wide ? "收窄预览" : "展开预览"}
-      </CButton>
+      <CCheckbox checked={wide} onValueChange={(value) => setWide(value === true)}>
+        展开预览
+      </CCheckbox>
       <div style={{ overflowX: "auto", marginBlockStart: 8 }}>
         <iframe
           title="工作区预览"

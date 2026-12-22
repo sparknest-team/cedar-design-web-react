@@ -11,7 +11,7 @@ export default function DateRangeTypes() {
   const [quarterRange, setQuarterRange] = useState<CalendarSelection>();
 
   return (
-    <CSpace direction="column">
+    <CSpace direction="column" style={{ width: "100%" }}>
       <CDateRange aria-label="选择日期范围" value={dateRange} onValueChange={setDateRange} style={{ width: 300 }} clearable />
       <CDateRange aria-label="选择周范围" type="week" value={weekRange} onValueChange={setWeekRange} style={{ width: 300 }} clearable />
       <CDateRange aria-label="选择月份范围" type="month" value={monthRange} onValueChange={setMonthRange} style={{ width: 300 }} clearable />

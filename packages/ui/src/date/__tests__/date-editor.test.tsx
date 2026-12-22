@@ -10,6 +10,7 @@ import {
 import { afterEach, expect, it, vi } from "vitest";
 import DateField from "../index";
 import DateRange from "../../date-range";
+import TreeSelect from "../../tree-select";
 afterEach(cleanup);
 
 it.each([false, true])("keeps a staged date locked when the endpoint changes before approval (pending=%s)", async pending => {
@@ -180,4 +181,19 @@ it.each(["direct"] as const)("renders the public DateRange separator in %s, keep
   view.rerender(<DateRange {...props} readPretty renderSeparator={() => <em>Custom separator</em>} />);
   expect(screen.getByText("2026-12-10 through 2026-12-15")).toBeTruthy();
   expect(screen.queryByText("Custom separator")).toBeNull();
+});
+
+it("renders localized placeholder styling on an empty click trigger and reserves emptyText for readPretty", () => {
+  const view = render(<DateField editMode="click" emptyText="Not scheduled" />);
+  const placeholder = view.container.querySelector(".c-field-presentation__reference-placeholder");
+  expect(placeholder?.textContent).toBe("请选择日期");
+  expect(screen.queryByText("Not scheduled")).toBeNull();
+
+  view.rerender(<DateField editMode="click" value="2026-12-10" emptyText="Not scheduled" />);
+  expect(view.container.querySelector(".c-field-presentation__reference-placeholder")).toBeNull();
+  expect(screen.getByText("2026-12-10")).toBeTruthy();
+
+  const treeView = render(<TreeSelect data={[{ label: "Node", value: "node" }]} />);
+  expect(treeView.container.querySelector(".c-field-decorator--size-md")).not.toBeNull();
+  expect(treeView.container.querySelector(".c-field-decorator--size-undefined")).toBeNull();
 });

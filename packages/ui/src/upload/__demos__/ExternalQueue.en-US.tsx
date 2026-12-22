@@ -1,67 +1,72 @@
 import { useRef, useState } from "react";
-
-type AttachmentItem = {
-  uid: string;
-  name?: string;
-  file?: File;
-  status: "ready" | "reading" | "uploading" | "success" | "error" | "canceled" | "removed";
-  percent: number;
-};
+import type { UploadFileItem } from "@cedar-design/ui-react/upload";
 
 export default function ExternalQueue() {
+  const [files, setFiles] = useState<UploadFileItem[]>([]);
   const sequence = useRef(0);
-  const [files, setFiles] = useState<AttachmentItem[]>([]);
-  const uploading = files.some((file) => file.status === "uploading");
-  const retryable = files.some((file) => file.status === "error" || file.status === "canceled");
+
+  const hasUploading = files.some((file) => file.status === "uploading");
+  const hasRetryable = files.some((file) => ["error", "canceled"].includes(file.status));
+
+  function handleRead(file: UploadFileItem) {
+    setFiles((prev) =>
+      prev.map((item) => (item.uid === file.uid ? { ...item, status: "uploading", percent: 40 } : item)),
+    );
+  }
 
   function addExample() {
     const id = ++sequence.current;
-    const file = new File(["Local attachment"], "external-" + id + ".txt", { type: "text/plain" });
-    setFiles((current) => [...current, { uid: "external-" + id, name: file.name, file, status: "uploading", percent: 40 }]);
+    const file = new File(["Local external upload demo."], `external-${id}.txt`, { type: "text/plain" });
+    const item: UploadFileItem = {
+      uid: `external-${id}`,
+      name: file.name,
+      size: file.size,
+      type: file.type,
+      file,
+      status: "uploading",
+      percent: 40,
+    };
+    setFiles((prev) => [...prev, item]);
+  }
+
+  function complete() {
+    setFiles((prev) =>
+      prev.map((file) => (file.status === "uploading" ? { ...file, status: "success", percent: 100 } : file)),
+    );
+  }
+
+  function retry() {
+    setFiles((prev) =>
+      prev.map((file) =>
+        ["error", "canceled"].includes(file.status) ? { ...file, status: "uploading", percent: 40 } : file,
+      ),
+    );
   }
 
   return (
-    <CSpace direction="column" size={12}>
-      <p style={{ margin: 0 }}>The application manages upload progress. Files stay local.</p>
-      <CSpace wrap size={8}>
-        <CButton size="sm" onClick={addExample}>Add sample file</CButton>
-        <CButton
-          size="sm"
-          variant="outline"
-          disabled={!uploading}
-          onClick={() =>
-            setFiles((items) => items.map((file) => (file.status === "uploading" ? { ...file, status: "success", percent: 100 } : file)))
-          }
-        >
-          Complete upload
+    <div>
+      <p>
+        The application manages progress and results. Add a local sample without opening the picker or sending requests.
+      </p>
+      <CSpace wrap>
+        <CButton onClick={addExample}>Add an external upload</CButton>
+        <CButton disabled={!hasUploading} onClick={complete}>
+          Complete externally
         </CButton>
-        <CButton
-          size="sm"
-          variant="outline"
-          disabled={!retryable}
-          onClick={() =>
-            setFiles((items) =>
-              items.map((file) =>
-                file.status === "canceled" || file.status === "error" ? { ...file, status: "uploading", percent: 40 } : file,
-              ),
-            )
-          }
-        >
-          Retry upload
+        <CButton disabled={!hasRetryable} onClick={retry}>
+          Retry externally
         </CButton>
       </CSpace>
       <CUpload
-        editMode="direct"
         value={files}
-        autoUpload={false}
+        onValueChange={setFiles}
+        editMode="direct"
         showRetryButton={false}
-        onChange={(items) =>
-          setFiles(items.map((file) => (file.status === "ready" ? { ...file, status: "uploading", percent: 40 } : file)))
-        }
+        onRead={handleRead}
       />
-      <p role="status" style={{ margin: 0 }}>
-        Queue: {files.map((file) => file.name + ": " + file.status + " (" + file.percent + "%)").join(" · ") || "Empty"}
+      <p>
+        File states: {files.map((file) => `${file.name}: ${file.status} (${file.percent}%)`).join("; ") || "Empty"}
       </p>
-    </CSpace>
+    </div>
   );
 }
