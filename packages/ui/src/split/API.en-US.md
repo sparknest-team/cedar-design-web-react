@@ -1,21 +1,21 @@
-## Split API
+## API
 
 Import `Split` along with `SplitProps`, `SplitInstance`, and `splitProps` from `@cedar-design/ui-react/split`, and load `@cedar-design/ui-react/split/style` for component styles.
 
-### Props
+### Split Props
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `component` | `string` | `'div'` | HTML tag name rendered for the root container. |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Split axis. `'horizontal'` places panes side by side; `'vertical'` places the first pane above the second. |
-| `size` | `number \| string` | - | Controlled size of the first pane, accepting a ratio (`0` to `1`), percentage string, or pixel string (such as `'240px'`). Ratio and percentage inputs emit a ratio number; pixel inputs emit a pixel string. |
-| `defaultSize` | `number \| string` | `0.5` | Initial uncontrolled size of the first pane. Defaults to a `0.5` ratio. |
-| `min` | `number \| string` | - | Minimum size constraint for the first pane. Bounds may mix ratios and pixels and are recalculated when the container changes. |
-| `max` | `number \| string` | - | Maximum size constraint for the first pane. Bounds may mix ratios and pixels and are recalculated when the container changes. |
-| `disabled` | `boolean` | `false` | Disables pointer and keyboard resizing (omitting the separator element when disabled). |
-| `ariaLabel` | `string` | - | Accessible name for the separator (`role="separator"`), falling back to the localized default label when omitted. Arrow keys change size by `10px`, or `50px` with `Shift`; `Home` and `End` move to the bounds. |
+| `component` | HTML tag name rendered for the root container. | `string` | `'div'` |
+| `orientation` | Split axis. `'horizontal'` places panes side by side; `'vertical'` places the first pane above the second. | `'horizontal' \| 'vertical'` | `'horizontal'` |
+| `size` | Controlled size of the first pane, accepting a ratio (`0` to `1`), percentage string, or pixel string (such as `'240px'`). Ratio and percentage inputs emit a ratio number; pixel inputs emit a pixel string. | `number \| string` | - |
+| `defaultSize` | Initial uncontrolled size of the first pane. Defaults to a `0.5` ratio. | `number \| string` | `0.5` |
+| `min` | Minimum size constraint for the first pane. Bounds may mix ratios and pixels and are recalculated when the container changes. | `number \| string` | - |
+| `max` | Maximum size constraint for the first pane. Bounds may mix ratios and pixels and are recalculated when the container changes. | `number \| string` | - |
+| `disabled` | Disables pointer and keyboard resizing (omitting the separator element when disabled). | `boolean` | `false` |
+| `ariaLabel` | Accessible name for the separator (`role="separator"`), falling back to the localized default label when omitted. Arrow keys change size by `10px`, or `50px` with `Shift`; `Home` and `End` move to the bounds. | `string` | - |
 
-### Render Props
+### Split Slots
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ Import `Split` along with `SplitProps`, `SplitInstance`, and `splitProps` from `
 | `resizeTrigger` | `ReactNode` | Custom content replacing the entire resize handle. |
 | `resizeTriggerIcon` | `ReactNode` | Custom icon inside the default resize handle wrapper. |
 
-### Event Callbacks
+### Split Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
@@ -33,6 +33,49 @@ Import `Split` along with `SplitProps`, `SplitInstance`, and `splitProps` from `
 | `onMoving` | `(event: MouseEvent) => void` | Fired continuously while dragging the separator. |
 | `onMoveEnd` | `(event: MouseEvent) => void` | Fired when dragging ends. |
 
-### Ref
+### Split Methods
 
 `ref` (`SplitInstance`) points to the root `HTMLElement` rendered by `component`.
+
+## Types
+
+```ts
+import {
+  Split,
+  type SplitInstance,
+  type SplitProps,
+} from '@cedar-design/ui-react'
+```
+
+```ts
+export type SplitInstance = HTMLElement
+```
+
+## CSS Variables
+
+<!-- component-css-variables:start -->
+
+Use these variables to customize the component. Defaults may vary by the selector condition shown. Each variable applies to the corresponding size, variant and interaction states.
+
+<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
+
+| Variable                              | Default / condition        | Affected styles       |
+| ------------------------------------- | -------------------------- | --------------------- |
+| `--c-split-trigger-background-color`  | `var(--c-color-neutral-3)` | `background-color`    |
+| `--c-split-trigger-font-size-icon`    | `12px`                     | `font-size`, `margin` |
+| `--c-split-trigger-icon-color`        | `var(--c-color-text-1)`    | `color`               |
+| `--c-split-trigger-size-icon-wrapper` | `6px`                      | `height`, `width`     |
+
+</div>
+
+Apply overrides to the rendered component root or the actual popup ancestor. For example, add the following class to that element and replace the value as needed:
+
+```css
+.component-theme {
+  --c-split-trigger-font-size-icon: 12px;
+}
+```
+
+Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. When rendered through a Portal, ordinary CSS variables inherit from the actual DOM mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
+
+<!-- component-css-variables:end -->

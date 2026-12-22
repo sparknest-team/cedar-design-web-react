@@ -1,54 +1,86 @@
 import { useState } from "react";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
+import type { FormFieldEditMode } from "@cedar-design/ui-react/form";
 import type { InputNumberValue } from "@cedar-design/ui-react/input-number";
 
-type EditMode = "direct" | "click" | "dblclick";
-const presentations = [
-  { value: "direct", label: "Direct editing" },
-  { value: "click", label: "Click to edit" },
-  { value: "dblclick", label: "Double-click to edit" },
-];
+const presentations = ["direct", "click", "dblclick"].map(value => ({ value, label: value }));
 
-type Model = {
-  name: string | null;
-  notes: string | null;
-  count: InputNumberValue;
-  code: string | null;
-};
+const outputStyle = {
+  boxSizing: "border-box",
+  width: "100%",
+  minWidth: 0,
+  maxWidth: "100%",
+  maxHeight: 240,
+  margin: 0,
+  padding: 12,
+  overflow: "auto",
+  whiteSpace: "pre-wrap",
+  overflowWrap: "anywhere",
+  borderRadius: 6,
+  background: "var(--c-color-fill-1)",
+  color: "var(--c-color-text-2)",
+  fontSize: 12,
+  lineHeight: 1.6,
+} as const;
 
 export default function FormFieldText() {
-  const [editMode, setEditMode] = useState<EditMode>("direct");
-  const [model, setModel] = useState<Model>({ name: "Delivery request",
-    notes: "Deliver during office hours.", count: 3, code: "123456" });
+  const [editMode, setEditMode] = useState<FormFieldEditMode>("direct");
+  const [model, setModel] = useState<{
+    name: string | null;
+    notes: string | null;
+    count: InputNumberValue;
+    code: string | null;
+  }>({
+    name: "Form input example",
+    notes: "Each field inherits the display and trigger settings above.",
+    count: 3,
+    code: "123456",
+  });
 
   return (
-    <CConfigProvider locale={cedarEnUS}>
-      <section aria-label="Text and numeric fields">
-        <CForm.Item layout="vertical" label="Field presentation">
-          <CRadioGroup aria-label="Field presentation" options={presentations}
-            variant="enclosed" size="sm" value={editMode} editMode="direct"
-            onValueChange={mode => {
-              if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
-            }}/>
-        </CForm.Item>
-        <CForm model={model} editMode={editMode}>
-          <CForm.Item field="name" label="Single-line text">
-            <CInput value={model.name} onValueChange={name => setModel(previous => ({ ...previous, name }))}/>
-          </CForm.Item>
-          <CForm.Item field="notes" label="Multiline text">
-            <CTextarea value={model.notes} onValueChange={notes => setModel(previous => ({ ...previous, notes }))}/>
-          </CForm.Item>
-          <CForm.Item field="count" label="Quantity">
-            <CInputNumber min={0} max={100} value={model.count}
-              onValueChange={count => setModel(previous => ({ ...previous, count }))}/>
-          </CForm.Item>
-          <CForm.Item field="code" label="Verification code">
-            <CVerificationCode aria-label="Six-digit verification code" length={6} value={model.code}
-              onValueChange={code => setModel(previous => ({ ...previous, code }))}/>
-          </CForm.Item>
-        </CForm>
-        <pre aria-label="Current model">{JSON.stringify(model, null, 2)}</pre>
-      </section>
-    </CConfigProvider>
+    <CSpace direction="column" align="stretch" size={16}>
+      <CFormItem layout="vertical" size="sm" label="Field presentation">
+        <CRadioGroup
+          aria-label="Field presentation"
+          options={presentations}
+          variant="enclosed"
+          size="sm"
+          value={editMode}
+          editMode="direct"
+          onValueChange={mode => {
+            if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
+          }}
+        />
+      </CFormItem>
+      <CForm model={model} editMode={editMode}>
+        <CFormItem field="name" label="Single-line text">
+          <CInput
+            value={model.name}
+            onValueChange={name => setModel(previous => ({ ...previous, name }))}
+          />
+        </CFormItem>
+        <CFormItem field="notes" label="Multiline text">
+          <CTextarea
+            value={model.notes}
+            onValueChange={notes => setModel(previous => ({ ...previous, notes }))}
+          />
+        </CFormItem>
+        <CFormItem field="count" label="Quantity">
+          <CInputNumber
+            min={0}
+            max={100}
+            value={model.count}
+            onValueChange={count => setModel(previous => ({ ...previous, count }))}
+          />
+        </CFormItem>
+        <CFormItem field="code" label="Verification code">
+          <CVerificationCode
+            length={6}
+            value={model.code}
+            onValueChange={code => setModel(previous => ({ ...previous, code }))}
+          />
+        </CFormItem>
+      </CForm>
+      <pre aria-label="Current model" style={outputStyle}>{JSON.stringify(model, null, 2)}</pre>
+    </CSpace>
   );
 }

@@ -36,12 +36,21 @@ export default function SchedulerAssignmentLoad() {
           每条日程可配置资源占用量和角色。两条各占 0.5 的日程恰好占满容量
           1；尝试新增一条可验证阻止或提醒策略。详情中可直接修改分配信息，资源表头显示本日峰值负载。
         </CAlert>
-        <CSpace>
-          <CButton onClick={() => setPolicy({})}>超载时阻止</CButton>
-          <CButton onClick={() => setPolicy({ capacity: "warn" })}>
-            超载时提醒
-          </CButton>
-          <CButton onClick={add}>新增 0.5 占用</CButton>
+        <CSpace wrap align="center">
+          <CRadioGroup
+            variant="enclosed"
+            size="sm"
+            aria-label="超载策略"
+            value={policy.capacity === "warn" ? "warn" : "block"}
+            options={[
+              { label: "超载时阻止", value: "block" },
+              { label: "超载时提醒", value: "warn" },
+            ]}
+            onValueChange={(next) =>
+              setPolicy(next === "warn" ? { capacity: "warn" } : {})
+            }
+          />
+          <CButton size="sm" onClick={add}>新增 0.5 占用</CButton>
         </CSpace>
         <CScheduler
           ref={scheduler}

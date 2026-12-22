@@ -1,3 +1,5 @@
+Display structured collections of text, media, and actions with optional bounded scrolling and virtualization.
+
 ## Basic examples
 
 ### Basic usage

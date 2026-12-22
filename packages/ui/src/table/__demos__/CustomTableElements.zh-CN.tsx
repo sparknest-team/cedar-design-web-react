@@ -64,8 +64,9 @@ export default function CustomTableElements() {
         data={data}
         columns={columns}
         rowClass="common-row"
+        cellEvents={() => ({ className: "my-td" })}
         renderRow={({ props }) => (
-          <tr
+          <CTr
             {...props}
             className={[props.className, "my-tr"].filter(Boolean).join(" ")}
             onContextMenu={(event) => {
@@ -73,12 +74,6 @@ export default function CustomTableElements() {
               props.onContextMenu?.(event);
               setCount((n) => n + 1);
             }}
-          />
-        )}
-        renderCellElement={({ props }) => (
-          <td
-            {...props}
-            className={[props.className, "my-td"].filter(Boolean).join(" ")}
           />
         )}
       />

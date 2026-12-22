@@ -100,9 +100,9 @@ export default function ProjectDashboard({ detailHref }: { detailHref?: (id: str
                   suffix={
                     <CSpace size="sm">
                       {detailHref && (
-                        <a className="ds-md-link" data-docs-link href={detailHref(task.id)}>
+                        <CLink data-docs-link href={detailHref(task.id)} status="primary">
                           查看档案
-                        </a>
+                        </CLink>
                       )}
                       <CButton
                         size="sm"

@@ -1229,7 +1229,7 @@ it("updates grouped text field classes without losing focus, text or password vi
     expect(view.container.querySelector(".dispatch-" + part)).toBeNull();
   }
   view.rerender(group("parcel", true));
-  expect(Array.from(view.container.querySelectorAll(".parcel-field-presentation__read"), node => node.textContent)).toEqual(["234", "abc"]);
+  expect(Array.from(view.container.querySelectorAll(".parcel-field-presentation__read.parcel-field-presentation__read--size-sm"), node => node.textContent)).toEqual(["234", "abc"]);
 });
 
 it("preserves selected reference text and labels the separate edit icon with the field name", () => {

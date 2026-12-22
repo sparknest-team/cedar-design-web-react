@@ -9,12 +9,12 @@ export default function JumperDraft() {
   return (
     <CConfigProvider locale={cedarZhCN}>
       <section>
-        <button type="button" onPointerDown={event => {
+        <CButton size="sm" onPointerDown={event => {
           const input = region.current?.querySelector("input");
           if (input && input.ownerDocument.activeElement === input) event.preventDefault();
         }} onClick={() => setCompact(value => !value)}>
           {compact ? "展开分页" : "收窄分页"}
-        </button>
+        </CButton>
         <p role="status">当前页 {page}</p>
         <div ref={region} style={{ width: compact ? 210 : 540, maxWidth: "100%" }}>
           <CPagination aria-label="订单分页" total={120} modelValue={page} onChange={setPage} compactBreakpoint={250} />

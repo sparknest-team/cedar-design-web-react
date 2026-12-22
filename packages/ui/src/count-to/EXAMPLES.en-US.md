@@ -1,8 +1,10 @@
+Animate a number from a starting value to a target value.
+
 ## Basic examples
 
 ### Basic usage
 
-Animate a count from zero to the target.
+Animate a count from `from` (default `0`) to `to`.
 
 <demo src="./__demos__/CountToBasic.en-US.tsx"></demo>
 
@@ -10,23 +12,23 @@ Animate a count from zero to the target.
 
 ### Precision, duration and easing
 
-Compare precision, duration, and easing with the same target.
+Compare final `precision` and the effect of `duration` and `timingFunction` easing on number transitions. Manual playback remains separate.
 
 <demo src="./__demos__/CountToSettings.en-US.tsx"></demo>
 
 ## Customization and slots
 
-### Custom content
+### Custom
 
-Use the render prop to group the digits of the current value.
+Use the `children` render prop `({ value }) => ReactNode` to format and style the displayed value.
 
 <demo src="./__demos__/CountToCustom.en-US.tsx"></demo>
 
 ## Interaction and control
 
-### Manual control
+### Manual
 
-Start, pause, resume, or reset the animation through its instance.
+Set `autoStart={false}` and start, pause, resume, or reset playback through the component ref methods.
 
 <demo src="./__demos__/CountToDemo.en-US.tsx"></demo>
 
@@ -34,24 +36,18 @@ Start, pause, resume, or reset the animation through its instance.
 
 ### Scientific notation and decimal floor
 
-Change precision to see how negative and scientific-notation values round down.
+`precision` is an integer from -292 to 292. Fractional and nonfinite precision falls back to `0`; out-of-range integers are clamped, and unsupported inputs produce a development prop warning. String precision keeps `parseFloat` conversion. Negative precision rounds at tens, hundreds, and larger decimal places. The result is a `number` rounded toward negative infinity without trailing-zero padding and may use scientific notation. Changing `precision` only reformats the current value. IEEE-754 representability still applies; animation values are not decimal accounting values.
 
 <demo src="./__demos__/CountToFloor.en-US.tsx"></demo>
 
 ### Zero duration and replay
 
-Zero duration reaches the target on the next frame. Reset to run it again.
+`duration` is a finite nonnegative number of milliseconds. Zero reaches the target on the next frame. Negative, `NaN`, and infinite values produce development prop diagnostics and safely behave as zero without continuing to request animation frames. Pausing or unmounting before that frame cancels completion. String durations retain `parseFloat` conversion. `reset` reads `autoStart` again, and `onEnd` remains a synchronous notification callback whose return value is not awaited.
 
 <demo src="./__demos__/CountToZero.en-US.tsx"></demo>
 
 ### Change easing and replay
 
-A new curve takes effect after reset. Resuming a paused animation keeps the original curve.
+Changing `timingFunction` affects the next `reset`, including resets caused by `from`, `to`, or `duration` changes, without restarting the current animation. `pause` / `start` resumes the existing curve; `reset` creates a fresh playback using the latest function. Clearing the function restores linear easing. A curve may reach the target early, but `onEnd` still reports completion of the configured duration.
 
 <demo src="./__demos__/CountToEasing.en-US.tsx"></demo>
-
-## Additional examples
-
-### Compare animation settings
-
-<demo src="./__demos__/AnimationSettings.en-US.tsx"></demo>

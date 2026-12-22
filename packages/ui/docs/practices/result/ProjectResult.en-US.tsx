@@ -87,14 +87,14 @@ export default function ProjectResult({
                 {current.cta}
               </CButton>
               {listHref && (
-                <a className="ds-md-link" data-docs-link href={listHref}>
+                <CLink data-docs-link href={listHref} status="primary">
                   Back to Station List
-                </a>
+                </CLink>
               )}
               {detailHref && (
-                <a className="ds-md-link" data-docs-link href={detailHref("ST-101")}>
+                <CLink data-docs-link href={detailHref("ST-101")} status="primary">
                   Inspect Linked Order
-                </a>
+                </CLink>
               )}
             </CSpace>
           }

@@ -5,12 +5,14 @@ export default function PopoverPositioning() {
   const [fit, setFit] = useState(true);
   return (
     <section>
-      <label><input type="checkbox" checked={rtl} onChange={event => setRtl(event.target.checked)} /> Right to left</label>{" "}
-      <label><input type="checkbox" checked={fit} onChange={event => setFit(event.target.checked)} /> Fit reference width</label>
+      <CSpace wrap size={12}>
+        <CCheckbox checked={rtl} onValueChange={checked => setRtl(checked === true)}>Right to left</CCheckbox>
+        <CCheckbox checked={fit} onValueChange={checked => setFit(checked === true)}>Fit reference width</CCheckbox>
+      </CSpace>
       <div dir={rtl ? "rtl" : "ltr"} style={{ marginBlockStart: 12 }}>
         <CPopover placement="bottom-start" popupOffset={16} autoFitPopupWidth={fit} autoFitPosition={false}
           title="Delivery window" content="By 4 pm on Friday.">
-          <button type="button" style={{ width: 220 }}>View delivery window</button>
+          <CButton size="sm" style={{ width: 220 }}>View delivery window</CButton>
         </CPopover>
       </div>
     </section>

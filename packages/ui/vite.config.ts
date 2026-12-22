@@ -3,7 +3,8 @@ import { CedarResolver } from "../resolver/index.cjs";
 import { defineConfig } from "vite";
 import { demoSourceModules, emitLocalizedRouteHtml, localizedDocsPages, standaloneDemoSources } from "@sparknest/ui-doc-preview-react/vite";
 import react from "@vitejs/plugin-react";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { docLanguages, localizedComponentPages, localizedGuidePages } from "./docs/doc-routes.ts";
 import { documentationReference } from "./docs/reference-assets.ts";
@@ -11,6 +12,8 @@ import { standaloneSource } from "./docs/standalone-source.ts";
 import { uiSourceEntries } from "./source-entries.ts";
 // Lightning CSS Features.DirSelector. Preserve direction independently of page language.
 const preserveDirSelector = 1 << 2;
+const localPreviewRoot = fileURLToPath(new URL("../../../design-ui-react/packages/ui-doc-preview", import.meta.url));
+const hasLocalPreview = existsSync(resolve(localPreviewRoot, "dist/index.js"));
 const resolverIdentifiers: string[] = (
   JSON.parse(readFileSync(fileURLToPath(new URL("../resolver/registry.json", import.meta.url)), "utf8")) as [string, unknown][]
 ).map(([name]) => name);
@@ -48,9 +51,19 @@ export default defineConfig({
     uiSourceEntries,
   ],
   base: "./",
+  optimizeDeps: hasLocalPreview ? { exclude: ["@sparknest/ui-doc-preview-react"] } : undefined,
+  server: hasLocalPreview
+    ? { fs: { allow: [fileURLToPath(new URL("../..", import.meta.url)), localPreviewRoot] } }
+    : undefined,
   resolve: {
     dedupe: ["react", "react-dom"],
     alias: {
+      ...(hasLocalPreview
+        ? {
+            "@sparknest/ui-doc-preview-react/style.css": resolve(localPreviewRoot, "src/style.css"),
+            "@sparknest/ui-doc-preview-react": resolve(localPreviewRoot, "dist/index.js"),
+          }
+        : {}),
       "@cedar-design/icons-react/style.css": fileURLToPath(new URL("../icons/style.css", import.meta.url)),
       "@cedar-design/icons-react": fileURLToPath(new URL("../icons/src", import.meta.url)),
       "@cedar-design/shared-react": fileURLToPath(
@@ -72,7 +85,7 @@ export default defineConfig({
           groups: [
             { name: "vendor-react", test: /node_modules\/(?:react|react-dom|scheduler)\// },
             { name: "vendor-prism", test: /node_modules\/prism-react-renderer\// },
-            { name: "vendor-docs-shell", test: /@sparknest\/ui-doc-preview-react/ },
+            { name: "vendor-docs-shell", test: /(?:@sparknest\/ui-doc-preview-react|packages\/ui-doc-preview\/)/ },
             { name: "vendor-icons", test: /packages\/icons\// },
             {
               name: "vendor-ui-core",

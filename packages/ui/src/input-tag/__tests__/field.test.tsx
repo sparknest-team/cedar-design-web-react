@@ -81,7 +81,7 @@ it("sizes the editable text beside tags and keeps a focused wrapped input in vie
     return this.classList.contains("c-input-tag__mirror") ? (this.textContent?.length ?? 0) * 8 : 0;
   });
   try {
-    const view = render(<InputTag placeholder="Labels" hint={false} />);
+    const view = render(<InputTag placeholder="Labels" />);
     const input = screen.getByRole<HTMLInputElement>("textbox");
     const container = input.parentElement!;
     Object.defineProperty(container, "scrollHeight", {configurable: true, value: 96});
@@ -185,4 +185,17 @@ it("discards a suspended IME buffer and publishes only a new composition", () =>
   fireEvent.change(field, {target:{value:"新标签"}});
   fireEvent.compositionEnd(field);
   expect(onInputValueChange.mock.calls.map(([text]) => text)).toEqual(["新标签"]);
+});
+
+it("defaults to a native placeholder without floating hint and permits explicit hint opt-in", () => {
+  const view = render(<InputTag defaultValue={["示例"]} placeholder="请输入" />);
+  expect(view.container.querySelector(".c-field-decorator--hint")).toBeNull();
+  expect(screen.getByRole<HTMLInputElement>("textbox").hasAttribute("placeholder")).toBe(false);
+
+  view.rerender(<InputTag defaultValue={[]} value={[]} placeholder="请输入" />);
+  expect(view.container.querySelector(".c-field-decorator--hint")).toBeNull();
+  expect(screen.getByRole<HTMLInputElement>("textbox").placeholder).toBe("请输入");
+
+  view.rerender(<InputTag value={["示例"]} placeholder="请输入" hint />);
+  expect(view.container.querySelector(".c-field-decorator--hint")).not.toBeNull();
 });

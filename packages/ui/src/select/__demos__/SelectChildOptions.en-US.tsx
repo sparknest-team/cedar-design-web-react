@@ -1,11 +1,12 @@
 import { useState } from "react";
-import type { SelectProps } from "@cedar-design/ui-react/select";
+
+type DemoSelectValue = string | number | boolean | Record<string, unknown> | (string | number | boolean | Record<string, unknown>)[] | null | undefined;
 
 export default function SelectChildOptions() {
   const [multiple, setMultiple] = useState(true);
   const [filterable, setFilterable] = useState(true);
   const [disabled, setDisabled] = useState(false);
-  const [value, setValue] = useState<SelectProps["value"]>([]);
+  const [value, setValue] = useState<DemoSelectValue>([]);
 
   return (
     <CSpace direction="column">

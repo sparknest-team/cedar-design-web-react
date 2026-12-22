@@ -2,13 +2,13 @@
 
 [Time text entry](__demos__/TimeTextEntry.en-US.tsx)
 
-`emptyValues` controls which model values count as empty. `emptyValue` sets the value submitted on clear. A field's empty-value list overrides Form.Item and Form settings and also applies to required validation. [Required time with a custom empty value](__demos__/RequiredTime.en-US.tsx)
+`emptyValues` controls which model values count as empty. `emptyValue` sets the value submitted on clear. A field's empty-value list overrides Form.Item and Form settings and also applies to required validation.
 
 [Time bounds](__demos__/TimeBounds.en-US.tsx)
 
 [Selection and commit events](__demos__/SelectionEvents.en-US.tsx)
 
-If a controlled popup stays open after confirmation, the same draft submits once. Selecting a new time allows another confirmation. [See the example](./__demos__/RejectedClose.en-US.tsx).
+If a controlled popup stays open after confirmation, the same draft submits once. Selecting a new time allows another confirmation.
 
 [Field example](__demos__/TimeExample.en-US.tsx)
 
@@ -40,23 +40,22 @@ export default function PickupSchedule() {
   return <div>
     <CTime name="pickupTime" required aria-label="Pickup time" value={pickup} onValueChange={setPickup} format="HH:mm"
       min="09:00" max="17:30" step={{minute:15}}/>
-    <form onSubmit={event => {
-      event.preventDefault();
-      const hours = new FormData(event.currentTarget).getAll("pickupHours");
+    <CForm onSubmit={(_result, event) => {
+      const hours = new FormData(event.target as HTMLFormElement).getAll("pickupHours");
       setSavedHours(hours.join(" – "));
     }}>
       <CTimeRange name="pickupHours" required emptyValue={() => []} rangeGrouping="endpoint" defaultValue={["22:00", "02:00"]} format="HH:mm" showNextDay
         placeholder={["Start time", "End time"]}/>
-      <button type="submit">Save hours</button>
+      <CButton htmlType="submit">Save hours</CButton>
       <output>{savedHours}</output>
-    </form>
+    </CForm>
     <CTime editMode="dblclick" aria-label="Dispatch cutoff" defaultValue="16:00" format="HH:mm"
       step={{minute:15}}/>
     <CTime value={reminder} onValueChange={setReminder} format="HH:mm" step={{minute:15}}
       open={open} onOpenChange={setOpen}>
-      <button type="button" aria-haspopup="dialog" aria-expanded={open}>
+      <CButton htmlType="button" aria-haspopup="dialog" aria-expanded={open}>
         Reminder {typeof reminder === "string" ? reminder : ""}
-      </button>
+      </CButton>
     </CTime>
   </div>;
 }
@@ -65,8 +64,6 @@ export default function PickupSchedule() {
 Use `TimeEmits` for field events such as opening or clearing, and `TimeSlots` for custom field content. For a standalone panel, use `TimePickerEmits` and `TimePickerSlots`. For a range panel, pass `"time-range"` as the type argument.
 
 ## TimePicker
-
-[Panel options and interaction example](__demos__/TimePickerOptions.en-US.tsx)
 
 Try selecting a draft, replacing it externally, and switching to immediate submission. [Complete confirmation example](./__demos__/TimePanelDemo.en-US.tsx)
 

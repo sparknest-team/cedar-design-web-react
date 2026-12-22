@@ -3,7 +3,7 @@ const columns = [{ title: "Data mode", dataIndex: "name" }];
 const data = [
   {
     key: "row",
-    name: "uses the same value as the native slot loading Contract",
+    name: "Uses the same loading contract as structural table content",
   },
 ];
 export default function LoadingOrders() {
@@ -28,29 +28,29 @@ export default function LoadingOrders() {
         pagination={false}
       />
       <CTable loading={loading} pagination={false}>
-        <thead>
-          <tr>
-            <th>Native slot</th>
-            <th>Keep edits</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Toggle loading without recreating rows.</td>
-            <td>
+        <CThead>
+          <CTr>
+            <CTh>Native slot</CTh>
+            <CTh>Keep edits</CTh>
+          </CTr>
+        </CThead>
+        <CTbody>
+          <CTr>
+            <CTd>Toggle loading without recreating rows.</CTd>
+            <CTd>
               <CInput
                 value={draft}
                 onValueChange={(value) => setDraft(value ?? "")}
                 editMode="direct"
                 aria-label="Table draft"
               />
-            </td>
-          </tr>
-        </tbody>
+            </CTd>
+          </CTr>
+        </CTbody>
       </CTable>
       <small>
-        loading Loading is controlled by application state. Type a draft and
-        toggle loading to see it retained.
+        Loading is controlled by application state. Type a draft and toggle
+        loading to see it retained.
       </small>
     </CSpace>
   );

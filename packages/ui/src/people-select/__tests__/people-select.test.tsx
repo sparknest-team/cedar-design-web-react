@@ -373,14 +373,14 @@ it.each(["direct", "click"] as const)("rejects old directory data during the nex
 it("shows unmatched people in the closed reference in model order", () => {
   const view = render(<PeopleSelect multiple editMode="click" value={["lin", "missing", "ada"]}
     options={[ada, lin]} fallbackOption={false} defaultText="Unavailable" />);
-  expect(view.container.querySelector('button[aria-haspopup="dialog"]')?.textContent).toContain("Lin Chen, Unavailable, Ada Lovelace");
+  expect(view.container.querySelector('[role="button"][aria-haspopup="dialog"]')?.textContent).toContain("Lin Chen, Unavailable, Ada Lovelace");
   view.rerender(<PeopleSelect editMode="click" value="missing" options={[ada, lin]}
     label="Old name" fallbackOption={false} defaultText="Unavailable" />);
-  expect(view.container.querySelector('button[aria-haspopup="dialog"]')?.textContent).toContain("Unavailable");
-  expect(view.container.querySelector('button[aria-haspopup="dialog"]')?.textContent).not.toContain("Old name");
+  expect(view.container.querySelector('[role="button"][aria-haspopup="dialog"]')?.textContent).toContain("Unavailable");
+  expect(view.container.querySelector('[role="button"][aria-haspopup="dialog"]')?.textContent).not.toContain("Old name");
   view.rerender(<PeopleSelect editMode="click" value="missing" options={[{ value: "missing", label: "New name" }]}
     fallbackOption={false} defaultText="Unavailable" />);
-  expect(view.container.querySelector('button[aria-haspopup="dialog"]')?.textContent).toContain("New name");
+  expect(view.container.querySelector('[role="button"][aria-haspopup="dialog"]')?.textContent).toContain("New name");
 });
 
 it("keeps draft names across remote results and carries the names to the confirmed field", async () => {
@@ -397,8 +397,8 @@ it("keeps draft names across remote results and carries the names to the confirm
   fireEvent.click(within(dialog).getByRole("button", { name: /确定|确认|confirm/i }));
   await waitFor(() => expect(view.queryByRole("dialog")).toBeNull());
   expect(changed.mock.calls).toEqual([[["ada", "lin"]]]);
-  expect(view.container.querySelector('button[aria-haspopup="dialog"]')?.textContent).toContain("Ada Lovelace");
-  expect(view.container.querySelector('button[aria-haspopup="dialog"]')?.textContent).toContain("Lin Chen");
+  expect(view.container.querySelector('[role="button"][aria-haspopup="dialog"]')?.textContent).toContain("Ada Lovelace");
+  expect(view.container.querySelector('[role="button"][aria-haspopup="dialog"]')?.textContent).toContain("Lin Chen");
 });
 
 const grace = { value: "grace", label: "Grace Hopper" };

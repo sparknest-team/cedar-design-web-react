@@ -47,7 +47,7 @@ export default function DeliveryFields() {
           aria-label="编辑配送日期范围"
           editMode="click"
           renderExtra={() => <p>通过底部确认按钮保存更改。</p>}
-          actions={({selectNow, nowDisabled}) => <button type="button" disabled={nowDisabled} onClick={selectNow}>将当前端点设为今天</button>}
+          actions={({selectNow, nowDisabled}) => <CButton disabled={nowDisabled} onClick={selectNow}>将当前端点设为今天</CButton>}
           value={editingWindow}
           onChange={(next) => {
             if (

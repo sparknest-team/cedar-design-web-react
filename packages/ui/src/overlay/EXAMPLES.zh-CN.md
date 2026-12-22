@@ -1,19 +1,9 @@
+用于在页面内容上方创建背景层，并可承载需要强调的内容。
+
 ## 基础示例
 
-### 基础用法
+### 基本使用
 
-打开背景层，点击背景区域或按 Escape 关闭。
+通过 `open` 与 `onOpenChange` 控制显示状态。默认点击背景区域或按 Escape 会关闭；点击子内容不会关闭。
 
 <demo src="./__demos__/BackdropDemo.zh-CN.tsx"></demo>
-
-### 遮罩内容
-
-保留输入草稿，重新打开后继续编辑。
-
-<demo src="./__demos__/OverlayContent.zh-CN.tsx"></demo>
-
-### 点击事件
-
-观察直接点击背景的通知，控制是否因此关闭。
-
-<demo src="./__demos__/OverlayClick.zh-CN.tsx"></demo>

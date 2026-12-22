@@ -11,10 +11,9 @@ export default function FixedFileMenu() {
   return (
     <CConfigProvider locale={cedarEnUS}>
       <div style={{ maxHeight: 150, overflow: "auto", padding: 12 }}>
-        <label>
-          <input type="checkbox" checked={fixed} onChange={event => setFixed(event.target.checked)} />
+        <CCheckbox checked={fixed} onValueChange={checked => setFixed(checked === true)}>
           Fixed positioning
-        </label>
+        </CCheckbox>
         <p>Scroll the list and check that the menu follows the file button.</p>
         <CMenu strategy={fixed ? "fixed" : "absolute"} updateAtScroll options={actions}>
           <CButton>Quarterly reports</CButton>

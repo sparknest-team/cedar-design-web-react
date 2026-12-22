@@ -1,20 +1,16 @@
 import { useState } from "react";
 
 export default function InputTagLoadingState() {
-  const [busy, setBusy] = useState(false);
+  const [loading, setLoading] = useState(true);
   return (
-    <CSpace direction="column" size={12}>
-      <CSpace align="center">
-        <CSwitch aria-label="Loading" value={busy} onValueChange={(next) => setBusy(next === true)} />
-        <span>Loading</span>
-      </CSpace>
-      <CInputTag
-        aria-label="Delivery tags with loading"
-        loading={busy}
-        loadingMode="line"
-        placeholder="Type a draft while loading"
-        defaultValue={["Current tag"]}
-      />
+    <CSpace direction="column" style={{ width: "100%" }} size={16}>
+      <CForm layout="vertical">
+        <CFormItem label="Loading">
+          <CSwitch aria-label="Loading" value={loading} onValueChange={(next) => setLoading(next === true)} />
+        </CFormItem>
+      </CForm>
+      <CInputTag aria-label="Controlled loading tag input" loading={loading} defaultValue={["Example"]} />
+      <p style={{ margin: 0 }}>Loading is controlled by business state.</p>
     </CSpace>
   );
 }

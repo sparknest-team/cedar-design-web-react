@@ -77,7 +77,7 @@ export default function ShipmentWorkbench() {
         item.key === row.key ? { ...item, status: "Completed" } : item,
       ),
     );
-    setMessage(`Completed“${row.name}”, Counts and list synchronized.`);
+    setMessage(`Completed "${row.name}", counts and list synchronized.`);
   }
   const columns: TableColumnData[] = [
     { title: "Task", dataIndex: "name" },

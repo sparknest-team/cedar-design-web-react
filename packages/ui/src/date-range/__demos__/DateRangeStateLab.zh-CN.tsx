@@ -5,14 +5,14 @@ type CalendarSelection = CalendarDay | CalendarDay[];
 
 export default function DateRangeStateLab() {
   const [readOnly, setReadOnly] = useState(false);
-  const [error, setError] = useState(false);
   const [value, setValue] = useState<CalendarSelection>(["2026-10-23", "2026-10-25"]);
 
   return (
     <CSpace direction="column" size={16}>
       <CSpace wrap>
-        <CCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>readonly</CCheckbox>
-        <CCheckbox checked={error} onValueChange={(next) => setError(next === true)}>error</CCheckbox>
+        <CCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>
+          readonly
+        </CCheckbox>
       </CSpace>
       <CDateRange
         aria-label="选择日期范围"
@@ -20,7 +20,6 @@ export default function DateRangeStateLab() {
         onValueChange={setValue}
         valueFormat="YYYY-MM-DD"
         readOnly={readOnly}
-        status={error ? "danger" : undefined}
       />
     </CSpace>
   );

@@ -12,10 +12,9 @@ export default function ControlledSearchCriteria() {
   const [model, setModel] = useState<Record<string, unknown>>({ key: "R-218" });
   return (
     <div>
-      <label>
-        <input type="checkbox" checked={locked} onChange={event => setLocked(event.target.checked)} />
+      <CCheckbox checked={locked} onValueChange={checked => setLocked(checked === true)}>
         保持当前搜索字段
-      </label>
+      </CCheckbox>
       <CSearch aria-label="工单关键词" modelField={field} fields={fields}
         model={model} onModelFieldChange={next => { if (!locked) setField(next); }}
         onModelChange={next => { if (!locked) setModel(next); }} searchButton buttonText="查找"

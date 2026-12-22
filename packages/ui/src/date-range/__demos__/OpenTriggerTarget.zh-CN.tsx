@@ -9,7 +9,7 @@ export default function OpenTriggerTarget() {
   const [value, setValue] = useState<CalendarSelection>(["2026-10-27", "2026-10-28"]);
 
   return (
-    <CSpace direction="column" size={12}>
+    <CSpace direction="column">
       <CRadioGroup
         aria-label="面板打开区域"
         value={target}
@@ -19,18 +19,17 @@ export default function OpenTriggerTarget() {
           { label: "仅右侧图标", value: "icon" },
         ]}
       />
-      <CSpace align="center">
+      <label style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
         <CSwitch aria-label="允许编辑 / 搜索" value={editable} onValueChange={(next) => setEditable(next === true)} />
         <span>允许编辑 / 搜索</span>
-      </CSpace>
+      </label>
       <CDateRange
-        aria-label="配送日期范围"
-        placeholder={["开始日期", "结束日期"]}
+        aria-label="选择日期范围"
+        value={value}
+        onValueChange={setValue}
         editMode="direct"
         openTriggerTarget={target}
         inputEditable={editable}
-        value={value}
-        onValueChange={setValue}
       />
       <p>关闭编辑后，可以复制已有文本；仅图标模式下编辑不会展开。</p>
     </CSpace>

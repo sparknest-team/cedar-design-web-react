@@ -1,3 +1,7 @@
+Display the time remaining until a target duration expires, with pause, reset, and millisecond precision. `time` is a duration in milliseconds; pass `deadline - Date.now()` to count down toward a specific timestamp.
+
+Countdown refreshes business remaining time on animation frames rather than visual interpolation, unaffected by CSS duration or reduced-motion settings. Pausing freezes the remaining duration and synchronizes displayed and render-prop values without firing an extra `onChange`; if time expires right before pause, zero is shown and `onEnd` fires once upon resuming.
+
 ## Basic examples
 
 ### Basic usage
@@ -10,30 +14,20 @@ Start automatically and display the remaining hours, minutes, and seconds.
 
 ### Time format and custom content
 
-Compare day and millisecond formats with custom time blocks.
+Compare unit formats, milliseconds, and custom time fragments via `format` and the `children` render prop, independently of playback controls.
 
 <demo src="./__demos__/CountdownFormats.en-US.tsx"></demo>
 
-### Embed in Statistic
+### Statistic
 
-Pass a countdown as the custom value of Statistic.
+Embed `Countdown` as custom `children` inside `Statistic` when `value` is omitted.
 
 <demo src="./__demos__/CountdownStatistic.en-US.tsx"></demo>
 
 ## Interaction and control
 
-### Manual control
+### Manual
 
-Start, pause, resume, and reset a countdown. A message appears when time runs out.
+Set `autoStart={false}` and control playback with ref methods `start`, `pause`, and `reset`. You can change `format` while paused; calling `reset` starts another countdown, and each round triggers `onEnd` once.
 
 <demo src="./__demos__/CountdownDemo.en-US.tsx"></demo>
-
-## Additional examples
-
-### Compare format fields
-
-<demo src="./__demos__/FormatValues.en-US.tsx"></demo>
-
-### Change format while paused
-
-<demo src="./__demos__/PausedFormat.en-US.tsx"></demo>

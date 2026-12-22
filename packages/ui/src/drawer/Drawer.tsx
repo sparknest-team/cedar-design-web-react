@@ -24,7 +24,7 @@ export interface DrawerProps extends Omit<DialogProps, "type" | "message" | "mes
 
 const DrawerControl = forwardRef<DrawerInstance, DrawerProps>(function Drawer({
   open, defaultOpen = false, onOpenChange, title, ariaLabel, children, placement = "right", width = 250, height = 250,
-  header = true, footer = true, topDivider, bottomDivider, closable = true, closeButtonAriaLabel = "Close drawer",
+  header = true, footer = true, topDivider, bottomDivider, flush, closable = true, closeButtonAriaLabel = "Close drawer",
   cancelButton = true, confirmButtonText, cancelButtonText, confirmButtonDisabled, cancelButtonDisabled,
   confirmButtonLoading, cancelButtonLoading, confirmButtonProps, cancelButtonProps, bodyClass, bodyStyle, drawerClass,
   drawerStyle, overlay = true, overlayClass, overlayStyle, overlayAnimationName = "fade-drawer", overlayClosable = true,
@@ -103,7 +103,7 @@ const DrawerControl = forwardRef<DrawerInstance, DrawerProps>(function Drawer({
       <div {...attrs} ref={setPanel} role="dialog" tabIndex={-1} aria-modal="true" data-modal-focus-root=""
         aria-busy={!!pending || undefined} aria-label={attrs["aria-label"] ?? ariaLabel ?? (typeof title === "string" ? title : undefined)}
         aria-labelledby={attrs["aria-labelledby"] ?? (labelled ? titleId : undefined)}
-        className={["c-drawer", drawerClass].filter(Boolean).join(" ")}
+        className={["c-drawer", flush && "c-drawer--flush", drawerClass].filter(Boolean).join(" ")}
         style={{[placement]: 0, ...drawerStyle, ...(horizontal ? {width} : {height})}}>
         {header !== false && <div className={"c-drawer-header" + (topDivider ? " c-drawer-header--divider" : "")}>
           {header === true ? <>

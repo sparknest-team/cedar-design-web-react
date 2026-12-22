@@ -7,7 +7,7 @@ export default function EditName() {
   const [name, setName] = useState<string | null>("Sam");
   return (
     <CConfigProvider locale={cedarEnUS}>
-      <button type="button" onClick={() => editor.current?.select()}>Select name</button>
+      <CButton size="sm" onClick={() => editor.current?.select()}>Select name</CButton>
       <CInput instanceRef={editor} aria-label="Name" editMode="click" value={name} onChange={setName} />
       <p>Saved name: {name}</p>
     </CConfigProvider>

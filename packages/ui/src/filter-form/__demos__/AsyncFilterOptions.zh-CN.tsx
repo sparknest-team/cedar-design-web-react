@@ -33,11 +33,11 @@ export default function AsyncFilterOptions() {
   }
 
   return <section>
-    <button type="button" disabled={status !== "idle"} onClick={() => setStatus("loading")}>加载选项</button>
+    <CButton size="sm" disabled={status !== "idle"} onClick={() => setStatus("loading")}>加载选项</CButton>
     <p role="status">{status === "loading" ? "正在加载选项" : ready ? "选项已加载" : ""}</p>
     <CFilterForm fields={fields} value={draft} onValueChange={setDraft} defaultCollapsed={false}
       cols={{ xs: 1, md: 3 }} collapsible={false}
-      actions={<button type="button" onClick={search}>查询</button>} />
+      actions={<CButton size="sm" onClick={search}>查询</CButton>} />
     <output aria-label="查询条件">{result}</output>
   </section>;
 }

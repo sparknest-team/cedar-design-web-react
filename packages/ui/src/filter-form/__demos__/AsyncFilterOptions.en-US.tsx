@@ -33,11 +33,11 @@ export default function AsyncFilterOptions() {
   }
 
   return <CConfigProvider locale={cedarEnUS}><section>
-    <button type="button" disabled={status !== "idle"} onClick={() => setStatus("loading")}>Load options</button>
+    <CButton size="sm" disabled={status !== "idle"} onClick={() => setStatus("loading")}>Load options</CButton>
     <p role="status">{status === "loading" ? "Loading options" : ready ? "Options loaded" : ""}</p>
     <CFilterForm fields={fields} value={draft} onValueChange={setDraft} defaultCollapsed={false}
       cols={{ xs: 1, md: 3 }} collapsible={false}
-      actions={<button type="button" onClick={search}>Search</button>} />
+      actions={<CButton size="sm" onClick={search}>Search</CButton>} />
     <output aria-label="Search criteria">{result}</output>
   </section></CConfigProvider>;
 }

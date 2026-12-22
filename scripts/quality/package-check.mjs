@@ -2145,12 +2145,12 @@ try {
             const endpoint = actions({rangeGrouping:"endpoint", showTime:true,
               defaultValue:["2026-12-01 09:00:00","2026-12-04 16:30:00"], timePickerProps:{format:"HH:mm"}});
             if (!endpoint.includes('aria-description="结束时间"') || !endpoint.includes("<span>2026-12-04</span></button>") ||
-                !endpoint.includes('aria-label="选择时间 09:00"') || !endpoint.includes(">09:00</"))
+                !endpoint.includes("c-picker-datetime-bar") || !endpoint.includes('value="09:00"'))
               throw Error(entry + " endpoint date and footer time SSR mismatch");
-            if (!actions({}).includes("c-date-panel-actions") || actions({showNowButton:false}).includes("c-date-panel-actions"))
+            if (actions({}).includes("c-date-panel-actions") || !actions({disableConfirm:false}).includes("c-date-panel-actions"))
               throw Error(entry + " current range action SSR mismatch");
           }
-          if (!html.includes('aria-label="Schedule"') || (html.match(/aria-label="Hours"/g) ?? []).length !== (range?0:1) || (range && !html.includes("c-grouped-date-clock"))) throw new Error(entry + " grouped calendar SSR mismatch");
+          if (!html.includes('aria-label="Schedule"') || (html.match(/c-picker-datetime-bar/g) ?? []).length !== (range ? 2 : 1)) throw new Error(entry + " grouped calendar SSR mismatch");
         }
         const fieldName = range ? "DateRange" : "Date";
         for (const [sub, root] of [[esm, rootESM], [cjs, rootCJS]]) {

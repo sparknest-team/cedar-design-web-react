@@ -8,14 +8,37 @@ export default function RowAlignment() {
   const [align, setAlign] = useState<RowAlign>("start");
   return (
     <section>
-      <label>Justification <select value={justify} onChange={event => setJustify(event.target.value as RowJustify)}>
-        <option value="start">Start</option><option value="center">Center</option>
-        <option value="space-between">Space between</option>
-      </select></label>
-      <label>Alignment <select value={align} onChange={event => setAlign(event.target.value as RowAlign)}>
-        <option value="start">Start</option><option value="center">Center</option>
-        <option value="end">End</option><option value="stretch">Stretch</option>
-      </select></label>
+      <CSpace wrap size={12} style={{ marginBlockEnd: 8 }}>
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="Justification"
+          value={justify}
+          options={[
+            { label: "Start", value: "start" },
+            { label: "Center", value: "center" },
+            { label: "Space between", value: "space-between" },
+          ]}
+          onValueChange={next => {
+            if (next === "start" || next === "center" || next === "space-between") setJustify(next);
+          }}
+        />
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="Alignment"
+          value={align}
+          options={[
+            { label: "Start", value: "start" },
+            { label: "Center", value: "center" },
+            { label: "End", value: "end" },
+            { label: "Stretch", value: "stretch" },
+          ]}
+          onValueChange={next => {
+            if (next === "start" || next === "center" || next === "end" || next === "stretch") setAlign(next);
+          }}
+        />
+      </CSpace>
       <CRow gutter={0} justify={justify} align={align} role="group" aria-label="Row alignment preview"
         style={{ minHeight: 110, border: "1px solid currentColor" }}>
         <CCol span={6}><div style={tile}>Inbound</div></CCol>

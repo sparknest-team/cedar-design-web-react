@@ -1,3 +1,5 @@
+A confirmation popup with `beforeConfirm` and `beforeCancel` hooks.
+
 ## Basic examples
 
 ### Basic usage
@@ -8,7 +10,7 @@ Click the delete button to open the confirmation.
 
 ## Appearance and states
 
-### Confirmation types
+### Confirmation status
 
 Open each status to compare its built-in icon.
 
@@ -22,7 +24,7 @@ Open the confirmations along each of the four sides and compare their alignment.
 
 <demo src="./__demos__/PopconfirmPlacement.en-US.tsx"></demo>
 
-## Content and display
+## Content and presentation
 
 ### Action guards
 

@@ -11,19 +11,18 @@ export default function DeliveryCities() {
   const [query, setQuery] = useState("");
   const [dialog, setDialog] = useState(false);
   return (
-    <div>
-      <label>
-        <input type="checkbox" checked={dialog} onChange={event => setDialog(event.target.checked)} />
+    <CSpace direction="column" size={12}>
+      <CCheckbox checked={dialog} onValueChange={next => setDialog(next === true)}>
         Edit in a dialog
-      </label>
-      <CInputTag aria-label="Delivery cities" placeholder="Search or add a city" hint={false}
+      </CCheckbox>
+      <CInputTag aria-label="Delivery cities" placeholder="Search or add a city"
         editMode={dialog ? "click" : "direct"} value={cities} onValueChange={setCities}
         inputValue={query} onInputValueChange={setQuery} clearable uniqueValue
         options={[{ isGroup: true, label: "East China", options: ["Shanghai", "Hangzhou", "Suzhou"] }]} />
-      <button type="button" onMouseDown={event => event.preventDefault()} onClick={() => setQuery("Hangzhou")}>
+      <CButton size="sm" variant="outline" onMouseDown={event => event.preventDefault()} onClick={() => setQuery("Hangzhou")}>
         Search for Hangzhou
-      </button>
-    </div>
+      </CButton>
+    </CSpace>
   );
 }
 ```

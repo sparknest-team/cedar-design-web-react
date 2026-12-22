@@ -1,62 +1,91 @@
 import { useState } from "react";
-import { cedarZhCN } from "@cedar-design/ui-react/locale";
+import type { FormFieldEditMode } from "@cedar-design/ui-react/form";
 
 type CalendarDay = string | number | Date | null | undefined;
 type CalendarSelection = CalendarDay | CalendarDay[];
 
-type EditMode = "direct" | "click" | "dblclick";
-const presentations = [
-  { value: "direct", label: "直接编辑" },
-  { value: "click", label: "单击编辑" },
-  { value: "dblclick", label: "双击编辑" },
-];
+const presentations = ["direct", "click", "dblclick"].map(value => ({ value, label: value }));
 
-type Model = {
-  day: CalendarSelection;
-  days: CalendarSelection;
-  dateTime: CalendarSelection;
-  dateTimes: CalendarSelection;
-};
+const outputStyle = {
+  boxSizing: "border-box",
+  width: "100%",
+  minWidth: 0,
+  maxWidth: "100%",
+  maxHeight: 240,
+  margin: 0,
+  padding: 12,
+  overflow: "auto",
+  whiteSpace: "pre-wrap",
+  overflowWrap: "anywhere",
+  borderRadius: 6,
+  background: "var(--c-color-fill-1)",
+  color: "var(--c-color-text-2)",
+  fontSize: 12,
+  lineHeight: 1.6,
+} as const;
 
 export default function FormFieldDate() {
-  const [editMode, setEditMode] = useState<EditMode>("direct");
-  const [model, setModel] = useState<Model>({
+  const [editMode, setEditMode] = useState<FormFieldEditMode>("direct");
+  const [model, setModel] = useState<{
+    datetime: CalendarSelection;
+    dateTimes: CalendarSelection;
+    day: CalendarSelection;
+    days: CalendarSelection;
+  }>({
+    datetime: "2026-10-20 09:30:00",
+    dateTimes: ["2026-10-20 09:30:00", "2026-10-22 18:00:00"],
     day: "2026-10-19",
     days: ["2026-10-19", "2026-10-22"],
-    dateTime: "2026-10-20 09:30:00",
-    dateTimes: ["2026-10-20 09:30:00", "2026-10-22 18:00:00"],
   });
 
   return (
-    <CConfigProvider locale={cedarZhCN}>
-      <section aria-label="日期字段">
-        <CForm.Item layout="vertical" label="字段展示方式">
-          <CRadioGroup aria-label="字段展示方式" options={presentations}
-            variant="enclosed" size="sm" value={editMode} editMode="direct"
-            onValueChange={mode => {
-              if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
-            }}/>
-        </CForm.Item>
-        <CForm model={model} editMode={editMode}>
-          <CForm.Item field="day" label="日期">
-            <CDate value={model.day} valueFormat="YYYY-MM-DD"
-              onValueChange={day => setModel(previous => ({ ...previous, day }))}/>
-          </CForm.Item>
-          <CForm.Item field="days" label="日期范围">
-            <CDateRange value={model.days} valueFormat="YYYY-MM-DD"
-              onValueChange={days => setModel(previous => ({ ...previous, days }))}/>
-          </CForm.Item>
-          <CForm.Item field="dateTime" label="日期时间">
-            <CDate value={model.dateTime} showTime valueFormat="YYYY-MM-DD HH:mm:ss"
-              onValueChange={dateTime => setModel(previous => ({ ...previous, dateTime }))}/>
-          </CForm.Item>
-          <CForm.Item field="dateTimes" label="日期时间范围">
-            <CDateRange value={model.dateTimes} showTime valueFormat="YYYY-MM-DD HH:mm:ss"
-              onValueChange={dateTimes => setModel(previous => ({ ...previous, dateTimes }))}/>
-          </CForm.Item>
-        </CForm>
-        <pre>{JSON.stringify(model, null, 2)}</pre>
-      </section>
-    </CConfigProvider>
+    <CSpace direction="column" align="stretch" size={16}>
+      <CFormItem layout="vertical" size="sm" label="字段展示方式">
+        <CRadioGroup
+          aria-label="字段展示方式"
+          options={presentations}
+          variant="enclosed"
+          size="sm"
+          value={editMode}
+          editMode="direct"
+          onValueChange={mode => {
+            if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
+          }}
+        />
+      </CFormItem>
+      <CForm model={model} editMode={editMode}>
+        <CFormItem field="day" label="日期">
+          <CDate
+            value={model.day}
+            valueFormat="YYYY-MM-DD"
+            onValueChange={day => setModel(previous => ({ ...previous, day }))}
+          />
+        </CFormItem>
+        <CFormItem field="days" label="日期范围">
+          <CDateRange
+            value={model.days}
+            valueFormat="YYYY-MM-DD"
+            onValueChange={days => setModel(previous => ({ ...previous, days }))}
+          />
+        </CFormItem>
+        <CFormItem field="datetime" label="日期时间">
+          <CDate
+            value={model.datetime}
+            showTime
+            valueFormat="YYYY-MM-DD HH:mm:ss"
+            onValueChange={datetime => setModel(previous => ({ ...previous, datetime }))}
+          />
+        </CFormItem>
+        <CFormItem field="dateTimes" label="日期时间范围">
+          <CDateRange
+            value={model.dateTimes}
+            showTime
+            valueFormat="YYYY-MM-DD HH:mm:ss"
+            onValueChange={dateTimes => setModel(previous => ({ ...previous, dateTimes }))}
+          />
+        </CFormItem>
+      </CForm>
+      <pre aria-label="当前模型" style={outputStyle}>{JSON.stringify(model, null, 2)}</pre>
+    </CSpace>
   );
 }

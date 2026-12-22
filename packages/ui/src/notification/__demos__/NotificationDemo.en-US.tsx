@@ -11,21 +11,43 @@ export default function ReportExport() {
   const [variant, setVariant] = useState<NotificationVariant>("standard");
   const options = { id: "report-export", title: "Report export", closable: true,
     closeButtonAriaLabel: "Dismiss export notification", duration: 0 };
-  return <section>
-    <button type="button" onClick={() => Notification.default({ ...options, variant: "outline", content: "Preparing the report" })}>Start export</button>
-    <button type="button" onClick={() => Notification.success({ ...options, variant: "standard", content: "The report is ready" })}>Finish export</button>
+  return <CSpace direction="column" size={12}>
+    <CSpace wrap size={8}>
+      <CButton size="sm" onClick={() => Notification.default({ ...options, variant: "outline", content: "Preparing the report" })}>Start export</CButton>
+      <CButton size="sm" onClick={() => Notification.success({ ...options, variant: "standard", content: "The report is ready" })}>Finish export</CButton>
+    </CSpace>
     <fieldset>
       <legend>Notification appearance</legend>
-      <label>Method <select value={method} onChange={event => setMethod(event.target.value as NotificationMethod)}>
-        {methods.map(value => <option key={value}>{value}</option>)}
-      </select></label>
-      <label>Variant <select value={variant} onChange={event => setVariant(event.target.value as NotificationVariant)}>
-        {variants.map(value => <option key={value}>{value}</option>)}
-      </select></label>
-      <button type="button" onClick={() => Notification[method]({
-        id: "sync-preview", variant, title: "File sync", content: "View the latest sync details.",
-        closable: true, closeButtonAriaLabel: "Close notification",
-      })}>Show notification</button>
+      <CSpace direction="column" size={8}>
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="Method"
+          options={[...methods]}
+          value={method}
+          onValueChange={next => {
+            const found = methods.find(item => item === next);
+            if (found) setMethod(found);
+          }}
+        />
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="Variant"
+          options={[...variants]}
+          value={variant}
+          onValueChange={next => {
+            const found = variants.find(item => item === next);
+            if (found) setVariant(found);
+          }}
+        />
+        <div>
+          <CButton size="sm" onClick={() => Notification[method]({
+            id: "sync-preview", variant, title: "File sync", content: "View the latest sync details.",
+            closable: true, closeButtonAriaLabel: "Close notification",
+          })}>Show notification</CButton>
+        </div>
+      </CSpace>
     </fieldset>
-  </section>;
+  </CSpace>;
 }

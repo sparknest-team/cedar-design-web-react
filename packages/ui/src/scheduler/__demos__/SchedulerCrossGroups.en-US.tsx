@@ -78,8 +78,9 @@ export default function SchedulerCrossGroups() {
           appear on both rows but share one record. Drag to change time and
           resources. Click an empty row to create a linked task.
         </CAlert>
-        <CSpace wrap>
+        <CSpace wrap align="center">
           <CButton
+            size="sm"
             onClick={() =>
               setFilters({ station: ["station:north"], person: ["person:lin"] })
             }
@@ -87,6 +88,7 @@ export default function SchedulerCrossGroups() {
             North Station + Lin
           </CButton>
           <CButton
+            size="sm"
             onClick={() =>
               setFilters({
                 station: ["station:north", "station:south"],
@@ -96,15 +98,22 @@ export default function SchedulerCrossGroups() {
           >
             Both stations + Chen
           </CButton>
-          <CButton onClick={() => setFilters({})}>
+          <CButton size="sm" onClick={() => setFilters({})}>
             Clear dimension filter
           </CButton>
-          <CButton onClick={() => setGroups(["station", "person"])}>
-            Station → people
-          </CButton>
-          <CButton onClick={() => setGroups(["person", "station"])}>
-            people → Station
-          </CButton>
+          <CRadioGroup
+            variant="enclosed"
+            size="sm"
+            aria-label="Grouping order"
+            value={groups[0] === "person" ? "person" : "station"}
+            options={[
+              { label: "Station → people", value: "station" },
+              { label: "people → Station", value: "person" },
+            ]}
+            onValueChange={(next) =>
+              setGroups(next === "person" ? ["person", "station"] : ["station", "person"])
+            }
+          />
           <CTag>
             Match {matching.length} / {events.length} tasks
           </CTag>

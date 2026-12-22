@@ -18,20 +18,18 @@ export default function SelectionEvents() {
 
   return (
     <CSpace direction="column" size={12} style={{ width: "100%" }}>
-      <CCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>Read-only: focusable, not editable</CCheckbox>
-      <CCheckbox checked={disabled} onValueChange={(next) => setDisabled(next === true)}>Disabled: releases focus</CCheckbox>
+      <CCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>Read-only: focus allowed, edits blocked</CCheckbox>
+      <CCheckbox checked={disabled} onValueChange={(next) => setDisabled(next === true)}>Disabled: focus released, edits blocked</CCheckbox>
       <CCheckbox checked={immediate} onValueChange={(next) => setImmediate(next === true)}>Commit immediately on selection</CCheckbox>
-      <p>Select records the draft and change records the commit. Cancel keeps the model; clear commits undefined.</p>
+      <p>select records the draft, change records the submission. Cancel keeps the model. Clearing returns undefined.</p>
       <CTimeRange
-        placeholder={["Start time", "End time"]}
         value={value}
         onValueChange={setValue}
-        editMode="direct"
-        format="HH:mm"
-        clearable
+        disableConfirm={immediate}
         readOnly={readOnly}
         disabled={disabled}
-        disableConfirm={immediate}
+        format="HH:mm"
+        clearable
         onSelect={(next, dates) => record("select", next, dates)}
         onChange={(next, dates) => record("change", next, dates)}
         onClear={() => record("clear")}
@@ -40,9 +38,9 @@ export default function SelectionEvents() {
         onFocus={() => record("focus")}
         onBlur={() => record("blur")}
       />
-      <span>Model: <output>{JSON.stringify(value) ?? "undefined"}</output></span>
+      <span>Model: {value === undefined ? "undefined" : JSON.stringify(value)}</span>
       <CButton variant="outline" onClick={() => setValue(["15:30", "18:00"])}>Replace model externally</CButton>
-      <small>External replacement updates display without emitting select or change.</small>
+      <small>Replacing the value updates the display without triggering select or change.</small>
       {events.map((event) => (
         <div key={event.id} style={{ overflowWrap: "anywhere" }}>{event.detail}</div>
       ))}

@@ -1,62 +1,68 @@
 import { useState } from "react";
+import type { UploadFileItem } from "@cedar-design/ui-react/upload";
 
-type AttachmentItem = {
-  uid: string;
-  name?: string;
-  type?: string;
-  url?: string;
-  status: "ready" | "reading" | "uploading" | "success" | "error" | "canceled" | "removed";
-  percent: number;
-};
+const sampleUrl =
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160"><rect width="240" height="160" fill="#e0e7ff"/><circle cx="180" cy="42" r="20" fill="#fbbf24"/><path d="M0 160L80 50L150 140L190 90L240 160Z" fill="#6750a4"/></svg>',
+  );
+
+const initialFiles: UploadFileItem[] = [
+  {
+    uid: "sample-image",
+    name: "landscape.svg",
+    type: "image/svg+xml",
+    url: sampleUrl,
+    status: "success",
+    percent: 100,
+  },
+];
 
 export default function DialogUpload() {
+  const [files, setFiles] = useState<UploadFileItem[]>(initialFiles);
   const [open, setOpen] = useState(false);
-  const [attachments, setAttachments] = useState<AttachmentItem[]>([
-    {
-      uid: "sample",
-      name: "landscape.svg",
-      type: "image/svg+xml",
-      status: "success",
-      percent: 100,
-      url:
-        "data:image/svg+xml," +
-        encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80"><rect width="120" height="80" fill="skyblue"/><path d="M0 80L42 22L100 80Z" fill="seagreen"/></svg>',
-        ),
-    },
-  ]);
+
   return (
-    <CSpace direction="column" size={12}>
-      <div>
-        <CButton aria-expanded={open} onClick={() => setOpen(true)}>
-          打开附件对话框
-        </CButton>
-      </div>
-      <p aria-live="polite" style={{ margin: 0 }}>已选图片：{attachments.length}</p>
+    <CSpace direction="column">
+      <CButton onClick={() => setOpen(true)}>打开上传弹窗</CButton>
+      <p>已选图片：{files.length}。关闭后保留已选文件，再次打开可继续添加和预览。</p>
       <CDialog
-        title="图片附件"
         open={open}
         onOpenChange={setOpen}
+        title="上传图片"
         width="min(640px, calc(100vw - 32px))"
         cancelButton={false}
         confirmButtonText="完成"
       >
         <CUpload
-          aria-label="图片附件"
-          value={attachments}
-          onChange={setAttachments}
-          accept="image/*"
-          resolveType="data-url"
-          draggable
-          multiple
-          autoUpload={false}
+          value={files}
+          onValueChange={setFiles}
           listType="picture"
+          accept="image/*"
+          multiple
+          draggable
           renderTrigger={({ dragOver }) => (
-            <span style={{ display: "grid", justifyItems: "center", gap: 12, padding: "28px 12px", textAlign: "center" }}>
-              <CIconUpload aria-hidden="true" style={{ fontSize: 36 }} />
-              <strong>{dragOver ? "松开以添加图片" : "点击或拖动图片到此处"}</strong>
-              <span>仅在本地读取；点击缩略图可预览。</span>
-            </span>
+            <div
+              style={{
+                display: "grid",
+                justifyItems: "center",
+                gap: 12,
+                padding: "32px 0",
+                textAlign: "center",
+                overflowWrap: "anywhere",
+              }}
+            >
+              <CIconUpload
+                aria-hidden="true"
+                style={{ fontSize: 40, color: "var(--c-sys-color-content-secondary)" }}
+              />
+              <strong style={{ color: "var(--c-sys-color-content-secondary)" }}>
+                {dragOver ? "松开以添加图片" : "点击或者拖动图片到该区域来添加"}
+              </strong>
+              <p style={{ margin: 0, color: "var(--c-sys-color-content-secondary)" }}>
+                仅在本地读取，点击缩略图可预览。请勿添加敏感文件。
+              </p>
+            </div>
           )}
         />
       </CDialog>

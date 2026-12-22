@@ -12,7 +12,7 @@ export default function ColSpan() {
         options={[4, 8, 12]} onValueChange={value => setSpan(Number(value))} /></div>
       <div>偏移 <CRadio.Group aria-label="偏移" editMode="direct" value={offset}
         options={[0, 4, 8]} onValueChange={value => setOffset(Number(value))} /></div>
-      <label><input type="checkbox" checked={rtl} onChange={event => setRtl(event.target.checked)} /> 从右到左</label>
+      <CCheckbox checked={rtl} onValueChange={checked => setRtl(checked === true)}>从右到左</CCheckbox>
       <CRow gutter={12} dir={rtl ? "rtl" : "ltr"} role="group" aria-label="列偏移预览">
         <CCol span={span} offset={offset}><div style={tile}>{span} / +{offset}</div></CCol>
         <CCol span={4}><div style={tile}>4</div></CCol>

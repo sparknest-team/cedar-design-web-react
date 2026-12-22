@@ -1,15 +1,14 @@
 import { useState } from "react";
-
-type TimeValue = string | number | Date | null | undefined;
+import type { TimeModelValue } from "@cedar-design/ui-react/time";
 
 export default function SelectionEvents() {
-  const [value, setValue] = useState<TimeValue>("09:00");
+  const [value, setValue] = useState<TimeModelValue>("09:00");
   const [readOnly, setReadOnly] = useState(false);
   const [disabled, setDisabled] = useState(false);
   const [immediate, setImmediate] = useState(false);
   const [events, setEvents] = useState<{ id: number; detail: string }[]>([]);
 
-  function record(event: string, next?: TimeValue | boolean, dates?: Date | (Date | undefined)[]) {
+  function record(event: string, next?: TimeModelValue | boolean, dates?: Date | (Date | undefined)[]) {
     const time = Array.isArray(dates)
       ? dates.map((date) => date?.toLocaleTimeString("en-US"))
       : dates?.toLocaleTimeString("en-US");
@@ -19,21 +18,19 @@ export default function SelectionEvents() {
 
   return (
     <CSpace direction="column" size={12} style={{ width: "100%" }}>
-      <CCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>Read-only: focusable, not editable</CCheckbox>
-      <CCheckbox checked={disabled} onValueChange={(next) => setDisabled(next === true)}>Disabled: releases focus, not editable</CCheckbox>
+      <CCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>Read-only: focus allowed, edits blocked</CCheckbox>
+      <CCheckbox checked={disabled} onValueChange={(next) => setDisabled(next === true)}>Disabled: focus released, edits blocked</CCheckbox>
       <CCheckbox checked={immediate} onValueChange={(next) => setImmediate(next === true)}>Commit immediately on selection</CCheckbox>
-      <p>onSelect records the draft and onChange records commits; cancelling keeps the model, and clearing returns undefined.</p>
+      <p>onSelect records the draft, onChange records the submission. Cancel keeps the model. Clearing returns undefined.</p>
       <CTime
-        aria-label="Pickup time"
-        placeholder="Pickup time"
+        aria-label="Select time"
         value={value}
         onValueChange={setValue}
-        editMode="direct"
-        format="HH:mm"
-        clearable
+        disableConfirm={immediate}
         readOnly={readOnly}
         disabled={disabled}
-        disableConfirm={immediate}
+        format="HH:mm"
+        clearable
         onSelect={(next, dates) => record("select", next, dates)}
         onChange={(next, dates) => record("change", next, dates)}
         onClear={() => record("clear")}
@@ -42,9 +39,9 @@ export default function SelectionEvents() {
         onFocus={() => record("focus")}
         onBlur={() => record("blur")}
       />
-      <span>Model: <output>{value === undefined ? "undefined" : String(value)}</output></span>
+      <span>Model: {value === undefined ? "undefined" : String(value)}</span>
       <CButton variant="outline" onClick={() => setValue("15:30")}>Replace model externally</CButton>
-      <small>External updates refresh the displayed text without firing onSelect or onChange.</small>
+      <small>Replacing the value updates the display without triggering onSelect or onChange.</small>
       {events.map((event) => (
         <div key={event.id} style={{ overflowWrap: "anywhere" }}>{event.detail}</div>
       ))}

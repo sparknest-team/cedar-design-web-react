@@ -9,24 +9,17 @@ export default function DateRangeShowTime() {
 
   return (
     <div style={{ display: "grid", justifyItems: "start", gap: 12 }}>
-      <div role="group" aria-label="Range grouping">
-        <CButton
-          size="sm"
-          variant={grouping === "endpoint" ? "tonal" : "text"}
-          aria-pressed={grouping === "endpoint"}
-          onClick={() => setGrouping("endpoint")}
-        >
-          By endpoint
-        </CButton>
-        <CButton
-          size="sm"
-          variant={grouping === "part" ? "tonal" : "text"}
-          aria-pressed={grouping === "part"}
-          onClick={() => setGrouping("part")}
-        >
-          By date and time
-        </CButton>
-      </div>
+      <CRadioGroup
+        variant="enclosed"
+        size="sm"
+        aria-label="Range grouping"
+        value={grouping}
+        options={[
+          { label: "By endpoint", value: "endpoint" },
+          { label: "By date and time", value: "part" },
+        ]}
+        onValueChange={(next) => setGrouping(next === "part" ? "part" : "endpoint")}
+      />
       <CDateRange
         aria-label="Date-time range"
         value={range}

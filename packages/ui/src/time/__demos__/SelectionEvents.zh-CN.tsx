@@ -1,15 +1,14 @@
 import { useState } from "react";
-
-type TimeValue = string | number | Date | null | undefined;
+import type { TimeModelValue } from "@cedar-design/ui-react/time";
 
 export default function SelectionEvents() {
-  const [value, setValue] = useState<TimeValue>("09:00");
+  const [value, setValue] = useState<TimeModelValue>("09:00");
   const [readOnly, setReadOnly] = useState(false);
   const [disabled, setDisabled] = useState(false);
   const [immediate, setImmediate] = useState(false);
   const [events, setEvents] = useState<{ id: number; detail: string }[]>([]);
 
-  function record(event: string, next?: TimeValue | boolean, dates?: Date | (Date | undefined)[]) {
+  function record(event: string, next?: TimeModelValue | boolean, dates?: Date | (Date | undefined)[]) {
     const time = Array.isArray(dates)
       ? dates.map((date) => date?.toLocaleTimeString("zh-CN"))
       : dates?.toLocaleTimeString("zh-CN");
@@ -24,16 +23,14 @@ export default function SelectionEvents() {
       <CCheckbox checked={immediate} onValueChange={(next) => setImmediate(next === true)}>选择后立即提交</CCheckbox>
       <p>select 记录草稿，change 记录提交；取消不改模型，清除返回 undefined。</p>
       <CTime
-        aria-label="取件时间"
-        placeholder="取件时间"
+        aria-label="选择时间"
         value={value}
         onValueChange={setValue}
-        editMode="direct"
-        format="HH:mm"
-        clearable
+        disableConfirm={immediate}
         readOnly={readOnly}
         disabled={disabled}
-        disableConfirm={immediate}
+        format="HH:mm"
+        clearable
         onSelect={(next, dates) => record("select", next, dates)}
         onChange={(next, dates) => record("change", next, dates)}
         onClear={() => record("clear")}
@@ -42,7 +39,7 @@ export default function SelectionEvents() {
         onFocus={() => record("focus")}
         onBlur={() => record("blur")}
       />
-      <span>模型：<output>{value === undefined ? "undefined" : String(value)}</output></span>
+      <span>模型: {value === undefined ? "undefined" : String(value)}</span>
       <CButton variant="outline" onClick={() => setValue("15:30")}>从外部替换模型</CButton>
       <small>外部替换会更新反显，不触发 select 或 change。</small>
       {events.map((event) => (

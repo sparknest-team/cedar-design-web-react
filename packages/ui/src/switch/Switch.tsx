@@ -8,6 +8,7 @@ import { forwardRef, useRef, useState, type ButtonHTMLAttributes,
   type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { useFieldEmptyValues, useFormErrorDescription, useFormField, mergeDescription } from "../form/context";
 import { FieldEditor, type EditorOptions } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
 import { useChoiceModel } from "../checkbox/ChoicePresentation";
 import { Loading } from "../loading/Loading";
 import { invokeBeforeHook, type BeforeHookDone } from "../_utils/before-hook";
@@ -161,6 +162,7 @@ export interface SwitchProps extends Omit<ControlProps, "value" | "readValue" | 
 }
 
 const PresentedSwitch = forwardRef<SwitchInstance, SwitchProps>(function Switch(props, ref) {
+  const config = useConfig();
   const { settings, controlId: id } = useFormField(props.id);
   useFieldEmptyValues(settings, props.emptyValues);
   const {
@@ -189,7 +191,7 @@ const PresentedSwitch = forwardRef<SwitchInstance, SwitchProps>(function Switch(
   const text = emptyValues.includes(current) || current == null ? emptyText :
     typeof current === "boolean" ? current ? "✓" : "—" : String(current);
   if (readPretty) {
-    return <div id={id} className={["c-field-presentation__read", control.className].filter(Boolean).join(" ")}
+    return <div id={id} className={fieldReadClass(localControl.size, settings.size, config, control.className)}
       style={control.style} aria-label={control["aria-label"]} aria-labelledby={control["aria-labelledby"] ?? (control["aria-label"] ? undefined : settings.labelId)}
       aria-describedby={control["aria-describedby"]} aria-busy={control.loading || control["aria-busy"]}>
       {renderRead ? renderRead(current) : text}
@@ -200,7 +202,7 @@ const PresentedSwitch = forwardRef<SwitchInstance, SwitchProps>(function Switch(
     onFocus={event => { control.onFocus?.(event); settings.notify?.("focus"); }}
     onBlur={event => { control.onBlur?.(event); settings.notify?.("blur"); }} />;
   const clear = () => typeof emptyValue === "function" ? emptyValue() : emptyValue === undefined ? uncheckedValue : emptyValue;
-  return <div className={control.className} style={control.style}>
+  return <div className={["c-switch", `c-switch--${editMode}`, "c-field-presentation-host", control.className].filter(Boolean).join(" ")} style={control.style}>
     <FieldEditor<PresentedValue> key={editMode} value={current} text={text} id={id}
       blocked={Boolean(control.disabled || control.readOnly)} locked={locked}
       referenceLoading={control.loading}

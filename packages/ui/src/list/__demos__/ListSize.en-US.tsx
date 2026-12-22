@@ -5,14 +5,20 @@ export default function ListSize() {
 
   return (
     <div>
-      <label>
-        Row size{" "}
-        <select value={size} onChange={event => setSize(event.target.value as typeof size)}>
-          <option value="sm">Small</option>
-          <option value="md">Medium</option>
-          <option value="lg">Large</option>
-        </select>
-      </label>
+      <CRadioGroup
+        variant="enclosed"
+        size="sm"
+        aria-label="Row size"
+        value={size}
+        options={[
+          { label: "Small", value: "sm" },
+          { label: "Medium", value: "md" },
+          { label: "Large", value: "lg" },
+        ]}
+        onValueChange={next => {
+          if (next === "sm" || next === "md" || next === "lg") setSize(next);
+        }}
+      />
       <CList size={size}>
         <CListItem>Reception</CListItem>
         <CListItem>South gate</CListItem>

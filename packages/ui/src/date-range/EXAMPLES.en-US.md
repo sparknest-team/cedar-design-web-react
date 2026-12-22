@@ -1,34 +1,36 @@
+Select a start and an end date. Values are stored in that order. Lock either endpoint to edit only the other.
+
 ## Basic examples
 
-### Date range
+### Date Range
 
 Use the arrow keys to navigate dates and Escape to close a popup.
 
 <demo src="./__demos__/DateRangeExample.en-US.tsx"></demo>
 
-### Date time range
+### Date Time Range
 
 <demo src="./__demos__/DateRangeShowTime.en-US.tsx"></demo>
 
-### Formatted value
+### Formatted Value
 
 Include the year in `valueFormat` when the input shows only month and day but the saved dates can span years.
 
 <demo src="./__demos__/DateRangeStringValues.en-US.tsx"></demo>
 
-### Month range
+### Month Range
 
 <demo src="./__demos__/DateRangeMonth.en-US.tsx"></demo>
 
-### Year range
+### Year Range
 
 <demo src="./__demos__/DateRangeYear.en-US.tsx"></demo>
 
-### Quarter range
+### Quarter Range
 
 <demo src="./__demos__/QuarterRange.en-US.tsx"></demo>
 
-### Week range
+### Week Range
 
 <demo src="./__demos__/DateRangeWeek.en-US.tsx"></demo>
 
@@ -38,9 +40,9 @@ Include the year in `valueFormat` when the input shows only month and day but th
 
 Edit by endpoint to change one side at a time. When choosing in reverse on the dual calendar, `exchangeTime` controls whether the times swap with the dates.
 
-<demo src="./__demos__/DateRangeGrouping.en-US.tsx"></demo>
+<demo src="./__demos__/RangeGrouping.en-US.tsx"></demo>
 
-### Boundaries and disabled endpoints
+### Boundaries
 
 Disabled-date rules apply to the endpoints. A range between two selectable endpoints may include disabled dates.
 
@@ -52,17 +54,17 @@ Disabled-date rules apply to the endpoints. A range between two selectable endpo
 
 <demo src="./__demos__/DateRangeAppearance.en-US.tsx"></demo>
 
-### Selection types overview
+### Mode Overview
 
 <demo src="./__demos__/DateRangeTypes.en-US.tsx"></demo>
 
-### Custom separator and placeholder
+### Separator
 
 <demo src="./__demos__/DateRangeSeparator.en-US.tsx"></demo>
 
-## Value models and input
+## Value model and text input
 
-### Date text entry
+### Text Entry
 
 <demo src="../date/__demos__/DateTextEntry.en-US.tsx"></demo>
 
@@ -72,23 +74,21 @@ Disabled-date rules apply to the endpoints. A range between two selectable endpo
 
 <demo src="./__demos__/DateRangeStateLab.en-US.tsx"></demo>
 
-### Rejected controlled close
+### Rejected Close
 
 <demo src="./__demos__/RejectedClose.en-US.tsx"></demo>
 
-### Shortcuts and controlled calendar viewport
-
-The field manages its own selected range and reports confirmed changes through `onValueChange`. The example controls the calendar viewport independently through `pickerValue` and `onPickerValueChange`. Hover a shortcut to preview its dates. After the pointer leaves, the preview stays for 100 ms. Click a shortcut, then confirm to save the range.
+### Field Panel Tools
 
 <demo src="./__demos__/DateRangeFieldTools.en-US.tsx"></demo>
 
-### Field and embedded panel
+### Entry Boundary
 
 Panel selections update a draft. When confirmation is required, cancelling keeps the original value.
 
 <demo src="./__demos__/DateRangeEntryBoundary.en-US.tsx"></demo>
 
-### Passthrough option boundaries and precedence
+### Passthrough Options
 
 <demo src="./__demos__/PopupPlacement.en-US.tsx"></demo>
 
@@ -100,7 +100,9 @@ Use `icon` to select and copy text in the input. Open the panel with the icon or
 
 ## DateRangePicker {#date-range-picker}
 
-### Basic usage
+### Basic examples
+
+#### Basic usage
 
 <demo src="./__demos__/DateRangePickerExample.en-US.tsx"></demo>
 
@@ -110,84 +112,32 @@ Edit by endpoint to change one side at a time. When choosing in reverse on the d
 
 <demo src="./__demos__/DateRangePickerGrouping.en-US.tsx"></demo>
 
-### Quarter range
+#### Quarter range
 
 <demo src="./__demos__/DateRangePickerQuarter.en-US.tsx"></demo>
 
-### Selection types
+### Date views and presentation
+
+#### Mode
 
 <demo src="./__demos__/DateRangePickerModes.en-US.tsx"></demo>
 
-### Responsive date panels
+#### Responsive Panels
 
 <demo src="../date/__demos__/ResponsiveDatePanels.en-US.tsx"></demo>
 
-### Disabled parts
+### Time and selection rules
+
+#### Disabled Parts
 
 <demo src="./__demos__/DateRangePickerDisabledParts.en-US.tsx"></demo>
 
-### Panel with time
+#### Show Time
 
 <demo src="./__demos__/DateRangePickerShowTime.en-US.tsx"></demo>
 
-### Endpoint lock
+#### Endpoint Lock
 
 A locked endpoint keeps its value. If editing the other endpoint reverses the range, correct it before confirming.
 
 <demo src="./__demos__/DateRangePickerEndpointLock.en-US.tsx"></demo>
-
-## Additional examples
-
-### Lock the range endpoints
-
-<demo src="./__demos__/DateRangeEndpointLocks.en-US.tsx"></demo>
-
-### Custom selected dates
-
-<demo src="./__demos__/DateRangeSelectedSummary.en-US.tsx"></demo>
-
-### Custom open and clear buttons
-
-<demo src="./__demos__/DateRangeFieldIcons.en-US.tsx"></demo>
-
-### Reference state for icon-trigger editing
-
-<demo src="./__demos__/DateRangeReferenceState.en-US.tsx"></demo>
-
-### Custom date trigger
-
-<demo src="./__demos__/CustomDateRangeTrigger.en-US.tsx"></demo>
-
-### Panel options
-
-Choose Embedded time options for a 12-hour clock. Change the end time from 06:00 PM to 06:15 PM. The committed value still includes 34 seconds.
-
-Choose Default times for an empty range, then select December 8 and 10. Confirm to save 09:15 as the start time and 17:45 as the end time.
-
-<demo src="./__demos__/DateRangePickerOptions.en-US.tsx"></demo>
-
-### Current date and range selection
-
-<demo src="../date/__demos__/DateCurrentRange.en-US.tsx"></demo>
-
-### Half-hour quick times
-
-<demo src="./__demos__/QuickTimeChoices.en-US.tsx"></demo>
-
-### Shortcuts for date and range panels
-
-<demo src="../date/__demos__/DatePanelTools.en-US.tsx"></demo>
-
-### Edit the start and end separately
-
-<demo src="./__demos__/DeliveryWindow.en-US.tsx"></demo>
-
-### Date ranges across daylight-saving changes
-
-<demo src="./__demos__/DateRangeTimeZones.en-US.tsx"></demo>
-
-### Edit the second occurrence of a repeated hour
-
-Keep the existing offset when editing an endpoint stored as a timestamp. The minimum excludes the first occurrence of 01:30.
-
-<demo src="./__demos__/DateRangeRepeatedHour.en-US.tsx"></demo>

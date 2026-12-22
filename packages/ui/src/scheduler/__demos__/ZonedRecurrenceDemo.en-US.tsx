@@ -28,13 +28,18 @@ export default function ZonedRecurrenceDemo() {
           the actual instant, and agenda cards also show the selected local
           time.
         </CAlert>
-        <CSpace>
-          <CButton onClick={() => setZone("America/New_York")}>
-            New York time
-          </CButton>
-          <CButton onClick={() => setZone("Asia/Shanghai")}>
-            Shanghai time
-          </CButton>
+        <CSpace wrap align="center">
+          <CRadioGroup
+            variant="enclosed"
+            size="sm"
+            aria-label="Display time zone"
+            value={zone}
+            options={[
+              { label: "New York time", value: "America/New_York" },
+              { label: "Shanghai time", value: "Asia/Shanghai" },
+            ]}
+            onValueChange={(next) => setZone(String(next))}
+          />
           <CTag>{zone}</CTag>
         </CSpace>
         <CScheduler

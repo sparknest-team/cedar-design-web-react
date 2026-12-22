@@ -7,8 +7,10 @@ export default function PanelSize() {
   const [borderBox, setBorderBox] = useState(true);
   const [request, setRequest] = useState("");
   return <section>
-    <label><input type="checkbox" checked={accept} onChange={event => setAccept(event.target.checked)} /> 接受尺寸调整</label>
-    <label><input type="checkbox" checked={borderBox} onChange={event => setBorderBox(event.target.checked)} /> border-box</label>
+    <CSpace wrap size={12}>
+      <CCheckbox checked={accept} onValueChange={checked => setAccept(checked === true)}>接受尺寸调整</CCheckbox>
+      <CCheckbox checked={borderBox} onValueChange={checked => setBorderBox(checked === true)}>border-box</CCheckbox>
+    </CSpace>
     <CResizeBox component="section" aria-label="阅读面板"
       width={width} height={height} directions={["right", "bottom"]}
       style={{ boxSizing: borderBox ? "border-box" : "content-box", padding: 8, border: "2px solid currentColor" }}

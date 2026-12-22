@@ -8,17 +8,21 @@ export default function CalendarModes() {
 
   return (
     <CConfigProvider locale={cedarEnUS}>
-      <div style={{display: "flex", flexWrap: "wrap", gap: 12}}>
-        <label>Calendar view{" "}
-          <select value={mode} onChange={event => setMode(event.target.value === "year" ? "year" : "month")}>
-            <option value="month">Month</option>
-            <option value="year">Year</option>
-          </select>
-        </label>
-        <label>
-          <input type="checkbox" checked={compact} onChange={event => setCompact(event.target.checked)} />
+      <div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12}}>
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="Calendar view"
+          value={mode}
+          options={[
+            { label: "Month", value: "month" },
+            { label: "Year", value: "year" },
+          ]}
+          onValueChange={next => setMode(next === "year" ? "year" : "month")}
+        />
+        <CCheckbox checked={compact} onValueChange={checked => setCompact(checked === true)}>
           Compact panel
-        </label>
+        </CCheckbox>
       </div>
       <div role="region" aria-label="Calendar preview" tabIndex={compact ? undefined : 0}
         style={{maxWidth: "100%", overflowX: "auto"}}>

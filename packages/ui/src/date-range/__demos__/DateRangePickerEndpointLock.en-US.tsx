@@ -13,7 +13,8 @@ export default function DateRangePickerEndpointLock() {
   return (
     <section style={{ display: "grid", justifyItems: "start", gap: 12 }}>
       <p style={{ margin: 0 }}>
-        Lock one endpoint and confirm a change to the other. Lock both to prevent selection. Changing locks preserves the draft.
+        Lock one endpoint and confirm a change to the other. Lock both to prevent selection. Changing locks preserves
+        the draft.
       </p>
       <CSpace wrap>
         <CCheckbox checked={lockStart} onValueChange={(next) => setLockStart(next === true)}>
@@ -23,7 +24,7 @@ export default function DateRangePickerEndpointLock() {
           Lock end
         </CCheckbox>
       </CSpace>
-      <CButton size="sm" variant="outline" onClick={() => setValue(["2026-09-18", "2026-09-22"])}>
+      <CButton htmlType="button" onClick={() => setValue(["2026-09-18", "2026-09-22"])}>
         Set range to 18–22
       </CButton>
       <CDateRangePicker

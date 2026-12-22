@@ -14,9 +14,11 @@ export default function BackTopTiming() {
 
   return (
     <section>
-      <button type="button" onClick={() => { if (target.current) target.current.scrollTop = 280; }}>Scroll the updates</button>
-      <button type="button" onClick={useImmediateReturn}>Switch to immediate return</button>
-      <button type="button" disabled={duration !== 0} onClick={() => retained.current?.()}>Run saved return</button>
+      <CSpace wrap size={8}>
+        <CButton size="sm" onClick={() => { if (target.current) target.current.scrollTop = 280; }}>Scroll the updates</CButton>
+        <CButton size="sm" onClick={useImmediateReturn}>Switch to immediate return</CButton>
+        <CButton size="sm" disabled={duration !== 0} onClick={() => retained.current?.()}>Run saved return</CButton>
+      </CSpace>
       <div style={{ position: "relative", marginBlockStart: 8 }}>
         <div ref={target} role="region" aria-label="Updates" tabIndex={0} style={{ height: 144, overflow: "auto" }}>
           {Array.from({ length: 12 }, (_, index) => (

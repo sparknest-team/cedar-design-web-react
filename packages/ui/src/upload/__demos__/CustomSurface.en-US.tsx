@@ -1,63 +1,67 @@
 import { useState } from "react";
+import type { UploadFileItem, UploadPreviewEvent } from "@cedar-design/ui-react/upload";
 
-type AttachmentItem = {
-  uid: string;
-  name?: string;
-  type?: string;
-  url?: string;
-  status: "ready" | "reading" | "uploading" | "success" | "error" | "canceled" | "removed";
-  percent: number;
-};
-
-const map =
+const sampleUrl =
   "data:image/svg+xml," +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#e1f3ec"/><path d="M10 65h45V20h50" stroke="#266050" stroke-width="5" fill="none"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160"><rect width="240" height="160" fill="#e0e7ff"/><circle cx="180" cy="42" r="20" fill="#fbbf24"/><path d="M0 160L80 50L150 140L190 90L240 160Z" fill="#6750a4"/></svg>',
   );
 
-const sampleItems: AttachmentItem[] = [
-  { uid: "example", name: "Route map.svg", type: "image/svg+xml", url: map, status: "success", percent: 100 },
+const initialFiles: UploadFileItem[] = [
+  {
+    uid: "sample-image",
+    name: "landscape.svg",
+    type: "image/svg+xml",
+    url: sampleUrl,
+    status: "success",
+    percent: 100,
+  },
 ];
 
 export default function CustomSurface() {
-  const [file, setFile] = useState<AttachmentItem>();
+  const [files, setFiles] = useState<UploadFileItem[]>(initialFiles);
+  const [open, setOpen] = useState(false);
+  const [selected, setSelected] = useState<UploadFileItem>();
+
+  function handlePreview(file: UploadFileItem, event: UploadPreviewEvent) {
+    event.preventDefault();
+    setSelected(file);
+    setOpen(true);
+  }
+
   return (
-    <section>
+    <>
       <CUpload
-        aria-label="Expense attachments"
-        defaultValue={sampleItems}
-        autoUpload={false}
-        listType="picture"
-        initialTriggerInteractive
-        renderTrigger={({ chooseFile, disabled, describedBy }) => (
-          <CButton variant="outline" aria-describedby={describedBy} disabled={disabled} onClick={chooseFile}>
-            Choose expense attachments
+        value={files}
+        onValueChange={setFiles}
+        listType="picture-card"
+        accept="image/*"
+        multiple
+        onPreview={handlePreview}
+        renderTrigger={() => <span>Choose images</span>}
+        renderRemoveButton={({ remove }) => (
+          <CButton variant="text" onClick={() => void remove()}>
+            Remove
           </CButton>
         )}
-        renderRemoveButton={({ remove, file: item }) => (
-          <CButton size="xs" variant="text" onClick={remove}>
-            Remove {item.name}
-          </CButton>
-        )}
-        onPreview={(item, event) => {
-          event.preventDefault();
-          setFile(item);
-        }}
       />
       <CDialog
-        open={!!file}
-        title={file?.name}
-        footer={false}
-        onOpenChange={(value) => {
-          if (!value) setFile(undefined);
-        }}
+        open={open}
+        onOpenChange={setOpen}
+        title={selected?.name}
+        cancelButton={false}
+        confirmButtonText="Close"
       >
-        {file?.type?.startsWith("image/") && file.url ? (
-          <img src={file.url} alt={file.name} style={{ maxWidth: "100%" }} />
-        ) : (
-          <p>{file?.name}</p>
+        {selected && (
+          <CImage
+            src={selected.url}
+            alt={selected.name}
+            objectFit="contain"
+            previewDisabled
+            style={{ display: "block", maxWidth: "100%", maxHeight: "60vh", margin: "auto" }}
+          />
         )}
       </CDialog>
-    </section>
+    </>
   );
 }

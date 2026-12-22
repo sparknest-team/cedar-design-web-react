@@ -122,9 +122,9 @@ it("requests paired outer navigation, keeping a controlled gap until the parent 
   fireEvent.click(buttons[2]!);
   const next = ["2024-02-01", "2024-07-01"];
   expect(onPickerValueChange.mock.calls[0]?.[0]).toEqual(next);
-  expect(Array.from(document.querySelectorAll(".c-picker-header-title"), el => el.textContent)).toContain("2024-01");
+  expect(Array.from(document.querySelectorAll(".c-picker-header-title"), el => el.textContent)).toContain("2024年 1月");
   rerender(<DatePanel {...props} pickerValue={next} />);
-  expect(Array.from(document.querySelectorAll(".c-picker-header-title"), el => el.textContent)).toContain("2024-07");
+  expect(Array.from(document.querySelectorAll(".c-picker-header-title"), el => el.textContent)).toContain("2024年 7月");
   expect(onSelect).not.toHaveBeenCalled();
 });
 
@@ -144,7 +144,7 @@ it("advances both uncontrolled range months for each outer navigation in the sam
     ["2024-03-01", "2024-08-01"],
   ]);
   expect(Array.from(document.querySelectorAll(".c-picker-header-title"), title => title.textContent))
-    .toEqual(["2024-03", "2024-08"]);
+    .toEqual(["2024年 3月", "2024年 8月"]);
   expect(onSelect).not.toHaveBeenCalled();
 });
 
@@ -189,8 +189,8 @@ it("reselects an existing range without emitting a redundant change and normaliz
       onPickerValueChange={onPickerValueChange}
     />,
   );
-  expect(panel(0).getByRole("button", { name: "01" })).toBeTruthy();
-  expect(panel(1).getByRole("button", { name: "05" })).toBeTruthy();
+  expect(panel(0).getByRole("button", { name: "2024年 1月" })).toBeTruthy();
+  expect(panel(1).getByRole("button", { name: "2024年 5月" })).toBeTruthy();
   fireEvent.click(panel(0).getByRole("button", { name: "2024-01-08" }));
   fireEvent.click(panel(1).getByRole("button", { name: "2024-05-02" }));
   expect(onChange).not.toHaveBeenCalled();

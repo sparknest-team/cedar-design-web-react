@@ -9,10 +9,9 @@ export default function DeferredQuantity() {
 
   return <div style={{ display: "grid", gap: 12 }}>
     <p>Enter an integer of 3 or more. If confirmation is rejected, edit the draft and retry.</p>
-    <label>
-      <input type="checkbox" checked={loading} onChange={event => setLoading(event.currentTarget.checked)} />
+    <CCheckbox checked={loading} onValueChange={checked => setLoading(checked === true)}>
       Show loading feedback
-    </label>
+    </CCheckbox>
     <CInputNumber aria-label="Packing quantity" editMode="click" size="xl" mode="input"
       min={0} max={20} value={quantity} onValueChange={setQuantity}
       loading={loading} beforeCommit={canSave} />

@@ -6,7 +6,7 @@ export default function BrandPreview() {
   const mode = dark ? "dark" : "light";
   return <CThemeProvider theme={Themes.default[mode]} tag="section" aria-label="内置主题"
       style={{padding: 12, background: "var(--c-sys-color-surface-page)", color: "var(--c-sys-color-content-primary)"}}>
-    <label><input type="checkbox" checked={dark} onChange={event => setDark(event.target.checked)} />深色预设</label>
+    <CCheckbox checked={dark} onValueChange={checked => setDark(checked === true)}>深色预设</CCheckbox>
     <CButton status="primary">{"预览"}</CButton>
   </CThemeProvider>;
 }

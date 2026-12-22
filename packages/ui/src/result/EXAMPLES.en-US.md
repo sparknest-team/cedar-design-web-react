@@ -1,3 +1,5 @@
+Present the outcome of an operation and any available next action.
+
 ## Basic examples
 
 ### Basic usage
@@ -14,7 +16,7 @@ Use different statuses to explain an operation outcome.
 
 <demo src="./__demos__/ResultOutcomes.en-US.tsx"></demo>
 
-### HTTP result states
+### HTTP result states comparison
 
 Compare the 403, 404 and 500 error pages.
 
@@ -28,7 +30,7 @@ Display a refresh action and troubleshooting steps for a network error.
 
 ## Customization and slots
 
-### Custom
+### Custom status
 
 Display a custom icon and two actions.
 

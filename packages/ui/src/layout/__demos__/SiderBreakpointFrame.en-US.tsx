@@ -6,9 +6,9 @@ export default function SiderBreakpointFrame() {
   const [mount, setMount] = useState<HTMLElement | null>(null);
   return (
     <section>
-      <CButton size="sm" aria-pressed={wide} onClick={() => setWide((value) => !value)}>
-        {wide ? "Narrow preview" : "Widen preview"}
-      </CButton>
+      <CCheckbox checked={wide} onValueChange={(value) => setWide(value === true)}>
+        Widen preview
+      </CCheckbox>
       <div style={{ overflowX: "auto", marginBlockStart: 8 }}>
         <iframe
           title="Workspace preview"

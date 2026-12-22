@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import type { SelectProps } from "@cedar-design/ui-react/select";
+
+type DemoSelectValue = string | number | boolean | Record<string, unknown> | (string | number | boolean | Record<string, unknown>)[] | null | undefined;
 async function loadPeople() {
   await new Promise((resolve) => setTimeout(resolve, 200));
   return [
@@ -8,7 +9,7 @@ async function loadPeople() {
   ];
 }
 export default function SelectSharedSource() {
-  const [value, setValue] = useState<SelectProps["value"]>("mengshuai");
+  const [value, setValue] = useState<DemoSelectValue>("mengshuai");
   const [options, setOptions] = useState<{ value: string; label: string }[]>(
     [],
   );

@@ -36,22 +36,18 @@
 
 点击日历标题中的年份或月份可以跳转。先选年份，再选月份，最后选择配送日期。
 
-[面板配置与交互示例](__demos__/DatePickerOptions.zh-CN.tsx)
-
 [单日期与范围面板快捷选项](__demos__/DatePanelTools.zh-CN.tsx)
 
 [独立面板示例](__demos__/DatePickerExample.zh-CN.tsx)
 
-[组合跨日配送时间](./__demos__/DeliveryDateTimeUtilities.zh-CN.tsx)
-
 ## 自定义字段按钮
 
-直接编辑时，`renderSuffixIcon` 接收 `focus` 和 `popupOpen`，返回原生打开按钮中的内容。`renderClearIcon` 提供 `buttonProps`，也可调用 `clear(event)`。[自定义打开与清空按钮](./__demos__/DateFieldIcons.zh-CN.tsx)
+直接编辑时，`renderSuffixIcon` 接收 `focus` 和 `popupOpen`，返回原生打开按钮中的内容。`renderClearIcon` 提供 `buttonProps`，也可调用 `clear(event)`。
 
 ## 自定义已选内容
 
-`renderSelected` 可在直接编辑时替换字段默认输入框。实例的 `focus()` 会聚焦已有名称的日历按钮。按 Enter 打开面板。[自定义已选内容](./__demos__/DateSelectedSummary.zh-CN.tsx)
+`renderSelected` 可在直接编辑时替换字段默认输入框。实例的 `focus()` 会聚焦已有名称的日历按钮。按 Enter 打开面板。
 
 ## 自定义触发器
 
-直接编辑时，`renderTrigger` 可替换整个字段触发器。将返回的 `buttonProps` 传给原生按钮，以保留字段名称、键盘操作和面板关联。回调还提供 `value`、`text` 和 `open`。[自定义触发器](__demos__/CustomDateTrigger.zh-CN.tsx)
+直接编辑时，`renderTrigger` 可替换整个字段触发器。将返回的 `buttonProps` 传给原生按钮，以保留字段名称、键盘操作和面板关联。回调还提供 `value`、`text` 和 `open`。

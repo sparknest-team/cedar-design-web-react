@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import type { FormInstance } from "@cedar-design/ui-react/form";
-import type { SelectProps } from "@cedar-design/ui-react/select";
 
 const options = [
   { value: 1, label: "研发" },
@@ -9,7 +8,7 @@ const options = [
 
 export default function FormEmptyValuesValidation() {
   const formRef = useRef<FormInstance>(null);
-  const [department, setDepartment] = useState<SelectProps["value"]>(-1);
+  const [department, setDepartment] = useState(-1);
   const [result, setResult] = useState("尚未校验");
 
   async function validate() {
@@ -25,7 +24,7 @@ export default function FormEmptyValuesValidation() {
         model={{ department }}
         layout="vertical"
         emptyValues={[null, undefined, -1]}
-        onModelChange={next => setDepartment((next.department as SelectProps["value"]) ?? -1)}
+        onModelChange={next => setDepartment(typeof next.department === "number" ? next.department : -1)}
       >
         <CFormItem field="department" label="部门" required>
           <CSelect
@@ -34,7 +33,7 @@ export default function FormEmptyValuesValidation() {
             editMode="direct"
             clearable
             emptyValue={-1}
-            onValueChange={value => setDepartment(value)}
+            onValueChange={value => setDepartment(typeof value === "number" ? value : -1)}
           />
         </CFormItem>
       </CForm>

@@ -1,4 +1,4 @@
-## TableColumnManager API
+## API
 
 Import `TableColumnManager`, `TableColumnHeaderAction`, `useTableColumnManager`, and related state types and helpers from `@cedar-design/ui-react/table-column-manager`. Load `@cedar-design/ui-react/table-column-manager/style` for on-demand styles.
 
@@ -6,27 +6,27 @@ Saved catalog reload and search methods read from the latest column source after
 
 ### TableColumnManager Props
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `value` | `ColumnManagerItem[]` | `-` | Controlled list of selected column items (preserving order, custom title, fixed side, and resized width). |
-| `defaultValue` | `ColumnManagerItem[]` | `[]` | Initial list of selected column items in uncontrolled mode. |
-| `columns` | `TableColumnData[]` | `[]` | Current table columns used to rebuild `ColumnManagerResult`. |
-| `options` | `ColumnDefinitions` | `[]` | Local candidate column definitions and groups. |
-| `loadOptions` | `() => Promise<ColumnDefinitions>` | `-` | Async loader returning the candidate column catalog. |
-| `remoteSearch` | `(query: string) => Promise<void>` | `-` | Remote search handler for candidate columns. |
-| `registryColumns` | `TableColumnData[]` | `-` | Baseline column registry used to resolve stored columns. |
-| `columnDefaults` | `Partial<TableColumnData>` | `-` | Default `TableColumnData` properties merged into newly created or reconstructed columns. |
-| `createColumn` | `(definition: ColumnDefinition) => TableColumnData` | `-` | Custom factory building a `TableColumnData` from a `ColumnDefinition`. |
-| `fallbackItem` | `(key: string) => ColumnDefinition \| undefined` | `-` | Fallback resolver when a stored `dataIndex` is absent from the catalog. |
-| `insertAt` | `ColumnManagerInsertAt` | `-` | Insertion anchor and side (`{ dataIndex: string; side: 'left' \| 'right' }`) for newly added columns. |
-| `placeholder` | `string` | `-` | Placeholder text for the catalog search input. |
-| `inline` | `boolean` | `false` | Renders the transfer editor inline instead of wrapping it in a `Drawer`. |
-| `open` | `boolean` | `false` | Controlled visibility of the drawer when `inline` is `false`. |
-| `drawerTitle` | `string` | `'Customize columns'` | Drawer header title (`'自定义列'` under Chinese locales). |
-| `drawerWidth` | `string \| number` | `720` | Width of the drawer. |
-| `actionDialogs` | `ColumnActionDialogsProps` | `-` | Bindings for the insert-column and edit-column dialogs, typically supplied by `useTableColumnManager().managerProps`. |
+| `value` | Controlled list of selected column items (preserving order, custom title, fixed side, and resized width). | `ColumnManagerItem[]` | `-` |
+| `defaultValue` | Initial list of selected column items in uncontrolled mode. | `ColumnManagerItem[]` | `[]` |
+| `columns` | Current table columns used to rebuild `ColumnManagerResult`. | `TableColumnData[]` | `[]` |
+| `options` | Local candidate column definitions and groups. | `ColumnDefinitions` | `[]` |
+| `loadOptions` | Async loader returning the candidate column catalog. | `() => Promise<ColumnDefinitions>` | `-` |
+| `remoteSearch` | Remote search handler for candidate columns. | `(query: string) => Promise<void>` | `-` |
+| `registryColumns` | Baseline column registry used to resolve stored columns. | `TableColumnData[]` | `-` |
+| `columnDefaults` | Default `TableColumnData` properties merged into newly created or reconstructed columns. | `Partial<TableColumnData>` | `-` |
+| `createColumn` | Custom factory building a `TableColumnData` from a `ColumnDefinition`. | `(definition: ColumnDefinition) => TableColumnData` | `-` |
+| `fallbackItem` | Fallback resolver when a stored `dataIndex` is absent from the catalog. | `(key: string) => ColumnDefinition \| undefined` | `-` |
+| `insertAt` | Insertion anchor and side (`{ dataIndex: string; side: 'left' \| 'right' }`) for newly added columns. | `ColumnManagerInsertAt` | `-` |
+| `placeholder` | Placeholder text for the catalog search input. | `string` | `-` |
+| `inline` | Renders the transfer editor inline instead of wrapping it in a `Drawer`. | `boolean` | `false` |
+| `open` | Controlled visibility of the drawer when `inline` is `false`. | `boolean` | `false` |
+| `drawerTitle` | Drawer header title (`'自定义列'` under Chinese locales). | `string` | `'Customize columns'` |
+| `drawerWidth` | Width of the drawer. | `string \| number` | `720` |
+| `actionDialogs` | Bindings for the insert-column and edit-column dialogs, typically supplied by `useTableColumnManager().managerProps`. | `ColumnActionDialogsProps` | `-` |
 
-### TableColumnManager Event Callbacks
+### TableColumnManager Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Saved catalog reload and search methods read from the latest column source after
 | `onConfirm` | `(result: ColumnManagerResult) => void` | Called when the drawer is confirmed with the resulting `ColumnManagerResult`. |
 | `onLoadError` | `(cause: unknown, source: 'catalog' \| 'search') => void` | Observes errors thrown by `loadOptions` (`'catalog'`) or `remoteSearch` (`'search'`). |
 
-### TableColumnManager Instance Methods
+### TableColumnManager Methods
 
 A `ref` on `TableColumnManager` (`TableColumnManagerInstance`) exposes:
 
@@ -50,12 +50,12 @@ A `ref` on `TableColumnManager` (`TableColumnManagerInstance`) exposes:
 
 `TableColumnHeaderAction` renders a column header action menu for inserting, editing, freezing, unfreezing, and removing columns.
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `column` | `TableColumnData` | `-` | Column definition associated with the header cell (used for accessible naming and freeze-state checks). |
-| `actions` | `readonly HeaderActionKey[]` | `['insert-left', 'insert-right', 'freeze-left', 'freeze-right', 'unfreeze', 'edit', 'delete']` | Action keys displayed in the menu. |
+| `column` | Column definition associated with the header cell (used for accessible naming and freeze-state checks). | `TableColumnData` | `-` |
+| `actions` | Action keys displayed in the menu. | `readonly HeaderActionKey[]` | `['insert-left', 'insert-right', 'freeze-left', 'freeze-right', 'unfreeze', 'edit', 'delete']` |
 
-### TableColumnHeaderAction Event Callbacks
+### TableColumnHeaderAction Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
@@ -69,14 +69,14 @@ A `ref` on `TableColumnManager` (`TableColumnManagerInstance`) exposes:
 
 `useTableColumnManager(options)` builds renderable table columns, `TableColumnManager` bindings, and header actions from `defaultColumns` and optional local or remote column definitions.
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `defaultColumns` | `ManagedTableColumn[]` | `-` | Required default table columns, supporting optional `manager.required` metadata. |
-| `headerActions` | `readonly HeaderActionKey[]` | `defaultHeaderActions` | Action keys enabled in column header menus. |
-| `columnDefinitions` | `ColumnDefinitions` | `-` | Static candidate column definitions and groups. |
-| `columnSource` | `ColumnDefinitionSource` | `-` | Remote column source providing `search` and `resolve` methods. |
-| `columnDefaults` | `Partial<TableColumnData>` | `-` | Default `TableColumnData` properties merged into newly constructed columns. |
-| `createColumn` | `(definition: ColumnDefinition) => TableColumnData` | `-` | Custom builder creating a `TableColumnData` from a `ColumnDefinition`. |
+| `defaultColumns` | Required default table columns, supporting optional `manager.required` metadata. | `ManagedTableColumn[]` | `-` |
+| `headerActions` | Action keys enabled in column header menus. | `readonly HeaderActionKey[]` | `defaultHeaderActions` |
+| `columnDefinitions` | Static candidate column definitions and groups. | `ColumnDefinitions` | `-` |
+| `columnSource` | Remote column source providing `search` and `resolve` methods. | `ColumnDefinitionSource` | `-` |
+| `columnDefaults` | Default `TableColumnData` properties merged into newly constructed columns. | `Partial<TableColumnData>` | `-` |
+| `createColumn` | Custom builder creating a `TableColumnData` from a `ColumnDefinition`. | `(definition: ColumnDefinition) => TableColumnData` | `-` |
 
 ### useTableColumnManager Return Members
 
@@ -97,6 +97,64 @@ A `ref` on `TableColumnManager` (`TableColumnManagerInstance`) exposes:
 | `openInsert` | `(dataIndex: string, side: 'left' \| 'right') => void` | Opens the insert-column dialog anchored to `dataIndex` and `side`. |
 | `openEdit` | `(dataIndex: string) => void` | Opens the edit-column dialog for `dataIndex`. |
 
+## Types
+
+```ts
+import {
+  COLUMN_MANAGER_STATE_VERSION,
+  TableColumnManager,
+  useTableColumnManager,
+  TableColumnHeaderAction,
+  applyInsertAt,
+  applyInsertToLayout,
+  applyColumnEdit,
+  applyColumnFixed,
+  buildColumnsFromState,
+  buildColumnsResult,
+  findLeafColumn,
+  flattenCatalog,
+  flattenTableColumns,
+  getColumnEditInitialValues,
+  getLeafGroupTitles,
+  groupKeyFromTitle,
+  layoutFromColumns,
+  mapLeafColumns,
+  mergeLayoutByAdjacentGroupTitles,
+  normalizeColumnManagerState,
+  stateFromCatalog,
+  stateFromColumns,
+  type ColumnCatalog,
+  type ColumnCatalogGroup,
+  type ColumnCatalogItem,
+  type ColumnDefinition,
+  type ColumnDefinitionGroup,
+  type ColumnDefinitions,
+  type ColumnDefinitionSearchParams,
+  type ColumnDefinitionSearchResult,
+  type ColumnDefinitionSource,
+  type ColumnEditInput,
+  type ColumnManagerDefaultState,
+  type ColumnManagerInsertAt,
+  type ColumnManagerItem,
+  type ColumnManagerLayoutNode,
+  type ColumnManagerMeta,
+  type ColumnManagerResult,
+  type ColumnManagerState,
+  type EditColumnState,
+  type HeaderActionKey,
+  type InsertColumnContext,
+  type ManagedTableColumn,
+  type TableColumnManagerBindings,
+  type TableColumnManagerDrawerProps,
+  type TableColumnManagerExpose,
+  type TableColumnManagerHeaderActionBindings,
+  type TableColumnManagerInstance,
+  type TableColumnManagerProps,
+  type UseTableColumnManagerOptions,
+  type UseTableColumnManagerReturn,
+} from '@cedar-design/ui-react'
+```
+
 ### State Types and Helpers
 
 | Export | Type / Signature | Description |
@@ -116,3 +174,13 @@ A `ref` on `TableColumnManager` (`TableColumnManagerInstance`) exposes:
 | `TableColumnManagerInstance` | `interface` | Public ref instance type for `TableColumnManager`. |
 | `UseTableColumnManagerOptions` | `interface` | Options type for `useTableColumnManager`. |
 | `UseTableColumnManagerReturn` | `type` | Return value type for `useTableColumnManager`. |
+
+## CSS Variables
+
+<!-- component-css-variables:start -->
+
+This component declares no independent public CSS variables. Use the configuration and layout APIs documented on this page. The appearance of composed controls follows the public variables of `checkbox`, `dialog`, `drawer`, `input`, `menu`, `transfer`; a shared variable can affect other controls in the same DOM subtree.
+
+Internal custom properties and measurement values are implementation details and are not customization APIs.
+
+<!-- component-css-variables:end -->

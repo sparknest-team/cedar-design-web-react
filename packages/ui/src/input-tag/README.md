@@ -11,19 +11,18 @@ export default function DeliveryCities() {
   const [query, setQuery] = useState("");
   const [dialog, setDialog] = useState(false);
   return (
-    <div>
-      <label>
-        <input type="checkbox" checked={dialog} onChange={event => setDialog(event.target.checked)} />
+    <CSpace direction="column" size={12}>
+      <CCheckbox checked={dialog} onValueChange={next => setDialog(next === true)}>
         在弹层中编辑
-      </label>
-      <CInputTag aria-label="配送城市" placeholder="搜索或添加城市" hint={false}
+      </CCheckbox>
+      <CInputTag aria-label="配送城市" placeholder="搜索或添加城市"
         editMode={dialog ? "click" : "direct"} value={cities} onValueChange={setCities}
         inputValue={query} onInputValueChange={setQuery} clearable uniqueValue
         options={[{ isGroup: true, label: "华东", options: ["上海", "杭州", "苏州"] }]} />
-      <button type="button" onMouseDown={event => event.preventDefault()} onClick={() => setQuery("杭州")}>
+      <CButton size="sm" variant="outline" onMouseDown={event => event.preventDefault()} onClick={() => setQuery("杭州")}>
         搜索杭州
-      </button>
-    </div>
+      </CButton>
+    </CSpace>
   );
 }
 ```

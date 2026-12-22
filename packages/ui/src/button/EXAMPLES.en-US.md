@@ -1,3 +1,7 @@
+Trigger actions or navigation. The five variants are `default` (filled), `standard` (tinted with a subtle border), `text`, `outline`, and `tonal` (tinted without a border); when both `status` and `variant` are `default`, the button renders with a black background and white text. `Button` and `ButtonGroup` have no shadow by default; set `elevation` explicitly when needed.
+
+Disabled styling follows the variant: solid semantic buttons use a muted status fill, `text` and `outline` stay transparent with muted status text, `tonal` keeps a soft background, and neutral buttons use neutral disabled tokens. When disabled, `color` and `textColor` overrides, hover/active feedback, and elevation shadows are suspended.
+
 ## Basic examples
 
 ### Eight statuses

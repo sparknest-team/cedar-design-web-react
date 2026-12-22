@@ -6,6 +6,8 @@ import {elevationClass} from "@cedar-design/shared-react";
 import type {SemanticStatus} from "../_utils/constant";
 import {useRippleRef} from "../ripple";
 import {useFormField,mergeDescription,useFormErrorDescription} from "../form/context";
+import {fieldReadClass} from "../_components/field-edit-mode";
+import {useConfig} from "../config-provider/context";
 import {useI18n} from "../locale";
 import {Loading} from "../loading";
 import {ImagePreviewGroup} from "../image";
@@ -68,6 +70,7 @@ type UploadControlProps = DirectUploadProps & {
   keepUrl?:(url:string)=>boolean;
 };
 export const DirectUpload = forwardRef<UploadExpose, UploadControlProps>(function DirectUpload(props, ref) {
+  const config=useConfig();
   const {settings,controlId}=useFormField(props.id);
   const {describe}=useFormErrorDescription();
   const {t}=useI18n();
@@ -152,7 +155,7 @@ export const DirectUpload = forwardRef<UploadExpose, UploadControlProps>(functio
     const isEmpty=!value?.length || (props.emptyValues ?? settings.emptyValues)?.includes(value);
     const names=value?.map(file=>file.name ?? "").filter(Boolean).join(", ");
     const text=isEmpty || !names ? props.emptyText ?? settings.emptyText ?? "-" : names;
-    return <div {...aria} id={controlId} role="group" className={["c-field-presentation__read",props.className].filter(Boolean).join(" ")}
+    return <div {...aria} id={controlId} role="group" className={fieldReadClass(undefined, settings.size, config, props.className)}
       style={props.style} aria-labelledby={props["aria-labelledby"] ?? (props["aria-label"]?undefined:settings.labelId)}
       aria-describedby={description}>{props.renderRead ? props.renderRead({value,text}) : text}</div>;
   }

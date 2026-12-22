@@ -7,12 +7,17 @@ export default function TimeRangeGrouping() {
   const [value, setValue] = useState<Range>(["09:00", "18:00"]);
 
   return <section style={{ display: "grid", gap: 12, maxWidth: 480 }}>
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-      <CButton size="sm" variant={grouping === "part" ? "tonal" : "text"}
-        aria-pressed={grouping === "part"} onClick={() => setGrouping("part")}>Paired time columns</CButton>
-      <CButton size="sm" variant={grouping === "endpoint" ? "tonal" : "text"}
-        aria-pressed={grouping === "endpoint"} onClick={() => setGrouping("endpoint")}>By endpoint</CButton>
-    </div>
+    <CRadioGroup
+      variant="enclosed"
+      size="sm"
+      aria-label="Range grouping"
+      value={grouping}
+      options={[
+        { label: "Paired time columns", value: "part" },
+        { label: "By endpoint", value: "endpoint" },
+      ]}
+      onValueChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
+    />
     <CTimeRange editMode="direct" format="HH:mm" step={{ minute: 15 }}
       placeholder={["Shift start", "Shift end"]} rangeGrouping={grouping}
       value={value} onValueChange={setValue} />

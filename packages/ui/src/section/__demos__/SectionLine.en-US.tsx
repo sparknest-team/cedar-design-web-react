@@ -5,9 +5,9 @@ export default function SectionLine() {
 
   return (
     <CSection title="Pickup notes" headingLevel={3} showMarker
-      extra={<button type="button" aria-expanded={showDetails} onClick={() => setShowDetails(value => !value)}>
+      extra={<CButton size="sm" aria-expanded={showDetails} onClick={() => setShowDetails(value => !value)}>
         {showDetails ? "Hide notes" : "Show notes"}
-      </button>}>
+      </CButton>}>
       {showDetails && <p>Have your pickup code ready at the front desk.</p>}
     </CSection>
   );

@@ -1,49 +1,50 @@
 import { useState } from "react";
+import type { UploadFileItem } from "@cedar-design/ui-react/upload";
 
-const map =
+const sampleUrl =
   "data:image/svg+xml," +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#e1f3ec"/><path d="M10 65h45V20h50" stroke="#266050" stroke-width="5" fill="none"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160"><rect width="240" height="160" fill="#e0e7ff"/><circle cx="180" cy="42" r="20" fill="#fbbf24"/><path d="M0 160L80 50L150 140L190 90L240 160Z" fill="#6750a4"/></svg>',
   );
 
-const sampleItems = [
-  { uid: "example", name: "路线图.svg", type: "image/svg+xml", url: map, status: "success" as const, percent: 100 },
-];
-
-const stateOptions = [
-  { value: "editable", label: "可编辑" },
-  { value: "readonly", label: "只读" },
-  { value: "disabled", label: "禁用" },
-  { value: "reading", label: "纯阅读" },
+const initialFiles: UploadFileItem[] = [
+  {
+    uid: "sample-image",
+    name: "landscape.svg",
+    type: "image/svg+xml",
+    url: sampleUrl,
+    status: "success",
+    percent: 100,
+  },
 ];
 
 export default function States() {
-  const [mode, setMode] = useState("editable");
+  const [files, setFiles] = useState<UploadFileItem[]>(initialFiles);
+  const [state, setState] = useState("editable");
+
   return (
-    <CSpace direction="column" size={12}>
-      <CSpace align="center">
-        <span>附件状态</span>
-        <CSelect
-          aria-label="附件状态"
-          value={mode}
-          options={stateOptions}
-          clearable={false}
-          style={{ width: 140 }}
-          onValueChange={(next) => {
-            if (typeof next === "string") setMode(next);
-          }}
-        />
-      </CSpace>
+    <CSpace direction="column">
+      <CForm>
+        <CFormItem label="交互状态">
+          <CRadioGroup value={state} onValueChange={(next) => setState(String(next))} aria-label="交互状态">
+            <CRadio value="editable">可编辑</CRadio>
+            <CRadio value="readonly">只读</CRadio>
+            <CRadio value="disabled">禁用</CRadio>
+            <CRadio value="reading">纯阅读</CRadio>
+          </CRadioGroup>
+        </CFormItem>
+      </CForm>
       <CUpload
-        aria-label="报销附件"
-        defaultValue={sampleItems}
-        readOnly={mode === "readonly"}
-        disabled={mode === "disabled"}
-        readPretty={mode === "reading"}
+        value={files}
+        onValueChange={setFiles}
         listType="picture"
-        showDownloadButton
-        autoUpload={false}
+        accept="image/*"
+        multiple
+        readOnly={state === "readonly"}
+        disabled={state === "disabled"}
+        readPretty={state === "reading"}
       />
+      <p role="status">已选文件: {files.length}</p>
     </CSpace>
   );
 }

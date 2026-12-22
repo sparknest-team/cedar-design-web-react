@@ -9,10 +9,15 @@ export default function DemoTextareaSlotsDemo() {
       placeholder="带前后缀和自定义清除按钮"
       prefix={<> 说明 </>}
       suffix={<> Markdown </>}
-      renderClearIcon={({ buttonProps }) => (
-        <button {...buttonProps} aria-label="清空文本">
+      renderClearIcon={({ clear, buttonProps }) => (
+        <CButton
+          htmlType="button"
+          aria-label="清空文本"
+          onMouseDown={buttonProps.onMouseDown}
+          onClick={clear}
+        >
           ×
-        </button>
+        </CButton>
       )}
     />
   );

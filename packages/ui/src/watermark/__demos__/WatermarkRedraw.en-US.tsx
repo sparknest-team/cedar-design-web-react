@@ -15,7 +15,7 @@ export default function WatermarkRedraw() {
 
   return (
     <div>
-      <button type="button" onClick={redraw}>Redraw after fonts are ready</button>
+      <CButton size="sm" onClick={redraw}>Redraw after fonts are ready</CButton>
       <output aria-live="polite" style={{ display: "block" }}>
         Completed redraws: {redraws}
       </output>

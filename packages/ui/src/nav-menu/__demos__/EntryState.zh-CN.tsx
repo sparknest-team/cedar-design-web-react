@@ -16,12 +16,23 @@ export default function EntryState() {
 
   return (
     <CSpace direction="column" style={{ width: "100%" }}>
-      <CSpace wrap>
-        <CButton onClick={() => setHighlight(undefined)}>跟随业务状态</CButton>
-        <CButton onClick={() => setHighlight(true)}>强制强调</CButton>
-        <CButton onClick={() => setHighlight(false)}>取消强调</CButton>
-        <CButton onClick={() => setValue(null)}>清空主值</CButton>
-        <CButton onClick={() => setValue("missing")}>设为未匹配值</CButton>
+      <CSpace wrap align="center">
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="强调模式"
+          value={highlight === undefined ? "auto" : String(highlight)}
+          options={[
+            { label: "跟随业务状态", value: "auto" },
+            { label: "强制强调", value: "true" },
+            { label: "取消强调", value: "false" },
+          ]}
+          onValueChange={(next) =>
+            setHighlight(next === "true" ? true : next === "false" ? false : undefined)
+          }
+        />
+        <CButton size="sm" onClick={() => setValue(null)}>清空主值</CButton>
+        <CButton size="sm" onClick={() => setValue("missing")}>设为未匹配值</CButton>
       </CSpace>
       <p>
         独立入口主值：{JSON.stringify(value)}；highlight：{highlightText}。

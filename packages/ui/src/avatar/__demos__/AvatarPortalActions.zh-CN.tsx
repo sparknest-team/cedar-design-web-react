@@ -13,11 +13,11 @@ export default function AvatarPortalActions() {
         onClick={() => setEditing(true)} triggerIcon={<>
           <span aria-hidden="true">+</span>
           {editing && host && createPortal(
-            <button type="button" onClick={() => {
+            <CButton size="sm" onClick={() => {
               setSaved(true);
               setEditing(false);
               avatar.current?.focus();
-            }}>保存缩写</button>,
+            }}>保存缩写</CButton>,
             host,
           )}
         </>}>

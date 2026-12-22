@@ -9,6 +9,6 @@ export default function AccessPhrase() {
         <CInput.Password aria-label="Access phrase" defaultValue="demo-pass" defaultVisibility />
       </CInput.Group>
     </CForm>
-    <button type="button" onClick={() => setReading(!reading)}>{reading ? "Return to editing" : "View read mode"}</button>
+    <CCheckbox checked={reading} onValueChange={checked => setReading(checked === true)}>View read mode</CCheckbox>
   </>;
 }

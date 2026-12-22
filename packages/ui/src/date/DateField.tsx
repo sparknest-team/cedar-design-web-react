@@ -2,6 +2,8 @@
 import { IconCalendar } from "@cedar-design/icons-react";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { useDirectPickerOpen } from "../_components/picker-field/use-direct-picker-open";
+import { fieldReadClass } from "../_components/field-edit-mode";
+import { useConfig } from "../config-provider/context";
 import { isFieldBodyClick } from "../_components/picker-field/open-trigger";
 import type { InputFormAttributes } from "../_utils/input-form-attributes";
 import { DatePanelOwner } from "./DatePanel";
@@ -177,6 +179,7 @@ function Field({
   const { className, style, id, onFocus, onBlur, onClick, inputAttrs: _removedInputAttrs, ...attrs } =
     rootProps as typeof rootProps & { inputAttrs?: unknown };
   const group = useContext(InputGroupContext);
+  const config = useConfig();
   const { settings, controlId } = useFormField(id);
   useFieldEmptyValues(settings, emptyValues);
   const fieldStatus = status ?? group?.status ?? settings.status;
@@ -371,9 +374,12 @@ function Field({
     if (!Object.hasOwn(props, "emptyValue")) return range ? [] : undefined;
     return typeof props.emptyValue === "function" ? props.emptyValue() : props.emptyValue;
   }
+  const formattedText = empty
+    ? ""
+    : texts.filter(Boolean).join(separator ?? (range ? " ~ " : ", "));
   const summary = empty
     ? (emptyText ?? settings.emptyText ?? "-")
-    : texts.filter(Boolean).join(separator ?? (range ? " ~ " : ", "));
+    : formattedText;
   const label = attrs["aria-label"];
   const labelledBy = attrs["aria-labelledby"] ?? settings.labelId;
   const description = mergeDescription(
@@ -388,24 +394,23 @@ function Field({
         aria-label={label}
         aria-labelledby={labelledBy}
         aria-describedby={description}
-        className={["c-field-presentation__read", className]
-          .filter(Boolean)
-          .join(" ")}
+        className={fieldReadClass(resolvedSize, settings.size, config, className)}
       >
         {renderRead ? renderRead({ value, text: summary }) : summary}
       </div>
     );
   const showHint = !(settings.hasOuterLabel ?? settings.labelId) && Boolean(hint ?? group?.hint);
-  if (mode !== "direct")
+  if (mode !== "direct") {
+    const dateBase = range ? "c-date-range-picker" : "c-date-picker";
     return (
-      <div className={className} style={style}>
+      <div className={[dateBase, `${dateBase}--${mode}`, "c-field-presentation-host", className].filter(Boolean).join(" ")} style={style}>
         <FieldEditor<DateSelection>
           editorRef={editor}
           id={controlId}
           referenceLoading={loading}
           options={{
             editMode: mode,
-            size,
+            size: resolvedSize,
             openTriggerTarget,
             open: controlledOpen,
             defaultOpen,
@@ -420,7 +425,7 @@ function Field({
           value={value}
           copyValue={cloneEditorValue}
           equal={sameDateInput}
-          text={renderRead ? renderRead({ value, text: summary }) : summary}
+          text={formattedText}
           blocked={blocked}
           referenceAriaDisabled={fieldDisabled ? true : attrs["aria-disabled"] ?? null}
           valid={(next) =>
@@ -458,6 +463,7 @@ function Field({
         />
       </div>
     );
+  }
   function focusReference(event: FocusEvent<HTMLDivElement>, next: boolean) {
     if (event.currentTarget.contains(event.relatedTarget as Node)) return;
     if (renderSelected || renderTrigger) {

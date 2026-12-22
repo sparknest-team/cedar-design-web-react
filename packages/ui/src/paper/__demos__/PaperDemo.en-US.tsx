@@ -5,10 +5,10 @@ export default function DeliverySummary() {
   const [count, setCount] = useState(0);
   return (
     <section>
-      <label><input type="checkbox" checked={bordered} onChange={event => setBordered(event.target.checked)} />Show border</label>
+      <CCheckbox checked={bordered} onValueChange={checked => setBordered(checked === true)}>Show border</CCheckbox>
       <CPaper bordered={bordered} elevation={2} radius="12" width="min(100%, 24rem)" ripple>
         <h3>Delivery summary</h3>
-        <button type="button" onClick={() => setCount(value => value + 1)}>Add parcel</button>
+        <CButton size="sm" onClick={() => setCount(value => value + 1)}>Add parcel</CButton>
         <output>Parcels {count}</output>
       </CPaper>
     </section>

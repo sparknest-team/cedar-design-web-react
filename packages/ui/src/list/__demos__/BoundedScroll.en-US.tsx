@@ -8,10 +8,9 @@ export default function BoundedScroll() {
 
   return (
     <div>
-      <label>
-        <input type="checkbox" checked={native} onChange={event => { setNative(event.target.checked); setTop(0); }} />
+      <CCheckbox checked={native} onValueChange={checked => { setNative(checked === true); setTop(0); }}>
         Use the native scrollbar
-      </label>
+      </CCheckbox>
       <CList
         data={rows}
         maxHeight="8rem"

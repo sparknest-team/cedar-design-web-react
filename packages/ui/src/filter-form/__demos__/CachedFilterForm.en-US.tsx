@@ -8,8 +8,8 @@ function QueryEditor({ id, value, onChange, onKeyUp, capture }: {
   capture: (commit: (value: string) => void) => void;
 }) {
   useLayoutEffect(() => { capture(onChange); }, [capture, onChange]);
-  return <input id={id} value={value} onKeyUp={onKeyUp}
-    onChange={event => onChange(event.currentTarget.value)} />;
+  return <CInput id={id} value={value} onKeyUp={onKeyUp}
+    onValueChange={next => onChange(next ?? "")} />;
 }
 
 export default function CachedFilterForm() {
@@ -21,12 +21,14 @@ export default function CachedFilterForm() {
 
   return (
     <section aria-label="Cached filter editor">
-      <button type="button" onClick={() => setVisible(value => !value)}>
-        {visible ? "Hide filters" : "Show filters"}
-      </button>
-      <button type="button" disabled={visible} onClick={() => queuedEdit.current?.("Late suggestion")}>
-        Deliver queued result
-      </button>
+      <CSpace wrap size={8}>
+        <CButton size="sm" onClick={() => setVisible(value => !value)}>
+          {visible ? "Hide filters" : "Show filters"}
+        </CButton>
+        <CButton size="sm" disabled={visible} onClick={() => queuedEdit.current?.("Late suggestion")}>
+          Deliver queued result
+        </CButton>
+      </CSpace>
       <Activity mode={visible ? "visible" : "hidden"}>
         <CFilterForm collapsible={false} cols={1} defaultValue={{ query: "Current week" }}
           fields={[{ field: "query", label: "Keyword", component: QueryEditor,

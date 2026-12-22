@@ -14,7 +14,7 @@ export default function RefreshPendingSearch() {
   return <div>
     <CAutoComplete ref={field} editMode="direct" aria-label="搜索同事" placeholder="输入 al"
       options={search} searchDelay={3000} />
-    <button type="button" onClick={() => void field.current?.refresh()}>重试搜索</button>
+    <CButton size="sm" onClick={() => void field.current?.refresh()}>重试搜索</CButton>
     <p role="status">{request.query || "尚未搜索"} · 请求 {request.count} 次</p>
   </div>;
 }

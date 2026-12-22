@@ -16,18 +16,23 @@ export default function CollapseActivity() {
 
   return (
     <section>
-      <button type="button" disabled={!expanded || hidden || hiding} onClick={() => {
-        setExpanded(false);
-        setHiding(true);
-      }}>Collapse and hide container</button>
-      <button type="button" disabled={!hidden} onClick={() => setHidden(false)}>Show container</button>
+      <CSpace wrap size={8}>
+        <CButton size="sm" disabled={!expanded || hidden || hiding} onClick={() => {
+          setExpanded(false);
+          setHiding(true);
+        }}>Collapse and hide container</CButton>
+        <CButton size="sm" disabled={!hidden} onClick={() => setHidden(false)}>Show container</CButton>
+      </CSpace>
       <p role="status">{hidden ? "Container hidden" : expanded ? "Draft panel expanded" : "Draft panel collapsed"}</p>
       <Activity mode={hidden ? "hidden" : "visible"}>
         <CCollapse value={expanded ? ["draft"] : []} destroyOnHide
           onChange={names => setExpanded(names.includes("draft"))}
           style={{ "--c-collapse-motion-duration": "360ms" } as CSSProperties}>
           <CCollapse.Item name="draft" title="Draft">
-            <label>Handoff note <input defaultValue="Initial handoff note" /></label>
+            <div style={{ display: "grid", gap: 4 }}>
+              <span>Handoff note</span>
+              <CInput aria-label="Handoff note" defaultValue="Initial handoff note" />
+            </div>
           </CCollapse.Item>
         </CCollapse>
       </Activity>

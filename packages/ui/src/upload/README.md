@@ -32,7 +32,7 @@ React 19.2 的 `Activity` 隐藏上传区时中止进行中的请求。恢复显
 
 ## 选择和拖放文件
 
-从文件选择器或拖放获取的文件先按 `accept` 筛选。`beforeAdd` 只收到通过筛选的文件。回调异步失败时，`onRejected` 同时报告原始文件类型拒绝和此次 `beforeAdd` 拒绝。使用 `addFiles` 提交的文件仍可在 `beforeAdd` 中转换，转换后的文件再按 `accept` 验证。 [报销附件示例](__demos__/InvoiceIntake.zh-CN.tsx)
+从文件选择器或拖放获取的文件先按 `accept` 筛选。`beforeAdd` 只收到通过筛选的文件。回调异步失败时，`onRejected` 同时报告原始文件类型拒绝和此次 `beforeAdd` 拒绝。使用 `addFiles` 提交的文件仍可在 `beforeAdd` 中转换，转换后的文件再按 `accept` 验证。 [报销附件示例](__demos__/UploadDemo.zh-CN.tsx)
 
 查看[完整示例](EXAMPLES.zh-CN.md)，包括文件选择、替换、预览、受控队列和确认。
 

@@ -66,8 +66,9 @@ export default function SchedulerCrossGroups() {
         <CAlert>
           按站展开人员，也可切换为按人展开站。联合验收在两个人员行显示，但数据只有一条；拖动会修改整条任务的时间和对应资源。点击空白行可创建同时关联站与人的任务。
         </CAlert>
-        <CSpace wrap>
+        <CSpace wrap align="center">
           <CButton
+            size="sm"
             onClick={() =>
               setFilters({ station: ["station:north"], person: ["person:lin"] })
             }
@@ -75,6 +76,7 @@ export default function SchedulerCrossGroups() {
             北站 + 小林
           </CButton>
           <CButton
+            size="sm"
             onClick={() =>
               setFilters({
                 station: ["station:north", "station:south"],
@@ -84,13 +86,20 @@ export default function SchedulerCrossGroups() {
           >
             两站 + 小陈
           </CButton>
-          <CButton onClick={() => setFilters({})}>清空维度筛选</CButton>
-          <CButton onClick={() => setGroups(["station", "person"])}>
-            站 → 人
-          </CButton>
-          <CButton onClick={() => setGroups(["person", "station"])}>
-            人 → 站
-          </CButton>
+          <CButton size="sm" onClick={() => setFilters({})}>清空维度筛选</CButton>
+          <CRadioGroup
+            variant="enclosed"
+            size="sm"
+            aria-label="分组顺序"
+            value={groups[0] === "person" ? "person" : "station"}
+            options={[
+              { label: "站 → 人", value: "station" },
+              { label: "人 → 站", value: "person" },
+            ]}
+            onValueChange={(next) =>
+              setGroups(next === "person" ? ["person", "station"] : ["station", "person"])
+            }
+          />
           <CTag>
             匹配 {matching.length} / {events.length} 条任务
           </CTag>

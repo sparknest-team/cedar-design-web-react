@@ -7,13 +7,17 @@ export default function CaretTheme() {
 
   return (
     <div style={{ display: "grid", gap: 12, maxWidth: 360 }}>
-      <label>
-        {"Custom color"}{" "}
-        <select value={color} onChange={event => setColor(event.currentTarget.value)}>
-          <option value="#16785e">{"Green"}</option>
-          <option value="#b93a4b">{"Red"}</option>
-        </select>
-      </label>
+      <CRadioGroup
+        variant="enclosed"
+        size="sm"
+        aria-label="Custom color"
+        value={color}
+        options={[
+          { label: "Green", value: "#16785e" },
+          { label: "Red", value: "#b93a4b" },
+        ]}
+        onValueChange={next => setColor(String(next))}
+      />
       <div>
         <label htmlFor={id + "-default"}>{"Default caret"}</label>
         <CInput id={id + "-default"} defaultValue={"Inventory code"} />

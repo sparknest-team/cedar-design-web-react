@@ -9,10 +9,9 @@ export default function SwitchSearchPresentation() {
   return (
     <CConfigProvider locale={cedarEnUS}>
       <div style={{ display: "grid", gap: 8 }}>
-        <label>
-          <input type="checkbox" checked={alternate} onChange={event => setAlternate(event.target.checked)} />
+        <CCheckbox checked={alternate} onValueChange={checked => setAlternate(checked === true)}>
           Use popup editing
-        </label>
+        </CCheckbox>
         <CSearch value={keyword} onValueChange={setKeyword} recentSearches={history}
           editMode={alternate ? "click" : "direct"}
           renderLabel={() => <strong>Resource</strong>} showAction actionText="Cancel"

@@ -1,7 +1,5 @@
 # 图片预览
 
-- [预览全屏与下载](__demos__/ImageDisplayActions.zh-CN.tsx)
-
 - [图片预览手势生命周期](__demos__/ImageInteractionLifecycle.zh-CN.tsx)
 - [预览组切换与重排](__demos__/ImageGroupLifecycle.zh-CN.tsx)
 
@@ -18,9 +16,9 @@ export default function RoutePreview() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(true)}>
+      <CButton aria-expanded={open} onClick={() => setOpen(true)}>
         预览路线图
-      </button>
+      </CButton>
       <CImagePreview
         src={routeMap}
         open={open}
@@ -53,8 +51,10 @@ export default function TrailMaps() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(true)}>打开步道地图</button>
-      <button type="button" onClick={() => CImage.preview({ src: maps[1], previewedImgProps: { alt: "湖畔步道" } })}>预览湖畔地图</button>
+      <CSpace size={12} wrap>
+        <CButton aria-expanded={open} onClick={() => setOpen(true)}>打开步道地图</CButton>
+        <CButton onClick={() => CImage.preview({ src: maps[1], previewedImgProps: { alt: "湖畔步道" } })}>预览湖畔地图</CButton>
+      </CSpace>
       <CImagePreviewGroup images={maps} open={open} onOpenChange={setOpen} loop
         indicator={({ imageNumber, length }) => <span className="c-image-preview__indicator" dir="ltr">{imageNumber} / {length}</span>}
       />

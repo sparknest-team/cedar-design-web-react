@@ -2,7 +2,7 @@
 
 虚拟资源时间线在可见区域上方插入行时，会保留当前首个可见资源的位置，列表位于顶部时也适用。[虚拟时间线示例](./__demos__/VirtualScheduleDemo.zh-CN.tsx)。
 
-Scheduler 跟随最近的原生 `dir` 或 `ConfigProvider` 的阅读方向。切换方向会保留时间线从阅读起点算起的滚动距离，并取消进行中的拖动或调整。[时间线方向示例](./__demos__/ScheduleDirection.zh-CN.tsx)。
+Scheduler 跟随最近的原生 `dir` 或 `ConfigProvider` 的阅读方向。切换方向会保留时间线从阅读起点算起的滚动距离，并取消进行中的拖动或调整。
 
 开启 `dragToCreate` 后，可在日、周和资源日视图中拖动空白时段选择范围。使用触屏时，长按后拖动可选择时段，快速滑动可滚动网格，第二根手指触屏会取消选择。[选择时段示例](./__demos__/SelectRange.zh-CN.tsx)。
 
@@ -101,11 +101,11 @@ export default function BatchSchedule() {
   const [selected, setSelected] = useState<string[]>([]);
   const [updated, setUpdated] = useState(0);
   return <>
-    <button type="button" disabled={added} onClick={async () => {
+    <CButton disabled={added} onClick={async () => {
       await scheduler.current?.transaction(shifts.map(event => ({
         type: "create", event: { ...event, id: event.id + "-backup", title: event.title + "（备班）" },
       })));
-    }}>添加两条备班</button>
+    }}>添加两条备班</CButton>
     <CScheduler ref={scheduler} defaultDate="2026-06-09" defaultMode="agenda" defaultValue={shifts} selectable history historyLimit={10}
       selectedKeys={selected} onSelectedKeysChange={setSelected}
       onTransaction={(events, transaction) => {
@@ -158,13 +158,13 @@ export default function ResourceSchedule() {
   const [crossGroup, setCrossGroup] = useState(true);
   const [showProposal, setShowProposal] = useState(false);
   return <>
-    <label><input type="checkbox" checked={crossGroup} onChange={event => setCrossGroup(event.target.checked)} /> 按场地和班组交叉分组</label>
-    <label><input type="checkbox" checked={showProposal} onChange={event => setShowProposal(event.target.checked)} /> 预览办公室排班</label>
+    <CCheckbox checked={crossGroup} onValueChange={value => setCrossGroup(value === true)}>按场地和班组交叉分组</CCheckbox>
+    <CCheckbox checked={showProposal} onValueChange={value => setShowProposal(value === true)}>预览办公室排班</CCheckbox>
     <CScheduler previewEvent={showProposal ? proposal : undefined} defaultDate="2026-06-09" defaultMode="resource-timeline" defaultValue={shifts}
-      renderSidebarExtra={({ startDrag, cancelDrag, disabled }) => <button type="button" draggable={!disabled}
+      renderSidebarExtra={({ startDrag, cancelDrag, disabled }) => <CButton draggable={!disabled}
         disabled={disabled} onDragEnd={cancelDrag} onDragStart={event => startDrag({
           title: "现场核查", duration: 45, description: "检查收货记录",
-        }, event)}>拖入核查模板</button>}
+        }, event)}>拖入核查模板</CButton>}
       resources={resources} showResourceLoad resourceDimensions={dimensions} resourceGroupDimensions={crossGroup ? ["room", "team"] : []}
       resourceGroupBy={resource => dimensions.find(dimension => dimension.id === resource.dimensionId)?.label ?? ""} />
   </>;
@@ -224,7 +224,7 @@ const dependencies = [{ id: "handover-after-audit", fromId: "audit", toId: "hand
 export default function RoomTimeline() {
   const [rtl, setRtl] = useState(false);
   return <>
-    <label><input type="checkbox" checked={rtl} onChange={event => setRtl(event.target.checked)} /> 从右向左排列</label>
+    <CCheckbox checked={rtl} onValueChange={value => setRtl(value === true)}>从右向左排列</CCheckbox>
     <CScheduler dir={rtl ? "rtl" : "ltr"} defaultDate="2026-06-09" defaultMode="resource-timeline" defaultScale="hour"
     resources={resources} dependencies={dependencies} defaultValue={shifts} virtualListProps={{ height: 240, estimatedSize: 64, buffer: 3 }} showSidebar={false} />
   </>;
@@ -243,12 +243,16 @@ import type { SchedulerEditorSlotProps } from "@cedar-design/ui-react/scheduler"
 
 function ShiftForm({ event, errorMessage, pending, readonly, save, close }: SchedulerEditorSlotProps) {
   const [title, setTitle] = useState(event.title);
-  return <form onSubmit={e => { e.preventDefault(); save({ ...event, title }); }}>
-    <label>班次名称<input value={title} disabled={pending || readonly} onChange={e => setTitle(e.target.value)} /></label>
-    {errorMessage && <p role="alert">{errorMessage}</p>}
-    <button type="submit" disabled={pending || readonly}>保存名称</button>
-    <button type="button" disabled={pending} onClick={close}>放弃修改</button>
-  </form>;
+  return <CForm layout="vertical" onSubmit={() => save({ ...event, title })}>
+    <CFormItem label="班次名称">
+      <CInput value={title} disabled={pending || readonly} onValueChange={value => setTitle(value ?? "")} />
+    </CFormItem>
+    {errorMessage && <CAlert status="danger">{errorMessage}</CAlert>}
+    <CSpace>
+      <CButton htmlType="submit" status="primary" disabled={pending || readonly}>保存名称</CButton>
+      <CButton disabled={pending} onClick={close}>放弃修改</CButton>
+    </CSpace>
+  </CForm>;
 }
 
 export default function CustomShiftEditor() {

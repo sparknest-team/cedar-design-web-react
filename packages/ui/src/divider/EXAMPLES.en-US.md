@@ -1,6 +1,8 @@
+Separate content sections in lists and layouts.
+
 ## Basic examples
 
-### Basic usage
+### Basic Usage
 
 Separate adjacent content sections.
 
@@ -8,9 +10,11 @@ Separate adjacent content sections.
 
 ## Layout and arrangement
 
-### Vertical divider
+### Vertical Divider
 
-Give a vertical separator a container with available height.
+Vertical text aligns from top to bottom. The separator exposes its orientation through `aria-orientation`.
+
+Set `orientation="vertical"` in a flex container with available height. Text follows the vertical direction.
 
 <demo src="./__demos__/DividerVertical.en-US.tsx"></demo>
 
@@ -18,35 +22,31 @@ Give a vertical separator a container with available height.
 
 ### Line size, style and color
 
-Compare line styles, thickness, color, and uneven insets.
+Give a horizontal line 12px above and 24px below with `spacing={[12, 24]}`. Use `inset={[8, 32]}` to shorten the start and end by different amounts. On a vertical line, the inset runs from top to bottom.
 
 <demo src="./__demos__/DividerLine.en-US.tsx"></demo>
 
-### With text
+### With Text
 
-Switch the reading direction to inspect logical start and end.
+Presets read the active platform theme. Text spacing is 16px on desktop and 8px on mobile.
+
+Use `description` and `textAlign` to position text at the start, center, or end. Toggle RTL to inspect logical start/end alignment.
 
 <demo src="./__demos__/DividerText.en-US.tsx"></demo>
 
-### Asymmetric spacing
-
-Toggle compact spacing while keeping different insets on each side.
-
-<demo src="./__demos__/DividerDemo.en-US.tsx"></demo>
-
 ## Customization and slots
 
-### Custom content
+### Custom Content
 
-The dashed divider displays a custom label.
+`children` takes priority over `description`. Provide padding for custom content in the caller.
 
 <demo src="./__demos__/DividerCustom.en-US.tsx"></demo>
 
 ## Interaction and control
 
-### Live properties
+### Live Properties
 
-Toggle orientation, text, opacity and hairline to see how the divider sits between its neighbours.
+Toggle `orientation`, `children` text, `opacity`, and `hairline` to inspect updates and restoration.
 
 <demo src="./__demos__/DividerAppearance.en-US.tsx"></demo>
 
@@ -54,6 +54,6 @@ Toggle orientation, text, opacity and hairline to see how the divider sits betwe
 
 ### Content height and minimum thickness
 
-Check that multiline text and custom content reserve room for the content below.
+Multiline descriptions and custom `children` occupy their full height, including `spacing={0}`. Subsequent content stays below the divider.
 
 <demo src="./__demos__/DividerContentFlow.en-US.tsx"></demo>

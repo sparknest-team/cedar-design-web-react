@@ -1,28 +1,30 @@
+## API
+
 # Overlay API
 
 `Overlay` renders a backdrop and its content. For modal behavior such as initial focus, focus trapping, and accessible dialog naming, use `Dialog` or provide those behaviors in the content.
 
-### Props
+### Overlay Props
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `open` | `boolean` | `-` | Controlled visibility state; manage visibility together with `onOpenChange`. |
-| `defaultOpen` | `boolean` | `false` | Initial uncontrolled visibility state. |
-| `popupContainer` | `string \| HTMLElement \| false` | `-` | Mounting target. Accepts a selector or an element, defaulting to the owning document's `body`. Passing `false` places the overlay inline and includes an initially open overlay in server-rendered HTML. |
-| `lockScroll` | `boolean` | `true` | Locks scrolling on the mounting container (the owning document's `body` when inline) through the exit transition. |
-| `unmountOnClose` | `boolean` | `true` | Unmounts content after closing. Set to `false` to retain the content after closing. |
-| `overlayClosable` | `boolean` | `true` | Whether clicking the active backdrop also requests closure. |
-| `escToClose` | `boolean` | `true` | Whether an unconsumed `Escape` key for the top layer also requests closure. |
-| `zIndex` | `number` | `-` | Overrides the layer's computed stacking level. |
-| `dir` | `string` | `-` | Overrides the inherited reading direction. |
+| `open` | Controlled visibility state; manage visibility together with `onOpenChange`. | `boolean` | `-` |
+| `defaultOpen` | Initial uncontrolled visibility state. | `boolean` | `false` |
+| `popupContainer` | Mounting target. Accepts a selector or an element, defaulting to the owning document's `body`. Passing `false` places the overlay inline and includes an initially open overlay in server-rendered HTML. | `string \| HTMLElement \| false` | `-` |
+| `lockScroll` | Locks scrolling on the mounting container (the owning document's `body` when inline) through the exit transition. | `boolean` | `true` |
+| `unmountOnClose` | Unmounts content after closing. Set to `false` to retain the content after closing. | `boolean` | `true` |
+| `overlayClosable` | Whether clicking the active backdrop also requests closure. | `boolean` | `true` |
+| `escToClose` | Whether an unconsumed `Escape` key for the top layer also requests closure. | `boolean` | `true` |
+| `zIndex` | Overrides the layer's computed stacking level. | `number` | `-` |
+| `dir` | Overrides the inherited reading direction. | `string` | `-` |
 
-### Render Props
+### Overlay Slots
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `children` | `ReactNode` | Supplies content rendered above the backdrop. |
 
-### Event Callbacks
+### Overlay Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
@@ -34,10 +36,52 @@
 | `onClose` | `() => void` | Called when the exit transition starts. |
 | `onClosed` | `() => void` | Called when the exit transition completes. |
 
-### Instance Methods
+### Overlay Methods
 
 Access `OverlayInstance` via `ref` to call the following method:
 
 | Method | Signature | Description |
 | --- | --- | --- |
 | `isTopLayer` | `(event?: Event) => boolean` | Checks whether this overlay is the top layer and whether an optional event belongs to it. |
+
+## Types
+
+```ts
+import {
+  Overlay,
+  type OverlayInstance,
+  type OverlayProps,
+} from '@cedar-design/ui-react'
+```
+
+## CSS Variables
+
+<!-- component-css-variables:start -->
+
+Use these variables to customize the component. Defaults may vary by the selector condition shown. Each variable applies to the corresponding size, variant and interaction states.
+
+<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
+
+| Variable                         | Default / condition                 | Affected styles    |
+| -------------------------------- | ----------------------------------- | ------------------ |
+| `--c-overlay-animation-duration` | `var(--c-sys-motion-duration-slow)` | `transition`       |
+| `--c-overlay-background-color`   | `var(--c-sys-color-scrim)`          | `background-color` |
+| `--c-overlay-content-z-index`    | `var(--c-sys-layer-raised)`         | `z-index`          |
+
+</div>
+
+Apply overrides to the rendered component root or the actual popup ancestor. For example, add the following class to that element and replace the value as needed:
+
+```css
+.component-theme {
+  --c-overlay-background-color: var(--c-sys-color-scrim);
+}
+```
+
+Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. When rendered through a Portal, ordinary CSS variables inherit from the actual DOM mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
+
+<!-- component-css-variables:end -->
+
+### Reduced motion
+
+Built-in CSS transitions follow `prefers-reduced-motion: reduce`. Removing transitions does not change final visibility, selected/expanded state or event semantics. Applications control custom animations inside slots.

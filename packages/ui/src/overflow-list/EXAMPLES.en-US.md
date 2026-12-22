@@ -1,8 +1,10 @@
+Display the items that fit and collect the remaining items in an overflow group.
+
 ## Basic examples
 
 ### Basic usage
 
-Resize the container or change the indicator label to compare hidden counts.
+Resize the container or customize `renderOverflow` to observe hidden item counts via `onChange`.
 
 <demo src="./__demos__/OverflowListDemo.en-US.tsx"></demo>
 
@@ -10,14 +12,6 @@ Resize the container or change the indicator label to compare hidden counts.
 
 ### Collapse direction
 
-Compare the logical start and end in RTL. Set the minimum to the list length to retain all items.
+Set `from` to collapse from the logical start or end, and compare visible items in `dir="rtl"`. Setting `min` to the total item count retains all items.
 
 <demo src="./__demos__/OverflowListDirection.en-US.tsx"></demo>
-
-## Additional examples
-
-### Keep drafts when items fold
-
-Edit the shipping note, narrow the list, then expand it again. The parent retains the note while its item is folded.
-
-<demo src="./__demos__/OverflowDraft.en-US.tsx"></demo>

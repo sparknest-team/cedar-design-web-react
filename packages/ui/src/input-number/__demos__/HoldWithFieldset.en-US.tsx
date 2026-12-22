@@ -13,7 +13,7 @@ export default function HoldWithFieldset() {
         }} />
     </fieldset>
     {paused && <p role="status">Check stock before resuming quantity adjustments.</p>}
-    <button type="button" disabled={!paused} onClick={() => setPaused(false)}>Resume adjustments</button>
+    <CButton size="sm" disabled={!paused} onClick={() => setPaused(false)}>Resume adjustments</CButton>
     <output aria-label="Current quantity">{quantity}</output>
   </div>;
 }

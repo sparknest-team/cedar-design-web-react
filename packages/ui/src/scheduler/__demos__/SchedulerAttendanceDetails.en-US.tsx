@@ -135,7 +135,7 @@ function totalMinutes(order: TaskCalendarOrder) {
   return order.tasks.reduce((total, task) => total + task.standardMinutes, 0)
 }
 function deviceLabels(order: TaskCalendarOrder) {
-  return [...new Set(order.tasks.map((task) => resourceLabel(task.deviceId)))].join('、') || 'None'
+  return [...new Set(order.tasks.map((task) => resourceLabel(task.deviceId)))].join(', ') || 'None'
 }
 
 function resourceLabel(id?: string) {
@@ -282,7 +282,7 @@ export default function AttendanceDetails() {
         {current.tasks.map(task => <div key={task.id}><CLink href={`#work-order-${task.id}`}>{task.title}</CLink> · Skills {skillLabel(task.skill)} · {task.standardMinutes} minutes</div>)}
         <p style={{ lineHeight: 1.6 }}>Total standard hours: {totalMinutes(current)} minutes</p>
         <CDivider /><strong>Check-in log</strong>
-        {current.punchRecords.map(record => <div key={record.id}>{resourceLabel(record.deviceId)}： {displayTime(record.checkedInAt)} – {displayTime(record.checkedOutAt)}</div>)}
+        {current.punchRecords.map(record => <div key={record.id}>{resourceLabel(record.deviceId)}: {displayTime(record.checkedInAt)} – {displayTime(record.checkedOutAt)}</div>)}
         {!current.punchRecords.length && <CEmpty description="No check-ins" />}
         <CSpace><CButton onClick={() => setDetails(false)}>Close</CButton>
           {current.status !== "closed" && current.kind !== "rest" && <CButton status="primary" onClick={() => closeOrder(current)}>Close with actual check-in time</CButton>}

@@ -1,21 +1,25 @@
+const selected = [{ value: "alice", label: "Alice", department: "设计" }];
+
 export default function InputTagCustomLabel() {
-  const items = [
-    { value: 1, label: "常温" },
-    { value: 2, label: "冷藏" },
-  ];
   return (
-    <CSpace direction="column" size={12}>
+    <CSpace direction="column" style={{ width: "100%" }} size={12}>
+      <p style={{ margin: 0 }}>格式化文字</p>
       <CInputTag
-        aria-label="格式化标签"
-        options={items}
-        defaultValue={[2]}
-        formatLabel={(data) => String(data.label ?? data.value).toUpperCase()}
+        aria-label="格式化文字"
+        defaultValue={["alice"]}
+        options={selected}
+        formatLabel={(item: { label?: string; department?: string }) => `${item.label} · ${item.department}`}
       />
+      <p style={{ margin: 0 }}>自定义内容</p>
       <CInputTag
-        aria-label="自定义内容标签"
-        options={items}
-        defaultValue={[1, 2]}
-        renderLabel={(data) => <strong>{String(data.label ?? data.value)}</strong>}
+        aria-label="自定义内容"
+        defaultValue={["alice"]}
+        options={selected}
+        renderLabel={(data: { label?: string; department?: string }) => (
+          <>
+            <strong>{data.label}</strong> · {data.department}
+          </>
+        )}
       />
     </CSpace>
   );

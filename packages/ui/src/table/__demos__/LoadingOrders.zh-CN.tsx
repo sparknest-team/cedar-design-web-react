@@ -23,25 +23,25 @@ export default function LoadingOrders() {
         pagination={false}
       />
       <CTable loading={loading} pagination={false}>
-        <thead>
-          <tr>
-            <th>原生插槽</th>
-            <th>保留编辑内容</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>切换加载不会重建行</td>
-            <td>
+        <CThead>
+          <CTr>
+            <CTh>原生插槽</CTh>
+            <CTh>保留编辑内容</CTh>
+          </CTr>
+        </CThead>
+        <CTbody>
+          <CTr>
+            <CTd>切换加载不会重建行</CTd>
+            <CTd>
               <CInput
                 value={draft}
                 onValueChange={(value) => setDraft(value ?? "")}
                 editMode="direct"
                 aria-label="表格草稿"
               />
-            </td>
-          </tr>
-        </tbody>
+            </CTd>
+          </CTr>
+        </CTbody>
       </CTable>
       <small>
         loading 仅由业务状态控制。输入草稿后切换加载，内容继续保留。

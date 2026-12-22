@@ -22,12 +22,19 @@ export default function SelectRange() {
           with a default of 45 minutes. Each day in month view initially shows 2
           items. Click More events”.
         </CAlert>
-        <CSpace>
-          <CButton onClick={() => setMode("week")}>Drag to schedule</CButton>
-          <CButton onClick={() => setMode("month")}>
-            View more calendar events
-          </CButton>
-        </CSpace>
+        <CRadioGroup
+          variant="enclosed"
+          size="sm"
+          aria-label="Calendar view"
+          value={mode}
+          options={[
+            { label: "Drag to schedule", value: "week" },
+            { label: "View more calendar events", value: "month" },
+          ]}
+          onValueChange={(next) => {
+            if (next === "week" || next === "month") setMode(next);
+          }}
+        />
         <CScheduler
           value={events}
           onValueChange={setEvents}

@@ -1,8 +1,12 @@
+A surface container for grouping media previews, structured summaries, and contextual actions, supporting multiple visual variants, cover layout directions, and top-layer floating expansion.
+
+Prop or data updates synchronously invalidate stale render generations; closing, switching to a horizontal direction, or unmounting cancels pending frame and timer continuations so floating lifecycle phases remain consistent.
+
 ## Basic examples
 
 ### Basic usage and subtitle
 
-Compose a title, subtitle, and body.
+Compose a title, subtitle, and body content in a single card.
 
 <demo src="./__demos__/CardBasics.en-US.tsx"></demo>
 
@@ -10,19 +14,19 @@ Compose a title, subtitle, and body.
 
 ### Appearance configuration comparison
 
-Compare default, outlined, and tonal surfaces.
+Select an axis to compare all of its values side by side while keeping other settings and content identical across `default`, `outline`, and `tonal` surfaces.
 
 <demo src="./__demos__/CardAppearanceLab.en-US.tsx"></demo>
 
 ### Card sizes and heading levels
 
-Set visual density and semantic heading level independently.
+Control spacing density with `size` and semantic heading hierarchy (`h1`–`h6`) with `headingLevel`; omitting the description or body removes its container and spacing.
 
 <demo src="./__demos__/CardSizeAndHeadings.en-US.tsx"></demo>
 
 ### Hover style
 
-Hover over the card to see its feedback.
+Enable `hoverable` and move the pointer over the card to inspect hover elevation feedback.
 
 <demo src="./__demos__/CardHoverable.en-US.tsx"></demo>
 
@@ -30,13 +34,13 @@ Hover over the card to see its feedback.
 
 ### Images and directions
 
-Switch the alignment of the image and body and compare a custom cover.
+Switch `direction` (`column`, `row`, `row-reverse`) to change cover and body alignment, and compare `imageSrc` with custom `cover` content.
 
 <demo src="./__demos__/CardCoverLayout.en-US.tsx"></demo>
 
 ### Composing Tabs and nested cards
 
-Switch between nested cards with Tabs while preserving the heading hierarchy.
+Use an outer card to frame a report while switching nested cards and sections with `Tabs` and preserving semantic heading levels.
 
 <demo src="./__demos__/CardNestedTabs.en-US.tsx"></demo>
 
@@ -44,7 +48,7 @@ Switch between nested cards with Tabs while preserving the heading hierarchy.
 
 ### Long title and tooltip
 
-Hover or focus to read the full truncated text.
+Combine custom title rendering with truncation styles and a tooltip so hovering or focusing reveals the full text.
 
 <demo src="./__demos__/CardLongTitle.en-US.tsx"></demo>
 
@@ -52,13 +56,13 @@ Hover or focus to read the full truncated text.
 
 ### Custom header
 
-Provide the entire header through the header prop.
+Supply the entire header region through the `header` prop.
 
 <demo src="./__demos__/CardCustomHeader.en-US.tsx"></demo>
 
 ### Content slots
 
-Compose a title action, a description, dividers, and a footer.
+Compose a title action, description, top or bottom dividers, and footer actions independently.
 
 <demo src="./__demos__/CardContentSlots.en-US.tsx"></demo>
 
@@ -66,19 +70,13 @@ Compose a title action, a description, dividers, and a footer.
 
 ### Ripple and click
 
-Track activations from the pointer and keyboard.
+Enable `ripple` with `onClick` to track activations from both pointer and keyboard input.
 
 <demo src="./__demos__/CardRippleClick.en-US.tsx"></demo>
 
-### Click boundary
-
-Use the two buttons to compare clicks inside the card with clicks in a separate DOM container.
-
-<demo src="./__demos__/CardClickBoundary.en-US.tsx"></demo>
-
 ### Floating and close
 
-Edit a note in the floating card, then return with Close or Escape.
+Control top-layer expansion on vertical cards with `floating` and `onFloatingChange`, then dismiss via the built-in close button or `Escape`.
 
 <demo src="./__demos__/CardDemo.en-US.tsx"></demo>
 
@@ -86,6 +84,6 @@ Edit a note in the floating card, then return with Close or Escape.
 
 ### Floating scheduler lifecycle
 
-Toggle ripple, animation, visibility, and mounting. Check the draft and scroll restoration.
+Toggle ripple, `floatingDuration`, visibility, and mounting to verify draft preservation and background restoration.
 
 <demo src="./__demos__/CardFloatingLifecycle.en-US.tsx"></demo>

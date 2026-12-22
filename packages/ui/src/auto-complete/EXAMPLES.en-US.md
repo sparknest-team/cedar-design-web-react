@@ -1,85 +1,93 @@
+Single-line text input that allows free typing with suggested completions for quick entry.
+
+`shouldOpen` controls whether the suggestion popup may open, while `filterOption` filters individual candidates; they are separate settings. The popup stays closed when there are no matching suggestions or when the field is disabled or read-only. AutoComplete does not act as a fixed list or picker.
+
 ## Basic examples
 
 ### Basic
 
-<demo src="__demos__/AutoCompleteDemo.en-US.tsx"></demo>
+Type freely while matching suggested completions for quick entry.
+
+<demo src="./__demos__/AutoCompleteDemo.en-US.tsx"></demo>
 
 ### Custom text submission
 
-<demo src="__demos__/CustomDraft.en-US.tsx"></demo>
+Choose a suggestion to commit immediately, or confirm custom text.
+
+<demo src="./__demos__/CustomDraft.en-US.tsx"></demo>
 
 ## Appearance and states
 
 ### Appearance configuration comparison
 
-<demo src="__demos__/AppearanceComparison.en-US.tsx"></demo>
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+<demo src="./__demos__/AppearanceComparison.en-US.tsx"></demo>
 
 ## Matching and suggestions
 
 ### Opening Policy
 
-<demo src="__demos__/MatchingPolicy.en-US.tsx"></demo>
+Configure `shouldOpen` and `filterOption` separately to control when suggestions open and how items are matched.
+
+<demo src="./__demos__/MatchingPolicy.en-US.tsx"></demo>
 
 ### Case Sensitive
 
-<demo src="__demos__/CaseSensitive.en-US.tsx"></demo>
+Use `caseSensitive` and `searchFields` to control case sensitivity and which fields participate in built-in matching.
+
+<demo src="./__demos__/CaseSensitive.en-US.tsx"></demo>
 
 ### Group Spacing
 
-<demo src="__demos__/GroupedSuggestionsFooter.en-US.tsx"></demo>
+Grouped suggestions share consistent heading alignment and spacing between groups.
+
+<demo src="./__demos__/GroupedSuggestionsFooter.en-US.tsx"></demo>
 
 ### Virtual List
 
-<demo src="__demos__/VirtualDevicePicker.en-US.tsx"></demo>
+Pass `virtualListProps` to enable virtual scrolling for large suggestion sets.
+
+<demo src="./__demos__/VirtualDevicePicker.en-US.tsx"></demo>
 
 ## Content and field customization
 
-### Footer
+### Custom fields and content
 
-<demo src="__demos__/CustomFields.en-US.tsx"></demo>
+Map business fields with `fieldNames` and customize item rendering and the popup footer with `renderOption` and `footer`.
 
-### Decorator
+<demo src="./__demos__/CustomFields.en-US.tsx"></demo>
 
-<demo src="__demos__/FieldDecoration.en-US.tsx"></demo>
+### Appearance and colors
+
+Combine prefix/suffix adornments, semantic status colors, and input variants.
+
+<demo src="./__demos__/FieldDecoration.en-US.tsx"></demo>
 
 ## Interaction and keyboard
 
-### Api Review
+### Interaction state comparison
 
-<demo src="__demos__/FieldStates.en-US.tsx"></demo>
+Toggle disabled, read-only, and error states on the same instance to compare editability and feedback.
+
+<demo src="./__demos__/FieldStates.en-US.tsx"></demo>
 
 ### Accessibility
 
-<demo src="__demos__/KeyboardGuide.en-US.tsx"></demo>
+Navigate candidates with Up/Down arrows, commit with Enter, and dismiss with Escape while keeping native text cursor movement.
+
+<demo src="./__demos__/KeyboardGuide.en-US.tsx"></demo>
 
 ## Async data and configuration
 
 ### Remote
 
-<demo src="__demos__/RemoteSuggestions.en-US.tsx"></demo>
+Pass an async loader function to `options` to fetch remote suggestions while the component manages loading states and request cancellation.
+
+<demo src="./__demos__/RemoteSuggestions.en-US.tsx"></demo>
 
 ### Passthrough Options
 
-<demo src="__demos__/SuggestionPlacement.en-US.tsx"></demo>
+Adjust popup placement and offset via `triggerProps` while keeping open and disabled states managed by the component.
 
-## React-specific examples
-
-### Required fields and empty values
-
-<demo src="__demos__/AssignmentFieldEmptyPolicy.en-US.tsx"></demo>
-
-### Refresh suggestions during a search
-
-<demo src="__demos__/RefreshPendingSearch.en-US.tsx"></demo>
-
-### Restart search after cancelling a draft
-
-Search for River, cancel, then reopen the editor. The original candidates are available again. Choose one and confirm to save it.
-
-<demo src="__demos__/ReopenDirectorySearch.en-US.tsx"></demo>
-
-### Restore suggestions after hiding
-
-This example uses React 19.2. Type port and hide the directory within five seconds. Restore it and focus the input. You can select Harbor depot after one recorded port query.
-
-<demo src="./__demos__/ResumeDirectorySearch.en-US.tsx"></demo>
+<demo src="./__demos__/SuggestionPlacement.en-US.tsx"></demo>

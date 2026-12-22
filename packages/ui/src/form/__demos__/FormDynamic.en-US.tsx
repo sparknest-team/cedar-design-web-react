@@ -69,7 +69,9 @@ export default function FormDynamic() {
       <div>
         <CButton onClick={handleAdd}>Add Post</CButton>
       </div>
-      <pre>{JSON.stringify(model, null, 2)}</pre>
+      <pre style={{ boxSizing: "border-box", width: "100%", maxHeight: 240, margin: 0, padding: 12, overflow: "auto", whiteSpace: "pre-wrap", overflowWrap: "anywhere", borderRadius: 6, background: "var(--c-color-fill-1)", color: "var(--c-color-text-2)", fontSize: 12, lineHeight: 1.6 }}>
+        {JSON.stringify(model, null, 2)}
+      </pre>
     </CSpace>
   );
 }

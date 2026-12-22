@@ -1,4 +1,5 @@
 import { Activity, useState } from "react";
+
 export default function ImageGroupLifecycle() {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState(1);
@@ -10,15 +11,18 @@ export default function ImageGroupLifecycle() {
   ]);
   return (
     <div>
-      <CButton onClick={() => setOpen(true)}>打开</CButton>
-      <CButton onClick={() => setActive(!active)}>停用与激活</CButton>
-      <CButton onClick={() => setLoop(!loop)}>循环</CButton>
-      <CButton onClick={() => setImages((previous) => [...previous].reverse())}>
-        等长换图
-      </CButton>
+      <CSpace size={8} wrap>
+        <CButton onClick={() => setOpen(true)}>打开</CButton>
+        <CButton onClick={() => setActive(!active)}>停用与激活</CButton>
+        <CButton onClick={() => setLoop(!loop)}>循环</CButton>
+        <CButton
+          onClick={() => setImages((previous) => [...previous].reverse())}
+        >
+          等长换图
+        </CButton>
+      </CSpace>
       <p>
-        当前: {current}. Navigate across the loop edge; deactivate, close or
-        replace images. Old work must not replay.
+        当前: {current}。跨循环边界翻页、停用、关闭或替换图片时，旧操作不会重放。
       </p>
       <Activity mode={active ? "visible" : "hidden"}>
         <CImagePreviewGroup
@@ -31,16 +35,18 @@ export default function ImageGroupLifecycle() {
           previewedImgProps={{ alt: "猫" }}
           actions={() => (
             <>
-              {" "}
               <CImagePreviewAction
                 name="换图"
                 onClick={() => setImages((previous) => [...previous].reverse())}
               >
                 换图
               </CImagePreviewAction>
-              <CImagePreviewAction name="停用" onClick={() => setActive(false)}>
+              <CImagePreviewAction
+                name="停用"
+                onClick={() => setActive(false)}
+              >
                 停用
-              </CImagePreviewAction>{" "}
+              </CImagePreviewAction>
             </>
           )}
         />

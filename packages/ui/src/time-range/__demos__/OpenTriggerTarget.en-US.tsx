@@ -4,10 +4,10 @@ import type { TimeRangeModelValue } from "@cedar-design/ui-react/time-range";
 export default function OpenTriggerTarget() {
   const [target, setTarget] = useState<"field" | "icon">("icon");
   const [editable, setEditable] = useState(true);
-  const [value, setValue] = useState<TimeRangeModelValue>(["09:30", "17:30"]);
+  const [value, setValue] = useState<TimeRangeModelValue>(["09:30:00", "10:30:00"]);
 
   return (
-    <CSpace direction="column" size={12}>
+    <CSpace direction="column">
       <CRadioGroup
         aria-label="Panel trigger"
         value={target}
@@ -17,21 +17,18 @@ export default function OpenTriggerTarget() {
           { label: "Suffix icon only", value: "icon" },
         ]}
       />
-      <CSpace align="center">
-        <CSwitch aria-label="Allow editing" value={editable} onValueChange={(next) => setEditable(next === true)} />
-        <span>Allow editing</span>
-      </CSpace>
+      <label style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+        <CSwitch value={editable} onValueChange={(next) => setEditable(next === true)} />
+        <span>Allow editing / search</span>
+      </label>
       <CTimeRange
-        placeholder={["Start", "End"]}
+        value={value}
+        onValueChange={setValue}
         editMode="direct"
         openTriggerTarget={target}
         inputEditable={editable}
-        value={value}
-        onValueChange={setValue}
-        clearable={false}
-        format="HH:mm"
       />
-      <p>Turn editing off to select and copy the current text. In icon-only mode, clicking the input does not open the panel; click the icon or press Arrow Down.</p>
+      <p>Disable editing to copy existing text. In icon mode, editing does not open the panel.</p>
     </CSpace>
   );
 }

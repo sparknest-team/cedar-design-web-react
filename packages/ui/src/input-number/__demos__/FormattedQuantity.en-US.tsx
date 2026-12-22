@@ -17,10 +17,16 @@ export default function FormattedQuantity() {
       append={<> Tax included </>}
       plus={<> ＋ </>}
       minus={<> － </>}
-      renderClearIcon={({ buttonProps }) => (
-        <button {...buttonProps} aria-label="Clear amount">
+      renderClearIcon={({ buttonProps: { type, ...clearProps } }) => (
+        <CButton
+          {...clearProps}
+          htmlType={type}
+          size="xs"
+          variant="text"
+          aria-label="Clear amount"
+        >
           ×
-        </button>
+        </CButton>
       )}
     />
   );

@@ -6,7 +6,7 @@ export default function CardContentSlots() {
   return (
     <CConfigProvider locale={cedarZhCN}>
       <CCard title="待评审提案" headingLevel={3} subtitle="下一次评审"
-        titleAction={<button type="button" onClick={() => setPinned(value => !value)} aria-pressed={pinned}>置顶</button>}
+        titleAction={<CCheckbox size="sm" checked={pinned} onValueChange={value => setPinned(value === true)}>置顶</CCheckbox>}
         description="整理当前的交付依赖。"
         topDivider bottomDivider footerAlign="start"
         footer={<output aria-live="polite">{pinned ? "已置顶" : "未置顶"}</output>}>

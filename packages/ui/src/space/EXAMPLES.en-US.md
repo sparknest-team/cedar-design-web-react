@@ -1,3 +1,5 @@
+Maintain consistent row or column spacing between adjacent items, with optional alignment, wrapping, and separators.
+
 ## Basic examples
 
 ### Basic usage

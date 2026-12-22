@@ -1,23 +1,17 @@
+Divide an area into two resizable panels, supporting controlled sizing via `size` and `onSizeChange`.
+
 ## Basic examples
 
 ### Basic usage
 
+Drag the handle to resize the navigation panel. It starts at half the width, with an `80px` minimum. In horizontal RTL layouts it sits on the right. Tab to the handle and use the arrow keys for `10px` steps, Shift for `50px` steps, or Home and End to reach either limit.
+
 <demo src="./__demos__/SplitBasic.en-US.tsx"></demo>
-
-### Controlled width and reading direction
-
-Drag the separator or use the arrow, Home, and End keys. Toggle RTL to compare horizontal resizing.
-
-<demo src="./__demos__/ReadingPanesDemo.en-US.tsx"></demo>
 
 ## Layout and arrangement
 
-### Nested splits
+### Nested
+
+Nest a vertical split (`orientation="vertical"`) inside a horizontal split to create multi-pane layouts.
 
 <demo src="./__demos__/SplitNestedLayout.en-US.tsx"></demo>
-
-### Lock the inner panes
-
-Nest a vertical split inside a horizontal one. Lock the inner panes to hide the handle while preserving the draft.
-
-<demo src="./__demos__/SplitNested.en-US.tsx"></demo>

@@ -57,8 +57,8 @@ export default function LocalMapAdapter() {
   const [value, setValue] = useState<Record<string, unknown>>(places[0]);
 
   return <CConfigProvider locale={cedarEnUS}>
-    <label><input type="checkbox" checked={international}
-      onChange={event => setInternational(event.currentTarget.checked)} /> International map type</label>
+    <CCheckbox checked={international}
+      onValueChange={checked => setInternational(checked === true)}>International map type</CCheckbox>
     <CMap sdk={sdk} mapType="amaps" isInternational={international} value={value} onValueChange={setValue}
       showName showMapTips={false} style={{ height: 230 }} />
     <output>{String(value.name ?? "")} · {String(value.address ?? "")}</output>

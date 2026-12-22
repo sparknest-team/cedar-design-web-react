@@ -1,5 +1,6 @@
 import { useState } from "react";
-import type { SelectProps } from "@cedar-design/ui-react/select";
+
+type DemoSelectValue = string | number | boolean | Record<string, unknown> | (string | number | boolean | Record<string, unknown>)[] | null | undefined;
 const options = [
   { value: "beijing", label: "Beijing" },
   { value: "shanghai", label: "Shanghai" },
@@ -7,8 +8,8 @@ const options = [
 ];
 export default function LoadingIndicator() {
   const [busy, setBusy] = useState(true);
-  const [value, setValue] = useState<SelectProps["value"]>("beijing");
-  const [selected, setSelected] = useState<SelectProps["value"]>(["beijing"]);
+  const [value, setValue] = useState<DemoSelectValue>("beijing");
+  const [selected, setSelected] = useState<DemoSelectValue>(["beijing"]);
   return (
     <CSpace direction="column" size={16} style={{ width: "100%" }}>
       <CForm layout="vertical">

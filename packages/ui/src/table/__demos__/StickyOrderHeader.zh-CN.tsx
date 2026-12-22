@@ -34,13 +34,13 @@ export default function StickyOrderHeader() {
       <p
         style={{
           marginBottom: "8px",
-          color: "var(--color-text-3)",
+          color: "var(--c-color-text-3)",
           fontSize: "13px",
         }}
       >
-        <code>sticky-header</code>{" "}
+        <code>stickyHeader</code>{" "}
         相对页面/外层滚动容器吸顶。传数字可指定距顶部偏移，例如导航高度{" "}
-        <code>60</code> → <code>top: 60px</code>。请滚动文档页查看效果。{" "}
+        <code>60</code> → <code>top: 60px</code>。请滚动文档页查看效果。
       </p>
       <CTable
         columns={columns}

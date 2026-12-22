@@ -12,7 +12,7 @@ function ReportNotificationTheme({ children }: PropsWithChildren) {
 
 export default function NotificationLayer() {
   return (
-    <button type="button" onClick={() => Notification.success({
+    <CButton size="sm" onClick={() => Notification.success({
       id: "notification-layer-preview",
       position: "bottom-right",
       contextWrapper: ReportNotificationTheme,
@@ -22,6 +22,6 @@ export default function NotificationLayer() {
       closeButtonAriaLabel: "Close report notification",
     })}>
       Show notification with custom stacking
-    </button>
+    </CButton>
   );
 }

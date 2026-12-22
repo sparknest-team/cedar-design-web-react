@@ -1,4 +1,3 @@
-import type { InputNumberProps } from "@cedar-design/ui-react/input-number";
 import { useState, useRef, useEffect, useCallback } from "react";
 type Model = number | null | undefined;
 type Decision = "allow" | "reject" | "fail" | "cancel";
@@ -17,9 +16,12 @@ export default function QuantityControls() {
   const [incrementButton, setIncrementButton] = useState(true);
   const [decrementButton, setDecrementButton] = useState(true);
   const [press, setPress] = useState(true);
-  const beforeCommit = useCallback<
-    NonNullable<InputNumberProps["beforeCommit"]>
-  >(({ value: next }, _done, { signal }) => {
+  const beforeCommit = useCallback(
+    (
+      { value: next }: { value: Model; previousValue: Model },
+      _done: (allowed?: boolean) => void,
+      { signal }: { signal: AbortSignal },
+    ) => {
     if (signal.aborted) return false;
     setStatus("等待提交 " + String(next ?? "空值"));
     setPending(true);
@@ -52,7 +54,7 @@ export default function QuantityControls() {
   return (
     <div>
       <h4 style={{ fontSize: "1.15rem", lineHeight: 1.25 }}>
-        数量控制与步进方向
+        数量控制与提交拦截
       </h4>
       <CSpace wrap>
         <CCheckbox

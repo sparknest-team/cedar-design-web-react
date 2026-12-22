@@ -4,6 +4,7 @@ import { forwardRef, useContext, useState } from "react";
 import { ColorPicker, type ColorPickerInstance } from "../color-picker";
 import { ChoicePresentation, splitPresentation } from "../checkbox/ChoicePresentation";
 import { FormFieldContext, useFieldEmptyValues, useFormField } from "../form/context";
+import { useConfig } from "../config-provider/context";
 import { InputGroupContext } from "../input/context";
 import { colorProps, type ColorProps, type ColorValue } from "./props";
 
@@ -20,9 +21,10 @@ const ColorControl = forwardRef<ColorPickerInstance, ColorProps>(function Color(
     onValueChange?.(next);
     onChange?.(next);
   }
+  const config = useConfig();
   const group = useContext(InputGroupContext);
   const blocked = Boolean((attrs.disabled ?? group?.disabled ?? settings.disabled) || (readOnly ?? group?.readOnly ?? settings.readOnly));
-  const resolvedSize = attrs.size ?? colorPickerProps?.size ?? group?.size ?? settings.size;
+  const resolvedSize = attrs.size ?? colorPickerProps?.size ?? group?.size ?? settings.size ?? config.size ?? "md";
   const resolvedVariant = attrs.variant ?? colorPickerProps?.variant ?? group?.variant ?? "outline";
   const resolvedStatus = attrs.status ?? colorPickerProps?.status ?? group?.status ?? settings.status;
   const picker = { ...colorPickerProps, ...attrs, size: resolvedSize, variant: resolvedVariant, status: resolvedStatus, disabled: blocked, onValueChange: undefined };

@@ -494,6 +494,7 @@ const RateComponent = forwardRef<RateInstance, RateProps>(
       return <RateControl {...opts} value={current} readValue={readCurrent} onChange={publish} />;
     return (
       <ChoicePresentation
+        hostClass="c-rate"
         editorRef={editor}
         presentation={{
           ...presentation,

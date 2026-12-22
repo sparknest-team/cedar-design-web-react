@@ -12,7 +12,7 @@ export default function ColSpan() {
         options={[4, 8, 12]} onValueChange={value => setSpan(Number(value))} /></div>
       <div>Offset <CRadio.Group aria-label="Offset" editMode="direct" value={offset}
         options={[0, 4, 8]} onValueChange={value => setOffset(Number(value))} /></div>
-      <label><input type="checkbox" checked={rtl} onChange={event => setRtl(event.target.checked)} /> Right to left</label>
+      <CCheckbox checked={rtl} onValueChange={checked => setRtl(checked === true)}>Right to left</CCheckbox>
       <CRow gutter={12} dir={rtl ? "rtl" : "ltr"} role="group" aria-label="Column offset preview">
         <CCol span={span} offset={offset}><div style={tile}>{span} / +{offset}</div></CCol>
         <CCol span={4}><div style={tile}>4</div></CCol>

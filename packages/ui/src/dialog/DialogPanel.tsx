@@ -24,6 +24,7 @@ export interface DialogPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, "
   hideTitle?: boolean;
   topDivider?: boolean;
   bottomDivider?: boolean;
+  flush?: boolean;
   closable?: boolean;
   closeButtonAriaLabel?: string;
   confirmButton?: boolean;
@@ -51,7 +52,7 @@ interface PanelState {
 
 export function DialogPanel({
   dialogPrefix: prefix, panelRef, actions, pending, onHeaderPointerDown, title, message, children, status, simple, fullscreen, draggable,
-  hideTitle, topDivider, bottomDivider, titleAlign = "center", messageAlign = "left",
+  hideTitle, topDivider, bottomDivider, flush, titleAlign = "center", messageAlign = "left",
   closable = true, closeButtonAriaLabel = "Close dialog", confirmButton = true, cancelButton = true,
   confirmButtonText, cancelButtonText, confirmButtonProps, cancelButtonProps, confirmButtonDisabled,
   cancelButtonDisabled, confirmButtonLoading, cancelButtonLoading, bodyStyle, bodyClass, footer = true,
@@ -77,7 +78,7 @@ export function DialogPanel({
   return <div {...attrs} ref={panelRef} role="dialog" aria-modal="true" data-modal-focus-root="" tabIndex={-1}
     aria-busy={!!pending || undefined} aria-label={attrs["aria-label"] ?? ariaLabel ?? (typeof title === "string" ? title : undefined)}
     aria-labelledby={attrs["aria-labelledby"] ?? (!attrs["aria-label"] && !ariaLabel && !hideTitle && title != null && typeof title !== "string" ? titleId : undefined)}
-    className={[prefix, status && prefix + "--status-" + status, simple && prefix + "-simple", fullscreen && prefix + "-fullscreen",
+    className={[prefix, status && prefix + "--status-" + status, simple && prefix + "-simple", flush && prefix + "--flush", fullscreen && prefix + "-fullscreen",
       draggable && !fullscreen && prefix + "-draggable", className].filter(Boolean).join(" ")}>
     {!hideTitle && (title != null || closable) && <div onPointerDown={onHeaderPointerDown}
       className={prefix + "-header" + (topDivider ? " " + prefix + "-header--divider" : "")}>

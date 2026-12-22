@@ -38,9 +38,7 @@ function Column({column,prefix,visible,overlayScrollbar,onSelect}: {column:Clock
         if (event.key==="Enter" || event.key===" ") {event.preventDefault();activate(option,event.currentTarget);}
       }}><div className={prefix+"-cell-inner"}>{option.label}</div></li>)}
   </ul>;
-  return overlayScrollbar
-    ? <Scrollbar outerClass={prefix+"-column"} disableHorizontal style={{overflow:"hidden auto"}}>{options}</Scrollbar>
-    : <div className={prefix+"-column"}>{options}</div>;
+  return <Scrollbar outerClass={prefix+"-column"} disableHorizontal style={{overflow:"hidden auto"}}>{options}</Scrollbar>;
 }
 
 export function moveRangeFocus(event:KeyboardEvent<HTMLDivElement>) {

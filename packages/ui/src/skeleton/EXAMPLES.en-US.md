@@ -1,3 +1,5 @@
+Render layout-matching placeholder shapes while content is loading.
+
 ## Basic examples
 
 ### Basic usage

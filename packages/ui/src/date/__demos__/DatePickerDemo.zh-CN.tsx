@@ -30,7 +30,7 @@ export default function DeliveryDates() {
         <CDateRangePicker
           value={window}
           renderExtra={() => <p>选好起止日期后即可保存配送时段。</p>}
-          actions={({confirm, disabled}) => <button type="button" disabled={disabled} onClick={confirm}>保存配送时段</button>}
+          actions={({confirm, disabled}) => <CButton disabled={disabled} onClick={confirm}>保存配送时段</CButton>}
           disableConfirm={false}
           onChange={(value) => {
             if (

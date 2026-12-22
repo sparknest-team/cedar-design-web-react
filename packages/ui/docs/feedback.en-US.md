@@ -33,12 +33,12 @@ import { useState } from "react";
 export default function DeliveryTag() {
   const [visible, setVisible] = useState(true);
   return (
-    <section>
-      <button type="button" onClick={() => setVisible(shown => !shown)}>Toggle tag visibility</button>
+    <CSpace align="center">
+      <CButton size="sm" variant="outline" onClick={() => setVisible(shown => !shown)}>Toggle tag visibility</CButton>
       <CTag show={visible} onShowChange={setVisible} closable checkable defaultValue={false}>
         Priority delivery
       </CTag>
-    </section>
+    </CSpace>
   );
 }
 ```

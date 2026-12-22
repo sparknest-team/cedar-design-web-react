@@ -5,12 +5,17 @@ export default function TimeRangePickerGrouping() {
   const [value, setValue] = useState(["09:00", "18:00"]);
 
   return <section style={{ display: "grid", gap: 12 }}>
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-      <CButton size="sm" variant={grouping === "part" ? "tonal" : "text"}
-        aria-pressed={grouping === "part"} onClick={() => setGrouping("part")}>并排显示起止列</CButton>
-      <CButton size="sm" variant={grouping === "endpoint" ? "tonal" : "text"}
-        aria-pressed={grouping === "endpoint"} onClick={() => setGrouping("endpoint")}>逐端点编辑</CButton>
-    </div>
+    <CRadioGroup
+      variant="enclosed"
+      size="sm"
+      aria-label="范围分组"
+      value={grouping}
+      options={[
+        { label: "并排显示起止列", value: "part" },
+        { label: "逐端点编辑", value: "endpoint" },
+      ]}
+      onValueChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
+    />
     <CTimeRangePicker format="HH:mm" step={{ minute: 15 }} rangeGrouping={grouping}
       value={value} onValueChange={setValue} />
     <p>已保存时段{" "}<output aria-label="已保存时段">{value.join(" – ")}</output></p>

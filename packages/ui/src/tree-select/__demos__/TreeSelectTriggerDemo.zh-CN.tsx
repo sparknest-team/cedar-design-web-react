@@ -7,5 +7,5 @@ export default function WarehousePicker() {
   return <CTreeSelect data={warehouses} aria-label="更改收货仓库"
     triggerProps={{ placement: "bottom-start", autoFitPopupMinWidth: true }}
     renderTrigger={({text, triggerProps}) =>
-      <button type="button" {...triggerProps}>{text || "选择仓库"}</button>} />;
+      <CButton size="sm" {...triggerProps}>{text || "选择仓库"}</CButton>} />;
 }

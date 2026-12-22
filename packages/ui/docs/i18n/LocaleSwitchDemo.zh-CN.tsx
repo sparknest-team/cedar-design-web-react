@@ -5,13 +5,13 @@ export default function LocaleSwitchDemo() {
   const [english, setEnglish] = useState(false);
 
   return (
-    <section>
-      <button type="button" aria-pressed={english} onClick={() => setEnglish(value => !value)}>
+    <CSpace direction="column" block>
+      <CButton variant="outline" aria-pressed={english} onClick={() => setEnglish(value => !value)}>
         为提示使用英文
-      </button>
+      </CButton>
       <CConfigProvider locale={english ? cedarEnUS : cedarZhCN}>
         <CAlert closable status="success">配送偏好已保存。</CAlert>
       </CConfigProvider>
-    </section>
+    </CSpace>
   );
 }

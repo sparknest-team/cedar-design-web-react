@@ -15,9 +15,9 @@ export default function Position() {
   return (
     <section>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-        <label><input type="checkbox" checked={vertical} onChange={event => setVertical(event.currentTarget.checked)} /> Vertical navigation</label>
-        <label><input type="checkbox" checked={reverse} onChange={event => setReverse(event.currentTarget.checked)} /> Reverse indicator position</label>
-        <label><input type="checkbox" checked={contentFirst} onChange={event => setContentFirst(event.currentTarget.checked)} /> Place content before navigation</label>
+        <CCheckbox checked={vertical} onValueChange={checked => setVertical(checked === true)}>Vertical navigation</CCheckbox>
+        <CCheckbox checked={reverse} onValueChange={checked => setReverse(checked === true)}>Reverse indicator position</CCheckbox>
+        <CCheckbox checked={contentFirst} onValueChange={checked => setContentFirst(checked === true)}>Place content before navigation</CCheckbox>
       </div>
       <CTabs orientation={vertical ? "vertical" : "horizontal"} indicatorPosition={reverse ? "reverse" : "normal"}>
         {contentFirst ? [items, nav] : [nav, items]}

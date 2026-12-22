@@ -90,9 +90,9 @@ export default function ProjectApplication({ resultHref }: { resultHref?: (id: s
                 Create Another Proposal
               </CButton>
               {resultHref && (
-                <a className="ds-md-link" data-docs-link href={resultHref(submittedId)}>
+                <CLink data-docs-link href={resultHref(submittedId)} status="primary">
                   View Receipt Page
-                </a>
+                </CLink>
               )}
             </CSpace>
           }

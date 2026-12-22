@@ -7,13 +7,13 @@ export default function NotificationBasics() {
   const current = useRef<ReturnType<typeof Notification.info> | undefined>(undefined);
   useEffect(() => () => current.current?.close(), []);
   return (
-    <button type="button" onClick={() => {
+    <CButton size="sm" onClick={() => {
       current.current = Notification.info({
         id, duration: 0, title: "交付提醒",
         content: "司机将在周五到达。",
         closable: true, closeButtonAriaLabel: "关闭交付提醒",
-        footer: <button type="button" onClick={() => current.current?.close()}>已知悉</button>,
+        footer: <CButton size="sm" onClick={() => current.current?.close()}>已知悉</CButton>,
       });
-    }}>显示交付提醒</button>
+    }}>显示交付提醒</CButton>
   );
 }

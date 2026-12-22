@@ -7,16 +7,15 @@ export default function RequiredInput() {
 
   return (
     <section aria-label="Required input with a custom empty value">
-      <label>
-        <input type="checkbox" checked={popup} onChange={event => setPopup(event.target.checked)} />
+      <CCheckbox checked={popup} onValueChange={checked => setPopup(checked === true)}>
         Edit in a popup
-      </label>
+      </CCheckbox>
       <CForm model={{ code }} emptyValues={[""]} onSubmitSuccess={() => setSaved(code ?? "")}>
         <CForm.Item label="Pickup code" field="code" required validateTrigger={[]}>
           <CInput aria-label="Pickup code" value={code} onValueChange={setCode} editMode={popup ? "click" : "direct"}
             clearable emptyValue="unassigned" emptyValues={["", "unassigned"]} />
         </CForm.Item>
-        <button type="submit">Save pickup code</button>
+        <CButton size="sm" htmlType="submit">Save pickup code</CButton>
       </CForm>
       <p>Current model <output>{code}</output></p>
       <p>Saved <output>{saved}</output></p>

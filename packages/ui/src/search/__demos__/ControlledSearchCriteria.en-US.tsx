@@ -14,10 +14,9 @@ export default function ControlledSearchCriteria() {
   return (
     <CConfigProvider locale={cedarEnUS}>
       <div>
-        <label>
-          <input type="checkbox" checked={locked} onChange={event => setLocked(event.target.checked)} />
+        <CCheckbox checked={locked} onValueChange={checked => setLocked(checked === true)}>
           Keep current criterion
-        </label>
+        </CCheckbox>
         <CSearch aria-label="Ticket keyword" modelField={field} fields={fields}
           model={model} onModelFieldChange={next => { if (!locked) setField(next); }}
           onModelChange={next => { if (!locked) setModel(next); }} searchButton buttonText="Find"

@@ -8,10 +8,9 @@ export default function Example() {
   const [loading, setLoading] = useState(false);
   return (
     <section>
-      <label>
-        <input type="checkbox" checked={custom} onChange={event => setCustom(event.target.checked)} />
+      <CCheckbox checked={custom} onValueChange={next => setCustom(next === true)}>
         Use inbox styles
-      </label>
+      </CCheckbox>
       <CConfigProvider prefixCls={custom ? "inbox" : undefined}>
         <style>{`
           .inbox-space, .inbox-space__group, .inbox-badge__wrapper { display: flex; align-items: center; gap: .5em; }
@@ -21,9 +20,9 @@ export default function Example() {
         `}</style>
         <CSpace size="sm" split="·">
           <CBadge content={12}>Messages</CBadge>
-          <button type="button" onClick={() => setLoading(value => !value)}>
+          <CButton size="sm" variant="outline" onClick={() => setLoading(value => !value)}>
             {loading ? 'Show content' : 'Show placeholder'}
-          </button>
+          </CButton>
         </CSpace>
         <CDivider description="Messages" />
         <CSkeleton loading={loading} rows={2} title>

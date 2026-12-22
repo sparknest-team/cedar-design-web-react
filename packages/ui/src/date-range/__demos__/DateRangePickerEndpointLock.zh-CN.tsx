@@ -23,7 +23,7 @@ export default function DateRangePickerEndpointLock() {
           锁定终点
         </CCheckbox>
       </CSpace>
-      <CButton size="sm" variant="outline" onClick={() => setValue(["2026-09-18", "2026-09-22"])}>
+      <CButton htmlType="button" onClick={() => setValue(["2026-09-18", "2026-09-22"])}>
         外部改为18~22
       </CButton>
       <CDateRangePicker

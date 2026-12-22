@@ -1,213 +1,125 @@
+Present a sequence of slides that users can navigate manually or play automatically. Slide numbers are 1-based, supporting uncontrolled initialization via `defaultValue` or controlled state via `value` and `onValueChange`.
+
+The `autoPlay` interval controls the playback cadence rather than CSS transition duration: disabled by default, `true` uses a `3000ms` interval, and a number or `{ interval, hoverToPause }` object customizes timing while pausing on hover, focus within, or hidden visibility. Hiding via React `Activity` or unmounting cancels pending timers and disables imperative `next` / `prev` / `to`, keyboard, and wheel navigation until reactivated.
+
 ## Basic examples
 
 ### Basic usage
 
-<demo src="./__demos__/BasicImages.en-US.tsx"></demo>
+<demo src="./__demos__/Basic.en-US.tsx"></demo>
 
 ## Direction and layout
 
-### Vertical carousel
+### Vertical
 
-<demo src="./__demos__/VerticalImages.en-US.tsx"></demo>
+Control the sliding axis with `orientation` (`horizontal` or `vertical`).
 
-### Multiple slides per view
+<demo src="./__demos__/Vertical.en-US.tsx"></demo>
 
-<demo src="./__demos__/MultipleSlides.en-US.tsx"></demo>
+### Multi Slides
 
-### Centered slides
+Configure multiple visible slides and spacing with `slidesPerView={2.5}`, `spaceBetween={10}`, `value={current}`, and `loop={loop}`.
+
+<demo src="./__demos__/MultiSlides.en-US.tsx"></demo>
+
+### Centered Slides
+
+Center the active slide while keeping adjacent slides partially visible with `slidesPerView={1.5}`, `spaceBetween={10}`, and `centeredSlides`.
 
 <demo src="./__demos__/CenteredSlides.en-US.tsx"></demo>
 
-### Auto-sized slides
+### Auto Sized
 
-<demo src="./__demos__/AutoWidthSlides.en-US.tsx"></demo>
+Set `slidesPerView="auto"` to size items from their own widths while keeping the active card centered across resizing, reordering, and item updates.
+
+<demo src="./__demos__/AutoSized.en-US.tsx"></demo>
 
 ## Navigation and effects
 
-### Navigation arrows
+### Navigation
 
-<demo src="./__demos__/NavigationArrows.en-US.tsx"></demo>
+Compare `showArrow="always"` and `showArrow="hover"` arrow visibility modes.
+
+<demo src="./__demos__/Navigation.en-US.tsx"></demo>
 
 ### Indicator style and position
+
+All indicator presets share the same three local slides and active-slide `value`. Clicking an indicator or navigation arrow in any specimen updates every specimen across `dot`, `line`, `slider`, `top`, and `outer`.
 
 <demo src="./__demos__/IndicatorComparison.en-US.tsx"></demo>
 
 ### Transition effects
 
+Change adjacent slides to compare `fade` and `card` effects independently of autoplay and input methods.
+
 <demo src="./__demos__/EffectComparison.en-US.tsx"></demo>
 
-### Custom indicators
+### Custom Indicator
 
-<demo src="./__demos__/PageIndicators.en-US.tsx"></demo>
+Customize pagination indicators with `renderIndicator` and jump directly via `to`.
+
+<demo src="./__demos__/CustomIndicator.en-US.tsx"></demo>
 
 ## Playback and interaction
 
-### Disable looping
+### Forbid Loop
 
-<demo src="./__demos__/NonLoopingImages.en-US.tsx"></demo>
+Set `loop={false}` to disable wraparound looping at the first and last slides.
+
+<demo src="./__demos__/ForbidLoop.en-US.tsx"></demo>
 
 ### Autoplay
 
-<demo src="./__demos__/PhotoAutoplay.en-US.tsx"></demo>
+Enable automatic playback with `autoPlay`, passing `true` for the default 3000ms interval or a number in milliseconds.
 
-### Pause on hover
+<demo src="./__demos__/Autoplay.en-US.tsx"></demo>
 
-<demo src="./__demos__/HoverPause.en-US.tsx"></demo>
+### Auto Play Hover
 
-### Hover to select
+Pass `autoPlay={{ interval: 2000, hoverToPause: true }}` to pause automatic playback while hovering.
 
-<demo src="./__demos__/HoverImages.en-US.tsx"></demo>
+<demo src="./__demos__/AutoPlayHover.en-US.tsx"></demo>
 
-### Mousewheel navigation
+### Trigger
 
-<demo src="./__demos__/WheelImages.en-US.tsx"></demo>
+Set `trigger="hover"` to activate indicators on pointer hover.
 
-### Keyboard navigation
+<demo src="./__demos__/Trigger.en-US.tsx"></demo>
 
-<demo src="./__demos__/KeyboardImages.en-US.tsx"></demo>
+### Mousewheel
 
-### Slide change events
+Enable mousewheel slide navigation over the carousel viewport with `mousewheel`.
 
-<demo src="./__demos__/ImageChange.en-US.tsx"></demo>
+<demo src="./__demos__/Mousewheel.en-US.tsx"></demo>
 
-### Controlled slide
+### Keyboard
 
-<demo src="./__demos__/ControlledPage.en-US.tsx"></demo>
+Enable scoped arrow-key and `Home` / `End` navigation with `keyboard`.
 
-### Interactive slide content
+<demo src="./__demos__/Keyboard.en-US.tsx"></demo>
 
-<demo src="./__demos__/EditableSlides.en-US.tsx"></demo>
+### Change Event
+
+Listen to slide transitions with `onChange`.
+
+<demo src="./__demos__/ChangeEvent.en-US.tsx"></demo>
+
+### Controlled
+
+Control the active slide with `value` and `onValueChange`.
+
+<demo src="./__demos__/Controlled.en-US.tsx"></demo>
+
+### Interactive Content
+
+Inputs inside slides keep native editing and text selection while dragging the slide background or focusing the carousel container navigates between slides.
+
+<demo src="./__demos__/InteractiveContent.en-US.tsx"></demo>
 
 ## Lifecycle
 
-### Scheduling and visibility
+### Scheduler Lifecycle
 
-<demo src="./__demos__/PlaybackLifecycle.en-US.tsx"></demo>
+Suspend or unmount the carousel with React `Activity` during autoplay or transition settlement; restoring starts a fresh interval without replaying stale work.
 
-### Change the layout while dragging
-
-Drag and keep the pointer pressed until two slides fit in the viewport, then release. The current page stays on page one. Start a fresh drag to navigate.
-
-<demo src="./__demos__/CarouselDragLayout.en-US.tsx"></demo>
-
-### Suspend and replace slides
-
-Suspend the carousel, remove the last slide and resume. Use the saved instance to navigate. An out-of-range destination stops at the last available slide.
-
-<demo src="./__demos__/CarouselSuspension.en-US.tsx"></demo>
-
-## Additional examples
-
-### Trip preview
-
-Use the arrows or keyboard to visit each stop.
-
-<demo src="./__demos__/CarouselDemo.en-US.tsx"></demo>
-
-### Vertical carousel
-
-Use Up and Down or drag vertically to change slides.
-
-<demo src="./__demos__/CarouselVertical.en-US.tsx"></demo>
-
-### Hover to select
-
-Hover over an indicator with the mouse or click it to change slides.
-
-<demo src="./__demos__/CarouselHoverIndicators.en-US.tsx"></demo>
-
-### Stop at the boundaries
-
-The arrows are disabled at the first and last boundaries.
-
-<demo src="./__demos__/CarouselBoundaries.en-US.tsx"></demo>
-
-### Keyboard navigation
-
-Focus the carousel and use the arrows in either reading direction. Home and End jump to the boundaries.
-
-<demo src="./__demos__/CarouselKeyboard.en-US.tsx"></demo>
-
-### Mousewheel navigation
-
-Enable wheel navigation and scroll over the slides.
-
-<demo src="./__demos__/CarouselMousewheel.en-US.tsx"></demo>
-
-### Slide change events
-
-Record previous and next slide numbers and the action source. Pass event: false for a silent jump.
-
-<demo src="./__demos__/CarouselChangeEvents.en-US.tsx"></demo>
-
-### Centered slides
-
-Center the active slide while adjacent slides remain partially visible.
-
-<demo src="./__demos__/CarouselCentered.en-US.tsx"></demo>
-
-### Navigation arrows
-
-Compare arrows shown always, on hover or focus, and never.
-
-<demo src="./__demos__/CarouselArrowModes.en-US.tsx"></demo>
-
-### Pause on hover
-
-Toggle hover pausing during playback. Moving the pointer away starts a full interval.
-
-<demo src="./__demos__/CarouselPauseOnHover.en-US.tsx"></demo>
-
-### Autoplay
-
-Start playback with a numeric interval. It stops at the final slide.
-
-<demo src="./__demos__/CarouselAutoPlay.en-US.tsx"></demo>
-
-### Custom indicators
-
-Render chapter names and call to to navigate directly.
-
-<demo src="./__demos__/CarouselChapterLinks.en-US.tsx"></demo>
-
-### Multiple slides per view
-
-Show two slides at a time and use a CSS expression for the gap.
-
-<demo src="./__demos__/CarouselGalleryDemo.en-US.tsx"></demo>
-
-### Controlled slide
-
-Turn off acceptance to observe navigation requests while keeping the current slide.
-
-<demo src="./__demos__/ControlledCarousel.en-US.tsx"></demo>
-
-### Transition effects
-
-Try slide, fade, and card effects with the same slides.
-
-<demo src="./__demos__/CarouselEffects.en-US.tsx"></demo>
-
-### Indicator style and position
-
-Change indicator style and position independently.
-
-<demo src="./__demos__/CarouselIndicatorModes.en-US.tsx"></demo>
-
-### Auto-sized slides
-
-Change card sizes and switch between horizontal and vertical layouts.
-
-<demo src="./__demos__/AutoSizedCarousel.en-US.tsx"></demo>
-
-### Interactive slide content
-
-Edit the booking note, leave the slide, and return to see the retained value.
-
-<demo src="./__demos__/CarouselInteractiveSlide.en-US.tsx"></demo>
-
-### Scheduling and visibility
-
-Hide or unmount during playback. Restoring the carousel starts a full interval.
-
-<demo src="./__demos__/CarouselPlaybackLifecycle.en-US.tsx"></demo>
+<demo src="./__demos__/SchedulerLifecycle.en-US.tsx"></demo>

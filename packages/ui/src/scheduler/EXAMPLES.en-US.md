@@ -1,3 +1,13 @@
+Display and edit scheduled events across calendar and resource views. Resources such as people, equipment, or rooms are optional; built-in editing and resource filtering work alongside controlled (`value` + `onValueChange`) or uncontrolled (`defaultValue`) event state, while Calendar continues to handle lightweight date display and selection.
+
+| Goal | Where to start |
+| --- | --- |
+| Display or edit dates and times only | Basic usage, Without Resources |
+| Schedule people or equipment | Resources and assignments |
+| Load remote ranges and persist edits | Remote Events, Async Change, and custom editors |
+| Configure holidays, recurrence, and availability | Working hours and capacity, Recurrence and calendars |
+| Handle large catalogs, transactions, and workflows | Virtual Resources, Batch History, Workflows and integration |
+
 ## Basic examples
 
 ### Basic usage
@@ -5,12 +15,6 @@
 <demo src="./__demos__/SchedulerBasic.en-US.tsx"></demo>
 
 ## Views and layout
-
-### Read-only agenda
-
-Select an event in the agenda to read its title without changing the schedule.
-
-<demo src="./__demos__/ScheduleViewsDemo.en-US.tsx"></demo>
 
 ### Layout Groups
 
@@ -45,12 +49,6 @@ Group resources by dimension. Zoom and scale affect the view.
 ### Stacked Events
 
 <demo src="./__demos__/SchedulerStacks.en-US.tsx"></demo>
-
-### Switch timeline direction
-
-Switch the reading direction of the resource timeline while keeping the same assignment.
-
-<demo src="./__demos__/ScheduleDirection.en-US.tsx"></demo>
 
 ## Resources and assignments
 
@@ -188,6 +186,28 @@ Open a booking from the calendar or drop a template. A separate form handles edi
 
 <demo src="./__demos__/SchedulerAtomicSwap.en-US.tsx"></demo>
 
+### Batch and transaction conventions
+
+| Prop | Description | Default |
+| --- | --- | --- |
+| `selectable` | Show the multi-select toggle; when active, clicking cards toggles selection and pauses card dragging | `false` |
+| `selectedKeys` | Controlled selected event IDs paired with `onSelectedKeysChange`; shared events count once | `undefined` |
+| `defaultSelectedKeys` | Uncontrolled initial selected event IDs; shared events count once | `[]` |
+| `history` | Enable local undo/redo history controls in the toolbar | `false` |
+| `historyLimit` | Maximum retained history entries (positive integer) | `20` |
+| `beforeTransaction` | Validate or persist the entire transaction atomically; return `false` to cancel or throw to keep previous data | `undefined` |
+
+| Instance method (`ref`) | Description |
+| --- | --- |
+| `transaction(changes): Promise<boolean>` | Atomically commit multiple `create` / `update` / `remove` / `move` / `resize` changes; each ID may appear at most once |
+| `undo(): Promise<boolean>` | Undo the latest accepted transaction through current rules and persistence hooks |
+| `redo(): Promise<boolean>` | Redo the latest undone transaction |
+| `canUndo` / `canRedo` | Whether undo or redo is currently available |
+
+`onTransaction(events, context)` and `onTransactionError(error, context)` report transaction outcomes, where `context` includes `action` (`'change' \| 'undo' \| 'redo'`), `changes`, `previousValue`, and `value`. Single-item `onChange` / `onChangeError` only fire when a transaction contains one change.
+
+Use `beforeTransaction` to persist single, batch, undo, and redo operations atomically; configuring only `beforeChange` handles single changes and rejects multi-item transactions with `transaction-hook-required`. In controlled mode (`value` + `onValueChange`), history records after the parent accepts the proposed snapshot, and external rewrites or updates clear local history.
+
 ### Interaction Completion
 
 <demo src="./__demos__/SelectRange.en-US.tsx"></demo>
@@ -204,10 +224,6 @@ Follow the preparation, run, and acceptance dependencies. A move before preparat
 
 <demo src="./__demos__/RemoteResourceDemo.en-US.tsx"></demo>
 
-### Retry resource lookup and paging
-
-<demo src="./__demos__/SchedulerResourceRetry.en-US.tsx"></demo>
-
 ### Remote Events
 
 Change dates to load events for the visible range. Return to a cached date, simulate a failed request and retry, or change dates quickly to check that the latest response wins.
@@ -217,18 +233,6 @@ Change dates to load events for the visible range. Return to a cached date, simu
 ### Async Change
 
 <demo src="./__demos__/ScheduleEditorDemo.en-US.tsx"></demo>
-
-### Retry a failed save
-
-Edit the shift title and save. The first attempt fails. Save again to commit the same draft.
-
-<demo src="./__demos__/SchedulerSaveRetry.en-US.tsx"></demo>
-
-### Load events by resource
-
-Switch areas to request events for the current resource ID.
-
-<demo src="./__demos__/SchedulerSourceDemo.en-US.tsx"></demo>
 
 ## Workflows and integration
 

@@ -1,3 +1,5 @@
+通过锚点可快速找到信息内容在当前页面的位置。
+
 ## 基础示例
 
 ### 基础用法
@@ -18,13 +20,13 @@
 
 ### 无轴线模式
 
-独立切换轴线和活动背景。
+设置 `showLine={false}` 可隐藏左侧轴线，活动背景仍可通过 `showBackground` 独立显示。
 
 <demo src="./__demos__/AnchorIndicators.zh-CN.tsx"></demo>
 
-### 是否改变 hash
+### 是否改变hash
 
-嵌入页面独立显示原生片段的变化。
+设置 `changeHash={false}` 时，点击锚点仅执行容器定位而不改变页面地址片段。
 
 <demo src="./__demos__/AnchorHash.zh-CN.tsx"></demo>
 
@@ -32,20 +34,12 @@
 
 ### 锚点滚动偏移量
 
-比较目标与滚动容器顶部的距离。
+通过 `boundary` 定制目标与滚动容器之间的对齐位置或像素偏移量。
 
 <demo src="./__demos__/AnchorBoundary.zh-CN.tsx"></demo>
 
 ### 滚动消费者生命周期
 
-连续定位时，切换滚动容器会取消旧动画。
+连续定位、停用或切换滚动容器与 `boundary` 时，会取消上一次未完成的滚动动画。
 
 <demo src="./__demos__/AnchorLifecycle.zh-CN.tsx"></demo>
-
-## 更多示例
-
-### 编码片段
-
-链接可跳转到 ID 含中文的标题，滚动限定在示例自己的容器内。
-
-<demo src="./__demos__/EncodedAnchor.zh-CN.tsx"></demo>

@@ -9,9 +9,9 @@ export default function StyleColorsDemo() {
         <div className="c-bg-2 c-color-border-2" style={{ border: "1px solid", borderRadius: 8, padding: 16 }}>
           <h3 className="c-text-1" style={{ margin: 0 }}>Parcel dispatched</h3>
           <p className="c-text-2">Expected delivery on Thursday.</p>
-          <CButton variant="outline" aria-pressed={dark} onClick={() => setDark(value => !value)}>
+          <CCheckbox checked={dark} onValueChange={value => setDark(value === true)}>
             Dark background
-          </CButton>
+          </CCheckbox>
         </div>
       </div>
     </CThemeProvider>

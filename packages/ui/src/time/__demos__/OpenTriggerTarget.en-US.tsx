@@ -1,37 +1,35 @@
 import { useState } from "react";
-
-type TimeValue = string | number | Date | null | undefined;
+import type { TimeModelValue } from "@cedar-design/ui-react/time";
 
 export default function OpenTriggerTarget() {
   const [target, setTarget] = useState<"field" | "icon">("icon");
   const [editable, setEditable] = useState(true);
-  const [value, setValue] = useState<TimeValue>("09:30:00");
+  const [value, setValue] = useState<TimeModelValue>("09:30:00");
 
   return (
-    <CSpace direction="column" size={12}>
+    <CSpace direction="column">
       <CRadioGroup
         aria-label="Panel trigger"
         value={target}
         onValueChange={(next) => setTarget(next === "field" ? "field" : "icon")}
         options={[
           { label: "Whole field", value: "field" },
-          { label: "Icon only", value: "icon" },
+          { label: "Suffix icon only", value: "icon" },
         ]}
       />
-      <CSpace align="center">
-        <CSwitch aria-label="Allow editing" value={editable} onValueChange={(next) => setEditable(next === true)} />
-        <span>Allow editing</span>
-      </CSpace>
+      <label style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+        <CSwitch aria-label="Allow editing / search" value={editable} onValueChange={(next) => setEditable(next === true)} />
+        <span>Allow editing / search</span>
+      </label>
       <CTime
-        aria-label="Pickup time"
-        placeholder="Pickup time"
+        aria-label="Select time"
         editMode="direct"
         openTriggerTarget={target}
         inputEditable={editable}
         value={value}
         onValueChange={setValue}
       />
-      <p>Turn editing off to select and copy the current text. In icon-only mode, click the icon or press Arrow Down in the input to open the panel.</p>
+      <p>Disable editing to copy existing text. In icon mode, editing does not open the panel.</p>
     </CSpace>
   );
 }
