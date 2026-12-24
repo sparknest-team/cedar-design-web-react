@@ -1,16 +1,15 @@
-# Approvals & Workflow
+# Approvals and workflows
 
-Master-detail approval workbench pairing a left-hand pending queue with right-hand lifecycle inspection, rejection comments, and audit history.
+## When to use
 
-## Recommended Component Combination
+Use a master-detail approval workspace when reviewers process a queue of tariff, permission, or spare-part requests side by side with workflow steps, structured request summaries, and mandatory rejection reasons.
 
-| Responsibility | Components | Notes |
-| --- | --- | --- |
-| Master-detail layout | `CGrid` + `CList` + `CCard` | Switch requests on the left while inspecting full context on the right |
-| Workflow stages | `CSteps` + `CDescriptions` | Visualizes sign-off progress alongside structured request parameters |
-| Decision & audit log | `CDialog` + `CTextarea` + `CTimeline` | Captures mandatory rejection reasons and records chronological audit entries |
+## Recommended components
 
-## Layout & Interaction Best Practices
+- **Queue tabs and master-detail pane**: `Tabs` + `Split` + `List`
+- **Workflow steps and fields**: `Steps` + `Descriptions`
+- **Decision controls**: `Textarea` + `Button`
 
-1. **Continuous queue processing**: Keep reviewers inside the master-detail view so consecutive requests can be signed off without page reloads.
-2. **Mandatory rejection rationale**: Require an explicit comment before rejecting a request so applicants know exactly how to revise it.
+## Implementation boundaries
+
+Standalone React TSX component built exclusively with `@cedar-design/ui-react`. Connect decision actions to your BPM or approval service.

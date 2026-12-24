@@ -1,21 +1,35 @@
 import { useState } from "react";
 
+const variants = ["filled", "outline", "standard"] as const;
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
 const statuses = ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"] as const;
 
 export default function Appearance() {
+  const [variant, setVariant] = useState<(typeof variants)[number]>("outline");
   const [size, setSize] = useState<(typeof sizes)[number]>("md");
   const [status, setStatus] = useState<(typeof statuses)[number]>("default");
-  const [axis, setAxis] = useState("status");
+  const [axis, setAxis] = useState("variant");
   const [value, setValue] = useState("#00BEBE");
   const samples =
-    axis === "size"
-      ? sizes.map((sample) => ({ label: sample, size: sample, status }))
-      : statuses.map((sample) => ({ label: sample, size, status: sample }));
+    axis === "variant"
+      ? variants.map((sample) => ({ label: sample, variant: sample, size, status }))
+      : axis === "size"
+      ? sizes.map((sample) => ({ label: sample, variant, size: sample, status }))
+      : statuses.map((sample) => ({ label: sample, variant, size, status: sample }));
 
   return (
     <CSpace direction="column" size={16}>
       <CForm layout="vertical">
+        <CFormItem layout="vertical" size="sm" label="variant">
+          <CRadioGroup
+            aria-label="variant"
+            variant="enclosed"
+            size="sm"
+            options={[...variants]}
+            value={variant}
+            onValueChange={(next) => setVariant(next as typeof variant)}
+          />
+        </CFormItem>
         <CFormItem layout="vertical" size="sm" label="size">
           <CRadioGroup
             aria-label="size"
@@ -40,7 +54,7 @@ export default function Appearance() {
       <p>选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。</p>
       <CRadioGroup
         aria-label="对比配置"
-        options={["size", "status"]}
+        options={["variant", "size", "status"]}
         value={axis}
         onValueChange={(next) => setAxis(String(next))}
       />
@@ -69,7 +83,16 @@ export default function Appearance() {
                 {`${axis}=${sample.label}`}
               </code>
             </p>
-            <CColorPicker aria-label={axis + "=" + sample.label} hideTrigger={false} showText size={sample.size} status={sample.status} value={value} onValueChange={(next) => setValue(typeof next === "string" ? next : "#00BEBE")} />
+            <CColorPicker
+              aria-label={axis + "=" + sample.label}
+              hideTrigger={false}
+              showText
+              variant={sample.variant}
+              size={sample.size}
+              status={sample.status}
+              value={value}
+              onValueChange={(next) => setValue(typeof next === "string" ? next : "#00BEBE")}
+            />
           </section>
         ))}
       </div>

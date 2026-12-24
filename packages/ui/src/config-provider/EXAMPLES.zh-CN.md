@@ -12,6 +12,6 @@
 
 ### 空状态与加载指示
 
-`renderEmpty` 与 `loading` 由支持配置的后代组件消费，不会直接显示在 Provider 自身中。未传参的内层 Provider 继承外层共享内容，组件自身的局部 `description` 和 `icon` 优先；关闭共享内容后恢复组件内置的空状态与加载图标。
+`renderEmpty` 与 `loading` 由支持配置的后代组件消费，不会直接显示在 Provider 自身中。未传参的内层 Provider 继承外层公共内容，组件自身的局部内容或 `icon` 属性优先。
 
 <demo src="./__demos__/SharedContent.zh-CN.tsx"></demo>

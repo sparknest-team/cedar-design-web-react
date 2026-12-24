@@ -1,28 +1,28 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import type { ListInstance } from "@cedar-design/ui-react/list";
 
-const locations = ["前台", "南门", "东门"];
-const parcels = Array.from({ length: 100 }, (_, index) => ({
-  id: String(index + 1).padStart(3, "0"),
-  location: locations[index % locations.length],
-}));
-const reversedParcels = [...parcels].reverse();
+const rows = Array.from({ length: 1000 }, (_, id) => ({ id, name: `记录 ${id + 1}` }));
 
-export default function PickupList() {
+export default function ListDemo() {
   const list = useRef<ListInstance>(null);
-  const [reversed, setReversed] = useState(false);
-  const [virtual, setVirtual] = useState(true);
+
   return (
-    <div>
-      <CCheckbox checked={virtual} onValueChange={checked => setVirtual(checked === true)}>虚拟滚动</CCheckbox>
-      <CList ref={list} header="待取包裹" data={reversed ? reversedParcels : parcels}
-        maxHeight={160} scrollbar={{ type: "track" }}
-        virtualListProps={virtual ? { height: 160, estimatedSize: 40, itemKey: "id", buffer: 2 } : undefined}
-        footer={<CSpace wrap size={8}>
-          <CButton size="sm" onClick={() => setReversed(value => !value)}>倒序</CButton>
-          <CButton size="sm" disabled={!virtual} onClick={() => list.current?.scrollIntoView({ key: "075", align: "top" })}>定位包裹 075</CButton>
-        </CSpace>}
-        renderItem={({ item }) => <CList.Item prefix={item.id}>{item.location}</CList.Item>} />
-    </div>
+    <CSpace direction="column" style={{ width: "100%" }}>
+      <CSpace wrap>
+        <CButton onClick={() => list.current?.scrollIntoView({ key: 499, align: "top" })}>第 500 项置顶</CButton>
+        <CButton onClick={() => list.current?.scrollIntoView({ key: 499, align: "bottom" })}>第 500 项置底</CButton>
+        <CButton onClick={() => list.current?.scrollIntoView({ key: 499, align: "auto" })}>仅滚动到可见</CButton>
+      </CSpace>
+      <CList
+        ref={list}
+        data={rows}
+        virtualListProps={{ height: 240, itemKey: "id", estimatedSize: 48, buffer: 10 }}
+        renderItem={({ item, index }) => (
+          <CListItem key={item.id} prefix={index + 1}>
+            {item.name}
+          </CListItem>
+        )}
+      />
+    </CSpace>
   );
 }

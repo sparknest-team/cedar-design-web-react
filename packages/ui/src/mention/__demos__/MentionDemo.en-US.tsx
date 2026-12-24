@@ -1,10 +1,51 @@
 import { useState } from "react";
 
-export default function TeamUpdate() {
-  const [message,setMessage] = useState<string | null>("");
-  return <section>
-    <CMention type="textarea" atomic aria-label="Team update" placeholder="Type @ to mention a teammate"
-      value={message} onValueChange={setMessage} options={[{value:"teammate-1",label:"Alice"}]}/>
-    <p>Stored message <output>{message}</output></p>
-  </section>;
+const people = [{ value: "xiaoming", label: "Alex" }];
+
+export default function MentionDemo() {
+  const [content, setContent] = useState<string | null>("Contact @[shuai.meng] to follow up");
+  const [fallbackContent, setFallbackContent] = useState<string | null>("");
+  const [names, setNames] = useState<Record<string, string>>({
+    "shuai.meng": "Shuai Meng",
+    xiaoming: "Alex",
+  });
+
+  const fallbackOption = (value: string | number | boolean) => ({
+    label: names[String(value)] ?? String(value),
+  });
+
+  return (
+    <CSpace direction="column" style={{ width: "100%" }} size={12}>
+      <p>Type @ to select a person; Backspace removes a whole mention.</p>
+      <CMention
+        value={content}
+        onValueChange={setContent}
+        atomic
+        type="textarea"
+        options={people}
+        fallbackOption={fallbackOption}
+        aria-label="Atomic mentions"
+      />
+      <div>
+        <CButton
+          onClick={() =>
+            setNames((prev) => ({ ...prev, "shuai.meng": "Shuai Meng (updated)" }))
+          }
+        >
+          Update mock name
+        </CButton>
+      </div>
+      <pre>{content}</pre>
+      <p>Without options, type @xiaoming and press Enter to resolve the name.</p>
+      <CMention
+        value={fallbackContent}
+        onValueChange={setFallbackContent}
+        atomic
+        options={[]}
+        fallbackOption={fallbackOption}
+        aria-label="Fallback only"
+      />
+      <pre>{fallbackContent}</pre>
+    </CSpace>
+  );
 }

@@ -1,26 +1,11 @@
-import { useState } from "react";
-
-const topics = [
-  { value: "review", label: "Review" },
-  { value: "release", label: "Release" },
-];
+const options = ["Bytedance", "Bytedesign", "Bytenumner"];
 
 export default function MentionWithPrefixes() {
-  const [message, setMessage] = useState<string | null>("");
-  const [prefix, setPrefix] = useState("");
   return (
-    <CSpace direction="column" size={8}>
-      <CMention
-        atomic
-        prefix={["@", "##"]}
-        options={topics}
-        aria-label="Release note"
-        placeholder="Use @ or ## to find a suggestion"
-        onSearch={(_, trigger) => setPrefix(trigger)}
-        value={message}
-        onValueChange={setMessage}
-      />
-      <output aria-live="polite">{prefix && `Current prefix: ${prefix} · ${message ?? ""}`}</output>
+    <CSpace direction="column" size="lg" style={{ width: "100%" }}>
+      <CMention options={options} placeholder="Input @" aria-label="Input @" />
+      <CMention options={options} prefix="#" placeholder="Input #" aria-label="Input #" />
+      <CMention options={options} prefix="$" placeholder="Input $" aria-label="Input $" />
     </CSpace>
   );
 }

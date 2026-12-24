@@ -26,7 +26,7 @@ CSS Grid 布局：列数、跨列、间距、折叠与后缀。24 栏 Flex 布�
 
 示例由父级保存 `collapsed` 和 `collapsedRows`；展开/收起按钮与开关修改同一状态。4 列折叠 1 行时展示 3 项及后缀，2 行时展示 7 项及后缀；展开后展示全部项及后缀。后缀项（`suffix`）占一个网格位置，可通过 `children` 渲染函数读取 `{ overflow }` 状态，不是浮在内容之上的额外按钮。
 
-<demo src="./__demos__/GridDemo.zh-CN.tsx"></demo>
+<demo src="./__demos__/GridCollapse.zh-CN.tsx"></demo>
 
 ## 交互与控制
 

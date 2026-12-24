@@ -28,7 +28,9 @@ test("extracts intro, example chapters, and entries from upstream README stoppin
     "",
     "### 受控加载",
     "",
-    "<demo src=\"./__demos__/loading.vue\"></demo>",
+    "```demo",
+    "../example/demos/loading.vue",
+    "```",
     "",
     "### 字段状态与原生输入",
     "",
@@ -56,7 +58,7 @@ test("extracts intro, example chapters, and entries from upstream README stoppin
   assert.equal(parsed.chapters[1].entries[1].demoCount, 0);
 });
 
-test("detects missing intro, chapter/demo drift, bilingual asymmetry, and bare native controls", () => {
+test("detects missing intro, chapter/demo drift, bilingual asymmetry, and all disallowed native HTML controls", () => {
   const expected = {
     zh: toManifestShape(
       parseComponentExamplesStructure("组件导语。\n\n## 基础示例\n\n### 基础用法\n\n<demo src=\"./a.vue\"></demo>"),
@@ -82,12 +84,7 @@ test("detects missing intro, chapter/demo drift, bilingual asymmetry, and bare n
   assert.ok(parityIssues.some(msg => msg.includes("H3 entry count mismatch")));
 
   const controlIssues = findDisallowedNativeControls(
-    `export default function Demo() {\n  return <div><input type="checkbox" /><button type="button">Go</button></div>;\n}`,
+    `export default function Demo() {\n  const ref = useRef<HTMLButtonElement>(null);\n  return (\n    <div>\n      <input\n        type="text"\n      />\n      <select><option value="a">A</option></select>\n      <button type="button" data-native-demo>Go</button>\n      <a href="#x">Link</a>\n      <img src="/cat.jpg" />\n    </div>\n  );\n}`,
   );
-  assert.equal(controlIssues.length, 2);
-
-  const optedOutIssues = findDisallowedNativeControls(
-    `export default function Demo() {\n  return <button type="reset" data-native-demo>Reset</button>;\n}`,
-  );
-  assert.equal(optedOutIssues.length, 0);
+  assert.equal(controlIssues.length, 6);
 });

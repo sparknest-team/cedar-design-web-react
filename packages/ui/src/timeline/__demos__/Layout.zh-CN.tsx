@@ -1,11 +1,11 @@
 import { useState } from "react";
 
 const companies = [
-  { date: "2012-08", name: "Toutiao", description: "成立于 2012 年",
+  { date: "2012-08", name: "今日头条", description: "成立于 2012 年",
     logo: "https://p1-arco.byteimg.com/tos-cn-i-uwbnlip3yd/b5d834b83708a269b4562924436eac48.png~tplv-uwbnlip3yd-png.png" },
-  { date: "2017-05", name: "Xigua Video", description: "成立于 2017 年",
+  { date: "2017-05", name: "西瓜视频", description: "成立于 2017 年",
     logo: "https://p1-arco.byteimg.com/tos-cn-i-uwbnlip3yd/385ed540c359ec8a9b9ce2b5fe89b098.png~tplv-uwbnlip3yd-png.png" },
-  { date: "2018-07", name: "Pipidance", description: "成立于 2018 年",
+  { date: "2018-07", name: "皮皮虾", description: "成立于 2018 年",
     logo: "https://p1-arco.byteimg.com/tos-cn-i-uwbnlip3yd/385ed540c359ec8a9b9ce2b5fe89b098.png~tplv-uwbnlip3yd-png.png" },
 ];
 
@@ -14,7 +14,7 @@ const headingStyle = { margin: "0 0 12px", fontSize: 14 };
 const companyItems = companies.map(company => (
   <CTimeline.Item key={company.date} label={company.date}>
     <CRow style={{ display: "inline-flex", alignItems: "center" }}>
-      <img width={40} alt="" style={{ marginRight: 16, marginBottom: 12 }} src={company.logo} />
+      <CImage width={40} height={40} alt="" objectFit="cover" previewDisabled style={{ marginRight: 16, marginBottom: 12 }} src={company.logo} />
       <div style={{ marginBottom: 12 }}>
         {company.name}
         <div style={{ fontSize: 12, color: "#4E5969" }}>{company.description}</div>

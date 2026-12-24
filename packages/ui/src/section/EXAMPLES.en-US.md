@@ -18,7 +18,7 @@ Set `variant="plain"` to hide the heading divider line.
 
 Pass `ReactNode` elements to `title` and `description`. Enable `showMarker` to add an accent marker and set the HTML heading level with `headingLevel`.
 
-<demo src="./__demos__/SectionDemo.en-US.tsx"></demo>
+<demo src="./__demos__/SectionOutline.en-US.tsx"></demo>
 
 ### Grouping inline form fields
 
@@ -36,6 +36,6 @@ Choose a dimension to compare all its values side by side while keeping other se
 
 ### Section size, heading and content
 
-`size` controls spacing and `headingLevel` sets the rendered `h1`–`h6` element (`h4` by default). Toggle the heading, description, and body independently, or switch variants, statuses, and marker placement; an empty body string keeps the container, while omitting children removes the body container and its spacing.
+`size` controls spacing and `headingLevel` sets the rendered `h1`–`h6` element (`h4` by default). Toggle the heading, description, and body independently, or switch variants, statuses, and marker placement; hiding the description or body removes its container and spacing.
 
 <demo src="./__demos__/SectionSizes.en-US.tsx"></demo>

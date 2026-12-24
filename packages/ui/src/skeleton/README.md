@@ -6,9 +6,9 @@ import { useState } from "react";
 export default function DeliveryPreview() {
   const [loading, setLoading] = useState(true);
   return <section>
-    <button type="button" onClick={() => setLoading(value => !value)}>
+    <CButton onClick={() => setLoading(value => !value)}>
       {loading ? "显示配送信息" : "重新加载"}
-    </button>
+    </CButton>
     <CSkeleton loading={loading} template={<>
       <CSkeleton.Shape shape="circle" size="sm" />
       <CSkeleton.Line rows={2} widths={["80%", "120"]} />

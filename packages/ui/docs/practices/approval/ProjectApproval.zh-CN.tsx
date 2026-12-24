@@ -1,189 +1,183 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Message } from "@cedar-design/ui-react";
 
 interface ApprovalOrder {
   id: string;
   title: string;
   applicant: string;
+  dept: string;
   amount: string;
+  status: "待审批" | "已通过" | "已驳回";
   step: number;
-  status: "pending" | "approved" | "rejected";
-  logs: string[];
+  remark: string;
 }
 
 const initialOrders: ApprovalOrder[] = [
   {
     id: "APR-301",
-    title: "华东大区晚高峰动态服务费上调方案",
-    applicant: "孟帅",
-    amount: "涉及 28 座超充站",
+    title: "华东超充站高峰服务费配价调整",
+    applicant: "陈琳",
+    dept: "场站运营组",
+    amount: "0.45 → 0.38 元/kWh",
+    status: "待审批",
     step: 2,
-    status: "pending",
-    logs: ["09:40 孟帅 提交配价变更申请", "10:05 计费引擎自动冲突扫描通过"],
+    remark: "",
   },
   {
-    id: "APR-305",
-    title: "深圳南山站新增 2 组 100kWh 备品电池包采购",
-    applicant: "林悦",
-    amount: "¥ 168,000",
+    id: "APR-302",
+    title: "上海嘉定仓 100kWh 应急备件调拨",
+    applicant: "吴甲明",
+    dept: "现场排障组",
+    amount: "4 套液冷枪线组件",
+    status: "待审批",
     step: 2,
-    status: "pending",
-    logs: ["11:15 林悦 提交备件增补预算单", "11:30 仓储主管确认安全库存低于阈值"],
+    remark: "",
+  },
+  {
+    id: "APR-303",
+    title: "生产环境告警平台只读权限开通",
+    applicant: "孟帅",
+    dept: "平台架构组",
+    amount: "角色：occ:viewer",
+    status: "已通过",
+    step: 3,
+    remark: "符合最小权限原则，予以开通",
   },
 ];
 
 export default function ProjectApproval() {
-  const [orders, setOrders] = useState(initialOrders);
-  const [selectedId, setSelectedId] = useState("APR-301");
-  const [rejectOpen, setRejectOpen] = useState(false);
+  const [tab, setTab] = useState<string | number>("pending");
+  const [splitSize, setSplitSize] = useState<number | string>(0.36);
   const [comment, setComment] = useState("");
+  const [orders, setOrders] = useState<ApprovalOrder[]>(initialOrders);
+  const [activeId, setActiveId] = useState("APR-301");
 
-  const current = orders.find((item) => item.id === selectedId) ?? orders[0];
+  const queue = useMemo(
+    () => orders.filter((o) => (tab === "pending" ? o.status === "待审批" : o.status !== "待审批")),
+    [orders, tab],
+  );
+  const current = useMemo(
+    () => queue.find((o) => o.id === activeId) ?? queue[0] ?? null,
+    [queue, activeId],
+  );
 
-  function handleApprove() {
-    setOrders((prev) =>
-      prev.map((item) =>
-        item.id === current.id
-          ? { ...item, step: 3, status: "approved", logs: ["刚刚 区域主管 审批通过并归档生效", ...item.logs] }
-          : item,
-      ),
-    );
-    Message.success(`单据 ${current.id} 已审批通过`);
-  }
-
-  function handleReject() {
-    if (!comment.trim()) {
-      Message.warning("请填写驳回修改意见");
+  function decide(approved: boolean) {
+    if (!current) return;
+    if (!approved && !comment.trim()) {
+      Message.warning("驳回单据时请填写明确的驳回意见");
       return;
     }
-    setOrders((prev) =>
-      prev.map((item) =>
-        item.id === current.id
-          ? { ...item, status: "rejected", logs: [`刚刚 区域主管 驳回：${comment.trim()}`, ...item.logs] }
-          : item,
-      ),
+    const nextStatus: ApprovalOrder["status"] = approved ? "已通过" : "已驳回";
+    const nextOrders = orders.map((o) =>
+      o.id === current.id
+        ? {
+            ...o,
+            status: nextStatus,
+            step: approved ? 3 : 2,
+            remark: comment.trim() || (approved ? "同意按计划执行" : ""),
+          }
+        : o,
     );
-    setRejectOpen(false);
+    const nextQueue = nextOrders.filter((o) => (tab === "pending" ? o.status === "待审批" : o.status !== "待审批"));
+    setOrders(nextOrders);
+    Message.success(`${current.id} ${nextStatus}`);
     setComment("");
-    Message.info(`单据 ${current.id} 已退回申请人修改`);
+    setActiveId(nextQueue[0]?.id ?? "");
   }
 
   return (
-    <CSpace direction="column" block size="md">
+    <CSpace direction="column" block size="lg">
       <CPageHeader
-        title="审批与流程流转中心"
-        subtitle="主从双栏连续签批，完整记录会签节点与驳回意见"
+        title="流程审批中心"
+        subtitle="Split 主从同屏核对单据明细与连续审批"
+        showBack={false}
       />
 
-      <CGrid cols={{ xs: 1, lg: 12 }} colGap={16} rowGap={16}>
-        <CGridItem span={{ xs: 1, lg: 4 }}>
-          <CSection title={`审批队列 (${orders.length})`}>
-            <CList bordered>
-              {orders.map((item) => (
-                <CListItem
-                  key={item.id}
-                  suffix={
-                    <CButton
-                      size="sm"
-                      variant={item.id === current.id ? "default" : "text"}
-                      status={item.id === current.id ? "primary" : "default"}
-                      onClick={() => setSelectedId(item.id)}
-                    >
-                      查看
-                    </CButton>
-                  }
-                >
-                  <CSpace direction="column" size="xs">
-                    <CSpace align="center" size="xs">
-                      <CTag
-                        color={
-                          item.status === "approved" ? "green" : item.status === "rejected" ? "red" : "brand"
-                        }
-                      >
-                        {item.status === "approved" ? "已通过" : item.status === "rejected" ? "已驳回" : "待审批"}
-                      </CTag>
-                      <strong>{item.id}</strong>
+      <CTabs value={tab} onValueChange={setTab} tabListAriaLabel="审批队列">
+        <CTabPane name="pending" title="待我审批" />
+        <CTabPane name="done" title="我已处理" />
+      </CTabs>
+
+      {!queue.length ? (
+        <CCard>
+          <CEmpty description="当前队列暂无审批单据" />
+        </CCard>
+      ) : (
+        <CCard>
+          <CSplit
+            size={splitSize}
+            onSizeChange={setSplitSize}
+            min="200px"
+            style={{ minHeight: 320, width: "100%" }}
+            ariaLabel="调整审批列表宽度"
+            first={
+              <CList>
+                {queue.map((item) => (
+                  <CListItem key={item.id}>
+                    <CSpace direction="column" size="xs" block>
+                      <CSpace justify="space-between" block>
+                        <CTag color={item.status === "已通过" ? "green" : item.status === "已驳回" ? "red" : "brand"}>
+                          {item.status}
+                        </CTag>
+                        <CButton size="sm" variant="outline" onClick={() => setActiveId(item.id)}>
+                          查看
+                        </CButton>
+                      </CSpace>
+                      <CTypographyText>{item.title}</CTypographyText>
+                      <CTypographyText status="secondary">
+                        {item.id} · {item.applicant}
+                      </CTypographyText>
                     </CSpace>
-                    <span>{item.title}</span>
-                  </CSpace>
-                </CListItem>
-              ))}
-            </CList>
-          </CSection>
-        </CGridItem>
-
-        <CGridItem span={{ xs: 1, lg: 8 }}>
-          <CCard
-            title={`${current.id} · ${current.title}`}
-            footer={
-              <CSpace>
-                <CButton
-                  variant="outline"
-                  status="danger"
-                  disabled={current.status !== "pending"}
-                  onClick={() => setRejectOpen(true)}
-                >
-                  驳回修改
-                </CButton>
-                <CButton
-                  status="primary"
-                  variant="default"
-                  disabled={current.status !== "pending"}
-                  onClick={handleApprove}
-                >
-                  审批通过
-                </CButton>
-              </CSpace>
-            }
-          >
-            <CSpace direction="column" block size="md">
-              <CSteps
-                modelValue={current.step}
-                status={current.status === "rejected" ? "error" : current.status === "approved" ? "finish" : "process"}
-              >
-                <CSteps.Step title="发起申请" description={current.applicant} />
-                <CSteps.Step title="区域主管复核" description="当前会签节点" />
-                <CSteps.Step title="下发归档" description="自动通知生效" />
-              </CSteps>
-
-              <CDescriptions
-                bordered
-                column={{ xs: 1, sm: 2 }}
-                data={[
-                  { label: "申请人", value: current.applicant },
-                  { label: "影响范围 / 金额", value: current.amount },
-                  { label: "当前状态", value: current.status === "pending" ? "待区域主管签批" : current.status === "approved" ? "已批准生效" : "已驳回待修改" },
-                  { label: "风控预检", value: "无时段重叠与预算超限项" },
-                ]}
-              />
-
-              <CTimeline>
-                {current.logs.map((entry, idx) => (
-                  <CTimelineItem key={idx}>{entry}</CTimelineItem>
+                  </CListItem>
                 ))}
-              </CTimeline>
-            </CSpace>
-          </CCard>
-        </CGridItem>
-      </CGrid>
+              </CList>
+            }
+            second={
+              current && (
+                <CSpace direction="column" block size="md" style={{ paddingLeft: 16 }}>
+                  <CSteps
+                    modelValue={current.step}
+                    status={current.status === "已通过" ? "finish" : current.status === "已驳回" ? "error" : "process"}
+                  >
+                    <CStep description="申请人提交">发起申请</CStep>
+                    <CStep description="负责人复核">主管审批</CStep>
+                    <CStep description="自动下发">归档生效</CStep>
+                  </CSteps>
 
-      <CDialog
-        open={rejectOpen}
-        title={`驳回单据 · ${current.id}`}
-        onOpenChange={setRejectOpen}
-        onConfirm={handleReject}
-      >
-        <CForm layout="vertical">
-          <CFormItem label="驳回修改意见" required>
-            <CTextarea
-              aria-label="驳回修改意见"
-              value={comment}
-              placeholder="请说明需补充的材料或需调整的参数范围"
-              onValueChange={(val) => setComment(val ?? "")}
-            />
-          </CFormItem>
-        </CForm>
-      </CDialog>
+                  <CDescriptions
+                    column={{ xs: 1, md: 2 }}
+                    data={[
+                      { label: "审批单号", value: current.id },
+                      { label: "申请人", value: `${current.applicant} (${current.dept})` },
+                      { label: "变更内容", value: current.amount },
+                      { label: "审批结论", value: current.remark || "待签署意见" },
+                    ]}
+                  />
+
+                  {current.status === "待审批" && (
+                    <CSpace direction="column" block size="sm">
+                      <CTextarea
+                        aria-label="审批意见"
+                        value={comment}
+                        placeholder="请输入审批意见（驳回时必填）"
+                        onValueChange={(val) => setComment(val ?? "")}
+                      />
+                      <CSpace>
+                        <CButton status="danger" variant="outline" onClick={() => decide(false)}>
+                          驳回修改
+                        </CButton>
+                        <CButton status="primary" variant="default" onClick={() => decide(true)}>
+                          审批通过
+                        </CButton>
+                      </CSpace>
+                    </CSpace>
+                  )}
+                </CSpace>
+              )
+            }
+          />
+        </CCard>
+      )}
     </CSpace>
   );
 }

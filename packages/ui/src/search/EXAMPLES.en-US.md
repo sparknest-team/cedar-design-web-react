@@ -50,24 +50,24 @@ Customize labels, action controls, and search buttons with render props alongsid
 
 ### State Lab
 
-Toggle `disabled`, `readOnly`, and `readPretty` states on the same keyword and observe input and submission behavior.
+Toggle `disabled` and `readOnly` states on the same instance to inspect input and loading presentation.
 
 <demo src="./__demos__/SearchInteractionStates.en-US.tsx"></demo>
 
 ### Loading
 
-Set `loading` to show waiting feedback and block duplicate search submissions while keeping keyword editing available.
+Display waiting feedback on the field and search button with `loading`, or display read-only content with `readOnly`.
 
 <demo src="./__demos__/SearchLoadingFeedback.en-US.tsx"></demo>
 
 ### Controlled Fields
 
-Synchronize multi-field criteria with controlled `value` / `onValueChange`, `modelField` / `onModelFieldChange`, and `model` / `onModelChange`.
+Synchronize multi-field criteria with controlled `modelField` / `onModelFieldChange` and `model` / `onModelChange`, allowing the parent to accept or reject proposed updates.
 
 <demo src="./__demos__/ControlledSearchCriteria.en-US.tsx"></demo>
 
 ### Native forms and search history
 
-The active keyword input owns its configured `id` and `name` for native `<form>` submission. A nonempty `recentSearches` list enables inline history, while application-controlled `loading` keeps editing available and blocks repeat searches.
+The active keyword input owns its configured `id` and `name` for native form submission. A nonempty `recentSearches` list enables inline history, while application-controlled `loading` keeps editing available and blocks repeat searches.
 
 <demo src="./__demos__/SearchNativeForm.en-US.tsx"></demo>

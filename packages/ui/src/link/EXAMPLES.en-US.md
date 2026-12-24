@@ -12,23 +12,23 @@ Basic usage of Link.
 
 ### Link sizes and semantic colors
 
-Compare five sizes and eight semantic colors; text, leading icons and spinners scale together.
+Compare five sizes and eight semantic colors independently of navigation, disabled interception, and loading.
 
 <demo src="./__demos__/LinkAppearance.en-US.tsx"></demo>
 
-### Link mode
+### Link Mode
 
 Provide `href` for a navigable link; pair `target="_blank"` with `rel="noopener noreferrer"`.
 
 <demo src="./__demos__/LinkNativeAttributes.en-US.tsx"></demo>
 
-### Underline
+### Link Underline
 
-Configure persistent, hover-only or hidden underlines via `underline`.
+Configure persistent, hover-only, or hidden underlines via `underline`.
 
 <demo src="./__demos__/LinkUnderlineModes.en-US.tsx"></demo>
 
-### Disabled status
+### Link Disabled
 
 Disabled links do not navigate or fire click callbacks.
 
@@ -42,7 +42,7 @@ Enable `hoverable` to add padded hover/active backgrounds without changing under
 
 ## Content and presentation
 
-### Link icon
+### Link Icon
 
 Set `icon` to `true` for the built-in link icon, or pass a custom icon element.
 
@@ -50,7 +50,7 @@ Set `icon` to `true` for the built-in link icon, or pass a custom icon element.
 
 ## Interaction and control
 
-### Loading state
+### Link Loading
 
 Set `loading` to display a spinner and block navigation; activate once to prepare the report and again to download it natively.
 

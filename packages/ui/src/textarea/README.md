@@ -21,8 +21,7 @@ export default function DeliveryInstructions() {
   const [notes, setNotes] = useState<string | null>("");
   const [submitted, setSubmitted] = useState("");
   return (
-    <form onSubmit={event => {
-      event.preventDefault();
+    <CForm layout="vertical" onSubmit={(_result, event) => {
       setSubmitted(String(new FormData(event.currentTarget).get("deliveryNotes") ?? ""));
     }}>
       <CTextarea aria-label="配送备注" placeholder="请输入配送时间或门禁说明" hint={false}
@@ -31,12 +30,12 @@ export default function DeliveryInstructions() {
         maxLength={120} showWordLimit clearable
         wordLength={text => Array.from(text).length}
         wordSlice={(text, limit) => Array.from(text).slice(0, limit).join("")}
-        renderClearIcon={({ buttonProps }) => (
-          <button {...buttonProps} aria-label="清空配送备注"><span aria-hidden="true">×</span></button>
+        renderClearIcon={({ buttonProps: { type, ...clearProps } }) => (
+          <CButton {...clearProps} htmlType={type} size="xs" variant="text" aria-label="清空配送备注"><span aria-hidden="true">×</span></CButton>
         )} />
-      <button type="submit">提交配送备注</button>
+      <CButton htmlType="submit">提交配送备注</CButton>
       <output aria-live="polite" style={{ whiteSpace: "pre-line" }}>{submitted}</output>
-    </form>
+    </CForm>
   );
 }
 ```
@@ -68,7 +67,7 @@ export default function HandoverNotes() {
   const [notes, setNotes] = useState<string | null>("检查货架");
   return <>
     <p>Enter 换行，Ctrl+Enter 或 Command+Enter 保存。Escape 放弃本次编辑。</p>
-    <button type="button" onClick={() => editor.current?.select()}>选中交接记录</button>
+    <CButton onClick={() => editor.current?.select()}>选中交接记录</CButton>
     <CTextarea instanceRef={editor} aria-label="交接记录" editMode="click" value={notes} onChange={setNotes}
       clearable emptyValue={null} maxLength={80} showWordLimit />
     <output aria-live="polite" style={{ whiteSpace: "pre-line" }}>{notes ?? "暂无交接记录"}</output>

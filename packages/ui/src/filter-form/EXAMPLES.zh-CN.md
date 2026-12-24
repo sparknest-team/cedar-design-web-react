@@ -10,7 +10,7 @@
 
 操作区按按钮实际宽度自适应预留列数，展开/收起与操作按钮始终保持一行，并与字段控件顶边对齐。收起时操作区位于首行右侧；展开后字段使用完整列布局，操作区位于最后一行右侧，末行空间不足时另起一行靠右。容器或按钮宽度变化时自动重新计算预留空间。单列/双列折叠默认保留一行字段和独立操作行，避免只剩按钮。展开/收起为原生按钮，支持 Tab 聚焦、Enter/空格操作并提供 `aria-expanded`。行间距默认 `16px`，可由 `gridProps.rowGap` 覆盖。
 
-<demo src="./__demos__/FilterFormDemo.zh-CN.tsx"></demo>
+<demo src="./__demos__/FilterFormBasic.zh-CN.tsx"></demo>
 
 ```tsx
 import { Input, Select, type FilterFormField } from "@cedar-design/ui-react";

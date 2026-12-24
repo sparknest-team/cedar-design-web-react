@@ -36,7 +36,7 @@ Configure tooltip visibility with `showTooltip`, customize track and thumb dimen
 
 ### State Lab
 
-Toggle `disabled`, `readOnly`, and `status="danger"` on the same slider to compare interactive behavior while keeping recovery controls outside the field.
+Toggle `disabled` and `readOnly` on the same slider to compare interactive behavior while keeping recovery controls outside the field.
 
 Field editing precedence follows the field, `FormItem`, and `Form` `editMode` (defaulting to `direct`). In deferred popup editing, confirming commits the draft and canceling preserves the previous value; use `beforeCommit` to validate before saving, and `emptyValue={null}` when clearing should publish `null` explicitly.
 

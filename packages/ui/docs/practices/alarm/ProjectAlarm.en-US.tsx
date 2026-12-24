@@ -1,178 +1,246 @@
 import { useMemo, useState } from "react";
 import { Message, type TableColumnData } from "@cedar-design/ui-react";
 
-interface AlarmItem {
+interface AlarmTicket {
   key: string;
-  level: "P0" | "P1";
-  title: string;
+  level: "P0" | "P1" | "P2";
   station: string;
-  metric: string;
-  assignee: string;
-  resolved: boolean;
+  device: string;
+  reason: string;
+  status: "Pending" | "In progress" | "Resolved";
+  owner: string;
   logs: string[];
 }
 
-const initialAlarms: AlarmItem[] = [
+const engineers = [
+  { label: "Liam (Lead Operator)", value: "Liam" },
+  { label: "Noah (Field Service)", value: "Noah" },
+  { label: "Emma (Firmware)", value: "Emma" },
+];
+
+const initialAlarms: AlarmTicket[] = [
   {
     key: "ALM-901",
     level: "P0",
-    title: "Liquid-cooled Connector #2 thermal cutoff triggered",
-    station: "Hongqiao Supercharge Hub",
-    metric: "Connector 86.4°C (Limit 80°C)",
-    assignee: "Liam",
-    resolved: false,
-    logs: ["17:12 Edge gateway engaged thermal emergency lockout", "17:13 Auto-created P0 incident ticket"],
+    station: "Shanghai Hongqiao Swap Hub",
+    device: "Liquid-Cooled Terminal #2",
+    reason: "Cable temperature above 92C",
+    status: "Pending",
+    owner: "Unassigned",
+    logs: ["14:32 Edge gateway reported thermal threshold alert"],
   },
   {
-    key: "ALM-904",
+    key: "ALM-902",
     level: "P1",
-    title: "Storage Inverter PCS-B RS485 packet loss elevated",
-    station: "Binjiang Storage Park",
-    metric: "Packet loss 4.8% (5m window)",
-    assignee: "Maya",
-    resolved: false,
-    logs: ["16:50 Intermittent CRC retries detected on bus B"],
+    station: "Suzhou Park Supercharger",
+    device: "BMS Gateway #04",
+    reason: "BMS heartbeat lost (3x)",
+    status: "In progress",
+    owner: "Noah",
+    logs: ["14:15 Dispatched to Noah", "14:10 Gateway heartbeat timeout"],
+  },
+  {
+    key: "ALM-903",
+    level: "P2",
+    station: "Shenzhen Bay Swap Hub",
+    device: "Security Camera CAM-02",
+    reason: "Camera IR current low",
+    status: "Resolved",
+    owner: "Emma",
+    logs: ["13:40 Emma remotely rebooted module and restored normal state", "13:05 Inspection triggered low-priority alert"],
   },
 ];
 
 export default function ProjectAlarm() {
-  const [alarms, setAlarms] = useState(initialAlarms);
-  const [filter, setFilter] = useState<"all" | "P0" | "active">("all");
+  const [levelFilter, setLevelFilter] = useState("all");
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeKey, setActiveKey] = useState<string | null>(null);
+  const [assignee, setAssignee] = useState("Noah");
   const [note, setNote] = useState("");
+  const [alarms, setAlarms] = useState<AlarmTicket[]>(initialAlarms);
 
-  const activeAlarm = alarms.find((item) => item.key === activeKey) ?? null;
-  const p0ActiveCount = alarms.filter((item) => item.level === "P0" && !item.resolved).length;
-
+  const activeAlarm = useMemo(
+    () => alarms.find((a) => a.key === activeKey) ?? null,
+    [alarms, activeKey],
+  );
+  const p0Count = useMemo(
+    () => alarms.filter((a) => a.level === "P0" && a.status !== "Resolved").length,
+    [alarms],
+  );
   const filtered = useMemo(
-    () =>
-      alarms.filter((item) => {
-        if (filter === "P0") return item.level === "P0";
-        if (filter === "active") return !item.resolved;
-        return true;
-      }),
-    [alarms, filter],
+    () => alarms.filter((a) => levelFilter === "all" || a.level === levelFilter),
+    [alarms, levelFilter],
   );
 
+  function openDrawer(row: AlarmTicket) {
+    setActiveKey(row.key);
+    setAssignee(row.owner === "Unassigned" ? "Noah" : row.owner);
+    setNote("");
+    setDrawerOpen(true);
+  }
+
+  function assignOwner() {
+    if (!activeAlarm || !assignee) return;
+    setAlarms((prev) =>
+      prev.map((a) =>
+        a.key === activeAlarm.key
+          ? {
+              ...a,
+              owner: assignee,
+              status: "In progress",
+              logs: [`Just now Assigned ticket to ${assignee}`, ...a.logs],
+            }
+          : a,
+      ),
+    );
+    Message.success(`Assigned to ${assignee}`);
+  }
+
+  function resolveTicket() {
+    if (!activeAlarm) return;
+    const summary = note.trim() || "Coolant loop reset and verified";
+    setAlarms((prev) =>
+      prev.map((a) =>
+        a.key === activeAlarm.key
+          ? {
+              ...a,
+              status: "Resolved",
+              logs: [`Just now Closed: ${summary}`, ...a.logs],
+            }
+          : a,
+      ),
+    );
+    setDrawerOpen(false);
+    Message.success(`Resolved ${activeAlarm.key}`);
+  }
+
   const columns: TableColumnData[] = [
+    { title: "Ticket", dataIndex: "key" },
     {
-      title: "Severity",
-      dataIndex: "level",
-      width: 100,
+      title: "Level",
       render: ({ record }) => (
-        <CTag color={record.resolved ? "green" : record.level === "P0" ? "red" : "orange"}>
-          {record.resolved ? "Resolved" : record.level}
+        <CTag color={record.level === "P0" ? "red" : record.level === "P1" ? "orange" : "blue"}>
+          {String(record.level ?? "")}
         </CTag>
       ),
     },
-    { title: "Ticket ID", dataIndex: "key", width: 110 },
-    { title: "Incident Summary", dataIndex: "title" },
-    { title: "Station", dataIndex: "station", width: 180 },
-    { title: "Telemetry Snapshot", dataIndex: "metric", width: 190 },
-    { title: "Assignee", dataIndex: "assignee", width: 100 },
+    {
+      title: "Station / Device",
+      render: ({ record }) => (
+        <CTypographyText>
+          {String(record.station ?? "")} · {String(record.device ?? "")}
+        </CTypographyText>
+      ),
+    },
+    { title: "Summary", dataIndex: "reason" },
+    { title: "Assignee", dataIndex: "owner" },
+    {
+      title: "Status",
+      render: ({ record }) => (
+        <CTag color={record.status === "Resolved" ? "green" : record.status === "In progress" ? "brand" : "red"}>
+          {String(record.status ?? "")}
+        </CTag>
+      ),
+    },
     {
       title: "Action",
-      width: 100,
       render: ({ record }) => (
-        <CButton size="sm" variant="text" onClick={() => { setActiveKey(String(record.key ?? "")); setNote(""); }}>
-          Triage
+        <CButton size="sm" status="primary" variant="outline" onClick={() => openDrawer(record as AlarmTicket)}>
+          {record.status === "Resolved" ? "Timeline" : "Dispatch"}
         </CButton>
       ),
     },
   ];
 
-  function resolveActive() {
-    if (!activeAlarm) return;
-    const summary = note.trim() || "Reset coolant circulation pump, verified insulation, and restored connector";
-    setAlarms((prev) =>
-      prev.map((item) =>
-        item.key === activeAlarm.key
-          ? { ...item, resolved: true, logs: [`Just now ${item.assignee} resolved: ${summary}`, ...item.logs] }
-          : item,
-      ),
-    );
-    setActiveKey(null);
-    Message.success(`Incident ${activeAlarm.key} resolved`);
-  }
-
   return (
-    <CSpace direction="column" block size="md">
-      {p0ActiveCount > 0 && (
-        <CAlert
-          status="danger"
-          title={`${p0ActiveCount} unresolved P0 critical incident requires immediate dispatch`}
-        />
-      )}
-
+    <CSpace direction="column" block size="lg">
       <CPageHeader
-        title="Live Alarms & Incident Workbench"
-        subtitle="Severity triage, telemetry inspection, and in-place drawer resolution"
+        title="Alarms & Ticket Dispatch"
+        subtitle="Severity filtering, drawer dispatch, and audit timeline"
+        showBack={false}
         extra={
           <CRadioGroup
-            aria-label="Alarm filter"
+            aria-label="Alarm severity filter"
             variant="enclosed"
-            value={filter}
+            value={levelFilter}
             options={[
-              { label: "All Incidents", value: "all" },
-              { label: "P0 Only", value: "P0" },
-              { label: "Unresolved", value: "active" },
+              { label: "All", value: "all" },
+              { label: "P0 Critical", value: "P0" },
+              { label: "P1 Warning", value: "P1" },
+              { label: "P2 Info", value: "P2" },
             ]}
-            onValueChange={(val) => setFilter(val as typeof filter)}
+            onValueChange={(val) => setLevelFilter(String(val))}
           />
         }
       />
 
-      <CTable data={filtered} columns={columns} pagination={false} />
+      {p0Count > 0 && (
+        <CAlert
+          status="danger"
+          title={`${p0Count} critical P0 alarm requires immediate dispatch`}
+        />
+      )}
+
+      <CCard>
+        <CTable columns={columns} data={filtered} rowKey="key" pagination={false} />
+      </CCard>
 
       <CDrawer
-        open={!!activeAlarm}
-        title={activeAlarm ? `Incident Triage · ${activeAlarm.key}` : "Incident Triage"}
-        width={460}
-        confirmButtonText="Mark Resolved"
-        confirmButtonDisabled={activeAlarm?.resolved}
-        onOpenChange={(open) => !open && setActiveKey(null)}
-        onConfirm={resolveActive}
+        open={drawerOpen}
+        width={440}
+        footer={false}
+        unmountOnClose
+        title={`Ticket ${activeAlarm?.key ?? ""}`}
+        onOpenChange={setDrawerOpen}
       >
         {activeAlarm && (
           <CSpace direction="column" block size="md">
             <CDescriptions
-              bordered
               column={1}
               data={[
-                { label: "Incident", value: activeAlarm.title },
                 { label: "Station", value: activeAlarm.station },
-                { label: "Telemetry", value: activeAlarm.metric },
-                { label: "Assignee", value: activeAlarm.assignee },
+                { label: "Device", value: activeAlarm.device },
+                { label: "Reason", value: activeAlarm.reason },
+                { label: "Status", value: activeAlarm.status },
               ]}
             />
-            <CForm layout="vertical">
-              <CFormItem label="Reassign On-Site Engineer">
-                <CRadioGroup
-                  aria-label="Reassign engineer"
-                  variant="enclosed"
-                  value={activeAlarm.assignee}
-                  options={["Liam", "Maya", "Noah"]}
-                  onValueChange={(val) =>
-                    setAlarms((prev) =>
-                      prev.map((item) => (item.key === activeAlarm.key ? { ...item, assignee: String(val) } : item)),
-                    )
-                  }
-                />
-              </CFormItem>
-              <CFormItem label="Resolution Note">
-                <CTextarea
-                  aria-label="Resolution Note"
-                  value={note}
-                  placeholder="Record root cause and verification measurement"
-                  onValueChange={(val) => setNote(val ?? "")}
-                />
-              </CFormItem>
-            </CForm>
-            <CTimeline>
-              {activeAlarm.logs.map((entry, idx) => (
-                <CTimelineItem key={idx}>{entry}</CTimelineItem>
-              ))}
-            </CTimeline>
+            {activeAlarm.status !== "Resolved" && (
+              <CForm layout="vertical">
+                <CFormItem label="Assign engineer">
+                  <CSpace block>
+                    <CPeopleSelect
+                      aria-label="Assign engineer"
+                      value={assignee}
+                      options={engineers}
+                      onValueChange={(val) => setAssignee(String(val ?? ""))}
+                    />
+                    <CButton variant="outline" onClick={assignOwner}>
+                      Assign
+                    </CButton>
+                  </CSpace>
+                </CFormItem>
+                <CFormItem label="Resolution note">
+                  <CTextarea
+                    aria-label="Resolution note"
+                    value={note}
+                    placeholder="Record root cause and fix"
+                    onValueChange={(val) => setNote(val ?? "")}
+                  />
+                </CFormItem>
+                <CButton status="primary" variant="default" onClick={resolveTicket}>
+                  Mark Resolved
+                </CButton>
+              </CForm>
+            )}
+            <CSection title="Activity Timeline">
+              <CTimeline>
+                {activeAlarm.logs.map((item, idx) => (
+                  <CTimelineItem key={idx}>
+                    <CTypographyText>{item}</CTypographyText>
+                  </CTimelineItem>
+                ))}
+              </CTimeline>
+            </CSection>
           </CSpace>
         )}
       </CDrawer>

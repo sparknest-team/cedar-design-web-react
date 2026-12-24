@@ -8,7 +8,7 @@
 
 如果通知内容要读取 React Context，在该位置的第一条通知中传入 `contextWrapper`。它通过 `children` 接收通知列表。同一位置的后续通知沿用这个 Provider，直到整列通知关闭并移除。
 
-在文档根节点或通知列表外的主题作用域设置 `--c-notification-z-index`，可以指定通知的层级。未设置时，取主题的 `--c-z-index-notification` 与分配层级中较大的值。 [完整示例](./__demos__/NotificationLayer.zh-CN.tsx)
+在文档根节点或通知列表外的主题作用域设置 `--c-notification-z-index`，可以指定通知的层级。未设置时，取主题的 `--c-z-index-notification` 与分配层级中较大的值。
 
 将主题变量设在通知实际挂载的容器或它的祖先。RTL 布局中，位置值里的 `left` 和 `right` 仍对应屏幕的左右两侧，文字、图标和操作按钮随阅读方向排列。
 

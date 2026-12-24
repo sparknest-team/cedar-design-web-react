@@ -1,28 +1,17 @@
-import { useState } from "react";
+const data = [
+  { label: "姓名", value: "苏格拉底" },
+  { label: "手机号", value: "123-1234-1234" },
+  { label: "现居地", value: "北京" },
+  { label: "籍贯", value: "北京" },
+  { label: "地址", value: "北京市海淀区知春路盈都大厦" },
+];
 
-export default function AlignDeliveryFields() {
-  const [align, setAlign] = useState<"left" | "right">("left");
-  const [rtl, setRtl] = useState(false);
+export default function DescriptionsAlignment() {
   return (
-    <CSpace direction="column" block align="stretch" size={12}>
-      <CSpace wrap align="center" size={12}>
-        <span>标签对齐</span>
-        <CRadioGroup
-          variant="enclosed"
-          size="sm"
-          aria-label="标签对齐"
-          value={align}
-          options={[{ label: "左对齐", value: "left" }, { label: "右对齐", value: "right" }]}
-          onValueChange={next => setAlign(next === "right" ? "right" : "left")}
-        />
-        <CCheckbox checked={rtl} onValueChange={next => setRtl(next === true)}>RTL</CCheckbox>
-      </CSpace>
-      <CDescriptions dir={rtl ? "rtl" : "ltr"} title="取件点"
-        column={1} tableLayout="fixed" bordered align={{ label: align, value: "center" }}
-        data={[
-          { label: "编号", value: "B12" },
-          { label: "楼层", value: "2" },
-        ]} />
+    <CSpace direction="column" size="lg">
+      <CDescriptions data={data} align="right" title="用户信息" />
+      <CDescriptions align={{ label: "right" }} data={data} title="用户信息" />
+      <CDescriptions data={data} layout="inline-vertical" title="用户信息" />
     </CSpace>
   );
 }

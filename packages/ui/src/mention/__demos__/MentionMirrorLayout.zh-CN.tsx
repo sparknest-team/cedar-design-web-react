@@ -1,34 +1,42 @@
 import { useState } from "react";
 
-const people = [
-  { value: "lin", label: "陈琳" },
-  { value: "ada", label: "艾达" },
-  { value: "bob", label: "鲍勃" },
-];
-
 export default function MentionMirrorLayout() {
-  const [show, setShow] = useState(true);
-  const [narrow, setNarrow] = useState(false);
-  const [message, setMessage] = useState<string | null>("交接完成，下一班请关注事项。\n@");
+  const [active, setActive] = useState(true);
+  const [mounted, setMounted] = useState(true);
+  const [disabled, setDisabled] = useState(false);
+  const [searches, setSearches] = useState(0);
+  const [value, setValue] = useState<string | null>("第一行\n第二行\n第三行\n@al");
+
   return (
-    <CSpace direction="column" size={8}>
-      <CCheckbox checked={show} onValueChange={(next) => setShow(next === true)}>
-        显示多行输入框
-      </CCheckbox>
-      <CCheckbox checked={narrow} onValueChange={(next) => setNarrow(next === true)}>
-        缩窄输入框
-      </CCheckbox>
-      <div style={{ width: narrow ? 280 : 540, maxWidth: "100%" }}>
-        {show && (
+    <CSpace direction="column" style={{ width: "100%" }} size={12}>
+      <CSpace wrap>
+        <CButton htmlType="button" onClick={() => setActive((prev) => !prev)}>
+          切换显示状态
+        </CButton>
+        <CButton htmlType="button" onClick={() => setMounted((prev) => !prev)}>
+          卸载／挂载
+        </CButton>
+        <CButton htmlType="button" onClick={() => setDisabled((prev) => !prev)}>
+          切换禁用
+        </CButton>
+      </CSpace>
+      <p>
+        搜索通知：{searches}。在文本域滚动后输入
+        @al，隐藏再恢复显示后继续输入检查镜像定位。
+      </p>
+      {mounted && (
+        <div style={{ display: active ? undefined : "none" }}>
           <CMention
+            value={value}
+            onValueChange={setValue}
             type="textarea"
-            options={people}
-            aria-label="交接记录"
-            value={message}
-            onValueChange={setMessage}
+            disabled={disabled}
+            options={["alice", "alex"]}
+            aria-label="多行镜像定位"
+            onSearch={() => setSearches((count) => count + 1)}
           />
-        )}
-      </div>
+        </div>
+      )}
     </CSpace>
   );
 }

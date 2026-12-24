@@ -1,18 +1,20 @@
-const reports = [
-  { value: "sales", label: "门店销售" },
-  { value: "stock", label: "库存日报" },
-  { value: "returns", label: "退货清单" },
-  { value: "late", label: "延迟配送" },
-];
+const data = Array.from({ length: 8 }, (_, index) => ({
+  value: `option${index + 1}`,
+  label: `Option ${index + 1}`,
+}));
+
+const value = [{ value: "option1" }, { value: "option3" }, { value: "option5" }];
 
 export default function RenderReportOptions() {
   return (
-    <CTransfer data={reports} defaultValue={[{ value: "sales" }]}
-      sourceTitle="可选报表" targetTitle="订阅报表"
-      renderItem={({ value, label }) => (
-        <span style={{ display: "inline-flex", gap: 8, alignItems: "baseline" }}>
-          <span>{label}</span><code>{value}</code>
-        </span>
-      )} />
+    <CTransfer
+      data={data}
+      defaultValue={value}
+      renderItem={({ label }) => (
+        <>
+          <CIconUp /> {label}
+        </>
+      )}
+    />
   );
 }

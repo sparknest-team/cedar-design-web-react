@@ -10,12 +10,12 @@ export default function BadgeDot() {
             borderRadius: "4px",
           }}
         >
-          Inbox
+          收件箱
         </span>
       </CBadge>
       <CBadge dot content={1} offsetX={6} offsetY={-2}>
         <CLink href="#" onClick={(event) => event.preventDefault()}>
-          Messages
+          消息
         </CLink>
       </CBadge>
     </CSpace>

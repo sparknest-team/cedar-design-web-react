@@ -1,17 +1,16 @@
-import { useState } from "react";
+import type { MenuOptionData } from "@cedar-design/ui-react/menu";
 
-export default function ExportMenu() {
-  const [format, setFormat] = useState("CSV");
-  return <section>
-    <CMenu modelValue={format} options={[
-      {label:"CSV", value:"CSV"}, {label:"PDF", value:"PDF"}
-    ]} onSelect={value => setFormat(String(value))}
-      renderReference={({ bindReference }) => (
-        <CSpace wrap size={8}>
-          <CButton size="sm" onClick={() => setFormat("CSV")}>Reset format</CButton>
-          <CButton size="sm" {...bindReference()}>Export format</CButton>
-        </CSpace>
-      )} />
-    <output>Selected format {format}</output>
-  </section>;
+const options: MenuOptionData[] = [
+  { label: "Edit", value: "edit" },
+  { label: "Copy", value: "copy" },
+  { type: "divider" },
+  { label: "Remove", value: "delete" },
+];
+
+export default function MenuDemo() {
+  return (
+    <CMenu options={options}>
+      <CButton variant="tonal" elevation={false} aria-label="More actions" icon={<CIconMore />} />
+    </CMenu>
+  );
 }

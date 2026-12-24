@@ -1,4 +1,5 @@
-import { useState, useId } from "react";
+import { useId, useState } from "react";
+
 const options = ["Vue", "React", "Angular"];
 
 export default function KeyboardGuide() {
@@ -17,7 +18,7 @@ export default function KeyboardGuide() {
         style={{ width: "100%", maxWidth: "320px" }}
       />
       <p id={helpId}>
-        Use the arrow keys to browse suggestions., Enter Select, Escape Close.
+        Use the arrow keys to browse suggestions, Enter to select, and Escape to close.
       </p>
     </>
   );

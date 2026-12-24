@@ -30,8 +30,8 @@ The example clears loading after two seconds. Fullscreen uses fixed positioning,
 
 ## Customization and slots
 
-### Custom template
+### Custom Template
 
-Compose a custom placeholder with Skeleton.Shape and Skeleton.Line.
+Compose a custom placeholder via the `template` prop using `Skeleton.Shape` and `Skeleton.Line`.
 
 <demo src="./__demos__/SkeletonDemo.en-US.tsx"></demo>

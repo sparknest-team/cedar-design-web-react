@@ -6,7 +6,9 @@ export default function Service() {
   const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
   useEffect(() => {
     const pending = timers.current;
-    return () => { for (const timer of pending) clearTimeout(timer); };
+    return () => {
+      for (const timer of pending) clearTimeout(timer);
+    };
   }, []);
   function update() {
     const dialog = CDialog.open({ title: "提交中", message: "正在处理请求……" });
@@ -26,8 +28,18 @@ export default function Service() {
       <CButton onClick={() => CDialog.open({ title: "全局方法", message: "这个对话框通过函数打开。" })}>打开</CButton>
       <CButton onClick={update}>打开并更新</CButton>
       <CButton onClick={awaitAction}>等待操作结果</CButton>
-      <CButton onClick={() => CDialog.open({ title: "无底部按钮",
-        message: "点击遮罩或按 Esc 关闭此对话框。", confirmButton: false, cancelButton: false, footer: () => null })}>隐藏底部按钮</CButton>
+      <CButton
+        onClick={() =>
+          CDialog.open({
+            title: "无底部按钮",
+            message: "点击遮罩或按 Esc 关闭此对话框。",
+            confirmButton: false,
+            cancelButton: false,
+          })
+        }
+      >
+        隐藏底部按钮
+      </CButton>
     </CSpace>
   );
 }

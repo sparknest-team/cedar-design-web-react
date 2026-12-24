@@ -6,7 +6,17 @@ Ripple decorates an existing HTML element. Attach the ref passed to its child fu
 import { useState, type CSSProperties } from "react";
 import { useRippleRef } from "@cedar-design/ui-react/ripple";
 
+const surfaceStyle: CSSProperties = {
+  position: "relative",
+  overflow: "hidden",
+  padding: "8px 20px",
+  border: "1px solid var(--c-sys-color-border-default)",
+  borderRadius: "var(--c-sys-radius-sm)",
+  cursor: "pointer",
+};
+
 const slowMotion = {
+  ...surfaceStyle,
   "--c-ripple-expand-duration": "600ms",
   "--c-ripple-fade-duration": "800ms",
 } as CSSProperties;
@@ -14,38 +24,39 @@ const slowMotion = {
 export default function RippleCounter() {
   const [count, setCount] = useState(0);
   const [disabled, setDisabled] = useState(false);
-  const slowRef = useRippleRef<HTMLButtonElement>({ disabled });
+  const slowRef = useRippleRef<HTMLDivElement>({ disabled });
   return (
-    <div>
-      <label>
-        <input
-          type="checkbox"
-          checked={disabled}
-          onChange={(event) => setDisabled(event.target.checked)}
-        />
+    <CSpace wrap align="center" size={12}>
+      <CCheckbox
+        checked={disabled}
+        onValueChange={(checked) => setDisabled(checked === true)}
+      >
         Disable this ripple
-      </label>
+      </CCheckbox>
       <CRipple color="#4278cc" disabled={disabled}>
         {(ref) => (
-          <button
-            type="button"
+          <div
+            role="button"
+            tabIndex={0}
             ref={ref}
+            style={surfaceStyle}
             onClick={() => setCount((value) => value + 1)}
           >
             Confirm delivery
-          </button>
+          </div>
         )}
       </CRipple>
       <output>Confirmations {count}</output>
-      <button
+      <div
+        role="button"
+        tabIndex={0}
         ref={slowRef}
-        type="button"
         style={slowMotion}
         onClick={() => setCount((value) => value + 1)}
       >
         Confirm with a slower ripple
-      </button>
-    </div>
+      </div>
+    </CSpace>
   );
 }
 ```

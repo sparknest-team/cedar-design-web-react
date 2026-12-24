@@ -40,21 +40,14 @@ export default function SchedulerAssignmentLoad() {
           warning policies. Edit assignments in Details. Resource headers show
           peak daily load.
         </CAlert>
-        <CSpace wrap align="center">
-          <CRadioGroup
-            variant="enclosed"
-            size="sm"
-            aria-label="Overload policy"
-            value={policy.capacity === "warn" ? "warn" : "block"}
-            options={[
-              { label: "Block when over capacity", value: "block" },
-              { label: "Warn when over capacity", value: "warn" },
-            ]}
-            onValueChange={(next) =>
-              setPolicy(next === "warn" ? { capacity: "warn" } : {})
-            }
-          />
-          <CButton size="sm" onClick={add}>Add 0.5 Occupied</CButton>
+        <CSpace>
+          <CButton onClick={() => setPolicy({})}>
+            Block when over capacity
+          </CButton>
+          <CButton onClick={() => setPolicy({ capacity: "warn" })}>
+            Warn when over capacity
+          </CButton>
+          <CButton onClick={add}>Add 0.5 Occupied</CButton>
         </CSpace>
         <CScheduler
           ref={scheduler}

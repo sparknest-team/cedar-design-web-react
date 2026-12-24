@@ -45,19 +45,32 @@ import { useState } from "react";
 export default function HandoverForm() {
   const [submitted, setSubmitted] = useState("");
   const [previewStatus, setPreviewStatus] = useState("");
-  return <form onSubmit={event => {
-    event.preventDefault();
-    setSubmitted(String(new FormData(event.currentTarget).get("location") ?? ""));
-  }} onReset={() => setSubmitted("")}>
-    <label>Handover location<input name="location" defaultValue="Receiving dock" /></label>
-    <CButton htmlType="submit">Submit location</CButton>
-    <CButton htmlType="reset">Reset location</CButton>
-    <CButton focusable={false}>Skip keyboard focus</CButton>
-    <CButton onFocus={() => setPreviewStatus("Preview focused")} onBlur={() => setPreviewStatus("Preview lost focus")}
-      onClick={() => setPreviewStatus("Preview activated")}>Preview location</CButton>
-    <output aria-live="polite">{submitted}</output>
-    <output aria-live="polite">{previewStatus}</output>
-  </form>;
+  return (
+    <CForm
+      onSubmit={(_result, event) => {
+        setSubmitted(String(new FormData(event.currentTarget).get("location") ?? ""));
+      }}
+      onReset={() => setSubmitted("")}
+    >
+      <CFormItem label="Handover location">
+        <CInput name="location" defaultValue="Receiving dock" />
+      </CFormItem>
+      <CSpace wrap size={12}>
+        <CButton htmlType="submit">Submit location</CButton>
+        <CButton htmlType="reset">Reset location</CButton>
+        <CButton focusable={false}>Skip keyboard focus</CButton>
+        <CButton
+          onFocus={() => setPreviewStatus("Preview focused")}
+          onBlur={() => setPreviewStatus("Preview lost focus")}
+          onClick={() => setPreviewStatus("Preview activated")}
+        >
+          Preview location
+        </CButton>
+      </CSpace>
+      <output aria-live="polite">{submitted}</output>
+      <output aria-live="polite">{previewStatus}</output>
+    </CForm>
+  );
 }
 ```
 
@@ -91,17 +104,19 @@ export default function GroupContent() {
   const [vertical, setVertical] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  return <section style={{ display: "grid", justifyItems: "start", gap: 16 }}>
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-      <label><input type="checkbox" checked={stacked} onChange={event => setStacked(event.target.checked)} />Stack icons above labels</label>
-      <label><input type="checkbox" checked={vertical} onChange={event => setVertical(event.target.checked)} />Vertical group</label>
-      <label><input type="checkbox" checked={loading} onChange={event => setLoading(event.target.checked)} />Load save action</label>
-    </div>
-    <CButton.Group aria-label="Save or cancel" status="primary" stacked={stacked} vertical={vertical}>
-      <CButton icon={<CIconCheck />} loading={loading}>Save</CButton>
-      <CButton icon={<CIconClose />}>Cancel</CButton>
-    </CButton.Group>
-  </section>;
+  return (
+    <CSpace direction="column" size={16}>
+      <CSpace wrap>
+        <CCheckbox checked={stacked} onValueChange={next => setStacked(next === true)}>Stack icons above labels</CCheckbox>
+        <CCheckbox checked={vertical} onValueChange={next => setVertical(next === true)}>Vertical group</CCheckbox>
+        <CCheckbox checked={loading} onValueChange={next => setLoading(next === true)}>Load save action</CCheckbox>
+      </CSpace>
+      <CButton.Group aria-label="Save or cancel" status="primary" stacked={stacked} vertical={vertical}>
+        <CButton icon={<CIconCheck />} loading={loading}>Save</CButton>
+        <CButton icon={<CIconClose />}>Cancel</CButton>
+      </CButton.Group>
+    </CSpace>
+  );
 }
 ```
 
@@ -114,11 +129,23 @@ export default function ButtonFeedback() {
   const [ripple, setRipple] = useState(true);
   const [elevation, setElevation] = useState(0);
 
-  return <section style={{ display: "grid", justifyItems: "start", gap: 16 }}>
-    <label><input type="checkbox" checked={ripple} onChange={event => setRipple(event.target.checked)} />Ripple feedback</label>
-    <label>Elevation <input type="range" min={0} max={24} value={elevation}
-      onChange={event => setElevation(event.target.valueAsNumber)} /> <output>{elevation}</output></label>
-    <CButton variant="default" ripple={ripple} elevation={elevation}>Click to compare feedback</CButton>
-  </section>;
+  return (
+    <CSpace direction="column" size={16}>
+      <CSpace wrap align="center">
+        <CCheckbox checked={ripple} onValueChange={next => setRipple(next === true)}>Ripple feedback</CCheckbox>
+        <label>
+          Elevation
+          <CInputNumber
+            min={0}
+            max={24}
+            value={elevation}
+            onValueChange={next => setElevation(typeof next === "number" ? next : 0)}
+            aria-label="Button elevation"
+          />
+        </label>
+      </CSpace>
+      <CButton variant="default" ripple={ripple} elevation={elevation}>Click to compare feedback</CButton>
+    </CSpace>
+  );
 }
 ```

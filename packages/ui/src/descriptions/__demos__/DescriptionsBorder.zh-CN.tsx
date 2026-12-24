@@ -1,16 +1,11 @@
-import { useState } from "react";
+const data = [
+  { label: "姓名", value: "苏格拉底" },
+  { label: "手机号", value: "123-1234-1234" },
+  { label: "现居地", value: "北京" },
+  { label: "籍贯", value: "北京" },
+  { label: "地址", value: "北京市海淀区知春路盈都大厦" },
+];
 
-export default function DeliverySummary() {
-  const [bordered, setBordered] = useState(true);
-  return (
-    <CSpace direction="column" block align="stretch" size={12}>
-      <CCheckbox checked={bordered} onValueChange={next => setBordered(next === true)}>显示边框</CCheckbox>
-      <CDescriptions title="签收摘要" layout="vertical" column={3} bordered={bordered}
-        data={[
-          { label: "签收状态", value: "已签收", span: 2 },
-          { label: "包裹数量", value: "2" },
-          { label: "备注", value: "包装完好" },
-        ]} />
-    </CSpace>
-  );
+export default function DescriptionsBorder() {
+  return <CDescriptions data={data} title="用户信息" bordered />;
 }

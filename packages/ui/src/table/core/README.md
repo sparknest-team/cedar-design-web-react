@@ -29,8 +29,8 @@ export default function DeliveryChecklist() {
   const { filters, setFilter } = useTableFilters({ columns: filtering });
   const data = sortTableData(filterTableData(rows, filters, filtering), sorter, sorting);
   return <section>
-    <button type="button" onClick={() => setSorter("days", sorter?.direction === "ascend" ? "descend" : "ascend")}>切换耗时排序</button>
-    <label><input type="checkbox" checked={Boolean(filters.status?.length)} onChange={e => setFilter("status", e.target.checked ? ["pending"] : [])} />仅看待办</label>
+    <CButton onClick={() => setSorter("days", sorter?.direction === "ascend" ? "descend" : "ascend")}>切换耗时排序</CButton>
+    <CCheckbox checked={Boolean(filters.status?.length)} onValueChange={checked => setFilter("status", checked ? ["pending"] : [])}>仅看待办</CCheckbox>
     <CTableCore columns={columns} data={data} aria-label="交付清单" />
   </section>;
 }

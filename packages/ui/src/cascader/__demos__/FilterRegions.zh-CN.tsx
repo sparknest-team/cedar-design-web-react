@@ -52,7 +52,7 @@ const options = [
 export default function FilterRegions() {
   return (
     <CSpace direction="column" size="lg">
-      <CCascader options={options} placeholder="Please select ..." filterable />
+      <CCascader options={options} placeholder="请选择..." filterable />
     </CSpace>
   );
 }

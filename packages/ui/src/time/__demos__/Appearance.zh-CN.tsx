@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { TimeModelValue } from "@cedar-design/ui-react/time";
 
 const variants = ["filled", "outline", "standard"] as const;
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
@@ -9,7 +10,7 @@ export default function Appearance() {
   const [size, setSize] = useState<(typeof sizes)[number]>("md");
   const [status, setStatus] = useState<(typeof statuses)[number]>("default");
   const [axis, setAxis] = useState("variant");
-  const [value, setValue] = useState("09:30");
+  const [value, setValue] = useState<TimeModelValue>("09:30");
   const samples =
     axis === "variant"
       ? variants.map((sample) => ({ label: sample, variant: sample, size, status }))
@@ -83,7 +84,7 @@ export default function Appearance() {
                 {`${axis}=${sample.label}`}
               </code>
             </p>
-            <CTime aria-label={axis + "=" + sample.label} format="HH:mm" variant={sample.variant} size={sample.size} status={sample.status} value={value} onValueChange={(next) => setValue(typeof next === "string" ? next : "")} />
+            <CTime aria-label={axis + "=" + sample.label} format="HH:mm" variant={sample.variant} size={sample.size} status={sample.status} value={value} onValueChange={setValue} />
           </section>
         ))}
       </div>

@@ -32,7 +32,7 @@
 
 `CCountdown` 是独立组件，可嵌入 `CStatistic` 子节点中配合标题展示倒计时。
 
-<demo src="./__demos__/StatisticTimer.zh-CN.tsx"></demo>
+<demo src="../countdown/__demos__/CountdownStatistic.zh-CN.tsx"></demo>
 
 ## 自定义与插槽
 

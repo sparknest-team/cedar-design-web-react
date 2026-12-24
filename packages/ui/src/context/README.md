@@ -15,20 +15,15 @@ export default function RipplePreference() {
         Context.enableRipple = original.current;
     };
   }, []);
-  function change(enabled: boolean) {
+  function change(next: boolean) {
     original.current ??= Context.enableRipple;
-    Context.enableRipple = enabled;
+    Context.enableRipple = next;
   }
   return (
     <div>
-      <label>
-        <input
-          type="checkbox"
-          checked={enabled}
-          onChange={(event) => change(event.target.checked)}
-        />
+      <CCheckbox checked={enabled} onValueChange={(next) => change(next === true)}>
         启用涟漪效果
-      </label>
+      </CCheckbox>
       <CButton>预览涟漪</CButton>
     </div>
   );

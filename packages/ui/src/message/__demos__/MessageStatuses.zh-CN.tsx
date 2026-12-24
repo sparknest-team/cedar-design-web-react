@@ -16,28 +16,28 @@ export default function MessageStatuses() {
   }, []);
 
   function load() {
-    const message = Message.loading("This is a loading message!");
+    const message = Message.loading("正在加载中...");
     const timer = window.setTimeout(() => {
       pending.current.delete(timer);
       message.close();
-      Message.success("Loaded");
+      Message.success("加载完成");
     }, 2000);
     pending.current.set(timer, message);
   }
 
   return <>
     <div><CSpace>
-      <CButton onClick={() => Message.info("This is an info message!")}>Info Message</CButton>
-      <CButton status="success" onClick={() => Message.success("This is a success message!")}>Success Message</CButton>
-      <CButton status="warning" onClick={() => Message.warning("This is a warning message!")}>Warning Message</CButton>
-      <CButton status="danger" onClick={() => Message.error("This is an error message!")}>Error Message</CButton>
+      <CButton onClick={() => Message.info("这是一条信息提示！")}>信息提示</CButton>
+      <CButton status="success" onClick={() => Message.success("这是一条成功提示！")}>成功提示</CButton>
+      <CButton status="warning" onClick={() => Message.warning("这是一条警告提示！")}>警告提示</CButton>
+      <CButton status="danger" onClick={() => Message.error("这是一条错误提示！")}>错误提示</CButton>
     </CSpace></div>
     <div style={{ marginTop: 20 }}><CSpace>
-      <CButton onClick={() => Message("This is a default message!")}>Default Message</CButton>
-      <CButton onClick={() => Message({ content: "This is a default message!", icon: <CIconExclamationCircleFill /> })}>
-        Default Message With Icon
+      <CButton onClick={() => Message("这是一条默认提示！")}>默认提示</CButton>
+      <CButton onClick={() => Message({ content: "这是一条默认提示！", icon: <CIconExclamationCircleFill /> })}>
+        带图标默认提示
       </CButton>
-      <CButton status="primary" onClick={load}>Loading Message</CButton>
+      <CButton status="primary" onClick={load}>加载中提示</CButton>
     </CSpace></div>
   </>;
 }

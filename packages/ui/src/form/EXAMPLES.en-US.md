@@ -56,9 +56,9 @@ Demonstrates merged validation, independent item validation, and nested field pa
 
 <demo src="./__demos__/FormNestedData.en-US.tsx"></demo>
 
-### Grid Layout
+### Grid layout
 
-When arranging form items with the grid layout, pass a CSS length string to `labelColFlex` for a fixed label width, or a number for `Col` flex grow proportions.
+Demonstrates grid-based form item layout. Pass a unit-bearing string to `labelColFlex` to set a fixed label width, or pass a number to specify the `CCol` flex ratio.
 
 ### Field Components
 
@@ -142,11 +142,11 @@ Form, FormItem, and fields support `editMode` and `readPretty` inheritance with 
 
 <demo src="./__demos__/FormFieldPresentation.en-US.tsx"></demo>
 
-### Inline editing commit and switching
+### In-place editing commit and switching
 
-`click` and `dblclick` share transactional commit logic: clicking outside, pressing `Tab`, or switching fields attempts to save first and closes on success; when validation fails or `beforeCommit` rejects, the draft and error remain visible and other fields stay closed. Only one inline editor is open per document across forms and standalone fields, and portal dropdown, date, or time panels attached to `document.body` count as interior regions so picking options does not trigger an outside commit.
+`click` and `dblclick` share transaction behavior: clicking outside, tabbing away, or switching fields attempts to save first and closes on success; validation failures or `beforeCommit` rejections keep the draft and error open while preventing other fields from opening. Only one in-place editor opens per document across forms and standalone fields. Portal option, date, and time panels belong to the field interior, so selecting values inside them updates the draft without triggering an outside save.
 
-While an inner panel is open, `Enter` selects the option and `Esc` closes only the top panel while keeping the field draft; once closed, `Enter` commits and `Esc` cancels back to the saved value. Multiline inputs keep `Enter` for newlines and commit on `Ctrl/Cmd + Enter`, ignoring IME composition `Enter`. While an async commit is pending, duplicate confirm, cancel, and field switches are blocked; resetting aborts the pending save and ignores late settlements.
+When an inner panel is open, Enter selects the active item and Escape closes only the topmost panel while preserving the draft; once panels are closed, Enter commits and Escape cancels back to the saved value. Multi-line text preserves Enter for line breaks and commits on Ctrl/Cmd+Enter, ignoring IME composition Enter. Pending async commits block duplicate confirms, cancellation, and field switches; resetting aborts pending saves so late responses do not write back.
 
 ### Reading placeholders and inheritance
 
@@ -234,7 +234,7 @@ A reused `FormItem` unregisters the previous field and registers the new nonempt
 
 ### Five density levels and item spacing
 
-`xs`, `sm`, `md`, `lg`, and `xl` select geometry via `size`. All sizes default to `16px` item bottom spacing while control height and label font size scale with `size`. Item bottom spacing and reserved validation-message height share `--c-form-size-*-item-margin-bottom`; `inline` layout uses `--c-form-inline-item-margin-bottom`, and error or help text does not add duplicate bottom spacing.
+`xs` / `sm` / `md` / `lg` / `xl` select geometry through size classes. All sizes default to 16px item spacing while control height and label font size follow `size`. Item bottom spacing and reserved validation-message height share `size-*-item-margin-bottom`; `inline` layout uses `inline-item-margin-bottom`, and error or help messages do not add extra bottom spacing.
 
 | Variable | Default |
 | --- | --- |
@@ -244,7 +244,7 @@ A reused `FormItem` unregisters the previous field and registers the new nonempt
 
 ### edit-mode inheritance
 
-`Form` supports `editMode` (`direct` / `click` / `dblclick`). When omitted, each field keeps its own default; `FormItem` and fields inherit explicitly configured ancestor values, with field-level props taking precedence. `readPretty` is an independent boolean alongside `readOnly` and `disabled`, inheriting with precedence `Field > FormItem > Form` (an explicit `false` overrides ancestors, defaulting to `false`) and rendering no editor when active. Submitting the form while a confirmation editor is unfinished fails and preserves its draft; resetting cancels active editing.
+Form supports `direct / click / dblclick` via `editMode`. When unset, each field retains its own default; FormItem and fields inherit explicitly configured ancestor values, and an explicit field value takes precedence. `readPretty` is an independent boolean alongside `readOnly` and `disabled`, inheriting with precedence `Field > FormItem > Form` (`false` by default, and an explicit `false` overrides a parent). Reading mode renders no editor. Submitting the form fails while a confirmation editor remains unfinished, preserving its draft; reset cancels active editing.
 
 ## Business workflows
 

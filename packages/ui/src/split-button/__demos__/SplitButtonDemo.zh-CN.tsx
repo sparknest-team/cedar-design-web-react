@@ -1,15 +1,28 @@
-import { useState } from "react";
+import Message from "@cedar-design/ui-react/message";
+import "@cedar-design/ui-react/message/style";
 
-export default function SaveActions() {
-  const [result, setResult] = useState("");
+export default function SplitButtonDemo() {
+  const publish = () => {
+    Message.info("发布成功");
+  };
+  const handleSelect = (_value: unknown, option: { label?: unknown }) => {
+    Message.info(String(option.label));
+  };
+
   return (
-    <CSpace align="center" size={12}>
-      <CSplitButton onClick={() => setResult("已保存")}
-        content={<CMenuOption value="copy">另存副本</CMenuOption>}
-        onSelect={value => { if (value === "copy") setResult("已保存副本"); }}>
-        保存
-      </CSplitButton>
-      <output>{result}</output>
-    </CSpace>
+    <CSplitButton
+      placement="bottom-end"
+      onClick={publish}
+      onSelect={handleSelect}
+      content={
+        <>
+          <CMenuOption label="保存草稿" value="draft" />
+          <CMenuOption label="保存并发布" value="publish" />
+          <CMenuOption label="暂无权限" value="restricted" disabled />
+        </>
+      }
+    >
+      发布
+    </CSplitButton>
   );
 }

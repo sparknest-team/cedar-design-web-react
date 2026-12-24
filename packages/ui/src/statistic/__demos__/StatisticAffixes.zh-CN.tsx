@@ -2,34 +2,26 @@ export default function StatisticAffixes() {
   return (
     <CSpace size="xl" wrap>
       <CStatistic
-        title="Account Balance"
+        title="账户余额"
         value={125670}
         prefix="$"
         showGroupSeparator
       />
       <CStatistic
-        title="Growth Rate"
+        title="增长率"
         value={12.8}
         precision={1}
         suffix="%"
         valueStyle={{ color: "var(--c-color-success)" }}
-        prefix={
-          <>
-            <CIconArrowRise />
-          </>
-        }
+        prefix={<CIconArrowRise />}
       />
       <CStatistic
-        title="Bounce Rate"
+        title="跳出率"
         value={3.2}
         precision={1}
         suffix="%"
         valueStyle={{ color: "var(--c-color-danger)" }}
-        prefix={
-          <>
-            <CIconArrowFall />
-          </>
-        }
+        prefix={<CIconArrowFall />}
       />
     </CSpace>
   );

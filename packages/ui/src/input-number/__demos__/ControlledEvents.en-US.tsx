@@ -1,11 +1,13 @@
 import { useState } from "react";
+
 type Model = number | null | undefined;
+
 export default function ControlledEvents() {
   const [value, setValue] = useState<Model>(1);
   const [logs, setLogs] = useState<string[]>([]);
   function log(name: string, next?: Model) {
     setLogs((items) =>
-      [name + ": " + String(next ?? "empty"), ...items].slice(0, 6),
+      [name + ": " + String(next ?? "Empty value"), ...items].slice(0, 6),
     );
   }
   const column = { display: "flex", flexDirection: "column" as const, gap: 12 };
@@ -34,8 +36,8 @@ export default function ControlledEvents() {
         />
       </label>
       <p>
-        Edit the second draft and commit to restore 5. Updating the value
-        externally does not emit a user change.
+        The second input accepts a draft. After submission it resets to 5.
+        External updates do not trigger user change.
       </p>
       <ol aria-live="polite">
         {logs.map((entry, index) => (

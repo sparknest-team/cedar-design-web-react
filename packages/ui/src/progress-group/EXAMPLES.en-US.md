@@ -40,11 +40,11 @@ Set `mode="circle"` to display a segmented ring. Control the diameter with `circ
 
 ### Overflow Keyboard
 
-Parent controls update `max`, `items`, and `tooltip` across both linear and circular tracks together. Toggle capacity between 100 and 200, clear or restore data, and enable or disable tooltips. Disabling tooltips removes segments from the Tab sequence, and clearing data dismisses active tooltips. Pointer hover takes precedence over keyboard focus and restores the focused segment's tooltip upon leaving.
+Parent controls update `max`, `items`, and `tooltip` across both linear and circular tracks together. Toggle capacity between 100 and 200, clear or restore data, and enable or disable tooltips. Disabling tooltips removes segments from the Tab sequence, and clearing data dismisses active tooltips.
 
 <demo src="./__demos__/ProgressGroupDemo.en-US.tsx"></demo>
 
-Linear and circular tracks clip cumulative segment widths at `max` in data order while legends and tooltips retain each item's original share. Non-finite and negative values normalize to zero, and invalid `max` values fall back to 100. Press Tab to focus visible segments and Escape to dismiss tooltips; use `aria-label` (or `ariaLabel`) to name the group.
+Linear and circular tracks clip cumulative segment widths at `max` in data order while legends and tooltips retain each item's original share. Non-finite and negative values normalize to zero, and an invalid `max` falls back to `100`. Tab focuses visible segments to reveal hints, Escape dismisses them, and pointer leave preserves a focused segment's tooltip. Use `aria-label` to name the group.
 
 Use `renderText` and `slots['item-trailing']` to customize the total display and trailing legend values. Hovering or focusing a segment highlights it and shows a tooltip; set `item.tip` to override the default label or `renderTooltip` for custom tooltip content.
 

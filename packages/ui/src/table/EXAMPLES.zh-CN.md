@@ -232,7 +232,7 @@
 
 <demo src="./__demos__/ManageOrderColumns.zh-CN.tsx"></demo>
 
-自定义入口与本地记忆：
+自定义入口与本地记忆：配合 `useTableColumnManager` 管理列配置并将列状态持久化到本地存储，支持一键重置默认列。
 
 <demo src="./__demos__/SaveOrderColumns.zh-CN.tsx"></demo>
 

@@ -6,7 +6,9 @@ export default function Service() {
   const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
   useEffect(() => {
     const pending = timers.current;
-    return () => { for (const timer of pending) clearTimeout(timer); };
+    return () => {
+      for (const timer of pending) clearTimeout(timer);
+    };
   }, []);
   function update() {
     const dialog = CDialog.open({ title: "Submitting", message: "Processing the request…" });
@@ -26,8 +28,18 @@ export default function Service() {
       <CButton onClick={() => CDialog.open({ title: "Global Method", message: "This dialog was opened programmatically." })}>Open</CButton>
       <CButton onClick={update}>Open and Update</CButton>
       <CButton onClick={awaitAction}>Await Action</CButton>
-      <CButton onClick={() => CDialog.open({ title: "No Footer Buttons",
-        message: "Click the overlay or press Esc to dismiss this dialog.", confirmButton: false, cancelButton: false, footer: () => null })}>Hide Footer Buttons</CButton>
+      <CButton
+        onClick={() =>
+          CDialog.open({
+            title: "No Footer Buttons",
+            message: "Click the overlay or press Esc to dismiss this dialog.",
+            confirmButton: false,
+            cancelButton: false,
+          })
+        }
+      >
+        Hide Footer Buttons
+      </CButton>
     </CSpace>
   );
 }

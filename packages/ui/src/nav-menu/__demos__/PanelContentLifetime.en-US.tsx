@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { NavMenuInstance, NavMenuOption } from "@cedar-design/ui-react/nav-menu";
 
 const options: NavMenuOption[] = [
@@ -7,16 +7,15 @@ const options: NavMenuOption[] = [
 ];
 
 export default function PanelContentLifetime() {
-  const switchId = useId();
   const menu = useRef<NavMenuInstance>(null);
   const [unmountOnClose, setUnmountOnClose] = useState(false);
 
   return (
     <CSpace direction="column" style={{ width: "100%" }}>
-      <CSpace wrap>
-        <label htmlFor={switchId}>Unmount on close</label>
+      <CSpace>
+        <span>Unmount on close</span>
         <CSwitch
-          id={switchId}
+          aria-label="Unmount on close"
           value={unmountOnClose}
           onValueChange={(next) => setUnmountOnClose(Boolean(next))}
         />
@@ -39,8 +38,8 @@ export default function PanelContentLifetime() {
         />
         <CNavMenuItem label="Category" options={options} />
       </CNavMenu>
-      <p style={{ margin: 0 }}>
-        The panel keeps its draft by default. Enable unmount on close to recreate it next time. Closing leaves applied filters unchanged.
+      <p>
+        The panel keeps its draft by default. Unmount on close to recreate it next time. Closing leaves applied filters unchanged.
       </p>
     </CSpace>
   );

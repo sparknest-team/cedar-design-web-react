@@ -1,21 +1,24 @@
-import { useState } from "react";
-
-const months = Array.from({ length: 12 }, (_, index) => ({
-  value: index + 1,
-  label: `月份 ${index + 1}`,
-}));
-const options = [{ value: "month", label: "按月导出", children: months }, ...months];
+const options = Array.from({ length: 8 }, (_, index) => `Option ${index + 1}`);
 
 export default function NestedMenuHeight() {
-  const [limit, setLimit] = useState(true);
   return (
-    <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-      <CCheckbox checked={limit} onValueChange={checked => setLimit(checked === true)}>
-        限制为 144 像素
-      </CCheckbox>
-      <CMenu options={options} popupMaxHeight={limit ? 144 : false} submenuTrigger="click">
-        <CButton>选择月份</CButton>
+    <CSpace wrap>
+      <CMenu
+        popupMaxHeight={120}
+        content={options.map((item) => (
+          <CMenuOption key={item} label={item} />
+        ))}
+      >
+        <CButton>限制为 120px</CButton>
       </CMenu>
-    </div>
+      <CMenu
+        popupMaxHeight={false}
+        content={options.map((item) => (
+          <CMenuOption key={item} label={item} />
+        ))}
+      >
+        <CButton>不限制高度</CButton>
+      </CMenu>
+    </CSpace>
   );
 }

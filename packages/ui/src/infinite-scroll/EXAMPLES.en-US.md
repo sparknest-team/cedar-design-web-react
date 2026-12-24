@@ -2,7 +2,7 @@
 
 ## Basic examples
 
-### Combine with List
+### List
 
 `status` is the single pagination state. Reaching the threshold updates status to `loading` via `onStatusChange` before firing `onLoad`; update `status` to `idle`, `error`, or `finished` once the request settles.
 
@@ -10,7 +10,7 @@
 
 ## Content and presentation
 
-### Load error
+### Error
 
 Set `status` to `error` when a request fails. Both the default error prompt and custom `error` content trigger `onRetry` without firing `onLoad`.
 
@@ -18,7 +18,7 @@ Set `status` to `error` when a request fails. Both the default error prompt and 
 
 ## Customization and slots
 
-### Custom status
+### Custom Status
 
 Customize footer states with `loading` and `finished`, and configure the trigger threshold with a numeric or CSS length `bottomOffset`.
 
@@ -26,7 +26,7 @@ Customize footer states with `loading` and `finished`, and configure the trigger
 
 ## Lifecycle and edge cases
 
-### Measurement binding lifecycle
+### Scheduler Lifecycle
 
 Switch between two scroll targets and deactivate or reactivate the detector to compare load counts.
 

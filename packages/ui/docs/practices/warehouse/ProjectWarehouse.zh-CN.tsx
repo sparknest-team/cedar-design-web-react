@@ -1,186 +1,198 @@
 import { useMemo, useState } from "react";
-import { Message, type TableColumnData } from "@cedar-design/ui-react";
+import { Message, type TableColumnData, type UploadFileItem } from "@cedar-design/ui-react";
 
-interface StockItem {
-  key: string;
+interface StockRow {
+  sku: string;
   name: string;
-  depot: string;
-  qty: number;
-  capacity: number;
-  safety: number;
+  warehouse: string;
+  stock: number;
+  safe: number;
 }
 
-const initialStock: StockItem[] = [
-  { key: "SKU-600L", name: "600kW 液冷超充枪线总成", depot: "昆山华东中心仓", qty: 18, capacity: 30, safety: 10 },
-  { key: "SKU-PCS4", name: "215kWh 储能变流模块 PCS", depot: "昆山华东中心仓", qty: 4, capacity: 20, safety: 6 },
-  { key: "SKU-BMS9", name: "换电仓主控采集板 BMS-V3", depot: "东莞华南区域仓", qty: 26, capacity: 40, safety: 12 },
+interface TransferRow {
+  id: string;
+  skuName: string;
+  target: string;
+  qty: number;
+  status: "运输在途" | "已签收";
+}
+
+const initialStocks: StockRow[] = [
+  { sku: "SP-101", name: "液冷超充枪线总成", warehouse: "上海嘉定中心仓", stock: 18, safe: 10 },
+  { sku: "SP-102", name: "换电站激光定位传感器", warehouse: "上海嘉定中心仓", stock: 4, safe: 8 },
+  { sku: "SP-103", name: "边缘通讯网关模组 5G", warehouse: "深圳光明区域仓", stock: 26, safe: 12 },
+];
+
+const initialTransfers: TransferRow[] = [
+  { id: "TR-501", skuName: "液冷超充枪线总成", target: "苏州工业园站", qty: 2, status: "运输在途" },
+  { id: "TR-500", skuName: "边缘通讯网关模组 5G", target: "广州天河超充站", qty: 3, status: "已签收" },
+];
+
+const initialFiles: UploadFileItem[] = [
+  { uid: "f-1", name: "出库质检单-202612.pdf", status: "success", percent: 100 },
 ];
 
 export default function ProjectWarehouse() {
-  const [stock, setStock] = useState(initialStock);
-  const [keyword, setKeyword] = useState("");
-  const [transferTarget, setTransferTarget] = useState<StockItem | null>(null);
-  const [transferQty, setTransferQty] = useState(2);
-  const [destDepot, setDestDepot] = useState("上海虹桥场站备件柜");
-  const [transfersToday, setTransfersToday] = useState(5);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [stocks, setStocks] = useState<StockRow[]>(initialStocks);
+  const [transfers, setTransfers] = useState<TransferRow[]>(initialTransfers);
+  const [files, setFiles] = useState<UploadFileItem[]>(initialFiles);
+  const [form, setForm] = useState({ sku: "SP-101", target: "杭州未来科技城站", qty: 2 });
 
-  const visible = useMemo(
-    () =>
-      stock.filter(
-        (item) =>
-          !keyword.trim() ||
-          item.name.toLowerCase().includes(keyword.trim().toLowerCase()) ||
-          item.key.toLowerCase().includes(keyword.trim().toLowerCase()),
-      ),
-    [stock, keyword],
-  );
+  const totalStock = useMemo(() => stocks.reduce((sum, s) => sum + s.stock, 0), [stocks]);
+  const lowStockCount = useMemo(() => stocks.filter((s) => s.stock < s.safe).length, [stocks]);
+  const inTransitCount = useMemo(() => transfers.filter((t) => t.status === "运输在途").length, [transfers]);
 
-  const lowStockCount = stock.filter((item) => item.qty < item.safety).length;
-  const totalUnits = stock.reduce((sum, item) => sum + item.qty, 0);
+  function submitTransfer() {
+    const item = stocks.find((s) => s.sku === form.sku);
+    if (!item || form.qty > item.stock) {
+      Message.warning("调拨数量超出当前可用库存");
+      return false;
+    }
+    setStocks((prev) => prev.map((s) => (s.sku === form.sku ? { ...s, stock: s.stock - form.qty } : s)));
+    setTransfers((prev) => [
+      {
+        id: `TR-${501 + prev.length}`,
+        skuName: item.name,
+        target: form.target,
+        qty: form.qty,
+        status: "运输在途",
+      },
+      ...prev,
+    ]);
+    Message.success("调拨出库单已创建，库存已同步扣减");
+    return true;
+  }
 
-  const columns: TableColumnData[] = [
-    { title: "物料编码", dataIndex: "key", width: 115 },
-    { title: "备件/资产名称", dataIndex: "name" },
-    { title: "所在仓库", dataIndex: "depot", width: 150 },
+  function confirmReceive(record: TransferRow) {
+    setTransfers((prev) => prev.map((t) => (t.id === record.id ? { ...t, status: "已签收" } : t)));
+    Message.success(`${record.id} 已确认签收`);
+  }
+
+  const stockColumns: TableColumnData[] = [
+    { title: "备件编码", dataIndex: "sku" },
+    { title: "备件名称", dataIndex: "name" },
+    { title: "所在仓库", dataIndex: "warehouse" },
     {
-      title: "可用库存 / 库容水位",
-      width: 200,
+      title: "当前库存 / 安全水位",
       render: ({ record }) => (
-        <CSpace direction="column" block size="xs">
-          <span>
-            {record.qty} / {record.capacity} 件
-          </span>
-          <CProgress
-            size="sm"
-            percent={Math.round((record.qty / record.capacity) * 100)}
-            status={record.qty < record.safety ? "warning" : "primary"}
-          />
-        </CSpace>
-      ),
-    },
-    {
-      title: "库存状态",
-      width: 115,
-      render: ({ record }) => (
-        <CTag color={record.qty < record.safety ? "orange" : "green"}>
-          {record.qty < record.safety ? "低水位预警" : "库存充足"}
-        </CTag>
-      ),
-    },
-    {
-      title: "操作",
-      width: 150,
-      render: ({ record }) => (
-        <CSpace size="xs">
-          <CButton
-            size="sm"
-            variant="text"
-            onClick={() => {
-              setStock((prev) =>
-                prev.map((s) => (s.key === record.key ? { ...s, qty: Math.min(s.capacity, s.qty + 5) } : s)),
-              );
-              Message.success(`${record.key} 已验收入库 +5 件`);
-            }}
-          >
-            补货入库
-          </CButton>
-          <CButton
-            size="sm"
-            variant="text"
-            disabled={record.qty <= 0}
-            onClick={() => {
-              setTransferTarget(record as StockItem);
-              setTransferQty(Math.min(2, record.qty));
-            }}
-          >
-            跨仓调拨
-          </CButton>
+        <CSpace align="center">
+          <CTypographyText>
+            {Number(record.stock)} / {Number(record.safe)}
+          </CTypographyText>
+          <CTag color={Number(record.stock) < Number(record.safe) ? "red" : "green"}>
+            {Number(record.stock) < Number(record.safe) ? "需补货" : "水位充足"}
+          </CTag>
         </CSpace>
       ),
     },
   ];
 
-  function confirmTransfer() {
-    if (!transferTarget || transferQty <= 0) return;
-    setStock((prev) =>
-      prev.map((item) =>
-        item.key === transferTarget.key ? { ...item, qty: Math.max(0, item.qty - transferQty) } : item,
+  const transferColumns: TableColumnData[] = [
+    { title: "流转单号", dataIndex: "id" },
+    { title: "调拨备件", dataIndex: "skuName" },
+    { title: "接收场站", dataIndex: "target" },
+    { title: "数量", dataIndex: "qty" },
+    {
+      title: "状态",
+      render: ({ record }) => (
+        <CTag color={record.status === "已签收" ? "green" : "brand"}>{String(record.status ?? "")}</CTag>
       ),
-    );
-    setTransfersToday((c) => c + 1);
-    Message.success(`已向「${destDepot}」调拨 ${transferQty} 件 ${transferTarget.name}`);
-    setTransferTarget(null);
-  }
+    },
+    {
+      title: "操作",
+      render: ({ record }) =>
+        record.status !== "已签收" ? (
+          <CButton size="sm" variant="outline" onClick={() => confirmReceive(record as TransferRow)}>
+            确认签收
+          </CButton>
+        ) : null,
+    },
+  ];
 
   return (
-    <CSpace direction="column" block size="md">
+    <CSpace direction="column" block size="lg">
       <CPageHeader
-        title="仓配与备件资产流转"
-        subtitle="实时掌控安全库存水位、快捷验收入库与跨场站调拨"
+        title="备件仓配与流转台账"
+        subtitle="多仓实时库存水位、安全预警与跨站调拨管理"
+        showBack={false}
         extra={
-          <CSearch
-            aria-label="搜索物料"
-            value={keyword}
-            placeholder="搜索物料编码或备件名称"
-            clearable
-            onValueChange={(val) => setKeyword(val ?? "")}
-          />
+          <CButton status="primary" variant="default" onClick={() => setDialogOpen(true)}>
+            发起跨站调拨
+          </CButton>
         }
       />
 
-      <CGrid cols={{ xs: 1, sm: 3 }} colGap={16} rowGap={16}>
+      <CGrid cols={{ xs: 1, md: 3 }} colGap={16} rowGap={16}>
         <CGridItem>
           <CCard>
-            <CStatistic title="在库备件总件数" value={totalUnits} suffix="件" />
+            <CStatistic title="在库备件总量 (件)" value={totalStock} />
           </CCard>
         </CGridItem>
         <CGridItem>
           <CCard>
-            <CStatistic title="低于安全库存 SKU" value={lowStockCount} suffix="项" />
+            <CStatistic title="低库存预警品类" value={lowStockCount} />
           </CCard>
         </CGridItem>
         <CGridItem>
           <CCard>
-            <CStatistic title="今日已完成调拨单" value={transfersToday} suffix="单" />
+            <CStatistic title="在途调拨流转单" value={inTransitCount} />
           </CCard>
         </CGridItem>
       </CGrid>
 
-      <CTable data={visible} columns={columns} pagination={false} />
+      <CCard>
+        <CTabs defaultValue="stock" tabListAriaLabel="仓配台账">
+          <CTabPane name="stock" title="实时库存台账">
+            <CTable rowKey="sku" data={stocks} pagination={false} columns={stockColumns} />
+          </CTabPane>
+          <CTabPane name="transfer" title="调拨流转记录">
+            <CTable rowKey="id" data={transfers} pagination={false} columns={transferColumns} />
+          </CTabPane>
+        </CTabs>
+      </CCard>
 
-      <CDrawer
-        open={!!transferTarget}
-        title={transferTarget ? `跨仓调拨 · ${transferTarget.key}` : "跨仓调拨"}
-        width={420}
-        onOpenChange={(open) => !open && setTransferTarget(null)}
-        onConfirm={confirmTransfer}
+      <CDialog
+        open={dialogOpen}
+        title="新建备件调拨单"
+        unmountOnClose
+        onOpenChange={setDialogOpen}
+        beforeClose={({ action }) => (action === "confirm" ? submitTransfer() : true)}
       >
-        {transferTarget && (
-          <CForm layout="vertical">
-            <CFormItem label="调拨备件">
-              <CInput value={`${transferTarget.name} (当前可用 ${transferTarget.qty} 件)`} disabled />
-            </CFormItem>
-            <CFormItem label="调入目标场站/仓库" required>
-              <CRadioGroup
-                aria-label="调入目标仓库"
-                variant="enclosed"
-                value={destDepot}
-                options={["上海虹桥场站备件柜", "杭州滨江运维前置仓"]}
-                onValueChange={(val) => setDestDepot(String(val))}
-              />
-            </CFormItem>
-            <CFormItem label="调拨出库数量" required>
-              <CInputNumber
-                aria-label="调拨出库数量"
-                value={transferQty}
-                min={1}
-                max={transferTarget.qty}
-                onValueChange={(val) => setTransferQty(Number(val ?? 1))}
-              />
-            </CFormItem>
-          </CForm>
-        )}
-      </CDrawer>
+        <CForm layout="vertical">
+          <CFormItem label="选择出库备件" required>
+            <CSelect
+              aria-label="选择出库备件"
+              value={form.sku}
+              options={stocks.map((s) => ({ label: `${s.name} (余 ${s.stock})`, value: s.sku }))}
+              onValueChange={(val) => setForm({ ...form, sku: String(val ?? "SP-101") })}
+            />
+          </CFormItem>
+          <CFormItem label="目标场站" required>
+            <CSelect
+              aria-label="目标场站"
+              value={form.target}
+              options={[
+                { label: "杭州未来科技城站", value: "杭州未来科技城站" },
+                { label: "苏州工业园站", value: "苏州工业园站" },
+              ]}
+              onValueChange={(val) => setForm({ ...form, target: String(val ?? "杭州未来科技城站") })}
+            />
+          </CFormItem>
+          <CFormItem label="调拨数量" required>
+            <CInputNumber
+              aria-label="调拨数量"
+              value={form.qty}
+              min={1}
+              max={50}
+              onValueChange={(val) => setForm({ ...form, qty: Number(val ?? 1) })}
+            />
+          </CFormItem>
+          <CFormItem label="出库单 / 装箱附件">
+            <CUpload value={files} maxFiles={3} onChange={(next) => setFiles(next ?? [])} />
+          </CFormItem>
+        </CForm>
+      </CDialog>
     </CSpace>
   );
 }

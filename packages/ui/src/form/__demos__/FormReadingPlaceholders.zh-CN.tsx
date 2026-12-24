@@ -29,7 +29,7 @@ export default function FormReadingPlaceholders() {
           aria-label="空值占位文本"
           value={emptyText}
           options={[
-            { label: "默认“-”", value: "-" },
+            { label: "使用默认“-”", value: "-" },
             { label: "使用“暂无”", value: "暂无" },
           ]}
           onValueChange={next => setEmptyText(String(next))}

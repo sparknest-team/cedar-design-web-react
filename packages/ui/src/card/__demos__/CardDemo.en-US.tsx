@@ -1,13 +1,32 @@
 import { useState } from "react";
 
-export default function DeliveryCard() {
-  const [open, setOpen] = useState(false);
-  return <section>
-    <CButton size="sm" onClick={() => setOpen(true)}>Edit delivery note</CButton>
-    <CCard title="Delivery details" headingLevel={3} floating={open} onFloatingChange={setOpen}
-      closeButtonAriaLabel="Close details"
-      floatingContent={<div style={{ display: "grid", gap: 4 }}><span>Delivery note</span><CInput aria-label="Delivery note" defaultValue="Ring the bell" /></div>}>
-      Scheduled for Friday
+export default function CardDemo() {
+  const [floating, setFloating] = useState(false);
+  return (
+    <CCard
+      floating={floating}
+      onFloatingChange={setFloating}
+      title="Project overview"
+      floatingDuration={250}
+      footer={
+        <CButton status="primary" onClick={() => setFloating(true)}>
+          Expand
+        </CButton>
+      }
+      floatingContent={<p style={{ padding: 16 }}>Expanded project details.</p>}
+      closeButton={
+        <CButton
+          aria-label="Close expanded card"
+          onClick={event => {
+            event.stopPropagation();
+            setFloating(false);
+          }}
+        >
+          Close
+        </CButton>
+      }
+    >
+      Summary content
     </CCard>
-  </section>;
+  );
 }

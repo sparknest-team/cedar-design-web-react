@@ -22,10 +22,10 @@ export default function OrderQuantity() {
     <>
     <CInputNumber name="quantity" required inputMode="numeric" aria-label="订购数量" mode="button" min={0} max={20}
       value={quantity} onValueChange={setQuantity} clearable emptyValue={null}
-      renderClearIcon={({ buttonProps }) => (
-        <button {...buttonProps} aria-label="清空数量"><span aria-hidden="true">×</span></button>
+      renderClearIcon={({ buttonProps: { type, ...clearProps } }) => (
+        <CButton {...clearProps} htmlType={type} size="xs" variant="text" aria-label="清空数量"><span aria-hidden="true">×</span></CButton>
       )} />
-    <button type="button" onClick={() => editor.current?.select()}>选中已保存数量</button>
+    <CButton htmlType="button" onClick={() => editor.current?.select()}>选中已保存数量</CButton>
     <CInputNumber name="editedQuantity" inputMode="numeric" instanceRef={editor} aria-label="编辑订购数量" editMode="click" mode="input"
       min={0} max={20} value={quantity} onValueChange={setQuantity} />
     <CInputNumber readPretty value={quantity}

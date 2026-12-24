@@ -1,21 +1,66 @@
 import { useState } from "react";
 import { cedarZhCN } from "@cedar-design/ui-react/locale";
 
-const dateFormat = new Intl.DateTimeFormat("zh-CN", {year: "numeric", month: "short", day: "numeric"});
+const key = (year: number, month: number, date: number) => `${year}-${month}-${date}`;
 
 export default function CalendarCustomCell() {
-  const [selected, setSelected] = useState(() => new Date(2024, 1, 28));
+  const [value, setValue] = useState(() => new Date());
+  const [items] = useState<Record<string, Array<{ label: string; color: string }>>>(() => {
+    const today = new Date();
+    const relativeKey = (offset: number) => {
+      const next = new Date(today);
+      next.setDate(next.getDate() + offset);
+      return key(next.getFullYear(), next.getMonth() + 1, next.getDate());
+    };
+    return {
+      [relativeKey(0)]: [
+        { label: "产品评审", color: "var(--c-primary-6)" },
+        { label: "版本发布", color: "var(--c-success-6)" },
+      ],
+      [relativeKey(2)]: [{ label: "客户回访", color: "var(--c-warning-6)" }],
+      [relativeKey(5)]: [{ label: "团队周会", color: "var(--c-purple-6)" }],
+    };
+  });
 
   return (
     <CConfigProvider locale={cedarZhCN}>
-      <p>2 月 29 日为库存盘点日。</p>
-      <CCalendar aria-label="盘点日历" panel panelWidth={320} style={{maxWidth: "100%"}}
-        value={selected} onChange={setSelected}
-        renderCell={({year, month, date}) => year === 2024 && month === 2 && date === 29
-          ? <span title="盘点" style={{display: "block", margin: "-4px auto 0",
-            width: 5, height: 5, borderRadius: "50%", background: "var(--c-sys-color-content-danger)"}} />
-          : null} />
-      <p>选中日期 <output>{dateFormat.format(selected)}</output></p>
+      <CCalendar
+        value={value}
+        onValueChange={setValue}
+        renderCell={({ year, month, date }) => {
+          const list = items[key(year, month, date)];
+          if (!list) return null;
+          return (
+            <div style={{ display: "flex", flexDirection: "column", gap: 4, marginTop: 6 }}>
+              {list.map((item) => (
+                <span
+                  key={item.label}
+                  style={{
+                    overflow: "hidden",
+                    color: "var(--c-color-text-2)",
+                    fontSize: 12,
+                    lineHeight: "20px",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  <span
+                    style={{
+                      display: "inline-block",
+                      width: 6,
+                      height: 6,
+                      marginRight: 6,
+                      background: item.color,
+                      borderRadius: "50%",
+                    }}
+                  />
+                  {item.label}
+                </span>
+              ))}
+            </div>
+          );
+        }}
+      />
     </CConfigProvider>
   );
 }

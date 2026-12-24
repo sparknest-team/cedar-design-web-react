@@ -1,6 +1,15 @@
-export default function DeliveryTabs() {
-  return <CTabs tabListAriaLabel="Delivery progress" activationMode="manual" lazyLoad>
-    <CTabPane name="order" title="Order">Order confirmed</CTabPane>
-    <CTabPane name="tracking" title="Tracking">Parcel dispatched</CTabPane>
-  </CTabs>;
+export default function TabsDemo() {
+  return (
+    <CTabs defaultValue="overview" tabListAriaLabel="Page content">
+      <CTabPane name="overview" title="Overview">
+        Overview content
+      </CTabPane>
+      <CTabPane name="details" title="Details">
+        Detail content
+      </CTabPane>
+      <CTabPane name="settings" title="Settings">
+        Settings content
+      </CTabPane>
+    </CTabs>
+  );
 }

@@ -7,10 +7,23 @@ import { useState } from "react";
 
 export default function GuideLink() {
   const [enabled, setEnabled] = useState(true);
-  return <section>
-    <label><input type="checkbox" checked={enabled} onChange={event => setEnabled(event.target.checked)} /> Enable guide link</label>
-    <CLink href="https://react.dev/learn" target="_blank" rel="noopener noreferrer"
-      icon disabled={!enabled} status="primary" underline="hover">React guide</CLink>
-  </section>;
+  return (
+    <CSpace direction="column" align="flex-start" size="sm">
+      <CCheckbox checked={enabled} onValueChange={next => setEnabled(next === true)}>
+        Enable guide link
+      </CCheckbox>
+      <CLink
+        href="https://react.dev/learn"
+        target="_blank"
+        rel="noopener noreferrer"
+        icon
+        disabled={!enabled}
+        status="primary"
+        underline="hover"
+      >
+        React guide
+      </CLink>
+    </CSpace>
+  );
 }
 ```

@@ -6,7 +6,7 @@
 
 - [Asynchronous commit approval](__demos__/commit-approval.en-US.tsx)
 
-`emptyValues` defines which model values are empty and overrides the Form.Item and Form settings. Required validation uses this list for direct input and popup confirmation. `emptyValue` picks the model value written on clear. [Required input and custom empty values](__demos__/required-empty.en-US.tsx)
+`emptyValues` defines which model values are empty and overrides the Form.Item and Form settings. Required validation uses this list for direct input and popup confirmation. `emptyValue` picks the model value written on clear.
 
 [Async validation feedback](__demos__/form-feedback.en-US.tsx)
 
@@ -64,7 +64,7 @@ export default function EditName() {
   const [name, setName] = useState<string | null>("Sam");
   return (
     <CConfigProvider locale={cedarEnUS}>
-      <button type="button" onClick={() => editor.current?.select()}>Select name</button>
+      <CButton onClick={() => editor.current?.select()}>Select name</CButton>
       <CInput instanceRef={editor} aria-label="Name" editMode="click" value={name} onChange={setName} />
       <p>Saved name: {name}</p>
     </CConfigProvider>
@@ -108,7 +108,7 @@ export default function AccessPhrase() {
         <CInput.Password aria-label="Access phrase" defaultValue="demo-pass" defaultVisibility />
       </CInput.Group>
     </CForm>
-    <button type="button" onClick={() => setReading(!reading)}>{reading ? "Return to editing" : "View read mode"}</button>
+    <CButton onClick={() => setReading(!reading)}>{reading ? "Return to editing" : "View read mode"}</CButton>
   </>;
 }
 ```
@@ -125,7 +125,7 @@ export default function LoadingFields() {
   const [busy, setBusy] = useState(true);
   const [value, setValue] = useState<string | null>("Delivery instructions");
   return <CConfigProvider locale={cedarEnUS}>
-    <label><input type="checkbox" checked={busy} onChange={event => setBusy(event.target.checked)}/> Loading</label>
+    <CCheckbox checked={busy} onValueChange={checked => setBusy(checked === true)}>Loading</CCheckbox>
     <CInput aria-label="Default indicator" value={value} onChange={setValue} loading={busy} clearable/>
     <CInput aria-label="Loading line" value={value} onChange={setValue} loading={busy} loadingMode="line" clearable/>
     <CInput aria-label="Click to edit" value={value} onChange={setValue} loading={busy} editMode="click"/>

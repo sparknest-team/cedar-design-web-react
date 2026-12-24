@@ -2,16 +2,16 @@ export default function ResultDemo() {
   return (
     <CResult
       status="danger"
-      title="No internet "
+      title="网络未连接"
       icon={<CIconFaceFrownFill />}
-      subtitle={"DNS_PROBE_FINISHED_NO_INTERNET"}
-      extra={<CButton status="primary">Refresh</CButton>}
+      subtitle="DNS_PROBE_FINISHED_NO_INTERNET"
+      extra={<CButton status="primary">刷新</CButton>}
     >
-      <CTypography style={{ background: "var(--color-fill-2)", padding: 24 }}>
-        <CTypographyParagraph>Try:</CTypographyParagraph>
+      <CTypography style={{ background: "var(--c-color-fill-2, var(--color-fill-2))", padding: 24 }}>
+        <CTypographyParagraph>请尝试以下操作：</CTypographyParagraph>
         <ul>
-          <li>Checking the network cables, modem, and router</li>
-          <li>Reconnecting to Wi-Fi</li>
+          <li>检查网线、调制解调器和路由器</li>
+          <li>重新连接到无线网络</li>
         </ul>
       </CTypography>
     </CResult>

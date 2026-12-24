@@ -1,26 +1,52 @@
 import { useState } from "react";
+import Message from "@cedar-design/ui-react/message";
+import "@cedar-design/ui-react/message/style";
 
 export default function SplitButtonControlledMenu() {
-  const [accept, setAccept] = useState(false);
   const [open, setOpen] = useState(false);
-  const [requested, setRequested] = useState(false);
+  const publish = () => {
+    Message.info("Published");
+  };
+  const handleSelect = (_value: unknown, option: { label?: unknown }) => {
+    Message.info(String(option.label));
+  };
+
   return (
-    <CSpace direction="column" align="flex-start" size={12}>
-      <CSpace wrap align="center" size={12}>
-        <CCheckbox checked={accept} onValueChange={next => setAccept(next === true)}>Accept menu requests</CCheckbox>
-        <CButton size="sm" onClick={event => { event.stopPropagation(); setOpen(value => !value); }}>Set menu visibility</CButton>
+    <CSpace direction="column" align="flex-start">
+      <CSpace wrap>
+        <CButton
+          onClick={(event) => {
+            event.stopPropagation();
+            setOpen(true);
+          }}
+        >
+          Open menu
+        </CButton>
+        <CButton
+          onClick={(event) => {
+            event.stopPropagation();
+            setOpen(false);
+          }}
+        >
+          Close menu
+        </CButton>
       </CSpace>
-      <CSpace align="center" size={12}>
-        <CSplitButton open={open} onOpenChange={next => {
-          setRequested(next);
-          if (accept) setOpen(next);
-        }}
-          triggerButtonProps={{ "aria-label": "More export options" }}
-          content={<CMenuOption value="csv">Export CSV</CMenuOption>}>
-          Export
-        </CSplitButton>
-        <output aria-live="polite">Current {String(open)} · Requested {String(requested)}</output>
-      </CSpace>
+      <CSplitButton
+        open={open}
+        onOpenChange={setOpen}
+        onClick={publish}
+        onSelect={handleSelect}
+        content={
+          <>
+            <CMenuOption label="Save draft" value="draft" />
+            <CMenuOption label="Save and publish" value="publish" />
+            <CMenuOption label="Unavailable" value="restricted" disabled />
+          </>
+        }
+      >
+        Publish
+      </CSplitButton>
+      <span aria-live="polite">{open ? "Opened" : "Closed"}</span>
     </CSpace>
   );
 }

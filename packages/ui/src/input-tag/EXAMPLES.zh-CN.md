@@ -20,20 +20,7 @@
 
 ### 标签输入尺寸与状态
 
-比较尺寸和禁用/只读/错误外观，操作可编辑实例观察标签布局；空值协议保持独立。
-
-<details>
-<summary>配置说明与使用限制</summary>
-
-#### 输入框状态
-
-输入框有禁用、只读和错误三种状态。
-
-#### 输入框尺寸
-
-输入框分为 `xs`、`sm`、`md`、`lg`、`xl` 五种尺寸。
-
-</details>
+比较 `xs`、`sm`、`md`、`lg`、`xl` 五种尺寸与禁用、只读、错误三种状态外观，操作可编辑实例观察标签布局；空值协议保持独立。
 
 标签按阅读顺序排列，标签值的数组顺序保持不变。空输入时 Backspace 删除业务数组中最后一个可关闭标签；Enter 添加标签，输入法组合期间不触发标签提交或删除。
 
@@ -61,9 +48,9 @@
 
 配置 `options` 后，输入或粘贴达到 `minSearchLength` 才搜索；数组按标签本地过滤，函数接收查询词和 `{ signal }`，返回候选数组。远程结果不再本地过滤。输入法组合完成后搜索，缩短输入或失焦会取消旧请求。加载中、无结果或失败时保留当前输入；配置候选后，Enter 优先选择高亮项；查询完成且无候选时，Enter 可添加原始输入。查询中、查询失败或候选被禁用时不会误创建。`autoCommitSingle` 默认关闭，仅在当前搜索完成且恰有一个未禁用候选时提交；多个结果需要手动选择。选中的 `value` 存入模型；初始值及已选项优先从当前 `options` 解析名称，缺少时依次使用 `fallbackOption`、缓存选项和原始值。重新挂载后可用 `options` 或 `fallbackOption` 恢复标题。
 
-已选内容默认显示 `label`；`formatLabel` 可格式化纯文本，`renderLabel` 可自定义已选标签节点。自定义渲染函数优先于格式化函数；它们不会改变搜索匹配或模型值。阅读态使用格式化文字，自定义阅读内容请使用 `renderRead`。
-
 ### 自定义已选内容
+
+已选内容默认显示 `label`；`formatLabel` 可格式化纯文本，`renderLabel` 可自定义已选标签节点。自定义渲染函数优先于格式化函数；它们不会改变搜索匹配或模型值。阅读态使用格式化文字，自定义阅读内容请使用 `renderRead`。
 
 <demo src="./__demos__/InputTagCustomLabel.zh-CN.tsx"></demo>
 
@@ -87,11 +74,11 @@
 
 ### 字段状态与原生输入
 
-`disabled`、`readOnly`、`status` 未设置时继承 FormItem / Form；InputGroup 可提供禁用、只读、尺寸和变体，字段显式值优先，`false` 可覆盖禁用与只读。独立使用时默认变体为 `outline`。延迟编辑器遵守相同状态，编辑中变为禁用或只读会取消草稿。
+`disabled`、`readOnly`、`status` 未设置时继承 FormItem / Form；`InputGroup` 可提供禁用、只读、尺寸和变体，字段显式值优先，`false` 可覆盖禁用与只读。独立使用时默认变体为 `outline`。延迟编辑器遵守相同状态，编辑中禁用或只读会取消草稿。
 
-`id`、`name`、`aria-*`、`data-*`、原生约束和键盘回调传给实际 `input`，`className` / `style` 保留在外壳。`name` 提交的是独立的输入草稿，不会序列化标签数组。`inputValue` 控制输入草稿，与标签的 `value` 分开。组合输入只通知一次；被禁用、只读或关闭取消的组合输入不会在稍后提交。
+`id`、`name`、`aria-*`、`data-*`、原生约束和键盘事件回调传给实际输入控件，`className` / `style` 保留在外壳。`name` 提交的是独立的输入草稿，不会序列化标签数组。`inputValue` 控制输入草稿，与标签的 `value` 分开。输入法组合只通知一次；被禁用、只读或关闭取消的组合输入不会在稍后提交。
 
-`loading` 由业务控制；`loadingMode="default"`（默认）或 `"line"` 只调整反馈形态，不禁止输入。默认清空入口为 `type="button"` 的命名按钮，支持 Tab / Enter / Space；`renderClearIcon` 可定制入口并复用内置清空行为。清空保留独立输入草稿，并按顺序通知 `onValueChange`、`onChange`、`onClear`。
+`loading` 由业务控制；`loadingMode="default"`（默认）或 `"line"` 只调整反馈形态，不禁止输入。默认清空入口支持键盘 Tab / Enter / Space 触发；`renderClearIcon={({ clear }) => ...}` 可定制入口并调用原有清空动作。清空保留独立输入草稿，并按顺序触发 `onValueChange`、`onChange`、`onClear`。
 
 ### 原始值反显
 

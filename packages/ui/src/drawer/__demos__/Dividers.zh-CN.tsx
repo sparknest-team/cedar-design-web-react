@@ -9,8 +9,8 @@ export default function Dividers() {
       <CButton onClick={() => setOpen(true)}>分割线</CButton>
       <CDrawer open={open} onOpenChange={setOpen} title="分割线" topDivider={top} bottomDivider={bottom}>
         <CSpace direction="column">
-          <CCheckbox checked={top} onValueChange={value => setTop(value === true)}>top-divider</CCheckbox>
-          <CCheckbox checked={bottom} onValueChange={value => setBottom(value === true)}>bottom-divider</CCheckbox>
+          <CCheckbox checked={top} onValueChange={value => setTop(value === true)}>顶部分割线（topDivider）</CCheckbox>
+          <CCheckbox checked={bottom} onValueChange={value => setBottom(value === true)}>底部分割线（bottomDivider）</CCheckbox>
           <p>分割线默认关闭，可分别开启。</p>
         </CSpace>
       </CDrawer>

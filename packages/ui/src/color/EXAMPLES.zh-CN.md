@@ -6,20 +6,16 @@
 
 ### 基本用法
 
-点击颜色触发器打开取色面板，结合 `showText` 与 `showPreset` 展示色值文本和预设色板。
-
-<demo src="./__demos__/ColorFieldDemo.zh-CN.tsx"></demo>
+<demo src="./__demos__/Basic.zh-CN.tsx"></demo>
 
 ## 外观与状态
 
 ### 外观配置对比
 
-选择一个对比维度后并排展示全部可选值，其余配置与共享色值保持一致，便于比较不同尺寸与语义状态下的外观表现。
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
 
 <demo src="./__demos__/Appearance.zh-CN.tsx"></demo>
 
 ### 尺寸
-
-支持 `xs`、`sm`、`md`、`lg`、`xl` 五档触发器尺寸。
 
 <demo src="./__demos__/ColorSizes.zh-CN.tsx"></demo>

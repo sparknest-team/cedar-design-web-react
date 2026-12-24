@@ -51,7 +51,7 @@ const options = [
 
 export default function FormatRegionLabel() {
   return (
-    <CSpace direction="column" size="lg">
+    <CSpace direction="column" size="lg" style={{ width: 320 }}>
       <CCascader options={options} placeholder="Please select ..." formatLabel={path => path.map(option => option.label).join("-")} />
     </CSpace>
   );

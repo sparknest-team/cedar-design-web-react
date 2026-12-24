@@ -28,7 +28,7 @@ export default function Reviewers() {
         <CAvatar>Ada</CAvatar><CAvatar>Kai</CAvatar><CAvatar>Jo</CAvatar>
       </CAvatarGroup>
       <CPopover title="Review status" content="Waiting for feedback.">
-        <button type="button">View status</button>
+        <CButton size="sm">View status</CButton>
       </CPopover>
     </section>
   );
@@ -51,9 +51,9 @@ export default function ProfileImageFallback() {
     <div>
       <CAvatar size={48} imageUrl={useBackup ? backup : broken} alt="Ada’s profile photo"
         errorContent={<span role="img" aria-label="Ada’s profile photo">AL</span>} />
-      <button type="button" onClick={() => setUseBackup(value => !value)}>
+      <CButton onClick={() => setUseBackup(value => !value)}>
         {useBackup ? "Try broken photo" : "Load backup photo"}
-      </button>
+      </CButton>
     </div>
   );
 }

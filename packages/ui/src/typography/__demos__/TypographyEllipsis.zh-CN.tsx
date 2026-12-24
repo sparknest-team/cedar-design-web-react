@@ -3,7 +3,7 @@ const paragraph =
 
 export default function TypographyEllipsis() {
   return (
-    <CTypography>
+    <div>
       <CTypography.Title heading={4} ellipsis>
         A design is a plan or specification for the construction of an object or system or for the
         implementation of an activity or process.
@@ -24,7 +24,7 @@ export default function TypographyEllipsis() {
             props: { contentStyle: { maxWidth: 500 } },
           },
         }}
-        renderExpandNode={({ expanded }) => (expanded ? "Less" : "More")}
+        renderExpandNode={({ expanded }) => (expanded ? "" : "More")}
       >
         {paragraph}
       </CTypography.Paragraph>
@@ -37,6 +37,6 @@ export default function TypographyEllipsis() {
       >
         {paragraph}
       </CTypography.Paragraph>
-    </CTypography>
+    </div>
   );
 }

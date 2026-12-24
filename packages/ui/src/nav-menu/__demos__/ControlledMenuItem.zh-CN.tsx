@@ -21,11 +21,11 @@ export default function ControlledMenuItem() {
   }
 
   return (
-    <div style={{ display: "grid", justifyItems: "start", gap: 12 }}>
+    <>
       <CButton onClick={() => setAccepted((prev) => !prev)}>
         {accepted ? "当前接受更新，点击拒绝" : "当前拒绝更新，点击接受"}
       </CButton>
-      <CNavMenu aria-label="受控入口菜单" style={{ width: 240, maxWidth: "100%" }}>
+      <CNavMenu aria-label="受控入口菜单">
         <CNavMenuItem
           open={open}
           value={value}
@@ -36,9 +36,9 @@ export default function ControlledMenuItem() {
         />
         <CNavMenuItem label="禁用入口" disabled options={options} />
       </CNavMenu>
-      <p style={{ margin: 0 }}>
+      <p>
         选中：{value ?? "未选择"}；展开：{String(open)}
       </p>
-    </div>
+    </>
   );
 }

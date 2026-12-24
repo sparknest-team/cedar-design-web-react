@@ -40,7 +40,7 @@ Use `pageSizeProps.placement` for the page-size selector popup placement (defaul
 
 ## Page size, navigation and buttons
 
-### Custom page buttons and styles
+### Custom page slots and styles
 
 <demo src="./__demos__/CustomButtons.en-US.tsx"></demo>
 

@@ -1,19 +1,21 @@
-import { useEffect, useId, useRef } from "react";
 import Notification from "@cedar-design/ui-react/notification";
 import "@cedar-design/ui-react/notification/style";
 
 export default function NotificationBasics() {
-  const id = useId();
-  const current = useRef<ReturnType<typeof Notification.info> | undefined>(undefined);
-  useEffect(() => () => current.current?.close(), []);
   return (
-    <CButton size="sm" onClick={() => {
-      current.current = Notification.info({
-        id, duration: 0, title: "交付提醒",
-        content: "司机将在周五到达。",
-        closable: true, closeButtonAriaLabel: "关闭交付提醒",
-        footer: <CButton size="sm" onClick={() => current.current?.close()}>已知悉</CButton>,
-      });
-    }}>显示交付提醒</CButton>
+    <CSpace>
+      <CButton
+        onClick={() =>
+          Notification.info({
+            title: "通知提醒",
+            content: "这是一条通知提醒消息！",
+            closable: true,
+            closeButtonAriaLabel: "关闭通知",
+          })
+        }
+      >
+        打开通知
+      </CButton>
+    </CSpace>
   );
 }

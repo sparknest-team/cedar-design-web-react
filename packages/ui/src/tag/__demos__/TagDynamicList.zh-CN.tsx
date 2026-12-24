@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 
 export default function TagDynamicList() {
-  const [tags, setTags] = useState(["Tag 1", "Tag 2", "Tag 3"]);
+  const [tags, setTags] = useState(["标签 1", "标签 2", "标签 3"]);
   const [draft, setDraft] = useState("");
   const [editing, setEditing] = useState(false);
   const finishing = useRef(false);
@@ -51,8 +51,8 @@ export default function TagDynamicList() {
           icon={<CIconPlus aria-hidden="true" />}
           style={{
             width: 90,
-            backgroundColor: "var(--color-fill-2)",
-            border: "1px dashed var(--color-fill-3)",
+            backgroundColor: "var(--c-color-fill-2)",
+            border: "1px dashed var(--c-color-fill-3)",
             cursor: "pointer",
           }}
           onClick={edit}
@@ -63,7 +63,7 @@ export default function TagDynamicList() {
             }
           }}
         >
-          Add Tag
+          添加标签
         </CTag>
       )}
     </CSpace>

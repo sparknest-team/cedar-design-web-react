@@ -1,22 +1,20 @@
-import { useState } from "react";
-
-const actions = [
-  { value: "copy", label: "复制链接" },
-  { value: "archive", label: "归档", disabled: true },
-];
-
 export default function DisabledMenuActions() {
-  const [last, setLast] = useState("");
-  const [disabled, setDisabled] = useState(false);
   return (
-    <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-      <CCheckbox checked={disabled} onValueChange={checked => setDisabled(checked === true)}>
-        禁用整个菜单
-      </CCheckbox>
-      <CMenu disabled={disabled} options={actions} onSelect={(_, option) => setLast(String(option.label))}>
-        <CButton disabled={disabled}>文件操作</CButton>
+    <CSpace wrap>
+      <CMenu disabled content={<CMenuOption label="Option 1" />}>
+        <CButton disabled>菜单禁用</CButton>
       </CMenu>
-      <output aria-live="polite">{last}</output>
-    </div>
+      <CMenu
+        content={
+          <>
+            <CMenuOption label="可用选项" />
+            <CMenuOption label="禁用选项" disabled />
+            <CMenuOption label="另一个可用选项" />
+          </>
+        }
+      >
+        <CButton>选项禁用</CButton>
+      </CMenu>
+    </CSpace>
   );
 }

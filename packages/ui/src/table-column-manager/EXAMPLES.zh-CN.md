@@ -16,7 +16,7 @@
 
 ### 与 Table 组合：不分组
 
-使用扁平数组形式的 `columnDefinitions`，覆盖必选列、左右冻结、拖拽调宽、自定义单元格渲染、列重命名与表头快捷操作。
+使用普通数组形式的 `columnDefinitions`，覆盖必选列、左右冻结、拖拽调宽、自定义单元格渲染、重命名与表头快捷操作。
 
 <demo src="./__demos__/ColumnManagerDemo.zh-CN.tsx"></demo>
 
@@ -27,8 +27,6 @@
 - `extraColumn` + `renderExtraHeader`：末列表头冻结设置按钮
 - `renderActions`：表头右侧操作区，渲染 `manager.HeaderAction`
 - `columns` + `onColumnResize`：同步列配置与拖拽调宽结果
-
-使用末列表头设置按钮或列标题菜单调整列，再保存并恢复布局。
 
 <demo src="./__demos__/ColumnManagerGrouped.zh-CN.tsx"></demo>
 
@@ -42,6 +40,6 @@
 
 ### 异步目录与远程搜索
 
-通过 `loadOptions` 异步加载候选列目录，配合 `remoteSearch` 驱动关键字远程检索。
+通过 `columnSource.search` 远程检索候选列，配合 `columnSource.resolve` 批量恢复未知的持久化列。
 
 <demo src="./__demos__/ColumnManagerRemote.zh-CN.tsx"></demo>

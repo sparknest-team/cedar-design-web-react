@@ -1,23 +1,27 @@
 import { useState } from "react";
 
-const people = [
-  { value: "lin", label: "Lin Chen" },
-  { value: "ada", label: "Ada Lovelace" },
-  { value: "bob", label: "Bob Reed" },
-];
+const options = ["Bytedance", "Bytedesign", "Bytenumner"];
 
 export default function PlainTeamMention() {
-  const [message, setMessage] = useState<string | null>("");
+  const [value, setValue] = useState<string | null>("");
+  const [text, setText] = useState<string | null>("");
   return (
-    <CSpace direction="column" size={8}>
+    <CSpace direction="column" size="lg" style={{ width: "100%" }}>
       <CMention
-        aria-label="Shift handover"
-        options={people}
-        placeholder="Type @ to find a teammate"
-        value={message}
-        onValueChange={setMessage}
+        value={value}
+        onValueChange={setValue}
+        options={options}
+        placeholder="Enter something"
+        aria-label="Single-line mention"
       />
-      <output aria-live="polite">{message}</output>
+      <CMention
+        value={text}
+        onValueChange={setText}
+        options={options}
+        type="textarea"
+        placeholder="Enter something"
+        aria-label="Multiline mention"
+      />
     </CSpace>
   );
 }

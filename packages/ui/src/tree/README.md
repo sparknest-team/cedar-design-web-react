@@ -35,5 +35,3 @@
 - [拖动发布清单条目](__demos__/TreeDragDemo.zh-CN.tsx)
 - [按需加载团队](__demos__/TreeLoadDemo.zh-CN.tsx)
 - [虚拟滚动门店目录](__demos__/TreeVirtualDemo.zh-CN.tsx)
-
-[按键查找树节点](./__demos__/TreeUtilityDirectory.zh-CN.tsx)

@@ -1,26 +1,52 @@
 import { useState } from "react";
+import Message from "@cedar-design/ui-react/message";
+import "@cedar-design/ui-react/message/style";
 
 export default function SplitButtonControlledMenu() {
-  const [accept, setAccept] = useState(false);
   const [open, setOpen] = useState(false);
-  const [requested, setRequested] = useState(false);
+  const publish = () => {
+    Message.info("发布成功");
+  };
+  const handleSelect = (_value: unknown, option: { label?: unknown }) => {
+    Message.info(String(option.label));
+  };
+
   return (
-    <CSpace direction="column" align="flex-start" size={12}>
-      <CSpace wrap align="center" size={12}>
-        <CCheckbox checked={accept} onValueChange={next => setAccept(next === true)}>接受菜单请求</CCheckbox>
-        <CButton size="sm" onClick={event => { event.stopPropagation(); setOpen(value => !value); }}>直接切换菜单</CButton>
+    <CSpace direction="column" align="flex-start">
+      <CSpace wrap>
+        <CButton
+          onClick={(event) => {
+            event.stopPropagation();
+            setOpen(true);
+          }}
+        >
+          展开菜单
+        </CButton>
+        <CButton
+          onClick={(event) => {
+            event.stopPropagation();
+            setOpen(false);
+          }}
+        >
+          关闭菜单
+        </CButton>
       </CSpace>
-      <CSpace align="center" size={12}>
-        <CSplitButton open={open} onOpenChange={next => {
-          setRequested(next);
-          if (accept) setOpen(next);
-        }}
-          triggerButtonProps={{ "aria-label": "更多导出选项" }}
-          content={<CMenuOption value="csv">导出 CSV</CMenuOption>}>
-          导出
-        </CSplitButton>
-        <output aria-live="polite">当前 {String(open)} · 请求 {String(requested)}</output>
-      </CSpace>
+      <CSplitButton
+        open={open}
+        onOpenChange={setOpen}
+        onClick={publish}
+        onSelect={handleSelect}
+        content={
+          <>
+            <CMenuOption label="保存草稿" value="draft" />
+            <CMenuOption label="保存并发布" value="publish" />
+            <CMenuOption label="暂无权限" value="restricted" disabled />
+          </>
+        }
+      >
+        发布
+      </CSplitButton>
+      <span aria-live="polite">{open ? "已展开" : "已关闭"}</span>
     </CSpace>
   );
 }

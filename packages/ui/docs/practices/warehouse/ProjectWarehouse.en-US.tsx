@@ -1,186 +1,198 @@
 import { useMemo, useState } from "react";
-import { Message, type TableColumnData } from "@cedar-design/ui-react";
+import { Message, type TableColumnData, type UploadFileItem } from "@cedar-design/ui-react";
 
-interface StockItem {
-  key: string;
+interface StockRow {
+  sku: string;
   name: string;
-  depot: string;
-  qty: number;
-  capacity: number;
-  safety: number;
+  warehouse: string;
+  stock: number;
+  safe: number;
 }
 
-const initialStock: StockItem[] = [
-  { key: "SKU-600L", name: "600kW Liquid-Cooled Cable Assembly", depot: "Kunshan East Hub", qty: 18, capacity: 30, safety: 10 },
-  { key: "SKU-PCS4", name: "215kWh Storage Inverter Module PCS", depot: "Kunshan East Hub", qty: 4, capacity: 20, safety: 6 },
-  { key: "SKU-BMS9", name: "Swap Bay Master Controller BMS-V3", depot: "Dongguan South Hub", qty: 26, capacity: 40, safety: 12 },
+interface TransferRow {
+  id: string;
+  skuName: string;
+  target: string;
+  qty: number;
+  status: "In transit" | "Received";
+}
+
+const initialStocks: StockRow[] = [
+  { sku: "SP-101", name: "Liquid-Cooled Cable Assembly", warehouse: "Jiading Central", stock: 18, safe: 10 },
+  { sku: "SP-102", name: "Laser Alignment Sensor", warehouse: "Jiading Central", stock: 4, safe: 8 },
+  { sku: "SP-103", name: "5G Edge Gateway Module", warehouse: "Shenzhen Regional", stock: 26, safe: 12 },
+];
+
+const initialTransfers: TransferRow[] = [
+  { id: "TR-501", skuName: "Liquid-Cooled Cable Assembly", target: "Suzhou Park Hub", qty: 2, status: "In transit" },
+  { id: "TR-500", skuName: "5G Edge Gateway Module", target: "Guangzhou Hub", qty: 3, status: "Received" },
+];
+
+const initialFiles: UploadFileItem[] = [
+  { uid: "f-1", name: "packing-inspection.pdf", status: "success", percent: 100 },
 ];
 
 export default function ProjectWarehouse() {
-  const [stock, setStock] = useState(initialStock);
-  const [keyword, setKeyword] = useState("");
-  const [transferTarget, setTransferTarget] = useState<StockItem | null>(null);
-  const [transferQty, setTransferQty] = useState(2);
-  const [destDepot, setDestDepot] = useState("Hongqiao Station Locker");
-  const [transfersToday, setTransfersToday] = useState(5);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [stocks, setStocks] = useState<StockRow[]>(initialStocks);
+  const [transfers, setTransfers] = useState<TransferRow[]>(initialTransfers);
+  const [files, setFiles] = useState<UploadFileItem[]>(initialFiles);
+  const [form, setForm] = useState({ sku: "SP-101", target: "Hangzhou Tech Hub", qty: 2 });
 
-  const visible = useMemo(
-    () =>
-      stock.filter(
-        (item) =>
-          !keyword.trim() ||
-          item.name.toLowerCase().includes(keyword.trim().toLowerCase()) ||
-          item.key.toLowerCase().includes(keyword.trim().toLowerCase()),
-      ),
-    [stock, keyword],
-  );
+  const totalStock = useMemo(() => stocks.reduce((s, i) => s + i.stock, 0), [stocks]);
+  const lowStock = useMemo(() => stocks.filter((i) => i.stock < i.safe).length, [stocks]);
+  const inTransit = useMemo(() => transfers.filter((t) => t.status === "In transit").length, [transfers]);
 
-  const lowStockCount = stock.filter((item) => item.qty < item.safety).length;
-  const totalUnits = stock.reduce((sum, item) => sum + item.qty, 0);
+  function submitTransfer() {
+    const item = stocks.find((s) => s.sku === form.sku);
+    if (!item || form.qty > item.stock) {
+      Message.warning("Transfer quantity exceeds available stock");
+      return false;
+    }
+    setStocks((prev) => prev.map((s) => (s.sku === form.sku ? { ...s, stock: s.stock - form.qty } : s)));
+    setTransfers((prev) => [
+      {
+        id: `TR-${501 + prev.length}`,
+        skuName: item.name,
+        target: form.target,
+        qty: form.qty,
+        status: "In transit",
+      },
+      ...prev,
+    ]);
+    Message.success("Transfer order created");
+    return true;
+  }
 
-  const columns: TableColumnData[] = [
-    { title: "SKU Code", dataIndex: "key", width: 115 },
-    { title: "Asset / Spare Part", dataIndex: "name" },
-    { title: "Warehouse", dataIndex: "depot", width: 165 },
+  function confirmReceive(record: TransferRow) {
+    setTransfers((prev) => prev.map((t) => (t.id === record.id ? { ...t, status: "Received" } : t)));
+    Message.success(`${record.id} receipt confirmed`);
+  }
+
+  const stockColumns: TableColumnData[] = [
+    { title: "SKU", dataIndex: "sku" },
+    { title: "Part Name", dataIndex: "name" },
+    { title: "Warehouse", dataIndex: "warehouse" },
     {
-      title: "Available / Capacity",
-      width: 200,
+      title: "Stock / Safety",
       render: ({ record }) => (
-        <CSpace direction="column" block size="xs">
-          <span>
-            {record.qty} / {record.capacity} units
-          </span>
-          <CProgress
-            size="sm"
-            percent={Math.round((record.qty / record.capacity) * 100)}
-            status={record.qty < record.safety ? "warning" : "primary"}
-          />
-        </CSpace>
-      ),
-    },
-    {
-      title: "Stock Health",
-      width: 125,
-      render: ({ record }) => (
-        <CTag color={record.qty < record.safety ? "orange" : "green"}>
-          {record.qty < record.safety ? "Low Stock" : "Healthy"}
-        </CTag>
-      ),
-    },
-    {
-      title: "Actions",
-      width: 165,
-      render: ({ record }) => (
-        <CSpace size="xs">
-          <CButton
-            size="sm"
-            variant="text"
-            onClick={() => {
-              setStock((prev) =>
-                prev.map((s) => (s.key === record.key ? { ...s, qty: Math.min(s.capacity, s.qty + 5) } : s)),
-              );
-              Message.success(`Restocked +5 units for ${record.key}`);
-            }}
-          >
-            Restock
-          </CButton>
-          <CButton
-            size="sm"
-            variant="text"
-            disabled={record.qty <= 0}
-            onClick={() => {
-              setTransferTarget(record as StockItem);
-              setTransferQty(Math.min(2, record.qty));
-            }}
-          >
-            Transfer
-          </CButton>
+        <CSpace align="center">
+          <CTypographyText>
+            {Number(record.stock)} / {Number(record.safe)}
+          </CTypographyText>
+          <CTag color={Number(record.stock) < Number(record.safe) ? "red" : "green"}>
+            {Number(record.stock) < Number(record.safe) ? "Reorder" : "Healthy"}
+          </CTag>
         </CSpace>
       ),
     },
   ];
 
-  function confirmTransfer() {
-    if (!transferTarget || transferQty <= 0) return;
-    setStock((prev) =>
-      prev.map((item) =>
-        item.key === transferTarget.key ? { ...item, qty: Math.max(0, item.qty - transferQty) } : item,
+  const transferColumns: TableColumnData[] = [
+    { title: "Order ID", dataIndex: "id" },
+    { title: "Part", dataIndex: "skuName" },
+    { title: "Destination", dataIndex: "target" },
+    { title: "Qty", dataIndex: "qty" },
+    {
+      title: "Status",
+      render: ({ record }) => (
+        <CTag color={record.status === "Received" ? "green" : "brand"}>{String(record.status ?? "")}</CTag>
       ),
-    );
-    setTransfersToday((c) => c + 1);
-    Message.success(`Transferred ${transferQty} units of ${transferTarget.key} to ${destDepot}`);
-    setTransferTarget(null);
-  }
+    },
+    {
+      title: "Action",
+      render: ({ record }) =>
+        record.status !== "Received" ? (
+          <CButton size="sm" variant="outline" onClick={() => confirmReceive(record as TransferRow)}>
+            Confirm Receipt
+          </CButton>
+        ) : null,
+    },
+  ];
 
   return (
-    <CSpace direction="column" block size="md">
+    <CSpace direction="column" block size="lg">
       <CPageHeader
-        title="Warehouse & Spare Asset Flow"
-        subtitle="Track safety-stock levels, inbound restocks, and cross-station transfers"
+        title="Warehouse & Asset Flow"
+        subtitle="Safety stock alerts, outbound transfers, and receipt tracking"
+        showBack={false}
         extra={
-          <CSearch
-            aria-label="Search SKU"
-            value={keyword}
-            placeholder="Search SKU code or part name"
-            clearable
-            onValueChange={(val) => setKeyword(val ?? "")}
-          />
+          <CButton status="primary" variant="default" onClick={() => setDialogOpen(true)}>
+            New Transfer
+          </CButton>
         }
       />
 
-      <CGrid cols={{ xs: 1, sm: 3 }} colGap={16} rowGap={16}>
+      <CGrid cols={{ xs: 1, md: 3 }} colGap={16} rowGap={16}>
         <CGridItem>
           <CCard>
-            <CStatistic title="Total Units in Stock" value={totalUnits} />
+            <CStatistic title="Total Units in Stock" value={totalStock} />
           </CCard>
         </CGridItem>
         <CGridItem>
           <CCard>
-            <CStatistic title="Low-Stock SKUs" value={lowStockCount} />
+            <CStatistic title="Low-Stock SKUs" value={lowStock} />
           </CCard>
         </CGridItem>
         <CGridItem>
           <CCard>
-            <CStatistic title="Transfers Completed Today" value={transfersToday} />
+            <CStatistic title="In-Transit Orders" value={inTransit} />
           </CCard>
         </CGridItem>
       </CGrid>
 
-      <CTable data={visible} columns={columns} pagination={false} />
+      <CCard>
+        <CTabs defaultValue="stock" tabListAriaLabel="Warehouse ledgers">
+          <CTabPane name="stock" title="Stock Ledger">
+            <CTable rowKey="sku" data={stocks} pagination={false} columns={stockColumns} />
+          </CTabPane>
+          <CTabPane name="transfer" title="Transfer Orders">
+            <CTable rowKey="id" data={transfers} pagination={false} columns={transferColumns} />
+          </CTabPane>
+        </CTabs>
+      </CCard>
 
-      <CDrawer
-        open={!!transferTarget}
-        title={transferTarget ? `Cross-Depot Transfer · ${transferTarget.key}` : "Cross-Depot Transfer"}
-        width={420}
-        onOpenChange={(open) => !open && setTransferTarget(null)}
-        onConfirm={confirmTransfer}
+      <CDialog
+        open={dialogOpen}
+        title="Create Transfer Order"
+        unmountOnClose
+        onOpenChange={setDialogOpen}
+        beforeClose={({ action }) => (action === "confirm" ? submitTransfer() : true)}
       >
-        {transferTarget && (
-          <CForm layout="vertical">
-            <CFormItem label="Selected Part">
-              <CInput value={`${transferTarget.name} (${transferTarget.qty} available)`} disabled />
-            </CFormItem>
-            <CFormItem label="Destination Locker / Depot" required>
-              <CRadioGroup
-                aria-label="Destination depot"
-                variant="enclosed"
-                value={destDepot}
-                options={["Hongqiao Station Locker", "Binjiang Forward Depot"]}
-                onValueChange={(val) => setDestDepot(String(val))}
-              />
-            </CFormItem>
-            <CFormItem label="Transfer Quantity" required>
-              <CInputNumber
-                aria-label="Transfer Quantity"
-                value={transferQty}
-                min={1}
-                max={transferTarget.qty}
-                onValueChange={(val) => setTransferQty(Number(val ?? 1))}
-              />
-            </CFormItem>
-          </CForm>
-        )}
-      </CDrawer>
+        <CForm layout="vertical">
+          <CFormItem label="Spare Part" required>
+            <CSelect
+              aria-label="Spare Part"
+              value={form.sku}
+              options={stocks.map((s) => ({ label: `${s.name} (${s.stock} left)`, value: s.sku }))}
+              onValueChange={(val) => setForm({ ...form, sku: String(val ?? "SP-101") })}
+            />
+          </CFormItem>
+          <CFormItem label="Destination Hub" required>
+            <CSelect
+              aria-label="Destination Hub"
+              value={form.target}
+              options={[
+                { label: "Hangzhou Tech Hub", value: "Hangzhou Tech Hub" },
+                { label: "Suzhou Park Hub", value: "Suzhou Park Hub" },
+              ]}
+              onValueChange={(val) => setForm({ ...form, target: String(val ?? "Hangzhou Tech Hub") })}
+            />
+          </CFormItem>
+          <CFormItem label="Quantity" required>
+            <CInputNumber
+              aria-label="Quantity"
+              value={form.qty}
+              min={1}
+              max={50}
+              onValueChange={(val) => setForm({ ...form, qty: Number(val ?? 1) })}
+            />
+          </CFormItem>
+          <CFormItem label="Packing Attachment">
+            <CUpload value={files} maxFiles={3} onChange={(next) => setFiles(next ?? [])} />
+          </CFormItem>
+        </CForm>
+      </CDialog>
     </CSpace>
   );
 }

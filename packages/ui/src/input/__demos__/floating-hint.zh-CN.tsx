@@ -25,7 +25,7 @@ export default function DemoFloatingHint() {
         hint
         placeholder="带前缀的电话"
         clearable
-        prefix={<> +86 </>}
+        prefix="+86"
       />
     </CSpace>
   );

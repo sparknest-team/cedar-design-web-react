@@ -1,37 +1,37 @@
-Present labeled read-only fields in a structured layout, commonly used for detail views.
+Present labeled values in a structured layout, commonly used for detail pages.
 
 ## Basic examples
 
 ### Basic usage
 
-Columns respond to the viewport. Switch to the vertical layout to compare.
+Present groups of read-only fields via `data` or declarative `CDescriptionsItem` children with responsive columns.
 
 <demo src="./__demos__/DescriptionsDemo.en-US.tsx"></demo>
 
 ## Layout and arrangement
 
-### Label text alignment
+### Label Text Alignment
 
-Align labels and values independently. Toggle reading direction to compare column order.
+Labels and values follow reading order. Configure overall alignment or label-only alignment via `align`, or pair with inline-vertical layout.
 
 <demo src="./__demos__/DescriptionsAlignment.en-US.tsx"></demo>
 
-### Layout pattern
+### Layout Pattern
 
-Compare the five layouts. Each field keeps its original data index.
+Compare horizontal, inline-horizontal, vertical, inline-vertical, and inline-auto layouts across component sizes.
 
 <demo src="./__demos__/DescriptionsLayouts.en-US.tsx"></demo>
 
 ## Content and presentation
 
-### Single-column style
+### Singel Column Style
 
-Render one column with declarative items. The title names the table.
+Single-column descriptions layout with selectable size presets.
 
 <demo src="./__demos__/DescriptionsSingle.en-US.tsx"></demo>
 
-### Bordered style
+### Border Background List
 
-Compare the label background and column spans with borders enabled.
+Enable `bordered` to display bordered cells with a tinted label background.
 
 <demo src="./__demos__/DescriptionsBorder.en-US.tsx"></demo>

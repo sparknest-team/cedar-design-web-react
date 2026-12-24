@@ -23,7 +23,7 @@ export default function SelectRange() {
         <CRadioGroup
           variant="enclosed"
           size="sm"
-          aria-label="日历视图"
+          aria-label="排期视图"
           value={mode}
           options={[
             { label: "拖选排期", value: "week" },

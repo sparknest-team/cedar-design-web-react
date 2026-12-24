@@ -16,11 +16,15 @@
 
 ### 基本用法
 
-<demo src="./__demos__/ColorPickerDemo.zh-CN.tsx"></demo>
+默认只渲染面板。
+
+<demo src="./__demos__/Basic.zh-CN.tsx"></demo>
 
 ## 外观与状态
 
 ### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
 
 <demo src="./__demos__/Appearance.zh-CN.tsx"></demo>
 
@@ -32,7 +36,9 @@
 
 ### 预设颜色和历史颜色
 
-选择历史颜色会同时更新 RGB 和透明度。关闭「接受颜色更新」可观察受控值保持不变。
+通过 `showPreset` 和 `showHistory` 开启预设颜色和历史颜色区域。历史和预设支持 HEX、带透明度的 HEX 以及 RGB / RGBA；选择时同时更新颜色和透明度，无效条目不会改变当前值。
+
+`defaultValue` 只用于初始化。受控的 `value` 由父级决定；用户选择通过 `onValueChange` 提出更新，父级未接受时恢复当前受控颜色。外部状态同步不会触发 `onChange`。
 
 <demo src="./__demos__/ColorPickerHistory.zh-CN.tsx"></demo>
 
@@ -40,6 +46,6 @@
 
 ### 颜色格式
 
-面板内的格式控件改变输入方式。外部「输出格式」控制下次颜色变化的值格式。
+通过 `format` 设置颜色值的格式，支持 `hex` 和 `rgb`。`format` 控制输出颜色的格式，并决定面板首次显示时的输入模式；面板内的格式切换只改变输入方式，后续更改 `format` 会改变输出格式，不会重置用户当前选择的输入模式，也不会单独触发 `onChange`。
 
 <demo src="./__demos__/ColorPickerFormat.zh-CN.tsx"></demo>

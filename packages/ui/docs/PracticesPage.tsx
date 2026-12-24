@@ -111,17 +111,17 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishDashboard,
       guide: englishDashboardGuide,
       source: englishDashboardSource,
-      title: "Operations Dashboard",
-      summary: "Regional KPI overview, capacity distribution, and high-priority action queue under one filter scope.",
-      components: ["PageHeader", "Statistic", "ProgressGroup", "List"],
+      title: "Operations dashboard",
+      summary: "Synchronized regional KPIs, status composition bars, and shift action queues with direct closure.",
+      components: ["Statistic", "ProgressGroup", "Section"],
     },
     "zh-CN": {
       demo: ChineseDashboard,
       guide: chineseDashboardGuide,
       source: chineseDashboardSource,
       title: "工作台看板",
-      summary: "统一筛选口径下的核心指标卡、容量构成条与高优待办队列联动。",
-      components: ["PageHeader", "Statistic", "ProgressGroup", "List"],
+      summary: "KPI 指标联动、各业务线执行进度与待办告警直达处置。",
+      components: ["Statistic", "ProgressGroup", "Section"],
     },
   },
   [listPracticeRoute]: {
@@ -130,17 +130,17 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishList,
       guide: englishListGuide,
       source: englishListSource,
-      title: "Query List",
-      summary: "Structured FilterForm search, batch selection Table, Empty fallback, and in-context Drawer editing.",
-      components: ["FilterForm", "Table", "Drawer", "Popconfirm"],
+      title: "Query list",
+      summary: "FilterForm search, multi-row batch actions, custom column visibility, CSV export, and drawer quick-edit.",
+      components: ["FilterForm", "Table", "TableColumnManager"],
     },
     "zh-CN": {
       demo: ChineseList,
       guide: chineseListGuide,
       source: chineseListSource,
       title: "查询列表页",
-      summary: "标准 FilterForm 检索、表格批量选择、空态重置与抽屉原位编辑闭环。",
-      components: ["FilterForm", "Table", "Drawer", "Popconfirm"],
+      summary: "FilterForm 折叠筛选、多选批量操作、列管理与抽屉快编。",
+      components: ["FilterForm", "Table", "TableColumnManager"],
     },
   },
   [cardPracticeRoute]: {
@@ -149,17 +149,17 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishCards,
       guide: englishCardsGuide,
       source: englishCardsSource,
-      title: "Resource Cards",
-      summary: "Responsive cluster cards with live power progress, inline online switch, and quick inspection drawer.",
-      components: ["Grid", "Card", "Progress", "Switch"],
+      title: "Resource cards",
+      summary: "Station and gateway status card grid, controlled tag overflow folding, and quick drawer power tuning.",
+      components: ["Card", "OverflowList", "Drawer"],
     },
     "zh-CN": {
       demo: ChineseCards,
       guide: chineseCardsGuide,
       source: chineseCardsSource,
       title: "资源卡片页",
-      summary: "多列响应式场站/设备卡片网格，融合负载进度、在线启停与抽屉巡检。",
-      components: ["Grid", "Card", "Progress", "Switch"],
+      summary: "场站/设备状态卡片网格、标签溢出折叠与单卡快捷巡检。",
+      components: ["Card", "OverflowList", "Drawer"],
     },
   },
   [detailPracticeRoute]: {
@@ -168,17 +168,17 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishDetail,
       guide: englishDetailGuide,
       source: englishDetailSource,
-      title: "Business Detail",
-      summary: "Lifecycle Steps header, structured Descriptions archive, verification checklist, and audit Timeline.",
-      components: ["Steps", "Descriptions", "Tabs", "Timeline"],
+      title: "Business detail",
+      summary: "Object header status and primary actions, lifecycle steps, grouped metadata, and audit trail.",
+      components: ["PageHeader", "Descriptions", "Timeline"],
     },
     "zh-CN": {
       demo: ChineseDetail,
       guide: chineseDetailGuide,
       source: chineseDetailSource,
       title: "业务详情页",
-      summary: "顶部生命周期步骤条、结构化档案描述、核验清单与审计时间线留痕。",
-      components: ["Steps", "Descriptions", "Tabs", "Timeline"],
+      summary: "对象头部状态与主操作、生命周期步骤、分组描述与审计轨迹。",
+      components: ["PageHeader", "Descriptions", "Timeline"],
     },
   },
   [formPracticeRoute]: {
@@ -187,17 +187,17 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishForm,
       guide: englishFormGuide,
       source: englishFormSource,
-      title: "Step Form",
-      summary: "3-step guided creation with local draft persistence, summary verification, and gateway retry recovery.",
-      components: ["Steps", "Form", "PeopleSelect", "Result"],
+      title: "Multi-step project form",
+      summary: "Staged validation, owner and date range pickers, local draft recovery, and submit retry.",
+      components: ["Steps", "Form", "PeopleSelect", "DateRange"],
     },
     "zh-CN": {
       demo: ChineseForm,
       guide: chineseFormGuide,
       source: chineseFormSource,
       title: "分步表单页",
-      summary: "三步引导录入、草稿保存恢复、提交前摘要核对与异常重试闭环。",
-      components: ["Steps", "Form", "PeopleSelect", "Result"],
+      summary: "分步校验、人员与周期选择、本地草稿恢复及提交确认重试。",
+      components: ["Steps", "Form", "PeopleSelect", "DateRange"],
     },
   },
   [resultPracticeRoute]: {
@@ -206,17 +206,17 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishResult,
       guide: englishResultGuide,
       source: englishResultSource,
-      title: "Results & Recovery",
-      summary: "Unified feedback templates for submission receipts, partial warnings, 403 permission requests, and 500 retries.",
-      components: ["Result", "Alert", "Descriptions", "Tag"],
+      title: "Results and recovery",
+      summary: "Submission receipts, 403 permission guidance, 500 error retries, 404 fallback, and empty filter recovery.",
+      components: ["Result", "Empty"],
     },
     "zh-CN": {
       demo: ChineseResult,
       guide: chineseResultGuide,
       source: chineseResultSource,
       title: "结果与异常页",
-      summary: "覆盖提交回执、降级预警、403 权限申请与 500 故障自愈的标准反馈页。",
-      components: ["Result", "Alert", "Descriptions", "Tag"],
+      summary: "提交成功反馈、403 无权限引导、服务异常重试与空结果恢复。",
+      components: ["Result", "Empty"],
     },
   },
   [alarmPracticeRoute]: {
@@ -225,17 +225,17 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishAlarm,
       guide: englishAlarmGuide,
       source: englishAlarmSource,
-      title: "Alarms & Incident Ops",
-      summary: "P0/P1 severity triage table with non-disruptive Drawer dispatch, telemetry snapshot, and recovery log.",
-      components: ["Alert", "Table", "Drawer", "Timeline"],
+      title: "Alarms and tickets",
+      summary: "Severity-graded alarm console, drawer-based engineer dispatch, and end-to-end resolution timeline.",
+      components: ["Alert", "Table", "Drawer", "PeopleSelect"],
     },
     "zh-CN": {
       demo: ChineseAlarm,
       guide: chineseAlarmGuide,
       source: chineseAlarmSource,
       title: "告警与工单运维",
-      summary: "P0/P1 分级监控列表配合不跳页抽屉派单、报文快照与排障时间线闭环。",
-      components: ["Alert", "Table", "Drawer", "Timeline"],
+      summary: "分级告警监控台、抽屉式工单指派转派与全链路处置时间线。",
+      components: ["Alert", "Table", "Drawer", "PeopleSelect"],
     },
   },
   [approvalPracticeRoute]: {
@@ -244,17 +244,17 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishApproval,
       guide: englishApprovalGuide,
       source: englishApprovalSource,
-      title: "Approvals & Workflow",
-      summary: "Master-detail approval workbench supporting sign-off, rejection comments, and co-signer escalation.",
-      components: ["List", "Steps", "Descriptions", "Dialog"],
+      title: "Approvals and workflows",
+      summary: "Pending and processed queue tabs, Split master-detail order review, workflow steps, and decision notes.",
+      components: ["Tabs", "Split", "Steps", "Descriptions"],
     },
     "zh-CN": {
       demo: ChineseApproval,
       guide: chineseApprovalGuide,
       source: chineseApprovalSource,
       title: "审批与流程流转",
-      summary: "左列待办队列与右侧审批单详情联动，支持通过、驳回留痕与加签转交。",
-      components: ["List", "Steps", "Descriptions", "Dialog"],
+      summary: "待办/已办视图切换、Split 主从单据核对、节点进度与审批意见。",
+      components: ["Tabs", "Split", "Steps", "Descriptions"],
     },
   },
   [warehousePracticeRoute]: {
@@ -263,17 +263,17 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishWarehouse,
       guide: englishWarehouseGuide,
       source: englishWarehouseSource,
-      title: "Warehouse & Asset Flow",
-      summary: "Spare-parts & battery asset ledger with safety stock indicators and cross-depot transfer drawer.",
-      components: ["Statistic", "Table", "Progress", "Drawer"],
+      title: "Warehouse and asset flow",
+      summary: "In-stock and in-transit KPIs, spare-part stock ledger, new transfer orders, and attachment uploads.",
+      components: ["Statistic", "Tabs", "Table", "Upload"],
     },
     "zh-CN": {
       demo: ChineseWarehouse,
       guide: chineseWarehouseGuide,
       source: chineseWarehouseSource,
       title: "仓配与资产流转",
-      summary: "备件与电池资产台账、安全库存水位预警及跨仓调拨出入库流水管理。",
-      components: ["Statistic", "Table", "Progress", "Drawer"],
+      summary: "在库/在途资产统计、备件库存台账、新建调拨流转单与附件上传。",
+      components: ["Statistic", "Tabs", "Table", "Upload"],
     },
   },
   [strategyPracticeRoute]: {
@@ -282,17 +282,17 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishStrategy,
       guide: englishStrategyGuide,
       source: englishStrategySource,
-      title: "Hierarchy & Strategy",
-      summary: "Resizable Split layout pairing left organization/device Tree with right scoped rule table & Drawer tuning.",
-      components: ["Split", "Tree", "Table", "Switch"],
+      title: "Category tree and policy config",
+      summary: "Resizable left-tree / right-table linkage, inline rule switches, and threshold parameter drawer.",
+      components: ["Split", "Tree", "Switch", "Drawer"],
     },
     "zh-CN": {
       demo: ChineseStrategy,
       guide: chineseStrategyGuide,
       source: chineseStrategySource,
       title: "树形分类与策略配置",
-      summary: "可拖拽左树右表联动架构，按层级作用域启停规则或抽屉微调阈值参数。",
-      components: ["Split", "Tree", "Table", "Switch"],
+      summary: "可拖拽左树右表联动、规则行内启停开关与阈值参数抽屉配置。",
+      components: ["Split", "Tree", "Switch", "Drawer"],
     },
   },
   [schedulePracticeRoute]: {
@@ -301,17 +301,17 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishSchedule,
       guide: englishScheduleGuide,
       source: englishScheduleSource,
-      title: "Inspection Scheduling",
-      summary: "Visual Scheduler timeline for station maintenance & firmware windows with conflict-aware task creation.",
-      components: ["Scheduler", "RadioGroup", "Dialog", "PeopleSelect"],
+      title: "Inspection scheduling",
+      summary: "Visual calendar shift view, layer filtering, and quick inspection task assignment dialog.",
+      components: ["Scheduler", "Dialog", "PeopleSelect"],
     },
     "zh-CN": {
       demo: ChineseSchedule,
       guide: chineseScheduleGuide,
       source: chineseScheduleSource,
       title: "巡检计划与排期",
-      summary: "基于 Scheduler 日历画布统筹场站巡检与固件维护窗口，支持图层过滤与快捷排班。",
-      components: ["Scheduler", "RadioGroup", "Dialog", "PeopleSelect"],
+      summary: "可视化日历排班视图、班组筛选及巡检任务快捷排期指派。",
+      components: ["Scheduler", "Dialog", "PeopleSelect"],
     },
   },
 };
@@ -423,7 +423,7 @@ export function PracticesOutline({
   return (
     <>
       <p className="toc-title">{english ? "On this page" : "本页目录"}</p>
-      {headings.map(heading => (
+      {headings.map((heading) => (
         <a key={heading.id} href={"#" + heading.id} className={activeId === heading.id ? "active" : undefined}>
           {heading.title}
         </a>
@@ -445,8 +445,8 @@ export function PracticesPage({ english, route }: { english: boolean; route: str
         <h1 className="ds-md-heading ds-md-h1">{english ? "Business Scenarios & Best Practices" : "业务场景与最佳实践"}</h1>
         <p>
           {english
-            ? "11 high-frequency enterprise web page patterns (6 core base patterns + 5 operations domain workflows) built with concise, idiomatic Cedar React components."
-            : "提炼自真实中后台与运维工程的 11 类高频页面范式（6 类通用基础场景 + 5 类核心业务场景），全部采用 Cedar React 最新高阶语义组件与精简状态闭环构建。"}
+            ? "11 high-frequency enterprise and operations page patterns (6 core base patterns + 5 domain workflows) built exclusively with idiomatic Cedar React components."
+            : "基于真实中后台与运维业务提炼的 11 类高频页面范式（6 类通用基础场景 + 5 类核心业务场景），全部采用 Cedar React 最新组件体系构建。"}
         </p>
         <div style={{ marginBottom: 16, display: "flex", gap: 8, flexWrap: "wrap" }}>
           {([
@@ -510,6 +510,48 @@ export function PracticesPage({ english, route }: { english: boolean; route: str
             );
           })}
         </div>
+
+        <h2 className="ds-md-heading ds-md-h2">{english ? "Core Design Principles" : "核心设计准则"}</h2>
+        {english ? (
+          <ol>
+            <li>
+              <strong>Prefer high-level semantic components</strong>: Use <code>FilterForm</code> for query bars,{" "}
+              <code>Section</code> / <code>Paper</code> for content regions, <code>Split</code> for resizable panes,{" "}
+              <code>PeopleSelect</code> for assignees, and <code>Scheduler</code> for calendar shifts.
+            </li>
+            <li>
+              <strong>Clear overlay boundaries</strong>: Use <code>Dialog</code> for lightweight 1-3 field confirmations
+              or single-step forms; use <code>Drawer</code> for multi-section forms, timelines, or contextual dispatch.
+            </li>
+            <li>
+              <strong>Complete state loops</strong>: Explicitly cover empty filters (<code>Empty</code>), secondary
+              confirmations (<code>Popconfirm</code>), and 403 / failure recovery (<code>Result</code>).
+            </li>
+            <li>
+              <strong>Shared desktop & mobile mental model</strong>: Share the same 11 scenario categories and semantic
+              statuses with Maple mobile while optimizing desktop views for batch governance and multi-dimensional setup.
+            </li>
+          </ol>
+        ) : (
+          <ol>
+            <li>
+              <strong>优先使用高阶语义组件</strong>：筛选栏统一使用 <code>FilterForm</code>，内容分区使用{" "}
+              <code>Section</code> / <code>Paper</code>，左右分栏使用 <code>Split</code>，人员指派使用{" "}
+              <code>PeopleSelect</code>，排班排期使用 <code>Scheduler</code>，避免手写繁琐布局。
+            </li>
+            <li>
+              <strong>浮层边界清晰</strong>：3 个字段以内的轻量确认或单步录入用 <code>Dialog</code>
+              ；含多分组表单、流转时间线或关联明细的上下文处置统一用 <code>Drawer</code>。
+            </li>
+            <li>
+              <strong>状态闭环完备</strong>：列表、详情与表单均需显式覆盖筛选空态（<code>Empty</code>）、提交防重、二次确认（
+              <code>Popconfirm</code>）及 403/失败恢复（<code>Result</code>）。
+            </li>
+            <li>
+              <strong>双端同源心智</strong>：与移动端 Maple 共享同一套 11 类业务场景分类与语义状态，桌面端聚焦批量治理与多维配置，移动端聚焦现场处置与触控流转。
+            </li>
+          </ol>
+        )}
       </main>
     );
   }
@@ -523,7 +565,17 @@ export function PracticesPage({ english, route }: { english: boolean; route: str
     switch (path) {
       case formPracticeRoute: {
         const FormDemo = examples[path][language].demo;
-        return <FormDemo key={routeKey} resultHref={(id: string) => projectHref(resultPracticeRoute, id)} />;
+        return (
+          <FormDemo
+            key={routeKey}
+            detailHref={detailHref}
+            resultHref={(id: string) => projectHref(resultPracticeRoute, id)}
+          />
+        );
+      }
+      case detailPracticeRoute: {
+        const DetailDemo = examples[path][language].demo;
+        return <DetailDemo key={routeKey} listHref={docsHref(listPracticeRoute, language)} />;
       }
       case resultPracticeRoute: {
         const ResultDemo = examples[path][language].demo;

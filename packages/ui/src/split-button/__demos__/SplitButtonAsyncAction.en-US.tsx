@@ -1,30 +1,43 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import Message from "@cedar-design/ui-react/message";
+import "@cedar-design/ui-react/message/style";
 
 export default function SplitButtonAsyncAction() {
-  const [pending, setPending] = useState(false);
   const [completed, setCompleted] = useState(0);
-  const [drafts, setDrafts] = useState(0);
-  const job = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(job.current), []);
+  const [publishing, setPublishing] = useState(false);
 
-  function publish() {
-    if (job.current !== undefined) return;
-    setPending(true);
-    job.current = setTimeout(() => {
-      job.current = undefined;
-      setCompleted(value => value + 1);
-      setPending(false);
-    }, 1200);
-  }
+  const publish = async () => {
+    if (publishing) return;
+    setPublishing(true);
+    try {
+      await new Promise<void>((resolve) => setTimeout(resolve, 800));
+      setCompleted((value) => value + 1);
+      Message.info("Published");
+    } finally {
+      setPublishing(false);
+    }
+  };
+  const handleSelect = (_value: unknown, option: { label?: unknown }) => {
+    Message.info(String(option.label));
+  };
+
   return (
-    <CSpace align="center" size={12}>
-      <CSplitButton buttonProps={{ loading: pending }} onClick={publish}
-        triggerButtonProps={{ "aria-label": "Publish menu" }}
-        onSelect={() => setDrafts(count => count + 1)}
-        content={<CMenuOption value="draft">Save as draft</CMenuOption>}>
+    <CSpace direction="column" align="flex-start">
+      <CSplitButton
+        buttonProps={{ loading: publishing }}
+        onClick={publish}
+        onSelect={handleSelect}
+        content={
+          <>
+            <CMenuOption label="Save draft" value="draft" />
+            <CMenuOption label="Save and publish" value="publish" />
+            <CMenuOption label="Unavailable" value="restricted" disabled />
+          </>
+        }
+      >
         Publish
       </CSplitButton>
-      <output aria-live="polite">Published {completed} · Drafts {drafts}</output>
+      <span aria-live="polite">Completed: {completed}</span>
     </CSpace>
   );
 }

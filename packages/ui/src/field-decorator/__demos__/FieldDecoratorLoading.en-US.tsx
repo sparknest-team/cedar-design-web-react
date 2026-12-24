@@ -1,37 +1,56 @@
 import { useState } from "react";
 import type { FieldDecoratorLoadingMode } from "@cedar-design/ui-react/field-decorator";
 
-const services = [{ label: "Store pickup", value: "pickup" }];
-
 export default function SharedFieldLoading() {
   const [busy, setBusy] = useState(true);
   const [mode, setMode] = useState<FieldDecoratorLoadingMode>("line");
-  const [text, setText] = useState("Keep this dispatch draft");
-  const loading = {loading: busy, loadingMode: mode};
-  return <div>
-    <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-      <CCheckbox checked={busy} onValueChange={checked => setBusy(checked === true)}>Loading</CCheckbox>
+  const [text, setText] = useState("Editable while loading");
+  return (
+    <CSpace direction="column" size={16}>
+      <CSpace>
+        <CSwitch value={busy} onValueChange={(next) => setBusy(next === true)} />
+        Loading
+      </CSpace>
       <CRadioGroup
-        variant="enclosed"
-        size="sm"
-        aria-label="Loading style"
         value={mode}
-        options={[
-          { label: "Progress line", value: "line" },
-          { label: "Indicator", value: "default" },
-        ]}
-        onValueChange={next => setMode(next === "default" ? "default" : "line")}
+        onValueChange={(next) => setMode(next === "default" ? "default" : "line")}
+        options={["default", "line"]}
+        variant="enclosed"
+        aria-label="Field loading layout"
       />
-    </div>
-    <div style={{ display: "grid", maxWidth: 460, gap: 12, marginBlockStart: 12 }}>
-      <CInput {...loading} hint clearable placeholder="Dispatch draft"
-        value={text} onValueChange={value => setText(value ?? "")}
-        loadingIcon={<span aria-hidden="true">↻</span>} />
-      <CTextarea {...loading} hint editMode="direct" rows={2} placeholder="Multiline notes" />
-      <CSelect {...loading} editMode="direct" options={services} aria-label="Pickup method"
-        placeholder="Pickup method" />
-      <CDate {...loading} editMode="direct" aria-label="Delivery date"
-        placeholder="Delivery date" />
-    </div>
-  </div>;
+      <CForm layout="vertical">
+        <CFormItem label="Item">
+          <CInput
+            value={text}
+            onValueChange={(next) => setText(next ?? "")}
+            loading={busy}
+            loadingMode={mode}
+          />
+        </CFormItem>
+        <CFormItem label="Multiline text">
+          <CTextarea
+            value={text}
+            onValueChange={(next) => setText(next ?? "")}
+            loading={busy}
+            loadingMode={mode}
+          />
+        </CFormItem>
+        <CFormItem label="Select">
+          <CSelect
+            editMode="direct"
+            options={[{ label: "Item", value: "a" }]}
+            loading={busy}
+            loadingMode={mode}
+          />
+        </CFormItem>
+        <CFormItem label="Date">
+          <CDate editMode="direct" loading={busy} loadingMode={mode} />
+        </CFormItem>
+      </CForm>
+      <p>
+        The loading state uses the same FieldDecorator to control appearance independently. To disable interaction, set
+        disabled or readOnly.
+      </p>
+    </CSpace>
+  );
 }

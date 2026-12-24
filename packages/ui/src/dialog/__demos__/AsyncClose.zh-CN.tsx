@@ -1,31 +1,43 @@
 import { useState } from "react";
 import type { DialogBeforeClose } from "@cedar-design/ui-react/dialog";
 
-const wait: DialogBeforeClose = (_payload, done, { signal }) => {
+const beforeClose: DialogBeforeClose = (_payload, done, { signal }) => {
   const timer = setTimeout(done, 1000);
   signal.addEventListener("abort", () => clearTimeout(timer), { once: true });
 };
-const waitOnConfirm: DialogBeforeClose = (payload, done, context) => {
-  if (payload.action === "confirm") return wait(payload, done, context);
-  done();
+
+const buttonLoadingClose: DialogBeforeClose = (payload, done, context) => {
+  if (payload.action !== "confirm") {
+    done();
+    return;
+  }
+  return beforeClose(payload, done, context);
 };
 
 export default function AsyncClose() {
-  const [open, setOpen] = useState(false);
-  const [allActions, setAllActions] = useState(true);
-  function show(all: boolean) {
-    setAllActions(all);
-    setOpen(true);
-  }
+  const [asyncOpen, setAsyncOpen] = useState(false);
+  const [loadingOpen, setLoadingOpen] = useState(false);
+
   return (
     <>
       <CSpace>
-        <CButton onClick={() => show(true)}>异步关闭</CButton>
-        <CButton onClick={() => show(false)}>按钮加载</CButton>
+        <CButton onClick={() => setAsyncOpen(true)}>异步关闭</CButton>
+        <CButton onClick={() => setLoadingOpen(true)}>按钮加载</CButton>
       </CSpace>
-      <CDialog open={open} onOpenChange={setOpen} beforeClose={allActions ? wait : waitOnConfirm}
-        title={allActions ? "异步关闭" : "按钮加载"}
-        message={allActions ? "所有操作都等待异步任务完成。" : "任务运行期间，确认按钮显示加载状态。"} />
+      <CDialog
+        open={asyncOpen}
+        onOpenChange={setAsyncOpen}
+        title="异步关闭"
+        message="所有操作都等待异步任务完成。"
+        beforeClose={beforeClose}
+      />
+      <CDialog
+        open={loadingOpen}
+        onOpenChange={setLoadingOpen}
+        title="按钮加载"
+        message="任务运行期间，确认按钮显示加载状态。"
+        beforeClose={buttonLoadingClose}
+      />
     </>
   );
 }

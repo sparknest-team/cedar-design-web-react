@@ -5,7 +5,7 @@ export default function Padding() {
   return (
     <>
       <CSpace><CButton onClick={() => setOpen(true)}>打开对话框</CButton></CSpace>
-      <CDialog open={open} onOpenChange={setOpen} title="no-padding" bodyStyle={{ padding: 0 }}>
+      <CDialog open={open} onOpenChange={setOpen} title="无内边距" bodyStyle={{ padding: 0 }}>
         <div>可以根据场景自定义对话框正文，点击确认按钮后将立即关闭。</div>
       </CDialog>
     </>

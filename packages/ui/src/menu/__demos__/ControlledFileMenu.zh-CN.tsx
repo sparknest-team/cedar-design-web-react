@@ -1,24 +1,31 @@
 import { useState } from "react";
 
-const actions = [
-  { value: "copy", label: "复制链接" },
-  { value: "archive", label: "归档" },
-];
-
 export default function ControlledFileMenu() {
   const [open, setOpen] = useState(false);
-  const [keepOpen, setKeepOpen] = useState(false);
-  const [escapeCount, setEscapeCount] = useState(0);
+
   return (
-    <div style={{ display: "grid", gap: 8 }}>
-      <CCheckbox checked={keepOpen} onValueChange={checked => setKeepOpen(checked === true)}>
-        保持菜单打开
-      </CCheckbox>
-      <CMenu open={open} onOpenChange={next => { if (next || !keepOpen) setOpen(next); }}
-        onKeyEscape={() => setEscapeCount(count => count + 1)} options={actions}>
-        <CButton>文件操作</CButton>
+    <CSpace direction="column">
+      <CButton
+        onMouseDown={(event) => event.stopPropagation()}
+        onClick={(event) => {
+          event.stopPropagation();
+          setOpen((prev) => !prev);
+        }}
+      >
+        {open ? "关闭菜单" : "打开菜单"}
+      </CButton>
+      <CMenu
+        open={open}
+        onOpenChange={setOpen}
+        content={
+          <>
+            <CMenuOption label="Option 1" />
+            <CMenuOption label="Option 2" />
+          </>
+        }
+      >
+        <CButton>菜单触发器</CButton>
       </CMenu>
-      <output aria-live="polite">收到 Escape 的次数: {escapeCount}</output>
-    </div>
+    </CSpace>
   );
 }

@@ -1,115 +1,137 @@
 import { useState } from "react";
 import { Message, type ResultStatus } from "@cedar-design/ui-react";
 
-type Mode = "success" | "warning" | "403" | "500";
+type SceneKey = "success" | "forbidden" | "error" | "notfound" | "empty";
 
-const configs: Record<Mode, { status: ResultStatus; title: string; subtitle: string; code: string; cta: string }> = {
+interface PresetConfig {
+  status: ResultStatus;
+  title: string;
+  subtitle: string;
+  primary: string;
+  secondary: string;
+}
+
+const presets: Record<Exclude<SceneKey, "empty">, PresetConfig> = {
   success: {
     status: "success",
-    title: "电价策略批次下发成功",
-    subtitle: "华东大区 42 座在网超充站已完成峰谷费率表同步并生成审计回执。",
-    code: "RECEIPT-2026-8841",
-    cta: "核对策略生效流水",
+    title: "配价策略已发布生效",
+    subtitle: "单号 PRC-2026-1208 · 已同步下发至华东 42 座场站终端",
+    primary: "查看生效场站",
+    secondary: "返回策略列表",
   },
-  warning: {
+  forbidden: {
     status: "warning",
-    title: "策略部分生效（2 座场站离线待补发）",
-    subtitle: "40 座场站已实时生效，2 座场站因隧道弱网已转入后台断点续传队列。",
-    code: "QUEUE-RETRY-02",
-    cta: "立即触发补发",
+    title: "403 暂无访问权限",
+    subtitle: "当前账号缺少「资产调拨审批 (asset:approve)」角色授权，请联系部门管理员或发起权限申请。",
+    primary: "发起权限申请",
+    secondary: "返回工作台",
   },
-  "403": {
-    status: "403",
-    title: "暂无跨大区高压配电参数修改权限",
-    subtitle: "当前账号仅具备「华东只读巡检员」角色，修改需申请「区域调度主管」授权。",
-    code: "AUTH-ROLE-EAST-OPS",
-    cta: "一键发起权限申请",
+  error: {
+    status: "danger",
+    title: "网关状态同步失败",
+    subtitle: "TraceID: 9f82c4e1 · 上游设备指令中心响应超时，请稍后重试。",
+    primary: "立即重试",
+    secondary: "复制诊断信息",
   },
-  "500": {
-    status: "500",
-    title: "边缘遥测聚合服务响应超时",
-    subtitle: "时序数据库节点正在主从切换，请稍后重试或复制诊断单号联系值班 SRE。",
-    code: "TRACE-9920-503",
-    cta: "重新拉取遥测连接",
+  notfound: {
+    status: "question",
+    title: "404 页面不存在或已迁移",
+    subtitle: "你访问的路由地址可能已变更，请从左侧导航重新进入对应业务模块。",
+    primary: "回到首页",
+    secondary: "打开场景总览",
   },
 };
 
 export default function ProjectResult({
   detailHref,
   listHref,
+  dashboardHref,
 }: {
   detailHref?: (id: string) => string;
   listHref?: string;
   formHref?: string;
   dashboardHref?: string;
 } = {}) {
-  const [mode, setMode] = useState<Mode>("success");
-  const current = configs[mode];
+  const [scene, setScene] = useState<SceneKey>("success");
 
-  function handlePrimaryAction() {
-    if (mode === "500" || mode === "warning") {
-      setMode("success");
-      Message.success("重试成功，全部节点已恢复正常同步");
-    } else {
-      Message.success(`已执行：${current.cta}`);
-    }
+  function triggerAction(label: string) {
+    Message.info(`已触发动作：${label}`);
   }
 
+  const current = scene === "empty" ? null : presets[scene];
+
   return (
-    <CSpace direction="column" block size="md">
+    <CSpace direction="column" block size="lg">
       <CPageHeader
-        title="业务结果与异常恢复"
-        subtitle="覆盖成功回执、部分降级、403 权限申请与 500 故障自愈"
+        title="结果与异常恢复规范"
+        subtitle="覆盖办理回执、403 无权限、500 故障重试、404 与筛选空态"
+        showBack={false}
         extra={
           <CRadioGroup
-            aria-label="结果态切换"
+            aria-label="结果场景切换"
             variant="enclosed"
-            value={mode}
+            value={scene}
             options={[
-              { label: "提交成功", value: "success" },
-              { label: "部分降级", value: "warning" },
-              { label: "403 无权限", value: "403" },
-              { label: "500 服务异常", value: "500" },
+              { label: "办理成功", value: "success" },
+              { label: "403 无权限", value: "forbidden" },
+              { label: "服务异常", value: "error" },
+              { label: "404 丢失", value: "notfound" },
+              { label: "筛选空态", value: "empty" },
             ]}
-            onValueChange={(val) => setMode(val as Mode)}
+            onValueChange={(val) => setScene(val as SceneKey)}
           />
         }
       />
 
-      <CCard>
-        <CResult
-          status={current.status}
-          title={current.title}
-          subtitle={current.subtitle}
-          extra={
+      {scene === "empty" || !current ? (
+        <CCard>
+          <CEmpty description="当前筛选条件下未找到匹配记录">
             <CSpace>
-              <CButton status="primary" variant="default" onClick={handlePrimaryAction}>
-                {current.cta}
+              <CButton status="primary" variant="outline" onClick={() => triggerAction("清空筛选条件")}>
+                清空筛选条件
               </CButton>
               {listHref && (
                 <CLink data-docs-link href={listHref} status="primary">
-                  返回场站列表
-                </CLink>
-              )}
-              {detailHref && (
-                <CLink data-docs-link href={detailHref("ST-101")} status="primary">
-                  查看关联单据
+                  返回查询列表
                 </CLink>
               )}
             </CSpace>
-          }
-        >
-          <CDescriptions
-            bordered
-            column={{ xs: 1, md: 3 }}
-            data={[
-              { label: "追踪/回执编号", value: current.code },
-              { label: "触发时间", value: "2026-12-21 17:45:12" },
-              { label: "责任值班组", value: "华东能源调度中心 · 一线值班组" },
-            ]}
+          </CEmpty>
+        </CCard>
+      ) : (
+        <CCard>
+          <CResult
+            status={current.status}
+            title={current.title}
+            subtitle={current.subtitle}
+            extra={
+              <CSpace wrap>
+                <CButton variant="outline" onClick={() => triggerAction(current.secondary)}>
+                  {current.secondary}
+                </CButton>
+                <CButton status="primary" variant="default" onClick={() => triggerAction(current.primary)}>
+                  {current.primary}
+                </CButton>
+                {scene === "success" && detailHref && (
+                  <CLink data-docs-link href={detailHref("PRC-2026-1208")} status="primary">
+                    查看单据详情
+                  </CLink>
+                )}
+                {scene === "forbidden" && dashboardHref && (
+                  <CLink data-docs-link href={dashboardHref} status="primary">
+                    打开运营工作台
+                  </CLink>
+                )}
+                {listHref && (
+                  <CLink data-docs-link href={listHref} status="primary">
+                    进入场站列表
+                  </CLink>
+                )}
+              </CSpace>
+            }
           />
-        </CResult>
-      </CCard>
+        </CCard>
+      )}
     </CSpace>
   );
 }

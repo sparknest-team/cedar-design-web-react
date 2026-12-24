@@ -1,24 +1,72 @@
 import { useState } from "react";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
+import type { SearchField, SearchResult } from "@cedar-design/ui-react/search";
 
-const fields = [
-  { value: "summary", label: "Title", placeholder: "Enter ticket title" },
-  { value: "key", label: "Ticket ID", placeholder: "Enter ticket ID" },
+const inputStyle = { width: "420px", maxWidth: "100%" };
+const fields: SearchField[] = [
+  {
+    value: "id",
+    label: "Device ID",
+    placeholder: "Enter device ID",
+  },
+  {
+    value: "name",
+    label: "Device name",
+    placeholder: "Enter device name",
+  },
+  {
+    value: "desc",
+    label: "Device description",
+    placeholder: "Enter device description",
+  },
 ];
 
 export default function TicketSearchFields() {
-  const [submitted, setSubmitted] = useState("");
+  const [keyword, setKeyword] = useState<string | null>("");
+  const [modelField, setModelField] = useState("name");
   const [model, setModel] = useState<Record<string, unknown>>({});
+  const [recentSearches, setRecentSearches] = useState<string[]>([
+    "Device A",
+    "Device B",
+    "Device C",
+  ]);
+  const [latestChange, setLatestChange] = useState("");
+  const [latestResult, setLatestResult] = useState<SearchResult>();
+
+  function handleSearch(data: SearchResult) {
+    setRecentSearches(data.recentSearches);
+    setLatestResult(data);
+  }
+
+  function resetModel() {
+    setModel({});
+    setKeyword("");
+  }
+
   return (
-    <CConfigProvider locale={cedarEnUS}>
+    <CSpace direction="column">
+      <CSearch
+        value={keyword}
+        onValueChange={setKeyword}
+        modelField={modelField}
+        onModelFieldChange={setModelField}
+        model={model}
+        onModelChange={setModel}
+        style={inputStyle}
+        fields={fields}
+        recentSearches={recentSearches}
+        selectStyle={{ minWidth: "140px" }}
+        defaultField="name"
+        placeholder="Enter search text"
+        aria-label="Device search"
+        searchButton
+        onChange={(value) => setLatestChange(value ?? "")}
+        onSearch={handleSearch}
+      />
       <div>
-        <CSearch aria-label="Ticket keyword" fields={fields} model={model} onModelChange={setModel}
-          searchButton buttonText="Find" onSearch={result => {
-            const label = fields.find(field => field.value === result.modelField)?.label;
-            setSubmitted([label, result.modelValue].filter(Boolean).join(" · "));
-          }} />
-        <output aria-live="polite">{submitted || "—"}</output>
+        <CButton onClick={resetModel}>Reset Model</CButton>
       </div>
-    </CConfigProvider>
+      <div>Last submission: {latestChange || "-"}</div>
+      {latestResult && <pre>{JSON.stringify(latestResult, null, 2)}</pre>}
+    </CSpace>
   );
 }

@@ -1,41 +1,79 @@
 import { useState } from "react";
 
 const people = [
-  { value: "lin", label: "陈琳" },
-  { value: "ada", label: "艾达" },
-  { value: "bob", label: "鲍勃" },
+  { value: "xiaoming", label: "小明" },
+  { value: "xiaohong", label: "小红" },
+  { value: "lisi", label: "李四" },
 ];
 
 function searchPeople(query: string, { signal }: { signal: AbortSignal }) {
-  signal.throwIfAborted();
-  return new Promise<typeof people>((resolve, reject) => {
-    const queryText = query.toLowerCase();
-    const timer = window.setTimeout(() => {
-      signal.removeEventListener("abort", abort);
-      resolve(people.filter((person) => person.value.includes(queryText) || person.label.toLowerCase().includes(queryText)));
-    }, queryText === "a" ? 650 : 230);
-    function abort() {
-      window.clearTimeout(timer);
-      reject(signal.reason);
-    }
-    signal.addEventListener("abort", abort, { once: true });
+  return new Promise<typeof people>((resolve) => {
+    const finish = () => {
+      signal.removeEventListener("abort", cancel);
+      const keyword = query.toLowerCase();
+      resolve(
+        people.filter(
+          (person) =>
+            person.value.includes(keyword) || person.label.includes(query),
+        ),
+      );
+    };
+    const timer = setTimeout(
+      finish,
+      query.toLowerCase().startsWith("x") ? 1400 : 450,
+    );
+    const cancel = () => {
+      clearTimeout(timer);
+      resolve([]);
+    };
+    if (signal.aborted) cancel();
+    else signal.addEventListener("abort", cancel, { once: true });
   });
 }
 
 export default function SearchMentionCandidates() {
-  const [query, setQuery] = useState("");
+  const [localValue, setLocalValue] = useState<string | null>("");
+  const [remoteValue, setRemoteValue] = useState<string | null>("");
+  const [autoValue, setAutoValue] = useState<string | null>("");
+
   return (
-    <CSpace direction="column" size={8}>
-      <CMention options={people} aria-label="本地候选" placeholder="输入 @lin 或姓名" />
+    <CSpace direction="column" style={{ width: "100%" }} size={12}>
+      <p>
+        本地候选按账号或姓名筛选；异步搜索时可快速从 @xi 改为
+        @lisi，观察下拉加载和最新结果。
+      </p>
       <CMention
-        options={searchPeople}
-        minSearchLength={1}
-        searchDelay={120}
-        aria-label="远程候选"
-        placeholder="先输入 @a，再输入 @bob"
-        onSearch={(nextQuery) => setQuery(nextQuery)}
+        value={localValue}
+        onValueChange={setLocalValue}
+        atomic
+        options={people}
+        aria-label="本地人员搜索"
       />
-      <output aria-live="polite">{query}</output>
+      <CMention
+        value={remoteValue}
+        onValueChange={setRemoteValue}
+        atomic
+        options={searchPeople}
+        minSearchLength={2}
+        aria-label="异步人员搜索"
+      />
+      <p>唯一候选自动提交</p>
+      <CMention
+        value={autoValue}
+        onValueChange={setAutoValue}
+        atomic
+        options={searchPeople}
+        minSearchLength={2}
+        searchDelay={250}
+        autoCommitSingle
+        aria-label="唯一结果自动提交"
+      />
+      <div>
+        本地保存值：<code data-local-value>{localValue}</code>
+      </div>
+      <div>
+        异步保存值：<code data-remote-value>{remoteValue}</code>
+      </div>
     </CSpace>
   );
 }

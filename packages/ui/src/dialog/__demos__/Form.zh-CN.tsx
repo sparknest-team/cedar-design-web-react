@@ -18,13 +18,17 @@ export default function Form() {
       <CButton onClick={() => setOpen(true)}>打开表单对话框</CButton>
       <CDialog open={open} onOpenChange={setOpen} title="对话框表单" beforeClose={beforeClose}>
         <CForm model={values}>
-          <CForm.Item field="name" label="姓名">
+          <CFormItem field="name" label="姓名">
             <CInput value={values.name} onValueChange={name => setValues(previous => ({ ...previous, name: name ?? "" }))} />
-          </CForm.Item>
-          <CForm.Item field="post" label="岗位">
-            <CSelect value={values.post} onValueChange={post => setValues(previous => ({ ...previous, post: String(post ?? "") }))}
-              options={Array.from({ length: 4 }, (_, i) => ({ label: "岗位" + (i + 1), value: "post" + (i + 1) }))} />
-          </CForm.Item>
+          </CFormItem>
+          <CFormItem field="post" label="岗位">
+            <CSelect value={values.post} onValueChange={post => setValues(previous => ({ ...previous, post: String(post ?? "") }))}>
+              <COption value="post1">岗位 1</COption>
+              <COption value="post2">岗位 2</COption>
+              <COption value="post3">岗位 3</COption>
+              <COption value="post4">岗位 4</COption>
+            </CSelect>
+          </CFormItem>
         </CForm>
       </CDialog>
     </>

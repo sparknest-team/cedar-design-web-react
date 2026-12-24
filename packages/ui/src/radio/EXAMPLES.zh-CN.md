@@ -88,7 +88,7 @@
 
 ### 交互状态切换
 
-调整禁用（`disabled`）、只读（`readOnly`）与错误语义状态（`status="danger"`），用相同数据观察变化。控制区始终可用，可随时恢复编辑；错误外观本身不会触发表单校验。
+适用于互斥选项。调整禁用（`disabled`）与只读（`readOnly`），用相同数据观察变化。控制区始终可用，可随时恢复编辑。
 
 此外支持通过 `editMode`（`direct / click / dblclick`，未指定时继承 `FormItem`、`Form`，默认 `direct`）配置延迟编辑浮层，确认后才提交更新，取消或启用独立阅读态 `readPretty` 时丢弃草稿；可通过 `beforeCommit`、`open / defaultOpen / onOpenChange`、`renderRead`、`emptyValue` 以及异步 `options` 加载器与 `onLoadError` 进一步定制表单交互。
 

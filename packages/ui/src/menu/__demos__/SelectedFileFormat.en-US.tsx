@@ -1,23 +1,31 @@
 import { useState } from "react";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
+import type { MenuOptionData, MenuValue } from "@cedar-design/ui-react/menu";
 
-const options = [
-  { value: "csv", label: "CSV" },
-  { value: "pdf", label: "PDF" },
-  { value: "tsv", label: "TSV", disabled: true },
+const options: MenuOptionData[] = [
+  { label: "Edit", value: "edit" },
+  { label: "Copy", value: "copy" },
+  { label: "Remove", value: "delete" },
 ];
 
 export default function SelectedFileFormat() {
-  const [last, setLast] = useState("");
+  const [active, setActive] = useState<MenuValue>("edit");
+  const [selectedLabel, setSelectedLabel] = useState("Edit");
+
   return (
-    <CConfigProvider locale={cedarEnUS}>
-      <div>
-        <CMenu defaultValue="csv" options={options} hideOnSelect={false}
-          onSelect={value => setLast(String(value))}>
-          <CButton>Pick export format</CButton>
-        </CMenu>
-        <output aria-live="polite">{last}</output>
-      </div>
-    </CConfigProvider>
+    <CSpace direction="column">
+      <CMenu
+        modelValue={active}
+        onModelValueChange={setActive}
+        options={options}
+        onSelect={(_value, option) => {
+          setSelectedLabel(String(option.label ?? ""));
+        }}
+      >
+        <CButton>{selectedLabel || "Select an action"}</CButton>
+      </CMenu>
+      <span>
+        Current value: {String(active || "-")}, Recently selected: {selectedLabel || "-"}
+      </span>
+    </CSpace>
   );
 }

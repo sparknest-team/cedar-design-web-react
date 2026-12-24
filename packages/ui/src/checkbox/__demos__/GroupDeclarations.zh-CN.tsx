@@ -2,16 +2,16 @@ import { useState } from "react";
 import type { CheckboxValue } from "@cedar-design/ui-react/checkbox";
 
 const choices = ["1", "2", "3"];
-const plainOptions = ["Plain 1", "Plain 2", "Plain 3"];
-const options = choices.map(value => ({ value, label: `Option ${value}`, disabled: value === "3" }));
+const plainOptions = ["普通选项 1", "普通选项 2", "普通选项 3"];
+const options = choices.map(value => ({ value, label: `选项 ${value}`, disabled: value === "3" }));
 
 const sectionStyle = { minWidth: 0, maxWidth: "100%" };
 const headingStyle = { margin: "0 0 12px", fontSize: 14 };
 
 export default function GroupDeclarations() {
-  const [plain, setPlain] = useState<CheckboxValue[] | null>(["Plain 1"]);
+  const [plain, setPlain] = useState<CheckboxValue[] | null>(["普通选项 1"]);
   const [selected, setSelected] = useState<CheckboxValue[] | null>(["1"]);
-  const children = choices.map(value => <CCheckbox key={value} value={value}>Option {value}</CCheckbox>);
+  const children = choices.map(value => <CCheckbox key={value} value={value}>选项 {value}</CCheckbox>);
 
   return <div style={{ ...sectionStyle, display: "grid", gap: 24 }}>
     <section style={sectionStyle} data-comparison-scene="checkbox-group">

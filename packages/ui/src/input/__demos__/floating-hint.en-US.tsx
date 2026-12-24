@@ -25,7 +25,7 @@ export default function DemoFloatingHint() {
         hint
         placeholder="Phone with prefix"
         clearable
-        prefix={<> +86 </>}
+        prefix="+86"
       />
     </CSpace>
   );

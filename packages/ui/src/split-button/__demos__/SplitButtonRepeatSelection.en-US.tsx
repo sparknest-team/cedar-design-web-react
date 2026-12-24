@@ -1,19 +1,37 @@
 import { useState } from "react";
+import Message from "@cedar-design/ui-react/message";
+import "@cedar-design/ui-react/message/style";
 
 export default function SplitButtonRepeatSelection() {
-  const [copies, setCopies] = useState(0);
+  const [lastAction, setLastAction] = useState("");
+  const handleSelect = (value: unknown, option: { label?: unknown }) => {
+    setLastAction(String(value));
+    Message.info(String(option.label));
+  };
+
   return (
-    <CSpace align="center" size={12}>
-      <CSplitButton popupContainer={false} placement="bottom-start" hideOnSelect={false}
-        triggerButtonProps={{ "aria-label": "Open repeat actions" }}
-        onSelect={() => setCopies(value => value + 1)}
-        content={<>
-          <CMenuOption value="copy">Save a copy</CMenuOption>
-          <CMenuOption value="blocked" disabled>Unavailable option</CMenuOption>
-        </>}>
-        Export
+    <CSpace direction="column" align="flex-start">
+      <CSplitButton
+        placement="bottom-start"
+        offsetY={8}
+        popupMaxHeight={160}
+        hideOnSelect={false}
+        onClick={() => setLastAction("publish")}
+        onSelect={handleSelect}
+        content={
+          <>
+            <CMenuOption label="Save draft" value="draft" />
+            <CMenuOption label="Save and publish" value="publish" />
+            <CMenuOption label="Unavailable" value="restricted" disabled />
+          </>
+        }
+      >
+        Choose action
       </CSplitButton>
-      <output aria-live="polite">Copies {copies}</output>
+      <span aria-live="polite">Last action: {lastAction || "None"}</span>
+      <span>
+        The menu stays open for repeated selection. Click outside to close.
+      </span>
     </CSpace>
   );
 }

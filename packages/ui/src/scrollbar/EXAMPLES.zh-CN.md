@@ -18,18 +18,24 @@
 
 ### 视口与轨道
 
-原生属性、`style`、`className` 和 `tabIndex` 等应用到内层滚动视口；`outerStyle` 与 `outerClass` 应用到外层容器。外层可以比内层更宽，轨道仍沿内层视口定位并按同一长度计算滑块比例，不延伸到外层空白。`track` 模式在视口外预留轨道空间，`embed` 模式覆盖视口边缘；双轴交角和动态轴切换会重新测量，保留内容节点与原生滚动位置。轨道粗细读取 `--c-scrollbar-track-size` 的实际 CSS 尺寸，主题变化后重新计算。
+原生属性、`style`、`className` 和 `tabIndex` 等应用到内层滚动视口；`outerStyle` / `outerClass` 应用到外层容器。外层可以比内层更宽，轨道仍沿内层视口定位并按同一长度计算滑块比例，不延伸到外层空白。`track` 模式在视口外预留轨道空间，`embed` 模式覆盖视口边缘；双轴交角和动态轴切换会重新测量，保留内容节点与原生滚动位置。轨道粗细读取现有 `--c-scrollbar-track-size` 的实际 CSS 尺寸，主题变化后重新计算。
 
 ```tsx
-<CScrollbar
-  outerStyle={{ width: "100%" }}
-  style={{ width: 300, maxWidth: "100%", height: 200, overflow: "auto" }}
-  tabIndex={0}
-  role="region"
-  aria-label="可滚动示例"
->
-  <div style={{ width: 900, height: 600 }}>内容</div>
-</CScrollbar>
+import { Scrollbar } from "@cedar-design/ui-react/scrollbar";
+
+export function ViewportAndTrackExample() {
+  return (
+    <Scrollbar
+      outerStyle={{ width: "100%" }}
+      style={{ width: 300, maxWidth: "100%", height: 200, overflow: "auto" }}
+      tabIndex={0}
+      role="region"
+      aria-label="可滚动示例"
+    >
+      <div style={{ width: 900, height: 600 }}>Content</div>
+    </Scrollbar>
+  );
+}
 ```
 
 ## 生命周期与边界

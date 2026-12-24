@@ -1,56 +1,33 @@
-import { type ComponentRef, useRef, useState } from "react";
+import { useState } from "react";
 
-const modeOptions = [
-  { value: "direct", label: "Direct" },
-  { value: "click", label: "Delayed" },
-];
-
-export default function SwitchingCodeEditor() {
-  const [mode, setMode] = useState<"direct" | "click">("direct");
-  const [accept, setAccept] = useState(true);
-  const [value, setValue] = useState<string | null>("12");
-  const [finished, setFinished] = useState(0);
-  const handle = useRef<ComponentRef<typeof CVerificationCode> | null>(null);
-  const retained = useRef<ComponentRef<typeof CVerificationCode> | null>(null);
+export default function CodeStateLab() {
+  const [value, setValue] = useState<string | null>("123456");
+  const [disabled, setDisabled] = useState(false);
+  const [readOnly, setReadOnly] = useState(false);
   return (
-    <CSpace direction="column" size={12}>
-      <CSpace wrap align="center" size={12}>
-        <CSpace align="center" size={6}>
-          <span>Edit mode</span>
-          <CSelect
-            aria-label="Edit mode"
-            value={mode}
-            options={modeOptions}
-            clearable={false}
-            style={{ width: 120 }}
-            onValueChange={(next) => setMode(next === "click" ? "click" : "direct")}
-          />
-        </CSpace>
-        <CCheckbox checked={accept} onValueChange={(next) => setAccept(next === true)}>
-          Accept updates
+    <CSpace direction="column" size={16}>
+      <CSpace wrap>
+        <CCheckbox
+          checked={disabled}
+          onValueChange={(next) => setDisabled(next === true)}
+        >
+          disabled
+        </CCheckbox>
+        <CCheckbox
+          checked={readOnly}
+          onValueChange={(next) => setReadOnly(next === true)}
+        >
+          readonly
         </CCheckbox>
       </CSpace>
-      <CSpace wrap size={8}>
-        <CButton size="sm" variant="outline" onClick={() => { retained.current = handle.current; }}>
-          Keep handle
-        </CButton>
-        <CButton size="sm" variant="outline" onClick={() => retained.current?.focus(1)}>
-          Focus second cell
-        </CButton>
-      </CSpace>
       <CVerificationCode
-        ref={handle}
-        aria-label="Pickup credential"
-        length={4}
-        editMode={mode}
+        aria-label="Verification code"
         value={value}
-        beforeCommit={() => accept}
-        onValueChange={(next) => {
-          if (accept) setValue(next);
-        }}
-        onFinish={() => setFinished((count) => count + 1)}
+        onValueChange={setValue}
+        length={6}
+        disabled={disabled}
+        readOnly={readOnly}
       />
-      <output>Saved {JSON.stringify(value)} · Completions {finished}</output>
     </CSpace>
   );
 }

@@ -1,47 +1,52 @@
-import { useEffect, useState } from "react";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
+import { useState } from "react";
+import type { SearchResult } from "@cedar-design/ui-react/search";
 
-const historyKey = "cedar-react-ticket-history-en-US";
-const initialHistory = ["Login failed", "Password reset"];
+const inputStyle = { width: "360px", maxWidth: "100%" };
+const storageKey = "__cedar_search_history__";
+
+function loadRecentSearches(): string[] {
+  try {
+    if (typeof localStorage === "undefined") return [];
+    const parsed: unknown = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    return Array.isArray(parsed) && parsed.every((item) => typeof item === "string")
+      ? parsed
+      : [];
+  } catch {
+    return [];
+  }
+}
 
 export default function SavedTicketQueries() {
-  const [submitted, setSubmitted] = useState("");
-  const [history, updateHistory] = useState(initialHistory);
-  useEffect(() => {
-    let mounted = true;
-    queueMicrotask(() => {
-      if (!mounted) return;
-      try {
-        const saved = window.localStorage.getItem(historyKey);
-        if (!saved) return;
-        const entries: unknown = JSON.parse(saved);
-        if (Array.isArray(entries) && entries.every(entry => typeof entry === "string")) {
-          updateHistory(entries);
-        }
-      } catch {
-        // The example can keep its history in memory if storage is unavailable.
-      }
-    });
-    return () => { mounted = false; };
-  }, []);
-  function setHistory(words: string[]) {
-    updateHistory(words);
+  const [keyword, setKeyword] = useState<string | null>("");
+  const [recentSearches, setRecentSearches] = useState<string[]>(loadRecentSearches);
+
+  function saveRecentSearches(list: string[]) {
+    setRecentSearches(list);
     try {
-      window.localStorage.setItem(historyKey, JSON.stringify(words));
+      localStorage.setItem(storageKey, JSON.stringify(list));
     } catch {
-      // The in-memory history remains available.
+      // Keep the updated list in memory.
     }
   }
+
+  function handleSearch(data: SearchResult) {
+    saveRecentSearches(data.recentSearches);
+  }
+
   return (
-    <CConfigProvider locale={cedarEnUS}>
+    <CSpace direction="column">
+      <CSearch
+        value={keyword}
+        onValueChange={setKeyword}
+        style={inputStyle}
+        placeholder="Save search history in localStorage"
+        aria-label="Save search history in localStorage"
+        recentSearches={recentSearches}
+        onSearch={handleSearch}
+      />
       <div>
-        <CSearch label="Search tickets" recentSearches={history} maxSearchHistoryCount={3}
-          clearable searchButton buttonText="Find" onSearch={result => {
-            setHistory(result.recentSearches);
-            setSubmitted(result.modelValue ?? "");
-          }} />
-        <output aria-live="polite">{submitted || "—"}</output>
+        <CButton onClick={() => saveRecentSearches([])}>Clear History</CButton>
       </div>
-    </CConfigProvider>
+    </CSpace>
   );
 }

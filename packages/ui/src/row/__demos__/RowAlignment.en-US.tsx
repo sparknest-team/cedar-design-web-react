@@ -1,49 +1,69 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import type { RowAlign, RowJustify } from "@cedar-design/ui-react/row";
 
-const tile = { padding: 8, background: "color-mix(in srgb, currentColor 9%, transparent)" };
+const justifies: readonly RowJustify[] = [
+  "start",
+  "center",
+  "end",
+  "space-around",
+  "space-between",
+];
+const aligns: readonly RowAlign[] = ["start", "center", "end", "stretch"];
+
+const cellStyle: CSSProperties = {
+  boxSizing: "border-box",
+  padding: 12,
+  minWidth: 0,
+  borderRadius: 4,
+  background: "var(--c-color-primary)",
+  color: "var(--c-color-white)",
+  textAlign: "center",
+  overflowWrap: "anywhere",
+};
 
 export default function RowAlignment() {
-  const [justify, setJustify] = useState<RowJustify>("start");
-  const [align, setAlign] = useState<RowAlign>("start");
+  const [justify, setJustify] = useState<RowJustify>("space-between");
+  const [align, setAlign] = useState<RowAlign>("center");
+
   return (
-    <section>
-      <CSpace wrap size={12} style={{ marginBlockEnd: 8 }}>
-        <CRadioGroup
-          variant="enclosed"
-          size="sm"
-          aria-label="Justification"
-          value={justify}
-          options={[
-            { label: "Start", value: "start" },
-            { label: "Center", value: "center" },
-            { label: "Space between", value: "space-between" },
-          ]}
-          onValueChange={next => {
-            if (next === "start" || next === "center" || next === "space-between") setJustify(next);
-          }}
-        />
-        <CRadioGroup
-          variant="enclosed"
-          size="sm"
-          aria-label="Alignment"
-          value={align}
-          options={[
-            { label: "Start", value: "start" },
-            { label: "Center", value: "center" },
-            { label: "End", value: "end" },
-            { label: "Stretch", value: "stretch" },
-          ]}
-          onValueChange={next => {
-            if (next === "start" || next === "center" || next === "end" || next === "stretch") setAlign(next);
-          }}
-        />
-      </CSpace>
-      <CRow gutter={0} justify={justify} align={align} role="group" aria-label="Row alignment preview"
-        style={{ minHeight: 110, border: "1px solid currentColor" }}>
-        <CCol span={6}><div style={tile}>Inbound</div></CCol>
-        <CCol span={6}><div style={{ ...tile, minHeight: 60 }}>Outbound</div></CCol>
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <CRadioGroup
+        aria-label="Horizontal alignment"
+        value={justify}
+        onValueChange={(value) => {
+          const found = justifies.find((item) => item === value);
+          if (found) setJustify(found);
+        }}
+      >
+        {justifies.map((value) => (
+          <CRadio key={value} value={value}>
+            {value}
+          </CRadio>
+        ))}
+      </CRadioGroup>
+      <CRadioGroup
+        aria-label="Vertical alignment"
+        value={align}
+        onValueChange={(value) => {
+          const found = aligns.find((item) => item === value);
+          if (found) setAlign(found);
+        }}
+      >
+        {aligns.map((value) => (
+          <CRadio key={value} value={value}>
+            {value}
+          </CRadio>
+        ))}
+      </CRadioGroup>
+      <CRow justify={justify} align={align}>
+        {[1, 2, 3].map((i) => (
+          <CCol key={i} span={6}>
+            <div style={{ ...cellStyle, minHeight: `${36 + i * 24}px`, height: "100%" }}>
+              {i}
+            </div>
+          </CCol>
+        ))}
       </CRow>
-    </section>
+    </div>
   );
 }

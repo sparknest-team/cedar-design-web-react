@@ -14,8 +14,7 @@ export default function DeliveryHover() {
     <div>
       <CHover value={handleHovering}>
         {(ref) => (
-          <button
-            type="button"
+          <CButton
             ref={ref}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
@@ -25,7 +24,7 @@ export default function DeliveryHover() {
           >
             Delivery details
             <CHover.Overlay hovering={hovering} focusing={focused} />
-          </button>
+          </CButton>
         )}
       </CHover>
       {open && <p>Delivery takes two business days.</p>}

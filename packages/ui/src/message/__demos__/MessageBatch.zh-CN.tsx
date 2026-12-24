@@ -16,9 +16,9 @@ export default function MessageBatch() {
   }, []);
 
   function show() {
-    const message = Message.info("Message 1");
-    Message.success("Message 2");
-    Message.warning("Message 3");
+    const message = Message.info("消息 1");
+    Message.success("消息 2");
+    Message.warning("消息 3");
     const timer = window.setTimeout(() => {
       pending.current.delete(timer);
       message.close();
@@ -26,5 +26,5 @@ export default function MessageBatch() {
     pending.current.set(timer, message);
   }
 
-  return <CButton onClick={show}>Multiple Messages</CButton>;
+  return <CButton onClick={show}>多条提示</CButton>;
 }

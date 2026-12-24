@@ -1,11 +1,18 @@
-import { cedarZhCN } from "@cedar-design/ui-react/locale";
-
 export default function CardBasics() {
   return (
-    <CConfigProvider locale={cedarZhCN}>
-      <CCard title="配送信息" subtitle="本周五送达" headingLevel={3}>
-        前台会在送达时通知你。
+    <CSpace direction="column" style={{ width: "100%" }}>
+      <CCard title="项目概览" description="同步团队最新进展。" />
+      <CCard
+        title="项目概览"
+        subtitle="今日更新"
+        description="同步团队最新进展。"
+        topDivider
+        bottomDivider
+        titleAction={<CButton size="sm">更多</CButton>}
+        footer={<CButton status="primary">查看详情</CButton>}
+      >
+        发版检查清单与项目动态。
       </CCard>
-    </CConfigProvider>
+    </CSpace>
   );
 }

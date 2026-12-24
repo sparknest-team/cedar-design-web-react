@@ -19,14 +19,14 @@ export default function PickupList() {
   const [virtual, setVirtual] = useState(true);
   return (
     <div>
-      <label><input type="checkbox" checked={virtual} onChange={event => setVirtual(event.target.checked)} />Virtual scrolling</label>
+      <CCheckbox checked={virtual} onValueChange={checked => setVirtual(checked === true)}>Virtual scrolling</CCheckbox>
       <CList ref={list} header="Parcels for pickup" data={reversed ? reversedParcels : parcels}
         maxHeight={160} scrollbar={{ type: "track" }}
         virtualListProps={virtual ? { height: 160, estimatedSize: 40, itemKey: "id", buffer: 2 } : undefined}
-        footer={<>
-          <button type="button" onClick={() => setReversed(value => !value)}>Reverse order</button>
-          <button type="button" disabled={!virtual} onClick={() => list.current?.scrollIntoView({ key: "075", align: "top" })}>Find parcel 075</button>
-        </>}
+        footer={<CSpace wrap size={8}>
+          <CButton size="sm" onClick={() => setReversed(value => !value)}>Reverse order</CButton>
+          <CButton size="sm" disabled={!virtual} onClick={() => list.current?.scrollIntoView({ key: "075", align: "top" })}>Find parcel 075</CButton>
+        </CSpace>}
         renderItem={({ item }) => <CList.Item prefix={item.id}>{item.location}</CList.Item>} />
     </div>
   );

@@ -103,17 +103,3 @@ Map id, name, items, and unavailable with fieldNames while demonstrating groups,
 Customize nodes with renderLabel, renderExtra, and option icons while keeping hierarchy managed by options.
 
 <demo src="./__demos__/CustomNodeContent.en-US.tsx"></demo>
-
-## Additional examples
-
-### Business panel layouts
-
-Switch between dropdown, full-width, full-height, and full popup layouts while preserving note state.
-
-<demo src="./__demos__/PanelLayouts.en-US.tsx"></demo>
-
-### Programmatic scroll lifecycle
-
-Coalesce consecutive scrollTo calls to the latest request and cancel pending programmatic scrolling when disabling the menu.
-
-<demo src="./__demos__/NavMenuScrollLifecycle.en-US.tsx"></demo>

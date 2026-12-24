@@ -1,14 +1,24 @@
+import { useState } from "react";
 import { cedarEnUS } from "@cedar-design/ui-react/locale";
 
-const monthFormat = new Intl.DateTimeFormat("en-US", {year: "numeric", month: "short"});
-
 export default function CalendarCustomHeader() {
+  const [value, setValue] = useState(() => new Date());
+
   return (
     <CConfigProvider locale={cedarEnUS}>
-      <CCalendar aria-label="Dispatch schedule" panel panelWidth={320} style={{maxWidth: "100%"}}
-        defaultValue={new Date(2024, 1, 29)} modes={["month"]}
-        renderHeader={({year, month}) =>
-          <span aria-live="polite">Dispatch · {monthFormat.format(new Date(year, month - 1, 1))}</span>} />
+      <CCalendar
+        value={value}
+        onValueChange={setValue}
+        renderHeader={({ year, month }) => (
+          <span style={{ margin: "0 8px", color: "var(--c-color-text-1)", fontWeight: 600 }}>
+            {new Date(year, month - 1, 1).toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "long",
+            })}{" "}
+            work calendar
+          </span>
+        )}
+      />
     </CConfigProvider>
   );
 }

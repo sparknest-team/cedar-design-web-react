@@ -1,22 +1,26 @@
 import { useState } from "react";
 
 export default function SectionInlineForm() {
-  const [model, setModel] = useState({name: "", department: ""});
-  const [saved, setSaved] = useState("");
+  const [model, setModel] = useState({ name: "", department: "" });
 
   return (
-    <CForm layout="inline" model={model}
-      onSubmitSuccess={values => setSaved(String(values.name) + " · " + String(values.department))}>
-      <CSection variant="heading-line" title="Member information" showMarker headingLevel={3}>
-        <CForm.Item field="name" label="Name" required>
-          <CInput value={model.name} onValueChange={name => setModel(previous => ({...previous, name: name ?? ""}))} />
-        </CForm.Item>
-        <CForm.Item field="department" label="Department" required>
-          <CInput value={model.department} onValueChange={department => setModel(previous => ({...previous, department: department ?? ""}))} />
-        </CForm.Item>
+    <CForm model={model} layout="inline" editMode="direct">
+      <CSection title="Member details" showMarker>
+        <CFormItem field="name" label="Name">
+          <CInput
+            value={model.name}
+            onValueChange={(name) => setModel((prev) => ({ ...prev, name: name ?? "" }))}
+          />
+        </CFormItem>
+        <CFormItem field="department" label="Team">
+          <CInput
+            value={model.department}
+            onValueChange={(department) =>
+              setModel((prev) => ({ ...prev, department: department ?? "" }))
+            }
+          />
+        </CFormItem>
       </CSection>
-      <CButton size="sm" htmlType="submit">Save member</CButton>
-      <output aria-live="polite" aria-label="Saved member">{saved}</output>
     </CForm>
   );
 }

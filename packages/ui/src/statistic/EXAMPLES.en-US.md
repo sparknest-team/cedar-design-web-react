@@ -32,7 +32,7 @@ Enable numeric roll-up animation with `animation`, control playback with `start`
 
 Embed the standalone `CCountdown` component inside `CStatistic` children to display countdown timers with a metric title.
 
-<demo src="./__demos__/StatisticTimer.en-US.tsx"></demo>
+<demo src="../countdown/__demos__/CountdownStatistic.en-US.tsx"></demo>
 
 ## Customization and slots
 

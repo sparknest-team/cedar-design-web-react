@@ -47,7 +47,7 @@ export default function InputNumberDemo() {
         hint={hint}
         placeholder="Quantity"
       />
-      <output>Numeric value:{value ?? "Empty value"}</output>
+      <output>Numeric value: {value ?? "Empty value"}</output>
     </div>
   );
 }

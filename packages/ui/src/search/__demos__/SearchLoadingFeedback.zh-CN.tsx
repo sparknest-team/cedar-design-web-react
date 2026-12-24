@@ -1,16 +1,22 @@
-import { useState } from "react";
+const inputStyle = { width: "360px", maxWidth: "100%" };
 
 export default function SearchLoadingFeedback() {
-  const [submitted, setSubmitted] = useState("");
-  const [loading, setLoading] = useState(false);
   return (
-    <div>
-      <CCheckbox checked={loading} onValueChange={checked => setLoading(checked === true)}>
-        显示加载状态
-      </CCheckbox>
-      <CSearch label="工单关键词" searchButton buttonText="查找" loading={loading}
-        onSearch={result => setSubmitted(result.modelValue ?? "")} />
-      <output aria-live="polite">{submitted || "—"}</output>
-    </div>
+    <CSpace direction="column">
+      <CSearch style={inputStyle} placeholder="加载中" aria-label="加载中" loading />
+      <CSearch
+        style={inputStyle}
+        placeholder="按钮加载中"
+        aria-label="按钮加载中"
+        searchButton
+        loading
+      />
+      <CSearch
+        style={inputStyle}
+        defaultValue="只读内容"
+        aria-label="只读内容"
+        readOnly
+      />
+    </CSpace>
   );
 }

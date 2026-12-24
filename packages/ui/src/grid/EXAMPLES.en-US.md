@@ -26,7 +26,7 @@ Breakpoints use the browser viewport: `xs` is the base; `sm` ≥576, `md` ≥768
 
 The parent owns `collapsed` and `collapsedRows`, updating the same state from both the toggle control and the suffix action. With 4 columns, collapsing to 1 row shows 3 items plus the suffix, and 2 rows show 7 items plus the suffix; expanding reveals every item alongside the suffix. A `suffix` GridItem occupies a grid track and can read `{ overflow }` via a `children` render function rather than floating above the content.
 
-<demo src="./__demos__/GridDemo.en-US.tsx"></demo>
+<demo src="./__demos__/GridCollapse.en-US.tsx"></demo>
 
 ## Interaction and control
 

@@ -7,10 +7,23 @@ import { useState } from "react";
 
 export default function GuideLink() {
   const [enabled, setEnabled] = useState(true);
-  return <section>
-    <label><input type="checkbox" checked={enabled} onChange={event => setEnabled(event.target.checked)} /> 启用指南链接</label>
-    <CLink href="https://zh-hans.react.dev/learn" target="_blank" rel="noopener noreferrer"
-      icon disabled={!enabled} status="primary" underline="hover">React 指南</CLink>
-  </section>;
+  return (
+    <CSpace direction="column" align="flex-start" size="sm">
+      <CCheckbox checked={enabled} onValueChange={next => setEnabled(next === true)}>
+        启用指南链接
+      </CCheckbox>
+      <CLink
+        href="https://zh-hans.react.dev/learn"
+        target="_blank"
+        rel="noopener noreferrer"
+        icon
+        disabled={!enabled}
+        status="primary"
+        underline="hover"
+      >
+        React 指南
+      </CLink>
+    </CSpace>
+  );
 }
 ```

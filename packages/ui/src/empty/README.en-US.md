@@ -9,9 +9,9 @@ export default function SavedItems() {
   return (
     <CConfigProvider locale={cedarEnUS}>
       {saved ? (
-        <p>Reading list <button type="button" onClick={() => setSaved(false)}>Remove</button></p>
+        <p>Reading list <CButton size="sm" onClick={() => setSaved(false)}>Remove</CButton></p>
       ) : (
-        <CEmpty imageSize="sm" extra={<button type="button" onClick={() => setSaved(true)}>Create list</button>} />
+        <CEmpty imageSize="sm" extra={<CButton onClick={() => setSaved(true)}>Create list</CButton>} />
       )}
     </CConfigProvider>
   );

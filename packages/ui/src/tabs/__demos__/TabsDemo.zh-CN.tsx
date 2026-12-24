@@ -1,6 +1,15 @@
-export default function DeliveryTabs() {
-  return <CTabs tabListAriaLabel="配送进度" activationMode="manual" lazyLoad>
-    <CTabPane name="order" title="订单">订单已确认</CTabPane>
-    <CTabPane name="tracking" title="物流">包裹已发出</CTabPane>
-  </CTabs>;
+export default function TabsDemo() {
+  return (
+    <CTabs defaultValue="overview" tabListAriaLabel="页面内容">
+      <CTabPane name="overview" title="概览">
+        概览内容
+      </CTabPane>
+      <CTabPane name="details" title="详情">
+        详情内容
+      </CTabPane>
+      <CTabPane name="settings" title="设置">
+        设置内容
+      </CTabPane>
+    </CTabs>
+  );
 }

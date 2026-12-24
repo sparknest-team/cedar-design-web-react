@@ -1,12 +1,15 @@
-import { cedarZhCN } from "@cedar-design/ui-react/locale";
-
 export default function CardCustomHeader() {
   return (
-    <CConfigProvider locale={cedarZhCN}>
-      <CCard header={<header style={{ paddingBlockEnd: 8 }}><h3 style={{ margin: 0 }}>俱乐部公告</h3>
-          <small>本月更新</small></header>} variant="tonal">
-        周六下午开放参观。
-      </CCard>
-    </CConfigProvider>
+    <CCard
+      title="备用标题"
+      header={
+        <header style={{ padding: 16 }}>
+          <strong>自定义标题区域</strong>
+          <p style={{ margin: "8px 0 0" }}>替换默认的标题与副标题区域。</p>
+        </header>
+      }
+    >
+      卡片正文内容
+    </CCard>
   );
 }

@@ -8,7 +8,7 @@ Use `Notification.default()` for a neutral status. Omit `variant` for the origin
 
 When notifications need React context, pass a provider component as `contextWrapper` on the first notification in that corner. It receives the list as `children`. Subsequent notifications in the same corner use that provider until the entire list has closed and unmounted.
 
-Set `--c-notification-z-index` on the document root or a theme scope around the notification list to control its stacking order. When the value is unset, the list uses the higher of the theme’s `--c-z-index-notification` and the allocated layer. [Complete example](./__demos__/NotificationLayer.en-US.tsx)
+Set `--c-notification-z-index` on the document root or a theme scope around the notification list to control its stacking order. When the value is unset, the list uses the higher of the theme’s `--c-z-index-notification` and the allocated layer.
 
 Set theme variables on the container that receives the notification or one of its ancestors. In RTL layouts, positions ending in `left` and `right` still refer to the physical screen edges. Text, icons, and actions follow reading direction.
 

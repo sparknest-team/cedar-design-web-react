@@ -13,11 +13,10 @@ export default function IconLifecycle() {
 
   return (
     <IconProvider icons={icons}>
-      <CSpace wrap align="center" size={12}>
+      <CSpace wrap align="center">
         <CButton onClick={() => setName(value => (value === "arrow-left" ? "arrow-right" : "arrow-left"))}>
           切换名称
         </CButton>
-        <CButton onClick={() => setName("unregistered")}>未注册名称</CButton>
         <CButton onClick={() => setActive(value => !value)}>切换激活</CButton>
         <CButton onClick={() => setDuration(value => (value ? 0 : 300))}>切换时长 {duration}ms</CButton>
         <Activity mode={active ? "visible" : "hidden"}>
@@ -25,7 +24,7 @@ export default function IconLifecycle() {
         </Activity>
       </CSpace>
       <p style={{ margin: "12px 0 0" }}>
-        隐藏时切换名称，恢复后直接显示最新图标，不重放旧动画；未注册名称显示为空。
+        停用后切换名称，激活直接显示最新图标，不重放旧动画；时长变更取消旧阶段，0 立即显示最新名称。
       </p>
     </IconProvider>
   );

@@ -13,15 +13,20 @@ export default function ShipmentProgress() {
   const [type, setType] = useState<StepsType>("default");
   return (
     <>
-      <label>
-        步骤条样式
-        <select value={type} onChange={event => setType(event.target.value as StepsType)}>
-          <option value="default">标准</option>
-          <option value="arrow">箭头</option>
-          <option value="dot">点状</option>
-          <option value="navigation">导航</option>
-        </select>
-      </label>
+      <CFormItem layout="vertical" size="sm" label="步骤条样式">
+        <CSelect
+          aria-label="步骤条样式"
+          clearable={false}
+          value={type}
+          options={[
+            { label: "标准", value: "default" },
+            { label: "箭头", value: "arrow" },
+            { label: "点状", value: "dot" },
+            { label: "导航", value: "navigation" },
+          ]}
+          onValueChange={value => setType(value as StepsType)}
+        />
+      </CFormItem>
       <CSteps type={type} aria-label="发货进度" modelValue={current} changeable onValueChange={setCurrent}>
         <CSteps.Step title="已接单" />
         <CSteps.Step title="打包中" />

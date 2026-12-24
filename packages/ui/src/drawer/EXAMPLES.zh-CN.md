@@ -8,41 +8,41 @@
 
 ### 基础用法
 
-<demo src="__demos__/DrawerDemo.zh-CN.tsx"></demo>
+<demo src="./__demos__/DrawerDemo.zh-CN.tsx"></demo>
 
 ## 尺寸与定位
 
 ### 抽屉尺寸与方向
 
-左右方向通过 `width` 控制宽度，上下方向通过 `height` 控制高度。物理 `left` / `right` 出现侧保持不变，标题、正文与页脚继承最近的 `dir="ltr|rtl"` 阅读方向。
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。抽屉 `placement` 的 `left` / `right` 保持物理侧，标题、内容和底部动作继承阅读方向；左右位置使用 `width`，上下位置使用 `height`。
 
-<demo src="__demos__/Placement.zh-CN.tsx"></demo>
+<demo src="./__demos__/Placement.zh-CN.tsx"></demo>
 
 ### 挂载位置
 
 `popupContainer` 支持选择器字符串、DOM 元素或 `false`（保留在当前组件树位置原地渲染）。
 
-<demo src="__demos__/Container.zh-CN.tsx"></demo>
+<demo src="./__demos__/Container.zh-CN.tsx"></demo>
 
 ## 内容与嵌套
 
 ### 嵌套抽屉
 
-<demo src="__demos__/Nested.zh-CN.tsx"></demo>
+<demo src="./__demos__/Nested.zh-CN.tsx"></demo>
 
 ### 自定义节点
 
-<demo src="__demos__/Custom.zh-CN.tsx"></demo>
+<demo src="./__demos__/Custom.zh-CN.tsx"></demo>
 
 ### 上下分割线
 
-通过 `topDivider` 与 `bottomDivider` 分别控制头部和底部分割线，默认均关闭。
+打开面板后，分别切换 `topDivider` 与 `bottomDivider` 对比上、下分割线，默认均关闭。
 
-<demo src="__demos__/Dividers.zh-CN.tsx"></demo>
+<demo src="./__demos__/Dividers.zh-CN.tsx"></demo>
 
 ### 函数调用
 
-<demo src="__demos__/Programmatic.zh-CN.tsx"></demo>
+<demo src="./__demos__/Programmatic.zh-CN.tsx"></demo>
 
 ## 关闭与异步控制
 
@@ -50,4 +50,4 @@
 
 `beforeClose({ action }, done, context)` 可返回布尔值、`Promise` 或调用 `done` 拦截关闭请求；等待期间自动展示加载反馈并标记 `aria-busy`。
 
-<demo src="__demos__/Guard.zh-CN.tsx"></demo>
+<demo src="./__demos__/Guard.zh-CN.tsx"></demo>

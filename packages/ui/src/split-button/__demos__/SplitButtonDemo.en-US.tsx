@@ -1,15 +1,28 @@
-import { useState } from "react";
+import Message from "@cedar-design/ui-react/message";
+import "@cedar-design/ui-react/message/style";
 
-export default function SaveActions() {
-  const [result, setResult] = useState("");
+export default function SplitButtonDemo() {
+  const publish = () => {
+    Message.info("Published");
+  };
+  const handleSelect = (_value: unknown, option: { label?: unknown }) => {
+    Message.info(String(option.label));
+  };
+
   return (
-    <CSpace align="center" size={12}>
-      <CSplitButton onClick={() => setResult("Saved")}
-        content={<CMenuOption value="copy">Save a copy</CMenuOption>}
-        onSelect={value => { if (value === "copy") setResult("Copy saved"); }}>
-        Save
-      </CSplitButton>
-      <output>{result}</output>
-    </CSpace>
+    <CSplitButton
+      placement="bottom-end"
+      onClick={publish}
+      onSelect={handleSelect}
+      content={
+        <>
+          <CMenuOption label="Save draft" value="draft" />
+          <CMenuOption label="Save and publish" value="publish" />
+          <CMenuOption label="Unavailable" value="restricted" disabled />
+        </>
+      }
+    >
+      Publish
+    </CSplitButton>
   );
 }

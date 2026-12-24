@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Message, type TableColumnData } from "@cedar-design/ui-react";
 
-interface StrategyRule {
+interface PolicyRule {
   key: string;
   node: string;
   name: string;
@@ -11,136 +11,144 @@ interface StrategyRule {
 
 const treeData = [
   {
-    label: "East Grid Region",
+    label: "East Region",
     value: "east",
     children: [
-      { label: "Shanghai Supercharge Cluster", value: "east-sh" },
-      { label: "Jiangsu Swap Cluster", value: "east-js" },
+      { label: "Shanghai Superchargers", value: "east-sh" },
+      { label: "Jiangsu Swap Hubs", value: "east-js" },
     ],
   },
   {
-    label: "South Grid Region",
+    label: "South Region",
     value: "south",
-    children: [{ label: "Guangzhou-Shenzhen Corridor", value: "south-gd" }],
+    children: [{ label: "Greater Bay Corridor", value: "south-gd" }],
   },
 ];
 
 const nodeLabels: Record<string, string> = {
-  east: "East Grid Region (All)",
-  "east-sh": "Shanghai Supercharge Cluster",
-  "east-js": "Jiangsu Swap Cluster",
-  south: "South Grid Region (All)",
-  "south-gd": "Guangzhou-Shenzhen Corridor",
+  east: "East Region (All)",
+  "east-sh": "Shanghai Superchargers",
+  "east-js": "Jiangsu Swap Hubs",
+  south: "South Region (All)",
+  "south-gd": "Greater Bay Corridor",
 };
 
-const initialRules: StrategyRule[] = [
-  { key: "R-01", node: "east-sh", name: "Connector thermal power derating", threshold: ">= 85°C derate to 50%", enabled: true },
-  { key: "R-02", node: "east-sh", name: "Evening peak 18:00-21:00 service fee", threshold: "+$0.03 / kWh", enabled: true },
-  { key: "R-03", node: "east-js", name: "Overnight battery bay SOC balancing", threshold: "01:00 target 92% SOC", enabled: true },
-  { key: "R-04", node: "south-gd", name: "Holiday queue overflow reroute", threshold: "Trigger at >= 4 vehicles", enabled: false },
+const initialRules: PolicyRule[] = [
+  { key: "R-01", node: "east-sh", name: "Cable thermal derating protection", threshold: ">= 85C derate to 50%", enabled: true },
+  { key: "R-02", node: "east-sh", name: "Evening peak dynamic service fee", threshold: "+0.15 USD/kWh", enabled: true },
+  { key: "R-03", node: "east-js", name: "Overnight battery SOC balancing", threshold: "01:00 target 92%", enabled: true },
+  { key: "R-04", node: "south-gd", name: "Queue overflow redirect alert", threshold: "Queue >= 4 vehicles", enabled: false },
 ];
 
 export default function ProjectStrategy() {
-  const [selected, setSelected] = useState<Array<string | number>>(["east-sh"]);
-  const [rules, setRules] = useState(initialRules);
-  const [editing, setEditing] = useState<StrategyRule | null>(null);
+  const [splitSize, setSplitSize] = useState<number | string>(0.28);
+  const [selectedNodes, setSelectedNodes] = useState<Array<string | number>>(["east-sh"]);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [editForm, setEditForm] = useState({ key: "", name: "", threshold: "" });
+  const [rules, setRules] = useState<PolicyRule[]>(initialRules);
 
-  const activeNode = String(selected[0] ?? "east-sh");
+  const activeNode = String(selectedNodes[0] || "east-sh");
   const scopedRules = useMemo(
     () => rules.filter((r) => r.node === activeNode || r.node.startsWith(`${activeNode}-`)),
     [rules, activeNode],
   );
 
+  function toggleRule(record: PolicyRule, val: boolean) {
+    setRules((prev) => prev.map((r) => (r.key === record.key ? { ...r, enabled: val } : r)));
+    Message.info(`${record.name} ${val ? "enabled" : "disabled"}`);
+  }
+
+  function openEdit(row: PolicyRule) {
+    setEditForm({ key: row.key, name: row.name, threshold: row.threshold });
+    setDrawerOpen(true);
+  }
+
+  function saveRule() {
+    setRules((prev) => prev.map((r) => (r.key === editForm.key ? { ...r, threshold: editForm.threshold } : r)));
+    setDrawerOpen(false);
+    Message.success("Policy threshold updated");
+  }
+
   const columns: TableColumnData[] = [
-    { title: "Rule ID", dataIndex: "key", width: 95 },
+    { title: "Rule ID", dataIndex: "key" },
     { title: "Policy Name", dataIndex: "name" },
-    { title: "Trigger Threshold", dataIndex: "threshold", width: 190 },
+    { title: "Threshold", dataIndex: "threshold" },
     {
       title: "Enabled",
-      width: 95,
       render: ({ record }) => (
         <CSwitch
-          aria-label={`Enable ${record.name}`}
+          aria-label={`Enable ${String(record.name ?? "")}`}
           value={Boolean(record.enabled)}
-          onValueChange={(checked) => {
-            setRules((prev) => prev.map((r) => (r.key === record.key ? { ...r, enabled: Boolean(checked) } : r)));
-            Message.info(`${record.name} ${checked ? "enabled" : "disabled"}`);
-          }}
+          onValueChange={(v) => toggleRule(record as PolicyRule, Boolean(v))}
         />
       ),
     },
     {
       title: "Action",
-      width: 110,
       render: ({ record }) => (
-        <CButton size="sm" variant="outline" onClick={() => setEditing({ ...(record as StrategyRule) })}>
-          Tune
+        <CButton size="sm" variant="outline" onClick={() => openEdit(record as PolicyRule)}>
+          Edit Threshold
         </CButton>
       ),
     },
   ];
 
-  function saveThreshold() {
-    if (!editing) return;
-    setRules((prev) => prev.map((r) => (r.key === editing.key ? editing : r)));
-    setEditing(null);
-    Message.success("Policy threshold updated and pushed to edge gateways");
-  }
-
   return (
-    <CSpace direction="column" block size="md">
+    <CSpace direction="column" block size="lg">
       <CPageHeader
-        title="Hierarchy & Regional Policy Engine"
-        subtitle="Resizable left-tree and right-table workbench for scoped protection and tariff rules"
+        title="Regional Policy Engine"
+        subtitle="Tree-scoped protection thresholds and inline rule toggles"
+        showBack={false}
       />
 
       <CCard>
         <CSplit
-          defaultSize={0.28}
+          size={splitSize}
+          onSizeChange={setSplitSize}
           min="180px"
-          ariaLabel="Resize hierarchy pane"
-          style={{ minHeight: 280, width: "100%" }}
+          style={{ minHeight: 300, width: "100%" }}
+          ariaLabel="Resize category tree"
           first={
             <CSection title="Cluster Directory">
               <CTree
+                selectedValues={selectedNodes}
                 data={treeData}
-                selectedValues={selected}
                 defaultExpandedValues={["east", "south"]}
-                onSelect={(keys) => keys.length > 0 && setSelected(keys)}
+                onSelect={(keys) => keys.length > 0 && setSelectedNodes(keys)}
               />
             </CSection>
           }
           second={
-            <div style={{ paddingInlineStart: 16 }}>
-              <CSection title={`Active Scope: ${nodeLabels[activeNode] ?? activeNode}`}>
-                <CTable data={scopedRules} columns={columns} pagination={false} />
+            <CSpace direction="column" block size="md" style={{ paddingLeft: 16 }}>
+              <CSection title={`Active Scope: ${nodeLabels[activeNode] || activeNode}`}>
+                <CTable rowKey="key" data={scopedRules} pagination={false} columns={columns} />
               </CSection>
-            </div>
+            </CSpace>
           }
         />
       </CCard>
 
       <CDrawer
-        open={!!editing}
-        title={editing ? `Tune Policy · ${editing.key}` : "Tune Policy"}
+        open={drawerOpen}
         width={380}
-        onOpenChange={(open) => !open && setEditing(null)}
-        onConfirm={saveThreshold}
+        title={`Edit Policy · ${editForm.key}`}
+        unmountOnClose
+        onOpenChange={setDrawerOpen}
+        onConfirm={saveRule}
       >
-        {editing && (
-          <CForm layout="vertical">
-            <CFormItem label="Policy Name">
-              <CInput value={editing.name} disabled />
-            </CFormItem>
-            <CFormItem label="Threshold Expression" required>
-              <CInput
-                aria-label="Threshold Expression"
-                value={editing.threshold}
-                onValueChange={(val) => setEditing({ ...editing, threshold: val ?? "" })}
-              />
-            </CFormItem>
-          </CForm>
-        )}
+        <CForm layout="vertical">
+          <CFormItem label="Policy Name">
+            <CInput aria-label="Policy Name" value={editForm.name} disabled />
+          </CFormItem>
+          <CFormItem label="Threshold Expression" required>
+            <CInput
+              aria-label="Threshold Expression"
+              value={editForm.threshold}
+              placeholder="Enter new threshold expression"
+              onValueChange={(val) => setEditForm({ ...editForm, threshold: val ?? "" })}
+            />
+          </CFormItem>
+        </CForm>
       </CDrawer>
     </CSpace>
   );

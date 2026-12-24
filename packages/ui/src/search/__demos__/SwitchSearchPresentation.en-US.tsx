@@ -1,28 +1,54 @@
 import { useState } from "react";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
+import type { SearchResult } from "@cedar-design/ui-react/search";
 
 export default function SwitchSearchPresentation() {
-  const [submitted, setSubmitted] = useState("");
-  const [alternate, setAlternate] = useState(false);
+  const [clickToEdit, setClickToEdit] = useState(false);
   const [keyword, setKeyword] = useState<string | null>("");
   const [history, setHistory] = useState(["Project A", "Device B"]);
+  const [lastAction, setLastAction] = useState("No search yet");
+
+  function recordSearch(result: SearchResult) {
+    setHistory(result.recentSearches);
+    setLastAction(result.modelValue ?? "");
+  }
+
+  function recordAction(result: SearchResult) {
+    setLastAction(result.modelValue ?? "");
+  }
+
   return (
-    <CConfigProvider locale={cedarEnUS}>
-      <div style={{ display: "grid", gap: 8 }}>
-        <CCheckbox checked={alternate} onValueChange={checked => setAlternate(checked === true)}>
-          Use popup editing
-        </CCheckbox>
-        <CSearch value={keyword} onValueChange={setKeyword} recentSearches={history}
-          editMode={alternate ? "click" : "direct"}
-          renderLabel={() => <strong>Resource</strong>} showAction actionText="Cancel"
-          onCancel={() => setSubmitted("Canceled")}
-          onSearch={result => { setHistory(result.recentSearches); setSubmitted(result.modelValue ?? ""); }} />
-        <CSearch value={keyword} onValueChange={setKeyword} aria-label="Same resource keyword"
-          searchButton buttonText="Find"
-          renderButtonIcon={() => <span aria-hidden="true">⌕</span>} renderButtonContent={() => <strong>Find</strong>}
-          onSearch={result => setSubmitted(result.modelValue ?? "")} />
-        <output aria-live="polite">{submitted || "—"}</output>
-      </div>
-    </CConfigProvider>
+    <div style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: "100%" }}>
+      <CCheckbox
+        checked={clickToEdit}
+        onValueChange={(checked) => setClickToEdit(checked === true)}
+      >
+        Click to edit the keyword
+      </CCheckbox>
+      <CSearch
+        value={keyword}
+        onValueChange={setKeyword}
+        editMode={clickToEdit ? "click" : "direct"}
+        recentSearches={history}
+        label="Resource"
+        placeholder="Enter resource name"
+        clearable
+        showAction
+        actionText="Cancel"
+        onCancel={() => setLastAction("Cancelled")}
+        onSearch={recordSearch}
+      />
+      <CSearch
+        value={keyword}
+        onValueChange={setKeyword}
+        searchButton
+        buttonProps={{ variant: "outline" }}
+        placeholder="Custom button slots"
+        aria-label="Custom button slots"
+        renderButtonIcon={() => <CIconSearch aria-hidden="true" />}
+        renderButtonContent={() => "Find"}
+        onSearch={recordAction}
+      />
+      <div>Last action: {lastAction}</div>
+    </div>
   );
 }

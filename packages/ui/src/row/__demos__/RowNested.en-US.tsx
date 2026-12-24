@@ -1,17 +1,38 @@
-const tile = { padding: 8, background: "color-mix(in srgb, currentColor 9%, transparent)" };
+import type { CSSProperties } from "react";
+
+const cellStyle: CSSProperties = {
+  boxSizing: "border-box",
+  padding: 12,
+  minWidth: 0,
+  borderRadius: 4,
+  background: "var(--c-color-primary)",
+  color: "var(--c-color-white)",
+  textAlign: "center",
+  overflowWrap: "anywhere",
+};
+
+const softCellStyle: CSSProperties = {
+  ...cellStyle,
+  opacity: 0.7,
+};
 
 export default function RowNested() {
   return (
-    <div style={{ padding: 14 }}>
-      <CRow gutter={[24, 8]} role="group" aria-label="Outer row">
-        <CCol span={14}>
-          <div style={tile}>Operations</div>
-          <CRow gutter={[6, 20]} role="group" aria-label="Inner row" style={{ marginBlockStart: 8 }}>
-            <CCol span={12}><div style={tile}>Receive</div></CCol>
-            <CCol span={12}><div style={tile}>Inspect</div></CCol>
+    <div>
+      <CRow gutter={24}>
+        <CCol span={16}>
+          <CRow gutter={8}>
+            <CCol span={12}>
+              <div style={cellStyle}>Inner 12</div>
+            </CCol>
+            <CCol span={12}>
+              <div style={softCellStyle}>Inner 12</div>
+            </CCol>
           </CRow>
         </CCol>
-        <CCol span={10}><div style={tile}>Notes</div></CCol>
+        <CCol span={8}>
+          <div style={cellStyle}>Outer 8</div>
+        </CCol>
       </CRow>
     </div>
   );

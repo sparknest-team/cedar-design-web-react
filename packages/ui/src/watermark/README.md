@@ -7,11 +7,10 @@ export default function ShipmentManifest() {
   const [repeat, setRepeat] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={repeat} onChange={event => setRepeat(event.target.checked)} />
+      <CCheckbox checked={repeat} onValueChange={checked => setRepeat(checked === true)}>
         重复水印
-      </label>
-      <CWatermark content="内部预览" repeat={repeat} style={{minHeight: 180}}>
+      </CCheckbox>
+      <CWatermark content="内部预览" repeat={repeat} style={{ minHeight: 180 }}>
         <h3>发货清单</h3>
       </CWatermark>
     </>

@@ -20,6 +20,6 @@ Pass `styleVars` to override public CSS variables within a theme boundary; expli
 
 ### Application roots and nesting
 
-The menu keeps its originating theme when its destination changes. A light boundary replaces the preset and inherits outer overrides.
+Scope themes to a subtree and nest overrides with `ThemeProvider`; popups portaled to `body` automatically inherit their owning provider's theme.
 
 <demo src="../theme-provider/__demos__/ThemeNested.en-US.tsx"></demo>

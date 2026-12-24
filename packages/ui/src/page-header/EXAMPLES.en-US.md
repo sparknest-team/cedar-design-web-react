@@ -18,7 +18,7 @@ Place breadcrumbs above the heading and let the surrounding container provide th
 
 <demo src="./__demos__/PageHeaderSurface.en-US.tsx"></demo>
 
-### Complete structure
+### Content
 
 View the project owner, team and statistics, then use the project actions.
 

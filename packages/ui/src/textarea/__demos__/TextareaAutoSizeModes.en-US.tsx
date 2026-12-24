@@ -21,7 +21,7 @@ export default function TextareaAutoSizeModes() {
           Fill six lines
         </CButton>
         <CButton onClick={() => setMaxRows((n) => (n === 5 ? 2 : 5))}>
-          Toggle maximum rows {maxRows}
+          Toggle row limit: {maxRows}
         </CButton>
       </CSpace>
       {(["border-box", "content-box"] as const).map((box) => (

@@ -1,4 +1,4 @@
-For deeply nested content such as folders, category directories, and organizational structures, Tree clearly displays hierarchical relationships with interactive expand, collapse, and selection capabilities.
+Display and interact with hierarchical items.
 
 ## Basic examples
 
@@ -12,7 +12,7 @@ Assign each node a globally unique `value` and a display `label`.
 
 ### Tree density and connecting lines
 
-Compare node sizes, full-row blocks, and connecting lines independently from selection, dragging, and async loading.
+Compare node sizes, full-row blocks, and connecting lines independently from selection, dragging, and asynchronous nodes.
 
 <demo src="./__demos__/Density.en-US.tsx"></demo>
 
@@ -72,15 +72,15 @@ Map custom `data` property names using `fieldNames`.
 
 ### Search
 
-Filter nodes case-insensitively by label via `searchValue` while retaining matched ancestors.
+Search tree nodes by label.
 
 <demo src="./__demos__/SearchTree.en-US.tsx"></demo>
 
 ### Search and filter
 
-`searchValue` performs case-insensitive substring matching against `label` (or the field mapped by `fieldNames.label`), while `filterTreeNode` adds custom node filtering. When both are provided, only nodes matching both conditions and their ancestors remain visible. Filtering does not alter expansion state: expand collapsed ancestor branches to reveal matching descendants.
+`searchValue` performs case-insensitive substring matching against `label` (or the field mapped by `fieldNames.label`); `filterTreeNode` adds custom node filtering, and passing both intersects their matches. Ancestors of matching nodes remain visible to preserve hierarchy, while expansion state stays unchanged: if a match lives inside a collapsed branch, expand its ancestor to reveal it.
 
-<demo src="./__demos__/SearchFilterTree.en-US.tsx"></demo>
+<demo src="./__demos__/SearchFilter.en-US.tsx"></demo>
 
 TreeSelect manages its own search, remote candidate loading, and case-sensitivity rules independently of standalone Tree search props.
 

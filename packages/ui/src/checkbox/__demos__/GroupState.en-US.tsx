@@ -10,18 +10,18 @@ export default function GroupState() {
 
   return <CSpace direction="column">
     <div>
-      <p>Uncontrolled: default-value sets the initial value only</p>
+      <p>Uncontrolled: defaultValue sets the initial value only</p>
       <CCheckbox.Group defaultValue={["a"]} options={options} />
     </div>
     <div>
-      <p>Controlled: parent accepts updates {JSON.stringify(accepted, null, 2)}</p>
+      <p>Controlled: parent accepts updates {JSON.stringify(accepted)}</p>
       <CCheckbox.Group value={accepted} onValueChange={setAccepted} options={options} readOnly={readOnly} />
       <CButton size="sm" onClick={() => setReadOnly(previous => !previous)}>
         {readOnly ? "Unlock" : "Read only"}
       </CButton>
     </div>
     <div>
-      <p>Parent rejects updates; proposals only {JSON.stringify(proposed, null, 2)}</p>
+      <p>Parent rejects updates; proposals only {JSON.stringify(proposed)}</p>
       <CCheckbox.Group value={[]} onValueChange={setProposed} options={options} />
     </div>
   </CSpace>;

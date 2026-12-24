@@ -1,16 +1,36 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
+
+const cellStyle: CSSProperties = {
+  boxSizing: "border-box",
+  padding: 12,
+  minWidth: 0,
+  borderRadius: 4,
+  background: "var(--c-color-primary)",
+  color: "var(--c-color-white)",
+  textAlign: "center",
+  overflowWrap: "anywhere",
+};
 
 export default function ColOrder() {
-  const [reordered, setReordered] = useState(false);
+  const [reverse, setReverse] = useState(false);
+
   return (
-    <section>
-      <CCheckbox checked={reordered} onValueChange={checked => setReordered(checked === true)}>Change offset and order</CCheckbox>
-      <CRow gutter={0} role="group" aria-label="Column order">
-        <CCol span={8} order={0}><CButton size="sm">Review summary</CButton></CCol>
-        <CCol span={8} offset={reordered ? 2 : 0} order={reordered ? -1 : 0}>
-          <CButton size="sm">Approve delivery</CButton>
-        </CCol>
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
+        <CSwitch
+          value={reverse}
+          onValueChange={(value) => setReverse(Boolean(value))}
+          aria-label="Reverse order"
+        />
+        <span>Reverse order</span>
+      </div>
+      <CRow gutter={12}>
+        {[1, 2, 3].map((i) => (
+          <CCol key={i} span={8} order={reverse ? 3 - i : 0}>
+            <div style={cellStyle}>{i}</div>
+          </CCol>
+        ))}
       </CRow>
-    </section>
+    </div>
   );
 }

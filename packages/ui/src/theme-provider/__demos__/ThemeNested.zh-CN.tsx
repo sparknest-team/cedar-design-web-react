@@ -1,77 +1,37 @@
-import { useId, useState } from "react";
-import { Themes } from "@cedar-design/ui-react/themes";
+import { useState, type CSSProperties } from "react";
 
-const panel = {
-  padding: 12,
-  background: "var(--c-sys-color-surface-page)",
-  color: "var(--c-sys-color-content-primary)",
+const regionStyle: CSSProperties = {
+  marginTop: 16,
+  padding: 16,
+  color: "var(--c-color-text-1)",
+  background: "var(--c-color-bg-2)",
+  border: "1px solid var(--c-color-border-2)",
 };
 
-const boundaryOptions = [
-  { label: "继承", value: "inherit" },
-  { label: "浅色边界", value: "light" },
-];
-
-const destinationOptions = [
-  { label: "独立容器", value: "separate" },
-  { label: "body", value: "body" },
-  { label: "原位", value: "inline" },
-];
-
 export default function ThemeNested() {
-  const hostId = "theme-popup-" + useId().replace(/:/g, "");
-  const [boundary, setBoundary] = useState<"inherit" | "light">("inherit");
-  const [override, setOverride] = useState(true);
-  const [destination, setDestination] = useState<"body" | "separate" | "inline">("separate");
-  const [selected, setSelected] = useState("");
-  const popupContainer = destination === "inline" ? false : destination === "separate" ? "#" + hostId : undefined;
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
 
   return (
-    <CSpace direction="column" size={12}>
-      <CSpace wrap align="center" size={12}>
-        <CSpace align="center" size={6}>
-          <span>嵌套主题</span>
+    <div>
+      <CButton onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}>
+        切换局部主题
+      </CButton>
+      <CThemeProvider theme={theme} style={regionStyle}>
+        <p>外层主题 {theme}</p>
+        <CButton status="primary">主题按钮</CButton>
+        <CFormItem layout="vertical" hideLabel style={{ marginTop: 12 }}>
           <CSelect
-            aria-label="嵌套主题"
-            value={boundary}
-            options={boundaryOptions}
-            clearable={false}
-            style={{ width: 120 }}
-            onValueChange={(next) => setBoundary(next === "light" ? "light" : "inherit")}
+            aria-label="打开弹层"
+            options={[{ label: "挂载到 body 的弹层继承主题", value: 1 }]}
+            placeholder="打开弹层"
           />
-        </CSpace>
-        <CSpace align="center" size={6}>
-          <span>弹层位置</span>
-          <CSelect
-            aria-label="弹层位置"
-            value={destination}
-            options={destinationOptions}
-            clearable={false}
-            style={{ width: 120 }}
-            onValueChange={(next) => {
-              if (next === "body" || next === "separate" || next === "inline") setDestination(next);
-            }}
-          />
-        </CSpace>
-        <CCheckbox checked={override} onValueChange={(next) => setOverride(next === true)}>
-          使用嵌套强调色
-        </CCheckbox>
-      </CSpace>
-      <CThemeProvider theme={Themes.default.dark} styleVars={{ "--c-button-primary-color": "#00657f" }}
-        tag="section" aria-label="外层主题" style={panel}>
-        <p>深色品牌预设</p>
-        <CThemeProvider theme={boundary === "inherit" ? undefined : "light"}
-          styleVars={override ? { "--c-button-primary-color": "#8c3e75" } : null}
-          tag="section" aria-label="嵌套预览" style={panel}>
-          <CMenu trigger="click" popupContainer={popupContainer}
-            options={[{ value: "review", label: "查看" }]}
-            onSelect={() => setSelected("已选择查看")}>
-            <CButton status="primary">主题菜单</CButton>
-          </CMenu>
-          <output aria-live="polite" style={{ marginInlineStart: 8 }}>{selected}</output>
+        </CFormItem>
+        <CThemeProvider theme="light" style={regionStyle}>
+          <p>嵌套亮色</p>
+          <CButton variant="outline">亮色按钮</CButton>
         </CThemeProvider>
       </CThemeProvider>
-      <div id={hostId} data-theme-demo-destination="" />
-    </CSpace>
+      <p>外部保持原主题</p>
+    </div>
   );
 }

@@ -22,8 +22,6 @@ With `pauseOnHover: true`, moving the pointer over the message pauses its timer.
 
 `Message.Component` forwards native `id`, `className`, `style`, `aria-*`, and handlers such as `onClick` to the visible `role="alert"` region. Updates reach that node in both inline and portal rendering. The service uses `id` to identify and update a queued message.
 
-[Native attributes example](./__demos__/NativeAttributesDemo.en-US.tsx)
-
 ```ts
 import { Message, type MessageProps, type MessageInstance } from "@cedar-design/ui-react/message";
 ```

@@ -20,20 +20,7 @@ Choose a dimension to compare all its values side by side while keeping other se
 
 ### Tag input size and state
 
-Compare sizes and disabled, read-only or error appearance while keeping the empty-value protocol separate.
-
-<details>
-<summary>Configuration notes and constraints</summary>
-
-#### Input states
-
-InputTag supports disabled, read-only, and error states.
-
-#### Input sizes
-
-InputTag supports five sizes: `xs`, `sm`, `md`, `lg`, and `xl`.
-
-</details>
+Compare `xs`, `sm`, `md`, `lg`, and `xl` sizes alongside disabled, read-only, or error appearance while keeping the empty-value protocol separate.
 
 Tags follow reading order while their source array stays unchanged. With empty input, Backspace removes the last closable value; Enter adds a tag. Composition does not submit or delete tags.
 
@@ -61,9 +48,9 @@ Type or paste at least two characters to search; a sole enabled result is commit
 
 When `options` is supplied, typing or pasting searches only after `minSearchLength` is reached. Arrays filter locally by label; loaders receive the query and `{ signal }`, and remote results are not filtered again. Composition completes before searching; shortening the query or blurring cancels pending work. Enter selects a highlighted candidate, or creates the typed value when a completed search returns no candidates. Loading, failed searches, and disabled matches never create a tag. `autoCommitSingle` defaults to `false` and commits only the sole enabled result of the current search. Selected values are saved in the model. Labels resolve from current `options`, then `fallbackOption`, cached options, and finally the raw value. Use `options` or `fallbackOption` to restore labels after remounting.
 
-Selected tags display their label by default. Use `formatLabel` to format plain text and `renderLabel` for custom tag content. Custom rendering takes priority over formatting; neither changes search matching or the model. Read mode uses formatted text; use `renderRead` to customize read content.
-
 ### Customize selected content
+
+Selected tags display their label by default. Use `formatLabel` to format plain text and `renderLabel` for custom tag content. Custom rendering takes priority over formatting; neither changes search matching or the model. Read mode uses formatted text; use `renderRead` to customize read content.
 
 <demo src="./__demos__/InputTagCustomLabel.en-US.tsx"></demo>
 
@@ -87,11 +74,11 @@ Paste or type a URL to simulate fetching its title asynchronously; a sole match 
 
 ### Field state and native input
 
-Unset `disabled`, `readOnly`, and `status` inherit from FormItem / Form. InputGroup supplies disabled, read-only, size, and variant; explicit field values, including `false`, take precedence. The standalone variant defaults to `outline`. Deferred editors follow the same state and discard their draft when disabled or read-only.
+Unset `disabled`, `readOnly`, and `status` inherit from FormItem / Form. `InputGroup` supplies disabled, read-only, size, and variant defaults; explicit field props (including `false`) take precedence. The standalone variant defaults to `outline`. Deferred editors follow the same state and discard their draft when switched to disabled or read-only.
 
-Native `id`, `name`, `aria-*`, `data-*`, constraints, and keyboard callbacks belong to the actual `input`; `className` and `style` stay on the shell. `name` submits the separate input draft, not the tag array. `inputValue` controls the input draft independently of `value`. Composition publishes once and cancelled sessions cannot publish later.
+Native `id`, `name`, `aria-*`, `data-*`, constraints, and keyboard handlers forward to the inner input element while `className` and `style` remain on the shell. `name` submits the separate input draft rather than serializing the tag array. `inputValue` controls the input draft independently from the tag `value`. IME composition notifies once, and cancelled composition sessions cannot commit later.
 
-Manual `loading` supports `loadingMode="default"` (default) or `"line"` and keeps the input editable. The default clear control is a named native button; `renderClearIcon` customizes the control while reusing the built-in clear action. Clearing tags preserves the separate input draft and notifies `onValueChange`, `onChange`, and `onClear` in order.
+`loading` is controlled by the application; `loadingMode="default"` (default) or `"line"` adjusts feedback presentation without blocking input. The default clear button supports keyboard activation, and `renderClearIcon={({ clear }) => ...}` customizes the control while invoking the built-in clear action. Clearing tags preserves the separate input draft and notifies `onValueChange`, `onChange`, and `onClear` in order.
 
 ### Display labels for primitive values
 

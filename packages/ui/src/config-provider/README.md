@@ -12,7 +12,7 @@ import { useState } from "react";
 export default function DeliverySettings() {
   const [large, setLarge] = useState(false);
   return <CConfigProvider size={large ? "lg" : "sm"}>
-    <button type="button" onClick={() => setLarge(value => !value)}>切换按钮尺寸</button>
+    <CButton onClick={() => setLarge(value => !value)}>切换按钮尺寸</CButton>
     <CButton>配送通知</CButton>
   </CConfigProvider>;
 }

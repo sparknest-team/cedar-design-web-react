@@ -1,4 +1,4 @@
-Switch between related panels at the same hierarchy level; navigation and content share one declarative component API while theme variables adapt visual density across desktop and mobile.
+Switch between related panels using tabs.
 
 ## Basic examples
 
@@ -38,13 +38,13 @@ Attach icons to tabs via the `icon` prop, and combine with `itemVertical` to sta
 
 ### No Padding
 
-Adjust panel content padding with `itemStyle`, or style the navigation bar directly on `CTabsNavs`.
+Adjust panel content spacing with `itemStyle`, or style the navigation bar directly on `CTabsNavs`.
 
 <demo src="./__demos__/Padding.en-US.tsx"></demo>
 
 ### Custom Style
 
-Configure `itemClass`, `itemStyle`, `itemWrapperClass`, `itemWrapperStyle`, `tabClass`, and `tabStyle` on `CTabs` to customize panel wrappers, inner content containers, and tab items consistently.
+Configure `itemClass`, `itemStyle`, `itemWrapperClass`, `itemWrapperStyle`, `tabClass`, and `tabStyle` on `CTabs` to customize panel wrappers, inner content containers, and tab labels consistently.
 
 <demo src="./__demos__/CustomStyle.en-US.tsx"></demo>
 
@@ -52,19 +52,19 @@ Configure `itemClass`, `itemStyle`, `itemWrapperClass`, `itemWrapperStyle`, `tab
 
 ### Nav Content
 
-When only tab navigation is needed, declare `CTabNav` items inside `CTabsNavs` without content panels. Arrow keys move focus while skipping disabled tabs, and `Enter` activates the focused tab.
+When only tab navigation is needed, declare `CTabNav` items inside `CTabsNavs` without content panels.
 
 <demo src="./__demos__/Navigation.en-US.tsx"></demo>
 
 ### Same Source
 
-Compose `CTabsNavs`, `CTabNav`, `CTabsItems`, and `CTabItem` explicitly when navigation and panel containers need separate layout control.
+Compose `CTabsNavs`, `CTabNav`, `CTabsItems`, and `CTabItem` explicitly when navigation and panel containers need separate control.
 
 <demo src="./__demos__/SameSource.en-US.tsx"></demo>
 
 ### Suffix
 
-Extend the navigation bar with leading controls, trailing actions, and custom add icons via `prefix`, `suffix`, and `addIcon` on `CTabsNavs`.
+Extend the navigation bar via `prefix`, `suffix`, and `addIcon` on `CTabsNavs`.
 
 <demo src="./__demos__/Suffix.en-US.tsx"></demo>
 
@@ -72,18 +72,18 @@ Extend the navigation bar with leading controls, trailing actions, and custom ad
 
 ### Trigger
 
-Set `trigger` to switch tabs on `click` or pointer `hover`; touch devices always activate on tap.
+Set `trigger` to switch tabs on `click` or pointer `hover`; touch devices always use tap activation.
 
 <demo src="./__demos__/Trigger.en-US.tsx"></demo>
 
 ### Lazy Load
 
-Enable `lazyLoad` so panels mount only on first activation, and combine with `destroyOnHide` when hidden panels should unmount.
+Enable `lazyLoad` so panels mount only on first activation, ideal for content with heavier initialization cost.
 
-<demo src="./__demos__/LazyTabDrafts.en-US.tsx"></demo>
+<demo src="./__demos__/LazyLoad.en-US.tsx"></demo>
 
 ### Editable
 
-Enable `editable` and `showAddButton` to support adding and closing tabs while managing tab state externally through `onAdd` and `onDelete`.
+Enable `editable` and `showAddButton` to support adding and closing tabs while managing tab data externally through `onAdd` and `onDelete`.
 
-<demo src="./__demos__/EditableDeliveryTabs.en-US.tsx"></demo>
+<demo src="./__demos__/Editable.en-US.tsx"></demo>

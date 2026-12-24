@@ -14,11 +14,11 @@ export default function DraftHint() {
   return (
     <>
       <CTooltip content="Only you can see this draft." status="info">
-        <button type="button">Save draft</button>
+        <CButton>Save draft</CButton>
       </CTooltip>
-      <button type="button" {...filename.referenceProps} style={{ maxWidth: "10em" }}>
+      <CButton {...filename.referenceProps} style={{ maxWidth: "10em" }}>
         Quarterly report draft with full filename.pdf
-      </button>
+      </CButton>
       {filename.tooltip}
     </>
   );

@@ -29,8 +29,8 @@ export default function DeliveryChecklist() {
   const { filters, setFilter } = useTableFilters({ columns: filtering });
   const data = sortTableData(filterTableData(rows, filters, filtering), sorter, sorting);
   return <section>
-    <button type="button" onClick={() => setSorter("days", sorter?.direction === "ascend" ? "descend" : "ascend")}>Toggle duration order</button>
-    <label><input type="checkbox" checked={Boolean(filters.status?.length)} onChange={e => setFilter("status", e.target.checked ? ["pending"] : [])} />Pending tasks only</label>
+    <CButton onClick={() => setSorter("days", sorter?.direction === "ascend" ? "descend" : "ascend")}>Toggle duration order</CButton>
+    <CCheckbox checked={Boolean(filters.status?.length)} onValueChange={checked => setFilter("status", checked ? ["pending"] : [])}>Pending tasks only</CCheckbox>
     <CTableCore columns={columns} data={data} aria-label="Delivery checklist" />
   </section>;
 }

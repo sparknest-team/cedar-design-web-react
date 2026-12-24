@@ -5,22 +5,22 @@ export default function AlertAction() {
         closable
         action={
           <CButton size="sm" status="primary">
-            Detail
+            详情
           </CButton>
         }
       >
-        This is an info alert.
+        这是一条信息提示。
       </CAlert>
       <CAlert
-        title="Example"
+        title="示例标题"
         closable
         action={
           <CButton size="sm" status="primary">
-            Detail
+            详情
           </CButton>
         }
       >
-        This is an info alert.
+        这是一条信息提示。
       </CAlert>
     </CSpace>
   );

@@ -10,9 +10,9 @@ export default function TicketCount() {
     <CCountTo ref={counter} from={10} to={80} duration={1200} autoStart={false}>
       {({value}) => <span>票数 {value}</span>}
     </CCountTo>
-    <button type="button" onClick={() => counter.current?.start()}>开始或继续</button>
-    <button type="button" onClick={() => counter.current?.pause()}>暂停</button>
-    <button type="button" onClick={() => counter.current?.reset()}>重置</button>
+    <CButton onClick={() => counter.current?.start()}>开始或继续</CButton>
+    <CButton onClick={() => counter.current?.pause()}>暂停</CButton>
+    <CButton onClick={() => counter.current?.reset()}>重置</CButton>
   </section>;
 }
 ```

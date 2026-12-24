@@ -6,7 +6,7 @@
 
 ### 基础用法
 
-自定义弹层主题时，把变量设在弹层实际挂载的容器上。切换点击和右键触发，可观察锚点与指针位置。
+自定义弹层主题时，把变量设在弹层实际挂载的容器上。
 
 <demo src="./__demos__/TriggerDemo.zh-CN.tsx"></demo>
 
@@ -22,6 +22,6 @@
 
 ### 受控状态与偏移
 
-`popupOffset` 是沿 `placement` 主轴向外的距离；`popupTranslate` 是屏幕 x/y 轴上的附加平移。通过受控 `open` 与 `onOpenChange` 可以决定是否接受关闭请求，也可通过实例方法关闭浮层。内置 CSS 过渡遵循 `prefers-reduced-motion: reduce`，关闭过渡不改变最终显隐、展开状态及事件语义。
+`popupOffset` 是沿 `placement` 主轴向外的距离；`popupTranslate` 是屏幕 x/y 轴上的附加平移。通过 `open` 与 `onOpenChange` 接受开关请求，外部打开/关闭按钮直接更新父级状态，面板显示父级实际值。内置 CSS 过渡遵循 `prefers-reduced-motion: reduce`，关闭过渡不改变最终显隐、展开状态及事件语义。
 
 <demo src="./__demos__/TriggerControlled.zh-CN.tsx"></demo>

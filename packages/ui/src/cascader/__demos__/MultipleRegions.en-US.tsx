@@ -38,7 +38,7 @@ const options = [
 
 export default function MultipleRegions() {
   return (
-    <CSpace direction="column" size="lg">
+    <CSpace direction="column" size="lg" style={{ width: 320 }}>
       <CCascader options={options} placeholder="Please select ..." multiple />
     </CSpace>
   );

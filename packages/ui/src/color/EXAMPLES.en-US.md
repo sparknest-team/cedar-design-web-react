@@ -6,20 +6,21 @@ When `disabled` or `readOnly` is omitted, `Color` inherits the surrounding `Form
 
 ### Basic usage
 
-Click the trigger to open the picker popover, using `showText` and `showPreset` to display the formatted color string and preset swatches.
+- `showText`: Show color value
 
-<demo src="./__demos__/ColorFieldDemo.en-US.tsx"></demo>
+<demo src="./__demos__/Basic.en-US.tsx"></demo>
 
 ## Appearance and states
 
 ### Appearance configuration comparison
 
-Choose an axis to compare all `size` or `status` values side by side while keeping other settings and the shared color value identical.
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
 
 <demo src="./__demos__/Appearance.en-US.tsx"></demo>
 
 ### Size
 
-Compare all five trigger sizes from `xs` through `xl`.
+- `size`: ComponentSize
+- `showText`: Show color value
 
 <demo src="./__demos__/ColorSizes.en-US.tsx"></demo>

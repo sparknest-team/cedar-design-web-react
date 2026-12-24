@@ -1,22 +1,23 @@
-import { useState } from "react";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
-
-const actions = [
-  { value: "copy", label: "Copy link" },
-  { value: "archive", label: "Archive" },
+const options = [
+  { label: "Option 1", value: "option-1" },
+  { label: "Option 2", value: "option-2" },
+  { label: "Option 3", value: "option-3" },
 ];
 
 export default function ContextFileActions() {
-  const [last, setLast] = useState("");
   return (
-    <CConfigProvider locale={cedarEnUS}>
-      <div>
-        <CMenu trigger="contextMenu" alignPoint options={actions}
-          onSelect={(_, option) => setLast(String(option.label))}>
-          <CButton>Right-click for file actions</CButton>
-        </CMenu>
-        <output aria-live="polite">{last}</output>
+    <CMenu trigger="contextMenu" alignPoint options={options}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          height: 160,
+          backgroundColor: "var(--c-sys-color-surface-muted)",
+        }}
+      >
+        Right-click
       </div>
-    </CConfigProvider>
+    </CMenu>
   );
 }

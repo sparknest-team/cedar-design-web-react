@@ -10,7 +10,7 @@ Switch the current step between waiting, in progress, finished, and error.
 
 ## Appearance and states
 
-### Appearance combinations
+### Appearance Lab
 
 Compare sizes and the current status with the same steps.
 
@@ -24,44 +24,44 @@ Compare the same progress across four appearances.
 
 ## Layout and arrangement
 
-### Content placement
+### Content Placement
 
-Place the content beside or below its node.
+Place the content beside or below its node via `contentPlacement`.
 
 <demo src="./__demos__/StepsContentPlacement.en-US.tsx"></demo>
 
-### Vertical steps
+### Vertical
 
-Use Back and Next to move through the vertical steps.
+Use Previous and Next or click steps to move through the vertical flow.
 
 <demo src="./__demos__/StepsVertical.en-US.tsx"></demo>
 
 ## Content and presentation
 
-### Descriptions
+### Description
 
-The divider separates the steps from the current content.
+Separate the steps from the current stage content below.
 
 <demo src="./__demos__/StepsDescriptions.en-US.tsx"></demo>
 
-### Hidden connectors
+### Line Less
 
-Change the current status with connectors hidden.
+Hide connectors with `showLine={false}` while switching the current status.
 
 <demo src="./__demos__/StepsWithoutLines.en-US.tsx"></demo>
 
 ## Customization and slots
 
-### Custom icons
+### Custom Icon
 
-Use home, loading and thumbs-up icons for the three nodes.
+Customize step node icons via the `icon` prop.
 
 <demo src="./__demos__/StepsCustomNodes.en-US.tsx"></demo>
 
 ## Interaction and control
 
-### Changeable steps
+### Changeable
 
-Select a step, or use Back and Next to change the displayed content.
+Enable `changeable` to select a step by clicking, or use Back and Next to update `modelValue`.
 
 <demo src="./__demos__/StepsControlledNavigation.en-US.tsx"></demo>

@@ -8,7 +8,7 @@ export default function ResizeBoxLayout() {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  color: var(--color-white);
+  color: var(--c-color-white);
   font-size: 16px;
   font-stretch: condensed;
   text-align: center;
@@ -17,19 +17,19 @@ export default function ResizeBoxLayout() {
 .resizable-layout-demo .c-layout-header,
 .resizable-layout-demo .c-layout-footer {
   height: 64px;
-  background-color: var(--color-primary-light-4);
+  background-color: var(--c-color-primary-light-4);
 }
 
 .resizable-layout-demo .c-layout-sider {
   width: 206px;
-  background-color: var(--color-primary-light-3);
+  background-color: var(--c-color-primary-light-3);
   min-width: 150px;
   max-width: 500px;
   height: 200px;
 }
 
 .resizable-layout-demo .c-layout-content {
-  background-color: var(--brand-6);
+  background-color: var(--c-brand-6);
 }`}</style>
       <CLayout>
         <CLayout.Header>Header</CLayout.Header>

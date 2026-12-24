@@ -1,13 +1,15 @@
 import { useState, useRef, useEffect, useCallback } from "react";
+
 type Model = number | null | undefined;
 type Decision = "allow" | "reject" | "fail" | "cancel";
+
 export default function QuantityControls() {
-  const [value, setValue] = useState<Model>(2),
-    [approved, setApproved] = useState<Model>(2);
-  const [blocked, setBlocked] = useState(false),
-    [pending, setPending] = useState(false);
-  const [lastStep, setLastStep] = useState("—"),
-    [status, setStatus] = useState("—");
+  const [value, setValue] = useState<Model>(2);
+  const [approved, setApproved] = useState<Model>(2);
+  const [blocked, setBlocked] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [lastStep, setLastStep] = useState("—");
+  const [status, setStatus] = useState("—");
   const decision = useRef<((outcome: Decision) => void) | undefined>(undefined);
   useEffect(() => () => decision.current?.("cancel"), []);
   const [disableInput, setDisableInput] = useState(true);
@@ -22,40 +24,41 @@ export default function QuantityControls() {
       _done: (allowed?: boolean) => void,
       { signal }: { signal: AbortSignal },
     ) => {
-    if (signal.aborted) return false;
-    setStatus("Waiting for " + String(next ?? "empty"));
-    setPending(true);
-    return new Promise<void | false>((resolve, reject) => {
-      function cancel() {
-        finish("cancel");
-      }
-      function finish(outcome: Decision) {
-        signal.removeEventListener("abort", cancel);
-        decision.current = undefined;
-        setPending(false);
-        if (outcome === "fail") {
-          setStatus("Request failed; previous value retained");
-          reject(new Error("Quantity request failed"));
-          return;
+      if (signal.aborted) return false;
+      setStatus(`Waiting to commit ${next ?? "empty"}`);
+      setPending(true);
+      return new Promise<void | false>((resolve, reject) => {
+        function cancel() {
+          finish("cancel");
         }
-        setStatus(
-          outcome === "cancel"
-            ? "Cancelled; the old result is ignored"
-            : outcome === "allow"
-              ? "Approved"
-              : "Rejected",
-        );
-        resolve(outcome === "allow" ? undefined : false);
-      }
-      decision.current = finish;
-      signal.addEventListener("abort", cancel, { once: true });
-    });
-  }, []);
+        function finish(outcome: Decision) {
+          signal.removeEventListener("abort", cancel);
+          decision.current = undefined;
+          setPending(false);
+          if (outcome === "fail") {
+            setStatus("Request failed; value preserved");
+            reject(new Error("Quantity request failed"));
+            return;
+          }
+          setStatus(
+            outcome === "cancel"
+              ? "Cancelled; old result ignored"
+              : outcome === "allow"
+                ? "Approved"
+                : "Rejected",
+          );
+          resolve(outcome === "allow" ? undefined : false);
+        }
+        decision.current = finish;
+        signal.addEventListener("abort", cancel, { once: true });
+      });
+    },
+    [],
+  );
+
   return (
-    <div>
-      <h4 style={{ fontSize: "1.15rem", lineHeight: 1.25 }}>
-        Quantity Controls
-      </h4>
+    <div className="quantity-controls-demo">
+      <h4>Quantity controls and step direction</h4>
       <CSpace wrap>
         <CCheckbox
           editMode="direct"
@@ -107,19 +110,17 @@ export default function QuantityControls() {
         mode="button"
         min={0}
         max={10}
-        aria-label="Quantity controls"
+        aria-label="Quantity controls example"
         disableInput={disableInput}
         disableIncrement={disableIncrement}
         disableDecrement={disableDecrement}
         incrementButton={incrementButton}
         decrementButton={decrementButton}
         press={press}
-        onStep={(next, direction) => setLastStep(direction + ": " + next)}
+        onStep={(next, direction) => setLastStep(`${direction}: ${next}`)}
       />
       <p role="status">Accepted step: {lastStep}</p>
-      <h4 style={{ fontSize: "1.15rem", lineHeight: 1.25 }}>
-        Approve, reject or cancel an asynchronous commit
-      </h4>
+      <h4>Approve, reject or cancel an asynchronous commit</h4>
       <p>
         Step, type or clear the value, then choose an approval result below.
         Pending operations cannot overlap. External updates and disabling cancel
@@ -133,7 +134,7 @@ export default function QuantityControls() {
         clearable
         loadingMode="line"
         disabled={blocked}
-        aria-label="Asynchronous quantity"
+        aria-label="Asynchronous quantity example"
         beforeCommit={beforeCommit}
       />
       <CSpace wrap>
@@ -156,11 +157,11 @@ export default function QuantityControls() {
           Set external value to 10
         </CButton>
         <CButton onClick={() => setBlocked((v) => !v)}>
-          {blocked ? "Enable control" : "Disable control"}
+          {blocked ? "Enable" : "Disable"}
         </CButton>
       </CSpace>
       <p role="status">
-        {status} · Committed value: {approved ?? "—"}
+        {status}; Committed value: {approved ?? "—"}
       </p>
     </div>
   );

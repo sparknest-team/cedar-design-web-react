@@ -1,102 +1,148 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Message } from "@cedar-design/ui-react";
 
-const stageTitles = ["Order Created", "Outbound Check", "In Transit", "Depot Signed"];
+interface CheckItem {
+  id: string;
+  label: string;
+  done: boolean;
+}
 
-export default function ProjectDetail() {
-  const [stage, setStage] = useState(2);
-  const [activeTab, setActiveTab] = useState<string | number>("checks");
-  const [checks, setChecks] = useState([
-    { id: "c1", label: "BMS cell voltage delta under 15mV and insulation verified", done: true },
-    { id: "c2", label: "Shockproof latches and quick-disconnect coolant seals intact", done: false },
-  ]);
-  const [logs, setLogs] = useState([
-    { time: "10:30", text: "Warehouse inspector completed BMS static SOH check" },
-    { time: "09:15", text: "Liam created 100kWh battery transfer order BAT-2026-0892" },
-  ]);
+const stageNames = ["Order Created", "Outbound Check", "In Transit", "Site Signed"];
 
-  function advanceStage() {
-    if (stage >= stageTitles.length) return;
-    const next = stage + 1;
-    setStage(next);
-    setLogs((prev) => [{ time: "Just now", text: `Workflow advanced to "${stageTitles[next - 1]}"` }, ...prev]);
-    Message.success(`Advanced to: ${stageTitles[next - 1]}`);
+const meta = [
+  { label: "Order ID", value: "BAT-2026-0892" },
+  { label: "Pack Spec", value: "100kWh Long-Range Battery Pack" },
+  { label: "Custodian", value: "Liam (East Ops Team)" },
+  { label: "Source Depot", value: "Shanghai Jiading Central Depot" },
+  { label: "Target Station", value: "Suzhou Industrial Park Swap Hub" },
+  { label: "ETA", value: "2026-12-22 18:00" },
+];
+
+const initialChecks: CheckItem[] = [
+  { id: "c1", label: "BMS firmware version consistency verified", done: true },
+  { id: "c2", label: "Cell voltage delta and insulation resistance passed", done: true },
+  { id: "c3", label: "Shock-lock latch and transit seal photographed", done: false },
+];
+
+const initialLogs = [
+  { time: "14:20", text: "Noah completed outbound cell insulation re-inspection" },
+  { time: "11:05", text: "Liam created battery transfer order BAT-2026-0892" },
+];
+
+export default function ProjectDetail({ listHref }: { listHref?: string } = {}) {
+  const [step, setStep] = useState(2);
+  const [archived, setArchived] = useState(false);
+  const [noteText, setNoteText] = useState("");
+  const [checks, setChecks] = useState<CheckItem[]>(initialChecks);
+  const [logs, setLogs] = useState(initialLogs);
+
+  const allChecked = useMemo(() => checks.every((c) => c.done), [checks]);
+
+  function toggleCheck(item: CheckItem, val: boolean) {
+    setChecks((prev) => prev.map((c) => (c.id === item.id ? { ...c, done: val } : c)));
+    setLogs((prev) => [{ time: "Just now", text: `${val ? "Completed" : "Reverted"} check: ${item.label}` }, ...prev]);
   }
 
-  function toggleCheck(id: string, checked: boolean) {
-    setChecks((prev) => prev.map((item) => (item.id === id ? { ...item, done: checked } : item)));
-    const target = checks.find((item) => item.id === id);
-    if (target) {
-      setLogs((prev) => [
-        { time: "Just now", text: `${checked ? "Verified" : "Reopened"}: ${target.label}` },
-        ...prev,
-      ]);
+  function advanceStep() {
+    if (!allChecked) {
+      Message.warning("Complete all outbound safety checks first");
+      return;
+    }
+    if (step < 4) {
+      const next = step + 1;
+      setStep(next);
+      setLogs((prev) => [{ time: "Just now", text: `Workflow advanced to "${stageNames[next - 1]}"` }, ...prev]);
+      Message.success(`Advanced to: ${stageNames[next - 1]}`);
     }
   }
 
-  const finished = stage >= stageTitles.length;
+  function addNote() {
+    if (!noteText.trim()) return;
+    setLogs((prev) => [{ time: "Just now", text: `Follow-up note: ${noteText.trim()}` }, ...prev]);
+    setNoteText("");
+  }
 
   return (
     <CSpace direction="column" block size="lg">
       <CPageHeader
         title="Battery Transfer Order Detail"
-        subtitle="BAT-2026-0892 · 100kWh Battery Pack Cross-Depot Transfer"
+        subtitle="BAT-2026-0892 · 100kWh cross-depot asset transfer"
+        showBack={false}
         extra={
-          <CSpace align="center">
-            <CTag color={finished ? "green" : "brand"}>{finished ? "Signed Off" : stageTitles[stage - 1]}</CTag>
-            <CButton
-              status="primary"
-              variant="default"
-              disabled={finished}
-              onClick={advanceStage}
-            >
-              {finished ? "Completed" : "Advance Stage"}
+          <CSpace>
+            {listHref && (
+              <CLink data-docs-link href={listHref} status="primary">
+                Back to List
+              </CLink>
+            )}
+            <CTag color={archived ? "gray" : step === 4 ? "green" : "brand"}>
+              {archived ? "Archived" : step === 4 ? "Signed" : stageNames[step - 1]}
+            </CTag>
+            <CButton status="primary" variant="default" disabled={archived || step >= 4} onClick={advanceStep}>
+              Advance Stage
             </CButton>
+            <CPopconfirm
+              content="Archiving locks this order as read-only. Confirm archive?"
+              onConfirm={() => {
+                setArchived(true);
+                setLogs((prev) => [{ time: "Just now", text: "Order archived as read-only" }, ...prev]);
+              }}
+            >
+              <CButton variant="outline" disabled={archived}>
+                Archive Order
+              </CButton>
+            </CPopconfirm>
           </CSpace>
         }
       />
 
       <CCard>
-        <CSteps modelValue={stage} status={finished ? "finish" : "process"}>
-          <CSteps.Step title="Order Created" description="Transfer initiated" />
-          <CSteps.Step title="Outbound Check" description="Safety inspection" />
-          <CSteps.Step title="In Transit" description="Linehaul carrier" />
-          <CSteps.Step title="Depot Signed" description="Bay shelved" />
+        <CSteps modelValue={step} status={step === 4 ? "finish" : "process"}>
+          <CStep description="Initiated">Order Created</CStep>
+          <CStep description="Safety check">Outbound Check</CStep>
+          <CStep description="Line-haul">In Transit</CStep>
+          <CStep description="Rack-in">Site Signed</CStep>
         </CSteps>
       </CCard>
 
-      <CSection title="Core Archive">
-        <CDescriptions
-          bordered
-          column={{ xs: 1, md: 3 }}
-          data={[
-            { label: "Order ID", value: "BAT-2026-0892" },
-            { label: "Asset Spec", value: "100kWh Liquid-Cooled Pack" },
-            { label: "Source Depot", value: "Kunshan Regional Hub (A-04)" },
-            { label: "Target Station", value: "Hongqiao Swap Station" },
-            { label: "Custodian", value: "Liam" },
-            { label: "State of Health", value: "98.6%" },
-          ]}
-        />
+      <CSection title="Asset Metadata">
+        <CCard>
+          <CDescriptions data={meta} column={{ xs: 1, md: 3 }} />
+        </CCard>
       </CSection>
 
       <CCard>
-        <CTabs value={activeTab} onValueChange={setActiveTab}>
-          <CTabs.TabPane name="checks" title={`Safety Checklist (${checks.filter((c) => c.done).length}/${checks.length})`}>
-            <CSpace direction="column" size="sm" style={{ paddingTop: 12 }}>
+        <CTabs defaultValue="checks" tabListAriaLabel="Detail modules">
+          <CTabPane name="checks" title="Outbound Safety Checks">
+            <CList>
               {checks.map((item) => (
-                <CCheckbox
-                  key={item.id}
-                  checked={item.done}
-                  onValueChange={(val) => toggleCheck(item.id, Boolean(val))}
-                >
-                  {item.label}
-                </CCheckbox>
+                <CListItem key={item.id}>
+                  <CCheckbox
+                    checked={item.done}
+                    disabled={archived}
+                    onValueChange={(v) => toggleCheck(item, Boolean(v))}
+                  >
+                    {item.label}
+                  </CCheckbox>
+                </CListItem>
               ))}
-            </CSpace>
-          </CTabs.TabPane>
-          <CTabs.TabPane name="timeline" title={`Audit Timeline (${logs.length})`}>
-            <div style={{ paddingTop: 12 }}>
+            </CList>
+          </CTabPane>
+          <CTabPane name="logs" title="Audit & Transfer Logs">
+            <CSpace direction="column" block size="md">
+              <CSpace>
+                <CInput
+                  aria-label="Follow-up note"
+                  value={noteText}
+                  placeholder="Add field follow-up note"
+                  style={{ width: 280 }}
+                  disabled={archived}
+                  onValueChange={(v) => setNoteText(v ?? "")}
+                />
+                <CButton variant="outline" disabled={archived} onClick={addNote}>
+                  Add Note
+                </CButton>
+              </CSpace>
               <CTimeline>
                 {logs.map((log, idx) => (
                   <CTimelineItem key={idx} label={log.time}>
@@ -104,8 +150,8 @@ export default function ProjectDetail() {
                   </CTimelineItem>
                 ))}
               </CTimeline>
-            </div>
-          </CTabs.TabPane>
+            </CSpace>
+          </CTabPane>
         </CTabs>
       </CCard>
     </CSpace>

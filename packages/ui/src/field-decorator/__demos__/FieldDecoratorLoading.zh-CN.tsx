@@ -1,37 +1,55 @@
 import { useState } from "react";
 import type { FieldDecoratorLoadingMode } from "@cedar-design/ui-react/field-decorator";
 
-const services = [{ label: "门店取件", value: "pickup" }];
-
 export default function SharedFieldLoading() {
   const [busy, setBusy] = useState(true);
   const [mode, setMode] = useState<FieldDecoratorLoadingMode>("line");
-  const [text, setText] = useState("保留派送草稿");
-  const loading = {loading: busy, loadingMode: mode};
-  return <div>
-    <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-      <CCheckbox checked={busy} onValueChange={checked => setBusy(checked === true)}>正在加载</CCheckbox>
+  const [text, setText] = useState("加载时仍可编辑");
+  return (
+    <CSpace direction="column" size={16}>
+      <CSpace>
+        <CSwitch value={busy} onValueChange={(next) => setBusy(next === true)} />
+        加载状态
+      </CSpace>
       <CRadioGroup
-        variant="enclosed"
-        size="sm"
-        aria-label="加载样式"
         value={mode}
-        options={[
-          { label: "进度线", value: "line" },
-          { label: "指示器", value: "default" },
-        ]}
-        onValueChange={next => setMode(next === "default" ? "default" : "line")}
+        onValueChange={(next) => setMode(next === "default" ? "default" : "line")}
+        options={["default", "line"]}
+        variant="enclosed"
+        aria-label="字段加载布局"
       />
-    </div>
-    <div style={{ display: "grid", maxWidth: 460, gap: 12, marginBlockStart: 12 }}>
-      <CInput {...loading} hint clearable placeholder="派送草稿"
-        value={text} onValueChange={value => setText(value ?? "")}
-        loadingIcon={<span aria-hidden="true">↻</span>} />
-      <CTextarea {...loading} hint editMode="direct" rows={2} placeholder="多行备注" />
-      <CSelect {...loading} editMode="direct" options={services} aria-label="取件方式"
-        placeholder="取件方式" />
-      <CDate {...loading} editMode="direct" aria-label="配送日期"
-        placeholder="配送日期" />
-    </div>
-  </div>;
+      <CForm layout="vertical">
+        <CFormItem label="文本">
+          <CInput
+            value={text}
+            onValueChange={(next) => setText(next ?? "")}
+            loading={busy}
+            loadingMode={mode}
+          />
+        </CFormItem>
+        <CFormItem label="多行文本">
+          <CTextarea
+            value={text}
+            onValueChange={(next) => setText(next ?? "")}
+            loading={busy}
+            loadingMode={mode}
+          />
+        </CFormItem>
+        <CFormItem label="选择">
+          <CSelect
+            editMode="direct"
+            options={[{ label: "选项", value: "a" }]}
+            loading={busy}
+            loadingMode={mode}
+          />
+        </CFormItem>
+        <CFormItem label="日期">
+          <CDate editMode="direct" loading={busy} loadingMode={mode} />
+        </CFormItem>
+      </CForm>
+      <p>
+        加载展示由同一个 FieldDecorator 实现，不隐式禁用输入；需要禁止操作时单独设置 disabled 或 readOnly。
+      </p>
+    </CSpace>
+  );
 }

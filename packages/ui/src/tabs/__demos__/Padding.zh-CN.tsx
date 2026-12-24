@@ -1,14 +1,20 @@
-import { useState } from "react";
-
 export default function Padding() {
-  const [flush, setFlush] = useState(true);
   return (
-    <section>
-      <CCheckbox checked={flush} onValueChange={checked => setFlush(checked === true)}>移除正文内边距</CCheckbox>
-      <CTabs tabListAriaLabel="配送进度" itemStyle={flush ? { padding: 0 } : { padding: 16 }}>
-        <CTabs.TabPane name="overview" title="概览"><p style={{ margin: 0 }}>订单已确认。</p></CTabs.TabPane>
-        <CTabs.TabPane name="tracking" title="物流"><p style={{ margin: 0 }}>包裹已从仓库发出。</p></CTabs.TabPane>
-      </CTabs>
-    </section>
+    <CTabs itemStyle={{ padding: 0 }} defaultValue="2">
+      <CTabsNavs style={{ paddingInline: 0 }}>
+        <CTabNav name="1" title="标签 1" />
+        <CTabNav name="2" title="标签 2" />
+        <CTabNav name="3" title="标签 3" />
+      </CTabsNavs>
+      <CTabsItems>
+        <CTabItem name="1">
+          <div style={{ padding: 24 }}>
+            通过 itemStyle 设置内容间距，并通过 TabsNavs 的 style 去掉导航两端内边距
+          </div>
+        </CTabItem>
+        <CTabItem name="2">标签面板 2 内容</CTabItem>
+        <CTabItem name="3">标签面板 3 内容</CTabItem>
+      </CTabsItems>
+    </CTabs>
   );
 }

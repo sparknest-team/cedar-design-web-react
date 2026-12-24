@@ -230,7 +230,7 @@ Basic composition:
 
 <demo src="./__demos__/ManageOrderColumns.en-US.tsx"></demo>
 
-Custom trigger and local persistence:
+Custom triggers and local persistence: use `useTableColumnManager` to manage columns with custom triggers, local storage persistence, and one-click reset to default columns.
 
 <demo src="./__demos__/SaveOrderColumns.en-US.tsx"></demo>
 

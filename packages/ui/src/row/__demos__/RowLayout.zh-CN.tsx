@@ -1,26 +1,63 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
+import type { RowAlign, RowJustify } from "@cedar-design/ui-react/row";
 
-const tile = { padding: 8, background: "color-mix(in srgb, currentColor 9%, transparent)" };
+const cellStyle: CSSProperties = {
+  boxSizing: "border-box",
+  padding: 12,
+  minWidth: 0,
+  borderRadius: 4,
+  background: "var(--c-color-primary)",
+  color: "var(--c-color-white)",
+  textAlign: "center",
+  overflowWrap: "anywhere",
+};
 
 export default function RowLayout() {
-  const [wrap, setWrap] = useState(true);
-  const [gutter, setGutter] = useState(true);
-  const [alignEnd, setAlignEnd] = useState(false);
+  const [align, setAlign] = useState<RowAlign>("start");
+  const [justify, setJustify] = useState<RowJustify>("start");
+
   return (
-    <section>
-      <CSpace wrap size={12}>
-        <CCheckbox checked={wrap} onValueChange={checked => setWrap(checked === true)}>允许换行</CCheckbox>
-        <CCheckbox checked={gutter} onValueChange={checked => setGutter(checked === true)}>使用间距</CCheckbox>
-        <CCheckbox checked={alignEnd} onValueChange={checked => setAlignEnd(checked === true)}>底边对齐</CCheckbox>
-      </CSpace>
-      <div style={{ overflowX: "auto", padding: 12 }}>
-        <CRow wrap={wrap} gutter={gutter ? [20, 12] : 0} align={alignEnd ? "end" : "start"}
-          role="group" aria-label="布局对照" style={{ minHeight: 124 }}>
-          <CCol span={10}><div style={tile}>接收</div></CCol>
-          <CCol span={10}><div style={{ ...tile, minHeight: 64 }}>核对</div></CCol>
-          <CCol span={10}><div style={tile}>上架</div></CCol>
-        </CRow>
-      </div>
-    </section>
+    <CSpace direction="column" size={16}>
+      <CForm layout="vertical">
+        <CFormItem layout="vertical" size="sm" label="align">
+          <CRadioGroup
+            aria-label="align"
+            variant="enclosed"
+            size="sm"
+            value={align}
+            options={[
+              { label: "start", value: "start" },
+              { label: "center", value: "center" },
+              { label: "end", value: "end" },
+              { label: "stretch", value: "stretch" },
+            ]}
+            onValueChange={(value) => setAlign(value as RowAlign)}
+          />
+        </CFormItem>
+        <CFormItem layout="vertical" size="sm" label="justify">
+          <CRadioGroup
+            aria-label="justify"
+            variant="enclosed"
+            size="sm"
+            value={justify}
+            options={[
+              { label: "start", value: "start" },
+              { label: "center", value: "center" },
+              { label: "end", value: "end" },
+              { label: "space-around", value: "space-around" },
+              { label: "space-between", value: "space-between" },
+            ]}
+            onValueChange={(value) => setJustify(value as RowJustify)}
+          />
+        </CFormItem>
+      </CForm>
+      <CRow gutter={12} align={align} justify={justify}>
+        {[1, 2, 3].map((i) => (
+          <CCol key={i} span={8}>
+            <div style={cellStyle}>8</div>
+          </CCol>
+        ))}
+      </CRow>
+    </CSpace>
   );
 }

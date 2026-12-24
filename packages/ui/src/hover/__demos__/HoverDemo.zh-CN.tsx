@@ -1,34 +1,27 @@
 import { useState } from "react";
 import { useHoverOverlay } from "@cedar-design/ui-react/hover";
 
-export default function DeliveryHover() {
+export default function HoverDemo() {
   const { hovering, handleHovering } = useHoverOverlay();
-  const [focused, setFocused] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [focusing, setFocusing] = useState(false);
   return (
-    <CSpace direction="column" align="flex-start" size={12}>
+    <CSpace direction="column" align="flex-start">
       <CHover value={handleHovering}>
         {(ref) => (
           <CButton
             ref={ref}
-            aria-expanded={open}
-            onClick={() => setOpen((value) => !value)}
             style={{ position: "relative" }}
-            onFocus={() => setFocused(true)}
-            onBlur={() => setFocused(false)}
+            onFocus={() => setFocusing(true)}
+            onBlur={() => setFocusing(false)}
           >
-            配送详情
-            <CHover.Overlay hovering={hovering} focusing={focused} />
+            将鼠标移入，或用 Tab 聚焦
+            <CHoverOverlay hovering={hovering} focusing={focusing} />
           </CButton>
         )}
       </CHover>
-      {open && <p style={{ margin: 0 }}>配送需要两个工作日。</p>}
-      <CHover
-        device="desktop"
-        value={{ color: "teal", textDecoration: "underline" }}
-      >
-        {(ref) => <span ref={ref}>配送范围</span>}
-      </CHover>
+      <span role="status">
+        悬停：{hovering ? "是" : "否"}；焦点：{focusing ? "是" : "否"}
+      </span>
     </CSpace>
   );
 }

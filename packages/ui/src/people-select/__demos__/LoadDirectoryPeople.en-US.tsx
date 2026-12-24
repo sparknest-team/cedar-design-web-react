@@ -1,50 +1,43 @@
-import { type ComponentRef, useRef, useState } from "react";
+import { useCallback, useState } from "react";
+import type { PeopleSelectOption, PeopleSelectOptionsLoader } from "@cedar-design/ui-react/people-select";
 
-const directory = [
-  { value: "lin", label: "Lin Chen" },
-  { value: "ada", label: "Ada Lovelace" },
-  { value: "bob", label: "Bob Reed" },
+const people: readonly PeopleSelectOption[] = [
+  { value: "alice", label: "Alice", mobile: "13800000000" },
+  { value: "bob", label: "Bob", mobile: "13900000000" },
+  { value: "carol", label: "Carol", disabled: true },
 ];
 
-function findPeople(query: string, { signal }: { signal: AbortSignal }) {
-  signal.throwIfAborted();
-  const match = query.trim().toLowerCase();
-  return new Promise<typeof directory>((resolve, reject) => {
-    const timer = window.setTimeout(() => {
-      signal.removeEventListener("abort", abort);
-      resolve(directory.filter((person) => person.value.includes(match) || person.label.toLowerCase().includes(match)));
-    }, match ? 320 : 150);
-    function abort() {
-      window.clearTimeout(timer);
-      reject(signal.reason);
-    }
-    signal.addEventListener("abort", abort, { once: true });
-  });
-}
-
 export default function LoadDirectoryPeople() {
-  const field = useRef<ComponentRef<typeof CPeopleSelect>>(null);
-  const [value, setValue] = useState<string | string[] | null>("lin");
-  const [status, setStatus] = useState("");
+  const [personId, setPersonId] = useState<string | null>(null);
+  const [errorText, setErrorText] = useState("");
+
+  // Simulate a request; pass signal to fetch in a real service.
+  const loadPeople = useCallback<PeopleSelectOptionsLoader>(async (query, { signal }) => {
+    setErrorText("");
+    await new Promise<void>((resolve) => setTimeout(resolve, 400));
+    if (signal.aborted) return [];
+    return people.filter((person) => person.label.toLowerCase().includes(query.toLowerCase()));
+  }, []);
+
+  function onLoadError(error: unknown) {
+    setErrorText(error instanceof Error ? error.message : String(error));
+  }
+
   return (
-    <CSpace direction="column" size={8}>
+    <CSpace direction="column">
       <CPeopleSelect
-        ref={field}
-        value={value}
-        onValueChange={setValue}
-        options={findPeople}
-        aria-label="On-call contact"
-        searchDelay={140}
-        onLoadError={() => setStatus("Directory unavailable")}
-        onSearch={() => setStatus("")}
+        aria-label="Search people"
+        value={personId}
+        onValueChange={(next) => setPersonId(typeof next === "string" ? next : null)}
+        options={loadPeople}
+        searchDelay={300}
+        placeholder="Alice / Bob"
+        clearable
+        emptyValue={null}
+        onLoadError={onLoadError}
       />
-      <CSpace wrap size={8}>
-        <CButton size="sm" onClick={() => field.current?.focus()}>Focus directory</CButton>
-        <CButton size="sm" variant="outline" onClick={() => { setStatus(""); void field.current?.refresh(); }}>
-          Refresh directory
-        </CButton>
-      </CSpace>
-      <output aria-live="polite">{status || directory.find((person) => person.value === value)?.label}</output>
+      <p role="status">ID: {personId ?? "—"}</p>
+      {errorText ? <p role="alert">{errorText}</p> : null}
     </CSpace>
   );
 }

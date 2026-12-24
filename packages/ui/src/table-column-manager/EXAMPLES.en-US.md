@@ -28,8 +28,6 @@ Compose grouped columns and local storage persistence with `useTableColumnManage
 - `renderActions`: header cell menu powered by `manager.HeaderAction`
 - `columns` + `onColumnResize`: synchronize column layout and resized widths
 
-Use the final header’s settings button or a column header menu, then save and restore the layout.
-
 <demo src="./__demos__/ColumnManagerGrouped.en-US.tsx"></demo>
 
 ### With Table
@@ -42,6 +40,6 @@ Switch between container modes externally: render `CTableColumnManager` directly
 
 ### Remote
 
-Load the full column catalog asynchronously with `loadOptions` and filter candidates remotely with `remoteSearch`.
+Search candidates remotely with `columnSource.search` and resolve unknown persisted columns with `columnSource.resolve`.
 
 <demo src="./__demos__/ColumnManagerRemote.en-US.tsx"></demo>

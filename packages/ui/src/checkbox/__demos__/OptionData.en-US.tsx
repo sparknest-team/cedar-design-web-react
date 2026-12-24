@@ -19,7 +19,7 @@ export default function OptionData() {
     <p style={{ margin: 0 }}>Map fields and customize labels. Read-only fields are focusable. Disabled fields prevent interaction.</p>
     <CCheckbox.Group value={value} onValueChange={setValue} options={options} orientation="vertical"
       fieldNames={{ value: "id", label: "name", disabled: "unavailable", readonly: "locked" }}
-      renderLabel={({ data, checked }) => <>{String(data.name)} {checked ? "✓" : ""}</>} />
+      renderLabel={({ data, checked }) => <>{String(data.label)} {checked ? "✓" : ""}</>} />
     <p style={{ margin: 0 }}>Current value: {JSON.stringify(value)}</p>
     <CButton onClick={() => setValue([])}>Clear</CButton>
     <p style={{ margin: 0 }}>Labels also support render functions. Omit options uses the default slot. Pass [] keeps the group empty.</p>

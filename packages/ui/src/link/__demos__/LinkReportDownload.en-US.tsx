@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, type MouseEvent } from "react";
+
 const href =
   "data:text/plain;charset=utf-8," + encodeURIComponent("Sample report ready.");
 
@@ -7,6 +8,7 @@ export default function LinkReportDownload() {
   const [ready, setReady] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
+
   function prepareDownload(event: MouseEvent) {
     if (ready) return;
     event.preventDefault();
@@ -18,9 +20,9 @@ export default function LinkReportDownload() {
       timer.current = undefined;
     }, 1000);
   }
+
   return (
     <>
-      {" "}
       <CSpace size="sm">
         <CLink href={href} download="report.txt" loading>
           Loading
@@ -39,9 +41,10 @@ export default function LinkReportDownload() {
         </CLink>
       </CSpace>
       <p>
-        First click or press Enter Prepare the report, then activate the link
-        again to download a text file.loading Controlled by the application.
-      </p>{" "}
+        First click or press Enter to prepare the report, then activate the link
+        again to download the text file. Loading is controlled by the
+        application.
+      </p>
     </>
   );
 }

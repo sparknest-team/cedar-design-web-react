@@ -1,18 +1,44 @@
 import { useRef } from "react";
-import type { TreeInstance } from "@cedar-design/ui-react/tree";
+import type { TreeInstance, TreeNodeData } from "@cedar-design/ui-react/tree";
 
-const stores = Array.from({ length: 200 }, (_, index) => ({
-  value: index + 1,
-  label: `门店 ${index + 1}`,
-}));
+function buildTree(path = "0", level = 2): TreeNodeData[] {
+  const list: TreeNodeData[] = [];
+  for (let i = 0; i < 10; i += 1) {
+    const key = `${path}-${i}`;
+    const treeNode: TreeNodeData = {
+      label: key,
+      value: key,
+    };
+    if (level > 0) {
+      treeNode.children = buildTree(key, level - 1);
+    }
+    list.push(treeNode);
+  }
+  return list;
+}
 
-export default function StoreDirectory() {
-  const tree = useRef<TreeInstance>(null);
-  return <>
-    <CButton size="sm" onClick={() => tree.current?.scrollIntoView({ value: 180, align: "top" })}>
-      定位到第 180 家门店
-    </CButton>
-    <CTree ref={tree} aria-label="门店目录" data={stores}
-      virtualListProps={{ height: 160, estimatedSize: 32, buffer: 2 }} />
-  </>;
+const treeData = buildTree();
+
+export default function TreeVirtualDemo() {
+  const treeRef = useRef<TreeInstance>(null);
+
+  return (
+    <div>
+      <CButton
+        status="primary"
+        style={{ marginBottom: 20 }}
+        onClick={() => treeRef.current?.scrollIntoView({ value: "0-0-2-2" })}
+      >
+        滚动到 0-0-2-2（第 26 个节点）
+      </CButton>
+      <CTree
+        ref={treeRef}
+        aria-label="虚拟列表树"
+        blockNode
+        checkable
+        data={treeData}
+        virtualListProps={{ height: 200 }}
+      />
+    </div>
+  );
 }

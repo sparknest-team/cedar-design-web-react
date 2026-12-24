@@ -8,21 +8,21 @@ export default function AlertDismiss() {
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>可关闭</h4>
         <CRow gutter={[40, 20]}>
           <CCol span={12}>
-            <CAlert closable>This is an info alert.</CAlert>
+            <CAlert closable>这是一条信息提示。</CAlert>
           </CCol>
           <CCol span={12}>
             <CAlert status="success" closable>
-              This is an success alert.
+              这是一条成功提示。
             </CAlert>
           </CCol>
           <CCol span={12}>
-            <CAlert status="warning" closable title="Warning">
-              This is an warning alert.
+            <CAlert status="warning" closable title="警告提示">
+              这是一条警告提示。
             </CAlert>
           </CCol>
           <CCol span={12}>
-            <CAlert status="danger" closable title="Error">
-              This is a danger alert.
+            <CAlert status="danger" closable title="错误提示">
+              这是一条错误提示。
             </CAlert>
           </CCol>
         </CRow>
@@ -36,12 +36,12 @@ export default function AlertDismiss() {
         <CRow gutter={[40, 20]}>
           <CCol span={12}>
             <CAlert closable closeIcon={<CIconCloseCircle aria-hidden="true" />}>
-              This is an info alert.
+              这是一条信息提示。
             </CAlert>
           </CCol>
           <CCol span={12}>
-            <CAlert closable closeIcon="Close">
-              This is an info alert.
+            <CAlert closable closeIcon="关闭">
+              这是一条信息提示。
             </CAlert>
           </CCol>
         </CRow>

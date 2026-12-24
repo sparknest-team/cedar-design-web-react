@@ -39,8 +39,7 @@ export default function WatermarkFallback() {
         <div style={{ height: "240px" }} />
       </CWatermark>
       <p role="status">
-        {" "}
-        Mode: {failed ? "failure" : "image"} · Errors: {errors.join(",") || "-"}
+        模式：{failed ? "失败" : "图片"} · 错误：{errors.join(",") || "-"}
       </p>
     </section>
   );

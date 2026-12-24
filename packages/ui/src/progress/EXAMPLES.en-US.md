@@ -18,25 +18,25 @@ Compare five preset sizes, custom sizes, and eight statuses.
 
 ## Content and presentation
 
-### Circular progress
+### Circle
 
 Move the slider to update four rings together.
 
 <demo src="./__demos__/ProgressDemo.en-US.tsx"></demo>
 
-### Stepped progress
+### Step
 
 Compare five and ten steps and a fully completed track.
 
 <demo src="./__demos__/ProgressSteps.en-US.tsx"></demo>
 
-### Indeterminate progress and animation
+### Loop
 
 Compare an indeterminate bar and ring with an animated bar at 60%.
 
 <demo src="./__demos__/ProgressLoop.en-US.tsx"></demo>
 
-### Gradients, starting angle, hidden track, and text
+### Advanced
 
 Toggle the gradient and compare a rotated ring with custom text on a trackless ring.
 

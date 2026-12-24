@@ -79,8 +79,8 @@ export default function Density() {
 
   return (
     <div style={{ display: "grid", gap: 24, minWidth: 0, maxWidth: "100%" }}>
-      <section style={{ minWidth: 0, maxWidth: "100%" }}>
-        <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>Size</h4>
+      <section style={{ minWidth: 0, maxWidth: "100%" }} data-comparison-scene="size">
+        <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>size</h4>
         <div style={{ marginBottom: 20 }}>
           <CRadioGroup
             aria-label="Tree size"
@@ -114,13 +114,13 @@ export default function Density() {
         />
       </section>
 
-      <section style={{ minWidth: 0, maxWidth: "100%" }}>
-        <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>Block node</h4>
+      <section style={{ minWidth: 0, maxWidth: "100%" }} data-comparison-scene="block-node">
+        <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>block node</h4>
         <CTree aria-label="Full-row block tree" blockNode data={basicTreeData} />
       </section>
 
-      <section style={{ minWidth: 0, maxWidth: "100%" }}>
-        <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>Show line</h4>
+      <section style={{ minWidth: 0, maxWidth: "100%" }} data-comparison-scene="show-line">
+        <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>show line</h4>
         <div style={{ marginBottom: 12, display: "flex", alignItems: "center", gap: 12 }}>
           <CTypographyText>showLine</CTypographyText>
           <CSwitch

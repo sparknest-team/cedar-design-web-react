@@ -21,8 +21,7 @@ export default function DeliveryInstructions() {
   const [notes, setNotes] = useState<string | null>("");
   const [submitted, setSubmitted] = useState("");
   return (
-    <form onSubmit={event => {
-      event.preventDefault();
+    <CForm layout="vertical" onSubmit={(_result, event) => {
       setSubmitted(String(new FormData(event.currentTarget).get("deliveryNotes") ?? ""));
     }}>
       <CTextarea aria-label="Delivery instructions" placeholder="Enter a delivery time or access code" hint={false}
@@ -31,12 +30,12 @@ export default function DeliveryInstructions() {
         maxLength={120} showWordLimit clearable
         wordLength={text => Array.from(text).length}
         wordSlice={(text, limit) => Array.from(text).slice(0, limit).join("")}
-        renderClearIcon={({ buttonProps }) => (
-          <button {...buttonProps} aria-label="Clear delivery instructions"><span aria-hidden="true">×</span></button>
+        renderClearIcon={({ buttonProps: { type, ...clearProps } }) => (
+          <CButton {...clearProps} htmlType={type} size="xs" variant="text" aria-label="Clear delivery instructions"><span aria-hidden="true">×</span></CButton>
         )} />
-      <button type="submit">Submit delivery instructions</button>
+      <CButton htmlType="submit">Submit delivery instructions</CButton>
       <output aria-live="polite" style={{ whiteSpace: "pre-line" }}>{submitted}</output>
-    </form>
+    </CForm>
   );
 }
 ```
@@ -68,7 +67,7 @@ export default function HandoverNotes() {
   const [notes, setNotes] = useState<string | null>("Check shelves");
   return <>
     <p>Enter inserts a line. Ctrl+Enter or Command+Enter saves the notes. Escape discards the draft.</p>
-    <button type="button" onClick={() => editor.current?.select()}>Select handover notes</button>
+    <CButton onClick={() => editor.current?.select()}>Select handover notes</CButton>
     <CTextarea instanceRef={editor} aria-label="Handover notes" editMode="click" value={notes} onChange={setNotes}
       clearable emptyValue={null} maxLength={80} showWordLimit />
     <output aria-live="polite" style={{ whiteSpace: "pre-line" }}>{notes ?? "No handover notes"}</output>

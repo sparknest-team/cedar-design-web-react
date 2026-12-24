@@ -9,14 +9,16 @@ export default function ListPreview() {
   const [type, setType] = useState<LoadingType>("wave");
   return (
     <section>
-      <label>动画类型 <select value={type} onChange={event => setType(event.target.value as LoadingType)}>
-        <option value="circle">圆环</option>
-        <option value="wave">波浪</option>
-        <option value="cube">方块</option>
-        <option value="rect">条形</option>
-        <option value="disappear">圆点</option>
-      </select></label>
-      <button type="button" aria-pressed={busy} onClick={() => setBusy(!busy)}>预览加载状态</button>
+      <CFormItem label="动画类型">
+        <CSelect aria-label="动画类型" value={type} onValueChange={value => { if (value) setType(value as LoadingType); }}>
+          <COption value="circle" label="圆环" />
+          <COption value="wave" label="波浪" />
+          <COption value="cube" label="方块" />
+          <COption value="rect" label="条形" />
+          <COption value="disappear" label="圆点" />
+        </CSelect>
+      </CFormItem>
+      <CButton aria-pressed={busy} onClick={() => setBusy(!busy)}>预览加载状态</CButton>
       <CLoading loading={busy} type={type} tip="正在更新清单">
         <ul><li>阅读清单</li><li>书签</li></ul>
       </CLoading>
@@ -38,7 +40,7 @@ export default function ArticlePreview() {
   const overlay: LoadingOptions = { loading: busy, tip: "正在刷新预览" };
   return (
     <section>
-      <button type="button" aria-pressed={busy} onClick={() => setBusy(!busy)}>预览遮罩</button>
+      <CButton aria-pressed={busy} onClick={() => setBusy(!busy)}>预览遮罩</CButton>
       <article ref={setHost}>
         <h3>文章预览</h3>
         <p>刷新预览时，仍可看到当前草稿。</p>

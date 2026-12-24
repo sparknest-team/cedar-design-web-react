@@ -72,7 +72,7 @@
 
 ### 搜索树
 
-通过 `searchValue` 按节点标签进行不区分大小写的搜索，并保留匹配节点的祖先路径。
+展示如何实现搜索树的效果。
 
 <demo src="./__demos__/SearchTree.zh-CN.tsx"></demo>
 
@@ -80,7 +80,7 @@
 
 `searchValue` 对 `label`（或 `fieldNames.label` 映射字段）执行不区分大小写的包含匹配；`filterTreeNode` 提供额外的节点筛选，两者同时传入时取交集。匹配节点的祖先保留以维持层级。筛选不会修改展开状态：如果匹配节点位于收起的分支中，需要先展开对应祖先才能看到它。
 
-<demo src="./__demos__/SearchFilterTree.zh-CN.tsx"></demo>
+<demo src="./__demos__/SearchFilter.zh-CN.tsx"></demo>
 
 TreeSelect 的搜索、远程候选和大小写规则由 TreeSelect 自身管理，不受此处独立 Tree 的搜索配置替代。
 
@@ -94,7 +94,7 @@ TreeSelect 的搜索、远程候选和大小写规则由 TreeSelect 自身管理
 
 ### 动态加载
 
-`loadMore(node)` 是业务提供的异步加载函数。节点等待时标记 `aria-busy`；失败后停止等待并通过 `onLoadError(error, node)` 通知，可再次展开节点重试。旧节点、已替换加载函数或卸载后的过期请求不更新节点，也不发过期错误。业务函数负责更新自己的数据。
+`loadMore(node)` 是业务提供的异步加载函数。节点等待时标记 `aria-busy`；失败后停止等待并通过 `onLoadError(error, node)` 通知，可再次展开节点重试。旧节点、已替换加载函数或卸载后的过期请求不更新节点，也不发过期错误。
 
 <demo src="./__demos__/TreeLoadDemo.zh-CN.tsx"></demo>
 

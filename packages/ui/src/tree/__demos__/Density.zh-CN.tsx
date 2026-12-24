@@ -79,7 +79,7 @@ export default function Density() {
 
   return (
     <div style={{ display: "grid", gap: 24, minWidth: 0, maxWidth: "100%" }}>
-      <section style={{ minWidth: 0, maxWidth: "100%" }}>
+      <section style={{ minWidth: 0, maxWidth: "100%" }} data-comparison-scene="size">
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>不同尺寸</h4>
         <div style={{ marginBottom: 20 }}>
           <CRadioGroup
@@ -114,12 +114,12 @@ export default function Density() {
         />
       </section>
 
-      <section style={{ minWidth: 0, maxWidth: "100%" }}>
+      <section style={{ minWidth: 0, maxWidth: "100%" }} data-comparison-scene="block-node">
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>节点占一行</h4>
         <CTree aria-label="整行节点树" blockNode data={basicTreeData} />
       </section>
 
-      <section style={{ minWidth: 0, maxWidth: "100%" }}>
+      <section style={{ minWidth: 0, maxWidth: "100%" }} data-comparison-scene="show-line">
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>显示连接线</h4>
         <div style={{ marginBottom: 12, display: "flex", alignItems: "center", gap: 12 }}>
           <CTypographyText>showLine</CTypographyText>

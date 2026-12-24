@@ -1,49 +1,69 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import type { RowAlign, RowJustify } from "@cedar-design/ui-react/row";
 
-const tile = { padding: 8, background: "color-mix(in srgb, currentColor 9%, transparent)" };
+const justifies: readonly RowJustify[] = [
+  "start",
+  "center",
+  "end",
+  "space-around",
+  "space-between",
+];
+const aligns: readonly RowAlign[] = ["start", "center", "end", "stretch"];
+
+const cellStyle: CSSProperties = {
+  boxSizing: "border-box",
+  padding: 12,
+  minWidth: 0,
+  borderRadius: 4,
+  background: "var(--c-color-primary)",
+  color: "var(--c-color-white)",
+  textAlign: "center",
+  overflowWrap: "anywhere",
+};
 
 export default function RowAlignment() {
-  const [justify, setJustify] = useState<RowJustify>("start");
-  const [align, setAlign] = useState<RowAlign>("start");
+  const [justify, setJustify] = useState<RowJustify>("space-between");
+  const [align, setAlign] = useState<RowAlign>("center");
+
   return (
-    <section>
-      <CSpace wrap size={12} style={{ marginBlockEnd: 8 }}>
-        <CRadioGroup
-          variant="enclosed"
-          size="sm"
-          aria-label="主轴分布"
-          value={justify}
-          options={[
-            { label: "起点", value: "start" },
-            { label: "居中", value: "center" },
-            { label: "两端", value: "space-between" },
-          ]}
-          onValueChange={next => {
-            if (next === "start" || next === "center" || next === "space-between") setJustify(next);
-          }}
-        />
-        <CRadioGroup
-          variant="enclosed"
-          size="sm"
-          aria-label="交叉轴对齐"
-          value={align}
-          options={[
-            { label: "起点", value: "start" },
-            { label: "居中", value: "center" },
-            { label: "末端", value: "end" },
-            { label: "拉伸", value: "stretch" },
-          ]}
-          onValueChange={next => {
-            if (next === "start" || next === "center" || next === "end" || next === "stretch") setAlign(next);
-          }}
-        />
-      </CSpace>
-      <CRow gutter={0} justify={justify} align={align} role="group" aria-label="行对齐预览"
-        style={{ minHeight: 110, border: "1px solid currentColor" }}>
-        <CCol span={6}><div style={tile}>入库</div></CCol>
-        <CCol span={6}><div style={{ ...tile, minHeight: 60 }}>出库</div></CCol>
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <CRadioGroup
+        aria-label="主轴对齐"
+        value={justify}
+        onValueChange={(value) => {
+          const found = justifies.find((item) => item === value);
+          if (found) setJustify(found);
+        }}
+      >
+        {justifies.map((value) => (
+          <CRadio key={value} value={value}>
+            {value}
+          </CRadio>
+        ))}
+      </CRadioGroup>
+      <CRadioGroup
+        aria-label="交叉轴对齐"
+        value={align}
+        onValueChange={(value) => {
+          const found = aligns.find((item) => item === value);
+          if (found) setAlign(found);
+        }}
+      >
+        {aligns.map((value) => (
+          <CRadio key={value} value={value}>
+            {value}
+          </CRadio>
+        ))}
+      </CRadioGroup>
+      <CRow justify={justify} align={align}>
+        {[1, 2, 3].map((i) => (
+          <CCol key={i} span={6}>
+            <div style={{ ...cellStyle, minHeight: `${36 + i * 24}px`, height: "100%" }}>
+              {i}
+            </div>
+          </CCol>
+        ))}
       </CRow>
-    </section>
+    </div>
   );
 }

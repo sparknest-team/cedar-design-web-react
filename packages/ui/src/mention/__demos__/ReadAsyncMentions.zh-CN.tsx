@@ -1,47 +1,60 @@
 import { useState } from "react";
 
 const people = [
-  { value: "lin", label: "陈琳" },
-  { value: "ada", label: "艾达" },
-  { value: "bob", label: "鲍勃" },
+  { value: "xiaoming", label: "小明" },
+  { value: "lisi", label: "李四" },
 ];
 
+const fallbackOption = (value: string | number | boolean) =>
+  value === "shuai.meng" ? { label: "孟帅" } : undefined;
+
 function searchPeople(query: string, { signal }: { signal: AbortSignal }) {
-  signal.throwIfAborted();
-  return new Promise<typeof people>((resolve, reject) => {
-    const queryText = query.toLowerCase();
-    const timer = window.setTimeout(() => {
-      signal.removeEventListener("abort", abort);
-      resolve(people.filter((person) => person.value.includes(queryText) || person.label.toLowerCase().includes(queryText)));
-    }, queryText === "a" ? 650 : 230);
-    function abort() {
-      window.clearTimeout(timer);
-      reject(signal.reason);
-    }
-    signal.addEventListener("abort", abort, { once: true });
+  return new Promise<typeof people>((resolve) => {
+    const finish = () => {
+      signal.removeEventListener("abort", cancel);
+      const keyword = query.toLowerCase();
+      resolve(
+        people.filter(
+          (person) =>
+            person.value.includes(keyword) || person.label.includes(query),
+        ),
+      );
+    };
+    const timer = setTimeout(finish, 500);
+    const cancel = () => {
+      clearTimeout(timer);
+      resolve([]);
+    };
+    if (signal.aborted) cancel();
+    else signal.addEventListener("abort", cancel, { once: true });
   });
 }
 
 export default function ReadAsyncMentions() {
-  const [reading, setReading] = useState(false);
-  const [message, setMessage] = useState<string | null>("@[lin] ");
+  const [content, setContent] = useState<string | null>("请联系 @[shuai.meng]");
+  const [readPretty, setReadPretty] = useState(false);
+
   return (
-    <CSpace direction="column" size={8}>
-      <CCheckbox checked={reading} onValueChange={(next) => setReading(next === true)}>
-        阅读模式
-      </CCheckbox>
+    <CSpace direction="column" style={{ width: "100%" }} size={12}>
+      <p>输入 @xiaoming 并选择小明，再输入 @lisi 搜索其他人员，然后切换阅读态查看反显。</p>
       <CMention
-        type="textarea"
+        value={content}
+        onValueChange={setContent}
         atomic
-        aria-label="交接留言"
+        type="textarea"
         options={searchPeople}
-        minSearchLength={1}
-        value={message}
-        onValueChange={setMessage}
-        readPretty={reading}
-        fallbackOption={(id) => (id === "lin" ? { label: "陈琳" } : undefined)}
+        fallbackOption={fallbackOption}
+        readPretty={readPretty}
+        aria-label="异步人员提及"
       />
-      <output aria-live="polite">{message}</output>
+      <div>
+        <CButton onClick={() => setReadPretty((prev) => !prev)}>
+          {readPretty ? "切换到编辑态" : "切换到阅读态"}
+        </CButton>
+      </div>
+      <div>
+        保存值：<code data-mention-model>{content}</code>
+      </div>
     </CSpace>
   );
 }

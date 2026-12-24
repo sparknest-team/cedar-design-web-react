@@ -12,23 +12,14 @@ export default function DateSelectionLimits() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <p>仅允许选择 2025 年 2 月；移除限制不会改变已有选中值。</p>
-      <CCheckbox checked={limited} onValueChange={(next) => setLimited(next === true)}>
-        启用日期限制
-      </CCheckbox>
-      <CRadioGroup
-        variant="enclosed"
-        size="sm"
-        aria-label="每周起始日"
-        value={week}
-        options={[
-          { label: "周日起始", value: 0 },
-          { label: "周一起始", value: 1 },
-          { label: "周六起始", value: 6 },
-        ]}
-        onValueChange={(next) => {
-          if (next === 0 || next === 1 || next === 6) setWeek(next);
-        }}
-      />
+      <CButton onClick={() => setLimited((prev) => !prev)}>
+        {limited ? "移除日期限制" : "恢复日期限制"}
+      </CButton>
+      <CSpace wrap>
+        <CButton onClick={() => setWeek(0)}>周日起始</CButton>
+        <CButton onClick={() => setWeek(1)}>周一起始</CButton>
+        <CButton onClick={() => setWeek(6)}>周六起始</CButton>
+      </CSpace>
       <div>
         <p>字段：管理输入与浮层；面板参数放在 datePickerProps。</p>
         <CDate

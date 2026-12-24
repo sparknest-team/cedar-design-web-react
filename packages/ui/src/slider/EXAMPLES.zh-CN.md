@@ -36,7 +36,7 @@
 
 ### 交互状态切换
 
-适用于连续区间内的数值调整。在同一实例上切换 `disabled`、`readOnly` 与 `status="danger"` 错误状态观察交互变化；控制区始终可用以便随时恢复编辑，错误外观本身不会触发表单校验。
+适用于连续区间内的数值调整。在同一实例上切换 `disabled` 与 `readOnly` 状态观察交互变化；控制区始终可用以便随时恢复编辑。
 
 编辑方式依次取字段、FormItem、Form 的 `editMode`，默认 `direct`。弹出编辑时确认保存草稿、取消保留原值，需要校验保存操作时可使用 `beforeCommit`。`emptyValue` 可显式设为 `null`（或 `() => null`），清空时原样提交 `null`。
 

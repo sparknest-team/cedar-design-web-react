@@ -4,14 +4,14 @@
 
 ### 基础用法
 
-改变容器宽度或切换 `renderOverflow` 计数提示，通过 `onChange` 观察隐藏数量变化。
+折叠列表的基本使用方法，调整标签数量或列表宽度观察溢出折叠。
 
-<demo src="./__demos__/OverflowListDemo.zh-CN.tsx"></demo>
+<demo src="./__demos__/OverflowListBasic.zh-CN.tsx"></demo>
 
 ## 布局与排列
 
 ### 折叠方向
 
-通过 `from` 设置从逻辑起点或末尾开始折叠，结合 `dir="rtl"` 观察可见项；将 `min` 设为项目总数可保留全部项目。
+通过 `from` 属性可以设置折叠的方向。
 
 <demo src="./__demos__/OverflowListDirection.zh-CN.tsx"></demo>

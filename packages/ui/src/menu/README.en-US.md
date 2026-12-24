@@ -16,10 +16,10 @@ export default function ExportMenu() {
       {label:"CSV", value:"CSV"}, {label:"PDF", value:"PDF"}
     ]} onSelect={value => setFormat(String(value))}
       renderReference={({ bindReference }) => (
-        <div>
-          <button type="button" onClick={() => setFormat("CSV")}>Reset format</button>
-          <button type="button" {...bindReference()}>Export format</button>
-        </div>
+        <CSpace wrap size={8}>
+          <CButton size="sm" onClick={() => setFormat("CSV")}>Reset format</CButton>
+          <CButton size="sm" {...bindReference()}>Export format</CButton>
+        </CSpace>
       )} />
     <output>Selected format {format}</output>
   </section>;

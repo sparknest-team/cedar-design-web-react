@@ -1,25 +1,54 @@
 import { useState } from "react";
+import type { SearchResult } from "@cedar-design/ui-react/search";
 
 export default function SwitchSearchPresentation() {
-  const [submitted, setSubmitted] = useState("");
-  const [alternate, setAlternate] = useState(false);
+  const [clickToEdit, setClickToEdit] = useState(false);
   const [keyword, setKeyword] = useState<string | null>("");
-  const [history, setHistory] = useState(["工程 A", "设备 B"]);
+  const [history, setHistory] = useState(["项目 A", "设备 B"]);
+  const [lastAction, setLastAction] = useState("尚未搜索");
+
+  function recordSearch(result: SearchResult) {
+    setHistory(result.recentSearches);
+    setLastAction(result.modelValue ?? "");
+  }
+
+  function recordAction(result: SearchResult) {
+    setLastAction(result.modelValue ?? "");
+  }
+
   return (
-    <div style={{ display: "grid", gap: 8 }}>
-      <CCheckbox checked={alternate} onValueChange={checked => setAlternate(checked === true)}>
-        使用弹层编辑
+    <div style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: "100%" }}>
+      <CCheckbox
+        checked={clickToEdit}
+        onValueChange={(checked) => setClickToEdit(checked === true)}
+      >
+        单击编辑关键词
       </CCheckbox>
-      <CSearch value={keyword} onValueChange={setKeyword} recentSearches={history}
-        editMode={alternate ? "click" : "direct"}
-        renderLabel={() => <strong>资源</strong>} showAction actionText="取消"
-        onCancel={() => setSubmitted("已取消")}
-        onSearch={result => { setHistory(result.recentSearches); setSubmitted(result.modelValue ?? ""); }} />
-      <CSearch value={keyword} onValueChange={setKeyword} aria-label="同一资源关键词"
-        searchButton buttonText="查找"
-        renderButtonIcon={() => <span aria-hidden="true">⌕</span>} renderButtonContent={() => <strong>查找</strong>}
-        onSearch={result => setSubmitted(result.modelValue ?? "")} />
-      <output aria-live="polite">{submitted || "—"}</output>
+      <CSearch
+        value={keyword}
+        onValueChange={setKeyword}
+        editMode={clickToEdit ? "click" : "direct"}
+        recentSearches={history}
+        label="资源"
+        placeholder="输入资源名称"
+        clearable
+        showAction
+        actionText="取消"
+        onCancel={() => setLastAction("已取消")}
+        onSearch={recordSearch}
+      />
+      <CSearch
+        value={keyword}
+        onValueChange={setKeyword}
+        searchButton
+        buttonProps={{ variant: "outline" }}
+        placeholder="自定义按钮插槽"
+        aria-label="自定义按钮插槽"
+        renderButtonIcon={() => <CIconSearch aria-hidden="true" />}
+        renderButtonContent={() => "查找"}
+        onSearch={recordAction}
+      />
+      <div>最近操作：{lastAction}</div>
     </div>
   );
 }

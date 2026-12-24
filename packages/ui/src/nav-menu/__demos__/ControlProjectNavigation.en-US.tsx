@@ -42,7 +42,7 @@ export default function ControlProjectNavigation() {
   }
 
   return (
-    <div style={{ display: "grid", justifyItems: "start", gap: 12 }}>
+    <div>
       <CButton onClick={() => setAcceptUpdates((prev) => !prev)}>
         {acceptUpdates ? "Updates are accepted. Click to block." : "Updates are blocked. Click to accept."}
       </CButton>
@@ -53,9 +53,8 @@ export default function ControlProjectNavigation() {
         expandedKeys={expanded}
         onValueChange={select}
         onExpandedKeysChange={expand}
-        style={{ width: 240, maxWidth: "100%" }}
       />
-      <p aria-live="polite" style={{ margin: 0 }}>
+      <p aria-live="polite">
         {lastRequest}; Actual selection: {String(selected)}; Actually expanded: {expanded.join(", ") || "None"}
       </p>
     </div>

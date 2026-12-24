@@ -15,6 +15,10 @@ export default function DrawerGuardProtocol() {
     setStatus("等待：" + action);
     function wait(complete: (allow: boolean) => void) {
       const timer = setTimeout(() => {
+        if (signal.aborted) {
+          complete(false);
+          return;
+        }
         setStatus(decision.current ? "允许" : "阻止");
         complete(decision.current);
       }, 500);
@@ -22,6 +26,10 @@ export default function DrawerGuardProtocol() {
         clearTimeout(timer);
         complete(false);
       }, { once: true });
+      if (signal.aborted) {
+        clearTimeout(timer);
+        complete(false);
+      }
     }
     if (mode === "done") {
       wait(done);
@@ -31,20 +39,25 @@ export default function DrawerGuardProtocol() {
   }, [mode]);
   return (
     <CSpace direction="column" align="stretch">
-      <CForm.Item layout="vertical" label="允许关闭">
+      <CFormItem layout="vertical" label="允许关闭">
         <CSwitch aria-label="允许关闭" value={allowed} onValueChange={value => changeAllowed(value === true)} />
-      </CForm.Item>
-      <CForm.Item layout="vertical" size="sm" label="mode">
-        <CRadio.Group value={mode} onValueChange={value => setMode(String(value))} aria-label="mode"
+      </CFormItem>
+      <CFormItem layout="vertical" size="sm" label="mode">
+        <CRadioGroup
+          value={mode}
+          onValueChange={value => setMode(String(value))}
+          aria-label="mode"
           options={[{ value: "promise", label: "Promise" }, { value: "done", label: "done 回调" }]}
-          variant="enclosed" size="sm" />
-      </CForm.Item>
+          variant="enclosed"
+          size="sm"
+        />
+      </CFormItem>
       <CButton onClick={() => setOpen(true)}>打开</CButton>
       <CDrawer open={open} onOpenChange={setOpen} beforeClose={check} onGuardError={() => setStatus("错误")}>
-        <p>关闭守卫会短暂等待。先关闭开关以拒绝关闭，再在抽屉中打开开关重试。</p>
-        <CForm.Item layout="vertical" label="允许关闭">
-          <CSwitch aria-label="在抽屉中允许关闭" value={allowed} onValueChange={value => changeAllowed(value === true)} />
-        </CForm.Item>
+        <p>关闭前等待片刻。可以关闭开关体验一次拦截，再在抽屉内重新允许关闭并重试。</p>
+        <CFormItem layout="vertical" label="允许关闭">
+          <CSwitch aria-label="抽屉内允许关闭" value={allowed} onValueChange={value => changeAllowed(value === true)} />
+        </CFormItem>
         <CButton onClick={() => { setOpen(false); setStatus("已直接关闭"); }}>直接关闭</CButton>
         <p role="status">{status}</p>
       </CDrawer>

@@ -1,34 +1,39 @@
 import { useState } from "react";
+import type { TreeSelectTreeOptions, TreeSelectTriggerOptions } from "@cedar-design/ui-react/tree-select";
 
-const nodes = [
+const triggerOptions: TreeSelectTriggerOptions = {
+  placement: "top-start",
+  popupOffset: 8,
+};
+
+const data = [
   {
-    value: "north",
-    label: "北区",
-    children: [
-      { value: "N-A", label: "北区 A 站" },
-      { value: "N-B", label: "北区 B 站" },
-    ],
+    value: "fruit",
+    label: "水果",
+    children: [{ value: "apple", label: "Apple" }],
   },
 ];
-const treeProps = { showLine: true, defaultExpandAll: true };
-const triggerProps = { placement: "top-start" as const, autoFitPosition: false, popupOffset: 8 };
+
+const treeOptions: TreeSelectTreeOptions = {
+  showLine: true,
+  defaultExpandAll: false,
+};
 
 export default function TreeSelectBoundary() {
   const [open, setOpen] = useState(false);
   return (
-    <CSpace direction="column" size={8} style={{ maxWidth: 360 }}>
+    <CSpace direction="column">
+      <CButton onClick={() => setOpen((current) => !current)}>{open ? "关闭面板" : "打开面板"}</CButton>
       <CTreeSelect
         editMode="direct"
-        aria-label="树形候选配置"
-        data={nodes}
-        size="sm"
         open={open}
         onOpenChange={setOpen}
-        popupContainer={false}
-        treeProps={treeProps}
-        triggerProps={triggerProps}
+        data={data}
+        treeProps={treeOptions}
+        triggerProps={triggerOptions}
+        aria-label="透传配置示例"
       />
-      <output>{open ? "候选树已打开" : "候选树已关闭"}</output>
+      <p role="status">顶层 open：{String(open)}；嵌套配置：向上展开并调整偏移。</p>
     </CSpace>
   );
 }

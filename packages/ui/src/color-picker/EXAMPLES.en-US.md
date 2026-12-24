@@ -16,15 +16,24 @@ When a `FormItem` label has no explicit target, the inline panel is named as a `
 
 ### Basic usage
 
-<demo src="./__demos__/ColorPickerDemo.en-US.tsx"></demo>
+- `defaultValue`: Default value (uncontrolled state)
+
+<demo src="./__demos__/Basic.en-US.tsx"></demo>
 
 ## Appearance and states
 
 ### Appearance configuration comparison
 
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
 <demo src="./__demos__/Appearance.en-US.tsx"></demo>
 
 ### Disabled
+
+- `defaultValue`: Default value (uncontrolled state)
+- `disabled`: Disabled state
+- `hideTrigger`: Render built-in trigger when set to `false`
+- `showText`: Show color value
 
 <demo src="./__demos__/ColorPickerDisabled.en-US.tsx"></demo>
 
@@ -32,7 +41,7 @@ When a `FormItem` label has no explicit target, the inline panel is named as a `
 
 ### Colors
 
-A history swatch updates RGB and opacity together. Turn off “Accept color changes” to keep the controlled value fixed.
+History and presets accept HEX, HEX with alpha, RGB, and RGBA via `showHistory`, `historyColors`, and `showPreset`. Selecting one updates both color and opacity; invalid entries leave the current color unchanged. `defaultValue` initializes the picker once, while a controlled `value` updates via `onValueChange`.
 
 <demo src="./__demos__/ColorPickerHistory.en-US.tsx"></demo>
 
@@ -40,6 +49,6 @@ A history swatch updates RGB and opacity together. Turn off “Accept color chan
 
 ### Format
 
-The panel format changes the input fields. Output format controls the value emitted on the next color change.
+`format` controls the output color format (`hex` or `rgb`) and initializes the panel's input mode. Changing the panel selector updates the input mode independently, while changing `format` updates output formatting without resetting that mode or firing `onChange` by itself.
 
 <demo src="./__demos__/ColorPickerFormat.en-US.tsx"></demo>

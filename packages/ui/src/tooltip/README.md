@@ -14,11 +14,11 @@ export default function DraftHint() {
   return (
     <>
       <CTooltip content="草稿仅对你可见。" status="info">
-        <button type="button">保存草稿</button>
+        <CButton>保存草稿</CButton>
       </CTooltip>
-      <button type="button" {...filename.referenceProps} style={{ maxWidth: "10em" }}>
+      <CButton {...filename.referenceProps} style={{ maxWidth: "10em" }}>
         季度报告草稿的完整文件名.pdf
-      </button>
+      </CButton>
       {filename.tooltip}
     </>
   );

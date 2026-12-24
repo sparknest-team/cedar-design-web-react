@@ -51,9 +51,16 @@ const options = [
 
 export default function StrictRegions() {
   return (
-    <CSpace direction="column" size="lg">
-      <CCascader options={options} placeholder="Please select ..." checkStrictly />
-      <CCascader options={options} placeholder="Please select ..." multiple checkStrictly defaultValue="datunli" expandTrigger="hover" />
+    <CSpace direction="column" size="lg" style={{ width: 320 }}>
+      <CCascader options={options} placeholder="请选择..." checkStrictly />
+      <CCascader
+        options={options}
+        defaultValue="datunli"
+        expandTrigger="hover"
+        placeholder="请选择..."
+        multiple
+        checkStrictly
+      />
     </CSpace>
   );
 }

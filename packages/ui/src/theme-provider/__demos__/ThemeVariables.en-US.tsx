@@ -1,19 +1,23 @@
 import { useState } from "react";
 
 export default function ThemeVariables() {
-  const [accent, setAccent] = useState(true);
+  const [active, setActive] = useState(true);
 
   return (
-    <CSpace direction="column" size={12}>
-      <CCheckbox checked={accent} onValueChange={(next) => setAccent(next === true)}>
-        Apply local accent
-      </CCheckbox>
-      <CSpace wrap size={12}>
-        <CButton status="primary">Outside the provider</CButton>
-        <CThemeProvider styleVars={accent ? { "--c-button-primary-color": "#8c3e75" } : null}>
-          <CButton status="primary">Scoped button</CButton>
+    <div>
+      <CButton variant="outline" onClick={() => setActive((value) => !value)}>
+        Toggle local variables
+      </CButton>
+      <CThemeProvider
+        tag="section"
+        styleVars={active ? { "--c-demo-color": "teal" } : null}
+      >
+        <p style={{ color: "var(--c-demo-color, currentColor)" }}>Local color</p>
+        <CThemeProvider styleVars={{ "--c-demo-color": "coral" }}>
+          <p style={{ color: "var(--c-demo-color)" }}>Nested override</p>
         </CThemeProvider>
-      </CSpace>
-    </CSpace>
+      </CThemeProvider>
+      <p>Outside remains unchanged</p>
+    </div>
   );
 }

@@ -1,34 +1,136 @@
-import { useTableColumnManager } from "@cedar-design/ui-react/table-column-manager";
+import {
+  useTableColumnManager,
+  type ColumnDefinitions,
+  type ManagedTableColumn,
+} from "@cedar-design/ui-react/table-column-manager";
 
-const columns = [
-  { dataIndex: "order", title: "订单号", width: 108, fixed: "left" as const, manager: { required: true } },
+const defaultColumns: ManagedTableColumn[] = [
+  {
+    dataIndex: "employeeId",
+    title: "工号",
+    manager: { required: true },
+    fixed: "left",
+    width: 110,
+  },
+  { dataIndex: "name", title: "姓名", minWidth: 140 },
+  { dataIndex: "department", title: "部门", width: 140 },
+  { dataIndex: "position", title: "职位", minWidth: 160 },
+  { dataIndex: "phone", title: "手机号", width: 150 },
   {
     dataIndex: "status",
     title: "状态",
-    width: 112,
-    render: ({ record }: { record: Record<string, unknown> }) => <strong>{String(record.status)}</strong>,
+    width: 100,
+    render: ({ record }) => (
+      <CTag color={record.status === "在职" ? "green" : "gray"} size="sm">
+        {String(record.status)}
+      </CTag>
+    ),
   },
-  { dataIndex: "items", title: "件数", width: 100, fixed: "right" as const },
 ];
-const definitions = [{ dataIndex: "carrier", title: "承运商" }];
-const orders = [{ key: "R42", order: "R42", status: "待发货", carrier: "城市速递", items: 4 }];
 
-export default function OrderColumns() {
-  const manager = useTableColumnManager({ defaultColumns: columns, columnDefinitions: definitions });
+const columnDefinitions: ColumnDefinitions = [
+  {
+    dataIndex: "employeeId",
+    title: "工号",
+    tip: "必选规则来自 defaultColumns",
+  },
+  { dataIndex: "name", title: "姓名" },
+  { dataIndex: "department", title: "部门" },
+  { dataIndex: "position", title: "职位" },
+  { dataIndex: "phone", title: "手机号" },
+  { dataIndex: "status", title: "状态" },
+  { dataIndex: "joinedAt", title: "入职日期" },
+  { dataIndex: "remark", title: "备注", tip: "不在默认列中，可从弹窗添加" },
+];
+
+const data = [
+  {
+    key: "E-1001",
+    employeeId: "E-1001",
+    name: "张三",
+    department: "产品研发部",
+    position: "前端工程师",
+    phone: "138****1024",
+    status: "在职",
+    joinedAt: "2023-04-18",
+    remark: "负责组件库和中后台基础设施",
+  },
+  {
+    key: "E-1002",
+    employeeId: "E-1002",
+    name: "李四",
+    department: "质量保障部",
+    position: "测试工程师",
+    phone: "139****3072",
+    status: "在职",
+    joinedAt: "2022-11-07",
+    remark: "负责自动化测试平台",
+  },
+  {
+    key: "E-1003",
+    employeeId: "E-1003",
+    name: "王五",
+    department: "数据平台部",
+    position: "数据分析师",
+    phone: "136****8841",
+    status: "离职",
+    joinedAt: "2021-08-23",
+    remark: "历史项目成员",
+  },
+];
+
+export default function ColumnManagerDemo() {
+  const manager = useTableColumnManager({
+    defaultColumns,
+    columnDefinitions,
+    columnDefaults: { width: 130, ellipsis: true },
+    createColumn: definition =>
+      definition.dataIndex === "remark"
+        ? {
+            dataIndex: definition.dataIndex,
+            title: definition.title,
+            minWidth: 220,
+            width: undefined,
+          }
+        : { dataIndex: definition.dataIndex, title: definition.title },
+  });
+
   return (
-    <CSpace direction="column" size={12}>
-      <div>
-        <CButton onClick={manager.open}>管理订单列</CButton>
+    <CSpace direction="column" size="md">
+      <CAlert status="info" showIcon={false}>
+        不分组列示例：目录就是普通数组。工号为必选左冻结列，备注和入职日期默认隐藏；支持搜索、显隐、拖拽排序、冻结、删除、重命名和列宽记忆。
+      </CAlert>
+
+      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <CButton status="secondary" size="sm" onClick={manager.open}>
+          管理列
+        </CButton>
+        <CLink onClick={manager.resetToDefault}>恢复默认</CLink>
+        <span style={{ marginLeft: "auto", color: "var(--c-color-text-3)" }}>
+          已展示 {manager.leafColumns.length} / {columnDefinitions.length} 列
+        </span>
       </div>
+
       <CTable
-        data={orders}
         columns={manager.columns}
-        pagination={false}
+        extraColumn
         columnResizable
+        data={data}
+        pagination={false}
+        bordered={{ cell: true, headerCell: true }}
+        size="xs"
         onColumnResize={manager.handleColumnResize}
-        renderActions={({ column, dataIndex }) => <manager.HeaderAction column={column} {...manager.columnActions(dataIndex)} />}
+        renderExtraHeader={() => (
+          <CButton variant="text" size="xs" aria-label="管理列" onClick={manager.open}>
+            <CIconSettings />
+          </CButton>
+        )}
+        renderActions={({ column, dataIndex }) => (
+          <manager.HeaderAction column={column} {...manager.columnActions(dataIndex)} />
+        )}
       />
-      <CTableColumnManager ref={manager.managerRef} {...manager.managerProps} drawerTitle="管理订单列" />
+
+      <CTableColumnManager ref={manager.managerRef} {...manager.managerProps} />
     </CSpace>
   );
 }

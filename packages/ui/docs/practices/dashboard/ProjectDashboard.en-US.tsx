@@ -1,132 +1,140 @@
 import { useMemo, useState } from "react";
 import { Message } from "@cedar-design/ui-react";
 
-interface TaskItem {
+type RegionKey = "all" | "east" | "south";
+
+interface ShiftTask {
   id: string;
-  region: "east" | "south";
+  region: Exclude<RegionKey, "all">;
   title: string;
-  station: string;
-  level: "P0" | "P1";
+  level: "High" | "Normal";
   done: boolean;
 }
 
-const initialTasks: TaskItem[] = [
-  { id: "SH-101", region: "east", title: "Calibrate coolant flow on Charger #4", station: "Hongqiao Supercharge Hub", level: "P0", done: false },
-  { id: "HZ-108", region: "east", title: "Confirm evening peak-shaving dispatch", station: "Binjiang Storage Park", level: "P1", done: false },
-  { id: "SZ-204", region: "south", title: "Verify robotic swap arm zero-point", station: "Nanshan Swap Depot", level: "P0", done: false },
+const regions = [
+  { label: "All Regions", value: "all" },
+  { label: "East Region", value: "east" },
+  { label: "South Region", value: "south" },
 ];
 
-export default function ProjectDashboard({ detailHref }: { detailHref?: (id: string) => string } = {}) {
-  const [region, setRegion] = useState<"all" | "east" | "south">("all");
-  const [tasks, setTasks] = useState(initialTasks);
+const initialTasks: ShiftTask[] = [
+  { id: "T-101", region: "east", title: "Shanghai Hongqiao Hub Terminal #3 offline check", level: "High", done: false },
+  { id: "T-102", region: "south", title: "Shenzhen Nanshan Depot weekly inventory check", level: "Normal", done: false },
+  { id: "T-103", region: "east", title: "Suzhou Park time-of-use tariff verification", level: "High", done: false },
+  { id: "T-104", region: "south", title: "Guangzhou Tianhe Hub batch firmware acceptance", level: "Normal", done: true },
+];
 
+const stationStats: Record<RegionKey, { online: number; maintenance: number; fault: number; powerKw: number }> = {
+  all: { online: 142, maintenance: 12, fault: 4, powerKw: 38600 },
+  east: { online: 86, maintenance: 7, fault: 2, powerKw: 24100 },
+  south: { online: 56, maintenance: 5, fault: 2, powerKw: 14500 },
+};
+
+export default function ProjectDashboard({ detailHref }: { detailHref?: (id: string) => string } = {}) {
+  const [region, setRegion] = useState<RegionKey>("all");
+  const [tasks, setTasks] = useState<ShiftTask[]>(initialTasks);
+
+  const currentStat = stationStats[region];
   const scopedTasks = useMemo(
     () => tasks.filter((item) => region === "all" || item.region === region),
     [region, tasks],
   );
-  const pendingCount = scopedTasks.filter((item) => !item.done).length;
-  const stationCount = region === "all" ? 48 : region === "east" ? 28 : 20;
-  const onlineRate = Number((98.4 + (scopedTasks.length - pendingCount) * 0.4).toFixed(1));
+  const pendingCount = useMemo(() => scopedTasks.filter((item) => !item.done).length, [scopedTasks]);
 
-  function handleResolve(id: string) {
-    setTasks((prev) => prev.map((item) => (item.id === id ? { ...item, done: true } : item)));
-    Message.success(`Work order ${id} resolved and KPIs recalculated`);
+  const distribution = useMemo(
+    () => [
+      { label: "Online", value: currentStat.online, color: "#00b42a" },
+      { label: "Maintenance", value: currentStat.maintenance, color: "#ff7d00" },
+      { label: "Fault", value: currentStat.fault, color: "#f53f3f" },
+    ],
+    [currentStat],
+  );
+
+  function resolveTask(task: ShiftTask) {
+    setTasks((prev) => prev.map((item) => (item.id === task.id ? { ...item, done: true } : item)));
+    Message.success(`Resolved: ${task.title}`);
   }
 
   return (
     <CSpace direction="column" block size="lg">
       <CPageHeader
-        title="Regional Energy Operations Workbench"
-        subtitle="Monitor station health, capacity breakdown, and priority interventions in real time"
+        title="Operations Dashboard"
+        subtitle="Monitor live station health and current shift tasks"
+        showBack={false}
         extra={
           <CRadioGroup
             aria-label="Region scope"
             variant="enclosed"
             value={region}
-            options={[
-              { label: "All Regions", value: "all" },
-              { label: "East Grid", value: "east" },
-              { label: "South Grid", value: "south" },
-            ]}
-            onValueChange={(val) => setRegion(val as "all" | "east" | "south")}
+            options={regions}
+            onValueChange={(val) => setRegion(val as RegionKey)}
           />
         }
       />
 
-      <CGrid cols={{ xs: 1, sm: 2, lg: 4 }} colGap={16} rowGap={16}>
+      <CGrid cols={{ xs: 2, md: 4 }} colGap={16} rowGap={16}>
         <CGridItem>
           <CCard>
-            <CStatistic title="Active Stations" value={stationCount} />
+            <CStatistic title="Online Stations" value={currentStat.online} />
           </CCard>
         </CGridItem>
         <CGridItem>
           <CCard>
-            <CStatistic title="Online Availability" value={onlineRate} precision={1} suffix="%" />
+            <CStatistic title="Live Total Power (kW)" value={currentStat.powerKw} showGroupSeparator />
           </CCard>
         </CGridItem>
         <CGridItem>
           <CCard>
-            <CStatistic title="Energy Delivered Today" value={region === "south" ? 168 : 342} suffix="MWh" />
+            <CStatistic title="Pending Faults" value={currentStat.fault} />
           </CCard>
         </CGridItem>
         <CGridItem>
           <CCard>
-            <CStatistic title="Pending Interventions" value={pendingCount} />
+            <CStatistic title="Pending Tasks" value={pendingCount} />
           </CCard>
         </CGridItem>
       </CGrid>
 
-      <CGrid cols={{ xs: 1, lg: 12 }} colGap={16} rowGap={16}>
-        <CGridItem span={{ xs: 1, lg: 5 }}>
-          <CSection title="Capacity Breakdown">
-            <CCard>
-              <CProgressGroup
-                items={[
-                  { label: "Fast-charging output", value: region === "south" ? 64 : 72 },
-                  { label: "Peak-shaving reserve", value: 21 },
-                  { label: "Maintenance lockout", value: pendingCount * 3 },
-                ]}
-              />
-            </CCard>
-          </CSection>
-        </CGridItem>
+      <CSection title="Station Status Breakdown" description="Live aggregation of network resources in the selected region">
+        <CCard>
+          <CProgressGroup
+            items={distribution}
+            max={currentStat.online + currentStat.maintenance + currentStat.fault}
+            showText
+          />
+        </CCard>
+      </CSection>
 
-        <CGridItem span={{ xs: 1, lg: 7 }}>
-          <CSection title="Priority Action Queue">
-            <CList bordered>
-              {scopedTasks.map((task) => (
-                <CListItem
-                  key={task.id}
-                  suffix={
-                    <CSpace size="sm">
-                      {detailHref && (
-                        <CLink data-docs-link href={detailHref(task.id)} status="primary">
-                          Inspect
-                        </CLink>
-                      )}
-                      <CButton
-                        size="sm"
-                        status={task.done ? "default" : "primary"}
-                        variant={task.done ? "outline" : "default"}
-                        disabled={task.done}
-                        onClick={() => handleResolve(task.id)}
-                      >
-                        {task.done ? "Resolved" : "Dispatch"}
-                      </CButton>
-                    </CSpace>
-                  }
-                >
-                  <CSpace align="center" size="sm" wrap>
-                    <CTag color={task.level === "P0" ? "red" : "orange"}>{task.level}</CTag>
-                    <strong>{task.title}</strong>
-                    <CTag variant="outline">{task.station}</CTag>
-                  </CSpace>
-                </CListItem>
-              ))}
-            </CList>
-          </CSection>
-        </CGridItem>
-      </CGrid>
+      <CSection title="Shift Action Queue" description="High-priority tasks must be closed within the active shift">
+        <CList>
+          {scopedTasks.map((task) => (
+            <CListItem key={task.id}>
+              <CSpace justify="space-between" align="center" block wrap>
+                <CSpace align="center">
+                  <CTag color={task.done ? "green" : task.level === "High" ? "red" : "blue"}>
+                    {task.done ? "Resolved" : task.level}
+                  </CTag>
+                  <CTypographyText>
+                    {task.id} · {task.title}
+                  </CTypographyText>
+                </CSpace>
+                <CSpace align="center" size="sm">
+                  {detailHref && (
+                    <CLink data-docs-link href={detailHref(task.id)} status="primary">
+                      View Details
+                    </CLink>
+                  )}
+                  {!task.done && (
+                    <CButton size="sm" status="primary" variant="outline" onClick={() => resolveTask(task)}>
+                      Mark Resolved
+                    </CButton>
+                  )}
+                </CSpace>
+              </CSpace>
+            </CListItem>
+          ))}
+        </CList>
+      </CSection>
     </CSpace>
   );
 }

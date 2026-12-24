@@ -5,7 +5,6 @@ export default function ButtonDisabled() {
 
   return (
     <>
-      {" "}
       <CSpace wrap size="12px">
         <CButton disabled onClick={() => setClicks((n) => n + 1)}>
           禁用按钮

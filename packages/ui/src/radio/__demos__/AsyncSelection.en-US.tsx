@@ -67,7 +67,7 @@ export default function AsyncSelection() {
   }
 
   return <CSpace className="radio-async-demo" direction="column">
-    <p>The selected value persists when options load or are removed.: {value}</p>
+    <p>The selected value persists when options load or are removed: {value}</p>
     <CCheckbox editMode="direct" checked={manual} onValueChange={next => {
       setManual(next === true);
       remove();

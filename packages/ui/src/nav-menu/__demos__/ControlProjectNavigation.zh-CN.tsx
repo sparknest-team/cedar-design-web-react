@@ -42,7 +42,7 @@ export default function ControlProjectNavigation() {
   }
 
   return (
-    <div style={{ display: "grid", justifyItems: "start", gap: 12 }}>
+    <div>
       <CButton onClick={() => setAcceptUpdates((prev) => !prev)}>
         {acceptUpdates ? "当前接受更新，点击拒绝" : "当前拒绝更新，点击接受"}
       </CButton>
@@ -53,9 +53,8 @@ export default function ControlProjectNavigation() {
         expandedKeys={expanded}
         onValueChange={select}
         onExpandedKeysChange={expand}
-        style={{ width: 240, maxWidth: "100%" }}
       />
-      <p aria-live="polite" style={{ margin: 0 }}>
+      <p aria-live="polite">
         {lastRequest}；实际选中：{String(selected)}；实际展开：{expanded.join("、") || "无"}
       </p>
     </div>

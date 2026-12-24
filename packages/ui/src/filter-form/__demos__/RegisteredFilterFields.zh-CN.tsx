@@ -1,29 +1,39 @@
 import { useState } from "react";
 import type { FilterFormField, FilterFormFieldMap } from "@cedar-design/ui-react/filter-form";
 
-
-const options = [
-  { label: "启用", value: "enabled" },
-  { label: "停用", value: "disabled" },
-];
 const fieldMap: FilterFormFieldMap = {
-  text: { component: CInput, defaultProps: { clearable: true, placeholder: "请输入关键词" } },
-  choice: { component: CSelect, defaultProps: { clearable: true, placeholder: "不限状态" } },
+  input: CInput,
+  select: { component: CSelect, defaultProps: { clearable: true, placeholder: "全部" } },
 };
+
 const fields: FilterFormField[] = [
-  { field: "keyword", label: "关键词", component: "text",
-    props: { "aria-label": "关键词", placeholder: "快速查找" } },
-  { field: "status", label: "账户状态", component: "choice",
-    props: { "aria-label": "账户状态", options } },
+  { field: "keyword", label: "关键词", component: "input", props: { clearable: true } },
+  {
+    field: "status",
+    label: "状态",
+    component: "select",
+    props: {
+      options: [
+        { label: "启用", value: "enabled" },
+        { label: "停用", value: "disabled" },
+      ],
+    },
+  },
 ];
 
 export default function RegisteredFilterFields() {
-  const [filters, setFilters] = useState<Record<string, unknown>>({});
-  const status = options.find(option => option.value === filters.status)?.label ?? "不限状态";
+  const [filter, setFilter] = useState<Record<string, unknown>>({ keyword: "", status: undefined });
 
-  return <section>
-    <CFilterForm fields={fields} fieldMap={fieldMap} value={filters} onValueChange={setFilters}
-      cols={{ xs: 1, md: 2 }} collapsible={false} />
-    <output aria-label="当前状态">{status}</output>
-  </section>;
+  return (
+    <>
+      <CFilterForm
+        value={filter}
+        onValueChange={setFilter}
+        fields={fields}
+        fieldMap={fieldMap}
+        collapsible={false}
+      />
+      <pre>{JSON.stringify(filter, null, 2)}</pre>
+    </>
+  );
 }

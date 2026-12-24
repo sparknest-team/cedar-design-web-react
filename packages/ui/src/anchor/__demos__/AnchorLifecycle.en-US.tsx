@@ -1,24 +1,45 @@
-import { useId, useState } from "react";
+import { Activity, useState } from "react";
 
-export default function SwitchGuideContainer() {
-  const id = "switch-guide-" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const [second, setSecond] = useState(false);
-  const [active, setActive] = useState("");
-  const first = id + "-first", last = id + "-second";
+export default function AnchorLifecycle() {
+  const [active, setActive] = useState(true);
+  const [mounted, setMounted] = useState(true);
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
+  const [changes, setChanges] = useState(0);
+
   return (
-    <CSpace direction="column" block align="stretch" size={12}>
-      <CCheckbox checked={second} onValueChange={next => setSecond(next === true)}>Use second scroll container</CCheckbox>
-      <CAnchor changeHash={false} scrollContainer={"#" + (second ? last : first)}
-        onChange={href => setActive(href.endsWith("first-end") ? "First destination" : "Second destination")}>
-        <CAnchor.Link href={"#" + first + "-end"} title="First destination" />
-        <CAnchor.Link href={"#" + last + "-end"} title="Second destination" />
-      </CAnchor>
-      {[first, last].map((key, index) => <div key={key} id={key} data-scroll-panel={index + 1}
-        style={{ height: 115, overflowY: "auto", border: "1px solid currentColor" }}>
-        <p style={{ minHeight: 220 }}>Scroll container {index + 1}</p>
-        <section id={key + "-end"} style={{ minHeight: 130 }}>Destination {index + 1}</section>
-      </div>)}
-      <output>{active}</output>
-    </CSpace>
+    <div>
+      <CSpace size="sm" wrap>
+        <CButton htmlType="button" onClick={() => setActive((prev) => !prev)}>
+          Toggle Activity
+        </CButton>
+        <CButton htmlType="button" onClick={() => setMounted((prev) => !prev)}>
+          Unmount / Mount
+        </CButton>
+      </CSpace>
+      <p>
+        Switch links, then deactivate or unmount immediately. Activate and click again to verify that old scrolling does
+        not resume. change notifications: {changes}
+      </p>
+      {mounted && (
+        <Activity mode={active ? "visible" : "hidden"}>
+          <CAnchor
+            scrollContainer={container ?? undefined}
+            changeHash={false}
+            onChange={() => setChanges((prev) => prev + 1)}
+          >
+            <CAnchorLink href="#anchor-lifecycle-first" title="First section" />
+            <CAnchorLink href="#anchor-lifecycle-second" title="Second section" />
+          </CAnchor>
+        </Activity>
+      )}
+      <div ref={setContainer} style={{ height: 180, overflow: "auto" }}>
+        <section id="anchor-lifecycle-first" style={{ minHeight: 240 }}>
+          First section content
+        </section>
+        <section id="anchor-lifecycle-second" style={{ minHeight: 240 }}>
+          Second section content
+        </section>
+      </div>
+    </div>
   );
 }

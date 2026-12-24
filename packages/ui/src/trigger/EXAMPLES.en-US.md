@@ -6,7 +6,7 @@ Replacing or clearing the reference element or unmounting removes scroll listene
 
 ### Basic usage
 
-Set theme variables on the container where the popup is mounted. Switch between click and context menu triggers to compare element and pointer anchoring.
+Set theme variables on the container that receives the popup.
 
 <demo src="./__demos__/TriggerDemo.en-US.tsx"></demo>
 
@@ -22,6 +22,6 @@ Set theme variables on the container where the popup is mounted. Switch between 
 
 ### Controlled
 
-`popupOffset` sets the outward distance along the `placement` main axis, while `popupTranslate` applies an extra screen-axis offset. Control visibility via `open` and `onOpenChange` to accept or reject close requests, or close imperatively through the component ref. Built-in CSS transitions respect `prefers-reduced-motion: reduce` without changing visibility or callback semantics.
+`popupOffset` sets the outward distance along the `placement` main axis, while `popupTranslate` applies an extra screen-axis offset. Control visibility via `open` and `onOpenChange`, or update the parent state directly with external buttons. Built-in CSS transitions respect `prefers-reduced-motion: reduce` without changing visibility or callback semantics.
 
 <demo src="./__demos__/TriggerControlled.en-US.tsx"></demo>

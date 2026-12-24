@@ -107,7 +107,7 @@ export default function SchedulerResourceDimensions() {
           <CRadioGroup
             variant="enclosed"
             size="sm"
-            aria-label="Row dimension"
+            aria-label="Display dimension"
             value={axis}
             options={[
               { label: "Group by station", value: "station" },

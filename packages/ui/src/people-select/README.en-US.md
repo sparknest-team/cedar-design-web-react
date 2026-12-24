@@ -43,7 +43,7 @@ const loaders: PeopleSelectOptionsLoader[] = directories.map(people =>
 export default function TeamDirectory() {
   const [team, setTeam] = useState(0);
   return <section>
-    <button type="button" onClick={() => setTeam(current => 1 - current)}>Switch teams</button>
+    <CButton onClick={() => setTeam(current => 1 - current)}>Switch teams</CButton>
     <output>Team {team + 1}</output>
     <CPeopleSelect aria-label="Reviewer" editMode="direct" options={loaders[team]} clearable />
   </section>;

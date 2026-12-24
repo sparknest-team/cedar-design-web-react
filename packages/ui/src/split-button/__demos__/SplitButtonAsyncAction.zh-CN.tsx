@@ -1,30 +1,43 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import Message from "@cedar-design/ui-react/message";
+import "@cedar-design/ui-react/message/style";
 
 export default function SplitButtonAsyncAction() {
-  const [pending, setPending] = useState(false);
   const [completed, setCompleted] = useState(0);
-  const [drafts, setDrafts] = useState(0);
-  const job = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(job.current), []);
+  const [publishing, setPublishing] = useState(false);
 
-  function publish() {
-    if (job.current !== undefined) return;
-    setPending(true);
-    job.current = setTimeout(() => {
-      job.current = undefined;
-      setCompleted(value => value + 1);
-      setPending(false);
-    }, 1200);
-  }
+  const publish = async () => {
+    if (publishing) return;
+    setPublishing(true);
+    try {
+      await new Promise<void>((resolve) => setTimeout(resolve, 800));
+      setCompleted((value) => value + 1);
+      Message.info("发布成功");
+    } finally {
+      setPublishing(false);
+    }
+  };
+  const handleSelect = (_value: unknown, option: { label?: unknown }) => {
+    Message.info(String(option.label));
+  };
+
   return (
-    <CSpace align="center" size={12}>
-      <CSplitButton buttonProps={{ loading: pending }} onClick={publish}
-        triggerButtonProps={{ "aria-label": "发布菜单" }}
-        onSelect={() => setDrafts(count => count + 1)}
-        content={<CMenuOption value="draft">保存为草稿</CMenuOption>}>
+    <CSpace direction="column" align="flex-start">
+      <CSplitButton
+        buttonProps={{ loading: publishing }}
+        onClick={publish}
+        onSelect={handleSelect}
+        content={
+          <>
+            <CMenuOption label="保存草稿" value="draft" />
+            <CMenuOption label="保存并发布" value="publish" />
+            <CMenuOption label="暂无权限" value="restricted" disabled />
+          </>
+        }
+      >
         发布
       </CSplitButton>
-      <output aria-live="polite">发布次数 {completed} · 草稿 {drafts}</output>
+      <span aria-live="polite">完成次数: {completed}</span>
     </CSpace>
   );
 }

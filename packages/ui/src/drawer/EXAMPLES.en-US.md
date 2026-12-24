@@ -8,7 +8,7 @@ When the default header renders a custom `title` node, it associates that headin
 
 ### Basic
 
-<demo src="__demos__/DrawerDemo.en-US.tsx"></demo>
+<demo src="./__demos__/DrawerDemo.en-US.tsx"></demo>
 
 ## Sizing and positioning
 
@@ -16,33 +16,33 @@ When the default header renders a custom `title` node, it associates that headin
 
 Control left and right panels with `width` and top and bottom panels with `height`. Physical `left` and `right` placements stay anchored to their screen edges while header, body, and footer inherit the nearest `dir="ltr|rtl"` reading direction.
 
-<demo src="__demos__/Placement.en-US.tsx"></demo>
+<demo src="./__demos__/Placement.en-US.tsx"></demo>
 
 ### Popup Container
 
 `popupContainer` accepts a CSS selector, a DOM element, or `false` to keep the drawer mounted in place.
 
-<demo src="__demos__/Container.en-US.tsx"></demo>
+<demo src="./__demos__/Container.en-US.tsx"></demo>
 
 ## Content and nesting
 
 ### Nest Drawer
 
-<demo src="__demos__/Nested.en-US.tsx"></demo>
+<demo src="./__demos__/Nested.en-US.tsx"></demo>
 
 ### Custom Node
 
-<demo src="__demos__/Custom.en-US.tsx"></demo>
+<demo src="./__demos__/Custom.en-US.tsx"></demo>
 
 ### Header and footer dividers
 
-Toggle header and footer dividers independently via `topDivider` and `bottomDivider`; both default to `false`.
+Open the panel and toggle `topDivider` and `bottomDivider` independently; both start off.
 
-<demo src="__demos__/Dividers.en-US.tsx"></demo>
+<demo src="./__demos__/Dividers.en-US.tsx"></demo>
 
 ### Function Call
 
-<demo src="__demos__/Programmatic.en-US.tsx"></demo>
+<demo src="./__demos__/Programmatic.en-US.tsx"></demo>
 
 ## Closing and async control
 
@@ -50,4 +50,4 @@ Toggle header and footer dividers independently via `topDivider` and `bottomDivi
 
 `beforeClose({ action }, done, context)` intercepts close requests via a boolean return value, a `Promise`, or `done()`, managing loading feedback and `aria-busy` while pending.
 
-<demo src="__demos__/Guard.en-US.tsx"></demo>
+<demo src="./__demos__/Guard.en-US.tsx"></demo>

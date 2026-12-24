@@ -1,21 +1,47 @@
 import { useState } from "react";
+import type { PeopleSelectOption, PeopleSelectOptionsLoader } from "@cedar-design/ui-react/people-select";
 
-const directory = [
-  { value: "lin", label: "陈琳" },
-  { value: "ada", label: "艾达" },
-  { value: "bob", label: "鲍勃" },
+const people: readonly PeopleSelectOption[] = [
+  { value: "alice", label: "Alice" },
+  { value: "bob", label: "Bob" },
+  { value: "carol", label: "Carol" },
+  { value: "david", label: "David", disabled: true },
 ];
 
+const loadPeople: PeopleSelectOptionsLoader = async (query, { signal }) => {
+  await new Promise<void>((resolve) => setTimeout(resolve, 200));
+  if (signal.aborted) {
+    return [];
+  }
+  return people.filter((person) => person.label.toLowerCase().includes(query.toLowerCase()));
+};
+
 export default function ChooseReviewers() {
-  const [assignee, setAssignee] = useState<string | string[] | null>("lin");
-  const [reviewers, setReviewers] = useState<string | string[] | null>(["ada"]);
+  const [personId, setPersonId] = useState<string | null>("alice");
+  const [personIds, setPersonIds] = useState<string[]>(["alice", "bob"]);
+
   return (
-    <CSpace direction="column" size={12}>
-      <CPeopleSelect aria-label="负责人" options={directory} clearable value={assignee} onValueChange={setAssignee} />
-      <CPeopleSelect aria-label="评审员" options={directory} multiple clearable value={reviewers} onValueChange={setReviewers} />
-      <div aria-live="polite">
-        已选评审员: <CPeopleSelect isLabel multiple value={reviewers} options={directory} emptyText="暂无评审员" />
-      </div>
+    <CSpace direction="column">
+      <p>单选人员</p>
+      <CPeopleSelect
+        aria-label="单选人员"
+        value={personId}
+        onValueChange={(next) => setPersonId(typeof next === "string" ? next : null)}
+        options={people}
+        clearable
+        emptyValue={null}
+      />
+      <p>多选人员（异步搜索）</p>
+      <CPeopleSelect
+        aria-label="多选人员"
+        value={personIds}
+        onValueChange={(next) => setPersonIds(Array.isArray(next) ? next : [])}
+        options={loadPeople}
+        multiple
+        clearable
+      />
+      <p role="status">IDs: {personIds.join(", ") || "—"}</p>
+      <CPeopleSelect value={personIds} options={people} multiple readPretty />
     </CSpace>
   );
 }

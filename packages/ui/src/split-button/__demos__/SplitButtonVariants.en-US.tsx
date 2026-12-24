@@ -1,17 +1,34 @@
+import Message from "@cedar-design/ui-react/message";
+import "@cedar-design/ui-react/message/style";
+
+const variants = ["default", "outline", "tonal", "text"] as const;
+
 export default function SplitButtonVariants() {
-  const variants = [
-    { variant: "default", label: "Default" },
-    { variant: "standard", label: "Standard" },
-    { variant: "tonal", label: "Tonal" },
-    { variant: "outline", label: "Outline" },
-    { variant: "text", label: "Text" },
-  ] as const;
+  const publish = () => {
+    Message.info("Published");
+  };
+  const handleSelect = (_value: unknown, option: { label?: unknown }) => {
+    Message.info(String(option.label));
+  };
+
   return (
-    <CSpace wrap size={12}>
-      {variants.map(({ variant, label }) => (
-        <CSplitButton key={variant} variant={variant}
-          triggerButtonProps={{ "aria-label": `${label} more actions` }}
-          content={<CMenuOption value="copy">Save a copy</CMenuOption>}>{label}</CSplitButton>
+    <CSpace wrap>
+      {variants.map((variant) => (
+        <CSplitButton
+          key={variant}
+          variant={variant}
+          onClick={publish}
+          onSelect={handleSelect}
+          content={
+            <>
+              <CMenuOption label="Save draft" value="draft" />
+              <CMenuOption label="Save and publish" value="publish" />
+              <CMenuOption label="Unavailable" value="restricted" disabled />
+            </>
+          }
+        >
+          {variant}
+        </CSplitButton>
       ))}
     </CSpace>
   );

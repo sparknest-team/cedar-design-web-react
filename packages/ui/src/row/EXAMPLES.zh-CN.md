@@ -12,8 +12,6 @@
 
 ### 24 栏基础布局
 
-用三列填满一行。
-
 <demo src="./__demos__/RowBasic.zh-CN.tsx"></demo>
 
 ## 布局与排列
@@ -36,7 +34,7 @@
 
 切换 `wrap` 与普通容器 `div` 模式，观察列间距与宽度规则。
 
-<demo src="./__demos__/RowColDemo.zh-CN.tsx"></demo>
+<demo src="./__demos__/RowWrap.zh-CN.tsx"></demo>
 
 ### 嵌套与间距隔离
 
@@ -46,6 +44,6 @@
 
 ### 布局与对齐
 
-调整交叉轴对齐、主轴分配、换行和间距，用同一组内容观察不同设置的实际效果。
+调整交叉轴对齐与主轴分配，用相同数据观察不同设置的实际效果。
 
 <demo src="./__demos__/RowLayout.zh-CN.tsx"></demo>

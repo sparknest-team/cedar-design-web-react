@@ -9,7 +9,7 @@ export default function DeliveryTag() {
   const [visible, setVisible] = useState(true);
   return (
     <section>
-      <button type="button" onClick={() => setVisible(shown => !shown)}>Toggle tag visibility</button>
+      <CButton onClick={() => setVisible(shown => !shown)}>Toggle tag visibility</CButton>
       <CTag show={visible} onShowChange={setVisible} closable checkable defaultValue={false}>
         Priority delivery
       </CTag>

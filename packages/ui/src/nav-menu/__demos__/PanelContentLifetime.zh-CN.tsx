@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { NavMenuInstance, NavMenuOption } from "@cedar-design/ui-react/nav-menu";
 
 const options: NavMenuOption[] = [
@@ -7,16 +7,15 @@ const options: NavMenuOption[] = [
 ];
 
 export default function PanelContentLifetime() {
-  const switchId = useId();
   const menu = useRef<NavMenuInstance>(null);
   const [unmountOnClose, setUnmountOnClose] = useState(false);
 
   return (
     <CSpace direction="column" style={{ width: "100%" }}>
-      <CSpace wrap>
-        <label htmlFor={switchId}>关闭后卸载</label>
+      <CSpace>
+        <span>关闭后卸载</span>
         <CSwitch
-          id={switchId}
+          aria-label="关闭后卸载"
           value={unmountOnClose}
           onValueChange={(next) => setUnmountOnClose(Boolean(next))}
         />
@@ -39,7 +38,7 @@ export default function PanelContentLifetime() {
         />
         <CNavMenuItem label="分类" options={options} />
       </CNavMenu>
-      <p style={{ margin: 0 }}>
+      <p>
         默认保留面板内部草稿；开启卸载后再次展开会重新创建。关闭面板不会提交或重置业务筛选值。
       </p>
     </CSpace>

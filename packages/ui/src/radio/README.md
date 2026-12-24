@@ -7,17 +7,16 @@ import { useState } from "react";
 
 export default function DeliverySpeed() {
   const [submitted, setSubmitted] = useState("");
-  return <form onSubmit={event => {
-    event.preventDefault();
-    setSubmitted(String(new FormData(event.currentTarget).get("delivery-speed") ?? ""));
+  return <CForm onSubmit={(_result, event) => {
+    setSubmitted(String(new FormData(event.target as HTMLFormElement).get("delivery-speed") ?? ""));
   }}>
     <CRadio.Group aria-label="配送速度" name="delivery-speed" defaultValue="standard">
       <CRadio required value="standard">标准配送</CRadio>
       <CRadio value="express">加急配送</CRadio>
     </CRadio.Group>
-    <button type="submit">保存配送方式</button>
+    <CButton htmlType="submit">保存配送方式</CButton>
     <output>{submitted}</output>
-  </form>;
+  </CForm>;
 }
 ```
 

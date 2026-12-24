@@ -9,8 +9,8 @@ export default function Dividers() {
       <CButton onClick={() => setOpen(true)}>Dividers</CButton>
       <CDialog open={open} onOpenChange={setOpen} title="Dividers" topDivider={top} bottomDivider={bottom}>
         <CSpace direction="column">
-          <CCheckbox checked={top} onValueChange={value => setTop(value === true)}>top-divider</CCheckbox>
-          <CCheckbox checked={bottom} onValueChange={value => setBottom(value === true)}>bottom-divider</CCheckbox>
+          <CCheckbox checked={top} onValueChange={value => setTop(value === true)}>topDivider</CCheckbox>
+          <CCheckbox checked={bottom} onValueChange={value => setBottom(value === true)}>bottomDivider</CCheckbox>
           <p>Dividers are off by default and can be enabled independently.</p>
         </CSpace>
       </CDialog>

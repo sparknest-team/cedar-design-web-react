@@ -1,13 +1,32 @@
 import { useState } from "react";
 
-export default function DeliveryCard() {
-  const [open, setOpen] = useState(false);
-  return <section>
-    <CButton size="sm" onClick={() => setOpen(true)}>编辑配送备注</CButton>
-    <CCard title="配送详情" headingLevel={3} floating={open} onFloatingChange={setOpen}
-      closeButtonAriaLabel="关闭详情"
-      floatingContent={<div style={{ display: "grid", gap: 4 }}><span>配送备注</span><CInput aria-label="配送备注" defaultValue="请按门铃" /></div>}>
-      预计周五送达
+export default function CardDemo() {
+  const [floating, setFloating] = useState(false);
+  return (
+    <CCard
+      floating={floating}
+      onFloatingChange={setFloating}
+      title="项目概览"
+      floatingDuration={250}
+      footer={
+        <CButton status="primary" onClick={() => setFloating(true)}>
+          展开
+        </CButton>
+      }
+      floatingContent={<p style={{ padding: 16 }}>展开后的项目详情。</p>}
+      closeButton={
+        <CButton
+          aria-label="关闭展开的卡片"
+          onClick={event => {
+            event.stopPropagation();
+            setFloating(false);
+          }}
+        >
+          关闭
+        </CButton>
+      }
+    >
+      摘要内容
     </CCard>
-  </section>;
+  );
 }

@@ -13,7 +13,7 @@ export default function GroupDeclarations() {
   const [selected, setSelected] = useState<RadioValue | null>("1");
 
   return <div style={{ ...sectionStyle, display: "grid", gap: 24 }}>
-    <section style={sectionStyle} data-comparison-scene="radio-group">
+    <section style={sectionStyle} data-comparison-scene="group">
       <h4 style={headingStyle}>group</h4>
       <CSpace direction="column" size="lg">
         <CRadio.Group>
@@ -24,7 +24,7 @@ export default function GroupDeclarations() {
         </CRadio.Group>
       </CSpace>
     </section>
-    <section style={sectionStyle} data-comparison-scene="radio-group-options">
+    <section style={sectionStyle} data-comparison-scene="group-options">
       <h4 style={headingStyle}>group options</h4>
       <CSpace direction="column" size="lg">
         <CRadio.Group value={plain} onValueChange={setPlain} options={plainOptions} />

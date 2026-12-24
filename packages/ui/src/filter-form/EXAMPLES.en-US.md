@@ -10,7 +10,7 @@ Pass components directly in `fields` to configure filter items. Wide viewports a
 
 Actions reserve columns according to their actual width, keeping the expand/collapse control and action buttons on one line aligned with the top edge of field controls. When collapsed, actions sit at the right of the first row. When expanded, fields use the full column layout and actions sit at the right of the last row, wrapping to a new right-aligned row when space is insufficient. Resizing the container or changing button widths recalculates the reservation. Single- and two-column layouts retain a row of fields above a separate action row by default. The expand/collapse control is a keyboard-accessible native button with `aria-expanded`. The default `16px` row gap can be overridden via `gridProps.rowGap`.
 
-<demo src="./__demos__/FilterFormDemo.en-US.tsx"></demo>
+<demo src="./__demos__/FilterFormBasic.en-US.tsx"></demo>
 
 ```tsx
 import { Input, Select, type FilterFormField } from "@cedar-design/ui-react";

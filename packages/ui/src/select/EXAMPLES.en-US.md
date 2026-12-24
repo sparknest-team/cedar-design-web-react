@@ -50,7 +50,7 @@ Applies only to overlay editing. Single selection commits and closes on choice b
 
 ### Managing selected items
 
-Confirmation multi-select editors provide a selected count and clear action at the top of the panel. Removable tags update the draft first; canceling or closing restores the previous value, while confirming commits via `onValueChange`. Disabled selections are preserved, actions pause during async confirmation, and the panel clear action is independent of the field clear icon.
+Confirmation multi-select panels display the selected count and a clear action at the top, rendering removable tags above the option list. Removing items or clearing modifies the draft first—closing or cancelling restores the saved value, and changes commit only upon confirmation. Disabled selections are preserved, actions pause while an async commit is pending, and the panel clear control operates independently of the field clear icon.
 
 ### Options Review
 
@@ -122,7 +122,7 @@ Demonstrates linked selection fields where changing the primary selection resets
 
 ### Custom field names
 
-Use `fieldNames` to map custom keys in `options` items to `value`, `label`, `disabled`, `tagProps`, and `render`.
+Use the `fieldNames` prop to map custom `value`, `label`, `disabled`, `tagProps`, and `render` keys in `options` objects.
 
 ### Empty recognition and clear output
 

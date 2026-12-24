@@ -12,8 +12,6 @@ Horizontal and vertical gutters both default to 16px (`gutter={[16, 16]}`). An e
 
 ### 24-column layout
 
-Fill a row with three columns.
-
 <demo src="./__demos__/RowBasic.en-US.tsx"></demo>
 
 ## Layout and arrangement
@@ -36,7 +34,7 @@ Control main-axis and cross-axis alignment independently with `justify` and `ali
 
 Switch `wrap` and plain container `div` mode to inspect gutters and column sizing.
 
-<demo src="./__demos__/RowColDemo.en-US.tsx"></demo>
+<demo src="./__demos__/RowWrap.en-US.tsx"></demo>
 
 ### Nested rows and isolated gutters
 
@@ -46,6 +44,6 @@ A nested row owns its gutter while the outer columns keep theirs.
 
 ### Layout Lab
 
-Compare cross-axis alignment, main-axis distribution, wrapping, and gutters using identical content.
+Compare cross-axis alignment and main-axis distribution using identical content.
 
 <demo src="./__demos__/RowLayout.en-US.tsx"></demo>

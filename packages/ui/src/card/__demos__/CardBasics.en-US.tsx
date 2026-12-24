@@ -1,11 +1,18 @@
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
-
 export default function CardBasics() {
   return (
-    <CConfigProvider locale={cedarEnUS}>
-      <CCard title="Delivery information" subtitle="Arrives on Friday" headingLevel={3}>
-        Reception will notify you when the parcel arrives.
+    <CSpace direction="column" style={{ width: "100%" }}>
+      <CCard title="Project overview" description="Keep the team informed." />
+      <CCard
+        title="Project overview"
+        subtitle="Updated today"
+        description="Keep the team informed."
+        topDivider
+        bottomDivider
+        titleAction={<CButton size="sm">More</CButton>}
+        footer={<CButton status="primary">View details</CButton>}
+      >
+        Release checklist and project updates.
       </CCard>
-    </CConfigProvider>
+    </CSpace>
   );
 }

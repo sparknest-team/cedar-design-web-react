@@ -2,17 +2,17 @@ A confirmation popup with `beforeConfirm` and `beforeCancel` hooks.
 
 ## Basic examples
 
-### Basic usage
+### Basic
 
-Click the delete button to open the confirmation.
+Provide a focusable trigger element as `children` (or via `renderReference` for composite triggers). Opening moves focus into the non-modal confirmation dialog; Tab reaches its buttons and Escape requests closure. When focus remains inside on closure, it returns to the trigger.
 
 <demo src="./__demos__/PopconfirmDemo.en-US.tsx"></demo>
 
 ## Appearance and states
 
-### Confirmation status
+### Status
 
-Open each status to compare its built-in icon.
+Set `status` to `info`, `success`, `warning`, or `danger` to display the corresponding status icon.
 
 <demo src="./__demos__/PopconfirmStatus.en-US.tsx"></demo>
 
@@ -20,22 +20,22 @@ Open each status to compare its built-in icon.
 
 ### Placement
 
-Open the confirmations along each of the four sides and compare their alignment.
+Supports 12 placements and inherits the nearest `dir="ltr|rtl"` reading direction, aligning content and actions along logical edges.
 
 <demo src="./__demos__/PopconfirmPlacement.en-US.tsx"></demo>
 
 ## Content and presentation
 
-### Action guards
+### Guard Protocol
 
-Complete validation with a promise or the done callback. Deny the first attempt, then retry and approve.
+`beforeConfirm(payload, done, context)` and `beforeCancel(payload, done, context)` accept a boolean return value, a `Promise`, or the `done` callback, showing loading feedback and `aria-busy` while pending.
 
 <demo src="./__demos__/PopconfirmGuard.en-US.tsx"></demo>
 
 ## Customization and slots
 
-### Custom buttons
+### Custom
 
-Use custom confirm and cancel labels.
+Customize confirm and cancel button labels via `confirmButtonText` and `cancelText`.
 
 <demo src="./__demos__/PopconfirmCustom.en-US.tsx"></demo>

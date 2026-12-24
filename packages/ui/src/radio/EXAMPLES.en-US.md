@@ -88,7 +88,7 @@ Control a standalone `Radio` via `modelValue` and `onValueChange` (or `Radio.Gro
 
 ### State Lab
 
-Toggle `disabled`, `readOnly`, and `status="danger"` against the same option to inspect visual and interactive feedback; error styling alone does not trigger form validation.
+Toggle `disabled` and `readOnly` against the same option to inspect visual and interactive feedback; controls remain accessible to restore editing at any time.
 
 The component also supports `editMode` (`direct / click / dblclick`, inheriting from `FormItem` and `Form`), deferred popup guards via `beforeCommit` and `open / defaultOpen / onOpenChange`, independent `readPretty` display with `renderRead` and `emptyValue`, and async `options` loaders with `onLoadError`.
 

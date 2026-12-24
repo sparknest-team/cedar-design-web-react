@@ -19,12 +19,12 @@ export default function InputFormFeedback() {
         label="Account"
         feedback
         validateStatus={status}
-        help={status === "danger" ? "Enter an account and retry" : undefined}
+        help={status === "danger" ? "Enter an account and retry." : undefined}
       >
         <CInput
           value={account}
           onValueChange={(next) => setAccount(next ?? "")}
-          placeholder="Enter your account"
+          placeholder="Enter account"
           clearable
         />
       </CFormItem>

@@ -1,37 +1,43 @@
 import { useState } from "react";
+import type { TreeNodeData } from "@cedar-design/ui-react/tree";
 
-type TreeValue = string | number;
-type LabelValue = { value: TreeValue; label: string | number };
-type TreeSelection = null | TreeValue | TreeValue[] | LabelValue | LabelValue[];
-
-const members = [
+const data: TreeNodeData[] = [
   {
-    value: "team",
-    label: "Delivery team",
+    value: "product",
+    label: "Product",
     children: [
-      { value: "A-142", label: "Alice" },
-      { value: "B-159", label: "Alan" },
-      { value: "C-174", label: "Unavailable", disabled: true },
+      { value: "design", label: "Design" },
+      { value: "engineering", label: "Engineering" },
+    ],
+  },
+  {
+    value: "operations",
+    label: "Operations",
+    children: [
+      { value: "support", label: "Support" },
+      { value: "locked", label: "Archived department (disabled)", disabled: true },
     ],
   },
 ];
 
 export default function CheckboxSelection() {
-  const [value, setValue] = useState<TreeSelection>([]);
+  const [value, setValue] = useState<string[]>(["design"]);
 
   return (
-    <CSpace direction="column" size={12}>
+    <CSpace direction="column">
       <CTreeSelect
-        data={members}
-        treeCheckable
+        value={value}
+        onValueChange={(next) => setValue(Array.isArray(next) ? next.map(String) : [])}
+        data={data}
+        treeProps={{ defaultExpandAll: true }}
         multiple
+        treeCheckable
         treeCheckedStrategy="child"
         clearable
-        value={value}
-        onValueChange={(next) => setValue(next ?? [])}
-        aria-label="Checkbox multiple selection"
+        placeholder="Select departments"
       />
-      <p style={{ margin: 0 }}>Selected codes <output>{JSON.stringify(value)}</output></p>
+      <p role="status">Selected departments: {value.join(", ") || "None"}</p>
+      <CTreeSelect value={value} data={data} multiple treeCheckable readPretty />
     </CSpace>
   );
 }

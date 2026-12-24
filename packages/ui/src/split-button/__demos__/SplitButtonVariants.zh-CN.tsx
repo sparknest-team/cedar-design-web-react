@@ -1,17 +1,34 @@
+import Message from "@cedar-design/ui-react/message";
+import "@cedar-design/ui-react/message/style";
+
+const variants = ["default", "outline", "tonal", "text"] as const;
+
 export default function SplitButtonVariants() {
-  const variants = [
-    { variant: "default", label: "默认" },
-    { variant: "standard", label: "标准" },
-    { variant: "tonal", label: "色调" },
-    { variant: "outline", label: "轮廓" },
-    { variant: "text", label: "文本" },
-  ] as const;
+  const publish = () => {
+    Message.info("发布成功");
+  };
+  const handleSelect = (_value: unknown, option: { label?: unknown }) => {
+    Message.info(String(option.label));
+  };
+
   return (
-    <CSpace wrap size={12}>
-      {variants.map(({ variant, label }) => (
-        <CSplitButton key={variant} variant={variant}
-          triggerButtonProps={{ "aria-label": `${label} 的更多操作` }}
-          content={<CMenuOption value="copy">另存副本</CMenuOption>}>{label}</CSplitButton>
+    <CSpace wrap>
+      {variants.map((variant) => (
+        <CSplitButton
+          key={variant}
+          variant={variant}
+          onClick={publish}
+          onSelect={handleSelect}
+          content={
+            <>
+              <CMenuOption label="保存草稿" value="draft" />
+              <CMenuOption label="保存并发布" value="publish" />
+              <CMenuOption label="暂无权限" value="restricted" disabled />
+            </>
+          }
+        >
+          {variant}
+        </CSplitButton>
       ))}
     </CSpace>
   );

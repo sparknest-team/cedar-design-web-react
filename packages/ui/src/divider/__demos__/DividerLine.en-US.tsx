@@ -7,7 +7,7 @@ export default function DividerLine() {
         data-comparison-scene="size-inset"
       >
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>
-          Spacing &amp;amp; Inset
+          Spacing &amp; Inset
         </h4>
         <div>
           {presets.map((size) => (
@@ -57,7 +57,7 @@ export default function DividerLine() {
         data-comparison-scene="opacity-color"
       >
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>
-          Color, Thickness &amp;amp; Opacity
+          Color, Thickness &amp; Opacity
         </h4>
         <div>
           <p>Theme color</p>

@@ -33,6 +33,4 @@ export default function PriceRange() {
 
 在必填字段中配置 `emptyValues={[0]}`，使 Form.Item 将零视为未填写。滑块和评分仍可以输出零。
 
-[查看完整示例](./__demos__/RequiredScores.zh-CN.tsx)
-
 [API 参考](API.zh-CN.md)

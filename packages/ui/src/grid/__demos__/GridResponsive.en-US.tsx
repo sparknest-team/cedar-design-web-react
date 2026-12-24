@@ -1,12 +1,39 @@
-const tile = { padding: 8, background: "color-mix(in srgb, currentColor 9%, transparent)" };
+import type { CSSProperties } from "react";
+
+const cellStyle: CSSProperties = {
+  boxSizing: "border-box",
+  padding: 12,
+  minWidth: 0,
+  borderRadius: 4,
+  background: "var(--c-color-primary)",
+  color: "var(--c-color-white)",
+  textAlign: "center",
+  overflowWrap: "anywhere",
+};
+
+const softCellStyle: CSSProperties = {
+  ...cellStyle,
+  opacity: 0.7,
+};
 
 export default function GridResponsive() {
   return (
-    <CGrid cols={{ xs: 2, md: 4, lg: 6 }} rowGap={{ xs: 8, md: 16 }} colGap={{ xs: 6, md: 20 }}
-      role="group" aria-label="Inventory overview">
-      <CGrid.Item span={{ xs: 2, md: 2, lg: 3 }}><div style={tile}>All inventory</div></CGrid.Item>
-      <CGrid.Item span={{ xs: 1, md: 1, lg: 2 }}><div style={tile}>Pending sort</div></CGrid.Item>
-      <CGrid.Item><div style={tile}>Received</div></CGrid.Item>
-    </CGrid>
+    <div>
+      <p>xs: 1 column · sm: 2 columns · md: 4 columns</p>
+      <CGrid
+        cols={{ xs: 1, sm: 2, md: 4 }}
+        colGap={{ xs: 8, md: 16 }}
+        rowGap={{ xs: 8, md: 16 }}
+      >
+        <CGridItem span={{ xs: 1, md: 2 }} style={cellStyle}>
+          Responsive span
+        </CGridItem>
+        {[1, 2, 3, 4, 5, 6].map((i) => (
+          <CGridItem key={i} style={softCellStyle}>
+            {i}
+          </CGridItem>
+        ))}
+      </CGrid>
+    </div>
   );
 }

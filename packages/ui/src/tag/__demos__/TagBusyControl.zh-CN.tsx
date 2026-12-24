@@ -1,3 +1,3 @@
 export default function TagBusyControl() {
-  return <CTag loading>Loading</CTag>;
+  return <CTag loading>加载中</CTag>;
 }

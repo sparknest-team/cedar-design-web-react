@@ -1,7 +1,7 @@
 export default function CountdownStatistic() {
   return (
     <CSpace size="xl" wrap>
-      <CStatistic title="倒计时" style={{ minWidth: 74 }}>
+      <CStatistic title="倒计时">
         <CCountdown time={2 * 60 * 60 * 1000} />
       </CStatistic>
       <CStatistic title="活动倒计时">

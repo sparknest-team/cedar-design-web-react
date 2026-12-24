@@ -16,14 +16,14 @@ export default function MessageLoading() {
   }, []);
 
   function load() {
-    const message = Message.loading("This is a loading message");
+    const message = Message.loading("正在加载中...");
     const timer = window.setTimeout(() => {
       pending.current.delete(timer);
       message.close();
-      Message.success("Loaded");
+      Message.success("加载完成");
     }, 2000);
     pending.current.set(timer, message);
   }
 
-  return <CSpace><CButton status="primary" onClick={load}>Loading</CButton></CSpace>;
+  return <CSpace><CButton status="primary" onClick={load}>加载中</CButton></CSpace>;
 }

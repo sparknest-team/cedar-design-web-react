@@ -2,21 +2,27 @@ import { useState } from "react";
 import { cedarZhCN } from "@cedar-design/ui-react/locale";
 
 export default function CalendarWeekOptions() {
-  const [monday, setMonday] = useState(false);
+  const [value, setValue] = useState(() => new Date());
+  const [mondayFirst, setMondayFirst] = useState(true);
   const [showWeek, setShowWeek] = useState(false);
 
   return (
     <CConfigProvider locale={cedarZhCN}>
-      <div style={{display: "flex", flexWrap: "wrap", gap: 12}}>
-        <CCheckbox checked={monday} onValueChange={checked => setMonday(checked === true)}>
-          周一开始
+      <CSpace wrap>
+        <CCheckbox checked={mondayFirst} onValueChange={(checked) => setMondayFirst(checked === true)}>
+          周一作为一周开始
         </CCheckbox>
-        <CCheckbox checked={showWeek} onValueChange={checked => setShowWeek(checked === true)}>
+        <CCheckbox checked={showWeek} onValueChange={(checked) => setShowWeek(checked === true)}>
           显示周序号
         </CCheckbox>
-      </div>
-      <CCalendar aria-label="周序日历" panel panelWidth={320} style={{maxWidth: "100%"}}
-        defaultValue={new Date(2024, 1, 29)} dayStartOfWeek={monday ? 1 : 0} isWeek={showWeek} />
+      </CSpace>
+      <CCalendar
+        value={value}
+        onValueChange={setValue}
+        dayStartOfWeek={mondayFirst ? 1 : 0}
+        isWeek={showWeek}
+        style={{ marginTop: 12 }}
+      />
     </CConfigProvider>
   );
 }

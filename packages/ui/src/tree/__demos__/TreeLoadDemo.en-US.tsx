@@ -1,32 +1,34 @@
-import { useRef, useState } from "react";
-import type { TreeInstance, TreeNodeData } from "@cedar-design/ui-react/tree";
+import { useState } from "react";
+import type { TreeNodeData } from "@cedar-design/ui-react/tree";
 
-async function loadTeams(department: TreeNodeData) {
-  await new Promise<void>(resolve => setTimeout(resolve, 300));
-  department.children = [
-    { value: "platform", label: "Platform", isLeaf: true },
-    { value: "product", label: "Product", isLeaf: true },
-  ];
+function loadMore(nodeData: TreeNodeData) {
+  return new Promise<void>((resolve) => {
+    setTimeout(() => {
+      nodeData.children = [
+        { label: "leaf", value: `${String(nodeData.value)}-1`, isLeaf: true },
+      ];
+      resolve();
+    }, 1000);
+  });
 }
 
-export default function DepartmentTeams() {
-  const tree = useRef<TreeInstance>(null);
-  const saved = useRef<TreeInstance | null>(null);
-  const [expanded, setExpanded] = useState("");
-  const [departments] = useState<TreeNodeData[]>(() => [
-    { value: "engineering", label: "Engineering" },
+export default function TreeLoadDemo() {
+  const [treeData] = useState<TreeNodeData[]>(() => [
+    {
+      label: "Trunk 0-0",
+      value: "0-0",
+    },
+    {
+      label: "Trunk 0-1",
+      value: "0-1",
+      children: [
+        {
+          label: "Branch 0-1-1",
+          value: "0-1-1",
+        },
+      ],
+    },
   ]);
-  function expandLoaded() {
-    const instance = saved.current ?? tree.current;
-    if (!instance) return;
-    saved.current = instance;
-    instance.expandAll();
-    setExpanded(instance.getExpandedNodes().map(node => node.label).join(" / "));
-  }
 
-  return <section>
-    <CButton size="sm" onClick={expandLoaded}>Expand loaded branches</CButton>
-    <output aria-live="polite">{expanded || "No expanded branches"}</output>
-    <CTree ref={tree} aria-label="Departments loaded on demand" data={departments} loadMore={loadTeams} />
-  </section>;
+  return <CTree aria-label="Dynamic loading tree" data={treeData} loadMore={loadMore} />;
 }

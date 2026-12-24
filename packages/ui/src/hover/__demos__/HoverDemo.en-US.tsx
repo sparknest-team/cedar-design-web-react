@@ -1,34 +1,27 @@
 import { useState } from "react";
 import { useHoverOverlay } from "@cedar-design/ui-react/hover";
 
-export default function DeliveryHover() {
+export default function HoverDemo() {
   const { hovering, handleHovering } = useHoverOverlay();
-  const [focused, setFocused] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [focusing, setFocusing] = useState(false);
   return (
-    <CSpace direction="column" align="flex-start" size={12}>
+    <CSpace direction="column" align="flex-start">
       <CHover value={handleHovering}>
         {(ref) => (
           <CButton
             ref={ref}
-            aria-expanded={open}
-            onClick={() => setOpen((value) => !value)}
             style={{ position: "relative" }}
-            onFocus={() => setFocused(true)}
-            onBlur={() => setFocused(false)}
+            onFocus={() => setFocusing(true)}
+            onBlur={() => setFocusing(false)}
           >
-            Delivery details
-            <CHover.Overlay hovering={hovering} focusing={focused} />
+            Hover or use Tab Focus
+            <CHoverOverlay hovering={hovering} focusing={focusing} />
           </CButton>
         )}
       </CHover>
-      {open && <p style={{ margin: 0 }}>Delivery takes two business days.</p>}
-      <CHover
-        device="desktop"
-        value={{ color: "teal", textDecoration: "underline" }}
-      >
-        {(ref) => <span ref={ref}>Delivery coverage</span>}
-      </CHover>
+      <span role="status">
+        Hover: {hovering ? "Yes" : "No"}; Focus: {focusing ? "Yes" : "No"}
+      </span>
     </CSpace>
   );
 }

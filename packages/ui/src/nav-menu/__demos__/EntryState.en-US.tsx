@@ -16,23 +16,12 @@ export default function EntryState() {
 
   return (
     <CSpace direction="column" style={{ width: "100%" }}>
-      <CSpace wrap align="center">
-        <CRadioGroup
-          variant="enclosed"
-          size="sm"
-          aria-label="Emphasis mode"
-          value={highlight === undefined ? "auto" : String(highlight)}
-          options={[
-            { label: "Follow application state", value: "auto" },
-            { label: "Always emphasize", value: "true" },
-            { label: "Remove emphasis", value: "false" },
-          ]}
-          onValueChange={(next) =>
-            setHighlight(next === "true" ? true : next === "false" ? false : undefined)
-          }
-        />
-        <CButton size="sm" onClick={() => setValue(null)}>Clear main value</CButton>
-        <CButton size="sm" onClick={() => setValue("missing")}>Set unmatched value</CButton>
+      <CSpace wrap>
+        <CButton onClick={() => setHighlight(undefined)}>Follow application state</CButton>
+        <CButton onClick={() => setHighlight(true)}>Always emphasize</CButton>
+        <CButton onClick={() => setHighlight(false)}>Remove emphasis</CButton>
+        <CButton onClick={() => setValue(null)}>Clear main value</CButton>
+        <CButton onClick={() => setValue("missing")}>Set unmatched value</CButton>
       </CSpace>
       <p>
         Standalone trigger value: {JSON.stringify(value)}; highlight: {highlightText}.

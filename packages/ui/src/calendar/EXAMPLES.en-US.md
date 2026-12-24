@@ -18,13 +18,13 @@ When the timestamp of controlled `value` changes, the view moves to that date. B
 
 Display and select a single date.
 
-<demo src="./__demos__/CalendarDemo.en-US.tsx"></demo>
+<demo src="./__demos__/CalendarBasic.en-US.tsx"></demo>
 
 ## Views and date presentation
 
 ### Modes
 
-Switch between month and year views. Turn off the compact panel to see the full calendar.
+Use `mode` to control the view, or omit `mode` to let the header switcher manage the internal view.
 
 <demo src="./__demos__/CalendarModes.en-US.tsx"></demo>
 
@@ -38,13 +38,13 @@ Choose the first day of the week with `dayStartOfWeek` and toggle week numbers w
 
 ### Controlled
 
-Control the selected date via `value` and distinguish selection from page navigation with `onChange` and `onPanelChange`. Arrow keys still browse dates when selection is disabled.
+Control the selected date via `value` and `onValueChange`, and distinguish selection from page navigation with `onChange` and `onPanelChange`.
 
 <demo src="./__demos__/CalendarControlled.en-US.tsx"></demo>
 
 ### Custom Cell
 
-Use `renderCell` to render markers below a date. Clicking the marked cell still selects the date.
+Use `renderCell` to render markers or summaries below a date. Clicking the marked cell still selects the date.
 
 <demo src="./__demos__/CalendarCustomCell.en-US.tsx"></demo>
 

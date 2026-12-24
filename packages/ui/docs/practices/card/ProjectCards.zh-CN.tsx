@@ -1,116 +1,168 @@
 import { useMemo, useState } from "react";
 import { Message } from "@cedar-design/ui-react";
 
-interface ClusterCard {
+interface GatewayCard {
   id: string;
   name: string;
-  zone: string;
-  powerKw: number;
+  status: "在线" | "高负载" | "升级中";
   load: number;
-  active: boolean;
+  limitKw: number;
+  starred: boolean;
+  tags: string[];
 }
 
-const initialClusters: ClusterCard[] = [
-  { id: "CL-01", name: "虹桥 T2 液冷超充集群", zone: "华东 · 上海", powerKw: 720, load: 84, active: true },
-  { id: "CL-02", name: "滨江园区光储充微网", zone: "华东 · 杭州", powerKw: 480, load: 62, active: true },
-  { id: "CL-03", name: "南山科技园换电阵列", zone: "华南 · 深圳", powerKw: 600, load: 0, active: false },
+const initialCards: GatewayCard[] = [
+  {
+    id: "GW-01",
+    name: "上海嘉定充换电综合网关",
+    status: "在线",
+    load: 78,
+    limitKw: 640,
+    starred: true,
+    tags: ["V2G", "液冷超充", "四代站", "峰谷调度"],
+  },
+  {
+    id: "GW-02",
+    name: "南京河西储能微网节点",
+    status: "在线",
+    load: 52,
+    limitKw: 480,
+    starred: false,
+    tags: ["光储充", "虚拟电厂", "自动巡检"],
+  },
+  {
+    id: "GW-03",
+    name: "广州白云机场快充集群",
+    status: "高负载",
+    load: 93,
+    limitKw: 720,
+    starred: true,
+    tags: ["液冷超充", "重点保障", "双路供电", "视频联动"],
+  },
+  {
+    id: "GW-04",
+    name: "深圳宝安园区边缘网关",
+    status: "升级中",
+    load: 15,
+    limitKw: 360,
+    starred: false,
+    tags: ["FOTA", "边缘计算"],
+  },
 ];
 
 export default function ProjectCards({ detailHref }: { detailHref?: (id: string) => string } = {}) {
-  const [clusters, setClusters] = useState(initialClusters);
   const [keyword, setKeyword] = useState("");
-  const [statusFilter, setStatusFilter] = useState<"all" | "active" | "paused">("all");
-  const [inspecting, setInspecting] = useState<ClusterCard | null>(null);
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [onlyStar, setOnlyStar] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [activeCard, setActiveCard] = useState({ id: "", name: "", limitKw: 480 });
+  const [cards, setCards] = useState<GatewayCard[]>(initialCards);
 
-  const visible = useMemo(
+  const filtered = useMemo(
     () =>
-      clusters.filter((item) => {
-        if (keyword.trim() && !item.name.toLowerCase().includes(keyword.trim().toLowerCase())) return false;
-        if (statusFilter === "active" && !item.active) return false;
-        if (statusFilter === "paused" && item.active) return false;
-        return true;
+      cards.filter((c) => {
+        const kw = keyword.trim();
+        const hitKw = !kw || c.name.includes(kw) || c.id.includes(kw);
+        const hitSt = statusFilter === "all" || c.status === statusFilter;
+        const hitStar = !onlyStar || c.starred;
+        return hitKw && hitSt && hitStar;
       }),
-    [clusters, keyword, statusFilter],
+    [cards, keyword, statusFilter, onlyStar],
   );
 
-  function toggleCluster(id: string, next: boolean) {
-    setClusters((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, active: next, load: next ? 58 : 0 } : item)),
-    );
-    Message.success(`${id} 已${next ? "恢复并网投运" : "切入待机维护"}`);
+  function openTune(item: GatewayCard) {
+    setActiveCard({ id: item.id, name: item.name, limitKw: item.limitKw });
+    setDrawerOpen(true);
+  }
+
+  function saveTune() {
+    setCards((prev) => prev.map((c) => (c.id === activeCard.id ? { ...c, limitKw: activeCard.limitKw } : c)));
+    setDrawerOpen(false);
+    Message.success(`已更新 ${activeCard.id} 功率上限为 ${activeCard.limitKw} kW`);
+  }
+
+  function toggleStar(id: string) {
+    setCards((prev) => prev.map((c) => (c.id === id ? { ...c, starred: !c.starred } : c)));
   }
 
   return (
-    <CSpace direction="column" block size="md">
+    <CSpace direction="column" block size="lg">
       <CPageHeader
-        title="超充与微网资源卡片"
-        subtitle="以卡片视图直观监控集群实时功率、负载水位与并网开关"
+        title="边缘网关资源库"
+        subtitle="可视化卡片浏览设备实时负载、协议标签与功率调控"
+        showBack={false}
         extra={
-          <CSpace wrap>
-            <CSearch
-              aria-label="搜索资源卡片"
-              value={keyword}
-              placeholder="搜索集群名称"
-              clearable
-              onValueChange={(val) => setKeyword(val ?? "")}
-            />
-            <CRadioGroup
-              aria-label="集群状态过滤"
-              variant="enclosed"
-              value={statusFilter}
-              options={[
-                { label: "全部", value: "all" },
-                { label: "并网中", value: "active" },
-                { label: "待机", value: "paused" },
-              ]}
-              onValueChange={(val) => setStatusFilter(val as typeof statusFilter)}
-            />
-          </CSpace>
+          <CCheckbox checked={onlyStar} onValueChange={(v) => setOnlyStar(Boolean(v))}>
+            仅看重点关注
+          </CCheckbox>
         }
       />
 
-      {visible.length === 0 ? (
-        <CEmpty description="未找到匹配的集群卡片">
-          <CButton size="sm" variant="outline" onClick={() => { setKeyword(""); setStatusFilter("all"); }}>
-            重置过滤
-          </CButton>
-        </CEmpty>
+      <CSpace wrap align="center">
+        <CSearch
+          aria-label="搜索网关"
+          value={keyword}
+          placeholder="搜索网关名称或编号"
+          style={{ width: 260 }}
+          clearable
+          onValueChange={(v) => setKeyword(v ?? "")}
+        />
+        <CRadioGroup
+          aria-label="网关状态筛选"
+          variant="enclosed"
+          value={statusFilter}
+          options={[
+            { label: "全部", value: "all" },
+            { label: "在线", value: "在线" },
+            { label: "高负载", value: "高负载" },
+            { label: "升级中", value: "升级中" },
+          ]}
+          onValueChange={(v) => setStatusFilter(String(v))}
+        />
+      </CSpace>
+
+      {!filtered.length ? (
+        <CEmpty description="未找到匹配的网关资源" />
       ) : (
-        <CGrid cols={{ xs: 1, md: 2, xl: 3 }} colGap={16} rowGap={16}>
-          {visible.map((item) => (
+        <CGrid cols={{ xs: 1, md: 2 }} colGap={16} rowGap={16}>
+          {filtered.map((item) => (
             <CGridItem key={item.id}>
               <CCard
-                hoverable
                 title={item.name}
-                subtitle={`${item.id} · ${item.zone}`}
+                subtitle={item.id}
                 titleAction={
-                  <CTag color={item.active ? "green" : "gray"}>
-                    {item.active ? "并网投运" : "待机维护"}
+                  <CTag color={item.status === "高负载" ? "red" : item.status === "升级中" ? "orange" : "green"}>
+                    {item.status}
                   </CTag>
                 }
                 footer={
-                  <CSpace align="center">
+                  <CSpace>
                     {detailHref && (
                       <CLink data-docs-link href={detailHref(item.id)} status="primary">
-                        档案页
+                        查看详情
                       </CLink>
                     )}
-                    <CButton size="sm" variant="outline" onClick={() => setInspecting(item)}>
-                      遥测快照
+                    <CButton size="sm" variant="outline" onClick={() => toggleStar(item.id)}>
+                      {item.starred ? "取消关注" : "重点关注"}
+                    </CButton>
+                    <CButton size="sm" status="primary" variant="default" onClick={() => openTune(item)}>
+                      功率调控
                     </CButton>
                   </CSpace>
                 }
               >
                 <CSpace direction="column" block size="sm">
-                  <CSpace align="center" style={{ justifyContent: "space-between", width: "100%" }}>
-                    <span>额定总功率：{item.powerKw} kW</span>
-                    <CSwitch
-                      aria-label={`切换 ${item.name}`}
-                      value={item.active}
-                      onValueChange={(checked) => toggleCluster(item.id, Boolean(checked))}
-                    />
-                  </CSpace>
-                  <CProgress percent={item.load} status={item.load > 80 ? "warning" : "primary"} />
+                  <CTypographyText status="secondary">
+                    实时负载率 ({item.load}%) · 上限 {item.limitKw} kW
+                  </CTypographyText>
+                  <CProgress percent={item.load} status={item.load > 85 ? "danger" : "primary"} />
+                  <COverflowList>
+                    {item.tags.map((tag) => (
+                      <CTag key={tag} size="sm">
+                        {tag}
+                      </CTag>
+                    ))}
+                  </COverflowList>
                 </CSpace>
               </CCard>
             </CGridItem>
@@ -119,25 +171,28 @@ export default function ProjectCards({ detailHref }: { detailHref?: (id: string)
       )}
 
       <CDrawer
-        open={!!inspecting}
-        title={inspecting ? `遥测快照 · ${inspecting.name}` : "遥测快照"}
-        width={400}
-        footer={false}
-        onOpenChange={(open) => !open && setInspecting(null)}
+        open={drawerOpen}
+        width={360}
+        title={`功率上限调控 · ${activeCard.id}`}
+        unmountOnClose
+        onOpenChange={setDrawerOpen}
+        onConfirm={saveTune}
       >
-        {inspecting && (
-          <CDescriptions
-            column={1}
-            bordered
-            data={[
-              { label: "集群编号", value: inspecting.id },
-              { label: "所属区域", value: inspecting.zone },
-              { label: "额定功率", value: `${inspecting.powerKw} kW` },
-              { label: "当前负载率", value: `${inspecting.load}%` },
-              { label: "网关状态", value: inspecting.active ? "MQTT 在线 (延迟 18ms)" : "维护静默" },
-            ]}
-          />
-        )}
+        <CForm layout="vertical">
+          <CFormItem label="网关名称">
+            <CInput aria-label="网关名称" value={activeCard.name} disabled />
+          </CFormItem>
+          <CFormItem label="最大允许输出功率 (kW)">
+            <CInputNumber
+              aria-label="最大允许输出功率"
+              value={activeCard.limitKw}
+              min={100}
+              max={1200}
+              step={20}
+              onValueChange={(v) => setActiveCard({ ...activeCard, limitKw: Number(v ?? 480) })}
+            />
+          </CFormItem>
+        </CForm>
       </CDrawer>
     </CSpace>
   );

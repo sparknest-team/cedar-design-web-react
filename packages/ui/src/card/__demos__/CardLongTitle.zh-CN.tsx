@@ -1,16 +1,37 @@
-import { cedarZhCN } from "@cedar-design/ui-react/locale";
+import type { CSSProperties } from "react";
+
+const title = "项目进度总览：本季度各团队的交付计划与关键里程碑";
+const description = "查看各团队的交付时间、任务依赖，以及下个阶段需要关注的里程碑。";
+
+const longTextStyle: CSSProperties = {
+  display: "block",
+  width: "100%",
+  minWidth: 0,
+  overflow: "hidden",
+  whiteSpace: "nowrap",
+  textOverflow: "ellipsis",
+};
 
 export default function CardLongTitle() {
-  const title = "项目概览与跨团队交付计划、排期及重要说明";
-  const description = "交付说明包含关键节点、跨团队依赖和本周待处理事项。";
-  const ellipsis = { display: "block", maxWidth: 220, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" as const };
   return (
-    <CConfigProvider locale={cedarZhCN}>
-      <CCard headingLevel={3} style={{ maxWidth: 295 }}
-        title={<CTooltip content={title}><span tabIndex={0} style={ellipsis}>{title}</span></CTooltip>}
-        description={<CTooltip content={description}><span tabIndex={0} style={ellipsis}>{description}</span></CTooltip>}>
-        聚焦标题或描述，查看完整内容。
-      </CCard>
-    </CConfigProvider>
+    <CCard
+      style={{ width: "100%", maxWidth: 280 }}
+      title={
+        <CTooltip content={title}>
+          <span tabIndex={0} style={longTextStyle}>
+            {title}
+          </span>
+        </CTooltip>
+      }
+      description={
+        <CTooltip content={description}>
+          <span tabIndex={0} style={longTextStyle}>
+            {description}
+          </span>
+        </CTooltip>
+      }
+    >
+      将指针移到标题或说明上，或用 Tab 键聚焦，即可查看全文。
+    </CCard>
   );
 }

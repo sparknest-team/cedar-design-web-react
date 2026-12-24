@@ -33,7 +33,7 @@ export default function MappedNavigation() {
   const [disabled, setDisabled] = useState(false);
 
   return (
-    <div style={{ display: "grid", justifyItems: "start", gap: 12, width: 240, maxWidth: "100%" }}>
+    <div>
       <CButton onClick={() => setDisabled((prev) => !prev)}>
         {disabled ? "启用菜单" : "禁用整个菜单"}
       </CButton>
@@ -44,7 +44,6 @@ export default function MappedNavigation() {
         disabled={disabled}
         defaultValue={0}
         defaultExpandAll
-        style={{ width: "100%" }}
       />
     </div>
   );

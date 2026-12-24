@@ -4,83 +4,182 @@ import { Input, Message, Select, type TableColumnData } from "@cedar-design/ui-r
 interface StationRow {
   key: string;
   name: string;
-  region: "East" | "South" | "North";
+  region: string;
   owner: string;
-  load: number;
-  status: "online" | "maintenance";
+  bays: number;
+  status: "Running" | "Building" | "Maintenance";
 }
 
+type FilterState = {
+  keyword?: string;
+  region?: string;
+  status?: string;
+} & Record<string, unknown>;
+
 const initialRows: StationRow[] = [
-  { key: "ST-101", name: "Hongqiao Supercharge Hub", region: "East", owner: "Liam", load: 82, status: "online" },
-  { key: "ST-102", name: "Nanshan Tech Swap Depot", region: "South", owner: "Maya", load: 68, status: "online" },
-  { key: "ST-103", name: "Yizhuang Heavy-Truck Port", region: "North", owner: "Noah", load: 35, status: "maintenance" },
+  { key: "ST-201", name: "Shanghai Hongqiao Swap Hub", region: "East", owner: "Liam", bays: 21, status: "Running" },
+  { key: "ST-202", name: "Suzhou Park Supercharger", region: "East", owner: "Noah", bays: 12, status: "Building" },
+  { key: "ST-203", name: "Shenzhen Bay Swap Hub", region: "South", owner: "Emma", bays: 21, status: "Running" },
+  { key: "ST-204", name: "Guangzhou Pazhou Supercharger", region: "South", owner: "Liam", bays: 16, status: "Maintenance" },
+  { key: "ST-205", name: "Hangzhou Future Tech Hub", region: "East", owner: "Emma", bays: 21, status: "Running" },
 ];
 
-export default function ProjectList({ detailHref }: { detailHref?: (id: string) => string } = {}) {
-  const [rows, setRows] = useState(initialRows);
-  const [filters, setFilters] = useState<{ keyword?: string; region?: string; status?: string }>({});
-  const [editing, setEditing] = useState<StationRow | null>(null);
+const emptyFilter: FilterState = { keyword: "", region: undefined, status: undefined };
+const defaultDraft: StationRow = { key: "", name: "", region: "East", owner: "Liam", bays: 16, status: "Building" };
 
-  const filteredRows = useMemo(
+export default function ProjectList({ detailHref }: { detailHref?: (id: string) => string } = {}) {
+  const [filter, setFilter] = useState<FilterState>(emptyFilter);
+  const [applied, setApplied] = useState<FilterState>(emptyFilter);
+  const [selected, setSelected] = useState<Array<string | number>>([]);
+  const [page, setPage] = useState(1);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [colMgrOpen, setColMgrOpen] = useState(false);
+  const [rows, setRows] = useState<StationRow[]>(initialRows);
+  const [visibleKeys, setVisibleKeys] = useState<string[]>([
+    "key",
+    "name",
+    "region",
+    "owner",
+    "bays",
+    "status",
+    "actions",
+  ]);
+  const [draft, setDraft] = useState<StationRow>(defaultDraft);
+
+  const fields = [
+    {
+      component: Input,
+      field: "keyword",
+      label: "Keyword",
+      props: { placeholder: "Name / ID / Owner", clearable: true },
+    },
+    {
+      component: Select,
+      field: "region",
+      label: "Region",
+      props: {
+        clearable: true,
+        placeholder: "All Regions",
+        options: [
+          { label: "East", value: "East" },
+          { label: "South", value: "South" },
+        ],
+      },
+    },
+    {
+      component: Select,
+      field: "status",
+      label: "Status",
+      props: {
+        clearable: true,
+        placeholder: "All Statuses",
+        options: [
+          { label: "Running", value: "Running" },
+          { label: "Building", value: "Building" },
+          { label: "Maintenance", value: "Maintenance" },
+        ],
+      },
+    },
+  ];
+
+  function search(nextFilter = filter) {
+    setApplied({ ...nextFilter });
+    setPage(1);
+    setSelected([]);
+  }
+
+  function reset() {
+    setFilter(emptyFilter);
+    search(emptyFilter);
+  }
+
+  function openEdit(row?: StationRow) {
+    setDraft(row ? { ...row } : { ...defaultDraft });
+    setDrawerOpen(true);
+  }
+
+  function saveRow() {
+    if (!draft.name.trim()) {
+      Message.warning("Please enter a station name");
+      return false;
+    }
+    if (draft.key) {
+      setRows((prev) => prev.map((r) => (r.key === draft.key ? { ...draft } : r)));
+    } else {
+      setRows((prev) => [{ ...draft, key: `ST-${200 + prev.length + 1}` }, ...prev]);
+    }
+    Message.success("Station ledger saved");
+    return true;
+  }
+
+  function batchOnline() {
+    setRows((prev) => prev.map((r) => (selected.includes(r.key) ? { ...r, status: "Running" } : r)));
+    Message.success(`Set ${selected.length} stations to Running`);
+    setSelected([]);
+  }
+
+  function removeRow(key: string) {
+    setRows((prev) => prev.filter((r) => r.key !== key));
+    setSelected((prev) => prev.filter((k) => k !== key));
+    Message.info(`Archived ${key}`);
+  }
+
+  const filtered = useMemo(
     () =>
       rows.filter((row) => {
-        const kw = (filters.keyword ?? "").trim().toLowerCase();
-        if (kw && !row.name.toLowerCase().includes(kw) && !row.key.toLowerCase().includes(kw)) return false;
-        if (filters.region && row.region !== filters.region) return false;
-        if (filters.status && row.status !== filters.status) return false;
-        return true;
+        const kw = applied.keyword?.trim().toLowerCase();
+        const hitKw = !kw || [row.key, row.name, row.owner].some((v) => v.toLowerCase().includes(kw));
+        const hitRegion = !applied.region || row.region === applied.region;
+        const hitStatus = !applied.status || row.status === applied.status;
+        return hitKw && hitRegion && hitStatus;
       }),
-    [rows, filters],
+    [rows, applied],
   );
 
-  const columns: TableColumnData[] = [
-    { title: "Station ID", dataIndex: "key", width: 110 },
+  const pageRows = useMemo(() => filtered.slice((page - 1) * 4, page * 4), [filtered, page]);
+
+  function handleMore(val: string) {
+    if (val === "csv") Message.success(`Exported ${filtered.length} filtered records`);
+    if (val === "cols") setColMgrOpen(true);
+  }
+
+  const allColumns: Array<TableColumnData & { colKey: string }> = [
+    { colKey: "key", title: "ID", dataIndex: "key" },
     {
+      colKey: "name",
       title: "Station Name",
       dataIndex: "name",
       render: ({ record }) =>
         detailHref ? (
           <CLink data-docs-link href={detailHref(String(record.key ?? ""))} status="primary">
-            {record.name}
+            {String(record.name ?? "")}
           </CLink>
         ) : (
-          record.name
+          String(record.name ?? "")
         ),
     },
-    { title: "Region", dataIndex: "region", width: 100 },
-    { title: "Owner", dataIndex: "owner", width: 100 },
+    { colKey: "region", title: "Region", dataIndex: "region" },
+    { colKey: "owner", title: "Owner", dataIndex: "owner" },
+    { colKey: "bays", title: "Bays / Terminals", dataIndex: "bays" },
     {
-      title: "Live Load",
-      dataIndex: "load",
-      width: 150,
-      render: ({ record }) => <CProgress percent={record.load} size="sm" />,
-    },
-    {
+      colKey: "status",
       title: "Status",
-      dataIndex: "status",
-      width: 120,
       render: ({ record }) => (
-        <CTag color={record.status === "online" ? "green" : "orange"}>
-          {record.status === "online" ? "Online" : "Maintenance"}
+        <CTag color={record.status === "Running" ? "green" : record.status === "Maintenance" ? "orange" : "blue"}>
+          {String(record.status ?? "")}
         </CTag>
       ),
     },
     {
+      colKey: "actions",
       title: "Actions",
-      width: 160,
       render: ({ record }) => (
-        <CSpace size="xs">
-          <CButton size="sm" variant="text" onClick={() => setEditing({ ...(record as StationRow) })}>
+        <CSpace>
+          <CButton size="sm" variant="outline" onClick={() => openEdit(record as StationRow)}>
             Edit
           </CButton>
-          <CPopconfirm
-            content="Archive this station record?"
-            onConfirm={() => {
-              setRows((prev) => prev.filter((item) => item.key !== record.key));
-              Message.success(`Archived ${record.name}`);
-            }}
-          >
-            <CButton size="sm" variant="text" status="danger">
+          <CPopconfirm content="Archive this station record?" onConfirm={() => removeRow(String(record.key ?? ""))}>
+            <CButton size="sm" status="danger" variant="outline">
               Archive
             </CButton>
           </CPopconfirm>
@@ -89,136 +188,149 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
     },
   ];
 
-  function saveEdit() {
-    if (!editing || !editing.name.trim()) return;
-    setRows((prev) => {
-      const exists = prev.some((item) => item.key === editing.key);
-      return exists ? prev.map((item) => (item.key === editing.key ? editing : item)) : [editing, ...prev];
-    });
-    setEditing(null);
-    Message.success("Station ledger updated");
-  }
+  const columns = allColumns.filter((col) => visibleKeys.includes(col.colKey));
 
   return (
-    <CSpace direction="column" block size="md">
+    <CSpace direction="column" block size="lg">
       <CPageHeader
-        title="Station Asset Query List"
-        subtitle="Structured filtering, in-context drawer editing, and guarded archival"
+        title="Station Asset Ledger"
+        subtitle="FilterForm multi-field search, batch operations, and drawer editing"
+        showBack={false}
         extra={
-          <CButton
-            status="primary"
-            variant="default"
-            onClick={() =>
-              setEditing({
-                key: `ST-${104 + rows.length}`,
-                name: "",
-                region: "East",
-                owner: "Liam",
-                load: 50,
-                status: "online",
-              })
+          <CSplitButton
+            placement="bottom-end"
+            onClick={() => openEdit()}
+            onSelect={(val) => handleMore(String(val))}
+            content={
+              <>
+                <CMenuOption label="Export Filtered CSV" value="csv" />
+                <CMenuOption label="Column Settings" value="cols" />
+              </>
             }
           >
             New Station
-          </CButton>
+          </CSplitButton>
         }
       />
 
       <CCard>
         <CFilterForm
+          value={filter}
+          fields={fields}
           collapsible={false}
           changeDebounce={0}
-          value={filters}
-          onValueChange={(next) => setFilters(next as typeof filters)}
-          fields={[
-            { field: "keyword", label: "Keyword", component: Input, props: { placeholder: "Search station name or ID", clearable: true } },
-            {
-              field: "region",
-              label: "Region",
-              component: Select,
-              props: {
-                placeholder: "All Regions",
-                clearable: true,
-                options: [
-                  { label: "East", value: "East" },
-                  { label: "South", value: "South" },
-                  { label: "North", value: "North" },
-                ],
-              },
-            },
-            {
-              field: "status",
-              label: "Status",
-              component: Select,
-              props: {
-                placeholder: "All Statuses",
-                clearable: true,
-                options: [
-                  { label: "Online", value: "online" },
-                  { label: "Maintenance", value: "maintenance" },
-                ],
-              },
-            },
-          ]}
+          onValueChange={(next) => setFilter(next as FilterState)}
           actions={
-            <CButton variant="outline" onClick={() => setFilters({})}>
-              Reset Filters
-            </CButton>
+            <>
+              <CButton variant="outline" onClick={reset}>
+                Reset
+              </CButton>
+              <CButton status="primary" variant="default" onClick={() => search()}>
+                Search
+              </CButton>
+            </>
           }
         />
       </CCard>
 
-      <CTable
-        data={filteredRows}
-        columns={columns}
-        pagination={false}
-        empty={
-          <CEmpty description="No stations match the active filters">
-            <CButton size="sm" variant="outline" onClick={() => setFilters({})}>
-              Clear Filters
-            </CButton>
-          </CEmpty>
+      <CSection
+        title={`Results (${filtered.length})`}
+        extra={
+          <CButton size="sm" disabled={!selected.length} onClick={batchOnline}>
+            Set Selected Running ({selected.length})
+          </CButton>
         }
-      />
+      >
+        <CCard
+          footer={
+            <CPagination
+              modelValue={page}
+              total={filtered.length}
+              pageSize={4}
+              onModelValueChange={setPage}
+            />
+          }
+        >
+          <CTable
+            rowKey="key"
+            columns={columns}
+            data={pageRows}
+            pagination={false}
+            selectedKeys={selected}
+            onSelectedKeysChange={setSelected}
+            rowSelection={{ type: "checkbox", showCheckedAll: true }}
+            empty={<CEmpty description="No matching stations found. Clear filters and retry." />}
+          />
+        </CCard>
+      </CSection>
+
+      <CDialog
+        open={colMgrOpen}
+        title="Customize Visible Columns"
+        onOpenChange={setColMgrOpen}
+        onConfirm={() => setColMgrOpen(false)}
+      >
+        <CCheckboxGroup
+          aria-label="Visible columns"
+          value={visibleKeys}
+          onValueChange={(vals) => setVisibleKeys((vals ?? []).map(String))}
+          options={[
+            { label: "ID", value: "key", disabled: true },
+            { label: "Station Name", value: "name", disabled: true },
+            { label: "Region", value: "region" },
+            { label: "Owner", value: "owner" },
+            { label: "Bays / Terminals", value: "bays" },
+            { label: "Status", value: "status" },
+            { label: "Actions", value: "actions", disabled: true },
+          ]}
+        />
+      </CDialog>
 
       <CDrawer
-        open={!!editing}
-        title={editing ? `Edit Station · ${editing.key}` : "Edit Station"}
-        width={420}
-        onOpenChange={(open) => !open && setEditing(null)}
-        onConfirm={saveEdit}
+        open={drawerOpen}
+        width={400}
+        title={draft.key ? `Edit ${draft.key}` : "New Station"}
+        unmountOnClose
+        onOpenChange={setDrawerOpen}
+        beforeClose={({ action }) => (action === "confirm" ? saveRow() : true)}
       >
-        {editing && (
-          <CForm layout="vertical">
-            <CFormItem label="Station Name" required>
-              <CInput
-                aria-label="Station Name"
-                value={editing.name}
-                placeholder="Enter station name"
-                onValueChange={(val) => setEditing({ ...editing, name: val ?? "" })}
-              />
-            </CFormItem>
-            <CFormItem label="Owner">
-              <CInput
-                aria-label="Owner"
-                value={editing.owner}
-                onValueChange={(val) => setEditing({ ...editing, owner: val ?? "" })}
-              />
-            </CFormItem>
-            <CFormItem label="Operating Status">
-              <CRadioGroup
-                aria-label="Drawer operating status"
-                variant="enclosed"
-                value={editing.status}
-                options={[
-                  { label: "Online", value: "online" },
-                  { label: "Maintenance", value: "maintenance" },
-                ]}
-                onValueChange={(val) => setEditing({ ...editing, status: val as StationRow["status"] })}
-              />
-            </CFormItem>
-          </CForm>
-        )}
+        <CForm layout="vertical">
+          <CFormItem label="Station Name" required>
+            <CInput
+              aria-label="Station Name"
+              value={draft.name}
+              placeholder="Enter station name"
+              onValueChange={(val) => setDraft({ ...draft, name: val ?? "" })}
+            />
+          </CFormItem>
+          <CFormItem label="Region">
+            <CSelect
+              aria-label="Region"
+              value={draft.region}
+              options={[
+                { label: "East", value: "East" },
+                { label: "South", value: "South" },
+              ]}
+              onValueChange={(val) => setDraft({ ...draft, region: String(val ?? "East") })}
+            />
+          </CFormItem>
+          <CFormItem label="Owner">
+            <CInput
+              aria-label="Owner"
+              value={draft.owner}
+              onValueChange={(val) => setDraft({ ...draft, owner: val ?? "" })}
+            />
+          </CFormItem>
+          <CFormItem label="Terminals">
+            <CInputNumber
+              aria-label="Terminals"
+              value={draft.bays}
+              min={1}
+              max={60}
+              onValueChange={(val) => setDraft({ ...draft, bays: Number(val ?? 16) })}
+            />
+          </CFormItem>
+        </CForm>
       </CDrawer>
     </CSpace>
   );

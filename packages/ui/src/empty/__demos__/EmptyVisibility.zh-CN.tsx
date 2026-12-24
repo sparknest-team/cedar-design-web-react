@@ -5,14 +5,14 @@ export default function EmptyVisibility() {
   return (
     <CSpace direction="column" size={16}>
       <CSpace wrap>
-        <CButton onClick={() => setShowIcon(!showIcon)}>Toggle icon</CButton>
+        <CButton onClick={() => setShowIcon(!showIcon)}>切换图标</CButton>
         <CButton onClick={() => setShowDescription(!showDescription)}>
-          Toggle description
+          切换描述
         </CButton>
       </CSpace>
       <CEmpty
         data-demo-empty
-        description="Dynamic empty state"
+        description="动态空状态"
         showIcon={showIcon}
         showDescription={showDescription}
       />

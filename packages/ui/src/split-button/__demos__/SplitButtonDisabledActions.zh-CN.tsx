@@ -1,27 +1,49 @@
-import { useState } from "react";
+import Message from "@cedar-design/ui-react/message";
+import "@cedar-design/ui-react/message/style";
 
 export default function SplitButtonDisabledActions() {
-  const [actionDisabled, setActionDisabled] = useState(false);
-  const [menuDisabled, setMenuDisabled] = useState(false);
-  const [disabled, setDisabled] = useState(false);
-  const [result, setResult] = useState("");
+  const publish = () => {
+    Message.info("发布成功");
+  };
+  const handleSelect = (_value: unknown, option: { label?: unknown }) => {
+    Message.info(String(option.label));
+  };
+  const menuItems = (
+    <>
+      <CMenuOption label="保存草稿" value="draft" />
+      <CMenuOption label="保存并发布" value="publish" />
+      <CMenuOption label="暂无权限" value="restricted" disabled />
+    </>
+  );
+
   return (
-    <CSpace direction="column" align="flex-start" size={12}>
-      <CSpace wrap align="center" size={12}>
-        <CCheckbox checked={actionDisabled} onValueChange={next => setActionDisabled(next === true)}>禁用主操作</CCheckbox>
-        <CCheckbox checked={menuDisabled} onValueChange={next => setMenuDisabled(next === true)}>禁用菜单</CCheckbox>
-        <CCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>禁用整组</CCheckbox>
-      </CSpace>
-      <CSpace align="center" size={12}>
-        <CSplitButton disabled={disabled} buttonProps={{ disabled: actionDisabled }}
-          triggerButtonProps={{ disabled: menuDisabled, "aria-label": "更多保存操作" }}
-          content={<CMenuOption value="copy">另存副本</CMenuOption>}
-          onClick={() => setResult("已保存")}
-          onSelect={() => setResult("已另存")}>
-          保存
-        </CSplitButton>
-        <output aria-live="polite">{result}</output>
-      </CSpace>
+    <CSpace wrap>
+      <CSplitButton
+        disabled
+        buttonProps={{ disabled: false }}
+        triggerButtonProps={{ disabled: false }}
+        onClick={publish}
+        onSelect={handleSelect}
+        content={menuItems}
+      >
+        整体禁用
+      </CSplitButton>
+      <CSplitButton
+        buttonProps={{ disabled: true }}
+        onClick={publish}
+        onSelect={handleSelect}
+        content={menuItems}
+      >
+        仅禁用主按钮
+      </CSplitButton>
+      <CSplitButton
+        triggerButtonProps={{ disabled: true }}
+        onClick={publish}
+        onSelect={handleSelect}
+        content={menuItems}
+      >
+        仅禁用菜单按钮
+      </CSplitButton>
     </CSpace>
   );
 }

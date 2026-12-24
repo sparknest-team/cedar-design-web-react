@@ -1,16 +1,15 @@
-# Alarms & Incident Ops
+# Alarms and tickets
 
-Real-time incident triage table pairing P0/P1 severity filtering with non-disruptive drawer dispatch, telemetry snapshots, and recovery timelines.
+## When to use
 
-## Recommended Component Combination
+Use an alarm and ticket console when operators monitor severity-graded device alerts, dispatch field engineers in a context drawer, and track troubleshooting timelines without leaving the live table.
 
-| Responsibility | Components | Notes |
-| --- | --- | --- |
-| Blocker banner | `CAlert` | Highlights unresolved P0 critical incidents at the top of the console |
-| Severity triage table | `CRadioGroup` + `CTable` + `CTag` | Reserves red badges strictly for P0 blockers and orange for P1 warnings |
-| Context dispatch drawer | `CDrawer` + `CDescriptions` + `CTextarea` + `CTimeline` | Displays fault snapshot, assignee controls, and chronological repair logs |
+## Recommended components
 
-## Layout & Interaction Best Practices
+- **Severity banner and filter**: `Alert` + `RadioGroup` (`P0`, `P1`, `P2`)
+- **Live queue**: `Table` + `Tag`
+- **Contextual dispatch drawer**: `Drawer` + `Descriptions` + `PeopleSelect` + `Timeline`
 
-1. **Disciplined severity colors**: Reserve red (`red`/`danger`) strictly for P0 service-blocking faults so critical incidents stand out immediately.
-2. **Non-disruptive triage**: Dispatch and close tickets inside a side `CDrawer` so operators never lose sight of the live alarm feed.
+## Implementation boundaries
+
+Copy this standalone React TSX component into any project with `@cedar-design/ui-react` installed. Replace the in-memory ticket list with your alert stream or ticketing API.

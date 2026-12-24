@@ -1,44 +1,67 @@
 import { useState } from "react";
 import type { FilterFormField } from "@cedar-design/ui-react/filter-form";
-import type { TableColumnData } from "@cedar-design/ui-react/table";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
 
-const options = [
-  { label: "Pending", value: "pending" },
-  { label: "Shipped", value: "shipped" },
+const statusLabel = {
+  open: "Open",
+  closed: "Closed",
+} as const;
+
+const fields: FilterFormField[] = [
+  {
+    field: "status",
+    label: "Status",
+    component: CSelect,
+    props: {
+      clearable: true,
+      options: [
+        { label: "Open", value: "open" },
+        { label: "Closed", value: "closed" },
+      ],
+    },
+  },
 ];
+
 const orders = [
-  { key: "A-101", status: "pending" },
-  { key: "B-204", status: "shipped" },
-  { key: "C-305", status: "pending" },
-];
-const columns: TableColumnData[] = [
-  { dataIndex: "key", title: "Order" },
-  { dataIndex: "status", title: "Order status", render: ({ record }) => options.find(option => option.value === record.status)?.label },
-];
-const fields: FilterFormField[] = [{
-  field: "status", label: "Order status", component: CSelect,
-  props: { "aria-label": "Order status", placeholder: "All statuses", options, clearable: true },
-}];
+  { id: "SO-1042", status: "open" },
+  { id: "SO-1043", status: "closed" },
+  { id: "SO-1044", status: "open" },
+] as const;
 
 export default function OrderFiltersInCard() {
-  const [draft, setDraft] = useState<Record<string, unknown>>({});
-  const [status, setStatus] = useState<unknown>();
-  const matches = status ? orders.filter(order => order.status === status) : orders;
+  const [filter, setFilter] = useState<Record<string, unknown>>({});
+  const [appliedStatus, setAppliedStatus] = useState("");
+  const rows = orders.filter((order) => !appliedStatus || order.status === appliedStatus);
 
   function reset() {
-    setDraft({});
-    setStatus(undefined);
+    setFilter({});
+    setAppliedStatus("");
   }
 
-  return <CConfigProvider locale={cedarEnUS}><section>
-    <CCard variant="outline" title="Order filters">
-      <CFilterForm fields={fields} value={draft} onValueChange={setDraft} cols={2} collapsible={false}
-        actions={<CSpace size={8}>
-          <CButton size="sm" variant="outline" onClick={reset}>Reset</CButton>
-          <CButton size="sm" status="primary" onClick={() => setStatus(draft.status)}>Search</CButton>
-        </CSpace>} />
-    </CCard>
-    <CTable aria-label="Matching orders" columns={columns} data={matches} pagination={false} />
-  </section></CConfigProvider>;
+  return (
+    <>
+      <CCard title="Order filters" variant="outline">
+        <CFilterForm
+          value={filter}
+          onValueChange={setFilter}
+          fields={fields}
+          collapsible={false}
+          actions={
+            <>
+              <CButton onClick={reset}>Reset</CButton>
+              <CButton status="primary" onClick={() => setAppliedStatus(String(filter.status ?? ""))}>
+                Search
+              </CButton>
+            </>
+          }
+        />
+      </CCard>
+      <ul aria-label="Orders">
+        {rows.map((order) => (
+          <li key={order.id}>
+            {order.id} · {statusLabel[order.status]}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
 }

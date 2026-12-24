@@ -14,7 +14,7 @@ Pass the trigger element as `children` and define commands through `options`. Wh
 
 ### Disabled
 
-Set `disabled` on Menu to prevent opening, or mark individual items with `disabled` in `options`.
+Set `disabled` on Menu to prevent opening, or mark individual items with `disabled` in `MenuOption` or `options`.
 
 <demo src="./__demos__/DisabledMenuActions.en-US.tsx"></demo>
 
@@ -22,34 +22,15 @@ Set `disabled` on Menu to prevent opening, or mark individual items with `disabl
 
 ### Groups, submenus and option content
 
-Compare flat groups, nested submenus, and customized option content. Expand submenus or select commands to inspect their hierarchy; controlled selection and external positioning are configured independently.
+Compare flat groups, nested submenus, and customized option content. Expand submenus or select commands to inspect their hierarchy.
 
-<details>
-<summary>Configuration notes and constraints</summary>
-
-#### Option groups
-
-Group headings align with option text and use a 20px line height with 4px vertical padding (28px total); subsequent groups add an 8px top gap while the first group has none.
-
-Use `{ type: 'group', children }` inside `options` without extra wrapper components.
-
-#### Multilevel submenus
-
-Plain options with `children` automatically become submenus. Every submenu level shares `submenuTrigger`, which defaults to `'hover'`; setting `'click'` applies uniformly across all levels so mixed expansion modes never occur in one tree.
-
-#### Custom option content
-
-Each option's `label`, `icon`, and `extra` accept text, a `ReactNode`, or a render function receiving `{ option, active, level }`. To customize rendering across all options, use the `optionLabel`, `optionIcon`, and `optionExtra` render props.
-
-`active` indicates only whether that option itself matches the menu's active value. When a child item is selected, ancestor branches keep `active: false`; descendant selection and open path styling remain internal. Use `modelValue` / `defaultValue` for selection and `open` / `defaultOpen` for visibility on the root Menu. On `MenuOption`, `highlight` adds visual emphasis without changing the selected value.
-
-</details>
+Use `{ type: 'group', children }` inside `options` for groups; plain options with `children` automatically become submenus sharing `submenuTrigger` (`'hover'` by default, or `'click'`); each option's `label`, `icon`, and `extra` accept text, a `ReactNode`, or a render function receiving `{ option, active, level }`.
 
 <demo src="./__demos__/FileActionGroups.en-US.tsx"></demo>
 
 ### Active Rendering
 
-Compare per-option render functions, `optionLabel` / `optionExtra` render props, and declarative `MenuOption` items. Parent branches can display selected-path styling while `active` stays `false`, and `highlight` emphasizes an item without changing the selected value.
+Compare per-option render functions, `optionExtra` render props, and declarative `MenuOption` items. Parent branches can display selected-path styling while `active` stays `false`, and `highlight` emphasizes an item without changing the selected value.
 
 <demo src="./__demos__/RenderActiveMenuChoice.en-US.tsx"></demo>
 
@@ -65,9 +46,9 @@ Open a context menu on right-click within a target area by setting both `trigger
 
 <demo src="./__demos__/ContextFileActions.en-US.tsx"></demo>
 
-### With SplitButton
+### Combine with SplitButton
 
-SplitButton pairs a primary button with a dropdown command menu and composes `MenuOption` items for secondary actions. See [SplitButton](/en/components/split-button/) for full usage.
+SplitButton combines a primary action button with a dropdown command menu and defines secondary actions through `MenuOption`. See [SplitButton](/en/components/split-button/) for full usage.
 
 ### Trigger
 
@@ -115,6 +96,6 @@ Control popup visibility explicitly with `open` and `onOpenChange`.
 
 ### Footer
 
-Render custom actions or status notes at the bottom of the menu via `footer`, and inspect open state through the component `ref` when needed.
+Render custom content at the bottom of the menu via `footer`.
 
 <demo src="./__demos__/FileMenuFooter.en-US.tsx"></demo>

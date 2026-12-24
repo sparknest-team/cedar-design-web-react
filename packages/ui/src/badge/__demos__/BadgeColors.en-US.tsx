@@ -29,6 +29,16 @@ export default function BadgeColors() {
         ))}
       </CSpace>
       <CSpace wrap>
+        {statuses.map((status) => (
+          <CBadge
+            key={status}
+            variant="tonal"
+            status={status}
+            content={status}
+          />
+        ))}
+      </CSpace>
+      <CSpace wrap>
         <CBadge color="#7816ff" textColor="#ffffff" content="Purple" />
         <CBadge color="#005f73" textColor="#ffffff" content="Teal" />
       </CSpace>

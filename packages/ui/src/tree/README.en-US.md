@@ -35,5 +35,3 @@ Regular trees animate expansion and collapse to the measured branch height. Set 
 - [Reorder a release checklist](__demos__/TreeDragDemo.en-US.tsx)
 - [Load teams on demand](__demos__/TreeLoadDemo.en-US.tsx)
 - [Virtualized store directory](__demos__/TreeVirtualDemo.en-US.tsx)
-
-[Look up tree nodes by key](./__demos__/TreeUtilityDirectory.en-US.tsx)

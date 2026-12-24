@@ -18,19 +18,19 @@
 
 展示并选择日期。
 
-<demo src="./__demos__/CalendarDemo.zh-CN.tsx"></demo>
+<demo src="./__demos__/CalendarBasic.zh-CN.tsx"></demo>
 
 ## 视图与日期展示
 
 ### 月视图与年视图
 
-切换月视图和年视图。关闭紧凑面板可查看完整年历。
+使用 `mode` 控制视图。未传入 `mode` 时，也可以通过头部的模式切换器改变内部视图。
 
 <demo src="./__demos__/CalendarModes.zh-CN.tsx"></demo>
 
 ### 一周起始与周序号
 
-通过 `dayStartOfWeek` 切换一周起始日，并通过 `isWeek` 控制是否显示周序号。
+`dayStartOfWeek` 控制星期排列，`isWeek` 在日期前显示周序号。
 
 <demo src="./__demos__/CalendarWeekOptions.zh-CN.tsx"></demo>
 
@@ -38,18 +38,18 @@
 
 ### 受控状态与事件
 
-通过 `value` 受控设置日期，并用 `onChange`、`onPanelChange` 区分日期选择和面板翻页。禁止选择时仍可用方向键浏览。
+通过 `value` 与 `onValueChange` 从外部设置日期，并通过 `onChange`、`onPanelChange` 区分日期选择和面板翻页。
 
 <demo src="./__demos__/CalendarControlled.zh-CN.tsx"></demo>
 
 ### 自定义日期单元格
 
-通过 `renderCell` 在日期数字下方添加轻量标记，点击标记所在单元格仍可选择日期。
+通过 `renderCell` 可在日期数字下方展示标记、摘要等轻量内容。点击自定义内容所在单元格仍会选择日期。
 
 <demo src="./__demos__/CalendarCustomCell.zh-CN.tsx"></demo>
 
 ### 自定义头部标题
 
-通过 `renderHeader` 只替换中间标题，上一页、下一页、今天和模式切换仍由 Calendar 管理。
+`renderHeader` 替换中间标题，上一页、下一页、今天和模式切换仍由 Calendar 管理。
 
 <demo src="./__demos__/CalendarCustomHeader.zh-CN.tsx"></demo>

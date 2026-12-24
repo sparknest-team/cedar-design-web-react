@@ -58,7 +58,7 @@
 
 ### 栅格布局
 
-使用栅格布局排列表单项时，可通过 `labelColFlex` 传入带单位字符串指定标签宽度，或传入数字表示 `Col` 的伸缩比例。
+展示了使用栅格布局的方式。可以使用 `labelColFlex` 的带单位字符串指定标签宽度，数字表示 `CCol` 的伸缩比例。
 
 ### 文本与数值字段
 
@@ -144,9 +144,9 @@ Form、FormItem 和字段支持 `editMode` 与 `readPretty` 继承，按字段 >
 
 ### 原位编辑的提交与切换
 
-`click` / `dblclick` 共用事务逻辑：点击外部、`Tab` 离开或切换字段时先尝试保存，成功后关闭；校验失败或 `beforeCommit` 拒绝时保留草稿和错误，并阻止打开其他字段。同一文档同时只打开一个原位编辑器，包括不同 `Form` 和独立字段。字段挂载到 `document.body` 的选项、日期和时间面板属于内部区域，选值不会误触外部保存。
+`click` / `dblclick` 共用事务逻辑：点击外部、Tab 离开或切换字段时先尝试保存，成功后关闭；校验失败或 `beforeCommit` 拒绝时保留草稿和错误，并阻止打开其他字段。同一文档同时只打开一个原位编辑器，包括不同 Form 和独立字段。字段自身挂载到外层的选项、日期和时间面板属于内部区域，选值不会触发外部保存。
 
-内层面板打开时，`Enter` 优先选值，`Esc` 只关闭最上层面板并回到控件、保留字段草稿；面板关闭后，`Enter` 保存，`Esc` 取消并恢复原值。多行文本保留 `Enter` 换行，`Ctrl/Cmd + Enter` 保存；输入法组词期间的 `Enter` 不提交。异步确认期间禁止重复确认、取消和切换；重置会终止保存及等待中的切换，迟到的结果不会写回。
+内层面板打开时，Enter 优先选值，Esc 只关闭最上层面板并回到控件、保留字段草稿；面板关闭后，Enter 保存，Esc 取消并恢复原值。多行文本保留 Enter 换行，Ctrl/Cmd+Enter 保存，输入法组词期间的 Enter 不提交。异步确认期间禁止重复确认、取消和切换；重置会终止保存及等待中的切换，迟到的结果不会写回。
 
 ### 阅读空文案与配置继承
 
@@ -234,7 +234,7 @@ Form、FormItem 和字段支持 `editMode` 与 `readPretty` 继承，按字段 >
 
 ### 五档密度与项目间距
 
-`xs` / `sm` / `md` / `lg` / `xl` 通过 `size` 选择对应尺寸几何；所有尺寸的表单项下间距默认均为 `16px`，控件高度和标签字号随 `size` 变化。项目下间距和校验文案预留高度共同使用 `--c-form-size-*-item-margin-bottom`；`inline` 布局使用独立的 `--c-form-inline-item-margin-bottom`，错误与帮助文案不会重复叠加下间距。
+`xs` / `sm` / `md` / `lg` / `xl` 均通过 `size` 类选择对应几何；所有尺寸的项目下间距默认均为 16px，控件高度和标签字号仍随 `size` 变化。项目下间距和验证文案预留高度共同使用 `size-*-item-margin-bottom`；`inline` 布局使用独立 `inline-item-margin-bottom`，错误与帮助文案不重复添加项目下间距。
 
 | 变量 | 默认值 |
 | --- | --- |
@@ -244,7 +244,7 @@ Form、FormItem 和字段支持 `editMode` 与 `readPretty` 继承，按字段 >
 
 ### edit-mode 继承规则
 
-`Form` 支持 `editMode`（`direct` / `click` / `dblclick`）；未设置时保留字段各自的默认值，`FormItem` 和字段继承上层显式设置的值，并以字段显式配置优先。`readPretty` 为独立布尔属性，与 `readOnly`、`disabled` 同级，按字段 > `FormItem` > `Form` 继承（显式 `false` 可覆盖上层），默认 `false`，纯阅读模式下不渲染编辑器。确认编辑尚未结束时整表提交会失败并保留草稿；重置会取消编辑。
+Form 支持 `direct / click / dblclick`（`editMode`）；未设置时保留字段各自的默认值，FormItem 和字段继承上层显式设置的值，字段显式值优先。`readPretty` 是独立的布尔阅读属性，与 `readOnly` / `disabled` 同级，按字段 > FormItem > Form 继承，显式 `false` 可覆盖父级，默认 `false`；纯阅读模式不显示编辑器。确认编辑未结束时整表提交会失败并保留草稿；重置会取消当前编辑。
 
 ## 业务流程
 

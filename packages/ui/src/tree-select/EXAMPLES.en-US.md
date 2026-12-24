@@ -8,7 +8,7 @@ A tree-backed selection field with explicit search fields and controlled selecti
 
 Basic selection over hierarchical tree data.
 
-<demo src="./__demos__/TreeSelectDemo.en-US.tsx"></demo>
+<demo src="./__demos__/Basic.en-US.tsx"></demo>
 
 ### Checkbox multiple selection
 

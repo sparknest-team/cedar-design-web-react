@@ -1,27 +1,49 @@
-import { useState } from "react";
+import Message from "@cedar-design/ui-react/message";
+import "@cedar-design/ui-react/message/style";
 
 export default function SplitButtonDisabledActions() {
-  const [actionDisabled, setActionDisabled] = useState(false);
-  const [menuDisabled, setMenuDisabled] = useState(false);
-  const [disabled, setDisabled] = useState(false);
-  const [result, setResult] = useState("");
+  const publish = () => {
+    Message.info("Published");
+  };
+  const handleSelect = (_value: unknown, option: { label?: unknown }) => {
+    Message.info(String(option.label));
+  };
+  const menuItems = (
+    <>
+      <CMenuOption label="Save draft" value="draft" />
+      <CMenuOption label="Save and publish" value="publish" />
+      <CMenuOption label="Unavailable" value="restricted" disabled />
+    </>
+  );
+
   return (
-    <CSpace direction="column" align="flex-start" size={12}>
-      <CSpace wrap align="center" size={12}>
-        <CCheckbox checked={actionDisabled} onValueChange={next => setActionDisabled(next === true)}>Disable main action</CCheckbox>
-        <CCheckbox checked={menuDisabled} onValueChange={next => setMenuDisabled(next === true)}>Disable menu</CCheckbox>
-        <CCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>Disable both buttons</CCheckbox>
-      </CSpace>
-      <CSpace align="center" size={12}>
-        <CSplitButton disabled={disabled} buttonProps={{ disabled: actionDisabled }}
-          triggerButtonProps={{ disabled: menuDisabled, "aria-label": "More save actions" }}
-          content={<CMenuOption value="copy">Save a copy</CMenuOption>}
-          onClick={() => setResult("Saved")}
-          onSelect={() => setResult("Copy saved")}>
-          Save
-        </CSplitButton>
-        <output aria-live="polite">{result}</output>
-      </CSpace>
+    <CSpace wrap>
+      <CSplitButton
+        disabled
+        buttonProps={{ disabled: false }}
+        triggerButtonProps={{ disabled: false }}
+        onClick={publish}
+        onSelect={handleSelect}
+        content={menuItems}
+      >
+        All disabled
+      </CSplitButton>
+      <CSplitButton
+        buttonProps={{ disabled: true }}
+        onClick={publish}
+        onSelect={handleSelect}
+        content={menuItems}
+      >
+        Main disabled
+      </CSplitButton>
+      <CSplitButton
+        triggerButtonProps={{ disabled: true }}
+        onClick={publish}
+        onSelect={handleSelect}
+        content={menuItems}
+      >
+        Menu disabled
+      </CSplitButton>
     </CSpace>
   );
 }

@@ -1,34 +1,42 @@
 import { useState } from "react";
 
-const people = [
-  { value: "lin", label: "Lin Chen" },
-  { value: "ada", label: "Ada Lovelace" },
-  { value: "bob", label: "Bob Reed" },
-];
-
 export default function MentionMirrorLayout() {
-  const [show, setShow] = useState(true);
-  const [narrow, setNarrow] = useState(false);
-  const [message, setMessage] = useState<string | null>("Handover is complete. The next shift should review the following.\n@");
+  const [active, setActive] = useState(true);
+  const [mounted, setMounted] = useState(true);
+  const [disabled, setDisabled] = useState(false);
+  const [searches, setSearches] = useState(0);
+  const [value, setValue] = useState<string | null>("First line\nSecond line\nThird line\n@al");
+
   return (
-    <CSpace direction="column" size={8}>
-      <CCheckbox checked={show} onValueChange={(next) => setShow(next === true)}>
-        Show multiline field
-      </CCheckbox>
-      <CCheckbox checked={narrow} onValueChange={(next) => setNarrow(next === true)}>
-        Narrow the field
-      </CCheckbox>
-      <div style={{ width: narrow ? 280 : 540, maxWidth: "100%" }}>
-        {show && (
+    <CSpace direction="column" style={{ width: "100%" }} size={12}>
+      <CSpace wrap>
+        <CButton htmlType="button" onClick={() => setActive((prev) => !prev)}>
+          Toggle visibility
+        </CButton>
+        <CButton htmlType="button" onClick={() => setMounted((prev) => !prev)}>
+          Unmount / Mount
+        </CButton>
+        <CButton htmlType="button" onClick={() => setDisabled((prev) => !prev)}>
+          Toggle disabled
+        </CButton>
+      </CSpace>
+      <p>
+        Search notifications: {searches}. Scroll the text area, type @al, hide
+        and restore visibility, then continue typing to check caret alignment.
+      </p>
+      {mounted && (
+        <div style={{ display: active ? undefined : "none" }}>
           <CMention
+            value={value}
+            onValueChange={setValue}
             type="textarea"
-            options={people}
-            aria-label="Handover log"
-            value={message}
-            onValueChange={setMessage}
+            disabled={disabled}
+            options={["alice", "alex"]}
+            aria-label="Multiline caret alignment"
+            onSearch={() => setSearches((count) => count + 1)}
           />
-        )}
-      </div>
+        </div>
+      )}
     </CSpace>
   );
 }

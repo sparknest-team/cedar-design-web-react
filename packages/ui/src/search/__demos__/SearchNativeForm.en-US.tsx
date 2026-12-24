@@ -1,21 +1,73 @@
-import { useId, useState } from "react";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
+import { useId, useRef, useState } from "react";
+import type { FormInstance } from "@cedar-design/ui-react/form";
 
 export default function SearchNativeForm() {
-  const [submitted, setSubmitted] = useState("");
-  const formId = useId();
+  const uid = useId();
+  const formId = "native-search-form-" + uid;
+  const inputId = "native-search-query-" + uid;
+  const helpId = "native-search-help-" + uid;
+  const formRef = useRef<FormInstance>(null);
+  const [query, setQuery] = useState<string | null>("report");
+  const [waiting, setWaiting] = useState(false);
+  const [loadingMode, setLoadingMode] = useState<"default" | "line">("default");
+  const [searchEvents, setSearchEvents] = useState(0);
+  const [submitted, setSubmitted] = useState<[string, FormDataEntryValue][]>([]);
+
+  function handleSubmit() {
+    if (waiting || !formRef.current) return;
+    setSubmitted([...new FormData(formRef.current).entries()]);
+  }
+
   return (
-    <CConfigProvider locale={cedarEnUS}>
-      <form id={formId} onSubmit={event => {
-        event.preventDefault();
-        const entries = new FormData(event.currentTarget).getAll("ticket");
-        setSubmitted(entries.join(", "));
-      }}>
-        <CSearch name="ticket" form={formId} label="Ticket keyword" defaultValue="R-218"
-          recentSearches={["R-105", "R-218"]} />
-        <CButton htmlType="submit">Submit form</CButton>
-        <output aria-live="polite">{submitted || "—"}</output>
-      </form>
-    </CConfigProvider>
+    <section>
+      <p>Enter a keyword or choose a recent search, then submit the form.</p>
+      <CSpace wrap>
+        <CButton htmlType="button" onClick={() => setWaiting((prev) => !prev)}>
+          Toggle waiting
+        </CButton>
+        <CButton
+          htmlType="button"
+          onClick={() =>
+            setLoadingMode((prev) => (prev === "default" ? "line" : "default"))
+          }
+        >
+          Toggle loading layout
+        </CButton>
+      </CSpace>
+      <CForm ref={formRef} id={formId} layout="vertical" onSubmit={handleSubmit}>
+        <CSearch
+          value={query}
+          onValueChange={setQuery}
+          label="Keywords"
+          recentSearches={["report", "invoice"]}
+          loading={waiting}
+          loadingMode={loadingMode}
+          id={inputId}
+          name="keyword"
+          form={formId}
+          required
+          aria-describedby={helpId}
+          onSearch={() => setSearchEvents((count) => count + 1)}
+        />
+        <p id={helpId}>
+          Edits update immediately; native required validation belongs to this form.
+        </p>
+        <div>
+          <CButton htmlType="submit" disabled={waiting}>
+            Capture native form
+          </CButton>
+        </div>
+      </CForm>
+      <p>Reading preview</p>
+      <CSearch
+        value={query}
+        readPretty
+        loading={waiting}
+        loadingMode={loadingMode}
+      />
+      <pre style={{ maxWidth: "100%", overflowX: "auto" }} role="status">
+        {JSON.stringify({ submitted, searchEvents, query, waiting, loadingMode })}
+      </pre>
+    </section>
   );
 }

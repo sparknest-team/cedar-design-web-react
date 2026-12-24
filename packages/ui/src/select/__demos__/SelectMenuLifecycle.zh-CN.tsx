@@ -12,14 +12,13 @@ export default function SelectMenuLifecycle() {
   return (
     <div>
       <CButton onClick={() => setOpen((previous) => !previous)}>
-        Open / close
+        打开 / 关闭
       </CButton>
       <CButton onClick={() => setActive((previous) => !previous)}>
-        Activate / deactivate
+        激活 / 停用
       </CButton>
       <p>
-        Open the menu, navigate with Arrow keys, then close or deactivate. Old
-        scrolling must not replay.
+        打开菜单后使用方向键导航，再关闭或停用；旧的滚动调度不会重放。
       </p>
       <div hidden={!active} style={{ display: active ? "contents" : "none" }}>
         <CSelect

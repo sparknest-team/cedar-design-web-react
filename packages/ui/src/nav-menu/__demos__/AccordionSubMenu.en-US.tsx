@@ -25,9 +25,5 @@ const options: NavMenuOption[] = [
 ];
 
 export default function AccordionSubMenu() {
-  return (
-    <div style={{ width: 240, maxWidth: "100%" }}>
-      <CNavMenu aria-label="Accordion multi-level navigation" options={options} accordion defaultValue="compute" />
-    </div>
-  );
+  return <CNavMenu aria-label="Accordion multi-level navigation" options={options} accordion defaultValue="compute" />;
 }

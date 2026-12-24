@@ -80,7 +80,7 @@ Use group instance methods `checkAll()` and `inverseAll()` while respecting `max
 
 ### Interaction state comparison
 
-Toggle `disabled`, `readOnly`, and `status="danger"`, interact with the checkbox, and restore editing using controls outside the specimen. Error appearance alone does not run validation.
+Toggle `disabled` and `readOnly`, interact with the checkbox, and restore editing using controls outside the specimen.
 
 Set `editMode` on the field, `FormItem`, or `Form` in that order of precedence (default `'direct'`). In deferred popup editing, confirm commits the draft and cancel preserves the original value; `beforeCommit` guards saving, and `open` / `defaultOpen` / `onOpenChange` control editor visibility. `renderRead` customizes read-pretty presentation, and `emptyValue` accepts explicit `null` (or `() => null`).
 

@@ -1,33 +1,22 @@
 import { useState } from "react";
 
-export default function FormatPastedCode() {
-  const [value, setValue] = useState<string | null>("");
-  const [allowPaste, setAllowPaste] = useState(true);
+const transform = (value: string) => value.replace(/[-\s]/g, "").toUpperCase();
+
+export default function CodeFormatting() {
+  const [code, setCode] = useState<string | null>("");
   return (
-    <CSpace direction="column" size={12}>
-      <p style={{ margin: 0 }}>Paste ab-12-cd into any cell.</p>
-      <CSpace wrap align="center" size={12}>
-        <CCheckbox checked={allowPaste} onValueChange={(next) => setAllowPaste(next === true)}>
-          Allow paste
-        </CCheckbox>
-        <CButton size="sm" variant="outline" onClick={() => setValue("")}>
-          Clear example
-        </CButton>
-      </CSpace>
+    <div style={{ maxWidth: 420 }}>
+      <p>Paste enabled ab-12-cd; Paste starting in the current cell.</p>
       <CVerificationCode
-        aria-label="Alphanumeric code"
+        value={code}
+        onValueChange={setCode}
         type="alphanumeric"
-        size="sm"
-        length={6}
-        gutter={4}
-        value={value}
-        onValueChange={setValue}
-        allowPaste={allowPaste}
-        pasteTransform={(text) => text.replace(/[-\s]/g, "").toUpperCase()}
-        formatter={(character) => character.toUpperCase()}
-        separator={(index) => (index === 2 ? <span aria-hidden="true">−</span> : null)}
+        pasteTransform={transform}
+        formatter={(char) => char.toUpperCase()}
+        aria-label="Alphanumeric verification code"
+        separator={(index) => (index === 2 ? <span>−</span> : null)}
       />
-      <output>{value}</output>
-    </CSpace>
+      <p>{code}</p>
+    </div>
   );
 }

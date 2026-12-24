@@ -1,29 +1,38 @@
 import { useState } from "react";
 import type { FilterFormField } from "@cedar-design/ui-react/filter-form";
 import type { TableColumnData } from "@cedar-design/ui-react/table";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
 
 const orders = [
-  { key: "A-101", customer: "Ava Chen" },
-  { key: "B-204", customer: "Noah Wu" },
-  { key: "C-305", customer: "Mia Liu" },
+  { key: "SO-1042", customer: "Lin Chen" },
+  { key: "SO-1043", customer: "Maya Patel" },
+  { key: "SO-1044", customer: "Alex Kim" },
 ];
+
 const columns: TableColumnData[] = [
-  { dataIndex: "key", title: "Order" },
-  { dataIndex: "customer", title: "Customer" },
+  { title: "Order", dataIndex: "key" },
+  { title: "Customer", dataIndex: "customer" },
 ];
-const fields: FilterFormField[] = [{
-  field: "keyword", label: "Search orders", component: CInput,
-  props: { "aria-label": "Search orders", clearable: true },
-}];
+
+const fields: FilterFormField[] = [
+  {
+    field: "keyword",
+    label: "Order number or customer",
+    component: CInput,
+    props: { clearable: true },
+  },
+];
 
 export default function OrderFiltersAboveTable() {
-  const [filters, setFilters] = useState<Record<string, unknown>>({});
-  const term = String(filters.keyword ?? "").trim().toLowerCase();
-  const matches = orders.filter(order => [order.key, order.customer].some(text => text.toLowerCase().includes(term)));
+  const [filter, setFilter] = useState<Record<string, unknown>>({});
+  const keyword = String(filter.keyword ?? "").trim().toLowerCase();
+  const rows = orders.filter(({ key, customer }) =>
+    [key, customer].some((value) => value.toLowerCase().includes(keyword)),
+  );
 
-  return <CConfigProvider locale={cedarEnUS}><section>
-    <CFilterForm fields={fields} value={filters} onValueChange={setFilters} cols={1} collapsible={false} />
-    <CTable aria-label="Matching orders" columns={columns} data={matches} pagination={false} />
-  </section></CConfigProvider>;
+  return (
+    <div style={{ display: "grid", gap: "var(--c-sys-space-5)" }}>
+      <CFilterForm value={filter} onValueChange={setFilter} fields={fields} collapsible={false} />
+      <CTable columns={columns} data={rows} pagination={false} />
+    </div>
+  );
 }

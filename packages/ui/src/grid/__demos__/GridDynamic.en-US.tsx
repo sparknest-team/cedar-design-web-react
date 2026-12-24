@@ -1,35 +1,56 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
+
+const cellStyle: CSSProperties = {
+  boxSizing: "border-box",
+  padding: 12,
+  minWidth: 0,
+  borderRadius: 4,
+  background: "var(--c-color-primary)",
+  color: "var(--c-color-white)",
+  textAlign: "center",
+  overflowWrap: "anywhere",
+};
+
+const softCellStyle: CSSProperties = {
+  ...cellStyle,
+  opacity: 0.7,
+};
 
 export default function GridDynamic() {
-  const [items, setItems] = useState([1, 2, 3, 4]);
-  const [collapsed, setCollapsed] = useState(true);
-  const next = useRef(5);
-  function prepend() {
-    const id = next.current++;
-    setItems(values => [id, ...values]);
-  }
+  const [items, setItems] = useState([1, 2, 3, 4, 5]);
+  const next = useRef(6);
+
   return (
-    <CSpace direction="column" block align="stretch" size={12}>
-      <CSpace wrap align="center" size={12}>
-        <CButton size="sm" onClick={prepend}>Insert at start</CButton>
-        <CButton size="sm" disabled={items.length===0} onClick={() => setItems(values => values.slice(1))}>Remove first</CButton>
-        <CButton size="sm" onClick={() => setItems(values => [...values].reverse())}>Reverse order</CButton>
-        <CCheckbox checked={collapsed} onValueChange={next => setCollapsed(next === true)}>Collapse extra rows</CCheckbox>
-      </CSpace>
-      <CGrid cols={3} colGap={8} rowGap={8} collapsed={collapsed} collapsedRows={1}
-        role="group" aria-label="Release drafts">
-        {items.map(item => (
-          <CGrid.Item key={item}>
-            <div style={{ display: "grid", gap: 4, minWidth: 0 }}>
-              <span>Item {item}</span>
-              <CInput size="sm" aria-label={"Item " + item} />
-            </div>
-          </CGrid.Item>
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
+        <CButton
+          onClick={() => {
+            const id = next.current++;
+            setItems((prev) => [id, ...prev]);
+          }}
+        >
+          Insert first
+        </CButton>
+        <CButton
+          disabled={!items.length}
+          onClick={() => setItems((prev) => prev.slice(1))}
+        >
+          Remove first
+        </CButton>
+        <CButton onClick={() => setItems((prev) => [...prev].reverse())}>
+          Reverse
+        </CButton>
+      </div>
+      <CGrid cols={3} colGap={12} rowGap={12} collapsed>
+        {items.map((i) => (
+          <CGridItem key={i} style={cellStyle}>
+            {i}
+          </CGridItem>
         ))}
-        <CGrid.Item suffix>
-          {({overflow}) => <output aria-live="polite">{overflow ? "More items hidden" : "All items shown"}</output>}
-        </CGrid.Item>
+        <CGridItem suffix style={softCellStyle}>
+          {({ overflow }) => (overflow ? "…" : "End")}
+        </CGridItem>
       </CGrid>
-    </CSpace>
+    </div>
   );
 }

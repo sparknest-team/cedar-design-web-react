@@ -1,24 +1,24 @@
-import { useState } from "react";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
-
-const months = Array.from({ length: 12 }, (_, index) => ({
-  value: index + 1,
-  label: `Month ${index + 1}`,
-}));
-const options = [{ value: "month", label: "Export by month", children: months }, ...months];
+const options = Array.from({ length: 8 }, (_, index) => `Option ${index + 1}`);
 
 export default function NestedMenuHeight() {
-  const [limit, setLimit] = useState(true);
   return (
-    <CConfigProvider locale={cedarEnUS}>
-      <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-        <CCheckbox checked={limit} onValueChange={checked => setLimit(checked === true)}>
-          Limit to 144 pixels
-        </CCheckbox>
-        <CMenu options={options} popupMaxHeight={limit ? 144 : false} submenuTrigger="click">
-          <CButton>Choose a month</CButton>
-        </CMenu>
-      </div>
-    </CConfigProvider>
+    <CSpace wrap>
+      <CMenu
+        popupMaxHeight={120}
+        content={options.map((item) => (
+          <CMenuOption key={item} label={item} />
+        ))}
+      >
+        <CButton>Limit to 120px</CButton>
+      </CMenu>
+      <CMenu
+        popupMaxHeight={false}
+        content={options.map((item) => (
+          <CMenuOption key={item} label={item} />
+        ))}
+      >
+        <CButton>Unlimited height</CButton>
+      </CMenu>
+    </CSpace>
   );
 }

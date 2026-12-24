@@ -59,6 +59,9 @@ export default function CustomSurface() {
             objectFit="contain"
             previewDisabled
             style={{ display: "block", maxWidth: "100%", maxHeight: "60vh", margin: "auto" }}
+            imgProps={{
+              style: { width: "auto", height: "auto", maxWidth: "100%", maxHeight: "60vh", margin: "auto" },
+            }}
           />
         )}
       </CDialog>

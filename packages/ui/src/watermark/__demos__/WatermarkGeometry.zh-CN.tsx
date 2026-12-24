@@ -127,28 +127,19 @@ export default function WatermarkGeometry() {
             boxSizing: "border-box",
           }}
         >
-          <CTypography.Title heading={5}> Design system</CTypography.Title>
+          <CTypography.Title heading={5}>设计系统</CTypography.Title>
           <CTypography>
             <CTypography.Paragraph>
-              {" "}
-              A design is a plan or specification for the construction of an
-              object or system or for the implementation of an activity or
-              process, or the result of that plan or specification in the form
-              of a prototype, product or process. The verb to design expresses
-              the process of developing a design.{" "}
+              设计是构建对象、系统或实施流程的计划与规范，也指该计划最终形成的原型、产品或流程。通过统一的几何间距、字号与旋转角度，可以在页面内容上方叠加清晰且不干扰阅读的水印层。
             </CTypography.Paragraph>
             <CTypography.Paragraph>
-              {" "}
-              A design is a plan or specification for the construction of an
-              object or system or for the implementation of an activity or
-              process, or the result of that plan or specification in the form
-              of a prototype, product or process. The verb to design expresses
-              the process of developing a design.{" "}
+              调整上方表单中的旋转角度、间距、偏移量、字号、层级以及重复与错列开关，实时预览水印平铺效果。
             </CTypography.Paragraph>
           </CTypography>
-          <img
+          <CImage
             src="https://p1-arco.byteimg.com/tos-cn-i-uwbnlip3yd/24e0dd27418d2291b65db1b21aa62254.png~tplv-uwbnlip3yd-webp.webp"
-            style={{ position: "relative", zIndex: "7" }}
+            previewDisabled
+            style={{ position: "relative", zIndex: 7 }}
           />
         </div>
       </CWatermark>

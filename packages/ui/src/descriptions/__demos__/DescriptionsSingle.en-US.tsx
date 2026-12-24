@@ -1,27 +1,37 @@
 import { useState } from "react";
 
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
+type SizeValue = (typeof sizes)[number];
 
-export default function ShippingContact() {
-  const [size, setSize] = useState<(typeof sizes)[number]>("md");
+const data = [
+  { label: "Name", value: "Socrates" },
+  { label: "Mobile", value: "123-1234-1234" },
+  { label: "Residence", value: "Beijing" },
+  { label: "Hometown", value: "Beijing" },
+  { label: "Address", value: "Yingdu Building, Zhichun Road, Beijing" },
+];
+
+export default function DescriptionsSingle() {
+  const [size, setSize] = useState<SizeValue>("md");
+
   return (
-    <CSpace direction="column" block align="stretch" size={16}>
+    <div>
       <CRadioGroup
-        variant="enclosed"
-        size="sm"
-        aria-label="Size"
         value={size}
-        options={[...sizes]}
+        variant="enclosed"
+        aria-label="Size"
         onValueChange={next => {
-          const selected = sizes.find(item => item === next);
-          if (selected) setSize(selected);
+          const found = sizes.find(item => item === next);
+          if (found) setSize(found);
         }}
-      />
-      <CDescriptions size={size} title={<strong>Shipping contact</strong>} column={1}>
-        <CDescriptionsItem label="Recipient">Riley</CDescriptionsItem>
-        <CDescriptionsItem label="Handover time">09:30–11:00</CDescriptionsItem>
-        <CDescriptionsItem label="Handover location">West entrance reception</CDescriptionsItem>
-      </CDescriptions>
-    </CSpace>
+      >
+        {sizes.map(value => (
+          <CRadio key={value} value={value}>
+            {value}
+          </CRadio>
+        ))}
+      </CRadioGroup>
+      <CDescriptions column={1} data={data} size={size} style={{ marginTop: 20 }} title="User Info" />
+    </div>
   );
 }

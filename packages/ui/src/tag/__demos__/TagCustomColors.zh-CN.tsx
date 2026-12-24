@@ -39,7 +39,7 @@ export default function TagCustomColors() {
           </CTag>
         ))}
       </CSpace>
-      <h3>Custom Color:</h3>
+      <h3>自定义颜色：</h3>
       <CSpace wrap>
         {customColors.map((color) => (
           <CTag key={color} color={color} closable>

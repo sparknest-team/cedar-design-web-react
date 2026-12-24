@@ -1,20 +1,31 @@
 import { useState } from "react";
+import type { MenuOptionData, MenuValue } from "@cedar-design/ui-react/menu";
 
-const options = [
-  { value: "csv", label: "CSV" },
-  { value: "pdf", label: "PDF" },
-  { value: "tsv", label: "TSV", disabled: true },
+const options: MenuOptionData[] = [
+  { label: "编辑", value: "edit" },
+  { label: "复制", value: "copy" },
+  { label: "删除", value: "delete" },
 ];
 
 export default function SelectedFileFormat() {
-  const [last, setLast] = useState("");
+  const [active, setActive] = useState<MenuValue>("edit");
+  const [selectedLabel, setSelectedLabel] = useState("编辑");
+
   return (
-    <div>
-      <CMenu defaultValue="csv" options={options} hideOnSelect={false}
-        onSelect={value => setLast(String(value))}>
-        <CButton>选择导出格式</CButton>
+    <CSpace direction="column">
+      <CMenu
+        modelValue={active}
+        onModelValueChange={setActive}
+        options={options}
+        onSelect={(_value, option) => {
+          setSelectedLabel(String(option.label ?? ""));
+        }}
+      >
+        <CButton>{selectedLabel || "请选择操作"}</CButton>
       </CMenu>
-      <output aria-live="polite">{last}</output>
-    </div>
+      <span>
+        当前值：{String(active || "-")}，最近选择：{selectedLabel || "-"}
+      </span>
+    </CSpace>
   );
 }

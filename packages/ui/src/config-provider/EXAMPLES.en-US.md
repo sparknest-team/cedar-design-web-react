@@ -12,6 +12,6 @@ Set a shared `size` for descendants through `ConfigProvider` and toggle between 
 
 ### Empty states and loading indicators
 
-Supported descendants consume `renderEmpty` and `loading`; the provider does not render them directly. An empty nested provider inherits shared content while local `description` and `icon` props take precedence. Turn off shared content to restore the built-in empty state and loading indicator.
+Supported descendants consume `renderEmpty` and `loading`; the provider does not render them itself. An empty inner provider inherits shared content while local content or `icon` props take precedence.
 
 <demo src="./__demos__/SharedContent.en-US.tsx"></demo>

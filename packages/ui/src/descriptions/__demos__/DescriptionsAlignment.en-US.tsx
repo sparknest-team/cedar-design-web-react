@@ -1,28 +1,17 @@
-import { useState } from "react";
+const data = [
+  { label: "Name", value: "Socrates" },
+  { label: "Mobile", value: "123-1234-1234" },
+  { label: "Residence", value: "Beijing" },
+  { label: "Hometown", value: "Beijing" },
+  { label: "Address", value: "Yingdu Building, Zhichun Road, Beijing" },
+];
 
-export default function AlignDeliveryFields() {
-  const [align, setAlign] = useState<"left" | "right">("left");
-  const [rtl, setRtl] = useState(false);
+export default function DescriptionsAlignment() {
   return (
-    <CSpace direction="column" block align="stretch" size={12}>
-      <CSpace wrap align="center" size={12}>
-        <span>Label alignment</span>
-        <CRadioGroup
-          variant="enclosed"
-          size="sm"
-          aria-label="Label alignment"
-          value={align}
-          options={[{ label: "Left", value: "left" }, { label: "Right", value: "right" }]}
-          onValueChange={next => setAlign(next === "right" ? "right" : "left")}
-        />
-        <CCheckbox checked={rtl} onValueChange={next => setRtl(next === true)}>RTL</CCheckbox>
-      </CSpace>
-      <CDescriptions dir={rtl ? "rtl" : "ltr"} title="Pickup point"
-        column={1} tableLayout="fixed" bordered align={{ label: align, value: "center" }}
-        data={[
-          { label: "Code", value: "B12" },
-          { label: "Floor", value: "2" },
-        ]} />
+    <CSpace direction="column" size="lg">
+      <CDescriptions data={data} align="right" title="User Info" />
+      <CDescriptions align={{ label: "right" }} data={data} title="User Info" />
+      <CDescriptions data={data} layout="inline-vertical" title="User Info" />
     </CSpace>
   );
 }

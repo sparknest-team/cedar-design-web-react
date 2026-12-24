@@ -1,19 +1,23 @@
-import { useState } from "react";
-
-const actions = [
-  { value: "copy", label: "复制链接" },
-  { value: "archive", label: "归档" },
+const options = [
+  { label: "Option 1", value: "option-1" },
+  { label: "Option 2", value: "option-2" },
+  { label: "Option 3", value: "option-3" },
 ];
 
 export default function ContextFileActions() {
-  const [last, setLast] = useState("");
   return (
-    <div>
-      <CMenu trigger="contextMenu" alignPoint options={actions}
-        onSelect={(_, option) => setLast(String(option.label))}>
-        <CButton>右键打开文件操作</CButton>
-      </CMenu>
-      <output aria-live="polite">{last}</output>
-    </div>
+    <CMenu trigger="contextMenu" alignPoint options={options}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          height: 160,
+          backgroundColor: "var(--c-sys-color-surface-muted)",
+        }}
+      >
+        右键点击
+      </div>
+    </CMenu>
   );
 }

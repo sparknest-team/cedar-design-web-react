@@ -1,43 +1,92 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { FilterFormField } from "@cedar-design/ui-react/filter-form";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
 
-const categories = [{ label: "Components", value: "components" }, { label: "Tools", value: "tools" }];
-const tags = [{ label: "Featured", value: "featured" }, { label: "New", value: "new" }];
+const initialFilter = () => ({
+  category: undefined,
+  tag: undefined,
+  name: "",
+});
 
 export default function AsyncFilterOptions() {
-  const [status, setStatus] = useState<"idle" | "loading" | "ready">("idle");
-  const [draft, setDraft] = useState<Record<string, unknown>>({});
+  const [filter, setFilter] = useState<Record<string, unknown>>(initialFilter);
+  const [options, setOptions] = useState<{
+    category: Array<{ label: string; value: string }>;
+    tag: Array<{ label: string; value: string }>;
+  }>({
+    category: [],
+    tag: [],
+  });
   const [result, setResult] = useState("No search yet");
 
   useEffect(() => {
-    if (status !== "loading") return;
-    const timer = setTimeout(() => setStatus("ready"), 350);
+    const timer = setTimeout(() => {
+      setOptions({
+        category: [
+          { label: "Component", value: "component" },
+          { label: "Tools", value: "tool" },
+        ],
+        tag: [
+          { label: "Recommended", value: "hot" },
+          { label: "New products", value: "new" },
+        ],
+      });
+    }, 800);
     return () => clearTimeout(timer);
-  }, [status]);
+  }, []);
 
-  const ready = status === "ready";
-  const fields: FilterFormField[] = [
-    { field: "category", label: "Category", component: CSelect,
-      props: { "aria-label": "Category", options: ready ? categories : [], disabled: !ready, clearable: true } },
-    { field: "tags", label: "Tag", component: CSelect,
-      props: { "aria-label": "Tag", options: ready ? tags : [], disabled: !ready, multiple: true, clearable: true } },
-    { field: "name", label: "Name", component: CInput, props: { "aria-label": "Name", clearable: true } },
-  ];
+  const fields = useMemo<FilterFormField[]>(
+    () => [
+      {
+        component: CSelect,
+        field: "category",
+        label: "Category",
+        props: { clearable: true, placeholder: "Please select", options: options.category },
+      },
+      {
+        component: CSelect,
+        field: "tag",
+        label: "Label",
+        props: { clearable: true, multiple: true, placeholder: "Please select", options: options.tag },
+      },
+      {
+        component: CInput,
+        field: "name",
+        label: "Name",
+        props: { clearable: true },
+      },
+    ],
+    [options],
+  );
 
   function search() {
-    const category = categories.find(option => option.value === draft.category)?.label;
-    const selected = Array.isArray(draft.tags) ? draft.tags : [];
-    const labels = tags.filter(option => selected.includes(option.value)).map(option => option.label);
-    setResult([category, ...labels, String(draft.name ?? "").trim()].filter(Boolean).join(" · ") || "No filters");
+    setResult(`Search criteria: ${JSON.stringify(filter)}`);
   }
 
-  return <CConfigProvider locale={cedarEnUS}><section>
-    <CButton size="sm" disabled={status !== "idle"} onClick={() => setStatus("loading")}>Load options</CButton>
-    <p role="status">{status === "loading" ? "Loading options" : ready ? "Options loaded" : ""}</p>
-    <CFilterForm fields={fields} value={draft} onValueChange={setDraft} defaultCollapsed={false}
-      cols={{ xs: 1, md: 3 }} collapsible={false}
-      actions={<CButton size="sm" onClick={search}>Search</CButton>} />
-    <output aria-label="Search criteria">{result}</output>
-  </section></CConfigProvider>;
+  function reset() {
+    setFilter(initialFilter());
+  }
+
+  return (
+    <>
+      <CSpace direction="column" style={{ width: "100%" }}>
+        <CAlert>After loading options asynchronously, use useMemo to update field props.options.</CAlert>
+        <CFilterForm
+          value={filter}
+          onValueChange={setFilter}
+          fields={fields}
+          collapsed={false}
+          collapsible={false}
+          actions={
+            <CSpace>
+              <CButton onClick={reset}>Reset</CButton>
+              <CButton status="primary" onClick={search}>
+                Search
+              </CButton>
+            </CSpace>
+          }
+        />
+      </CSpace>
+      <p role="status">{result}</p>
+    </>
+  );
 }

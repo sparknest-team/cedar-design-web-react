@@ -1,120 +1,197 @@
-import { useEffect, useRef, useState } from "react";
-import type { SectionHeadingLevel, SectionMarkerPlacement, SectionSize, SectionStatus, SectionVariant } from "@cedar-design/ui-react/section";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type {
+  SectionHeadingLevel,
+  SectionMarkerPlacement,
+  SectionSize,
+  SectionStatus,
+  SectionVariant,
+} from "@cedar-design/ui-react/section";
 
-const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
-const levels = [1, 2, 3, 4, 5, 6] as const;
 const variants = ["plain", "heading-line", "tonal", "outline"] as const;
 const statuses = ["default", "info", "success", "warning", "danger"] as const;
+const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
+const levels = [1, 2, 3, 4, 5, 6] as const;
+
+function formatMetrics(element: Element, gap: string) {
+  const fontSize = getComputedStyle(element).fontSize;
+  return `font size ${fontSize} · gap above ${gap}`;
+}
 
 export default function SectionSizes() {
-  const section = useRef<HTMLElement>(null);
-  const heading = useRef<HTMLSpanElement>(null);
-  const description = useRef<HTMLSpanElement>(null);
-  const [size, setSize] = useState<SectionSize>("md");
-  const [level, setLevel] = useState<SectionHeadingLevel>(4);
   const [variant, setVariant] = useState<SectionVariant>("outline");
   const [status, setStatus] = useState<SectionStatus>("default");
-  const [preferredPlacement, setPlacement] = useState<SectionMarkerPlacement>("title");
   const [showTitle, setShowTitle] = useState(true);
   const [showDescription, setShowDescription] = useState(true);
   const [showMarker, setShowMarker] = useState(true);
+  const [preferredPlacement, setPreferredPlacement] =
+    useState<SectionMarkerPlacement>("title");
+  const [size, setSize] = useState<SectionSize>("md");
+  const [level, setLevel] = useState<SectionHeadingLevel>(4);
   const [showContent, setShowContent] = useState(true);
-  const [note, setNote] = useState("Administrators can invite members.");
-  const [metrics, setMetrics] = useState({heading: "", description: ""});
+  const preview = useRef<HTMLDivElement>(null);
+  const [titleMetrics, setTitleMetrics] = useState("");
+  const [descriptionMetrics, setDescriptionMetrics] = useState("");
+
+  const markerPlacement: SectionMarkerPlacement = showTitle
+    ? preferredPlacement
+    : "section";
+
+  const measureText = useCallback(() => {
+    const container =
+      preview.current?.querySelector<HTMLElement>(".c-section__surface");
+    if (!container) return;
+    const title = container.querySelector(`h${level}`);
+    const description = container.querySelector(".c-section__description");
+    setTitleMetrics(
+      title ? formatMetrics(title, getComputedStyle(container).paddingTop) : "",
+    );
+    setDescriptionMetrics(
+      description
+        ? formatMetrics(description, getComputedStyle(description).marginTop)
+        : "",
+    );
+  }, [level]);
 
   useEffect(() => {
-    const root = section.current?.getBoundingClientRect();
-    const title = heading.current?.closest("h" + level);
-    const detail = description.current;
-    const titleBounds = title?.getBoundingClientRect();
-    const detailBounds = detail?.getBoundingClientRect();
-    setMetrics({
-      heading: title && titleBounds && root ? getComputedStyle(title).fontSize + " / " + Math.round(titleBounds.top - root.top) + "px" : "",
-      description: detail && detailBounds && root ? getComputedStyle(detail).fontSize + " / " + Math.round(detailBounds.top - (titleBounds?.bottom ?? root.top)) + "px" : "",
-    });
-  }, [size, level, variant, status, showTitle, showDescription, showMarker, preferredPlacement]);
+    measureText();
+    const view = preview.current?.ownerDocument.defaultView;
+    const frame = view?.requestAnimationFrame?.(measureText);
+    return () => {
+      if (frame !== undefined) view?.cancelAnimationFrame?.(frame);
+    };
+  }, [
+    measureText,
+    size,
+    showTitle,
+    showDescription,
+    variant,
+    status,
+    showMarker,
+    markerPlacement,
+    showContent,
+  ]);
 
   return (
-    <div>
-      <div style={{display: "flex", flexWrap: "wrap", gap: 12, marginBlockEnd: 12}}>
-        <CRadioGroup
-          variant="enclosed"
-          size="sm"
-          aria-label="Section size"
-          options={[...sizes]}
-          value={size}
-          onValueChange={next => {
-            const found = sizes.find(item => item === next);
-            if (found) setSize(found);
-          }}
-        />
-        <CRadioGroup
-          variant="enclosed"
-          size="sm"
-          aria-label="Heading level"
-          options={levels.map(value => ({ label: `h${value}`, value }))}
-          value={level}
-          onValueChange={next => {
-            const found = levels.find(item => item === next);
-            if (found) setLevel(found);
-          }}
-        />
-        <CRadioGroup
-          variant="enclosed"
-          size="sm"
-          aria-label="Section variant"
-          options={[...variants]}
-          value={variant}
-          onValueChange={next => {
-            const found = variants.find(item => item === next);
-            if (found) setVariant(found);
-          }}
-        />
-        <CRadioGroup
-          variant="enclosed"
-          size="sm"
-          aria-label="Section status"
-          options={[...statuses]}
-          value={status}
-          onValueChange={next => {
-            const found = statuses.find(item => item === next);
-            if (found) setStatus(found);
-          }}
-        />
-        <CRadioGroup
-          variant="enclosed"
-          size="sm"
-          aria-label="Marker placement"
-          disabled={!showMarker || !showTitle}
-          value={showTitle ? preferredPlacement : "section"}
-          options={[
-            { label: "Beside the title", value: "title" },
-            { label: "Along the section", value: "section" },
-          ]}
-          onValueChange={next => setPlacement(next === "section" ? "section" : "title")}
-        />
-      </div>
-      <div style={{display: "flex", flexWrap: "wrap", gap: 12, marginBlockEnd: 12}}>
-        <CCheckbox checked={showTitle} onValueChange={checked => setShowTitle(checked === true)}>Show title</CCheckbox>
-        <CCheckbox checked={showDescription} onValueChange={checked => setShowDescription(checked === true)}>Show description</CCheckbox>
-        <CCheckbox checked={showMarker} onValueChange={checked => setShowMarker(checked === true)}>Show marker</CCheckbox>
-        <CCheckbox checked={showContent} onValueChange={checked => setShowContent(checked === true)}>Show body</CCheckbox>
-      </div>
-      <div style={{display: "grid", gap: 4, maxWidth: 360}}>
-        <span>Body text</span>
-        <CInput aria-label="Body text" value={note} onValueChange={next => setNote(next ?? "")} />
-      </div>
-      <output aria-live="polite" style={{display: "block", marginBlock: 12}}>
-        Size {size} · h{level}
-        {metrics.heading && <><br />Title size / gap {metrics.heading}</>}
-        {metrics.description && <><br />Description size / gap {metrics.description}</>}
+    <CSpace direction="column" align="stretch">
+      <span>Section size</span>
+      <CRadioGroup
+        aria-label="Section size"
+        value={size}
+        onValueChange={(next) => {
+          const found = sizes.find((item) => item === next);
+          if (found) setSize(found);
+        }}
+      >
+        {sizes.map((value) => (
+          <CRadio key={value} value={value}>
+            {value}
+          </CRadio>
+        ))}
+      </CRadioGroup>
+      <span>Heading level</span>
+      <CRadioGroup
+        aria-label="Heading level"
+        value={level}
+        onValueChange={(next) => {
+          const found = levels.find((item) => item === next);
+          if (found) setLevel(found);
+        }}
+      >
+        {levels.map((value) => (
+          <CRadio key={value} value={value}>
+            h{value}
+          </CRadio>
+        ))}
+      </CRadioGroup>
+      <CRadioGroup
+        aria-label="Section style"
+        value={variant}
+        options={variants.map((value) => ({ value, label: value }))}
+        onValueChange={(next) => {
+          const found = variants.find((item) => item === next);
+          if (found) setVariant(found);
+        }}
+      />
+      <CRadioGroup
+        aria-label="Section status"
+        value={status}
+        options={statuses.map((value) => ({ value, label: value }))}
+        onValueChange={(next) => {
+          const found = statuses.find((item) => item === next);
+          if (found) setStatus(found);
+        }}
+      />
+      <CSpace wrap>
+        <CCheckbox
+          checked={showTitle}
+          onValueChange={(checked) => setShowTitle(checked === true)}
+        >
+          Show heading
+        </CCheckbox>
+        <CCheckbox
+          checked={showDescription}
+          onValueChange={(checked) => setShowDescription(checked === true)}
+        >
+          Show description
+        </CCheckbox>
+        <CCheckbox
+          checked={showMarker}
+          onValueChange={(checked) => setShowMarker(checked === true)}
+        >
+          Show marker
+        </CCheckbox>
+        <CCheckbox
+          checked={showContent}
+          onValueChange={(checked) => setShowContent(checked === true)}
+        >
+          Show content
+        </CCheckbox>
+      </CSpace>
+      <CRadioGroup
+        disabled={!showMarker}
+        value={markerPlacement}
+        aria-label="Marker placement"
+        options={[
+          { value: "title", label: "Heading", disabled: !showTitle },
+          { value: "section", label: "Entire section" },
+        ]}
+        onValueChange={(next) =>
+          setPreferredPlacement(next === "section" ? "section" : "title")
+        }
+      />
+      <output>
+        Size {size} · Heading h{level}
+        {showTitle && (
+          <>
+            <br />
+            Title · {titleMetrics}
+          </>
+        )}
+        {showDescription && (
+          <>
+            <br />
+            Description · {descriptionMetrics}
+          </>
+        )}
       </output>
-      <CSection ref={section} size={size} headingLevel={level} variant={variant} status={status}
-        showMarker={showMarker} markerPlacement={showTitle ? preferredPlacement : "section"}
-        title={showTitle && <span ref={heading}>Member permissions</span>}
-        description={showDescription && <span ref={description}>Changes apply to every member of the project.</span>}>
-        {showContent ? note : null}
-      </CSection>
-    </div>
+      <div ref={preview} onTransitionEnd={measureText}>
+        <CSection
+          size={size}
+          headingLevel={level}
+          markerPlacement={markerPlacement}
+          variant={variant}
+          status={status}
+          showMarker={showMarker}
+          title={showTitle ? "Member permissions" : undefined}
+          description={
+            showDescription
+              ? "Permission changes apply to all project members."
+              : undefined
+          }
+        >
+          {showContent ? <span>Administrators can invite members.</span> : null}
+        </CSection>
+      </div>
+    </CSpace>
   );
 }

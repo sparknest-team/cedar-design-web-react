@@ -1,14 +1,21 @@
 import { useState } from "react";
 
 export default function SectionLine() {
-  const [showDetails, setShowDetails] = useState(true);
+  const [expanded, setExpanded] = useState(false);
 
   return (
-    <CSection title="取件说明" headingLevel={3} showMarker
-      extra={<CButton size="sm" aria-expanded={showDetails} onClick={() => setShowDetails(value => !value)}>
-        {showDetails ? "隐藏说明" : "显示说明"}
-      </CButton>}>
-      {showDetails && <p>请在前台出示取件码。</p>}
+    <CSection
+      title="发布记录"
+      extra={
+        <CButton aria-expanded={expanded} onClick={() => setExpanded((prev) => !prev)}>
+          {expanded ? "只看最新" : "查看全部"}
+        </CButton>
+      }
+    >
+      <ul>
+        <li>v1.2 · 新增项目导出</li>
+        {expanded && <li>v1.1 · 新增成员管理</li>}
+      </ul>
     </CSection>
   );
 }

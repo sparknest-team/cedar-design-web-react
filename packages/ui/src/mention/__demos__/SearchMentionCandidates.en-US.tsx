@@ -1,41 +1,79 @@
 import { useState } from "react";
 
 const people = [
-  { value: "lin", label: "Lin Chen" },
-  { value: "ada", label: "Ada Lovelace" },
-  { value: "bob", label: "Bob Reed" },
+  { value: "xiaoming", label: "Alex" },
+  { value: "xiaohong", label: "Emma" },
+  { value: "lisi", label: "Sam Lee" },
 ];
 
 function searchPeople(query: string, { signal }: { signal: AbortSignal }) {
-  signal.throwIfAborted();
-  return new Promise<typeof people>((resolve, reject) => {
-    const queryText = query.toLowerCase();
-    const timer = window.setTimeout(() => {
-      signal.removeEventListener("abort", abort);
-      resolve(people.filter((person) => person.value.includes(queryText) || person.label.toLowerCase().includes(queryText)));
-    }, queryText === "a" ? 650 : 230);
-    function abort() {
-      window.clearTimeout(timer);
-      reject(signal.reason);
-    }
-    signal.addEventListener("abort", abort, { once: true });
+  return new Promise<typeof people>((resolve) => {
+    const finish = () => {
+      signal.removeEventListener("abort", cancel);
+      const keyword = query.toLowerCase();
+      resolve(
+        people.filter(
+          (person) =>
+            person.value.includes(keyword) || person.label.toLowerCase().includes(keyword),
+        ),
+      );
+    };
+    const timer = setTimeout(
+      finish,
+      query.toLowerCase().startsWith("x") ? 1400 : 450,
+    );
+    const cancel = () => {
+      clearTimeout(timer);
+      resolve([]);
+    };
+    if (signal.aborted) cancel();
+    else signal.addEventListener("abort", cancel, { once: true });
   });
 }
 
 export default function SearchMentionCandidates() {
-  const [query, setQuery] = useState("");
+  const [localValue, setLocalValue] = useState<string | null>("");
+  const [remoteValue, setRemoteValue] = useState<string | null>("");
+  const [autoValue, setAutoValue] = useState<string | null>("");
+
   return (
-    <CSpace direction="column" size={8}>
-      <CMention options={people} aria-label="Local candidates" placeholder="Type @lin or a name" />
+    <CSpace direction="column" style={{ width: "100%" }} size={12}>
+      <p>
+        Local options match ID or name. For remote search, quickly change @xi to
+        @lisi to see loading and the latest results.
+      </p>
       <CMention
-        options={searchPeople}
-        minSearchLength={1}
-        searchDelay={120}
-        aria-label="Remote candidates"
-        placeholder="Type @a, then @bob"
-        onSearch={(nextQuery) => setQuery(nextQuery)}
+        value={localValue}
+        onValueChange={setLocalValue}
+        atomic
+        options={people}
+        aria-label="Local people search"
       />
-      <output aria-live="polite">{query}</output>
+      <CMention
+        value={remoteValue}
+        onValueChange={setRemoteValue}
+        atomic
+        options={searchPeople}
+        minSearchLength={2}
+        aria-label="Remote people search"
+      />
+      <p>Automatically commit the only matching candidate.</p>
+      <CMention
+        value={autoValue}
+        onValueChange={setAutoValue}
+        atomic
+        options={searchPeople}
+        minSearchLength={2}
+        searchDelay={250}
+        autoCommitSingle
+        aria-label="Commit single result"
+      />
+      <div>
+        Local value: <code data-local-value>{localValue}</code>
+      </div>
+      <div>
+        Remote value: <code data-remote-value>{remoteValue}</code>
+      </div>
     </CSpace>
   );
 }

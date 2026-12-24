@@ -1,115 +1,138 @@
 import { useState } from "react";
 import { Message, type ResultStatus } from "@cedar-design/ui-react";
 
-type Mode = "success" | "warning" | "403" | "500";
+type SceneKey = "success" | "forbidden" | "error" | "notfound" | "empty";
 
-const configs: Record<Mode, { status: ResultStatus; title: string; subtitle: string; code: string; cta: string }> = {
+interface PresetConfig {
+  status: ResultStatus;
+  title: string;
+  subtitle: string;
+  primary: string;
+  secondary: string;
+}
+
+const presets: Record<Exclude<SceneKey, "empty">, PresetConfig> = {
   success: {
     status: "success",
-    title: "Tariff Policy Batch Synced",
-    subtitle: "All 42 online supercharge stations in East Grid have activated the updated schedule.",
-    code: "RECEIPT-2026-8841",
-    cta: "Verify Audit Receipt",
+    title: "Tariff Policy Published",
+    subtitle: "Order PRC-2026-1208 · Synced to 42 station terminals across East Region",
+    primary: "View Active Stations",
+    secondary: "Back to Policy List",
   },
-  warning: {
+  forbidden: {
     status: "warning",
-    title: "Partial Rollout (2 Gateways Queued)",
-    subtitle: "40 stations updated immediately; 2 weak-network gateways queued for background retry.",
-    code: "QUEUE-RETRY-02",
-    cta: "Retry Queued Gateways",
+    title: "403 Access Denied",
+    subtitle:
+      "Your account lacks the \"Asset Transfer Approval (asset:approve)\" role. Contact your administrator or request permission.",
+    primary: "Request Permission",
+    secondary: "Back to Dashboard",
   },
-  "403": {
-    status: "403",
-    title: "Insufficient High-Voltage Dispatch Role",
-    subtitle: "Your account holds East Read-Only Inspector access. Request Regional Dispatch Lead approval.",
-    code: "AUTH-ROLE-EAST-OPS",
-    cta: "Request Role Access",
+  error: {
+    status: "danger",
+    title: "Gateway Sync Failed",
+    subtitle: "TraceID: 9f82c4e1 · Upstream device command center timed out. Please retry shortly.",
+    primary: "Retry Now",
+    secondary: "Copy Diagnostics",
   },
-  "500": {
-    status: "500",
-    title: "Telemetry Aggregation Service Timeout",
-    subtitle: "Time-series storage is failing over. Retry connection or share the trace ID with on-call SRE.",
-    code: "TRACE-9920-503",
-    cta: "Retry Connection",
+  notfound: {
+    status: "question",
+    title: "404 Page Not Found or Moved",
+    subtitle: "The route you visited may have changed. Re-enter the target module from the side navigation.",
+    primary: "Back to Home",
+    secondary: "Open Scenario Overview",
   },
 };
 
 export default function ProjectResult({
   detailHref,
   listHref,
+  dashboardHref,
 }: {
   detailHref?: (id: string) => string;
   listHref?: string;
   formHref?: string;
   dashboardHref?: string;
 } = {}) {
-  const [mode, setMode] = useState<Mode>("success");
-  const current = configs[mode];
+  const [scene, setScene] = useState<SceneKey>("success");
 
-  function handlePrimaryAction() {
-    if (mode === "500" || mode === "warning") {
-      setMode("success");
-      Message.success("Retry succeeded — all station gateways synchronized");
-    } else {
-      Message.success(`Executed: ${current.cta}`);
-    }
+  function triggerAction(label: string) {
+    Message.info(`Triggered action: ${label}`);
   }
 
+  const current = scene === "empty" ? null : presets[scene];
+
   return (
-    <CSpace direction="column" block size="md">
+    <CSpace direction="column" block size="lg">
       <CPageHeader
         title="Results & Exception Recovery"
-        subtitle="Standard feedback templates for receipts, degraded rollouts, 403 blocks, and 500 retries"
+        subtitle="Standardized receipts, 403 forbidden, 500 error retry, 404 missing routes, and empty filters"
+        showBack={false}
         extra={
           <CRadioGroup
-            aria-label="Result mode switcher"
+            aria-label="Result scene switcher"
             variant="enclosed"
-            value={mode}
+            value={scene}
             options={[
               { label: "Success", value: "success" },
-              { label: "Partial Warning", value: "warning" },
-              { label: "403 Forbidden", value: "403" },
-              { label: "500 Error", value: "500" },
+              { label: "403 Forbidden", value: "forbidden" },
+              { label: "Service Error", value: "error" },
+              { label: "404 Missing", value: "notfound" },
+              { label: "Empty Filter", value: "empty" },
             ]}
-            onValueChange={(val) => setMode(val as Mode)}
+            onValueChange={(val) => setScene(val as SceneKey)}
           />
         }
       />
 
-      <CCard>
-        <CResult
-          status={current.status}
-          title={current.title}
-          subtitle={current.subtitle}
-          extra={
+      {scene === "empty" || !current ? (
+        <CCard>
+          <CEmpty description="No matching records found under the active filters">
             <CSpace>
-              <CButton status="primary" variant="default" onClick={handlePrimaryAction}>
-                {current.cta}
+              <CButton status="primary" variant="outline" onClick={() => triggerAction("Clear Filters")}>
+                Clear Filters
               </CButton>
               {listHref && (
                 <CLink data-docs-link href={listHref} status="primary">
-                  Back to Station List
-                </CLink>
-              )}
-              {detailHref && (
-                <CLink data-docs-link href={detailHref("ST-101")} status="primary">
-                  Inspect Linked Order
+                  Back to Query List
                 </CLink>
               )}
             </CSpace>
-          }
-        >
-          <CDescriptions
-            bordered
-            column={{ xs: 1, md: 3 }}
-            data={[
-              { label: "Reference / Trace ID", value: current.code },
-              { label: "Timestamp", value: "2026-12-21 17:45:12" },
-              { label: "On-Call Unit", value: "East Grid Dispatch Center · Tier-1" },
-            ]}
+          </CEmpty>
+        </CCard>
+      ) : (
+        <CCard>
+          <CResult
+            status={current.status}
+            title={current.title}
+            subtitle={current.subtitle}
+            extra={
+              <CSpace wrap>
+                <CButton variant="outline" onClick={() => triggerAction(current.secondary)}>
+                  {current.secondary}
+                </CButton>
+                <CButton status="primary" variant="default" onClick={() => triggerAction(current.primary)}>
+                  {current.primary}
+                </CButton>
+                {scene === "success" && detailHref && (
+                  <CLink data-docs-link href={detailHref("PRC-2026-1208")} status="primary">
+                    View Order Details
+                  </CLink>
+                )}
+                {scene === "forbidden" && dashboardHref && (
+                  <CLink data-docs-link href={dashboardHref} status="primary">
+                    Open Dashboard
+                  </CLink>
+                )}
+                {listHref && (
+                  <CLink data-docs-link href={listHref} status="primary">
+                    Open Station List
+                  </CLink>
+                )}
+              </CSpace>
+            }
           />
-        </CResult>
-      </CCard>
+        </CCard>
+      )}
     </CSpace>
   );
 }

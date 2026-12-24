@@ -9,7 +9,7 @@ export default function StatisticAnimation() {
     <>
       <CSpace size="xl" align="flex-end" wrap>
         <CStatistic
-          title="Growth Rate"
+          title="增长率"
           value={50.52}
           precision={2}
           valueFrom={0}
@@ -23,7 +23,7 @@ export default function StatisticAnimation() {
           suffix={<>%</>}
         />
         <CButton status="primary" onClick={() => setStarted(true)}>
-          Start
+          开始
         </CButton>
       </CSpace>
       <CSpace direction="column" style={{ marginTop: "16px" }}>

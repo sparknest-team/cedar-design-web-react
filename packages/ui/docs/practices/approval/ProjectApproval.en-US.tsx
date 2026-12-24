@@ -1,189 +1,183 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Message } from "@cedar-design/ui-react";
 
 interface ApprovalOrder {
   id: string;
   title: string;
   applicant: string;
-  amount: string;
+  dept: string;
+  summary: string;
+  status: "Pending" | "Approved" | "Rejected";
   step: number;
-  status: "pending" | "approved" | "rejected";
-  logs: string[];
+  remark: string;
 }
 
 const initialOrders: ApprovalOrder[] = [
   {
     id: "APR-301",
-    title: "East Grid Evening Peak Dynamic Service Fee Update",
-    applicant: "Liam",
-    amount: "28 Supercharge Hubs",
+    title: "East Grid Peak Tariff Update",
+    applicant: "Emma",
+    dept: "Station Operations",
+    summary: "0.45 -> 0.38 USD/kWh",
+    status: "Pending",
     step: 2,
-    status: "pending",
-    logs: ["09:40 Liam submitted tariff adjustment", "10:05 Billing rule engine passed conflict scan"],
+    remark: "",
   },
   {
-    id: "APR-305",
-    title: "Nanshan Depot Spare 100kWh Battery Pack Restock",
-    applicant: "Maya",
-    amount: "$24,000",
+    id: "APR-302",
+    title: "Liquid-Cooled Cable Allocation",
+    applicant: "Noah",
+    dept: "Field Service",
+    summary: "4 units to Suzhou Hub",
+    status: "Pending",
     step: 2,
-    status: "pending",
-    logs: ["11:15 Maya submitted spare pack requisition", "11:30 Depot lead verified safety stock threshold"],
+    remark: "",
+  },
+  {
+    id: "APR-303",
+    title: "OCC Read-Only Access Grant",
+    applicant: "Liam",
+    dept: "Platform Architecture",
+    summary: "Role: occ:viewer",
+    status: "Approved",
+    step: 3,
+    remark: "Approved under least-privilege policy",
   },
 ];
 
 export default function ProjectApproval() {
-  const [orders, setOrders] = useState(initialOrders);
-  const [selectedId, setSelectedId] = useState("APR-301");
-  const [rejectOpen, setRejectOpen] = useState(false);
+  const [tab, setTab] = useState<string | number>("pending");
+  const [splitSize, setSplitSize] = useState<number | string>(0.36);
   const [comment, setComment] = useState("");
+  const [orders, setOrders] = useState<ApprovalOrder[]>(initialOrders);
+  const [activeId, setActiveId] = useState("APR-301");
 
-  const current = orders.find((item) => item.id === selectedId) ?? orders[0];
+  const queue = useMemo(
+    () => orders.filter((o) => (tab === "pending" ? o.status === "Pending" : o.status !== "Pending")),
+    [orders, tab],
+  );
+  const current = useMemo(
+    () => queue.find((o) => o.id === activeId) ?? queue[0] ?? null,
+    [queue, activeId],
+  );
 
-  function handleApprove() {
-    setOrders((prev) =>
-      prev.map((item) =>
-        item.id === current.id
-          ? { ...item, step: 3, status: "approved", logs: ["Just now Regional Lead approved and published", ...item.logs] }
-          : item,
-      ),
-    );
-    Message.success(`Request ${current.id} approved`);
-  }
-
-  function handleReject() {
-    if (!comment.trim()) {
-      Message.warning("Please enter a rejection reason");
+  function decide(approved: boolean) {
+    if (!current) return;
+    if (!approved && !comment.trim()) {
+      Message.warning("Enter a rejection reason before rejecting");
       return;
     }
-    setOrders((prev) =>
-      prev.map((item) =>
-        item.id === current.id
-          ? { ...item, status: "rejected", logs: [`Just now Regional Lead rejected: ${comment.trim()}`, ...item.logs] }
-          : item,
-      ),
+    const nextStatus: ApprovalOrder["status"] = approved ? "Approved" : "Rejected";
+    const nextOrders = orders.map((o) =>
+      o.id === current.id
+        ? {
+            ...o,
+            status: nextStatus,
+            step: approved ? 3 : 2,
+            remark: comment.trim() || "Approved as submitted",
+          }
+        : o,
     );
-    setRejectOpen(false);
+    const nextQueue = nextOrders.filter((o) => (tab === "pending" ? o.status === "Pending" : o.status !== "Pending"));
+    setOrders(nextOrders);
+    Message.success(`${current.id} ${nextStatus}`);
     setComment("");
-    Message.info(`Request ${current.id} returned for revision`);
+    setActiveId(nextQueue[0]?.id ?? "");
   }
 
   return (
-    <CSpace direction="column" block size="md">
+    <CSpace direction="column" block size="lg">
       <CPageHeader
-        title="Approvals & Workflow Workbench"
-        subtitle="Master-detail queue review with stage tracking and mandatory rejection rationale"
+        title="Approval Center"
+        subtitle="Master-detail review queue with workflow step tracking"
+        showBack={false}
       />
 
-      <CGrid cols={{ xs: 1, lg: 12 }} colGap={16} rowGap={16}>
-        <CGridItem span={{ xs: 1, lg: 4 }}>
-          <CSection title={`Approval Queue (${orders.length})`}>
-            <CList bordered>
-              {orders.map((item) => (
-                <CListItem
-                  key={item.id}
-                  suffix={
-                    <CButton
-                      size="sm"
-                      variant={item.id === current.id ? "default" : "text"}
-                      status={item.id === current.id ? "primary" : "default"}
-                      onClick={() => setSelectedId(item.id)}
-                    >
-                      Select
-                    </CButton>
-                  }
-                >
-                  <CSpace direction="column" size="xs">
-                    <CSpace align="center" size="xs">
-                      <CTag
-                        color={
-                          item.status === "approved" ? "green" : item.status === "rejected" ? "red" : "brand"
-                        }
-                      >
-                        {item.status === "approved" ? "Approved" : item.status === "rejected" ? "Rejected" : "Pending"}
-                      </CTag>
-                      <strong>{item.id}</strong>
+      <CTabs value={tab} onValueChange={setTab} tabListAriaLabel="Approval queues">
+        <CTabPane name="pending" title="Pending Review" />
+        <CTabPane name="done" title="Processed" />
+      </CTabs>
+
+      {!queue.length ? (
+        <CCard>
+          <CEmpty description="No requests in this queue" />
+        </CCard>
+      ) : (
+        <CCard>
+          <CSplit
+            size={splitSize}
+            onSizeChange={setSplitSize}
+            min="200px"
+            style={{ minHeight: 320, width: "100%" }}
+            ariaLabel="Resize approval queue"
+            first={
+              <CList>
+                {queue.map((item) => (
+                  <CListItem key={item.id}>
+                    <CSpace direction="column" size="xs" block>
+                      <CSpace justify="space-between" block>
+                        <CTag color={item.status === "Approved" ? "green" : item.status === "Rejected" ? "red" : "brand"}>
+                          {item.status}
+                        </CTag>
+                        <CButton size="sm" variant="outline" onClick={() => setActiveId(item.id)}>
+                          Select
+                        </CButton>
+                      </CSpace>
+                      <CTypographyText>{item.title}</CTypographyText>
+                      <CTypographyText status="secondary">
+                        {item.id} · {item.applicant}
+                      </CTypographyText>
                     </CSpace>
-                    <span>{item.title}</span>
-                  </CSpace>
-                </CListItem>
-              ))}
-            </CList>
-          </CSection>
-        </CGridItem>
-
-        <CGridItem span={{ xs: 1, lg: 8 }}>
-          <CCard
-            title={`${current.id} · ${current.title}`}
-            footer={
-              <CSpace>
-                <CButton
-                  variant="outline"
-                  status="danger"
-                  disabled={current.status !== "pending"}
-                  onClick={() => setRejectOpen(true)}
-                >
-                  Reject
-                </CButton>
-                <CButton
-                  status="primary"
-                  variant="default"
-                  disabled={current.status !== "pending"}
-                  onClick={handleApprove}
-                >
-                  Approve
-                </CButton>
-              </CSpace>
-            }
-          >
-            <CSpace direction="column" block size="md">
-              <CSteps
-                modelValue={current.step}
-                status={current.status === "rejected" ? "error" : current.status === "approved" ? "finish" : "process"}
-              >
-                <CSteps.Step title="Submitted" description={current.applicant} />
-                <CSteps.Step title="Regional Review" description="Current stage" />
-                <CSteps.Step title="Published" description="Auto-notified" />
-              </CSteps>
-
-              <CDescriptions
-                bordered
-                column={{ xs: 1, sm: 2 }}
-                data={[
-                  { label: "Applicant", value: current.applicant },
-                  { label: "Scope / Budget", value: current.amount },
-                  { label: "Current Status", value: current.status === "pending" ? "Awaiting Regional Lead" : current.status === "approved" ? "Approved & Active" : "Returned for Revision" },
-                  { label: "Policy Pre-check", value: "Passed overlap and budget checks" },
-                ]}
-              />
-
-              <CTimeline>
-                {current.logs.map((entry, idx) => (
-                  <CTimelineItem key={idx}>{entry}</CTimelineItem>
+                  </CListItem>
                 ))}
-              </CTimeline>
-            </CSpace>
-          </CCard>
-        </CGridItem>
-      </CGrid>
+              </CList>
+            }
+            second={
+              current && (
+                <CSpace direction="column" block size="md" style={{ paddingLeft: 16 }}>
+                  <CSteps
+                    modelValue={current.step}
+                    status={current.status === "Approved" ? "finish" : current.status === "Rejected" ? "error" : "process"}
+                  >
+                    <CStep description="Submitted">Drafted</CStep>
+                    <CStep description="Manager review">Approval</CStep>
+                    <CStep description="Published">Effective</CStep>
+                  </CSteps>
 
-      <CDialog
-        open={rejectOpen}
-        title={`Reject Request · ${current.id}`}
-        onOpenChange={setRejectOpen}
-        onConfirm={handleReject}
-      >
-        <CForm layout="vertical">
-          <CFormItem label="Rejection Rationale" required>
-            <CTextarea
-              aria-label="Rejection Rationale"
-              value={comment}
-              placeholder="Specify required adjustments before resubmission"
-              onValueChange={(val) => setComment(val ?? "")}
-            />
-          </CFormItem>
-        </CForm>
-      </CDialog>
+                  <CDescriptions
+                    column={{ xs: 1, md: 2 }}
+                    data={[
+                      { label: "Request ID", value: current.id },
+                      { label: "Applicant", value: `${current.applicant} (${current.dept})` },
+                      { label: "Change Summary", value: current.summary },
+                      { label: "Decision Note", value: current.remark || "Awaiting review" },
+                    ]}
+                  />
+
+                  {current.status === "Pending" && (
+                    <CSpace direction="column" block size="sm">
+                      <CTextarea
+                        aria-label="Review comment"
+                        value={comment}
+                        placeholder="Review comment (required when rejecting)"
+                        onValueChange={(val) => setComment(val ?? "")}
+                      />
+                      <CSpace>
+                        <CButton status="danger" variant="outline" onClick={() => decide(false)}>
+                          Reject
+                        </CButton>
+                        <CButton status="primary" variant="default" onClick={() => decide(true)}>
+                          Approve
+                        </CButton>
+                      </CSpace>
+                    </CSpace>
+                  )}
+                </CSpace>
+              )
+            }
+          />
+        </CCard>
+      )}
     </CSpace>
   );
 }

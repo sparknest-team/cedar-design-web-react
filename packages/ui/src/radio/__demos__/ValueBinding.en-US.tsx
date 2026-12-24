@@ -5,17 +5,17 @@ export default function ValueBinding() {
   const [external, setExternal] = useState(false);
   return <>
     <CSpace wrap size="lg">
-      <CRadio modelValue={checked} onValueChange={next => setChecked(next === true)}>v-model</CRadio>
-      <CRadio modelValue={true}>binding "true"</CRadio>
-      <CRadio modelValue={external}>binding value2</CRadio>
-      <CRadio defaultValue>uncontrolled state</CRadio>
+      <CRadio modelValue={checked} onValueChange={next => setChecked(next === true)}>Controlled state</CRadio>
+      <CRadio modelValue={true}>Fixed "true"</CRadio>
+      <CRadio modelValue={external}>External state</CRadio>
+      <CRadio defaultValue>Uncontrolled state</CRadio>
     </CSpace>
     <div style={{ marginTop: 20 }}>
       <CSpace wrap size="lg">
         <CButton status="primary" onClick={() => setExternal(previous => !previous)}>
-          {external ? "uncheck" : "check"} value2
+          {external ? "Uncheck" : "Check"} external state
         </CButton>
-        <CButton onClick={() => { setChecked(false); setExternal(false); }}>reset all</CButton>
+        <CButton onClick={() => { setChecked(false); setExternal(false); }}>Reset all</CButton>
       </CSpace>
     </div>
   </>;

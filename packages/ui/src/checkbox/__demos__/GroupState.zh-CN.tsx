@@ -10,18 +10,18 @@ export default function GroupState() {
 
   return <CSpace direction="column">
     <div>
-      <p>非受控：default-value 只用于初始值</p>
+      <p>非受控：defaultValue 只用于初始值</p>
       <CCheckbox.Group defaultValue={["a"]} options={options} />
     </div>
     <div>
-      <p>受控：父级接受更新 {JSON.stringify(accepted, null, 2)}</p>
+      <p>受控：父级接受更新 {JSON.stringify(accepted)}</p>
       <CCheckbox.Group value={accepted} onValueChange={setAccepted} options={options} readOnly={readOnly} />
       <CButton size="sm" onClick={() => setReadOnly(previous => !previous)}>
         {readOnly ? "解除只读" : "设为只读"}
       </CButton>
     </div>
     <div>
-      <p>父级拒绝更新：仅记录提议 {JSON.stringify(proposed, null, 2)}</p>
+      <p>父级拒绝更新：仅记录提议 {JSON.stringify(proposed)}</p>
       <CCheckbox.Group value={[]} onValueChange={setProposed} options={options} />
     </div>
   </CSpace>;

@@ -1,45 +1,43 @@
-import { Activity, useLayoutEffect, useRef, useState } from "react";
+import { Activity, useCallback, useRef, useState } from "react";
 import type { ListInstance } from "@cedar-design/ui-react/list";
 
-const rows = Array.from({ length: 100 }, (_, index) => ({
-  key: index + 1,
-  label: "包裹" + " " + (index + 1),
-}));
+const rows = Array.from({ length: 100 }, (_, key) => ({ key }));
 
 export default function ListLifecycle() {
-  const list = useRef<ListInstance>(null);
-  const [visible, setVisible] = useState(true);
-  const [nextParcel, setNextParcel] = useState<number | null>(null);
+  const [active, setActive] = useState(true);
+  const [mounted, setMounted] = useState(true);
+  const retained = useRef<ListInstance | null>(null);
 
-  useLayoutEffect(() => {
-    if (visible && nextParcel !== null) {
-      list.current?.scrollIntoView({ key: nextParcel, align: "top" });
-    }
-  }, [visible, nextParcel]);
+  const capture = useCallback((instance: ListInstance | null) => {
+    if (instance) retained.current = instance;
+  }, []);
 
   return (
     <div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-        <CButton size="sm" onClick={() => { setNextParcel(null); setVisible(value => !value); }}>
-          {visible ? "隐藏列表" : "恢复列表位置"}
+      <CSpace wrap size={8}>
+        <CButton onClick={() => setActive(value => !value)}>停用与激活</CButton>
+        <CButton onClick={() => setMounted(value => !value)}>卸载与挂载缓存</CButton>
+        <CButton onClick={() => retained.current?.scrollIntoView({ key: 50, align: "top" })}>
+          保留命令：定位第 51 行
         </CButton>
-        <CButton size="sm" disabled={!visible} onClick={() => list.current?.scrollIntoView({ key: 50 })}>
-          定位包裹 50
-        </CButton>
-        <CButton size="sm" disabled={visible} onClick={() => { setNextParcel(80); setVisible(true); }}>
-          恢复并定位包裹 80
-        </CButton>
-      </div>
-      <Activity mode={visible ? "visible" : "hidden"}>
-        <CList ref={list} data={rows}
-          virtualListProps={{ height: 144, fixedSize: true, estimatedSize: 36, buffer: 1 }}
-          renderItem={({ item, index }) => (
-            <CListItem aria-posinset={index + 1} aria-setsize={rows.length} style={{ height: 36, minWidth: 480 }}>
-              {item.label}
-            </CListItem>
-          )}
-        />
-      </Activity>
+      </CSpace>
+      <p>停用或卸载期间调用定位命令不会生效，重新激活时也不会重放旧命令。</p>
+      {mounted && (
+        <Activity mode={active ? "visible" : "hidden"}>
+          <CList
+            ref={capture}
+            data={rows}
+            virtualListProps={{
+              height: 100,
+              fixedSize: true,
+              estimatedSize: 20,
+              buffer: 2,
+              itemKey: "key",
+            }}
+            renderItem={({ item }) => <div style={{ height: 20 }}>{item.key + 1}</div>}
+          />
+        </Activity>
+      )}
     </div>
   );
 }

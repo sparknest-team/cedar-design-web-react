@@ -1,38 +1,49 @@
 import { useState } from "react";
 
-const layouts = [
-  { value: "horizontal", label: "水平" },
-  { value: "vertical", label: "垂直" },
-  { value: "inline-horizontal", label: "行内水平" },
-  { value: "inline-vertical", label: "行内垂直" },
-  { value: "inline-auto", label: "行内自适应" },
-] as const;
+const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
+type SizeValue = (typeof sizes)[number];
 
-type LayoutValue = (typeof layouts)[number]["value"];
-
-const details = [
-  { label: "订单", value: "A-542" },
-  { label: "柜台", value: "3" },
-  { label: "备注", value: "携带取件码", span: 2 },
+const data = [
+  { label: "姓名", value: "苏格拉底" },
+  { label: "手机号", value: "123-1234-1234" },
+  { label: "现居地", value: "北京" },
+  { label: "籍贯", value: "北京" },
+  { label: "地址", value: "北京市海淀区知春路盈都大厦" },
 ];
 
-export default function DeliveryLayouts() {
-  const [layout, setLayout] = useState<LayoutValue>("horizontal");
+const inlineAutoData = [
+  { label: "姓名：", value: "苏格拉底" },
+  { label: "手机号：", value: "123-1234-1234" },
+  { label: "现居地：", value: "北京" },
+];
+
+export default function DescriptionsLayouts() {
+  const [size, setSize] = useState<SizeValue>("md");
+
   return (
-    <CSpace direction="column" block align="stretch" size={16}>
+    <div>
       <CRadioGroup
+        value={size}
         variant="enclosed"
-        size="sm"
-        aria-label="布局模式"
-        value={layout}
-        options={[...layouts]}
+        aria-label="尺寸"
         onValueChange={next => {
-          const found = layouts.find(item => item.value === next);
-          if (found) setLayout(found.value);
+          const found = sizes.find(item => item === next);
+          if (found) setSize(found);
         }}
-      />
-      <CDescriptions title="订单明细" layout={layout} column={2} data={details}
-        renderValue={({ index, value }) => <span data-field-index={index}>{typeof value === "function" ? value() : value}</span>} />
-    </CSpace>
+      >
+        {sizes.map(value => (
+          <CRadio key={value} value={value}>
+            {value}
+          </CRadio>
+        ))}
+      </CRadioGroup>
+      <div style={{ marginTop: 20 }}>
+        <CDescriptions data={data} size={size} title="用户信息（horizontal）" bordered />
+        <CDescriptions data={data} size={size} title="用户信息（inline-horizontal）" layout="inline-horizontal" bordered />
+        <CDescriptions data={data} size={size} title="用户信息（vertical）" layout="vertical" bordered />
+        <CDescriptions data={data} size={size} title="用户信息（inline-vertical）" layout="inline-vertical" bordered />
+        <CDescriptions data={inlineAutoData} size={size} title="用户信息（inline-auto）" layout="inline-auto" />
+      </div>
+    </div>
   );
 }

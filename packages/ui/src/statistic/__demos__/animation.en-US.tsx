@@ -47,8 +47,7 @@ export default function StatisticAnimation() {
           </CButton>
         </CSpace>
         <p>
-          {" "}
-          From: {origin}Duration: {duration}ms{" "}
+          From: {origin}; Duration: {duration}ms
         </p>
       </CSpace>
     </>

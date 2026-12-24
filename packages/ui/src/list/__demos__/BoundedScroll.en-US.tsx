@@ -1,24 +1,24 @@
-import { useState } from "react";
-
-const rows = Array.from({ length: 18 }, (_, index) => String(index + 1).padStart(3, "0"));
+const rows = Array.from({ length: 20 }, (_, index) => ({ id: index, name: `Row ${index + 1}` }));
 
 export default function BoundedScroll() {
-  const [native, setNative] = useState(false);
-  const [top, setTop] = useState(0);
-
   return (
-    <div>
-      <CCheckbox checked={native} onValueChange={checked => { setNative(checked === true); setTop(0); }}>
-        Use the native scrollbar
-      </CCheckbox>
+    <CSpace direction="column" style={{ width: "100%" }}>
       <CList
         data={rows}
-        maxHeight="8rem"
-        scrollbar={native ? false : { type: "track" }}
-        onScroll={event => setTop(Math.round((event.target as HTMLElement).scrollTop))}
-        renderItem={({ item }) => <CListItem key={item}>Parcel {item}</CListItem>}
+        maxHeight={180}
+        scrollbar={false}
+        header="Native scrollbar"
+        renderItem={({ item }) => <CListItem key={item.id}>{item.name}</CListItem>}
       />
-      <output>Scroll position {top}px</output>
-    </div>
+      <CList
+        data={rows}
+        maxHeight="12rem"
+        scrollbar={{ type: "track" }}
+        size="sm"
+        split={false}
+        header="Custom scrollbar without separators"
+        renderItem={({ item }) => <CListItem key={item.id}>{item.name}</CListItem>}
+      />
+    </CSpace>
   );
 }

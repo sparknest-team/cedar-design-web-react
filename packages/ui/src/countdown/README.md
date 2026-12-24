@@ -9,9 +9,9 @@ export default function RoundTimer() {
   const [finished, setFinished] = useState(false);
   return <section>
     <CCountdown time={3000} format="ss.SSS" autoStart={false} ref={timer} onEnd={() => setFinished(true)}/>
-    <button type="button" onClick={() => timer.current?.start()}>开始或继续</button>
-    <button type="button" onClick={() => timer.current?.pause()}>暂停</button>
-    <button type="button" onClick={() => { setFinished(false); timer.current?.reset(); }}>重置</button>
+    <CButton onClick={() => timer.current?.start()}>开始或继续</CButton>
+    <CButton onClick={() => timer.current?.pause()}>暂停</CButton>
+    <CButton onClick={() => { setFinished(false); timer.current?.reset(); }}>重置</CButton>
     <span role="status">{finished ? "时间到" : ""}</span>
   </section>;
 }

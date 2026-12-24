@@ -1,7 +1,7 @@
 export default function LoadingRegions() {
   return (
-    <CSpace direction="column" size="lg">
-      <CCascader options={[]} placeholder="Please select ..." loading />
+    <CSpace direction="column" size="lg" style={{ width: 320 }}>
+      <CCascader options={[]} placeholder="请选择..." loading />
     </CSpace>
   );
 }

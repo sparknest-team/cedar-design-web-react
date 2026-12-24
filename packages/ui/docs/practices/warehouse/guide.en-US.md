@@ -1,16 +1,15 @@
-# Warehouse & Asset Flow
+# Warehouse and asset flow
 
-Inventory ledger for spare modules, liquid-cooled cables, and battery packs featuring safety-stock indicators and cross-depot transfer drawers.
+## When to use
 
-## Recommended Component Combination
+Use a warehouse and asset flow page to monitor spare-part inventory against safety thresholds, create cross-station transfer orders with packing attachments, and confirm inbound receipts.
 
-| Responsibility | Components | Notes |
-| --- | --- | --- |
-| Inventory KPIs | `CGrid` + `CCard` + `CStatistic` | Summarizes total stock units, low-stock SKUs, and daily transfers |
-| Stock ledger | `CTable` + `CProgress` + `CTag` | Highlights items below safety thresholds with warning progress bars |
-| Transfer drawer | `CDrawer` + `CForm` + `CInputNumber` | Validates transfer quantities against available stock and updates balances live |
+## Recommended components
 
-## Layout & Interaction Best Practices
+- **Inventory KPIs**: `Grid` + `Card` + `Statistic`
+- **Stock and transfer ledgers**: `Tabs` + `Table` + `Tag`
+- **Transfer order modal**: `Dialog` + `Form` + `Upload`
 
-1. **Visual stock health**: Pair numeric stock counts with `CProgress` ratios so low-stock risks stand out immediately.
-2. **Guard against over-allocation**: Cap `CInputNumber` at the current available balance to prevent negative inventory.
+## Implementation boundaries
+
+Standalone React TSX component built exclusively with `@cedar-design/ui-react`. Connect stock deduction and receipt confirmation to your WMS API.

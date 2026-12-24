@@ -33,6 +33,4 @@ Use `SliderEmits` to type the `onStart`, `onChange` and `onEnd` callbacks. Use `
 
 Set `emptyValues={[0]}` on a required control to have Form.Item treat zero as unfilled. The slider and rating can still emit zero.
 
-[View the complete example](./__demos__/RequiredScores.en-US.tsx)
-
 [API reference](API.en-US.md)

@@ -51,8 +51,6 @@ Arrow keys navigate enabled suggestions. Enter selects, Tab moves focus, and Esc
 
 Set `emptyValues` to list the model values that count as empty. Form.Item applies the field configuration when checking required values and preserves the original model.
 
-[View the complete example](./__demos__/AssignmentFieldEmptyPolicy.en-US.tsx)
-
-Type `al` and click Retry search before the debounce expires. `refresh()` immediately requests the query you just typed and cancels its scheduled request. [Retry example](./__demos__/RefreshPendingSearch.en-US.tsx)
+Calling `refresh()` before the debounce expires immediately requests the latest typed query and cancels its scheduled request.
 
 [API reference](API.en-US.md)

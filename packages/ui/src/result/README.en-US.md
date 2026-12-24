@@ -21,11 +21,13 @@ const titles: Record<ResultStatus, string> = {
 export default function ResultPreview() {
   const [status, setStatus] = useState<ResultStatus>("success");
   return <section>
-    <label>Result status <select value={status} onChange={event => setStatus(event.target.value as ResultStatus)}>
-      {resultStatuses.map(value => <option value={value} key={value}>{titles[value]}</option>)}
-    </select></label>
+    <CFormItem label="Result status">
+      <CSelect aria-label="Result status" value={status} onValueChange={value => { if (value) setStatus(value as ResultStatus); }}>
+        {resultStatuses.map(value => <COption value={value} label={titles[value]} key={value} />)}
+      </CSelect>
+    </CFormItem>
     <CResult status={status} title={titles[status]} imageSize={88}
-      extra={<button type="button" onClick={() => setStatus("success")}>Show saved result</button>}/>
+      extra={<CButton onClick={() => setStatus("success")}>Show saved result</CButton>}/>
   </section>;
 }
 ```

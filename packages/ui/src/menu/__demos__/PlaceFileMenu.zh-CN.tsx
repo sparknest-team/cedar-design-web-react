@@ -1,32 +1,32 @@
-import { useState } from "react";
 import type { MenuPlacement } from "@cedar-design/ui-react/menu";
 
-const actions = [
-  { value: "copy", label: "复制链接" },
-  { value: "archive", label: "归档" },
+const placements: Array<{ placement: MenuPlacement; label: string }> = [
+  { placement: "bottom-start", label: "Bottom Left" },
+  { placement: "bottom", label: "Bottom" },
+  { placement: "bottom-end", label: "Bottom Right" },
+  { placement: "top-start", label: "Top Left" },
+  { placement: "top", label: "Top" },
+  { placement: "top-end", label: "Top Right" },
 ];
 
 export default function PlaceFileMenu() {
-  const [placement, setPlacement] = useState<MenuPlacement>("bottom-start");
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
-      <CRadioGroup
-        variant="enclosed"
-        size="sm"
-        aria-label="菜单方向"
-        value={placement}
-        options={[
-          { label: "下方起始", value: "bottom-start" },
-          { label: "上方起始", value: "top-start" },
-          { label: "右侧起始", value: "right-start" },
-        ]}
-        onValueChange={next => {
-          if (next === "bottom-start" || next === "top-start" || next === "right-start") setPlacement(next);
-        }}
-      />
-      <CMenu placement={placement} options={actions}>
-        <CButton>文件操作</CButton>
-      </CMenu>
-    </div>
+    <CSpace wrap>
+      {placements.map(({ placement, label }) => (
+        <CMenu
+          key={placement}
+          placement={placement}
+          content={
+            <>
+              <CMenuOption>Option 1</CMenuOption>
+              <CMenuOption>Option 2</CMenuOption>
+              <CMenuOption>Option 3</CMenuOption>
+            </>
+          }
+        >
+          <CButton>{label}</CButton>
+        </CMenu>
+      ))}
+    </CSpace>
   );
 }

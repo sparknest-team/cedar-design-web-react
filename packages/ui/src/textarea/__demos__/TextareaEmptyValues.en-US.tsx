@@ -29,7 +29,7 @@ export default function TextareaEmptyValues() {
         emptyValues={emptyValues}
         clearable
         aria-label="Direct text"
-        placeholder="Direct edit"
+        placeholder="Direct"
       />
       <CTextarea
         value={deferred}
@@ -39,11 +39,10 @@ export default function TextareaEmptyValues() {
         emptyValues={emptyValues}
         clearable
         aria-label="Deferred text"
-        placeholder="Deferred edit"
+        placeholder="Deferred"
       />
       <p>
-        Switch the empty value before clearing. Confirm the deferred edit to
-        update the model.
+        Change the policy before clearing; deferred changes publish on confirm.
       </p>
       <pre>{JSON.stringify({ direct, deferred })}</pre>
     </CSpace>

@@ -13,5 +13,5 @@ const shortcuts = [
 ];
 
 export default function DatePickerShortcuts() {
-  return <CDatePicker showTime shortcuts={shortcuts} />;
+  return <CDatePicker style={{ margin: "0 24px 24px 0" }} showTime shortcuts={shortcuts} />;
 }

@@ -18,13 +18,17 @@ export default function Form() {
       <CButton onClick={() => setOpen(true)}>Open Form Dialog</CButton>
       <CDialog open={open} onOpenChange={setOpen} title="Dialog Form" beforeClose={beforeClose}>
         <CForm model={values}>
-          <CForm.Item field="name" label="Name">
+          <CFormItem field="name" label="Name">
             <CInput value={values.name} onValueChange={name => setValues(previous => ({ ...previous, name: name ?? "" }))} />
-          </CForm.Item>
-          <CForm.Item field="post" label="Post">
-            <CSelect value={values.post} onValueChange={post => setValues(previous => ({ ...previous, post: String(post ?? "") }))}
-              options={Array.from({ length: 4 }, (_, i) => ({ label: "Post" + (i + 1), value: "post" + (i + 1) }))} />
-          </CForm.Item>
+          </CFormItem>
+          <CFormItem field="post" label="Post">
+            <CSelect value={values.post} onValueChange={post => setValues(previous => ({ ...previous, post: String(post ?? "") }))}>
+              <COption value="post1">Post1</COption>
+              <COption value="post2">Post2</COption>
+              <COption value="post3">Post3</COption>
+              <COption value="post4">Post4</COption>
+            </CSelect>
+          </CFormItem>
         </CForm>
       </CDialog>
     </>

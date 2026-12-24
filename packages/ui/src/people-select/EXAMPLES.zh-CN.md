@@ -20,14 +20,12 @@
 
 ### options 加载函数
 
-通过 `options={findPeople}` 传入带类型的加载函数。下面模拟异步请求，无需后端即可运行；输入关键字即可搜索，组件自动管理加载状态。
+通过 `options={loadPeople}` 传入带类型的加载函数。下面模拟异步请求，无需后端即可运行；输入 Alice 或 Bob 可搜索，组件自动管理 `loading`。
 
 <demo src="./__demos__/LoadDirectoryPeople.zh-CN.tsx"></demo>
 
 ## 业务组合
 
 ### 完整业务示例
-
-模拟通讯离线后拨打电话，再关闭离线开关，重试同一联系人。
 
 <demo src="./__demos__/ReviewContactActions.zh-CN.tsx"></demo>

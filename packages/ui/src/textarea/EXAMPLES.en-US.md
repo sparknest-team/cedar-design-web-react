@@ -57,7 +57,7 @@ IME composition preserves the native text being entered; external controlled upd
 
 ### Slots
 
-<demo src="./__demos__/TextareaSlotsDemo.en-US.tsx"></demo>
+<demo src="./__demos__/TextareaSlots.en-US.tsx"></demo>
 
 `renderClearIcon` receives `{ clear, buttonProps }`. Custom interactive elements should preserve an accessible name and keyboard operation.
 

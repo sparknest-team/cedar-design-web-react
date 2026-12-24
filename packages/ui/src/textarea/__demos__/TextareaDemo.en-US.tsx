@@ -11,7 +11,7 @@ export default function DemoTextareaDemo() {
         placeholder="Enter multiline text"
         aria-label="Controlled text"
       />
-      <p role="status">Current value:{value || " (Empty)"}</p>
+      <p role="status">Current value: {value || " (Empty)"}</p>
       <CTextarea
         defaultValue="This is uncontrolled initial text."
         aria-label="Uncontrolled text"
@@ -23,7 +23,7 @@ export default function DemoTextareaDemo() {
         placeholder="Type leading and trailing spaces to inspect the model."
         aria-label="Trim leading and trailing whitespace"
       />
-      <p role="status">Trimmed value:{JSON.stringify(trimmed)}</p>
+      <p role="status">Trimmed value: {JSON.stringify(trimmed)}</p>
     </CSpace>
   );
 }

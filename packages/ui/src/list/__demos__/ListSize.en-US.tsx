@@ -1,28 +1,30 @@
 import { useState } from "react";
+import type { ListSize } from "@cedar-design/ui-react/list";
 
-export default function ListSize() {
-  const [size, setSize] = useState<"sm" | "md" | "lg">("md");
+export default function ListSizeDemo() {
+  const [size, setSize] = useState<ListSize>("md");
 
   return (
-    <div>
+    <CSpace direction="column" size="lg">
       <CRadioGroup
-        variant="enclosed"
-        size="sm"
-        aria-label="Row size"
         value={size}
-        options={[
-          { label: "Small", value: "sm" },
-          { label: "Medium", value: "md" },
-          { label: "Large", value: "lg" },
-        ]}
+        variant="enclosed"
+        aria-label="List size"
         onValueChange={next => {
           if (next === "sm" || next === "md" || next === "lg") setSize(next);
         }}
-      />
-      <CList size={size}>
-        <CListItem>Reception</CListItem>
-        <CListItem>South gate</CListItem>
+      >
+        <CRadio value="sm">sm</CRadio>
+        <CRadio value="md">md</CRadio>
+        <CRadio value="lg">lg</CRadio>
+      </CRadioGroup>
+      <CList size={size} header="List title">
+        <CListItem>Beijing Bytedance Technology Co., Ltd.</CListItem>
+        <CListItem>Bytedance Technology Co., Ltd.</CListItem>
+        <CListItem>Beijing Toutiao Technology Co., Ltd.</CListItem>
+        <CListItem>Beijing Volcengine Technology Co., Ltd.</CListItem>
+        <CListItem>China Beijing Bytedance Technology Co., Ltd.</CListItem>
       </CList>
-    </div>
+    </CSpace>
   );
 }

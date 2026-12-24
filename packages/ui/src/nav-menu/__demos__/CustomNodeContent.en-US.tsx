@@ -7,7 +7,7 @@ const options: NavMenuOption[] = [
     label: "Workspace",
     children: [
       { key: "inbox", label: "Inbox" },
-      { key: "docs", label: "Documentation", icon: <span>Doc</span> },
+      { key: "docs", label: "Documentation", icon: <span>Text</span> },
     ],
   },
   { type: "divider" },
@@ -16,16 +16,13 @@ const options: NavMenuOption[] = [
 
 export default function CustomNodeContent() {
   return (
-    <div style={{ width: 240, maxWidth: "100%" }}>
-      <CNavMenu
-        aria-label="Custom node content navigation"
-        options={options}
-        defaultValue="inbox"
-        renderLabel={({ option, active }) => (
-          <strong style={{ fontWeight: active ? 700 : 400 }}>{String(option.label)}</strong>
-        )}
-        renderExtra={({ option }) => (option.key === "inbox" ? <CTag>3</CTag> : null)}
-      />
-    </div>
+    <CNavMenu
+      aria-label="Custom node content navigation"
+      options={options}
+      renderLabel={({ option, active }) => (
+        <strong style={{ fontWeight: active ? 700 : 400 }}>{String(option.label)}</strong>
+      )}
+      renderExtra={({ option }) => (option.key === "inbox" ? <CTag>3</CTag> : null)}
+    />
   );
 }

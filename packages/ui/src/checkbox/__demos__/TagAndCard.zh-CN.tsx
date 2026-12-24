@@ -1,7 +1,7 @@
 const cardStyles = `
 .cedar-demo-checkbox-card {
   padding: 10px 16px;
-  border: 1px solid var(--color-border-2);
+  border: 1px solid var(--c-color-border-2);
   border-radius: 4px;
   width: 250px;
   box-sizing: border-box;
@@ -14,7 +14,7 @@ const cardStyles = `
   align-items: center;
   justify-content: center;
   border-radius: 2px;
-  border: 1px solid var(--color-border-2);
+  border: 1px solid var(--c-color-border-2);
   box-sizing: border-box;
 }
 
@@ -25,7 +25,7 @@ const cardStyles = `
 }
 
 .cedar-demo-checkbox-card-title {
-  color: var(--color-text-1);
+  color: var(--c-color-text-1);
   font-size: 14px;
   font-weight: bold;
   margin-bottom: 8px;
@@ -35,20 +35,20 @@ const cardStyles = `
 .cedar-demo-checkbox-card-checked,
 .cedar-demo-checkbox-card:hover .cedar-demo-checkbox-card-mask,
 .cedar-demo-checkbox-card-checked .cedar-demo-checkbox-card-mask {
-  border-color: var(--primary-6);
+  border-color: var(--c-primary-6);
 }
 
 .cedar-demo-checkbox-card-checked {
-  background-color: var(--color-primary-light-1);
+  background-color: var(--c-color-primary-light-1);
 }
 
 .cedar-demo-checkbox-card:hover .cedar-demo-checkbox-card-title,
 .cedar-demo-checkbox-card-checked .cedar-demo-checkbox-card-title {
-  color: var(--primary-6);
+  color: var(--c-primary-6);
 }
 
 .cedar-demo-checkbox-card-checked .cedar-demo-checkbox-card-mask-dot {
-  background-color: var(--primary-6);
+  background-color: var(--c-primary-6);
 }
 `;
 
@@ -58,7 +58,7 @@ export default function TagAndCard() {
     <CCheckbox.Group defaultValue={["1"]}>
       {["1", "2", "3"].map(value =>
         <CCheckbox key={value} value={value} renderCheckbox={({ checked }) =>
-          <CTag value={checked}>This is a tag checkbox {value}</CTag>} />)}
+          <CTag value={checked} checkable>标签复选框 {value}</CTag>} />)}
     </CCheckbox.Group>
     <div style={{ marginTop: 20 }}>
       <CCheckbox.Group defaultValue={[1]}>
@@ -66,8 +66,8 @@ export default function TagAndCard() {
           <CSpace wrap align="flex-start" className={checked ? "cedar-demo-checkbox-card cedar-demo-checkbox-card-checked" : "cedar-demo-checkbox-card"}>
             <div className="cedar-demo-checkbox-card-mask"><div className="cedar-demo-checkbox-card-mask-dot" /></div>
             <div>
-              <div className="cedar-demo-checkbox-card-title">Checkbox Card {value}</div>
-              <span>this is a text</span>
+              <div className="cedar-demo-checkbox-card-title">复选卡片 {value}</div>
+              <span>卡片描述文本</span>
             </div>
           </CSpace>} />)}
       </CCheckbox.Group>

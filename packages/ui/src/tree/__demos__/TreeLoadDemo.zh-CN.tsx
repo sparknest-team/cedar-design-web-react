@@ -1,32 +1,34 @@
-import { useRef, useState } from "react";
-import type { TreeInstance, TreeNodeData } from "@cedar-design/ui-react/tree";
+import { useState } from "react";
+import type { TreeNodeData } from "@cedar-design/ui-react/tree";
 
-async function loadTeams(department: TreeNodeData) {
-  await new Promise<void>(resolve => setTimeout(resolve, 300));
-  department.children = [
-    { value: "platform", label: "平台组", isLeaf: true },
-    { value: "product", label: "产品组", isLeaf: true },
-  ];
+function loadMore(nodeData: TreeNodeData) {
+  return new Promise<void>((resolve) => {
+    setTimeout(() => {
+      nodeData.children = [
+        { label: "叶节点", value: `${String(nodeData.value)}-1`, isLeaf: true },
+      ];
+      resolve();
+    }, 1000);
+  });
 }
 
-export default function DepartmentTeams() {
-  const tree = useRef<TreeInstance>(null);
-  const saved = useRef<TreeInstance | null>(null);
-  const [expanded, setExpanded] = useState("");
-  const [departments] = useState<TreeNodeData[]>(() => [
-    { value: "engineering", label: "工程部" },
+export default function TreeLoadDemo() {
+  const [treeData] = useState<TreeNodeData[]>(() => [
+    {
+      label: "主干 0-0",
+      value: "0-0",
+    },
+    {
+      label: "主干 0-1",
+      value: "0-1",
+      children: [
+        {
+          label: "分支 0-1-1",
+          value: "0-1-1",
+        },
+      ],
+    },
   ]);
-  function expandLoaded() {
-    const instance = saved.current ?? tree.current;
-    if (!instance) return;
-    saved.current = instance;
-    instance.expandAll();
-    setExpanded(instance.getExpandedNodes().map(node => node.label).join(" / "));
-  }
 
-  return <section>
-    <CButton size="sm" onClick={expandLoaded}>展开已加载分支</CButton>
-    <output aria-live="polite">{expanded || "暂无展开分支"}</output>
-    <CTree ref={tree} aria-label="按需加载的部门" data={departments} loadMore={loadTeams} />
-  </section>;
+  return <CTree aria-label="动态加载树" data={treeData} loadMore={loadMore} />;
 }

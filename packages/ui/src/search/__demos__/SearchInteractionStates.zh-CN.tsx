@@ -1,28 +1,35 @@
 import { useState } from "react";
 
+const inputStyle = { width: "360px", maxWidth: "100%" };
+
 export default function SearchInteractionStates() {
-  const [submitted, setSubmitted] = useState("");
-  const [state, setState] = useState("normal");
+  const [disabled, setDisabled] = useState(false);
+  const [readonly, setReadonly] = useState(false);
+
   return (
-    <div>
-      <CRadioGroup
-        variant="enclosed"
-        size="sm"
-        aria-label="字段状态"
-        value={state}
-        options={[
-          { label: "可编辑", value: "normal" },
-          { label: "禁用", value: "disabled" },
-          { label: "只读", value: "readonly" },
-          { label: "阅读", value: "reading" },
-        ]}
-        onValueChange={next => setState(String(next))}
+    <CSpace direction="column" size={16}>
+      <CSpace wrap>
+        <CCheckbox
+          checked={disabled}
+          onValueChange={(checked) => setDisabled(checked === true)}
+        >
+          disabled
+        </CCheckbox>
+        <CCheckbox
+          checked={readonly}
+          onValueChange={(checked) => setReadonly(checked === true)}
+        >
+          readonly
+        </CCheckbox>
+      </CSpace>
+      <CSearch
+        style={inputStyle}
+        placeholder="加载中"
+        aria-label="交互状态对比"
+        loading
+        disabled={disabled}
+        readOnly={readonly}
       />
-      <CSearch ariaLabel="资源关键词" readPretty={state === "reading"}
-        disabled={state === "disabled"} readOnly={state === "readonly"} defaultValue="设备 B"
-        renderRead={({ text }) => <strong>当前关键词: {text || "—"}</strong>}
-        searchButton buttonText="查询" onSearch={result => setSubmitted(result.modelValue ?? "")} />
-      <output aria-live="polite">{submitted || "—"}</output>
-    </div>
+    </CSpace>
   );
 }

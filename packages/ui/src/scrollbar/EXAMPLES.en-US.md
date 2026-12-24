@@ -16,20 +16,26 @@ Set `type` to change track presentation; `"track"` reserves visible track space 
 
 <demo src="./__demos__/ScrollbarType.en-US.tsx"></demo>
 
-### Viewport and tracks
+### Viewport and track
 
-Native attributes, `style`, `className`, and `tabIndex` apply to the inner scrolling viewport, while `outerStyle` and `outerClass` apply to the outer wrapper. Even when the outer wrapper is wider than the viewport, tracks align with the inner viewport and compute thumb ratios from its dimensions without stretching into outer whitespace. `"track"` reserves space outside the viewport, whereas `"embed"` overlays the viewport edge; dynamic axis changes remeasure while preserving content nodes and native scroll offsets. Track thickness reads the computed `--c-scrollbar-track-size` value and recalculates when themes change.
+Native attributes, `style`, `className`, and `tabIndex` apply to the inner scrolling viewport, while `outerStyle` and `outerClass` apply to the outer container. When the outer wrapper is wider than the inner viewport, tracks stay anchored to the inner viewport and measure thumb proportions along that viewport length rather than stretching into outer whitespace. `track` reserves space outside the viewport while `embed` overlays the viewport edge; two-axis corners and dynamic axis changes remeasure while preserving content nodes and native scroll offsets. Track thickness reads `--c-scrollbar-track-size` and recalculates on theme updates.
 
 ```tsx
-<CScrollbar
-  outerStyle={{ width: "100%" }}
-  style={{ width: 300, maxWidth: "100%", height: 200, overflow: "auto" }}
-  tabIndex={0}
-  role="region"
-  aria-label="Scrollable example"
->
-  <div style={{ width: 900, height: 600 }}>Content</div>
-</CScrollbar>
+import { Scrollbar } from "@cedar-design/ui-react/scrollbar";
+
+export function ViewportAndTrackExample() {
+  return (
+    <Scrollbar
+      outerStyle={{ width: "100%" }}
+      style={{ width: 300, maxWidth: "100%", height: 200, overflow: "auto" }}
+      tabIndex={0}
+      role="region"
+      aria-label="Scrollable region"
+    >
+      <div style={{ width: 900, height: 600 }}>Content</div>
+    </Scrollbar>
+  );
+}
 ```
 
 ## Lifecycle and edge cases

@@ -9,16 +9,21 @@ export default function DeliveryDetails() {
   const [plain, setPlain] = useState(false);
   return (
     <section>
-      <label>
-        <input type="checkbox" checked={plain} onChange={event => setPlain(event.target.checked)} />
+      <CCheckbox checked={plain} onValueChange={checked => setPlain(checked === true)}>
         使用普通布局
-      </label>
+      </CCheckbox>
       <CRow div={plain} gutter={[{ xs: 8, md: 24 }, 12]}>
         <CCol span={24} md={8}>
-          <label>取件人<input /></label>
+          <div style={{ display: "grid", gap: 4 }}>
+            <span>取件人</span>
+            <CInput aria-label="取件人" />
+          </div>
         </CCol>
         <CCol span={24} md={16}>
-          <label>配送备注<input /></label>
+          <div style={{ display: "grid", gap: 4 }}>
+            <span>配送备注</span>
+            <CInput aria-label="配送备注" />
+          </div>
         </CCol>
       </CRow>
       <CConfigProvider prefixCls="dispatch">

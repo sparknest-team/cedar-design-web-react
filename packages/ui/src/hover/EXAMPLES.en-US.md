@@ -2,7 +2,7 @@
 
 ## Basic examples
 
-### Hover and focus
+### Basic usage
 
 Move the pointer over the button to observe the hover state, then focus with `Tab` to observe the focus state. The button keeps its own semantics: `Hover` handles `mouseenter` / `mouseleave`, while keyboard focus is forwarded via `onFocus` / `onBlur`.
 

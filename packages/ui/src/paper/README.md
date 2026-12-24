@@ -1,6 +1,6 @@
 # Paper
 
-Paper 渲染为 div。需要键盘操作时，可在内部放置原生按钮。
+Paper 渲染为 div。需要键盘操作时，可在内部放置按钮组件。
 
 `bordered` 独立控制边框，`elevation` 默认关闭。传 true 使用 2 级阴影；传数值时四舍五入，范围为 0 至 24。
 
@@ -14,10 +14,10 @@ export default function DeliverySummary() {
   const [count, setCount] = useState(0);
   return (
     <section>
-      <label><input type="checkbox" checked={bordered} onChange={event => setBordered(event.target.checked)} />显示边框</label>
+      <CCheckbox checked={bordered} onValueChange={checked => setBordered(checked === true)}>显示边框</CCheckbox>
       <CPaper bordered={bordered} elevation={2} radius="12" width="min(100%, 24rem)" ripple>
         <h3>配送摘要</h3>
-        <button type="button" onClick={() => setCount(value => value + 1)}>添加包裹</button>
+        <CButton size="sm" onClick={() => setCount(value => value + 1)}>添加包裹</CButton>
         <output>包裹数 {count}</output>
       </CPaper>
     </section>

@@ -10,7 +10,7 @@ export default function GroupState() {
 
   return <CSpace direction="column">
     <div>
-      <p>非受控：default-value 只用于初始值</p>
+      <p>非受控：defaultValue 只用于初始值</p>
       <CRadio.Group defaultValue="a" options={options} />
     </div>
     <div>

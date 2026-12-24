@@ -12,7 +12,7 @@ Import `Color` from `@cedar-design/ui-react/color` and its styles from `@cedar-d
 - Confirming a changed draft runs `beforeCommit`. Returning `false` keeps the editor open. If the parent changes the value while a guard is pending, the pending submission is canceled. The third argument exposes the abort `signal`.
 - The field inherits `disabled` and `readOnly` independently. Pass `false` to override either setting. Use `readPretty` for a read view, `emptyText` for the empty label, and `renderRead` for custom rendering.
 
-In direct mode, use `open` and `onOpenChange` to control the picker, or use `defaultOpen` for its initial state. `popupContainer` selects where it renders. Explicit field settings take precedence over the equivalent values in `colorPickerProps.triggerProps`. [Controlled panel example](__demos__/ColorControlledPanel.en-US.tsx)
+In direct mode, use `open` and `onOpenChange` to control the picker, or use `defaultOpen` for its initial state. `popupContainer` selects where it renders. Explicit field settings take precedence over the equivalent values in `colorPickerProps.triggerProps`.
 
 Use `onValueChange` to update the controlled value. If both callbacks are supplied, `onValueChange(value)` runs before `onChange(value)`.
 

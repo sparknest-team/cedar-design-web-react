@@ -2,13 +2,13 @@ export default function AlertIcon() {
   return (
     <CSpace direction="column" size="lg" style={{ width: "100%" }}>
       <CAlert icon={<CIconFaceSmileFill aria-hidden="true" />}>
-        This is an alert with a custom icon.
+        这是一条使用自定义图标的提示。
       </CAlert>
       <CAlert
         status="default"
         icon={<CIconExclamationCircleFill aria-hidden="true" />}
       >
-        Default type can still show a custom icon via slot.
+        中性状态同样可通过 icon 属性展示自定义图标。
       </CAlert>
     </CSpace>
   );

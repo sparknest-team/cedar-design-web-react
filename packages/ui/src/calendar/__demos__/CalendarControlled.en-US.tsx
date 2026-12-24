@@ -1,31 +1,58 @@
 import { useState } from "react";
 import { cedarEnUS } from "@cedar-design/ui-react/locale";
 
-const dateFormat = new Intl.DateTimeFormat("en-US", {year: "numeric", month: "short", day: "numeric"});
+const demoCopy = {
+  hint: "Select a date or switch months",
+  selected: "Selected",
+  panel: "Panel changed to",
+  external: "Set externally to",
+};
+
+const format = (date: Date) => date.toLocaleDateString("en-US");
+const formatMonth = (date: Date) =>
+  date.toLocaleDateString("en-US", { year: "numeric", month: "long" });
 
 export default function CalendarControlled() {
-  const [value, setValue] = useState(() => new Date(2024, 1, 29));
-  const [lastSelection, setLastSelection] = useState("");
-  const [lastPanel, setLastPanel] = useState("");
-  const [allowSelect, setAllowSelect] = useState(true);
+  const [value, setValue] = useState(() => new Date());
+  const [action, setAction] = useState<"selected" | "panel" | "external">();
+  const [actionDate, setActionDate] = useState(() => new Date());
+
+  function record(kind: "selected" | "panel" | "external", date: Date) {
+    setAction(kind);
+    setActionDate(date);
+  }
+
+  function selectToday() {
+    const today = new Date();
+    setValue(today);
+    record("external", today);
+  }
+
+  function selectTomorrow() {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    setValue(tomorrow);
+    record("external", tomorrow);
+  }
+
+  const lastAction = action
+    ? `${demoCopy[action]} ${action === "panel" ? formatMonth(actionDate) : format(actionDate)}`
+    : demoCopy.hint;
 
   return (
     <CConfigProvider locale={cedarEnUS}>
-      <div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12}}>
-        <CButton size="sm" onClick={() => setValue(new Date(2024, 5, 3))}>
-          Set to June 3, 2024
-        </CButton>
-        <CCheckbox checked={allowSelect} onValueChange={checked => setAllowSelect(checked === true)}>
-          Allow selecting dates
-        </CCheckbox>
-      </div>
-      <CCalendar aria-label="Controlled calendar" panel panelWidth={320} style={{maxWidth: "100%"}}
-        value={value} allowSelect={allowSelect}
-        onChange={next => { setValue(next); setLastSelection(dateFormat.format(next)); }}
-        onPanelChange={next => setLastPanel(dateFormat.format(next))} />
-      <p>Selected value <output aria-label="Selected value">{dateFormat.format(value)}</output></p>
-      <p>Selection event <output aria-label="Selection event">{lastSelection || "—"}</output></p>
-      <p>Panel event <output aria-label="Panel event">{lastPanel || "—"}</output></p>
+      <CSpace wrap>
+        <CButton onClick={selectToday}>Select today</CButton>
+        <CButton onClick={selectTomorrow}>Select tomorrow</CButton>
+      </CSpace>
+      <CCalendar
+        value={value}
+        onValueChange={setValue}
+        style={{ margin: "12px 0" }}
+        onChange={(date) => record("selected", date)}
+        onPanelChange={(date) => record("panel", date)}
+      />
+      <CAlert status="info">{lastAction}</CAlert>
     </CConfigProvider>
   );
 }

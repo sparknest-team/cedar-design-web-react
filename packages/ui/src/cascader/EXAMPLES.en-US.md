@@ -1,4 +1,4 @@
-Select from hierarchical option trees across multiple columns, supporting single-value, multi-value, and full-path models via `value` and `onValueChange`.
+Hierarchical option selection across multiple columns, supporting single-value, multi-value, and full-path models via `value` and `onValueChange`.
 
 In direct multi-select mode, the dropdown displays candidate columns while the field manages selected tags, single-item removal, and clearing; confirmation editors maintain a draft with a selected-count summary and clear action, committing only on confirm. When cascading multi-select toggles a parent option, only selectable descendants update and already selected disabled descendants are retained.
 
@@ -6,7 +6,7 @@ In direct multi-select mode, the dropdown displays candidate columns while the f
 
 ### Basic usage
 
-Drill down through region columns and select a leaf node to close the popup and populate the field, with the active value shown below.
+Select through region columns and pick a leaf node to close the popup and populate the full path, with the current value displayed below.
 
 <demo src="./__demos__/BasicRegion.en-US.tsx"></demo>
 
@@ -14,7 +14,7 @@ Drill down through region columns and select a leaf node to close the popup and 
 
 ### Appearance configuration comparison
 
-Pick an axis to compare all available `variant`, `size`, or `status` options side by side while sharing the same model value and remaining configuration.
+Choose an axis to compare all available `variant`, `size`, or `status` values side by side while sharing the same content and model value.
 
 <demo src="./__demos__/FieldAppearance.en-US.tsx"></demo>
 
@@ -28,7 +28,7 @@ Switch `size` and `variant` to compare populated, clearable, and single-line mul
 
 ### Multiple
 
-Set `multiple` to enable multi-selection, which also turns on text filtering by default.
+Set `multiple` to enable multi-selection, which turns on search filtering by default.
 
 <demo src="./__demos__/MultipleRegions.en-US.tsx"></demo>
 
@@ -46,11 +46,11 @@ Set `pathMode` to store and emit the full root-to-node path array; child columns
 
 ### Managing selected items
 
-Confirmation multi-select editors provide a selected count and clear action at the top of the panel: removable tags let users prune items in the draft, canceling or closing restores the committed value, and confirming publishes updates via `onValueChange`. Disabled selections remain intact when clearing, and the panel clear action operates independently of the field clear icon.
+Confirmation multi-select editor panels display a selected-count summary, removable tags, and a clear action above the option columns. Removing items or clearing updates the draft first: closing or cancelling restores the committed value, while confirming submits the draft. Selected disabled items are preserved, actions pause while an asynchronous `beforeCommit` guard is pending, and the panel clear action remains independent of the field clear icon.
 
 ### Clearable
 
-Set `clearable` to show a clear button that removes selectable values from the field.
+Set `clearable` to allow clearing selectable values from the field.
 
 <demo src="./__demos__/ClearRegion.en-US.tsx"></demo>
 
@@ -58,13 +58,13 @@ Set `clearable` to show a clear button that removes selectable values from the f
 
 ### Filterable
 
-Enable `filterable` so users can type a query to search matching option paths.
+Enable `filterable` so users can search matching option paths in the input field.
 
 <demo src="./__demos__/FilterRegions.en-US.tsx"></demo>
 
 ### Case Sensitive
 
-`caseSensitive` defaults to `false` for built-in local path matching; combine with `searchFields` (`'label'`, `'value'`) or override matching entirely with a custom `filterOption` callback.
+`caseSensitive` defaults to `false` for built-in local path matching; combine with `searchFields` (`'label'`, `'value'`) or override matching with a custom `filterOption` callback.
 
 <demo src="./__demos__/CaseSensitiveSearch.en-US.tsx"></demo>
 
@@ -78,7 +78,7 @@ Supply `formatLabel` to customize how the selected option path is formatted insi
 
 ### Interaction state comparison
 
-Toggle `disabled`, `readOnly`, and `status="danger"` from external controls to compare editability and visual feedback; error styling alone does not trigger validation.
+Toggle `disabled` and `readOnly` outside the field to compare editability and interaction feedback.
 
 <demo src="./__demos__/InteractiveStates.en-US.tsx"></demo>
 
@@ -86,13 +86,17 @@ Toggle `disabled`, `readOnly`, and `status="danger"` from external controls to c
 
 ### Passthrough Options
 
-Forward popup positioning and offset settings via `triggerProps` while `Cascader` retains ownership of controlled `open` / `onOpenChange` and disabled behavior.
+Use `CascaderTriggerOptions` to type `triggerProps` for popup placement and offset while `Cascader` retains ownership of `open` / `onOpenChange`, top-level `popupContainer`, and disabled state.
+
+```ts
+import type { CascaderTriggerOptions } from "@cedar-design/ui-react/cascader";
+```
 
 <demo src="./__demos__/PopupPlacement.en-US.tsx"></demo>
 
 ### Copying and editing
 
-With `openTriggerTarget="icon"`, the input area stays free for typing or copying existing text while only the suffix button toggles the popup.
+With `openTriggerTarget="icon"`, use the input area to edit or copy text and the suffix button to open the popup.
 
 <demo src="./__demos__/OpenTriggerTarget.en-US.tsx"></demo>
 
@@ -100,18 +104,18 @@ With `openTriggerTarget="icon"`, the input area stays free for typing or copying
 
 ### Loading
 
-Set `loading` to show a pending state in the field and popup while preserving existing values and pausing selection, clearing, and tag removal.
+Set `loading` to display a pending state in the field and dropdown.
 
 <demo src="./__demos__/LoadingRegions.en-US.tsx"></demo>
 
 ### Load More
 
-Use `loadMore(option, done)` to lazily load children for non-leaf branches (`isLeaf !== true`): pass `done(children)` on success or `done()` to end waiting and allow retry, while replacing `options` invalidates stale callbacks.
+Use `loadMore(option, done)` to lazily load children for non-leaf branches (`isLeaf !== true`): call `done(children)` on success or `done()` to end waiting and allow retry, while replacing `options` invalidates stale callbacks.
 
 <demo src="./__demos__/load-more.en-US.tsx"></demo>
 
 ### Async Devices
 
-Map custom keys with `fieldNames` and resolve preselected path IDs into human-readable labels once asynchronous device options finish loading.
+Map custom keys with `fieldNames` and resolve preselected path IDs into labels once asynchronous device options finish loading.
 
 <demo src="./__demos__/async-devices.en-US.tsx"></demo>

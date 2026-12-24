@@ -1,3 +1,3 @@
 export default function AlertBasic() {
-  return <CAlert>This is an info alert.</CAlert>;
+  return <CAlert>这是一条信息提示。</CAlert>;
 }

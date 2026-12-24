@@ -15,20 +15,15 @@ export default function RipplePreference() {
         Context.enableRipple = original.current;
     };
   }, []);
-  function change(enabled: boolean) {
+  function change(next: boolean) {
     original.current ??= Context.enableRipple;
-    Context.enableRipple = enabled;
+    Context.enableRipple = next;
   }
   return (
     <div>
-      <label>
-        <input
-          type="checkbox"
-          checked={enabled}
-          onChange={(event) => change(event.target.checked)}
-        />
+      <CCheckbox checked={enabled} onValueChange={(next) => change(next === true)}>
         Enable ripple effects
-      </label>
+      </CCheckbox>
       <CButton>Preview ripple</CButton>
     </div>
   );

@@ -18,7 +18,7 @@ export default function Draggable() {
         }}>
         <p>拖动标题时按 D 开关拖动，按 F 开关全屏。关闭后可以重新打开。</p>
         <CSpace wrap>
-          <CButton onClick={() => setDraggable(value => !value)}>{draggable ? "禁用拖动" : "启用拖动"}</CButton>
+          <CButton onClick={() => setDraggable(value => !value)}>{draggable ? "停用拖动" : "启用拖动"}</CButton>
           <CButton onClick={() => setFullscreen(value => !value)}>{fullscreen ? "退出全屏" : "进入全屏"}</CButton>
         </CSpace>
         <p role="status">{draggable ? "允许拖动" : "拖动已停止"}</p>

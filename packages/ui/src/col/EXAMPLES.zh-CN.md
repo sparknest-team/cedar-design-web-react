@@ -10,7 +10,7 @@
 
 ### 列宽与偏移
 
-调整 `span` 与 `offset` 并切换阅读方向，观察偏移从逻辑行内起点计算并在 RTL 下自动镜像。
+调整 `span` 与 `offset`，观察列宽与逻辑行内起点偏移的变化。
 
 <demo src="./__demos__/ColSpan.zh-CN.tsx"></demo>
 
@@ -18,7 +18,7 @@
 
 ### 弹性比例与固定宽度
 
-通过 `flex` 在同一行比较 1:2 弹性比例与固定像素宽度的列。
+通过 `flex` 组合 1:2 弹性比例或固定像素宽度与自适应宽度。
 
 <demo src="./__demos__/ColFlex.zh-CN.tsx"></demo>
 
@@ -32,6 +32,6 @@
 
 ### 排序与零值恢复
 
-切换 `offset` 和视觉 `order`，关闭后通过 `0` 恢复原位；`order` 仅改变视觉顺序，保持 DOM 与键盘阅读顺序不变。
+切换视觉 `order`，关闭倒序后各列通过 `order={0}` 恢复原顺序；`order` 仅改变视觉顺序，保持 DOM 与键盘阅读顺序不变。
 
 <demo src="./__demos__/ColOrder.zh-CN.tsx"></demo>

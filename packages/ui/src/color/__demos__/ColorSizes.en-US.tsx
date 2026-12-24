@@ -1,13 +1,17 @@
-const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
+import { useState } from "react";
 
 export default function ColorSizes() {
+  const [value, setValue] = useState("#165DFF");
+  const update = (next: string | null | undefined) => {
+    if (typeof next === "string") setValue(next);
+  };
+
   return (
-    <CSpace wrap align="flex-start" size={12}>
-      {sizes.map(size => <div key={size}>
-        <p style={{ margin: "0 0 4px" }}>{size}</p>
-        <CColor aria-label={"Swatch size " + size}
-          size={size} defaultValue="#3C7EFF" showText editMode="direct" />
-      </div>)}
+    <CSpace>
+      <CColor aria-label="Extra-small color field" value={value} onValueChange={update} size="xs" />
+      <CColor aria-label="Small color field" value={value} onValueChange={update} size="sm" />
+      <CColor aria-label="Medium color field" value={value} onValueChange={update} size="md" showText />
+      <CColor aria-label="Large color field" value={value} onValueChange={update} size="lg" showText />
     </CSpace>
   );
 }

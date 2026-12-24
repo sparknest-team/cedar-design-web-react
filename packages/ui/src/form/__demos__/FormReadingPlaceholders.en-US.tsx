@@ -31,7 +31,7 @@ export default function FormReadingPlaceholders() {
           aria-label="Empty placeholder text"
           value={emptyText}
           options={[
-            { label: "Default “-”", value: "-" },
+            { label: "Use default “-”", value: "-" },
             { label: "Use “No data”", value: "No data" },
           ]}
           onValueChange={next => setEmptyText(String(next))}

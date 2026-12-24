@@ -1,18 +1,16 @@
-import { useState } from "react";
-
 export default function Suffix() {
-  const [bookmarked, setBookmarked] = useState(false);
   return (
     <CTabs>
-      <CTabs.TabsNavs aria-label="配送进度"
-        suffix={<CCheckbox size="sm" checked={bookmarked} onValueChange={value => setBookmarked(value === true)}>收藏运单</CCheckbox>}>
-        <CTabs.TabNav name="overview" title="概览" />
-        <CTabs.TabNav name="tracking" title="物流" />
-      </CTabs.TabsNavs>
-      <CTabs.TabsItems>
-        <CTabs.TabItem name="overview">订单已确认。</CTabs.TabItem>
-        <CTabs.TabItem name="tracking">包裹已从仓库发出。</CTabs.TabItem>
-      </CTabs.TabsItems>
+      <CTabsNavs suffix={<CButton>操作</CButton>}>
+        <CTabNav name="1" title="标签 1" />
+        <CTabNav name="2" title="标签 2" />
+        <CTabNav name="3" title="标签 3" />
+      </CTabsNavs>
+      <CTabsItems>
+        <CTabItem name="1">标签面板 1 内容</CTabItem>
+        <CTabItem name="2">标签面板 2 内容</CTabItem>
+        <CTabItem name="3">标签面板 3 内容</CTabItem>
+      </CTabsItems>
     </CTabs>
   );
 }

@@ -48,5 +48,3 @@ export default function DeliveryEditor() {
 ## 自定义必填空值
 
 在必填字段上配置组件的 `emptyValues`，可以将未勾选的 `false` 或未分配的 `0` 视为空。表单仍保留原始模型值。
-
-[查看完整示例](./__demos__/ChoiceRequiredValues.zh-CN.tsx)

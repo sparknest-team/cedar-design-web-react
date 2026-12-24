@@ -1,97 +1,271 @@
-import { useState } from "react";
-import { useTableColumnManager } from "@cedar-design/ui-react/table-column-manager";
+import { useEffect, useRef, useState } from "react";
+import {
+  useTableColumnManager,
+  type ColumnDefinitions,
+  type ManagedTableColumn,
+} from "@cedar-design/ui-react/table-column-manager";
 
-const columns = [
-  { dataIndex: "id", title: "订单编号", width: 116, fixed: "left" as const, manager: { required: true } },
+const STORAGE_KEY = "cedar-demo:table-column-manager:with-table-header-menu";
+
+const priorityColor = (value: string) => {
+  if (value === "P0") return "red";
+  if (value === "P1") return "orange";
+  return "gray";
+};
+
+const statusColor = (value: string) => {
+  if (value === "进行中") return "blue";
+  if (value === "已完成") return "green";
+  if (value === "已阻塞") return "red";
+  return "gray";
+};
+
+const defaultColumns: ManagedTableColumn[] = [
   {
-    title: "履约",
+    title: "基本信息",
     children: [
-      { dataIndex: "carrier", title: "承运商", width: 136 },
-      { dataIndex: "status", title: "状态", width: 120 },
+      {
+        dataIndex: "priority",
+        title: "优先级",
+        manager: { required: true },
+        fixed: "left",
+        width: 120,
+        render: ({ record }) => (
+          <CTag color={priorityColor(String(record.priority))} size="sm">
+            {String(record.priority)}
+          </CTag>
+        ),
+      },
+      {
+        dataIndex: "name",
+        title: "名称",
+        minWidth: 200,
+      },
+      {
+        dataIndex: "bizLine",
+        title: "业务线",
+        width: 120,
+      },
+    ],
+  },
+  {
+    title: "人员与状态",
+    children: [
+      {
+        dataIndex: "owner",
+        title: "负责人",
+        width: 100,
+      },
+      {
+        dataIndex: "updatedAt",
+        title: "更新时间",
+        minWidth: 140,
+      },
+      {
+        dataIndex: "status",
+        title: "状态",
+        fixed: "right",
+        width: 120,
+        render: ({ record }) => (
+          <CTag color={statusColor(String(record.status))} size="sm">
+            {String(record.status)}
+          </CTag>
+        ),
+      },
     ],
   },
 ];
-const candidates = [
+
+const columnDefinitions: ColumnDefinitions = [
   {
-    key: "delivery",
-    title: "配送信息",
+    key: "base",
+    title: "基本信息",
     children: [
-      { dataIndex: "carrier", title: "承运商" },
+      {
+        dataIndex: "priority",
+        title: "优先级",
+        tip: "必选规则来自 defaultColumns",
+      },
+      { dataIndex: "name", title: "名称" },
+      { dataIndex: "bizLine", title: "业务线" },
+      {
+        dataIndex: "description",
+        title: "任务描述",
+        tip: "候选的新列，通过 createColumn 设置特殊宽度",
+      },
+    ],
+  },
+  {
+    key: "people",
+    title: "人员与状态",
+    children: [
+      { dataIndex: "owner", title: "负责人" },
+      { dataIndex: "updatedAt", title: "更新时间" },
       { dataIndex: "status", title: "状态" },
-      { dataIndex: "zone", title: "配送区域" },
+      { dataIndex: "deadline", title: "截止时间" },
     ],
   },
 ];
-const orders = [
+
+const data = [
   {
-    key: "R42",
-    id: "R42",
-    carrier: "城市快递",
-    status: "待发货",
-    zone: "东区",
+    key: "A",
+    priority: "P0",
+    name: "任务 A",
+    bizLine: "交易",
+    description: "修复支付链路并补充异常监控",
+    owner: "张三",
+    updatedAt: "2026-07-21 10:30",
+    status: "进行中",
+    deadline: "2026-08-10",
+  },
+  {
+    key: "B",
+    priority: "P1",
+    name: "任务 B",
+    bizLine: "物流",
+    description: "优化仓配系统的库存同步效率",
+    owner: "李四",
+    updatedAt: "2026-07-22 14:00",
+    status: "已完成",
+    deadline: "2026-08-05",
+  },
+  {
+    key: "C",
+    priority: "P0",
+    name: "任务 C",
+    bizLine: "交易",
+    description: "排查高峰期订单重复提交问题",
+    owner: "王五",
+    updatedAt: "2026-07-25 09:15",
+    status: "已阻塞",
+    deadline: "2026-08-12",
   },
 ];
-const storageKey = "cedar-table-column-manager-demo-zh-CN";
 
 export default function ColumnManagerGrouped() {
-  const manager = useTableColumnManager({ defaultColumns: columns, columnDefinitions: candidates });
-  const { restore } = manager;
-  const [message, setMessage] = useState("");
+  const [fit, setFit] = useState(true);
+  const [tableLayout, setTableLayout] = useState<"fixed" | "auto">("fixed");
+  const storageReady = useRef(false);
 
-  async function restoreSaved() {
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (!saved) {
-        setMessage("没有已保存的布局");
-        return;
+  const manager = useTableColumnManager({
+    defaultColumns,
+    columnDefinitions,
+    columnDefaults: { width: 140, ellipsis: true },
+    createColumn: definition =>
+      definition.dataIndex === "description"
+        ? {
+            dataIndex: definition.dataIndex,
+            title: definition.title,
+            minWidth: 240,
+            width: undefined,
+          }
+        : { dataIndex: definition.dataIndex, title: definition.title },
+  });
+
+  const { restore, state } = manager;
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw && active) await restore(JSON.parse(raw));
+      } catch {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } finally {
+        if (active) storageReady.current = true;
       }
-      await restore(JSON.parse(saved));
-      setMessage("已恢复列布局");
-    } catch {
-      setMessage("无法恢复列布局");
-    }
-  }
-  function save() {
+    })();
+    return () => {
+      active = false;
+    };
+  }, [restore]);
+
+  useEffect(() => {
+    if (!storageReady.current) return;
     try {
-      localStorage.setItem(storageKey, JSON.stringify(manager.state));
-      setMessage("已保存列布局");
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
-      setMessage("无法保存列布局");
+      // Ignore storage quota errors in preview environments.
     }
-  }
+  }, [state]);
+
+  const resetToDefault = () => {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage errors.
+    }
+    manager.resetToDefault();
+  };
 
   return (
-    <CSpace direction="column" size={12}>
-      <CSpace wrap size={8}>
-        <CButton size="sm" variant="outline" onClick={save}>保存列布局</CButton>
-        <CButton size="sm" variant="outline" onClick={restoreSaved}>恢复列布局</CButton>
-        <CButton
-          size="sm"
-          variant="outline"
-          onClick={() => {
-            manager.resetToDefault();
-            setMessage("已恢复默认列");
-          }}
-        >
-          重置列
+    <CSpace direction="column" size="md">
+      <CAlert status="info" showIcon={false}>
+        分组列示例：左侧 <code>优先级</code> 冻结，右侧 <code>状态</code> 冻结；<code>名称</code>、
+        <code>更新时间</code> 只设 <code>minWidth</code> 作为弹性列。<code>fit</code> 开启时剩余空间按最小宽度比例分给弹性列；
+        <code>tableLayout=&quot;auto&quot;</code> 时列宽交给浏览器按内容分配，切换为 <code>fixed</code> 布局可拖拽调宽。
+      </CAlert>
+
+      <CSpace wrap size={16} align="center">
+        <CButton status="secondary" size="sm" onClick={manager.open}>
+          列管理
         </CButton>
+        <CLink onClick={resetToDefault}>重置</CLink>
+        <CSwitch
+          value={fit}
+          onValueChange={val => setFit(Boolean(val))}
+          checkedText="fit"
+          uncheckedText="fit"
+          size="sm"
+          aria-label="自适应列宽"
+        />
+        <CSwitch
+          value={tableLayout === "fixed"}
+          onValueChange={val => setTableLayout(val ? "fixed" : "auto")}
+          checkedText="fixed"
+          uncheckedText="auto"
+          size="sm"
+          aria-label="表格布局"
+        />
+        <span style={{ color: "var(--c-color-text-3)", marginLeft: 8 }}>
+          当前 {manager.leafColumns.length} 列
+        </span>
       </CSpace>
-      <output aria-live="polite">{message}</output>
+
+      <CSpace wrap size={8} align="center">
+        {manager.leafColumns.map(col => (
+          <CTag key={col.dataIndex} size="sm" color="gray">
+            {col.title}
+            {col.width ? ` · ${col.width}px` : ""}
+            {col.fixed ? `（${col.fixed === "left" ? "左冻" : "右冻"}）` : ""}
+          </CTag>
+        ))}
+      </CSpace>
+
       <CTable
-        data={orders}
         columns={manager.columns}
-        extraColumn={{ fixed: "right", width: 48 }}
-        pagination={false}
+        extraColumn
         columnResizable
+        data={data}
+        pagination={false}
+        bordered={{ cell: true, headerCell: true }}
+        fit={fit}
+        tableLayout={tableLayout}
+        size="xs"
         onColumnResize={manager.handleColumnResize}
         renderExtraHeader={() => (
-          <CButton size="xs" variant="text" onClick={manager.open} aria-label="管理分组列">
-            ⚙
+          <CButton variant="text" size="xs" aria-label="管理列" onClick={manager.open}>
+            <CIconSettings />
           </CButton>
         )}
-        renderActions={({ column, dataIndex }) => <manager.HeaderAction column={column} {...manager.columnActions(dataIndex)} />}
+        renderActions={({ column, dataIndex }) => (
+          <manager.HeaderAction column={column} {...manager.columnActions(dataIndex)} />
+        )}
       />
-      <CTableColumnManager ref={manager.managerRef} {...manager.managerProps} drawerTitle="管理分组列" />
+
+      <CTableColumnManager ref={manager.managerRef} {...manager.managerProps} />
     </CSpace>
   );
 }

@@ -48,5 +48,3 @@ Changing between controlled and uncontrolled mode while `beforeChange` is pendin
 ## Custom empty values for required fields
 
 Set `emptyValues` on each required control to treat unchecked `false` or unassigned `0` as empty. The form keeps the original model value.
-
-[View the complete example](./__demos__/ChoiceRequiredValues.en-US.tsx)

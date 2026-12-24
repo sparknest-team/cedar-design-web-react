@@ -17,19 +17,19 @@ export default function BadgePositions() {
     <CSpace direction="column" size={24}>
       <CSpace wrap>
         <CButton onClick={() => setOffset((value) => value + 1)}>
-          Offset +1
+          偏移 +1
         </CButton>
         <CButton onClick={() => setOffset((value) => value - 1)}>
-          Offset -1
+          偏移 -1
         </CButton>
-        <CButton onClick={() => setOffset(0)}>Reset</CButton>
+        <CButton onClick={() => setOffset(0)}>重置</CButton>
         <CSwitch
           value={dot}
           onValueChange={(value) => setDot(value === true)}
-          aria-label="Toggle dot"
+          aria-label="切换圆点"
         />
       </CSpace>
-      <output aria-live="polite">Offset: {offset}px</output>
+      <output aria-live="polite">当前偏移：{offset}px</output>
       <CSpace wrap size={32}>
         {positions.map((position) => (
           <CBadge

@@ -13,14 +13,14 @@ export default function BadgeInline() {
             mode="inline"
             inlinePosition={position}
             content={9}
-            description="Messages"
+            description="消息"
           />
           <CBadge
             mode="inline"
             inlinePosition={position}
             dot
             content={9}
-            description="Messages"
+            description="消息"
           />
         </CSpace>
       ))}

@@ -20,6 +20,6 @@
 
 ### 根部与嵌套
 
-切换弹层挂载位置后，菜单仍使用触发位置的主题。浅色边界替换预设，但继承外层覆盖值。
+通过 `ThemeProvider` 为局部子树设定主题并支持嵌套覆盖；挂载到 `body` 的下拉弹层也会自动继承所属主题。
 
 <demo src="../theme-provider/__demos__/ThemeNested.zh-CN.tsx"></demo>

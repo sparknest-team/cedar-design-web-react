@@ -1,16 +1,29 @@
-import { useId } from "react";
-
-export default function GuideContents() {
-  const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const container = "guide-" + id;
-  return <section>
-    <CAnchor role="navigation" aria-label="配送指南" scrollContainer={"#" + container} changeHash={false}>
-      <CAnchor.Link href={"#" + container + "-prepare"} title="准备包裹" />
-      <CAnchor.Link href={"#" + container + "-pickup"} title="安排取件" />
+export default function AnchorDemo() {
+  return (
+    <CAnchor showBackground={false}>
+      <CAnchorLink href="#anchor-AnchorDemo">基础用法</CAnchorLink>
+      <CAnchorLink href="#anchor-AnchorIndicators">无轴线模式</CAnchorLink>
+      <CAnchorLink
+        href="#anchor-AnchorAffix"
+        sublist={
+          <>
+            <CAnchorLink
+              href="#anchor-AnchorBoundary"
+              sublist={
+                <>
+                  <CAnchorLink href="#anchor-AnchorBoundary-1">滚动边界 1</CAnchorLink>
+                  <CAnchorLink href="#anchor-AnchorHash-1">哈希模式 1</CAnchorLink>
+                </>
+              }
+            >
+              滚动边界
+            </CAnchorLink>
+            <CAnchorLink href="#anchor-AnchorHash">是否改变 hash</CAnchorLink>
+          </>
+        }
+      >
+        固钉位置
+      </CAnchorLink>
     </CAnchor>
-    <div id={container} style={{height: 160, overflowY: "auto"}}>
-      <section id={container + "-prepare"} style={{minHeight: 180}}><h3>准备包裹</h3></section>
-      <section id={container + "-pickup"} style={{minHeight: 180}}><h3>安排取件</h3></section>
-    </div>
-  </section>;
+  );
 }

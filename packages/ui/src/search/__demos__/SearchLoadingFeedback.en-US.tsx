@@ -1,19 +1,22 @@
-import { useState } from "react";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
+const inputStyle = { width: "360px", maxWidth: "100%" };
 
 export default function SearchLoadingFeedback() {
-  const [submitted, setSubmitted] = useState("");
-  const [loading, setLoading] = useState(false);
   return (
-    <CConfigProvider locale={cedarEnUS}>
-      <div>
-        <CCheckbox checked={loading} onValueChange={checked => setLoading(checked === true)}>
-          Show loading state
-        </CCheckbox>
-        <CSearch label="Ticket keyword" searchButton buttonText="Find" loading={loading}
-          onSearch={result => setSubmitted(result.modelValue ?? "")} />
-        <output aria-live="polite">{submitted || "—"}</output>
-      </div>
-    </CConfigProvider>
+    <CSpace direction="column">
+      <CSearch style={inputStyle} placeholder="Loading" aria-label="Loading" loading />
+      <CSearch
+        style={inputStyle}
+        placeholder="Button loading"
+        aria-label="Button loading"
+        searchButton
+        loading
+      />
+      <CSearch
+        style={inputStyle}
+        defaultValue="Read-only content"
+        aria-label="Read-only content"
+        readOnly
+      />
+    </CSpace>
   );
 }

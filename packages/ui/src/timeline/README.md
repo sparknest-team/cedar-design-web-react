@@ -6,7 +6,7 @@ import { useState } from "react";
 export default function DeliveryHistory() {
   const [reverse, setReverse] = useState(false);
   return <section>
-    <label><input type="checkbox" checked={reverse} onChange={event => setReverse(event.target.checked)}/>最新事件优先</label>
+    <CCheckbox checked={reverse} onValueChange={value => setReverse(value === true)}>最新事件优先</CCheckbox>
     <CTimeline aria-label="配送记录" reverse={reverse} pending="等待送达">
       <CTimeline.Item label="09:00">订单已确认</CTimeline.Item>
       <CTimeline.Item label="11:30">包裹已发出</CTimeline.Item>

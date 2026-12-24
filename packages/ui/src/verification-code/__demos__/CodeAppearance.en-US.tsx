@@ -1,31 +1,29 @@
-import { useState } from "react";
-
-export default function CompareCodeMask() {
-  const [masked, setMasked] = useState(true);
-  const [code, setCode] = useState<string | null>("2486");
+export default function CodeAppearance() {
   return (
-    <CSpace direction="column" size={12}>
-      <CCheckbox checked={masked} onValueChange={(next) => setMasked(next === true)}>
-        Mask characters
-      </CCheckbox>
+    <div style={{ display: "flex", flexDirection: "column", gap: 20, maxWidth: 420 }}>
       <CVerificationCode
-        aria-label="Outline code"
+        defaultValue="1234"
         length={4}
-        variant="outline"
-        masked={masked}
-        maskSymbol="•"
-        value={code}
-        onValueChange={setCode}
+        masked
+        maskSymbol="*"
+        aria-label="Masked verification code"
       />
       <CVerificationCode
-        aria-label="Filled code"
+        defaultValue="1234"
         length={4}
         variant="filled"
-        masked={masked}
-        maskSymbol="*"
-        value={code}
-        onValueChange={setCode}
+        size="lg"
+        align="start"
+        gutter={12}
+        aria-label="Filled verification code"
       />
-    </CSpace>
+      <CVerificationCode
+        defaultValue="12"
+        length={4}
+        variant="standard"
+        status="primary"
+        aria-label="Standard verification code"
+      />
+    </div>
   );
 }

@@ -61,19 +61,32 @@ import { useState } from "react";
 export default function HandoverForm() {
   const [submitted, setSubmitted] = useState("");
   const [previewStatus, setPreviewStatus] = useState("");
-  return <form onSubmit={event => {
-    event.preventDefault();
-    setSubmitted(String(new FormData(event.currentTarget).get("location") ?? ""));
-  }} onReset={() => setSubmitted("")}>
-    <label>交接地点<input name="location" defaultValue="收货区" /></label>
-    <CButton htmlType="submit">提交地点</CButton>
-    <CButton htmlType="reset">重置地点</CButton>
-    <CButton focusable={false}>跳过键盘聚焦</CButton>
-    <CButton onFocus={() => setPreviewStatus("预览按钮已聚焦")} onBlur={() => setPreviewStatus("预览按钮已失焦")}
-      onClick={() => setPreviewStatus("已触发预览")}>预览地点</CButton>
-    <output aria-live="polite">{submitted}</output>
-    <output aria-live="polite">{previewStatus}</output>
-  </form>;
+  return (
+    <CForm
+      onSubmit={(_result, event) => {
+        setSubmitted(String(new FormData(event.currentTarget).get("location") ?? ""));
+      }}
+      onReset={() => setSubmitted("")}
+    >
+      <CFormItem label="交接地点">
+        <CInput name="location" defaultValue="收货区" />
+      </CFormItem>
+      <CSpace wrap size={12}>
+        <CButton htmlType="submit">提交地点</CButton>
+        <CButton htmlType="reset">重置地点</CButton>
+        <CButton focusable={false}>跳过键盘聚焦</CButton>
+        <CButton
+          onFocus={() => setPreviewStatus("预览按钮已聚焦")}
+          onBlur={() => setPreviewStatus("预览按钮已失焦")}
+          onClick={() => setPreviewStatus("已触发预览")}
+        >
+          预览地点
+        </CButton>
+      </CSpace>
+      <output aria-live="polite">{submitted}</output>
+      <output aria-live="polite">{previewStatus}</output>
+    </CForm>
+  );
 }
 ```
 
@@ -107,17 +120,19 @@ export default function GroupContent() {
   const [vertical, setVertical] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  return <section style={{ display: "grid", justifyItems: "start", gap: 16 }}>
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-      <label><input type="checkbox" checked={stacked} onChange={event => setStacked(event.target.checked)} />图标与文字上下排列</label>
-      <label><input type="checkbox" checked={vertical} onChange={event => setVertical(event.target.checked)} />纵向按钮组</label>
-      <label><input type="checkbox" checked={loading} onChange={event => setLoading(event.target.checked)} />保存按钮加载中</label>
-    </div>
-    <CButton.Group aria-label="保存或取消" status="primary" stacked={stacked} vertical={vertical}>
-      <CButton icon={<CIconCheck />} loading={loading}>保存</CButton>
-      <CButton icon={<CIconClose />}>取消</CButton>
-    </CButton.Group>
-  </section>;
+  return (
+    <CSpace direction="column" size={16}>
+      <CSpace wrap>
+        <CCheckbox checked={stacked} onValueChange={next => setStacked(next === true)}>图标与文字上下排列</CCheckbox>
+        <CCheckbox checked={vertical} onValueChange={next => setVertical(next === true)}>纵向按钮组</CCheckbox>
+        <CCheckbox checked={loading} onValueChange={next => setLoading(next === true)}>保存按钮加载中</CCheckbox>
+      </CSpace>
+      <CButton.Group aria-label="保存或取消" status="primary" stacked={stacked} vertical={vertical}>
+        <CButton icon={<CIconCheck />} loading={loading}>保存</CButton>
+        <CButton icon={<CIconClose />}>取消</CButton>
+      </CButton.Group>
+    </CSpace>
+  );
 }
 ```
 
@@ -130,11 +145,23 @@ export default function ButtonFeedback() {
   const [ripple, setRipple] = useState(true);
   const [elevation, setElevation] = useState(0);
 
-  return <section style={{ display: "grid", justifyItems: "start", gap: 16 }}>
-    <label><input type="checkbox" checked={ripple} onChange={event => setRipple(event.target.checked)} />水波反馈</label>
-    <label>阴影层级 <input type="range" min={0} max={24} value={elevation}
-      onChange={event => setElevation(event.target.valueAsNumber)} /> <output>{elevation}</output></label>
-    <CButton variant="default" ripple={ripple} elevation={elevation}>点击比较反馈</CButton>
-  </section>;
+  return (
+    <CSpace direction="column" size={16}>
+      <CSpace wrap align="center">
+        <CCheckbox checked={ripple} onValueChange={next => setRipple(next === true)}>水波反馈</CCheckbox>
+        <label>
+          阴影层级
+          <CInputNumber
+            min={0}
+            max={24}
+            value={elevation}
+            onValueChange={next => setElevation(typeof next === "number" ? next : 0)}
+            aria-label="按钮阴影层级"
+          />
+        </label>
+      </CSpace>
+      <CButton variant="default" ripple={ripple} elevation={elevation}>点击比较反馈</CButton>
+    </CSpace>
+  );
 }
 ```

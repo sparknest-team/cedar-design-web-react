@@ -12,8 +12,8 @@ export default function IconAppearance() {
       <section style={{ minWidth: 0, maxWidth: "100%" }} data-comparison-scene="color">
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>图标颜色</h4>
         <CSpace wrap align="center" size={24}>
-          <CIcon size={28} color="var(--c-color-primary)"><CIconCheckCircle /></CIcon>
-          <CIcon size={28} color="var(--c-color-success)"><CIconCheckCircle /></CIcon>
+          <CIcon size={28} color="var(--c-primary-6)"><CIconCheckCircle /></CIcon>
+          <CIcon size={28} color="var(--c-success-6)"><CIconCheckCircle /></CIcon>
         </CSpace>
       </section>
     </div>

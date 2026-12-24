@@ -1,16 +1,13 @@
-# Resource Cards
+# Resource cards
 
-Responsive card grid tailored for charging clusters, edge gateways, and compute nodes where visual health metrics outweigh dense tabular columns.
+## When to use
 
-## Recommended Component Combination
+Use resource cards when users visually scan device load bars, online status tags, and capability labels across gateways or stations rather than comparing dense tabular numbers.
 
-| Responsibility | Components | Notes |
-| --- | --- | --- |
-| Search & status filter | `CSearch` + `CRadioGroup` | Lightweight toolbar pairing keyword search with status pills |
-| Responsive grid | `CGrid` + `CCard` | Scales smoothly from 1 to 3 columns across desktop viewports |
-| Telemetry & toggle | `CTag` + `CProgress` + `CSwitch` | Shows live load and dispatch toggle directly on each card |
+## Best practices
 
-## Layout & Interaction Best Practices
+- Fix card visual slots (header status, load indicator, controlled `OverflowList` tags, and at most two footer actions) so grid rows maintain uniform height.
 
-1. **Restrained card density**: Limit each card to identity, semantic status tag, 1–2 key metrics, and a clear inspect action.
-2. **Immediate toggle feedback**: Inline dispatch switches should update card status in place and emit a concise toast confirmation.
+## Implementation boundaries
+
+Standalone React TSX component built exclusively with `@cedar-design/ui-react`.

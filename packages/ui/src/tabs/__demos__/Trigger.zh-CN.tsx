@@ -1,14 +1,31 @@
 import { useState } from "react";
+import type { TabsTrigger } from "@cedar-design/ui-react/tabs";
 
 export default function Trigger() {
-  const [hover, setHover] = useState(false);
+  const [trigger, setTrigger] = useState<TabsTrigger>("click");
+
   return (
-    <section>
-      <CCheckbox checked={hover} onValueChange={checked => setHover(checked === true)}>鼠标悬停切换</CCheckbox>
-      <CTabs tabListAriaLabel="配送进度" trigger={hover ? "hover" : "click"}>
-        <CTabs.TabPane name="overview" title="概览">订单已确认。</CTabs.TabPane>
-        <CTabs.TabPane name="tracking" title="物流">包裹已从仓库发出。</CTabs.TabPane>
+    <>
+      <CRadioGroup
+        value={trigger}
+        aria-label="切换触发方式"
+        onValueChange={(value) => setTrigger(value as TabsTrigger)}
+      >
+        <CRadio value="click">点击（click）</CRadio>
+        <CRadio value="hover">悬浮（hover）</CRadio>
+      </CRadioGroup>
+      <CTabs defaultValue="1" trigger={trigger}>
+        <CTabsNavs>
+          <CTabNav name="1" title="标签 1" />
+          <CTabNav name="2" title="标签 2" />
+          <CTabNav name="3" title="标签 3" />
+        </CTabsNavs>
+        <CTabsItems>
+          <CTabItem name="1">标签面板 1 内容</CTabItem>
+          <CTabItem name="2">标签面板 2 内容</CTabItem>
+          <CTabItem name="3">标签面板 3 内容</CTabItem>
+        </CTabsItems>
       </CTabs>
-    </section>
+    </>
   );
 }

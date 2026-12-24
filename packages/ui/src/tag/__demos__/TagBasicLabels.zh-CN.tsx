@@ -2,10 +2,10 @@ export default function TagBasicLabels() {
   return (
     <>
       <CSpace wrap>
-        <CTag>Default</CTag>
-        <CTag>Tag 1</CTag>
-        <CTag>Tag 2</CTag>
-        <CTag icon={<CIconCheckCircleFill />}>Complete</CTag>
+        <CTag>默认</CTag>
+        <CTag>标签 1</CTag>
+        <CTag>标签 2</CTag>
+        <CTag icon={<CIconCheckCircleFill />}>已完成</CTag>
       </CSpace>
       <br />
       <CSpace wrap>

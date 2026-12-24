@@ -1,14 +1,21 @@
 import { useState } from "react";
 
 export default function SectionLine() {
-  const [showDetails, setShowDetails] = useState(true);
+  const [expanded, setExpanded] = useState(false);
 
   return (
-    <CSection title="Pickup notes" headingLevel={3} showMarker
-      extra={<CButton size="sm" aria-expanded={showDetails} onClick={() => setShowDetails(value => !value)}>
-        {showDetails ? "Hide notes" : "Show notes"}
-      </CButton>}>
-      {showDetails && <p>Have your pickup code ready at the front desk.</p>}
+    <CSection
+      title="Release history"
+      extra={
+        <CButton aria-expanded={expanded} onClick={() => setExpanded((prev) => !prev)}>
+          {expanded ? "Show latest" : "Show all"}
+        </CButton>
+      }
+    >
+      <ul>
+        <li>v1.2 · Added project export</li>
+        {expanded && <li>v1.1 · Added member management</li>}
+      </ul>
     </CSection>
   );
 }

@@ -8,14 +8,14 @@ export default function TextareaInteraction() {
         value={value}
         onValueChange={setValue}
         clearable
-        placeholder="Type, insert a newline and blur to inspect events"
+        placeholder="Type, insert a line break and leave the field to see the events."
         onInput={(e) => setLatest("input: " + e.currentTarget.value)}
         onCommit={(next) => setLatest("onCommit: " + next)}
         onKeyDown={() => setLatest("keydown")}
         onClear={() => setLatest("clear")}
         onBlur={() => setLatest("blur")}
       />
-      <span>Latest event: {latest || "-"}</span>
+      <span>Recent events: {latest || "-"}</span>
     </CSpace>
   );
 }

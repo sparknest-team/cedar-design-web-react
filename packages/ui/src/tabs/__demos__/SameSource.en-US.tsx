@@ -1,16 +1,29 @@
+import { useState } from "react";
+import type { TabsName } from "@cedar-design/ui-react/tabs";
+
+const items = [
+  { key: "overview", title: "Overview" },
+  { key: "details", title: "Details" },
+  { key: "disabled", title: "Unavailable", disabled: true },
+];
+
 export default function SameSource() {
-  const sections = [
-    { name: "overview", title: "Overview", description: "The order is confirmed." },
-    { name: "tracking", title: "Tracking", description: "The parcel has left the warehouse." },
-  ];
+  const [active, setActive] = useState<TabsName>("overview");
+
   return (
-    <CTabs swipeable lazyLoad>
-      <CTabs.TabsNavs aria-label="Delivery progress">
-        {sections.map(({ name, title }) => <CTabs.TabNav key={name} name={name} title={title} />)}
-      </CTabs.TabsNavs>
-      <CTabs.TabsItems>
-        {sections.map(({ name, description }) => <CTabs.TabItem key={name} name={name}>{description}</CTabs.TabItem>)}
-      </CTabs.TabsItems>
+    <CTabs value={active} onValueChange={setActive} swipeable lazyLoad>
+      <CTabsNavs aria-label="Content category">
+        {items.map((item) => (
+          <CTabNav key={item.key} name={item.key} title={item.title} disabled={item.disabled} />
+        ))}
+      </CTabsNavs>
+      <CTabsItems>
+        {items.map((item) => (
+          <CTabItem key={item.key} name={item.key}>
+            {item.title} Content
+          </CTabItem>
+        ))}
+      </CTabsItems>
     </CTabs>
   );
 }

@@ -9,22 +9,22 @@ export default function BadgeVisibility() {
         <CSwitch
           value={show}
           onValueChange={(value) => setShow(value === true)}
-          aria-label="Show badge"
+          aria-label="显示徽标"
         />
-        <CButton onClick={() => setContent((value) => value + 1)}>Add</CButton>
+        <CButton onClick={() => setContent((value) => value + 1)}>增加</CButton>
         <CButton onClick={() => setContent((value) => Math.max(0, value - 1))}>
-          Subtract
+          减少
         </CButton>
       </CSpace>
-      <CBadge content={0} show={show} showZero description="show-zero true" />
+      <CBadge content={0} show={show} showZero description="显示零值（showZero）" />
       <CBadge
         content={0}
         show={show}
         showZero={false}
-        description="show-zero false"
+        description="隐藏零值"
       />
-      <CBadge content={content} show={show} description="Messages" />
-      <CBadge content={content} show={show} dot description="Activity" />
+      <CBadge content={content} show={show} description="消息" />
+      <CBadge content={content} show={show} dot description="动态" />
     </CSpace>
   );
 }

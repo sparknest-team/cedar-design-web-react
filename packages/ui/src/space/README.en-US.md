@@ -10,9 +10,14 @@ import { useState } from "react";
 export default function DeliverySteps() {
   const [steps, setSteps] = useState(['Prepare', 'Inspect', 'Dispatch']);
   return <section>
-    <button type="button" onClick={() => setSteps(previous => [...previous].reverse())}>Reverse order</button>
+    <CButton onClick={() => setSteps(previous => [...previous].reverse())}>Reverse order</CButton>
     <CSpace wrap size={[8, 16]} split={<span aria-hidden="true">·</span>}>
-      {steps.map(step => <label key={step}>{step}<input size={6} /></label>)}
+      {steps.map(step => (
+        <label key={step} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+          <span>{step}</span>
+          <CInput aria-label={step} style={{ width: 96 }} />
+        </label>
+      ))}
     </CSpace>
   </section>;
 }

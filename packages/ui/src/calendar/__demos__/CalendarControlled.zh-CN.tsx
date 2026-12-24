@@ -1,31 +1,58 @@
 import { useState } from "react";
 import { cedarZhCN } from "@cedar-design/ui-react/locale";
 
-const dateFormat = new Intl.DateTimeFormat("zh-CN", {year: "numeric", month: "short", day: "numeric"});
+const demoCopy = {
+  hint: "可点击日期或切换月份",
+  selected: "选择了",
+  panel: "面板切换到",
+  external: "外部设置为",
+};
+
+const format = (date: Date) => date.toLocaleDateString("zh-CN");
+const formatMonth = (date: Date) =>
+  date.toLocaleDateString("zh-CN", { year: "numeric", month: "long" });
 
 export default function CalendarControlled() {
-  const [value, setValue] = useState(() => new Date(2024, 1, 29));
-  const [lastSelection, setLastSelection] = useState("");
-  const [lastPanel, setLastPanel] = useState("");
-  const [allowSelect, setAllowSelect] = useState(true);
+  const [value, setValue] = useState(() => new Date());
+  const [action, setAction] = useState<"selected" | "panel" | "external">();
+  const [actionDate, setActionDate] = useState(() => new Date());
+
+  function record(kind: "selected" | "panel" | "external", date: Date) {
+    setAction(kind);
+    setActionDate(date);
+  }
+
+  function selectToday() {
+    const today = new Date();
+    setValue(today);
+    record("external", today);
+  }
+
+  function selectTomorrow() {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    setValue(tomorrow);
+    record("external", tomorrow);
+  }
+
+  const lastAction = action
+    ? `${demoCopy[action]} ${action === "panel" ? formatMonth(actionDate) : format(actionDate)}`
+    : demoCopy.hint;
 
   return (
     <CConfigProvider locale={cedarZhCN}>
-      <div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12}}>
-        <CButton size="sm" onClick={() => setValue(new Date(2024, 5, 3))}>
-          设为 2024 年 6 月 3 日
-        </CButton>
-        <CCheckbox checked={allowSelect} onValueChange={checked => setAllowSelect(checked === true)}>
-          允许选择日期
-        </CCheckbox>
-      </div>
-      <CCalendar aria-label="受控日历" panel panelWidth={320} style={{maxWidth: "100%"}}
-        value={value} allowSelect={allowSelect}
-        onChange={next => { setValue(next); setLastSelection(dateFormat.format(next)); }}
-        onPanelChange={next => setLastPanel(dateFormat.format(next))} />
-      <p>选中日期 <output aria-label="选中日期">{dateFormat.format(value)}</output></p>
-      <p>选择事件 <output aria-label="选择事件">{lastSelection || "—"}</output></p>
-      <p>翻页事件 <output aria-label="翻页事件">{lastPanel || "—"}</output></p>
+      <CSpace wrap>
+        <CButton onClick={selectToday}>选择今天</CButton>
+        <CButton onClick={selectTomorrow}>选择明天</CButton>
+      </CSpace>
+      <CCalendar
+        value={value}
+        onValueChange={setValue}
+        style={{ margin: "12px 0" }}
+        onChange={(date) => record("selected", date)}
+        onPanelChange={(date) => record("panel", date)}
+      />
+      <CAlert status="info">{lastAction}</CAlert>
     </CConfigProvider>
   );
 }

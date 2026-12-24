@@ -1,37 +1,66 @@
-import { useState } from "react";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
+import { Activity, useState } from "react";
 
 export default function CardFloatingLifecycle() {
   const [active, setActive] = useState(true);
   const [mounted, setMounted] = useState(true);
   const [floating, setFloating] = useState(false);
   const [ripple, setRipple] = useState(true);
-  const [animate, setAnimate] = useState(true);
+  const [duration, setDuration] = useState(250);
+
   return (
-    <CConfigProvider locale={cedarEnUS}>
-      <section>
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-          <CButton size="sm" onClick={() => setFloating(value => !value)}>Toggle floating</CButton>
-          <CButton size="sm" onClick={() => setActive(value => !value)}>{active ? "Suspend card" : "Resume card"}</CButton>
-          <CButton size="sm" onClick={() => setMounted(value => !value)}>{mounted ? "Unmount card" : "Mount card"}</CButton>
-          <CCheckbox checked={ripple} onValueChange={checked => setRipple(checked === true)}>Wait for ripple</CCheckbox>
-          <CCheckbox checked={animate} onValueChange={checked => setAnimate(checked === true)}>Animate</CCheckbox>
-        </div>
-        <div hidden={!active}>
-          {mounted && <CCard title="Floating lifecycle" floating={active && floating} onFloatingChange={setFloating}
-            ripple={ripple} floatingDuration={animate ? 250 : 0}
+    <div>
+      <CSpace wrap size={8}>
+        <CButton onClick={() => setFloating(value => !value)}>Float</CButton>
+        <CButton onClick={() => setActive(value => !value)}>Activate</CButton>
+        <CButton onClick={() => setMounted(value => !value)}>Mount</CButton>
+        <CButton onClick={() => setRipple(value => !value)}>Ripple wait</CButton>
+        <CButton onClick={() => setDuration(value => (value ? 0 : 250))}>Duration</CButton>
+      </CSpace>
+      <p>
+        Toggle floating rapidly, suspend during 500ms ripple wait or layout settlement, then activate. Old tasks must
+        not reset a newer phase.
+      </p>
+      {mounted && (
+        <Activity mode={active ? "visible" : "hidden"}>
+          <CCard
+            floating={active && floating}
+            onFloatingChange={setFloating}
+            ripple={ripple}
+            floatingDuration={duration}
+            title="Floating lifecycle"
             floatingContent={
-              <CSpace wrap align="center" size={8}>
-                <span>Draft note</span>
-                <CInput size="sm" aria-label="Draft note" defaultValue="Awaiting review" style={{ width: 160 }} />
-                <CButton size="sm" onClick={() => setActive(false)}>Suspend card</CButton>
-                <CButton size="sm" onClick={() => setMounted(false)}>Unmount card</CButton>
+              <CSpace wrap size={8}>
+                <CButton
+                  onClick={event => {
+                    event.stopPropagation();
+                    setFloating(false);
+                  }}
+                >
+                  Collapse
+                </CButton>
+                <CButton
+                  onClick={event => {
+                    event.stopPropagation();
+                    setActive(false);
+                  }}
+                >
+                  Deactivate
+                </CButton>
+                <CButton
+                  onClick={event => {
+                    event.stopPropagation();
+                    setMounted(false);
+                  }}
+                >
+                  Unmount
+                </CButton>
               </CSpace>
-            }>
-            Expand the card to inspect the draft and its focus.
-          </CCard>}
-        </div>
-      </section>
-    </CConfigProvider>
+            }
+          >
+            Card content
+          </CCard>
+        </Activity>
+      )}
+    </div>
   );
 }

@@ -6,7 +6,7 @@
 
 - [异步提交审批](__demos__/commit-approval.zh-CN.tsx)
 
-`emptyValues` 指定输入框视为空的模型值，会覆盖 Form.Item 和 Form 的空值配置。直接输入和弹层确认都按这份列表执行必填校验。`emptyValue` 指定清空时写入的模型值。[必填与自定义空值示例](__demos__/required-empty.zh-CN.tsx)
+`emptyValues` 指定输入框视为空的模型值，会覆盖 Form.Item 和 Form 的空值配置。直接输入和弹层确认都按这份列表执行必填校验。`emptyValue` 指定清空时写入的模型值。
 
 [异步校验反馈](__demos__/form-feedback.zh-CN.tsx)
 
@@ -81,7 +81,7 @@ export default function EditName() {
   const [name, setName] = useState<string | null>("小林");
   return (
     <CConfigProvider locale={cedarZhCN}>
-      <button type="button" onClick={() => editor.current?.select()}>选中姓名</button>
+      <CButton onClick={() => editor.current?.select()}>选中姓名</CButton>
       <CInput instanceRef={editor} aria-label="姓名" editMode="click" value={name} onChange={setName} />
       <p>已保存的姓名：{name}</p>
     </CConfigProvider>
@@ -119,7 +119,7 @@ export default function AccessPhrase() {
         <CInput.Password aria-label="访问口令" defaultValue="demo-pass" defaultVisibility />
       </CInput.Group>
     </CForm>
-    <button type="button" onClick={() => setReading(!reading)}>{reading ? "返回编辑" : "查看只读结果"}</button>
+    <CButton onClick={() => setReading(!reading)}>{reading ? "返回编辑" : "查看只读结果"}</CButton>
   </>;
 }
 ```
@@ -136,7 +136,7 @@ export default function LoadingFields() {
   const [busy, setBusy] = useState(true);
   const [value, setValue] = useState<string | null>("配送备注");
   return <CConfigProvider locale={cedarZhCN}>
-    <label><input type="checkbox" checked={busy} onChange={event => setBusy(event.target.checked)}/> 加载状态</label>
+    <CCheckbox checked={busy} onValueChange={checked => setBusy(checked === true)}>加载状态</CCheckbox>
     <CInput aria-label="默认指示器" value={value} onChange={setValue} loading={busy} clearable/>
     <CInput aria-label="底部加载线" value={value} onChange={setValue} loading={busy} loadingMode="line" clearable/>
     <CInput aria-label="点击编辑" value={value} onChange={setValue} loading={busy} editMode="click"/>

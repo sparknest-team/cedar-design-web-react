@@ -13,11 +13,10 @@ export default function IconLifecycle() {
 
   return (
     <IconProvider icons={icons}>
-      <CSpace wrap align="center" size={12}>
+      <CSpace wrap align="center">
         <CButton onClick={() => setName(value => (value === "arrow-left" ? "arrow-right" : "arrow-left"))}>
           Switch name
         </CButton>
-        <CButton onClick={() => setName("unregistered")}>Unregistered name</CButton>
         <CButton onClick={() => setActive(value => !value)}>Toggle active</CButton>
         <CButton onClick={() => setDuration(value => (value ? 0 : 300))}>Toggle duration {duration}ms</CButton>
         <Activity mode={active ? "visible" : "hidden"}>
@@ -25,7 +24,7 @@ export default function IconLifecycle() {
         </Activity>
       </CSpace>
       <p style={{ margin: "12px 0 0" }}>
-        Hidden changes commit on reveal without replaying old animations; unregistered names render no glyph.
+        Inactive changes commit on activation without replay. Duration changes cancel the old phase; zero shows the latest name immediately.
       </p>
     </IconProvider>
   );

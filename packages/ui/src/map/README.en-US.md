@@ -12,7 +12,7 @@ export default function DeliveryAddress() {
   return <section>
     <CMapSelect aria-label="Delivery address" value={place} onValueChange={setPlace} showEditAddressButton clearable />
     <output>{String(place.address || "No address selected")}</output>
-    <button type="button" onClick={() => setPlace(delivery)}>Restore delivery address</button>
+    <CButton size="sm" onClick={() => setPlace(delivery)}>Restore delivery address</CButton>
   </section>;
 }
 ```

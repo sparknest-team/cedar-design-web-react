@@ -53,8 +53,7 @@ export default function RepeatingWatermark() {
         </CWatermark>
       )}
       <p role="status">
-        {" "}
-        Visible: {String(shown)} · Dark: {String(dark)} · Clicks: {clicks}
+        显示：{shown ? "是" : "否"} · 深色：{dark ? "是" : "否"} · 点击次数：{clicks}
       </p>
     </section>
   );

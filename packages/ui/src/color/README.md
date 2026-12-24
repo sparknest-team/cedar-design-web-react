@@ -12,7 +12,7 @@
 - 已修改的草稿确认时会经过 `beforeCommit`。返回 `false` 可保留草稿继续编辑。异步校验期间父组件改值会取消本次提交，可通过第三个参数的 `signal` 观察取消。
 - `disabled` 和 `readOnly` 分别继承表单状态。显式传入 `false` 可以覆盖对应状态。`readPretty` 切换到阅读态，`emptyText` 指定空值文案，`renderRead` 自定义显示。
 
-直接编辑时可用 `open` 和 `onOpenChange` 控制调色面板，或用 `defaultOpen` 设置初始状态。`popupContainer` 指定面板容器。字段显式配置优先于 `colorPickerProps.triggerProps` 中的对应配置。[受控调色面板示例](__demos__/ColorControlledPanel.zh-CN.tsx)
+直接编辑时可用 `open` 和 `onOpenChange` 控制调色面板，或用 `defaultOpen` 设置初始状态。`popupContainer` 指定面板容器。字段显式配置优先于 `colorPickerProps.triggerProps` 中的对应配置。
 
 使用 `onValueChange` 回填受控值。同时传入两个回调时，先触发 `onValueChange(value)`，再触发 `onChange(value)`。
 

@@ -57,7 +57,7 @@ Textarea 是用于多行纯文本编辑的基础表单控件，适合评论、�
 
 ### 前缀、后缀和清除图标
 
-<demo src="./__demos__/TextareaSlotsDemo.zh-CN.tsx"></demo>
+<demo src="./__demos__/TextareaSlots.zh-CN.tsx"></demo>
 
 自定义 `renderClearIcon` 会收到 `{ clear, buttonProps }`。自定义交互元素需要保留可访问名称和键盘操作。
 

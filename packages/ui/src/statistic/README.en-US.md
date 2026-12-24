@@ -8,7 +8,7 @@ export default function SalesTotal() {
   return <section>
     <CStatistic title="Daily sales" value={value} prefix="¥" precision={2}
       showGroupSeparator tabularNums animation animationDuration={500}/>
-    <button type="button" onClick={() => setValue(amount => amount + 100)}>Add a sale</button>
+    <CButton onClick={() => setValue(amount => amount + 100)}>Add a sale</CButton>
   </section>;
 }
 ```
@@ -27,17 +27,17 @@ export default function GrowthAnimation() {
       <legend>Growth animation</legend>
       <CStatistic title="Monthly growth" value={50.52} precision={2} suffix="%" tabularNums
         animation start={playing} valueFrom={origin} animationDuration={duration} />
-      <label>Starting value <select value={origin} onChange={e => setOrigin(Number(e.target.value))}>
-        <option value={0}>0%</option>
-        <option value={20}>20%</option>
-      </select></label>
-      <label>Duration <select value={duration} onChange={e => setDuration(Number(e.target.value))}>
-        <option value={800}>800 ms</option>
-        <option value={1600}>1600 ms</option>
-      </select></label>
-      <button type="button" onClick={() => setPlaying(value => !value)}>
+      <label>Starting value <CSelect aria-label="Starting value" value={origin} onValueChange={value => { if (typeof value === "number") setOrigin(value); }}>
+        <COption value={0}>0%</COption>
+        <COption value={20}>20%</COption>
+      </CSelect></label>
+      <label>Duration <CSelect aria-label="Duration" value={duration} onValueChange={value => { if (typeof value === "number") setDuration(value); }}>
+        <COption value={800}>800 ms</COption>
+        <COption value={1600}>1600 ms</COption>
+      </CSelect></label>
+      <CButton onClick={() => setPlaying(value => !value)}>
         {playing ? "Pause growth animation" : "Play growth animation"}
-      </button>
+      </CButton>
     </fieldset>
   );
 }

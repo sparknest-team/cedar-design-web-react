@@ -1,18 +1,20 @@
 import { useState } from "react";
+import type { AutoCompleteTriggerOptions } from "@cedar-design/ui-react/auto-complete";
+
 const options = [
   { value: "USER_A", label: "Apple" },
   { value: "USER_B", label: "Banana" },
 ];
-const triggerOptions = {
+const triggerOptions: AutoCompleteTriggerOptions = {
   placement: "top-start",
   popupOffset: 8,
   popupContainer: false,
-} as const;
+};
 
 export default function SuggestionPlacement() {
   const [disabled, setDisabled] = useState(false);
   return (
-    <CSpace direction="column">
+    <CSpace direction="column" block>
       <CButton onClick={() => setDisabled(!disabled)}>
         {disabled ? "启用输入" : "禁用输入"}
       </CButton>

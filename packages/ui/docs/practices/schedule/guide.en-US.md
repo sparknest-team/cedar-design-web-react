@@ -1,16 +1,15 @@
-# Inspection Scheduling
+# Inspection scheduling
 
-Visual calendar scheduling built on `CScheduler` to coordinate station electrical inspections, firmware maintenance windows, and field engineer shifts.
+## When to use
 
-## Recommended Component Combination
+Use a visual scheduling calendar when dispatchers plan field inspections, firmware maintenance windows, and engineer shifts across days or weeks without slot collisions.
 
-| Responsibility | Components | Notes |
-| --- | --- | --- |
-| Timeline canvas | `CScheduler` | Native day/week/month views with time-grid rendering and interactive events |
-| Layer filter | `CPageHeader` + `CRadioGroup` | Toggles between all schedules, electrical inspections, and firmware windows |
-| Quick booking dialog | `CDialog` + `CForm` + `CRadioGroup` | Captures target station, engineer, and time slot and projects directly onto the grid |
+## Recommended components
 
-## Layout & Interaction Best Practices
+- **Calendar timeline canvas**: `Scheduler`
+- **Layer filter**: `PageHeader` + `RadioGroup`
+- **Quick assignment dialog**: `Dialog` + `Form` + `PeopleSelect`
 
-1. **Maximize horizontal calendar width**: Consolidate layer filters and creation actions into a single top toolbar so the week grid stays legible.
-2. **Structured event titles**: Prefix event titles with `[Type] Station · Engineer` so dispatchers can scan shift load at a glance.
+## Implementation boundaries
+
+Standalone React TSX component built exclusively with `@cedar-design/ui-react`.

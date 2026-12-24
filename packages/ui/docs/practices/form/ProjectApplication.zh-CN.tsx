@@ -1,238 +1,314 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Message } from "@cedar-design/ui-react";
 
 const DRAFT_KEY = "cedar-react-practice-step-form-zh";
 
-interface FormDraft {
+interface ProjectFormState {
   name: string;
   owner: string;
-  region: string;
+  category: string;
   budget: number;
-  tier: string;
-  remark: string;
+  period: string[];
+  description: string;
 }
 
-const defaultForm: FormDraft = {
-  name: "虹桥枢纽二期液冷超充扩容专项",
+const people = [
+  { label: "孟帅（平台架构组）", value: "孟帅" },
+  { label: "吴甲明（体验设计组）", value: "吴甲明" },
+  { label: "陈琳（场站运营组）", value: "陈琳" },
+];
+
+const initialForm: ProjectFormState = {
+  name: "",
   owner: "孟帅",
-  region: "华东电网辖区",
-  budget: 180,
-  tier: "P0 重点保供",
-  remark: "新增 6 台 600kW 液冷终端并接入园区储能削峰策略。",
+  category: "工程研发",
+  budget: 36000,
+  period: ["2026-12-22", "2027-01-15"],
+  description: "",
 };
 
-export default function ProjectApplication({ resultHref }: { resultHref?: (id: string) => string } = {}) {
-  const [step, setStep] = useState(1);
-  const [form, setForm] = useState<FormDraft>(defaultForm);
+function readSavedDraft(): ProjectFormState | null {
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    return raw ? (JSON.parse(raw) as ProjectFormState) : null;
+  } catch {
+    return null;
+  }
+}
+
+export default function ProjectApplication({
+  resultHref,
+  detailHref,
+}: {
+  resultHref?: (id: string) => string;
+  detailHref?: (id: string) => string;
+} = {}) {
+  const [step, setStep] = useState(0);
   const [simulateFail, setSimulateFail] = useState(false);
-  const [errorMsg, setErrorMsg] = useState("");
-  const [submittedId, setSubmittedId] = useState("");
+  const [submitError, setSubmitError] = useState("");
+  const [createdKey, setCreatedKey] = useState("");
+  const [form, setForm] = useState<ProjectFormState>(initialForm);
+  const [savedDraft, setSavedDraft] = useState<ProjectFormState | null>(() => readSavedDraft());
+
+  const summaryItems = useMemo(
+    () => [
+      { label: "项目名称", value: form.name || "-" },
+      { label: "负责人", value: form.owner || "-" },
+      { label: "业务类型", value: form.category },
+      { label: "预算金额", value: `${Number(form.budget).toLocaleString("zh-CN")} 元` },
+      { label: "执行周期", value: Array.isArray(form.period) && form.period.length ? form.period.join(" 至 ") : "-" },
+    ],
+    [form],
+  );
 
   function saveDraft() {
+    const snapshot: ProjectFormState = { ...form, period: [...(form.period || [])] };
+    setSavedDraft(snapshot);
     try {
-      localStorage.setItem(DRAFT_KEY, JSON.stringify({ step, form }));
-      Message.success("草稿已保存至本地");
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(snapshot));
     } catch {
-      Message.warning("当前环境暂不支持本地存储");
+      // ignore storage quota errors
     }
+    Message.success("草稿已保存，刷新后可一键恢复");
   }
 
   function restoreDraft() {
-    try {
-      const raw = localStorage.getItem(DRAFT_KEY);
-      if (!raw) {
-        Message.info("暂无已保存的草稿");
-        return;
-      }
-      const parsed = JSON.parse(raw) as { step?: number; form?: FormDraft };
-      if (parsed.form) setForm(parsed.form);
-      if (parsed.step) setStep(parsed.step);
-      Message.success("已恢复上次保存的草稿");
-    } catch {
-      Message.warning("草稿读取失败");
-    }
+    const snapshot = savedDraft ?? readSavedDraft();
+    if (!snapshot) return;
+    setForm({ ...snapshot, period: [...(snapshot.period || [])] });
+    Message.info("已恢复上次保存的草稿");
   }
 
-  function handleNext() {
-    if (step === 1 && (!form.name.trim() || !form.owner.trim())) {
-      setErrorMsg("请完整填写专项名称与负责人后再进入下一步");
+  function nextStep() {
+    if (step === 0 && (!form.name.trim() || !form.owner)) {
+      Message.warning("请完整填写项目名称与负责人");
       return;
     }
-    setErrorMsg("");
-    setStep((s) => Math.min(3, s + 1));
+    if (step === 1 && (Number(form.budget) < 0 || !form.period?.length)) {
+      Message.warning("请设置合理的预算金额与执行周期");
+      return;
+    }
+    setSubmitError("");
+    setStep((s) => s + 1);
   }
 
-  function handleSubmit() {
+  function submitForm() {
     if (simulateFail) {
-      setErrorMsg("审批网关连接超时（模拟故障），您的填写内容已完整保留，请关闭故障开关后重试。");
+      setSubmitError("网关超时：模拟提交失败，关闭开关后可直接重试");
       return;
     }
-    setErrorMsg("");
-    setSubmittedId("APPLY-2026-309");
+    setSavedDraft(null);
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+    } catch {
+      // ignore storage errors
+    }
+    setSubmitError("");
+    setCreatedKey("P-1008");
+    setStep(3);
   }
 
-  if (submittedId) {
-    return (
-      <CCard>
-        <CResult
-          status="success"
-          title="扩容立项申请已提交审批"
-          subtitle={`立项单号：${submittedId} · 预计 2 小时内完成区域负责人复核`}
-          extra={
-            <CSpace>
-              <CButton
-                variant="outline"
-                onClick={() => {
-                  setSubmittedId("");
-                  setStep(1);
-                }}
-              >
-                再次发起立项
-              </CButton>
-              {resultHref && (
-                <CLink data-docs-link href={resultHref(submittedId)} status="primary">
-                  查看回执页
-                </CLink>
-              )}
-            </CSpace>
-          }
-        />
-      </CCard>
-    );
+  function resetAll() {
+    setForm({ ...form, name: "", description: "" });
+    setStep(0);
   }
 
   return (
-    <CSpace direction="column" block size="md">
+    <CSpace direction="column" block size="lg">
       <CPageHeader
-        title="场站扩容立项申请"
-        subtitle="三步引导录入、草稿恢复与提交异常原地重试"
+        title="立项分步申请"
+        subtitle="分阶段校验、草稿恢复与确认页失败重试"
+        showBack={false}
         extra={
-          <CSpace>
-            <CButton variant="outline" onClick={restoreDraft}>
-              恢复草稿
-            </CButton>
-            <CButton variant="outline" onClick={saveDraft}>
-              保存草稿
-            </CButton>
-          </CSpace>
+          step < 3 ? (
+            <CSpace>
+              {savedDraft && (
+                <CButton variant="outline" onClick={restoreDraft}>
+                  恢复已存草稿
+                </CButton>
+              )}
+              <CButton variant="outline" onClick={saveDraft}>
+                保存草稿
+              </CButton>
+            </CSpace>
+          ) : undefined
         }
       />
 
       <CCard>
-        <CSteps modelValue={step} status={errorMsg ? "error" : "process"}>
-          <CSteps.Step title="基础资料" description="场站与责任人" />
-          <CSteps.Step title="预算与等级" description="投资额与保供级别" />
-          <CSteps.Step title="核对并提交" description="参数确认与下发" />
+        <CSteps modelValue={step + 1} status={step === 3 ? "finish" : "process"}>
+          <CStep description="名称与归属">基础信息</CStep>
+          <CStep description="排期与经费">周期与预算</CStep>
+          <CStep description="提交前复核">核对提交</CStep>
+          <CStep description="流程回执">办理完成</CStep>
         </CSteps>
       </CCard>
 
-      {errorMsg && <CAlert status="danger" title={errorMsg} />}
-
-      <CCard
-        footer={
-          <CSpace>
-            {step > 1 && (
-              <CButton variant="outline" onClick={() => { setErrorMsg(""); setStep((s) => s - 1); }}>
-                上一步
-              </CButton>
-            )}
-            {step < 3 ? (
-              <CButton status="primary" variant="default" onClick={handleNext}>
-                下一步
-              </CButton>
-            ) : (
-              <CButton status="primary" variant="default" onClick={handleSubmit}>
-                提交立项申请
-              </CButton>
-            )}
-          </CSpace>
-        }
-      >
-        {step === 1 && (
+      {step === 0 && (
+        <CCard
+          title="第一步：填写基础信息"
+          footer={
+            <CButton status="primary" variant="default" onClick={nextStep}>
+              下一步：周期与预算
+            </CButton>
+          }
+        >
           <CForm layout="vertical">
-            <CFormItem label="专项名称" required>
+            <CFormItem label="项目名称" required>
               <CInput
-                aria-label="专项名称"
+                aria-label="项目名称"
                 value={form.name}
-                placeholder="请输入扩容专项名称"
+                placeholder="例如：华东换电站冬季巡检专项"
+                clearable
                 onValueChange={(val) => setForm({ ...form, name: val ?? "" })}
               />
             </CFormItem>
-            <CFormItem label="项目负责人" required>
-              <CInput
-                aria-label="项目负责人"
-                value={form.owner}
-                placeholder="请输入负责人姓名"
-                onValueChange={(val) => setForm({ ...form, owner: val ?? "" })}
-              />
-            </CFormItem>
-            <CFormItem label="所属电网辖区">
-              <CRadioGroup
-                aria-label="所属电网辖区"
-                variant="enclosed"
-                value={form.region}
-                options={["华东电网辖区", "华南电网辖区", "华北电网辖区"]}
-                onValueChange={(val) => setForm({ ...form, region: String(val) })}
-              />
-            </CFormItem>
-          </CForm>
-        )}
-
-        {step === 2 && (
-          <CForm layout="vertical">
-            <CFormItem label="预算额度（万元）" required>
-              <CInputNumber
-                aria-label="预算额度"
-                value={form.budget}
-                min={10}
-                max={5000}
-                onValueChange={(val) => setForm({ ...form, budget: Number(val ?? 0) })}
-              />
-            </CFormItem>
-            <CFormItem label="保供优先级">
-              <CRadioGroup
-                aria-label="保供优先级"
-                variant="enclosed"
-                value={form.tier}
-                options={["P0 重点保供", "P1 常规扩容", "P2 储备规划"]}
-                onValueChange={(val) => setForm({ ...form, tier: String(val) })}
-              />
-            </CFormItem>
-            <CFormItem label="建设方案说明">
+            <CGrid cols={{ xs: 1, md: 2 }} colGap={16}>
+              <CGridItem>
+                <CFormItem label="项目负责人" required>
+                  <CPeopleSelect
+                    aria-label="项目负责人"
+                    value={form.owner}
+                    options={people}
+                    placeholder="选择负责人"
+                    onValueChange={(val) => setForm({ ...form, owner: String(val ?? "") })}
+                  />
+                </CFormItem>
+              </CGridItem>
+              <CGridItem>
+                <CFormItem label="业务类型">
+                  <CSelect
+                    aria-label="业务类型"
+                    value={form.category}
+                    options={[
+                      { label: "工程研发", value: "工程研发" },
+                      { label: "现场运营", value: "现场运营" },
+                      { label: "设计体验", value: "设计体验" },
+                    ]}
+                    onValueChange={(val) => setForm({ ...form, category: String(val ?? "工程研发") })}
+                  />
+                </CFormItem>
+              </CGridItem>
+            </CGrid>
+            <CFormItem label="立项说明">
               <CTextarea
-                aria-label="建设方案说明"
-                value={form.remark}
-                onValueChange={(val) => setForm({ ...form, remark: val ?? "" })}
+                aria-label="立项说明"
+                value={form.description}
+                placeholder="简述交付目标与验收口径"
+                onValueChange={(val) => setForm({ ...form, description: val ?? "" })}
               />
             </CFormItem>
           </CForm>
-        )}
+        </CCard>
+      )}
 
-        {step === 3 && (
-          <CSpace direction="column" block size="md">
-            <CDescriptions
-              bordered
-              column={{ xs: 1, md: 2 }}
-              data={[
-                { label: "专项名称", value: form.name },
-                { label: "项目负责人", value: form.owner },
-                { label: "电网辖区", value: form.region },
-                { label: "预算额度", value: `${form.budget} 万元` },
-                { label: "保供级别", value: form.tier },
-                { label: "方案说明", value: form.remark },
-              ]}
-            />
-            <CSpace align="center">
-              <CSwitch
-                aria-label="模拟网关超时"
-                value={simulateFail}
-                onValueChange={(val) => setSimulateFail(Boolean(val))}
-              />
-              <span>模拟审批网关超时（验证失败保留现场与重试恢复）</span>
+      {step === 1 && (
+        <CCard
+          title="第二步：设置周期与预算"
+          footer={
+            <CSpace>
+              <CButton variant="outline" onClick={() => setStep(0)}>
+                上一步
+              </CButton>
+              <CButton status="primary" variant="default" onClick={nextStep}>
+                下一步：核对提交
+              </CButton>
             </CSpace>
+          }
+        >
+          <CForm layout="vertical">
+            <CGrid cols={{ xs: 1, md: 2 }} colGap={16}>
+              <CGridItem>
+                <CFormItem label="预算金额 (元)" required>
+                  <CInputNumber
+                    aria-label="预算金额 (元)"
+                    value={form.budget}
+                    min={0}
+                    step={2000}
+                    onValueChange={(val) => setForm({ ...form, budget: Number(val ?? 0) })}
+                  />
+                </CFormItem>
+              </CGridItem>
+              <CGridItem>
+                <CFormItem label="起止日期" required>
+                  <CDateRange
+                    aria-label="起止日期"
+                    value={form.period}
+                    format="YYYY-MM-DD"
+                    valueFormat="YYYY-MM-DD"
+                    onValueChange={(val) =>
+                      setForm({
+                        ...form,
+                        period: Array.isArray(val) ? val.map((item) => String(item ?? "")).filter(Boolean) : [],
+                      })
+                    }
+                  />
+                </CFormItem>
+              </CGridItem>
+            </CGrid>
+          </CForm>
+        </CCard>
+      )}
+
+      {step === 2 && (
+        <CCard
+          title="第三步：核对立项摘要"
+          footer={
+            <CSpace>
+              <CButton variant="outline" onClick={() => setStep(1)}>
+                返回修改
+              </CButton>
+              <CButton status="primary" variant="default" onClick={submitForm}>
+                确认提交
+              </CButton>
+            </CSpace>
+          }
+        >
+          <CSpace direction="column" block size="md">
+            {submitError && <CAlert status="danger" title={submitError} />}
+            <CDescriptions data={summaryItems} column={{ xs: 1, md: 2 }} />
+            <CCheckbox checked={simulateFail} onValueChange={(v) => setSimulateFail(Boolean(v))}>
+              模拟服务端超时失败（验证就地重试）
+            </CCheckbox>
           </CSpace>
-        )}
-      </CCard>
+        </CCard>
+      )}
+
+      {step === 3 && (
+        <CCard>
+          <CResult
+            status="success"
+            title="立项申请已提交"
+            subtitle={`单据编号 ${createdKey} 已生成并自动清理本地草稿`}
+            extra={
+              <CSpace>
+                <CButton variant="outline" onClick={resetAll}>
+                  继续新建
+                </CButton>
+                {detailHref && (
+                  <CLink data-docs-link href={detailHref(createdKey)} status="primary">
+                    查看详情页
+                  </CLink>
+                )}
+                {resultHref && (
+                  <CLink data-docs-link href={resultHref(createdKey)} status="primary">
+                    查看回执页
+                  </CLink>
+                )}
+                {!detailHref && !resultHref && (
+                  <CButton
+                    status="primary"
+                    variant="default"
+                    onClick={() => Message.info(`正在打开单据 ${createdKey} 详情`)}
+                  >
+                    查看详情页
+                  </CButton>
+                )}
+              </CSpace>
+            }
+          />
+        </CCard>
+      )}
     </CSpace>
   );
 }

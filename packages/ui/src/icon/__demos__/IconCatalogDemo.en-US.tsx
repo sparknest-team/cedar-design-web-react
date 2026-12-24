@@ -6,15 +6,15 @@ import "@cedar-design/ui-react/message/style";
 const { iconNames, ...glyphs } = icons;
 
 const groups = [
-  ["Directions", /(^|-)(arrow|caret|chevron|left|right|up|down|expand|shrink|swap|rotate|fullscreen|backward|forward)(-|$)/],
-  ["Status and feedback", /(^|-)(alert|check|close|error|exclamation|info|question|success|warning|empty|stop)(-|$)/],
-  ["Editing", /(^|-)(align|attachment|bold|brush|copy|delete|edit|eraser|filter|font|formula|italic|link|list|paste|quote|redo|scissor|sort|underline|undo|zoom)(-|$)/],
-  ["Files", /(^|-)(archive|book|bookmark|drive|file|folder|save|storage)(-|$)/],
+  ["Direction", /(^|-)(arrow|caret|chevron|left|right|up|down|expand|shrink|swap|rotate|fullscreen|backward|forward)(-|$)/],
+  ["State and feedback", /(^|-)(alert|check|close|error|exclamation|info|question|success|warning|empty|stop)(-|$)/],
+  ["Edit", /(^|-)(align|attachment|bold|brush|copy|delete|edit|eraser|filter|font|formula|italic|link|list|paste|quote|redo|scissor|sort|underline|undo|zoom)(-|$)/],
+  ["File", /(^|-)(archive|book|bookmark|drive|file|folder|save|storage)(-|$)/],
   ["Media", /(^|-)(camera|image|live|music|mute|pause|play|record|skip|sound|video|voice)(-|$)/],
-  ["Communication", /(^|-)(email|message|notification|phone|send|share|subscribe|user|robot)(-|$)/],
-  ["Brands", /(^|-)(alipay|bytedance|codepen|facebook|github|gitlab|google|lark|qq|tiktok|twitter|wechat|weibo|xigua)(-|$)/],
-  ["Weather", /(^|-)(weather|sun|moon)(-|$)/],
-  ["Commerce", /(^|-)(barcode|cart|gift|shopping|tag)(-|$)/],
+  ["Communication and users", /(^|-)(email|message|notification|phone|send|share|subscribe|user|robot)(-|$)/],
+  ["Brand", /(alipay|bytedance|codepen|facebook|github|gitlab|google|lark|qq|tiktok|twitter|wechat|weibo|xigua)/],
+  ["Weather", /(^|-)weather-|(^|-)sun(-|$)|(^|-)moon(-|$)/],
+  ["Business", /(^|-)(barcode|cart|gift|shopping|tag)(-|$)/],
   ["General", /.*/],
 ] as const;
 

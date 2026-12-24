@@ -9,14 +9,16 @@ export default function ListPreview() {
   const [type, setType] = useState<LoadingType>("wave");
   return (
     <section>
-      <label>Animation <select value={type} onChange={event => setType(event.target.value as LoadingType)}>
-        <option value="circle">Circle</option>
-        <option value="wave">Wave</option>
-        <option value="cube">Cube</option>
-        <option value="rect">Bars</option>
-        <option value="disappear">Dots</option>
-      </select></label>
-      <button type="button" aria-pressed={busy} onClick={() => setBusy(!busy)}>Preview loading</button>
+      <CFormItem label="Animation">
+        <CSelect aria-label="Animation" value={type} onValueChange={value => { if (value) setType(value as LoadingType); }}>
+          <COption value="circle" label="Circle" />
+          <COption value="wave" label="Wave" />
+          <COption value="cube" label="Cube" />
+          <COption value="rect" label="Bars" />
+          <COption value="disappear" label="Dots" />
+        </CSelect>
+      </CFormItem>
+      <CButton aria-pressed={busy} onClick={() => setBusy(!busy)}>Preview loading</CButton>
       <CLoading loading={busy} type={type} tip="Updating list">
         <ul><li>Reading list</li><li>Bookmarks</li></ul>
       </CLoading>
@@ -38,7 +40,7 @@ export default function ArticlePreview() {
   const overlay: LoadingOptions = { loading: busy, tip: "Refreshing preview" };
   return (
     <section>
-      <button type="button" aria-pressed={busy} onClick={() => setBusy(!busy)}>Preview overlay</button>
+      <CButton aria-pressed={busy} onClick={() => setBusy(!busy)}>Preview overlay</CButton>
       <article ref={setHost}>
         <h3>Article preview</h3>
         <p>Your draft stays visible while the preview refreshes.</p>

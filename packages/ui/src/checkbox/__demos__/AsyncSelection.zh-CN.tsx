@@ -68,7 +68,7 @@ export default function AsyncSelection() {
   }
 
   return <CSpace className="checkbox-async-demo" direction="column">
-    <p>业务值独立于当前选项，加载或移除选项不会清空已选值：{JSON.stringify(value, null, 2)}</p>
+    <p>业务值独立于当前选项，加载或移除选项不会清空已选值：{JSON.stringify(value)}</p>
     <CCheckbox editMode="direct" checked={manual} onValueChange={next => {
       setManual(next === true);
       remove();

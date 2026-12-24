@@ -1,14 +1,20 @@
+import { useState } from "react";
 import { cedarZhCN } from "@cedar-design/ui-react/locale";
 
-const monthFormat = new Intl.DateTimeFormat("zh-CN", {year: "numeric", month: "short"});
-
 export default function CalendarCustomHeader() {
+  const [value, setValue] = useState(() => new Date());
+
   return (
     <CConfigProvider locale={cedarZhCN}>
-      <CCalendar aria-label="发运日程" panel panelWidth={320} style={{maxWidth: "100%"}}
-        defaultValue={new Date(2024, 1, 29)} modes={["month"]}
-        renderHeader={({year, month}) =>
-          <span aria-live="polite">发运 · {monthFormat.format(new Date(year, month - 1, 1))}</span>} />
+      <CCalendar
+        value={value}
+        onValueChange={setValue}
+        renderHeader={({ year, month }) => (
+          <span style={{ margin: "0 8px", color: "var(--c-color-text-1)", fontWeight: 600 }}>
+            {year} 年 {month} 月工作日历
+          </span>
+        )}
+      />
     </CConfigProvider>
   );
 }

@@ -13,7 +13,7 @@ export default function ControlValue() {
       <CButton size="sm" onClick={() => control.current?.focus()}>Focus</CButton>
       <CButton size="sm" onClick={() => setValue(null)}>Reset</CButton>
     </CSpace>
-    <p>Read-only fields can receive focus. Disabled fields cannot be operated.; Enter/Space affects only the focused control.</p>
+    <p>Read-only fields can receive focus while disabled fields cannot be operated; Enter/Space affects only the focused control.</p>
     <CRadio defaultValue readOnly>Read only</CRadio>
     <CRadio defaultValue disabled>Disabled</CRadio>
   </CSpace>;

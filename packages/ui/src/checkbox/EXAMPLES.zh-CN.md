@@ -24,20 +24,7 @@
 
 ### 选项声明方式对比
 
-比较子组件声明和 `options` 数据声明；两种方式都使用组值，字段映射和异步选项另见对应示例。
-
-<details>
-<summary>配置说明与使用限制</summary>
-
-#### 复选框组
-
-通过 `Checkbox.Group` 组件展示复选框组。设置 `orientation="vertical"` 可以展示竖向的复选框组。
-
-#### 复选框组选项
-
-`Checkbox.Group` 通过 `options` 属性设置选项列表。
-
-</details>
+比较子组件声明和 `options` 数据声明；通过 `Checkbox.Group` 配合 `orientation="vertical"` 可展示竖向复选框组，两种方式都使用组值，字段映射和异步选项另见对应示例。
 
 <demo src="./__demos__/GroupDeclarations.zh-CN.tsx"></demo>
 
@@ -105,20 +92,7 @@ Group 的 `disabled`、`readOnly`、`status` 未设置时继承表单，显式�
 
 ### 交互状态对比
 
-在同一实例上切换禁用、只读和错误状态后再操作控件，比较可编辑性和交互反馈。恢复开关位于目标控件外；错误外观本身不会执行校验。
-
-<details>
-<summary>配置说明与使用限制</summary>
-
-#### 禁用状态
-
-禁用复选框。
-
-#### 交互状态切换
-
-适用于协议确认和独立勾选。调整禁用、只读、错误反馈，用相同数据观察变化。控制区始终可用，可以随时恢复编辑；错误外观本身不会触发表单校验。
-
-</details>
+在同一实例上切换禁用（`disabled`）和只读（`readOnly`）状态后再操作控件，比较可编辑性和交互反馈。恢复开关位于目标控件外；控制区始终可用，可以随时恢复编辑。
 
 编辑方式依次取字段、`FormItem`、`Form` 的 `editMode`，默认 `'direct'`。弹出编辑时，确认保存草稿，取消保留原值。需要校验保存操作时使用 `beforeCommit`，校验失败会保留编辑状态。
 

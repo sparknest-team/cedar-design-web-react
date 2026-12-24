@@ -10,7 +10,7 @@ Display an empty state when a list has no entries.
 
 ## Appearance and states
 
-### Image size
+### Size
 
 Compare the five preset image sizes.
 
@@ -24,7 +24,7 @@ Select Reload to update the description and refresh count. Compare the custom ic
 
 <demo src="./__demos__/EmptyDemo.en-US.tsx"></demo>
 
-### Show and hide
+### Show
 
 Toggle the icon and description independently.
 

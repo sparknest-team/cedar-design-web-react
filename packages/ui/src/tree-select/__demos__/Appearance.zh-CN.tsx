@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const variants = ["outline", "filled", "standard"] as const;
+const variants = ["filled", "outline", "standard"] as const;
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
 const statuses = ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"] as const;
 const data = [{

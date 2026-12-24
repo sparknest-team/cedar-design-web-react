@@ -1,14 +1,21 @@
-import { useState } from "react";
-
 export default function Padding() {
-  const [flush, setFlush] = useState(true);
   return (
-    <section>
-      <CCheckbox checked={flush} onValueChange={checked => setFlush(checked === true)}>Remove panel padding</CCheckbox>
-      <CTabs tabListAriaLabel="Delivery progress" itemStyle={flush ? { padding: 0 } : { padding: 16 }}>
-        <CTabs.TabPane name="overview" title="Overview"><p style={{ margin: 0 }}>The order is confirmed.</p></CTabs.TabPane>
-        <CTabs.TabPane name="tracking" title="Tracking"><p style={{ margin: 0 }}>The parcel has left the warehouse.</p></CTabs.TabPane>
-      </CTabs>
-    </section>
+    <CTabs itemStyle={{ padding: 0 }} defaultValue="2">
+      <CTabsNavs style={{ paddingInline: 0 }}>
+        <CTabNav name="1" title="Tab 1" />
+        <CTabNav name="2" title="Tab 2" />
+        <CTabNav name="3" title="Tab 3" />
+      </CTabsNavs>
+      <CTabsItems>
+        <CTabItem name="1">
+          <div style={{ padding: 24 }}>
+            Set content spacing via itemStyle and remove padding at both ends of navigation via
+            TabsNavs style.
+          </div>
+        </CTabItem>
+        <CTabItem name="2">Content of Tab Panel 2</CTabItem>
+        <CTabItem name="3">Content of Tab Panel 3</CTabItem>
+      </CTabsItems>
+    </CTabs>
   );
 }

@@ -21,11 +21,11 @@ export default function ControlledMenuItem() {
   }
 
   return (
-    <div style={{ display: "grid", justifyItems: "start", gap: 12 }}>
+    <>
       <CButton onClick={() => setAccepted((prev) => !prev)}>
         {accepted ? "Updates are accepted. Click to block." : "Updates are blocked. Click to accept."}
       </CButton>
-      <CNavMenu aria-label="Controlled entry menu" style={{ width: 240, maxWidth: "100%" }}>
+      <CNavMenu aria-label="Controlled entry menu">
         <CNavMenuItem
           open={open}
           value={value}
@@ -34,11 +34,11 @@ export default function ControlledMenuItem() {
           onOpenChange={updateOpen}
           onValueChange={updateValue}
         />
-        <CNavMenuItem label="Disabled trigger" disabled options={options} />
+        <CNavMenuItem label="Disable trigger" disabled options={options} />
       </CNavMenu>
-      <p style={{ margin: 0 }}>
-        Selected: {value ?? "Not selected"}; Expanded: {String(open)}
+      <p>
+        Selected: {value ?? "Not selected"}; Expand: {String(open)}
       </p>
-    </div>
+    </>
   );
 }

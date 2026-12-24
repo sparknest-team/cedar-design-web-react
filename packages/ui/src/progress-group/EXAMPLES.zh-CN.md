@@ -44,7 +44,9 @@
 
 <demo src="./__demos__/ProgressGroupDemo.zh-CN.tsx"></demo>
 
-线形与环形按数据顺序累计裁剪到 `max`；图例和提示仍保留每项原始占比。例如 70+50 时第二段实际显示 30%，图例仍为 50%。非有限值和负数归零，非法 `max` 回退 100。Tab 聚焦可见分段展示提示，Escape 关闭；鼠标离开不会关闭仍处于焦点的提示。用 `aria-label`（或 `ariaLabel`）为整个分组命名。
+线形与环形按数据顺序累计裁剪到 `max`；图例和提示仍保留每项原始占比。例如 70+50 时第二段实际显示 30%，图例仍为 50%。非有限值和负数归零，非法 `max` 回退 100。Tab 聚焦可见分段展示提示，Escape 关闭；鼠标离开不会关闭仍处于焦点的提示。用 `aria-label` 为整个分组命名。
+
+`size` 五档均实现，仅影响线形厚度（2/4/8/12/16px）；环形用 `circleSize`（支持 `number` / CSS 长度）和 `strokeWidth`。累计文本开关为 `showText`，自定义渲染为 `renderText`。
 
 使用 `renderText` 和 `slots['item-trailing']` 自定义累计状态与图例尾部内容。鼠标悬浮或键盘聚焦分段时会显示提示并加粗当前分段；`item.tip` 可覆盖默认文案，`renderTooltip` 可完全自定义内容。
 

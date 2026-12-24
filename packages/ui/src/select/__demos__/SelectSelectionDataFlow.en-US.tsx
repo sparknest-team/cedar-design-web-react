@@ -25,13 +25,13 @@ export default function SelectSelectionDataFlow() {
   }
   function record(
     kind: "inline" | "panel",
-    event: "open-change" | "change" | "update:modelValue",
+    event: "onOpenChange" | "onChange" | "onValueChange",
     next: DemoSelectValue | boolean,
   ) {
     const update = kind === "inline" ? setInline : setPanel;
     update((field) => {
       const changed =
-        event === "update:modelValue" && typeof next !== "boolean";
+        event === "onValueChange" && typeof next !== "boolean";
       return {
         value: changed ? next : field.value,
         count: field.count + (changed ? 1 : 0),
@@ -63,20 +63,19 @@ export default function SelectSelectionDataFlow() {
           <CSelect
             value={inline.value}
             onValueChange={(next) =>
-              record("inline", "update:modelValue", next)
+              record("inline", "onValueChange", next)
             }
             editMode="direct"
             options={options}
             defaultActiveFirstOption={autoFirst}
             placeholder="Choose a city"
-            onChange={(next) => record("inline", "change", next)}
-            onOpenChange={(next) => record("inline", "open-change", next)}
+            onChange={(next) => record("inline", "onChange", next)}
+            onOpenChange={(next) => record("inline", "onOpenChange", next)}
             key={generation}
             aria-label="Choose a city"
             footer={
               <p style={{ margin: 0, padding: 8 }}>
-                {" "}
-                form.city = {show(inline.value)} · update:modelValue ×{" "}
+                form.city = {show(inline.value)} · onValueChange ×{" "}
                 {inline.count}
               </p>
             }
@@ -88,12 +87,11 @@ export default function SelectSelectionDataFlow() {
           without selecting leaves the form unchanged.{" "}
         </p>
         <p role="status" style={{ margin: 0 }}>
-          {" "}
           form.city ={" "}
           <code style={{ overflowWrap: "anywhere" }}>
             {show(inline.value)}
           </code>{" "}
-          · update:modelValue × {inline.count}
+          · onValueChange × {inline.count}
         </p>
         {inline.log.length > 0 && (
           <ol aria-live="polite">
@@ -113,20 +111,19 @@ export default function SelectSelectionDataFlow() {
         <CFormItem layout="vertical" hideLabel>
           <CSelect
             value={panel.value}
-            onValueChange={(next) => record("panel", "update:modelValue", next)}
+            onValueChange={(next) => record("panel", "onValueChange", next)}
             editMode="click"
             needConfirm
             options={options}
             defaultActiveFirstOption={autoFirst}
             placeholder="Choose a city, then confirm"
-            onChange={(next) => record("panel", "change", next)}
-            onOpenChange={(next) => record("panel", "open-change", next)}
+            onChange={(next) => record("panel", "onChange", next)}
+            onOpenChange={(next) => record("panel", "onOpenChange", next)}
             key={generation}
             aria-label="Choose a city, then confirm"
             footer={
               <p style={{ margin: 0, padding: 8 }}>
-                {" "}
-                Committed form value: {show(panel.value)} · update:modelValue ×{" "}
+                Committed form value: {show(panel.value)} · onValueChange ×{" "}
                 {panel.count}
               </p>
             }
@@ -139,12 +136,11 @@ export default function SelectSelectionDataFlow() {
           is not a draft selection.{" "}
         </p>
         <p role="status" style={{ margin: 0 }}>
-          {" "}
           form.panelCity ={" "}
           <code style={{ overflowWrap: "anywhere" }}>
             {show(panel.value)}
           </code>{" "}
-          · update:modelValue × {panel.count}
+          · onValueChange × {panel.count}
         </p>
         {panel.log.length > 0 && (
           <ol aria-live="polite">
@@ -160,9 +156,8 @@ export default function SelectSelectionDataFlow() {
         )}
       </section>
       <p style={{ margin: 0 }}>
-        {" "}
-        Logs are newest first. open-change only changes panel visibility;
-        update:modelValue is the event that writes the form value.{" "}
+        Logs are newest first. onOpenChange only changes panel visibility;
+        onValueChange is the event that writes the form value.
       </p>
     </div>
   );

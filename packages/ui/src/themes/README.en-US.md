@@ -7,7 +7,7 @@ import { Themes } from "@cedar-design/ui-react/themes";
 export default function BrandPreview() {
   const [dark, setDark] = useState(false);
   return <CThemeProvider theme={dark ? Themes.default.dark : Themes.default.light}>
-    <label><input type="checkbox" checked={dark} onChange={event => setDark(event.target.checked)} />Dark preset</label>
+    <CCheckbox checked={dark} onValueChange={checked => setDark(checked === true)}>Dark preset</CCheckbox>
     <CButton status="primary">{"Preview"}</CButton>
   </CThemeProvider>;
 }

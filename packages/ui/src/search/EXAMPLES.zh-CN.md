@@ -52,24 +52,24 @@
 
 ### 交互状态切换
 
-适用于关键词输入与搜索提交。调整 `disabled`、`readOnly` 与 `readPretty` 状态，用相同数据观察变化。
+适用于关键词输入与搜索提交。调整 `disabled` 与 `readOnly` 状态，用相同数据观察变化。
 
 <demo src="./__demos__/SearchInteractionStates.zh-CN.tsx"></demo>
 
 ### 加载中
 
-通过 `loading` 展示等待状态并阻止重复提交搜索，期间关键词仍可编辑。
+通过 `loading` 展示输入框与搜索按钮的等待状态，或配合 `readOnly` 展示只读内容。
 
 <demo src="./__demos__/SearchLoadingFeedback.zh-CN.tsx"></demo>
 
 ### 受控字段模型
 
-通过 `value` / `onValueChange`、`modelField` / `onModelFieldChange` 与 `model` / `onModelChange` 受控同步多字段查询对象。
+通过 `modelField` / `onModelFieldChange` 与 `model` / `onModelChange` 受控同步多字段查询对象，父级可接受或拒绝更新提议。
 
 <demo src="./__demos__/ControlledSearchCriteria.zh-CN.tsx"></demo>
 
 ### 原生表单与搜索历史
 
-活动关键词输入框独占配置的 `id` 与 `name`，参与原生 `<form>` 提交；非空 `recentSearches` 可打开历史列表，`loading` 由业务状态控制并阻止重复搜索。
+活动关键词输入框独占配置的 `id` 与 `name`，参与原生表单提交；非空 `recentSearches` 可打开历史列表，`loading` 由业务状态控制并阻止重复搜索。
 
 <demo src="./__demos__/SearchNativeForm.zh-CN.tsx"></demo>

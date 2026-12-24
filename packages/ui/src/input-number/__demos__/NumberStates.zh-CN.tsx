@@ -1,9 +1,9 @@
 import { useState } from "react";
+
 export default function NumberStates() {
   const [value, setValue] = useState<number | null | undefined>(3);
-  const [disabled, setDisabled] = useState(false),
-    [readOnly, setReadOnly] = useState(false),
-    [error, setError] = useState(false);
+  const [disabled, setDisabled] = useState(false);
+  const [readOnly, setReadOnly] = useState(false);
   return (
     <CSpace direction="column" size={16}>
       <CSpace wrap>
@@ -19,12 +19,6 @@ export default function NumberStates() {
         >
           readonly
         </CCheckbox>
-        <CCheckbox
-          checked={error}
-          onValueChange={(next) => setError(next === true)}
-        >
-          error
-        </CCheckbox>
       </CSpace>
       <CInputNumber
         min={0}
@@ -33,7 +27,6 @@ export default function NumberStates() {
         onValueChange={setValue}
         disabled={disabled}
         readOnly={readOnly}
-        status={error ? "danger" : undefined}
       />
     </CSpace>
   );

@@ -8,21 +8,21 @@ export default function AlertContent() {
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>提示标题</h4>
         <CRow gutter={[40, 20]}>
           <CCol span={12}>
-            <CAlert title="Info">This is an info alert.</CAlert>
+            <CAlert title="信息提示">这是一条信息提示。</CAlert>
           </CCol>
           <CCol span={12}>
-            <CAlert title="Success" status="success">
-              This is an success alert.
+            <CAlert title="成功提示" status="success">
+              这是一条成功提示。
             </CAlert>
           </CCol>
           <CCol span={12}>
-            <CAlert status="warning" title="Warning">
-              This is an warning alert.
+            <CAlert status="warning" title="警告提示">
+              这是一条警告提示。
             </CAlert>
           </CCol>
           <CCol span={12}>
-            <CAlert status="danger" title="Error">
-              This is a danger alert.
+            <CAlert status="danger" title="错误提示">
+              这是一条错误提示。
             </CAlert>
           </CCol>
         </CRow>
@@ -33,7 +33,7 @@ export default function AlertContent() {
         data-comparison-scene="center"
       >
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>居中</h4>
-        <CAlert center>This is a centered alert.</CAlert>
+        <CAlert center>这是一条居中显示的提示。</CAlert>
       </section>
 
       <section
@@ -41,7 +41,7 @@ export default function AlertContent() {
         data-comparison-scene="banner"
       >
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>顶部公告</h4>
-        <CAlert banner>This is a banner alert.</CAlert>
+        <CAlert banner>这是一条顶部通栏公告提示。</CAlert>
       </section>
     </div>
   );

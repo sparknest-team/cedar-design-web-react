@@ -13,6 +13,41 @@ export function normalizeDocHeading(raw) {
 
 const apiBoundaryHeading = /^(?:API|Types?|类型|类型定义|Type\s+definitions?|CSS\s+Variables)$/i;
 
+const DISALLOWED_NATIVE_TAGS = [
+  "optgroup",
+  "textarea",
+  "progress",
+  "details",
+  "summary",
+  "button",
+  "select",
+  "option",
+  "dialog",
+  "input",
+  "table",
+  "thead",
+  "tbody",
+  "tfoot",
+  "form",
+  "img",
+  "tr",
+  "th",
+  "td",
+  "hr",
+  "a",
+];
+
+const disallowedTagPattern = new RegExp(
+  `(?<![A-Za-z0-9_$.])<(${DISALLOWED_NATIVE_TAGS.join("|")})(?=[\\s>/])`,
+  "g",
+);
+
+function stripCommentsPreservingLines(source) {
+  return source
+    .replace(/\/\*[\s\S]*?\*\//g, match => "\n".repeat(match.split("\n").length - 1))
+    .replace(/(^|[^:])\/\/.*$/gm, "$1");
+}
+
 export function parseComponentExamplesStructure(markdown, options = {}) {
   const { isFullReadme = false } = options;
   const withoutFrontmatter = markdown
@@ -22,60 +57,88 @@ export function parseComponentExamplesStructure(markdown, options = {}) {
 
   const lines = withoutFrontmatter.split("\n");
   let fence = "";
+  let fenceLang = "";
+  let demoFenceLines = [];
   let seenH2 = false;
   const introLines = [];
   const chapters = [];
   let currentChapter = null;
   let currentEntry = null;
 
+  function recordDemo(src) {
+    const trimmedSrc = src.trim();
+    if (!trimmedSrc) return;
+    if (currentEntry) {
+      currentEntry.demos.push(trimmedSrc);
+    } else if (currentChapter) {
+      currentChapter.directDemos.push(trimmedSrc);
+    }
+  }
+
   for (const line of lines) {
     const trimmed = line.trim();
-    const fenceMatch = /^(`{3,}|~{3,})/.exec(trimmed);
+    const fenceMatch = /^(`{3,}|~{3,})([\w-]*)/.exec(trimmed);
     if (fenceMatch) {
-      if (!fence) fence = fenceMatch[1];
-      else if (trimmed.startsWith(fence)) fence = "";
+      if (!fence) {
+        fence = fenceMatch[1];
+        fenceLang = (fenceMatch[2] || "").toLowerCase();
+        demoFenceLines = [];
+        continue;
+      } else if (trimmed.startsWith(fence) && !fenceMatch[2]) {
+        if (fenceLang === "demo") {
+          for (const demoLine of demoFenceLines) {
+            if (demoLine.trim()) recordDemo(demoLine.trim());
+          }
+        }
+        fence = "";
+        fenceLang = "";
+        demoFenceLines = [];
+        continue;
+      }
     }
 
-    if (!fence) {
-      if (isFullReadme && !seenH2 && /^#\s+/.test(trimmed)) {
-        continue;
+    if (fence) {
+      if (fenceLang === "demo") {
+        demoFenceLines.push(line);
       }
-      const h2Match = /^##\s+(.+)$/.exec(line);
-      if (h2Match) {
-        const title = normalizeDocHeading(h2Match[1]);
-        if (isFullReadme && apiBoundaryHeading.test(title)) {
-          break;
-        }
-        seenH2 = true;
-        currentEntry = null;
-        currentChapter = {
-          title,
-          directDemos: [],
-          entries: [],
-        };
-        chapters.push(currentChapter);
-        continue;
-      }
+      continue;
+    }
 
-      const h3Match = /^###\s+(.+)$/.exec(line);
-      if (h3Match && currentChapter) {
-        currentEntry = {
-          title: normalizeDocHeading(h3Match[1]),
-          demos: [],
-        };
-        currentChapter.entries.push(currentEntry);
-        continue;
+    if (isFullReadme && !seenH2 && /^#\s+/.test(trimmed)) {
+      continue;
+    }
+    const h2Match = /^##\s+(.+)$/.exec(line);
+    if (h2Match) {
+      const title = normalizeDocHeading(h2Match[1]);
+      if (isFullReadme && apiBoundaryHeading.test(title)) {
+        break;
       }
+      seenH2 = true;
+      currentEntry = null;
+      currentChapter = {
+        title,
+        directDemos: [],
+        entries: [],
+      };
+      chapters.push(currentChapter);
+      continue;
+    }
 
-      const demoMatch = /^<demo\s+src="([^"]+)"(?:\s*><\/demo>|\s*\/>)\s*$/i.exec(trimmed);
-      if (demoMatch) {
-        if (currentEntry) {
-          currentEntry.demos.push(demoMatch[1]);
-        } else if (currentChapter) {
-          currentChapter.directDemos.push(demoMatch[1]);
-        }
-        continue;
-      }
+    const h3Match = /^###\s+(.+)$/.exec(line);
+    if (h3Match && currentChapter) {
+      currentEntry = {
+        title: normalizeDocHeading(h3Match[1]),
+        demos: [],
+      };
+      currentChapter.entries.push(currentEntry);
+      continue;
+    }
+
+    const demoMatch = /^<demo\s+src="([^"]+)"[^>]*>(?:<\/demo>)?\s*$/i.exec(trimmed)
+      || /^<demo\s+src="([^"]+)"\s*\/>\s*$/i.exec(trimmed);
+    if (demoMatch) {
+      recordDemo(demoMatch[1]);
+      continue;
     }
 
     if (!seenH2 && trimmed) {
@@ -121,16 +184,14 @@ export function toManifestShape(parsed) {
 
 export function findDisallowedNativeControls(tsxSource) {
   const issues = [];
-  const lines = tsxSource.replace(/\r\n/g, "\n").split("\n");
-  for (let index = 0; index < lines.length; index += 1) {
-    const line = lines[index];
-    if (line.includes("data-native-demo")) continue;
-    if (/<button\b/.test(line)) {
-      issues.push(`line ${index + 1}: bare native <button> (use CButton / Button or mark intentional native fixture with data-native-demo)`);
-    }
-    if (/<input\b[^>]*\btype\s*=\s*["'](?:checkbox|radio)["']/.test(line)) {
-      issues.push(`line ${index + 1}: bare native checkbox/radio <input> (use CCheckbox / CRadio or mark with data-native-demo)`);
-    }
+  const normalized = tsxSource.replace(/\r\n/g, "\n");
+  const cleaned = stripCommentsPreservingLines(normalized);
+  disallowedTagPattern.lastIndex = 0;
+  let match;
+  while ((match = disallowedTagPattern.exec(cleaned)) !== null) {
+    const tag = match[1];
+    const line = cleaned.slice(0, match.index).split("\n").length;
+    issues.push(`line ${line}: disallowed native HTML <${tag}> in React demo (use component library equivalent instead)`);
   }
   return issues;
 }
@@ -168,10 +229,10 @@ export function compareBilingualSymmetry(zh, en) {
 export function compareWithUpstreamManifest(expected, actualZh, actualEn) {
   const issues = [];
   if (expected.zh.hasIntro && !actualZh.hasIntro) {
-    issues.push("missing top component intro in EXAMPLES.zh-CN.md");
+    issues.push("missing top component intro in zh-CN examples markdown");
   }
   if (expected.en?.hasIntro && !actualEn.hasIntro) {
-    issues.push("missing top component intro in EXAMPLES.en-US.md");
+    issues.push("missing top component intro in en-US examples markdown");
   }
 
   const expChapters = expected.zh.chapters;

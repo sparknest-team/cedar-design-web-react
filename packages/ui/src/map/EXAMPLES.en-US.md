@@ -4,17 +4,17 @@ Display a map location with reverse geocoding and place search, supporting an ex
 
 ### Basic usage
 
-Run without signing in or configuring API keys. When no map SDK is available, the component renders a fallback state, disables search, and does not request geolocation permissions.
+Run without signing in or configuring API keys. Click the buttons to update the local position model; when no map SDK is available, the component renders a fallback state, disables search, and does not request geolocation permissions.
 
-<demo src="./__demos__/MapWithoutSdk.en-US.tsx"></demo>
+<demo src="./__demos__/MapBasic.en-US.tsx"></demo>
 
 ## Content and presentation
 
 ### Connect a map SDK
 
-Provide an explicit `MapSdk` adapter through `sdk` containing `Map`, `LngLat`, `MapService`, and `SearchService` without overriding the browser's native `Map`. This offline example implements a local adapter with two places: search for “depot” and select a result to update the address, or toggle International map type to reinitialize the SDK with `google` instead of `amaps`. In production, the application owns vendor runtime loading, authorization, and cleanup.
+No vendor map runtime is bundled. Applications can provide an explicit `MapSdk` adapter through `sdk` containing `Map`, `LngLat`, `MapService`, and `SearchService`; a fallback is shown when no valid implementation is available. An explicit adapter takes precedence without overriding the browser's native `Map` and owns initialization, authorization, and resource cleanup.
 
-<demo src="./__demos__/LocalMapAdapter.en-US.tsx"></demo>
+<demo src="./__demos__/MapAuth.en-US.tsx"></demo>
 
 ## Data and options
 

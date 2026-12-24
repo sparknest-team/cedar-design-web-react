@@ -1,16 +1,20 @@
-import { useId } from "react";
-
-export default function GuideContents() {
-  const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const container = "guide-" + id;
-  return <section>
-    <CAnchor role="navigation" aria-label="Delivery guide" scrollContainer={"#" + container} changeHash={false}>
-      <CAnchor.Link href={"#" + container + "-prepare"} title="Prepare parcel" />
-      <CAnchor.Link href={"#" + container + "-pickup"} title="Schedule pickup" />
+export default function AnchorDemo() {
+  return (
+    <CAnchor showBackground={false}>
+      <CAnchorLink href="#anchor-AnchorDemo">Basic usage</CAnchorLink>
+      <CAnchorLink href="#anchor-AnchorAffix">Affix</CAnchorLink>
+      <CAnchorLink
+        href="#anchor-chapter-3"
+        sublist={
+          <>
+            <CAnchorLink href="#anchor-AnchorIndicators">Show line</CAnchorLink>
+            <CAnchorLink href="#anchor-AnchorHash">Update the URL hash</CAnchorLink>
+          </>
+        }
+      >
+        Content and presentation
+      </CAnchorLink>
+      <CAnchorLink href="#anchor-AnchorBoundary">Scroll boundary</CAnchorLink>
     </CAnchor>
-    <div id={container} style={{height: 160, overflowY: "auto"}}>
-      <section id={container + "-prepare"} style={{minHeight: 180}}><h3>Prepare parcel</h3></section>
-      <section id={container + "-pickup"} style={{minHeight: 180}}><h3>Schedule pickup</h3></section>
-    </div>
-  </section>;
+  );
 }

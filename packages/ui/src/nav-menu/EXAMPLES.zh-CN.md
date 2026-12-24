@@ -103,17 +103,3 @@ NavMenuItem 独立受控管理选中值与展开状态，并对比禁用入口�
 通过 renderLabel、renderExtra 和选项 icon 定制节点展示，导航层级仍由 options 管理。
 
 <demo src="./__demos__/CustomNodeContent.zh-CN.tsx"></demo>
-
-## 更多示例
-
-### 业务面板布局
-
-切换 dropdown、full-width、full-height 与 full 四种面板布局并保留输入内容。
-
-<demo src="./__demos__/PanelLayouts.zh-CN.tsx"></demo>
-
-### 程序化滚动的生命周期
-
-连续请求多个目标时只执行最新请求；在发起滚动的同一交互中禁用菜单可取消待执行滚动。
-
-<demo src="./__demos__/NavMenuScrollLifecycle.zh-CN.tsx"></demo>

@@ -17,7 +17,7 @@ export default function SpaceAlignment() {
           ))}
         </CRadioGroup>
       </CSpace>
-      <CSpace direction={direction} align={align} style={{ padding: 10 }}>
+      <CSpace direction={direction} align={align} style={{ padding: 10, backgroundColor: "var(--c-color-fill-2)" }}>
         <div>Space:</div>
         <CButton status="primary">项目 2</CButton>
         <CCard title="Card">Card content</CCard>

@@ -8,7 +8,7 @@ export default function GridLayout() {
   return <CCheckbox.Group value={value} onValueChange={setValue}>
     <CGrid cols={3} colGap={24} rowGap={16}>
       {options.map(option => <CGrid.Item key={option}>
-        <CCheckbox value={option} disabled={option === "2"}>Option {option}</CCheckbox>
+        <CCheckbox value={option} disabled={option === "2"}>选项 {option}</CCheckbox>
       </CGrid.Item>)}
     </CGrid>
   </CCheckbox.Group>;

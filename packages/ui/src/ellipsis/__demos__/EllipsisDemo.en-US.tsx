@@ -18,7 +18,9 @@ export default function EllipsisDemo() {
         Click or use the keyboard to expand and collapse it. Resize the
         container to see the text reflow.
       </CEllipsis>
-      <p style={{ margin: 0 }}>Space Expand and collapse.</p>
+      <p style={{ margin: 0 }}>
+        Click the text, or focus and press Enter / Space to expand and collapse.
+      </p>
     </div>
   );
 }

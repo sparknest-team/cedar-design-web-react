@@ -1,28 +1,75 @@
 import { useState } from "react";
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
+import type { SearchResult } from "@cedar-design/ui-react/search";
 
 const fields = [
-  { value: "key", label: "Ticket ID" },
-  { value: "summary", label: "Title" },
+  { value: "name", label: "Device name", placeholder: "Enter name" },
+  { value: "id", label: "Device ID", placeholder: "Enter ID" },
 ];
 
 export default function ControlledSearchCriteria() {
-  const [submitted, setSubmitted] = useState("");
-  const [locked, setLocked] = useState(true);
-  const [field, setField] = useState("key");
-  const [model, setModel] = useState<Record<string, unknown>>({ key: "R-218" });
+  const [field, setField] = useState("name");
+  const [model, setModel] = useState<Record<string, unknown>>({
+    name: "Device A",
+    tenant: "demo",
+  });
+  const [accepted, setAccepted] = useState(true);
+  const [history, setHistory] = useState(["Device A", "42"]);
+  const [result, setResult] = useState<SearchResult>();
+
+  function updateModel(proposal: Record<string, unknown>) {
+    if (accepted) setModel(proposal);
+  }
+
+  function updateField(proposal: string) {
+    if (accepted) setField(proposal);
+  }
+
+  function handleSearch(next: SearchResult) {
+    setResult(next);
+    setHistory(next.recentSearches);
+  }
+
   return (
-    <CConfigProvider locale={cedarEnUS}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: "100%" }}>
+      <CCheckbox
+        checked={accepted}
+        onValueChange={(checked) => setAccepted(checked === true)}
+      >
+        Accept updates (uncheck to demonstrate controlled rejection)
+      </CCheckbox>
+      <CSearch
+        model={model}
+        modelField={field}
+        fields={fields}
+        recentSearches={history}
+        editMode="direct"
+        searchButton
+        buttonText="Search"
+        clearable
+        aria-label="Controlled field search"
+        onModelChange={updateModel}
+        onModelFieldChange={updateField}
+        onSearch={handleSearch}
+      />
       <div>
-        <CCheckbox checked={locked} onValueChange={checked => setLocked(checked === true)}>
-          Keep current criterion
-        </CCheckbox>
-        <CSearch aria-label="Ticket keyword" modelField={field} fields={fields}
-          model={model} onModelFieldChange={next => { if (!locked) setField(next); }}
-          onModelChange={next => { if (!locked) setModel(next); }} searchButton buttonText="Find"
-          onSearch={result => setSubmitted(`${result.modelField}: ${result.modelValue}`)} />
-        <output aria-live="polite">{submitted || "—"}</output>
+        <CButton
+          variant="text"
+          onClick={() => setModel({ name: "External value", tenant: "demo" })}
+        >
+          Replace model externally
+        </CButton>
       </div>
-    </CConfigProvider>
+      <div>Accepted model: {JSON.stringify(model)}</div>
+      {!accepted && (
+        <p role="status">
+          The parent is rejecting edits and clears; turn the checkbox back on to resume.
+        </p>
+      )}
+      {result && (
+        <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+          {JSON.stringify(result, null, 2)}
+        </pre>
+      )}
+    </div>
   );
 }

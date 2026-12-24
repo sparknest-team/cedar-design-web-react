@@ -27,7 +27,7 @@ export default function AsyncDevices() {
       <CButton onClick={load}>Load device tree</CButton>
       <CCascader pathMode filterable clearable fieldNames={fieldNames}
         value={value} onValueChange={setValue} options={options} loading={loading} placeholder="Choose a device path" />
-      <p>Submitted path: {typeof value === "string" ? value : JSON.stringify(value, null, 2)}.Labels and ID separately. The selected label appears after loading.</p>
+      <p>Submitted path: {typeof value === "string" ? value : JSON.stringify(value, null, 2)}. Labels and IDs are separated; the selected label appears after loading.</p>
     </CSpace>
   );
 }

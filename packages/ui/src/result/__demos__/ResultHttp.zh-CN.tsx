@@ -8,10 +8,10 @@ export default function ResultHttp() {
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>HTTP状态码 403</h4>
         <CResult
           status="403"
-          subtitle="Access to this resource on the server is denied."
+          subtitle="抱歉，您没有当前服务器资源的访问权限。"
           extra={
             <CSpace>
-              <CButton status="primary">Back</CButton>
+              <CButton status="primary">返回</CButton>
             </CSpace>
           }
         />
@@ -23,10 +23,10 @@ export default function ResultHttp() {
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>HTTP状态码 404</h4>
         <CResult
           status="404"
-          subtitle="Whoops, that page is gone."
+          subtitle="抱歉，您访问的页面不存在。"
           extra={
             <CSpace>
-              <CButton status="primary">Back</CButton>
+              <CButton status="primary">返回</CButton>
             </CSpace>
           }
         />
@@ -38,10 +38,10 @@ export default function ResultHttp() {
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>HTTP状态码 500</h4>
         <CResult
           status="500"
-          subtitle="This page isn’t working."
+          subtitle="抱歉，服务器暂时无法响应。"
           extra={
             <CSpace>
-              <CButton status="primary">Back</CButton>
+              <CButton status="primary">返回</CButton>
             </CSpace>
           }
         />

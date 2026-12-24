@@ -1,27 +1,56 @@
 import { useState } from "react";
+import type { TabsIndicatorPosition } from "@cedar-design/ui-react/tabs";
 
 export default function Position() {
-  const [vertical, setVertical] = useState(false);
-  const [reverse, setReverse] = useState(false);
-  const [contentFirst, setContentFirst] = useState(false);
-  const nav = <CTabs.TabsNavs key="navigation" aria-label="配送进度">
-    <CTabs.TabNav name="overview" title="概览" />
-    <CTabs.TabNav name="tracking" title="物流" />
-  </CTabs.TabsNavs>;
-  const items = <CTabs.TabsItems key="content">
-    <CTabs.TabItem name="overview">订单已确认。</CTabs.TabItem>
-    <CTabs.TabItem name="tracking">包裹已从仓库发出。</CTabs.TabItem>
-  </CTabs.TabsItems>;
+  const [indicatorPosition, setIndicatorPosition] = useState<TabsIndicatorPosition>("normal");
+  const [orientation, setOrientation] = useState<"horizontal" | "vertical">("horizontal");
+  const [componentOrder, setComponentOrder] = useState<"nav-first" | "items-first">("nav-first");
+
+  const navs = (
+    <CTabsNavs key="navs">
+      <CTabNav name="1" title="标签 1" />
+      <CTabNav name="2" title="标签 2" />
+      <CTabNav name="3" title="标签 3" />
+    </CTabsNavs>
+  );
+
+  const items = (
+    <CTabsItems key="items">
+      <CTabItem name="1">标签面板 1 内容</CTabItem>
+      <CTabItem name="2">标签面板 2 内容</CTabItem>
+      <CTabItem name="3">标签面板 3 内容</CTabItem>
+    </CTabsItems>
+  );
+
   return (
-    <section>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-        <CCheckbox checked={vertical} onValueChange={checked => setVertical(checked === true)}>纵向导航</CCheckbox>
-        <CCheckbox checked={reverse} onValueChange={checked => setReverse(checked === true)}>翻转指示器位置</CCheckbox>
-        <CCheckbox checked={contentFirst} onValueChange={checked => setContentFirst(checked === true)}>正文放在导航前</CCheckbox>
-      </div>
-      <CTabs orientation={vertical ? "vertical" : "horizontal"} indicatorPosition={reverse ? "reverse" : "normal"}>
-        {contentFirst ? [items, nav] : [nav, items]}
+    <CSpace direction="column" size="lg">
+      <CRadioGroup
+        value={indicatorPosition}
+        aria-label="指示器位置"
+        onValueChange={(value) => setIndicatorPosition(value as TabsIndicatorPosition)}
+      >
+        <CRadio value="normal">常规（下/右）</CRadio>
+        <CRadio value="reverse">反向（上/左）</CRadio>
+      </CRadioGroup>
+      <CRadioGroup
+        value={orientation}
+        aria-label="排列方向"
+        onValueChange={(value) => setOrientation(value as "horizontal" | "vertical")}
+      >
+        <CRadio value="horizontal">横向</CRadio>
+        <CRadio value="vertical">纵向</CRadio>
+      </CRadioGroup>
+      <CRadioGroup
+        value={componentOrder}
+        aria-label="组件顺序"
+        onValueChange={(value) => setComponentOrder(value as "nav-first" | "items-first")}
+      >
+        <CRadio value="nav-first">导航在前（TabsNavs → TabsItems）</CRadio>
+        <CRadio value="items-first">内容在前（TabsItems → TabsNavs）</CRadio>
+      </CRadioGroup>
+      <CTabs indicatorPosition={indicatorPosition} orientation={orientation}>
+        {componentOrder === "items-first" ? [items, navs] : [navs, items]}
       </CTabs>
-    </section>
+    </CSpace>
   );
 }

@@ -1,13 +1,13 @@
 export default function ResultCustom() {
   return (
     <CResult
-      title="This is title content"
-      subtitle="This is subtitle content"
+      title="这里是结果标题内容"
+      subtitle="这里是结果副标题补充内容"
       icon={<CIconFaceSmileFill />}
       extra={
         <CSpace>
-          <CButton status="secondary">Again</CButton>
-          <CButton status="primary">Back</CButton>
+          <CButton status="secondary">重试</CButton>
+          <CButton status="primary">返回</CButton>
         </CSpace>
       }
     />

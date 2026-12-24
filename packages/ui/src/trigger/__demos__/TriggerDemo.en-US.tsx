@@ -1,44 +1,33 @@
-import { useId, useState } from "react";
-
-export default function DeliveryDetails() {
-  const id = useId();
-  const [atPointer, setAtPointer] = useState(false);
+export default function TriggerDemo() {
   return (
-    <CSpace direction="column" size={12}>
-      <CCheckbox checked={atPointer} onValueChange={(next) => setAtPointer(next === true)}>
-        Open at the pointer with a right-click
-      </CCheckbox>
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "center",
+        padding: "calc(var(--c-sys-space-8) * 2) var(--c-sys-space-6)",
+      }}
+    >
       <CTrigger
-        key={String(atPointer)}
-        trigger={atPointer ? "contextMenu" : "click"}
-        alignPoint={atPointer}
-        placement="bottom-start"
-        popupOffset={atPointer ? 0 : 8}
-        showArrow={!atPointer}
-        renderReference={({ open, bindReference }) => (
-          <div>
-            <CButton {...bindReference({ "aria-expanded": open, "aria-controls": open ? id : undefined })}>
-              Delivery details
-            </CButton>
-          </div>
-        )}
+        trigger="click"
+        popupOffset={10}
+        showArrow
         content={
           <div
-            id={id}
-            role="group"
-            aria-label="Delivery information"
             style={{
-              padding: "10px 14px",
+              maxWidth: 260,
+              padding: "var(--c-sys-space-5) var(--c-sys-space-6)",
               color: "var(--c-sys-color-content-primary)",
               background: "var(--c-sys-color-surface-overlay)",
               border: "1px solid var(--c-sys-color-border-default)",
               borderRadius: "var(--c-sys-radius-md)",
             }}
           >
-            Delivery takes two business days.
+            Trigger controls popup behavior. You can style the panel separately.
           </div>
         }
-      />
-    </CSpace>
+      >
+        <CButton>Click to open</CButton>
+      </CTrigger>
+    </div>
   );
 }

@@ -15,13 +15,13 @@ export default function ResizeBoxCustom() {
 .custom-resize-grip::after {
   width: 6px;
   height: 6px;
-  border: 1px solid var(--brand-6);
+  border: 1px solid var(--c-brand-6);
   content: '';
 }
 
 .custom-resize-grip-line {
   flex: 1;
-  background-color: var(--brand-6);
+  background-color: var(--c-brand-6);
 }
 
 .custom-resize-grip-vertical {

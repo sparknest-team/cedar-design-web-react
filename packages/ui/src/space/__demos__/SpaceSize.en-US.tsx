@@ -7,6 +7,7 @@ export default function SpaceSize() {
     <div>
       <div style={{ marginBottom: 20 }}>
         <CRadioGroup
+          variant="outline"
           value={size}
           onValueChange={(value) => setSize(value as ComponentSize)}
           aria-label="Gap"

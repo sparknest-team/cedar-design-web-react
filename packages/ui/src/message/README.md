@@ -22,8 +22,6 @@
 
 公开的 `Message.Component` 将原生 `id`、`className`、`style`、`aria-*` 和 `onClick` 等 DOM 事件交给可见的 `role="alert"` 区域。原生属性更新会同步到该节点，内联与 Portal 用法一致。服务调用的 `id` 用于定位并更新队列中的消息。
 
-[原生属性示例](./__demos__/NativeAttributesDemo.zh-CN.tsx)
-
 ```ts
 import { Message, type MessageProps, type MessageInstance } from "@cedar-design/ui-react/message";
 ```

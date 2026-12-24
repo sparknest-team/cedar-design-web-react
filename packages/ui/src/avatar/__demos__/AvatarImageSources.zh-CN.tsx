@@ -19,10 +19,17 @@ export default function AvatarImageSources() {
         <span style={labelStyle}>方形图片</span>
       </CSpace>
       <CSpace direction="column" align="center" size={8}>
-        <CAvatar size={48}>
-          <img src="https://cedar.show/vue/cat.jpg" alt="默认插槽中的图片" />
+        <CAvatar size={48} autoFixFontSize={false}>
+          <CImage
+            src="https://cedar.show/vue/cat.jpg"
+            alt="默认插槽中的图片"
+            width={48}
+            height={48}
+            objectFit="cover"
+            previewDisabled
+          />
         </CAvatar>
-        <span style={labelStyle}>默认插槽 img</span>
+        <span style={labelStyle}>默认插槽图片</span>
       </CSpace>
     </CSpace>
   );

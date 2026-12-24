@@ -1,16 +1,13 @@
-# Results & Recovery
+# Results and recovery
 
-Standardized feedback templates for submission receipts, partial rollout warnings, 403 permission blocks, and 500 service retries.
+## When to use
 
-## Recommended Component Combination
+Use standardized result and recovery views after form submissions, 403 permission blocks, 404 missing routes, 500 upstream timeouts, and empty filter queries.
 
-| Responsibility | Components | Notes |
-| --- | --- | --- |
-| Primary status visual | `CResult` | Covers `success`, `warning`, `403`, and `500` with concise outcome headlines |
-| Receipt & diagnostics | `CDescriptions` + `CAlert` | Surfaces reference IDs, trace IDs, or offline gateway details |
-| Recovery actions | `CSpace` + `CButton` | Always provide an actionable primary button (retry, request access, or inspect) |
+## Best practices
 
-## Layout & Interaction Best Practices
+- Every terminal or error screen must offer a concrete next action (retry request, apply for role permission, or clear active filters).
 
-1. **Never render a dead-end error**: Pair every failure status with a diagnostic trace ID and an immediate recovery action.
-2. **Clear button hierarchy**: Use solid `status="primary" variant="default"` for the primary next step and outline buttons for secondary navigation.
+## Implementation boundaries
+
+Standalone React TSX component built exclusively with `@cedar-design/ui-react`.

@@ -11,8 +11,8 @@ export default function EmptyDemo() {
         <CEmpty
           description={
             attempts
-              ? "No data. Local refresh completed."
-              : "No data, please reload"
+              ? "暂无数据，已完成本地刷新。"
+              : "暂无数据，请重新加载"
           }
           extra={
             <>
@@ -20,9 +20,9 @@ export default function EmptyDemo() {
                 status="primary"
                 onClick={() => setAttempts((count) => count + 1)}
               >
-                Reload
+                重新加载
               </CButton>
-              <p aria-live="polite">Local refresh attempts: {attempts}</p>
+              <p aria-live="polite">本地刷新次数：{attempts}</p>
             </>
           }
         />
@@ -34,7 +34,7 @@ export default function EmptyDemo() {
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>自定义图片和文案</h4>
         <CSpace direction="column">
           <CEmpty image={<CIconExclamationCircleFill aria-hidden="true" />}>
-            No data, please reload!!
+            暂无数据，请重新加载！
           </CEmpty>
           <CEmpty
             imageUrl="https://cedar.show/vue/cat.jpg"

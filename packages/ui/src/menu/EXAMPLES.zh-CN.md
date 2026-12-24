@@ -14,7 +14,7 @@
 
 ### 禁用状态
 
-通过 `disabled` 禁用整棵菜单，或在 `options` 单项中设置 `disabled` 禁用特定命令。
+通过 `disabled` 禁用整棵菜单，或在 `MenuOption` / `options` 单项中设置 `disabled` 禁用特定命令。
 
 <demo src="./__demos__/DisabledMenuActions.zh-CN.tsx"></demo>
 
@@ -24,32 +24,13 @@
 
 比较平级分组、层级菜单和自定义选项内容。展开子菜单或选择选项，观察各自的数据层级；受控选中与外部定位独立展示。
 
-<details>
-<summary>配置说明与使用限制</summary>
-
-#### 选项分组
-
-分组标题与选项左对齐，标题行高 20px、上下各 4px 留白（总高 28px）；后续分组额外间隔 8px，首组不添加组间距。
-
-在 `options` 中使用 `{ type: 'group', children }` 分组，不需要额外的分组组件。
-
-#### 多级菜单
-
-带 `children` 的普通选项自动成为子菜单。所有层级的子菜单共用 `submenuTrigger`，默认悬停展开；设为 `'click'` 时同样对所有层级统一生效，不能逐项配置，避免同一棵菜单里出现两种展开方式。
-
-#### 自定义选项内容
-
-选项的 `label`、`icon`、`extra` 都支持文本、`ReactNode` 或接收 `{ option, active, level }` 的渲染函数。需要统一渲染整组数据时，使用 `optionLabel`、`optionIcon`、`optionExtra` 渲染属性。
-
-`active` 只表示当前选项自身是否匹配菜单的选中值。选中子项时，父分支的 `active` 仍为 `false`；后代选中及展开状态只用于组件内部的路径强调，不作为渲染参数公开。根 Menu 使用 `modelValue` / `defaultValue` 控制选中值、`open` / `defaultOpen` 控制展开。`MenuOption` 的视觉强调统一使用 `highlight`，不会改变选中值。
-
-</details>
+在 `options` 中使用 `{ type: 'group', children }` 分组；带 `children` 的普通选项自动成为子菜单，共用 `submenuTrigger`（默认 `'hover'`，可设为 `'click'`）；选项的 `label`、`icon`、`extra` 支持文本、`ReactNode` 或接收 `{ option, active, level }` 的渲染函数。
 
 <demo src="./__demos__/FileActionGroups.zh-CN.tsx"></demo>
 
 ### 选中与视觉强调
 
-对比单项渲染函数、`optionLabel` / `optionExtra` 渲染属性和声明式 `MenuOption`。父分支可以有选中路径样式，但 `active` 仍为 `false`；`highlight` 也不会把选项变成选中值。
+对比单项渲染函数、`optionExtra` 渲染属性和声明式 `MenuOption`。父分支可以有选中路径样式，但 `active` 仍为 `false`；`highlight` 也不会把选项变成选中值。
 
 <demo src="./__demos__/RenderActiveMenuChoice.zh-CN.tsx"></demo>
 
@@ -67,7 +48,7 @@
 
 ### 与 SplitButton 组合
 
-SplitButton 已封装按钮与下拉命令菜单的组合，并可通过 `MenuOption` 定义附加操作，完整用法见 [SplitButton](/components/split-button/)。
+SplitButton 已封装按钮与下拉命令菜单的组合，并通过 `MenuOption` 定义附加操作，完整用法见 [SplitButton](/components/split-button/)。
 
 ### 触发方式
 
@@ -115,6 +96,6 @@ SplitButton 已封装按钮与下拉命令菜单的组合，并可通过 `MenuOp
 
 ### 页脚
 
-通过 `footer` 定制菜单底部区域，也可结合组件 `ref` 读取菜单实例的打开状态。
+通过 `footer` 定制菜单底部区域。
 
 <demo src="./__demos__/FileMenuFooter.zh-CN.tsx"></demo>

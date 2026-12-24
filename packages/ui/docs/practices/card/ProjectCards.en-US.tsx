@@ -1,116 +1,168 @@
 import { useMemo, useState } from "react";
 import { Message } from "@cedar-design/ui-react";
 
-interface ClusterCard {
+interface GatewayCard {
   id: string;
   name: string;
-  zone: string;
-  powerKw: number;
+  status: "Online" | "High Load" | "Upgrading";
   load: number;
-  active: boolean;
+  limitKw: number;
+  starred: boolean;
+  tags: string[];
 }
 
-const initialClusters: ClusterCard[] = [
-  { id: "CL-01", name: "Hongqiao T2 Liquid-Cooled Cluster", zone: "East · Shanghai", powerKw: 720, load: 84, active: true },
-  { id: "CL-02", name: "Binjiang Solar-Storage Microgrid", zone: "East · Hangzhou", powerKw: 480, load: 62, active: true },
-  { id: "CL-03", name: "Nanshan Robotic Swap Array", zone: "South · Shenzhen", powerKw: 600, load: 0, active: false },
+const initialCards: GatewayCard[] = [
+  {
+    id: "GW-01",
+    name: "Shanghai Jiading Integrated Gateway",
+    status: "Online",
+    load: 78,
+    limitKw: 640,
+    starred: true,
+    tags: ["V2G", "Liquid-Cooled", "Gen-4 Hub", "Peak Shaving"],
+  },
+  {
+    id: "GW-02",
+    name: "Nanjing Hexi Microgrid Node",
+    status: "Online",
+    load: 52,
+    limitKw: 480,
+    starred: false,
+    tags: ["PV-ESS-Charger", "VPP", "Auto Inspection"],
+  },
+  {
+    id: "GW-03",
+    name: "Guangzhou Airport Fast-Charge Cluster",
+    status: "High Load",
+    load: 93,
+    limitKw: 720,
+    starred: true,
+    tags: ["Liquid-Cooled", "Priority Tier", "Dual Feed", "Video Linkage"],
+  },
+  {
+    id: "GW-04",
+    name: "Shenzhen Baoan Campus Edge Gateway",
+    status: "Upgrading",
+    load: 15,
+    limitKw: 360,
+    starred: false,
+    tags: ["FOTA", "Edge Compute"],
+  },
 ];
 
 export default function ProjectCards({ detailHref }: { detailHref?: (id: string) => string } = {}) {
-  const [clusters, setClusters] = useState(initialClusters);
   const [keyword, setKeyword] = useState("");
-  const [statusFilter, setStatusFilter] = useState<"all" | "active" | "paused">("all");
-  const [inspecting, setInspecting] = useState<ClusterCard | null>(null);
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [onlyStar, setOnlyStar] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [activeCard, setActiveCard] = useState({ id: "", name: "", limitKw: 480 });
+  const [cards, setCards] = useState<GatewayCard[]>(initialCards);
 
-  const visible = useMemo(
+  const filtered = useMemo(
     () =>
-      clusters.filter((item) => {
-        if (keyword.trim() && !item.name.toLowerCase().includes(keyword.trim().toLowerCase())) return false;
-        if (statusFilter === "active" && !item.active) return false;
-        if (statusFilter === "paused" && item.active) return false;
-        return true;
+      cards.filter((c) => {
+        const kw = keyword.trim().toLowerCase();
+        const hitKw = !kw || c.name.toLowerCase().includes(kw) || c.id.toLowerCase().includes(kw);
+        const hitSt = statusFilter === "all" || c.status === statusFilter;
+        const hitStar = !onlyStar || c.starred;
+        return hitKw && hitSt && hitStar;
       }),
-    [clusters, keyword, statusFilter],
+    [cards, keyword, statusFilter, onlyStar],
   );
 
-  function toggleCluster(id: string, next: boolean) {
-    setClusters((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, active: next, load: next ? 58 : 0 } : item)),
-    );
-    Message.success(`${id} ${next ? "connected to grid" : "switched to standby"}`);
+  function openTune(item: GatewayCard) {
+    setActiveCard({ id: item.id, name: item.name, limitKw: item.limitKw });
+    setDrawerOpen(true);
+  }
+
+  function saveTune() {
+    setCards((prev) => prev.map((c) => (c.id === activeCard.id ? { ...c, limitKw: activeCard.limitKw } : c)));
+    setDrawerOpen(false);
+    Message.success(`Updated ${activeCard.id} power cap to ${activeCard.limitKw} kW`);
+  }
+
+  function toggleStar(id: string) {
+    setCards((prev) => prev.map((c) => (c.id === id ? { ...c, starred: !c.starred } : c)));
   }
 
   return (
-    <CSpace direction="column" block size="md">
+    <CSpace direction="column" block size="lg">
       <CPageHeader
-        title="Supercharge & Microgrid Resource Cards"
-        subtitle="Monitor cluster power capacity, live load, and grid-dispatch toggles"
+        title="Edge Gateway Resources"
+        subtitle="Browse real-time gateway load, protocol tags, and power limits via cards"
+        showBack={false}
         extra={
-          <CSpace wrap>
-            <CSearch
-              aria-label="Search resource cards"
-              value={keyword}
-              placeholder="Search cluster name"
-              clearable
-              onValueChange={(val) => setKeyword(val ?? "")}
-            />
-            <CRadioGroup
-              aria-label="Cluster status filter"
-              variant="enclosed"
-              value={statusFilter}
-              options={[
-                { label: "All", value: "all" },
-                { label: "Active", value: "active" },
-                { label: "Standby", value: "paused" },
-              ]}
-              onValueChange={(val) => setStatusFilter(val as typeof statusFilter)}
-            />
-          </CSpace>
+          <CCheckbox checked={onlyStar} onValueChange={(v) => setOnlyStar(Boolean(v))}>
+            Starred Only
+          </CCheckbox>
         }
       />
 
-      {visible.length === 0 ? (
-        <CEmpty description="No matching resource cards">
-          <CButton size="sm" variant="outline" onClick={() => { setKeyword(""); setStatusFilter("all"); }}>
-            Reset Filters
-          </CButton>
-        </CEmpty>
+      <CSpace wrap align="center">
+        <CSearch
+          aria-label="Search gateways"
+          value={keyword}
+          placeholder="Search gateway name or ID"
+          style={{ width: 260 }}
+          clearable
+          onValueChange={(v) => setKeyword(v ?? "")}
+        />
+        <CRadioGroup
+          aria-label="Gateway status filter"
+          variant="enclosed"
+          value={statusFilter}
+          options={[
+            { label: "All", value: "all" },
+            { label: "Online", value: "Online" },
+            { label: "High Load", value: "High Load" },
+            { label: "Upgrading", value: "Upgrading" },
+          ]}
+          onValueChange={(v) => setStatusFilter(String(v))}
+        />
+      </CSpace>
+
+      {!filtered.length ? (
+        <CEmpty description="No matching gateway resources found" />
       ) : (
-        <CGrid cols={{ xs: 1, md: 2, xl: 3 }} colGap={16} rowGap={16}>
-          {visible.map((item) => (
+        <CGrid cols={{ xs: 1, md: 2 }} colGap={16} rowGap={16}>
+          {filtered.map((item) => (
             <CGridItem key={item.id}>
               <CCard
-                hoverable
                 title={item.name}
-                subtitle={`${item.id} · ${item.zone}`}
+                subtitle={item.id}
                 titleAction={
-                  <CTag color={item.active ? "green" : "gray"}>
-                    {item.active ? "Active" : "Standby"}
+                  <CTag color={item.status === "High Load" ? "red" : item.status === "Upgrading" ? "orange" : "green"}>
+                    {item.status}
                   </CTag>
                 }
                 footer={
-                  <CSpace align="center">
+                  <CSpace>
                     {detailHref && (
                       <CLink data-docs-link href={detailHref(item.id)} status="primary">
-                        Archive
+                        Details
                       </CLink>
                     )}
-                    <CButton size="sm" variant="outline" onClick={() => setInspecting(item)}>
-                      Telemetry
+                    <CButton size="sm" variant="outline" onClick={() => toggleStar(item.id)}>
+                      {item.starred ? "Unstar" : "Star"}
+                    </CButton>
+                    <CButton size="sm" status="primary" variant="default" onClick={() => openTune(item)}>
+                      Power Cap
                     </CButton>
                   </CSpace>
                 }
               >
                 <CSpace direction="column" block size="sm">
-                  <CSpace align="center" style={{ justifyContent: "space-between", width: "100%" }}>
-                    <span>Rated Capacity: {item.powerKw} kW</span>
-                    <CSwitch
-                      aria-label={`Toggle ${item.name}`}
-                      value={item.active}
-                      onValueChange={(checked) => toggleCluster(item.id, Boolean(checked))}
-                    />
-                  </CSpace>
-                  <CProgress percent={item.load} status={item.load > 80 ? "warning" : "primary"} />
+                  <CTypographyText status="secondary">
+                    Live Load ({item.load}%) · Cap {item.limitKw} kW
+                  </CTypographyText>
+                  <CProgress percent={item.load} status={item.load > 85 ? "danger" : "primary"} />
+                  <COverflowList>
+                    {item.tags.map((tag) => (
+                      <CTag key={tag} size="sm">
+                        {tag}
+                      </CTag>
+                    ))}
+                  </COverflowList>
                 </CSpace>
               </CCard>
             </CGridItem>
@@ -119,25 +171,28 @@ export default function ProjectCards({ detailHref }: { detailHref?: (id: string)
       )}
 
       <CDrawer
-        open={!!inspecting}
-        title={inspecting ? `Telemetry Snapshot · ${inspecting.name}` : "Telemetry Snapshot"}
-        width={400}
-        footer={false}
-        onOpenChange={(open) => !open && setInspecting(null)}
+        open={drawerOpen}
+        width={360}
+        title={`Power Cap Tuning · ${activeCard.id}`}
+        unmountOnClose
+        onOpenChange={setDrawerOpen}
+        onConfirm={saveTune}
       >
-        {inspecting && (
-          <CDescriptions
-            column={1}
-            bordered
-            data={[
-              { label: "Cluster ID", value: inspecting.id },
-              { label: "Zone", value: inspecting.zone },
-              { label: "Rated Power", value: `${inspecting.powerKw} kW` },
-              { label: "Current Load", value: `${inspecting.load}%` },
-              { label: "Gateway Health", value: inspecting.active ? "MQTT Connected (18ms)" : "Standby Muted" },
-            ]}
-          />
-        )}
+        <CForm layout="vertical">
+          <CFormItem label="Gateway Name">
+            <CInput aria-label="Gateway Name" value={activeCard.name} disabled />
+          </CFormItem>
+          <CFormItem label="Max Allowed Output Power (kW)">
+            <CInputNumber
+              aria-label="Max Allowed Output Power"
+              value={activeCard.limitKw}
+              min={100}
+              max={1200}
+              step={20}
+              onValueChange={(v) => setActiveCard({ ...activeCard, limitKw: Number(v ?? 480) })}
+            />
+          </CFormItem>
+        </CForm>
       </CDrawer>
     </CSpace>
   );

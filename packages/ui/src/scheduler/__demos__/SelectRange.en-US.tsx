@@ -25,7 +25,7 @@ export default function SelectRange() {
         <CRadioGroup
           variant="enclosed"
           size="sm"
-          aria-label="Calendar view"
+          aria-label="Schedule view"
           value={mode}
           options={[
             { label: "Drag to schedule", value: "week" },

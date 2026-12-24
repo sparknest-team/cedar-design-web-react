@@ -5,6 +5,12 @@ interface TaggedEvent extends SchedulerEvent {
   category: "inspect" | "upgrade";
 }
 
+const engineers = [
+  { label: "孟帅", value: "孟帅" },
+  { label: "吴甲明", value: "吴甲明" },
+  { label: "陈琳", value: "陈琳" },
+];
+
 const initialEvents: TaggedEvent[] = [
   {
     id: "ev-1",
@@ -16,40 +22,43 @@ const initialEvents: TaggedEvent[] = [
   {
     id: "ev-2",
     category: "upgrade",
-    title: "【固件升级】嘉定超充集群 · 林悦",
+    title: "【固件升级】嘉定超充集群 · 陈琳",
     start: "2026-12-21T14:00:00",
     end: "2026-12-21T16:00:00",
   },
   {
     id: "ev-3",
     category: "inspect",
-    title: "【消防核验】苏州工业园站 · 周凯",
+    title: "【消防核验】苏州工业园站 · 吴甲明",
     start: "2026-12-22T10:00:00",
     end: "2026-12-22T12:00:00",
   },
 ];
 
 export default function ProjectSchedule() {
-  const [events, setEvents] = useState<TaggedEvent[]>(initialEvents);
   const [filterType, setFilterType] = useState<"all" | "inspect" | "upgrade">("all");
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [allEvents, setAllEvents] = useState<TaggedEvent[]>(initialEvents);
   const [draft, setDraft] = useState({
     station: "杭州未来科技城站",
     category: "inspect" as "inspect" | "upgrade",
-    owner: "孟帅",
+    owner: "吴甲明",
     slot: "09:00-11:00",
   });
 
   const visibleEvents = useMemo(
-    () => (filterType === "all" ? events : events.filter((e) => e.category === filterType)),
-    [events, filterType],
+    () => (filterType === "all" ? allEvents : allEvents.filter((e) => e.category === filterType)),
+    [allEvents, filterType],
   );
 
   function addSchedule() {
-    if (!draft.station.trim()) return;
+    if (!draft.station.trim()) {
+      Message.warning("请输入目标场站");
+      return false;
+    }
     const [startHm, endHm] = draft.slot.split("-");
     const prefix = draft.category === "inspect" ? "【电气巡检】" : "【固件升级】";
-    setEvents((prev) => [
+    setAllEvents((prev) => [
       ...prev,
       {
         id: `ev-${prev.length + 1}`,
@@ -59,19 +68,20 @@ export default function ProjectSchedule() {
         end: `2026-12-21T${endHm}:00`,
       },
     ]);
-    setDialogOpen(false);
-    Message.success("新巡检班次已排入日历");
+    Message.success("已排入巡检日历");
+    return true;
   }
 
   return (
-    <CSpace direction="column" block size="md">
+    <CSpace direction="column" block size="lg">
       <CPageHeader
         title="巡检计划与排班日历"
-        subtitle="基于 Scheduler 可视化统筹现场巡检班次与固件维护窗口"
+        subtitle="基于 Scheduler 可视化编排现场巡检与维护窗口"
+        showBack={false}
         extra={
           <CSpace wrap>
             <CRadioGroup
-              aria-label="排期类型筛选"
+              aria-label="排期类型过滤"
               variant="enclosed"
               value={filterType}
               options={[
@@ -92,15 +102,22 @@ export default function ProjectSchedule() {
         <CScheduler
           value={visibleEvents}
           defaultDate="2026-12-21"
-          onValueChange={(next) => setEvents(next as TaggedEvent[])}
+          onValueChange={(next) =>
+            setAllEvents((prev) =>
+              filterType === "all"
+                ? (next as TaggedEvent[])
+                : [...prev.filter((e) => e.category !== filterType), ...(next as TaggedEvent[])],
+            )
+          }
         />
       </CCard>
 
       <CDialog
         open={dialogOpen}
         title="新增巡检排期"
+        unmountOnClose
         onOpenChange={setDialogOpen}
-        onConfirm={addSchedule}
+        beforeClose={({ action }) => (action === "confirm" ? addSchedule() : true)}
       >
         <CForm layout="vertical">
           <CFormItem label="目标场站" required>
@@ -111,37 +128,34 @@ export default function ProjectSchedule() {
             />
           </CFormItem>
           <CFormItem label="任务类型">
-            <CRadioGroup
+            <CSelect
               aria-label="任务类型"
-              variant="enclosed"
               value={draft.category}
               options={[
                 { label: "现场电气巡检", value: "inspect" },
                 { label: "夜间固件升级", value: "upgrade" },
               ]}
-              onValueChange={(val) => setDraft({ ...draft, category: val as "inspect" | "upgrade" })}
+              onValueChange={(val) => setDraft({ ...draft, category: (val as "inspect" | "upgrade") ?? "inspect" })}
             />
           </CFormItem>
           <CFormItem label="指派工程师">
-            <CRadioGroup
+            <CPeopleSelect
               aria-label="指派工程师"
-              variant="enclosed"
               value={draft.owner}
-              options={["孟帅", "林悦", "周凯"]}
-              onValueChange={(val) => setDraft({ ...draft, owner: String(val) })}
+              options={engineers}
+              onValueChange={(val) => setDraft({ ...draft, owner: String(val ?? "吴甲明") })}
             />
           </CFormItem>
           <CFormItem label="执行时段 (2026-12-21)">
-            <CRadioGroup
+            <CSelect
               aria-label="执行时段"
-              variant="enclosed"
               value={draft.slot}
               options={[
-                { label: "09:00 - 11:00", value: "09:00-11:00" },
-                { label: "13:30 - 15:30", value: "13:30-15:30" },
-                { label: "16:30 - 18:30", value: "16:30-18:30" },
+                { label: "上午 09:00 - 11:00", value: "09:00-11:00" },
+                { label: "下午 13:30 - 15:30", value: "13:30-15:30" },
+                { label: "晚间 19:00 - 21:00", value: "19:00-21:00" },
               ]}
-              onValueChange={(val) => setDraft({ ...draft, slot: String(val) })}
+              onValueChange={(val) => setDraft({ ...draft, slot: String(val ?? "09:00-11:00") })}
             />
           </CFormItem>
         </CForm>

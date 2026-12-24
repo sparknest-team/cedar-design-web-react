@@ -1,43 +1,92 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { FilterFormField } from "@cedar-design/ui-react/filter-form";
 
-
-const categories = [{ label: "组件", value: "components" }, { label: "工具", value: "tools" }];
-const tags = [{ label: "推荐", value: "featured" }, { label: "新品", value: "new" }];
+const initialFilter = () => ({
+  category: undefined,
+  tag: undefined,
+  name: "",
+});
 
 export default function AsyncFilterOptions() {
-  const [status, setStatus] = useState<"idle" | "loading" | "ready">("idle");
-  const [draft, setDraft] = useState<Record<string, unknown>>({});
+  const [filter, setFilter] = useState<Record<string, unknown>>(initialFilter);
+  const [options, setOptions] = useState<{
+    category: Array<{ label: string; value: string }>;
+    tag: Array<{ label: string; value: string }>;
+  }>({
+    category: [],
+    tag: [],
+  });
   const [result, setResult] = useState("尚未搜索");
 
   useEffect(() => {
-    if (status !== "loading") return;
-    const timer = setTimeout(() => setStatus("ready"), 350);
+    const timer = setTimeout(() => {
+      setOptions({
+        category: [
+          { label: "组件", value: "component" },
+          { label: "工具", value: "tool" },
+        ],
+        tag: [
+          { label: "推荐", value: "hot" },
+          { label: "新品", value: "new" },
+        ],
+      });
+    }, 800);
     return () => clearTimeout(timer);
-  }, [status]);
+  }, []);
 
-  const ready = status === "ready";
-  const fields: FilterFormField[] = [
-    { field: "category", label: "分类", component: CSelect,
-      props: { "aria-label": "分类", options: ready ? categories : [], disabled: !ready, clearable: true } },
-    { field: "tags", label: "标签", component: CSelect,
-      props: { "aria-label": "标签", options: ready ? tags : [], disabled: !ready, multiple: true, clearable: true } },
-    { field: "name", label: "名称", component: CInput, props: { "aria-label": "名称", clearable: true } },
-  ];
+  const fields = useMemo<FilterFormField[]>(
+    () => [
+      {
+        component: CSelect,
+        field: "category",
+        label: "分类",
+        props: { clearable: true, placeholder: "请选择", options: options.category },
+      },
+      {
+        component: CSelect,
+        field: "tag",
+        label: "标签",
+        props: { clearable: true, multiple: true, placeholder: "请选择", options: options.tag },
+      },
+      {
+        component: CInput,
+        field: "name",
+        label: "名称",
+        props: { clearable: true },
+      },
+    ],
+    [options],
+  );
 
   function search() {
-    const category = categories.find(option => option.value === draft.category)?.label;
-    const selected = Array.isArray(draft.tags) ? draft.tags : [];
-    const labels = tags.filter(option => selected.includes(option.value)).map(option => option.label);
-    setResult([category, ...labels, String(draft.name ?? "").trim()].filter(Boolean).join(" · ") || "无筛选条件");
+    setResult(`搜索条件：${JSON.stringify(filter)}`);
   }
 
-  return <section>
-    <CButton size="sm" disabled={status !== "idle"} onClick={() => setStatus("loading")}>加载选项</CButton>
-    <p role="status">{status === "loading" ? "正在加载选项" : ready ? "选项已加载" : ""}</p>
-    <CFilterForm fields={fields} value={draft} onValueChange={setDraft} defaultCollapsed={false}
-      cols={{ xs: 1, md: 3 }} collapsible={false}
-      actions={<CButton size="sm" onClick={search}>查询</CButton>} />
-    <output aria-label="查询条件">{result}</output>
-  </section>;
+  function reset() {
+    setFilter(initialFilter());
+  }
+
+  return (
+    <>
+      <CSpace direction="column" style={{ width: "100%" }}>
+        <CAlert>异步加载选项后，通过 useMemo 更新字段的 props.options。</CAlert>
+        <CFilterForm
+          value={filter}
+          onValueChange={setFilter}
+          fields={fields}
+          collapsed={false}
+          collapsible={false}
+          actions={
+            <CSpace>
+              <CButton onClick={reset}>重置</CButton>
+              <CButton status="primary" onClick={search}>
+                搜索
+              </CButton>
+            </CSpace>
+          }
+        />
+      </CSpace>
+      <p role="status">{result}</p>
+    </>
+  );
 }

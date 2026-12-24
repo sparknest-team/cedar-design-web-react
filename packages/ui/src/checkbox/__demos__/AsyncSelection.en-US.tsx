@@ -68,7 +68,7 @@ export default function AsyncSelection() {
   }
 
   return <CSpace className="checkbox-async-demo" direction="column">
-    <p>The selected value persists when options load or are removed.: {JSON.stringify(value, null, 2)}</p>
+    <p>The selected value persists when options load or are removed: {JSON.stringify(value)}</p>
     <CCheckbox editMode="direct" checked={manual} onValueChange={next => {
       setManual(next === true);
       remove();

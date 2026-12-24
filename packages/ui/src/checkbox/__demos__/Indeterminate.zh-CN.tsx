@@ -8,10 +8,10 @@ export default function Indeterminate() {
   return <CSpace direction="column">
     <CCheckbox checked={all} indeterminate={mixed}
       onValueChange={next => setSelected(next === true ? ["1", "2", "3"] : [])}>
-      Check All
+      全选
     </CCheckbox>
     <CCheckbox.Group value={selected} onValueChange={next => setSelected(next ?? [])}>
-      {["1", "2", "3"].map(value => <CCheckbox key={value} value={value}>Option {value}</CCheckbox>)}
+      {["1", "2", "3"].map(value => <CCheckbox key={value} value={value}>选项 {value}</CCheckbox>)}
     </CCheckbox.Group>
   </CSpace>;
 }

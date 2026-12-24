@@ -15,6 +15,10 @@ export default function DrawerGuardProtocol() {
     setStatus("Waiting: " + action);
     function wait(complete: (allow: boolean) => void) {
       const timer = setTimeout(() => {
+        if (signal.aborted) {
+          complete(false);
+          return;
+        }
         setStatus(decision.current ? "Allowed" : "Rejected");
         complete(decision.current);
       }, 500);
@@ -22,6 +26,10 @@ export default function DrawerGuardProtocol() {
         clearTimeout(timer);
         complete(false);
       }, { once: true });
+      if (signal.aborted) {
+        clearTimeout(timer);
+        complete(false);
+      }
     }
     if (mode === "done") {
       wait(done);
@@ -31,20 +39,25 @@ export default function DrawerGuardProtocol() {
   }, [mode]);
   return (
     <CSpace direction="column" align="stretch">
-      <CForm.Item layout="vertical" label="Allow closing">
+      <CFormItem layout="vertical" label="Allow closing">
         <CSwitch aria-label="Allow closing" value={allowed} onValueChange={value => changeAllowed(value === true)} />
-      </CForm.Item>
-      <CForm.Item layout="vertical" size="sm" label="mode">
-        <CRadio.Group value={mode} onValueChange={value => setMode(String(value))} aria-label="mode"
+      </CFormItem>
+      <CFormItem layout="vertical" size="sm" label="mode">
+        <CRadioGroup
+          value={mode}
+          onValueChange={value => setMode(String(value))}
+          aria-label="mode"
           options={[{ value: "promise", label: "Promise" }, { value: "done", label: "done callback" }]}
-          variant="enclosed" size="sm" />
-      </CForm.Item>
+          variant="enclosed"
+          size="sm"
+        />
+      </CFormItem>
       <CButton onClick={() => setOpen(true)}>Open</CButton>
       <CDrawer open={open} onOpenChange={setOpen} beforeClose={check} onGuardError={() => setStatus("Error")}>
         <p>The guard waits briefly before closing. Turn off the switch to reject once, then enable it here and retry.</p>
-        <CForm.Item layout="vertical" label="Allow closing">
+        <CFormItem layout="vertical" label="Allow closing">
           <CSwitch aria-label="Allow closing inside drawer" value={allowed} onValueChange={value => changeAllowed(value === true)} />
-        </CForm.Item>
+        </CFormItem>
         <CButton onClick={() => { setOpen(false); setStatus("Closed directly"); }}>Close directly</CButton>
         <p role="status">{status}</p>
       </CDrawer>

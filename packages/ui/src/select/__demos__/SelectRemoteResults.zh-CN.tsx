@@ -20,7 +20,7 @@ export default function SelectRemoteResults() {
   }
   return (
     <CSpace direction="column" size="lg">
-      <div>Show selections after search options</div>
+      <div>搜索后在候选中保留已选项</div>
       <CSelect
         options={options}
         style={{ width: 320 }}
@@ -31,7 +31,7 @@ export default function SelectRemoteResults() {
         onSearch={search}
         filterOption={false}
       />
-      <div>Hide selections after search options</div>
+      <div>搜索后在候选中隐藏已选项</div>
       <CSelect
         options={options}
         style={{ width: 320 }}

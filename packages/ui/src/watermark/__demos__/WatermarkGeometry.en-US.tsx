@@ -146,9 +146,10 @@ export default function WatermarkGeometry() {
               the process of developing a design.{" "}
             </CTypography.Paragraph>
           </CTypography>
-          <img
+          <CImage
             src="https://p1-arco.byteimg.com/tos-cn-i-uwbnlip3yd/24e0dd27418d2291b65db1b21aa62254.png~tplv-uwbnlip3yd-webp.webp"
-            style={{ position: "relative", zIndex: "7" }}
+            previewDisabled
+            style={{ position: "relative", zIndex: 7 }}
           />
         </div>
       </CWatermark>

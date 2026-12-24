@@ -1,16 +1,15 @@
-# Hierarchy & Strategy
+# Category tree and policy config
 
-Resizable left-tree / right-table architecture for managing region-scoped protection thresholds, dynamic tariffs, and firmware rollout policies.
+## When to use
 
-## Recommended Component Combination
+Use a resizable left-tree / right-table configuration page when operational policies, protection thresholds, or pricing rules are scoped to a hierarchy of regions, station clusters, or device models.
 
-| Responsibility | Components | Notes |
-| --- | --- | --- |
-| Resizable split pane | `CSplit` | Lets administrators widen the hierarchy pane for deep node labels |
-| Hierarchy navigation | `CTree` | `selectedValues` drives the active policy scope on the right |
-| Scoped rules & tuning | `CSection` + `CTable` + `CSwitch` + `CDrawer` | Combines instant inline enable/disable switches with drawer threshold editing |
+## Recommended components
 
-## Layout & Interaction Best Practices
+- **Resizable master-detail container**: `Split` + `Tree`
+- **Scoped policy table**: `Section` + `Table` + `Switch`
+- **Threshold editor**: `Drawer` + `Form`
 
-1. **Always display active scope in the right header**: Echo the selected tree node label above the table to prevent accidental edits in the wrong region.
-2. **Separate toggles from parameter tuning**: Commit boolean switches immediately, and isolate threshold edits inside a side `CDrawer`.
+## Implementation boundaries
+
+Standalone React TSX component built exclusively with `@cedar-design/ui-react`.

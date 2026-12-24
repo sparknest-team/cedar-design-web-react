@@ -4,12 +4,12 @@ type TagEntry = string | number | { value?: string | number; label?: string };
 type TagSelection = TagEntry | TagEntry[] | null;
 
 export default function InputTagFallbackLabels() {
-  const [urls, setUrls] = useState<TagSelection>(["https://react.dev", "https://github.com"]);
+  const [urls, setUrls] = useState<TagSelection>(["https://vuejs.org", "https://github.com"]);
   const [titles, setTitles] = useState<Record<string, string>>({});
 
   function loadTitles() {
     setTitles({
-      "https://react.dev": "React",
+      "https://vuejs.org": "Vue.js",
       "https://github.com": "GitHub",
     });
   }
@@ -25,9 +25,7 @@ export default function InputTagFallbackLabels() {
           label: titles[String(value)] ?? String(value),
         })}
       />
-      <div>
-        <CButton onClick={loadTitles}>Load mock titles</CButton>
-      </div>
+      <CButton onClick={loadTitles}>Load mock titles</CButton>
       <pre style={{ margin: 0 }}>{JSON.stringify(urls, null, 2)}</pre>
     </CSpace>
   );

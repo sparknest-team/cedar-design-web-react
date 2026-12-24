@@ -20,14 +20,12 @@ Choose a dimension to compare all its values side by side while keeping other se
 
 ### Load candidates through options
 
-Pass a typed loader to `options={findPeople}`. This example simulates a request without a backend; type to search while loading is managed by the component.
+Pass a typed loader to `options={loadPeople}`. This example simulates a request without a backend; type Alice or Bob to search. Loading is managed by the component.
 
 <demo src="./__demos__/LoadDirectoryPeople.en-US.tsx"></demo>
 
 ## Business composition
 
 ### Complete example
-
-Simulate an outage and try calling. Turn the outage off and retry the same action.
 
 <demo src="./__demos__/ReviewContactActions.en-US.tsx"></demo>

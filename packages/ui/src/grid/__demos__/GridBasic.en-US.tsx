@@ -1,17 +1,42 @@
-import { useState } from "react";
+import type { CSSProperties } from "react";
 
-const tile = { padding: 8, background: "color-mix(in srgb, currentColor 9%, transparent)" };
+const cellStyle: CSSProperties = {
+  boxSizing: "border-box",
+  padding: 12,
+  minWidth: 0,
+  borderRadius: 4,
+  background: "var(--c-color-primary)",
+  color: "var(--c-color-white)",
+  textAlign: "center",
+  overflowWrap: "anywhere",
+};
+
+const softCellStyle: CSSProperties = {
+  ...cellStyle,
+  opacity: 0.7,
+};
 
 export default function GridBasic() {
-  const [rtl, setRtl] = useState(false);
   return (
-    <CSpace direction="column" block align="stretch" size={12}>
-      <CCheckbox checked={rtl} onValueChange={next => setRtl(next === true)}>Right to left</CCheckbox>
-      <CGrid cols={6} rowGap={8} colGap={8} dir={rtl ? "rtl" : "ltr"}>
-        <CGrid.Item span={2}><div style={tile}>Receive</div></CGrid.Item>
-        <CGrid.Item span={2} offset={1}><div style={tile}>Inspect</div></CGrid.Item>
-        <CGrid.Item span={6}><div style={tile}>Summary</div></CGrid.Item>
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <CGrid cols={4} colGap={12} rowGap={12}>
+        {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+          <CGridItem key={i} style={cellStyle}>
+            {i}
+          </CGridItem>
+        ))}
       </CGrid>
-    </CSpace>
+      <CGrid cols={4} colGap={12} rowGap={12}>
+        <CGridItem span={2} style={cellStyle}>
+          span 2
+        </CGridItem>
+        <CGridItem offset={1} style={softCellStyle}>
+          offset 1
+        </CGridItem>
+        <CGridItem span={4} style={cellStyle}>
+          span 4
+        </CGridItem>
+      </CGrid>
+    </div>
   );
 }

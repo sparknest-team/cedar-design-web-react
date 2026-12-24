@@ -1,38 +1,49 @@
 import { useState } from "react";
 
-const layouts = [
-  { value: "horizontal", label: "Horizontal" },
-  { value: "vertical", label: "Vertical" },
-  { value: "inline-horizontal", label: "Inline horizontal" },
-  { value: "inline-vertical", label: "Inline vertical" },
-  { value: "inline-auto", label: "Inline auto" },
-] as const;
+const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
+type SizeValue = (typeof sizes)[number];
 
-type LayoutValue = (typeof layouts)[number]["value"];
-
-const details = [
-  { label: "Order", value: "A-542" },
-  { label: "Counter", value: "3" },
-  { label: "Note", value: "Bring the pickup code", span: 2 },
+const data = [
+  { label: "Name", value: "Socrates" },
+  { label: "Mobile", value: "123-1234-1234" },
+  { label: "Residence", value: "Beijing" },
+  { label: "Hometown", value: "Beijing" },
+  { label: "Address", value: "Yingdu Building, Zhichun Road, Beijing" },
 ];
 
-export default function DeliveryLayouts() {
-  const [layout, setLayout] = useState<LayoutValue>("horizontal");
+const inlineAutoData = [
+  { label: "Name:", value: "Socrates" },
+  { label: "Mobile:", value: "123-1234-1234" },
+  { label: "Residence:", value: "Beijing" },
+];
+
+export default function DescriptionsLayouts() {
+  const [size, setSize] = useState<SizeValue>("md");
+
   return (
-    <CSpace direction="column" block align="stretch" size={16}>
+    <div>
       <CRadioGroup
+        value={size}
         variant="enclosed"
-        size="sm"
-        aria-label="Layout mode"
-        value={layout}
-        options={[...layouts]}
+        aria-label="Size"
         onValueChange={next => {
-          const found = layouts.find(item => item.value === next);
-          if (found) setLayout(found.value);
+          const found = sizes.find(item => item === next);
+          if (found) setSize(found);
         }}
-      />
-      <CDescriptions title="Order details" layout={layout} column={2} data={details}
-        renderValue={({ index, value }) => <span data-field-index={index}>{typeof value === "function" ? value() : value}</span>} />
-    </CSpace>
+      >
+        {sizes.map(value => (
+          <CRadio key={value} value={value}>
+            {value}
+          </CRadio>
+        ))}
+      </CRadioGroup>
+      <div style={{ marginTop: 20 }}>
+        <CDescriptions data={data} size={size} title="User Info (horizontal)" bordered />
+        <CDescriptions data={data} size={size} title="User Info (inline-horizontal)" layout="inline-horizontal" bordered />
+        <CDescriptions data={data} size={size} title="User Info (vertical)" layout="vertical" bordered />
+        <CDescriptions data={data} size={size} title="User Info (inline-vertical)" layout="inline-vertical" bordered />
+        <CDescriptions data={inlineAutoData} size={size} title="User Info (inline-auto)" layout="inline-auto" />
+      </div>
+    </div>
   );
 }

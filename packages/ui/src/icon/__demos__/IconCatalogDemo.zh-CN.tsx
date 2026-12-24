@@ -12,8 +12,8 @@ const groups = [
   ["文件", /(^|-)(archive|book|bookmark|drive|file|folder|save|storage)(-|$)/],
   ["媒体", /(^|-)(camera|image|live|music|mute|pause|play|record|skip|sound|video|voice)(-|$)/],
   ["通信与用户", /(^|-)(email|message|notification|phone|send|share|subscribe|user|robot)(-|$)/],
-  ["品牌", /(^|-)(alipay|bytedance|codepen|facebook|github|gitlab|google|lark|qq|tiktok|twitter|wechat|weibo|xigua)(-|$)/],
-  ["天气", /(^|-)(weather|sun|moon)(-|$)/],
+  ["品牌", /(alipay|bytedance|codepen|facebook|github|gitlab|google|lark|qq|tiktok|twitter|wechat|weibo|xigua)/],
+  ["天气", /(^|-)weather-|(^|-)sun(-|$)|(^|-)moon(-|$)/],
   ["商业", /(^|-)(barcode|cart|gift|shopping|tag)(-|$)/],
   ["通用", /.*/],
 ] as const;

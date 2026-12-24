@@ -5,13 +5,13 @@ export default function CountToFloor() {
   return (
     <CSpace direction="column">
       <p>Small value: -1.234e-7</p>
-      <CCountTo from={-1.234e-7} to={-1.234e-7} precision={precision} autoStart={false} />
+      <CCountTo className="scientific-small" from={-1.234e-7} to={-1.234e-7} precision={precision} autoStart={false} />
       <CButton onClick={() => setPrecision(value => value === 9 ? 8 : 9)}>Toggle precision</CButton>
       <p role="status">Precision: {precision} Changes formatting without replay.</p>
       <p>Large value, precision -23:</p>
-      <CCountTo from={-1.234e24} to={-1.234e24} precision={-23} autoStart={false} />
+      <CCountTo className="scientific-large" from={-1.234e24} to={-1.234e24} precision={-23} autoStart={false} />
       <p>Floor toward negative infinity:</p>
-      <CCountTo from={-12.351} to={-12.351} precision={2} autoStart={false} />
+      <CCountTo className="negative-floor" from={-12.351} to={-12.351} precision={2} autoStart={false} />
     </CSpace>
   );
 }

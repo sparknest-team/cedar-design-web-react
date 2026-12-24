@@ -8,7 +8,7 @@
 
 基础树形数据选择用法。
 
-<demo src="./__demos__/TreeSelectDemo.zh-CN.tsx"></demo>
+<demo src="./__demos__/Basic.zh-CN.tsx"></demo>
 
 ### 复选多选
 

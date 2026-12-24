@@ -22,8 +22,8 @@ export default function InteractionSession() {
     <CSlider editMode="direct" value={value} onValueChange={setValue} disabled={disabled}
       readOnly={readOnly} max={max} aria-label="Session end" onStart={() => setStarts(count => count + 1)}
       onEnd={next => setEnds(previous => [...previous, next])} />
-    <p role="status">start: {starts}；end: {ends.length}Last proposal: {JSON.stringify(ends.at(-1)) ?? "—"}</p>
-    <p>value: {String(value)}；disabled: {String(disabled)}；readonly: {String(readOnly)}；max: {max}</p>
+    <p role="status">start: {starts}; end: {ends.length}; Last proposal: {JSON.stringify(ends.at(-1)) ?? "—"}</p>
+    <p>value: {String(value)}; disabled: {String(disabled)}; readonly: {String(readOnly)}; max: {max}</p>
     <CButton onClick={() => {
       setDisabled(false);
       setReadOnly(false);

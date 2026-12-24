@@ -19,8 +19,7 @@ export default function InputEvents() {
         placeholder="Type and clear"
       />
       <p style={{ margin: 0 }}>
-        Type and clear the field to compare input, value update and commit
-        events.
+        Input: input → onValueChange; Clear: clear → input → onValueChange → onCommit.
       </p>
       <output>{events.join(" → ") || "Waiting for interaction"}</output>
     </div>
