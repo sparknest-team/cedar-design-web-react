@@ -32,7 +32,9 @@
     "preview": "pnpm --filter @cedar-design/ui-react preview",
     "check:packages": "node --test scripts/quality/package-boundary-check.test.mjs && node scripts/quality/package-boundary-check.mjs",
     "lint:check": "node scripts/quality/lint.mjs --max-warnings 0",
-    "lint:fix": "node scripts/quality/lint.mjs --fix"
+    "lint:fix": "node scripts/quality/lint.mjs --fix",
+    "hooks:install": "node scripts/git-hooks.mjs install",
+    "prepare": "node scripts/git-hooks.mjs install"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^1.0.1",
