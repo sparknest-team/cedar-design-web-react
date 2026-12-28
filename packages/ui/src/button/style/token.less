@@ -4,16 +4,28 @@
   --c-button-border-radius: var(--c-sys-control-border-radius);
   --c-button-content-gap: var(--c-sys-space-3);
   --c-button-danger-color: var(--c-sys-color-status-danger);
-  --c-button-danger-color-disabled: color-mix(in srgb, var(--c-button-danger-color) 42%, var(--c-sys-color-surface-default));
+  --c-button-danger-color-disabled: color-mix(
+    in srgb,
+    var(--c-button-danger-color) 42%,
+    var(--c-sys-color-surface-default)
+  );
   --c-button-danger-foreground-color: var(--c-button-danger-color);
   --c-button-danger-standard-text-color: var(--c-button-danger-foreground-color);
-  --c-button-danger-tonal-color: color-mix(in srgb, var(--c-button-danger-foreground-color) var(--c-sys-recipe-tonal-mix), transparent);
+  --c-button-danger-tonal-color: color-mix(
+    in srgb,
+    var(--c-button-danger-foreground-color) var(--c-sys-recipe-tonal-mix),
+    transparent
+  );
   --c-button-default-color: var(--c-sys-color-status-default);
   --c-button-default-foreground-color: var(--c-sys-color-content-primary);
   --c-button-default-standard-text-color: var(--c-button-default-foreground-color);
   --c-button-default-state-layer-color: var(--c-sys-color-content-on-default);
   --c-button-default-text-color: var(--c-sys-color-content-on-default);
-  --c-button-default-tonal-color: color-mix(in srgb, var(--c-button-default-foreground-color) var(--c-sys-recipe-tonal-neutral-default), transparent);
+  --c-button-default-tonal-color: color-mix(
+    in srgb,
+    var(--c-button-default-foreground-color) var(--c-sys-recipe-tonal-neutral-default),
+    transparent
+  );
   --c-button-color-disabled: var(--c-sys-color-fill-subtle);
   --c-button-disabled-solid-text-color: var(--c-sys-color-content-on-dark);
   --c-button-text-color-disabled: var(--c-sys-color-content-disabled);
@@ -22,10 +34,18 @@
   --c-button-focus-ring-offset: var(--c-sys-focus-ring-offset);
   --c-button-focus-ring-width: var(--c-sys-focus-ring-width);
   --c-button-info-color: var(--c-sys-color-status-info);
-  --c-button-info-color-disabled: color-mix(in srgb, var(--c-button-info-color) 42%, var(--c-sys-color-surface-default));
+  --c-button-info-color-disabled: color-mix(
+    in srgb,
+    var(--c-button-info-color) 42%,
+    var(--c-sys-color-surface-default)
+  );
   --c-button-info-foreground-color: var(--c-button-info-color);
   --c-button-info-standard-text-color: var(--c-button-info-foreground-color);
-  --c-button-info-tonal-color: color-mix(in srgb, var(--c-button-info-foreground-color) var(--c-sys-recipe-tonal-mix), transparent);
+  --c-button-info-tonal-color: color-mix(
+    in srgb,
+    var(--c-button-info-foreground-color) var(--c-sys-recipe-tonal-mix),
+    transparent
+  );
   --c-button-lg-height: var(--c-sys-control-height-md);
   --c-button-lg-padding: 0 var(--c-sys-space-7);
   --c-button-loading-duration: 1s;
@@ -35,15 +55,27 @@
   --c-button-plain-state-opacity-active: var(--c-sys-state-plain-opacity-active);
   --c-button-plain-state-opacity-hover: var(--c-sys-state-plain-opacity-hover);
   --c-button-primary-color: var(--c-sys-color-action-primary);
-  --c-button-primary-color-disabled: color-mix(in srgb, var(--c-button-primary-color) 42%, var(--c-sys-color-surface-default));
+  --c-button-primary-color-disabled: color-mix(
+    in srgb,
+    var(--c-button-primary-color) 42%,
+    var(--c-sys-color-surface-default)
+  );
   --c-button-primary-foreground-color: var(--c-button-primary-color);
   --c-button-primary-standard-text-color: var(--c-button-primary-foreground-color);
   --c-button-primary-state-layer-color: var(--c-button-solid-state-layer-color);
-  --c-button-primary-tonal-color: color-mix(in srgb, var(--c-button-primary-foreground-color) var(--c-sys-recipe-tonal-mix), transparent);
+  --c-button-primary-tonal-color: color-mix(
+    in srgb,
+    var(--c-button-primary-foreground-color) var(--c-sys-recipe-tonal-mix),
+    transparent
+  );
   --c-button-secondary-color: var(--c-sys-color-status-secondary);
   --c-button-secondary-foreground-color: var(--c-sys-color-content-secondary);
   --c-button-secondary-standard-text-color: var(--c-button-secondary-foreground-color);
-  --c-button-secondary-tonal-color: color-mix(in srgb, var(--c-button-secondary-foreground-color) var(--c-sys-recipe-tonal-neutral-secondary), transparent);
+  --c-button-secondary-tonal-color: color-mix(
+    in srgb,
+    var(--c-button-secondary-foreground-color) var(--c-sys-recipe-tonal-neutral-secondary),
+    transparent
+  );
   --c-button-sm-height: var(--c-sys-control-height-xs);
   --c-button-sm-padding: 0 var(--c-sys-space-5);
   --c-button-solid-state-layer-color: var(--c-sys-color-content-on-dark);
@@ -53,21 +85,41 @@
   --c-button-state-opacity-active: var(--c-sys-state-opacity-active);
   --c-button-state-opacity-hover: var(--c-sys-state-opacity-hover);
   --c-button-success-color: var(--c-sys-color-status-success);
-  --c-button-success-color-disabled: color-mix(in srgb, var(--c-button-success-color) 42%, var(--c-sys-color-surface-default));
+  --c-button-success-color-disabled: color-mix(
+    in srgb,
+    var(--c-button-success-color) 42%,
+    var(--c-sys-color-surface-default)
+  );
   --c-button-success-foreground-color: var(--c-button-success-color);
   --c-button-success-standard-text-color: var(--c-button-success-foreground-color);
-  --c-button-success-tonal-color: color-mix(in srgb, var(--c-button-success-foreground-color) var(--c-sys-recipe-tonal-mix), transparent);
+  --c-button-success-tonal-color: color-mix(
+    in srgb,
+    var(--c-button-success-foreground-color) var(--c-sys-recipe-tonal-mix),
+    transparent
+  );
   --c-button-tertiary-color: var(--c-sys-color-status-tertiary);
   --c-button-tertiary-foreground-color: var(--c-sys-color-content-tertiary);
   --c-button-tertiary-standard-text-color: var(--c-button-tertiary-foreground-color);
   --c-button-tertiary-state-layer-color: var(--c-sys-color-content-on-bright);
   --c-button-tertiary-text-color: var(--c-sys-color-content-on-tertiary);
-  --c-button-tertiary-tonal-color: color-mix(in srgb, var(--c-button-tertiary-foreground-color) var(--c-sys-recipe-tonal-neutral-tertiary), transparent);
+  --c-button-tertiary-tonal-color: color-mix(
+    in srgb,
+    var(--c-button-tertiary-foreground-color) var(--c-sys-recipe-tonal-neutral-tertiary),
+    transparent
+  );
   --c-button-warning-color: var(--c-sys-color-status-warning);
-  --c-button-warning-color-disabled: color-mix(in srgb, var(--c-button-warning-color) 42%, var(--c-sys-color-surface-default));
+  --c-button-warning-color-disabled: color-mix(
+    in srgb,
+    var(--c-button-warning-color) 42%,
+    var(--c-sys-color-surface-default)
+  );
   --c-button-warning-foreground-color: var(--c-button-warning-color);
   --c-button-warning-standard-text-color: var(--c-button-warning-foreground-color);
-  --c-button-warning-tonal-color: color-mix(in srgb, var(--c-button-warning-foreground-color) var(--c-sys-recipe-tonal-mix), transparent);
+  --c-button-warning-tonal-color: color-mix(
+    in srgb,
+    var(--c-button-warning-foreground-color) var(--c-sys-recipe-tonal-mix),
+    transparent
+  );
   --c-button-xl-height: var(--c-sys-control-height-xl);
   --c-button-xl-padding: 0 var(--c-sys-space-8);
   --c-button-xs-height: calc(var(--c-sys-control-height-xs) - 4px);

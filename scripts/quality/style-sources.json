@@ -1,6 +1,6 @@
 {
   "sourceRepository": "loca-spirit/cedar-design-web",
-  "sourceCommit": "6d2a55f2624dce98ca745f88ccac4291cb72bde7",
+  "sourceCommit": "ec6c467c3e8f942b1b1925a92703d4399a7ec116",
   "note": "1:1 mirror of packages/ui/src/**/*.{less,css} and packages/ui/reset/index.css from cedar-design-web. Build and check:styles read this React repository exclusively; sync via pnpm sync:styles.",
   "files": [
     {
@@ -77,7 +77,7 @@
     },
     {
       "path": "alert/style/token.less",
-      "sha256": "27cf94744a548732a29952a2679c48b147f207eb7ff25af4a57951d121df280c"
+      "sha256": "2cc0873c3a6f6ebb8efc786bbd306c78c35c963ebde8a4ad3f3268a9b215930b"
     },
     {
       "path": "anchor/style/index.less",
@@ -117,7 +117,7 @@
     },
     {
       "path": "badge/style/token.less",
-      "sha256": "4a4b96ead14b09f00cfc7530a066b6b5d7ec614c834be04cb11ef6e532685741"
+      "sha256": "1e230d10e0419afa34b7b9c0cc3a77a42b0ef37caf86dbed0f96661381a50e8a"
     },
     {
       "path": "breadcrumb/style/implementation.less",
@@ -145,7 +145,7 @@
     },
     {
       "path": "button/style/token.less",
-      "sha256": "472b8bef388cb078a66f79319edc28d19055d6702c21a8f9d19737abec678b61"
+      "sha256": "fc89a2f4285f6fc8b45dd19644447cb1491aba180c20d1159d29192f2944515d"
     },
     {
       "path": "calendar/style/index.less",
@@ -153,7 +153,7 @@
     },
     {
       "path": "calendar/style/token.less",
-      "sha256": "b1be81090906ed536de56f8dba1885cf638ac2ff34ac90393aeec861c10c8b97"
+      "sha256": "2a118aca6a1799f0a48e810eed617f611393d371f5286aceff8a9c7a60b93624"
     },
     {
       "path": "card/style/index.less",
@@ -217,7 +217,7 @@
     },
     {
       "path": "color-picker/style/token.less",
-      "sha256": "95abb92a8d74d47e7c320cd45abe10f13e0463532fc3d68947b269f133fb9297"
+      "sha256": "c9f2cb8a9b6fffa842f1b45e70bb7993e9f2d5bbed3fa459ddd9fe9005f1840e"
     },
     {
       "path": "context/lock.less",
@@ -353,7 +353,7 @@
     },
     {
       "path": "field-decorator/style/token.less",
-      "sha256": "c814756b7da15594f863ae47adc779e1ef1b5fbd64916410bb89b8d428d63e40"
+      "sha256": "36287a816356543d7349c444f8a66587aa8c0eef8c1892f9b02bdcb75b67855f"
     },
     {
       "path": "filter-form/style/index.less",
@@ -373,7 +373,7 @@
     },
     {
       "path": "form/style/token.less",
-      "sha256": "1ae800387ebc5a576576119e2764d88e361d2cdf16f1def5aa1e0df6f57d50be"
+      "sha256": "60665480ed890bd948a5be4befa5dab367b5b9bc8cb09da14de67eb85fc4b747"
     },
     {
       "path": "grid/style/grid.less",
@@ -421,7 +421,7 @@
     },
     {
       "path": "image/style/token.less",
-      "sha256": "1d657fd3e09f5b11b62fb605581d6f4dc868105f833d8772815497e90ccd4ee4"
+      "sha256": "06e0ac33b3550672921b5d6836e3d6b7e02616b61794a545451ce0a90ec74c53"
     },
     {
       "path": "infinite-scroll/style/implementation.less",
@@ -517,7 +517,7 @@
     },
     {
       "path": "loading/style/token.less",
-      "sha256": "a8bc1d7f239a197c42ed1fa0e6473895bac98a774c6f6772d62ffea335a6da8f"
+      "sha256": "b6a49a6c9d8114882f8d7a9a8b21348c65d323101507b7d950c48b4eabae1879"
     },
     {
       "path": "map/style/index.less",
@@ -549,7 +549,7 @@
     },
     {
       "path": "message/style/token.less",
-      "sha256": "bc4ad75c62e02799da1803ae97fc40c2ef0d1f70201be3dda7cf9fa98193ed5d"
+      "sha256": "7f49730aa8025212700e6c977c7bb64d9a3697628d8f6d4040924fde977d0257"
     },
     {
       "path": "nav-menu/style/index.less",
@@ -565,7 +565,7 @@
     },
     {
       "path": "notification/style/token.less",
-      "sha256": "ff1c9a42768d8a16a550cc8f19c130cb22733e76ab55d50e650cbba945f3b4c7"
+      "sha256": "d6ffb1154a8f2e5009558ca214332ff59226bc61b6215d9edd06a6d105bb361b"
     },
     {
       "path": "overflow-list/style/index.less",
@@ -741,7 +741,7 @@
     },
     {
       "path": "scheduler/style/token.less",
-      "sha256": "58ab54d89dee9e68d15fe38da06ae9f8ddda2729d6602a28d1a498a07edc5455"
+      "sha256": "1f4a4693c3ffd0e68c7b8bea77e46aee212bbc7a214cee5f1c8fe9f56f7eac21"
     },
     {
       "path": "scrollbar/style/index.less",
@@ -765,7 +765,7 @@
     },
     {
       "path": "section/style/token.less",
-      "sha256": "84b764a15b36c6cbe4427d82b57f399bc95ba430ae60ba614a476fcfb5cc6f26"
+      "sha256": "8df3b7c035fd57f1a651d3a396bdd5d690f5eff9005c768687c36e86ac21d145"
     },
     {
       "path": "select/style/index.less",
@@ -785,7 +785,7 @@
     },
     {
       "path": "skeleton/style/token.less",
-      "sha256": "5172b2ecfa250d3f9abf17f9bf4a3dd8a360643fad37a860f7ce488fa8eff64c"
+      "sha256": "f99332bc8dc1d1a569ec05769fcd43a51170dbbb7fd4924b464076c8138783a9"
     },
     {
       "path": "slider/style/index.less",
@@ -845,7 +845,7 @@
     },
     {
       "path": "steps/style/index.less",
-      "sha256": "71d51f955ee5f72a471a12a01f4228fe01782c7f844bd65f52d5846064388d8c"
+      "sha256": "8b9bf4bd456a7b5122ddfa3c75c8162bf0913f66e52e3deb70f8d247cd350427"
     },
     {
       "path": "steps/style/navigation.less",
@@ -853,7 +853,7 @@
     },
     {
       "path": "steps/style/token.less",
-      "sha256": "e172fc07d561c0cd4fee41a1c2088f5da7c5f298e2c7aee431e425c227571a3f"
+      "sha256": "84b1793df3553f3bf5753feaac333ba8e66bcadd4adb1c139c2b631304dfd664"
     },
     {
       "path": "style/animation/fade.less",
@@ -889,7 +889,7 @@
     },
     {
       "path": "style/icon.less",
-      "sha256": "afcb15cfc192fc59b9650ff391a1570c8cd3900e4344ab09ecf45b0d852214ef"
+      "sha256": "4a97052d7369972cf744da2cffb312456be278c07fa4ba012501ed236c0da4b5"
     },
     {
       "path": "style/index.less",
@@ -897,7 +897,7 @@
     },
     {
       "path": "style/mixins/border.less",
-      "sha256": "005899c9a8666c1f5897a1ebe3b635a70f1938839592a7164f7285eca56f392f"
+      "sha256": "266e1dd158f1a8d168bd894207a6dd75dd18dee05b65fe7fb67d5dce53479c96"
     },
     {
       "path": "style/mixins/fixed-width.less",
@@ -921,7 +921,7 @@
     },
     {
       "path": "style/theme/css-variables.less",
-      "sha256": "97230fcfd8b07ba1498efed961978106078ba0403d1752f22b7155d6775b487e"
+      "sha256": "0c4922698fe7ac0086385747052b676bb817f801a3f4662b5f5cb0ad441a3050"
     },
     {
       "path": "style/theme/index.less",
@@ -933,7 +933,7 @@
     },
     {
       "path": "style/theme/system.less",
-      "sha256": "1970b30bee9cf27b0fa81987d91274ab9a2a95af30a7a8034ab5ba0d762b67c1"
+      "sha256": "eead55d82fe81d581a1285e4248fb2245aff467123a2b4c34da4e53b7cafc088"
     },
     {
       "path": "style/typography/index-var.less",
@@ -997,7 +997,7 @@
     },
     {
       "path": "tag/style/token.less",
-      "sha256": "257d4de77d247d4f9468f23a0c493e9315a74a25eac80b89ff31ae986ff76707"
+      "sha256": "fde1d4a2762511897d08ed6080fbc83ac69ba8e171a85e6766ad759118e7be0c"
     },
     {
       "path": "textarea/style/desktop.less",
@@ -1021,7 +1021,7 @@
     },
     {
       "path": "timeline/style/horizontal.less",
-      "sha256": "b41b62a91236fe47f99233d02aea805c05b6440db39c161934d559e5d0ff666d"
+      "sha256": "a7261d8c1fa8679bef398b2c3d612128026027419b7b367a233c550aa8986136"
     },
     {
       "path": "timeline/style/index.less",
