@@ -1,5 +1,13 @@
 # @cedar-design/resolver-react
 
+## 0.5.0
+
+### Patch Changes
+
+- Updated dependencies [[`0994aca`](https://github.com/sparknest-team/cedar-design-web-react/commit/0994aca2aed3b4be5fa51ec76beeeceae919e73f)]:
+  - @cedar-design/ui-react@0.5.0
+  - @cedar-design/icons-react@0.5.0
+
 ## 0.4.2
 
 ### Patch Changes
