@@ -113,12 +113,12 @@ export default function ShipmentWorkbench() {
             key={label}
             style={{
               padding: "12px 16px",
-              background: "var(--c-color-fill-1)",
+              background: "var(--c-sys-color-surface-muted)",
               borderRadius: 8,
             }}
           >
             {label}{" "}
-            <strong style={{ marginLeft: 8, color: "var(--c-color-primary)" }}>
+            <strong style={{ marginLeft: 8, color: "var(--c-sys-color-action-primary)" }}>
               {value}
             </strong>
           </span>
@@ -165,7 +165,7 @@ export default function ShipmentWorkbench() {
         style={{
           display: "block",
           marginTop: 8,
-          color: "var(--c-color-text-2)",
+          color: "var(--c-sys-color-content-secondary)",
         }}
       >
         Search Operations, complete a task, then filter by status. Both counts

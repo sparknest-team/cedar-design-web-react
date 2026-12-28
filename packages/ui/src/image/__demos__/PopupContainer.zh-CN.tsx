@@ -7,7 +7,7 @@ export default function PopupContainer() {
         height: 220,
         padding: 16,
         overflow: "hidden",
-        background: "var(--c-color-fill-2)",
+        background: "var(--c-sys-color-fill-subtle)",
       }}
     >
       <CImage

@@ -3,7 +3,7 @@ const imageSizes = [28, 36, 48, 64, 78];
 const cssSizes = ["3rem", "2.5em", "48px"];
 const labels = { 24: "A", 32: "B", 40: "C", 48: "D", 64: "E" };
 const labelStyle = {
-  color: "var(--c-color-text-3)",
+  color: "var(--c-sys-color-content-tertiary)",
   fontSize: "var(--c-font-size-sm)",
 };
 export default function AvatarShapeSizes() {

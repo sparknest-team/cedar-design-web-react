@@ -18,7 +18,7 @@
     box-sizing: border-box;
     min-width: 0;
     padding: 0 var(--c-field-presentation-padding);
-    border-radius: var(--c-sys-option-radius);
+    border-radius: var(--c-sys-option-border-radius);
     text-align: var(--c-form-content-align, start);
   }
   &__reference:disabled,
@@ -29,10 +29,7 @@
     color: var(--c-field-placeholder-text-color, var(--c-sys-color-content-tertiary));
   }
   &__read {
-    --c-internal-field-presentation-read-height: var(
-      --c-field-size-md-height,
-      var(--c-sys-control-height-sm, 32px)
-    );
+    --c-internal-field-presentation-read-height: var(--c-field-size-md-height, var(--c-sys-control-height-sm, 32px));
     --c-internal-field-presentation-read-font-size: var(--c-field-size-md-font-size, 14px);
 
     box-sizing: border-box;

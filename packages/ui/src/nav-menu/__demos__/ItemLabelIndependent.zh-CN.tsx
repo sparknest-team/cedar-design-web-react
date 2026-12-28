@@ -57,7 +57,7 @@ export default function ItemLabelIndependent() {
         </CButton>
       </CSpace>
 
-      <p style={{ margin: 0, color: "var(--c-color-text-3)" }}>
+      <p style={{ margin: 0, color: "var(--c-sys-color-content-tertiary)" }}>
         两个 Item 未设置 name，各自根据选中值更新标题和高亮，互不清除；面板仍互斥展开。
       </p>
     </div>

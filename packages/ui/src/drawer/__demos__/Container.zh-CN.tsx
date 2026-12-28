@@ -5,7 +5,7 @@ export default function Container() {
   const [host, setHost] = useState<HTMLDivElement | null>(null);
   return (
     <>
-      <div ref={setHost} style={{ width: "100%", height: 300, backgroundColor: "var(--c-color-bg-white)",
+      <div ref={setHost} style={{ width: "100%", height: 300, backgroundColor: "var(--c-sys-color-surface-default)",
         position: "relative", overflow: "hidden", lineHeight: "300px", textAlign: "center" }}>
         <CButton status="primary" onClick={() => setOpen(true)}>打开抽屉</CButton>
       </div>

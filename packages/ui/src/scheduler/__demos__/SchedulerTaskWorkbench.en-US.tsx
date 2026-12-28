@@ -744,7 +744,7 @@ export default function TaskWorkbench() {
   gap: 12px;
 }
 .task-calendar-workbench .source-panel {
-  border-right: 1px solid var(--c-color-border);
+  border-right: 1px solid var(--c-sys-color-border-default);
 }
 .task-calendar-workbench .panel-scroll {
   min-height: 0;
@@ -753,7 +753,7 @@ export default function TaskWorkbench() {
   overflow-x: hidden;
 }
 .task-calendar-workbench .source-object {
-  color: var(--c-color-text-1);
+  color: var(--c-sys-color-content-primary);
   position: relative;
   display: block;
   white-space: nowrap;
@@ -761,7 +761,7 @@ export default function TaskWorkbench() {
 .task-calendar-workbench .source-object small {
   display: block;
   font-size: 11px;
-  color: var(--c-color-text-3);
+  color: var(--c-sys-color-content-tertiary);
 }
 .task-calendar-workbench .quick-actions {
   display: none;
@@ -769,7 +769,7 @@ export default function TaskWorkbench() {
   right: 0;
   bottom: 100%;
   z-index: 5;
-  background: var(--c-color-bg-2);
+  background: var(--c-sys-color-surface-default);
   box-shadow: 0 2px 8px #0002;
 }
 .task-calendar-workbench .source-object:hover .quick-actions,
@@ -796,10 +796,10 @@ export default function TaskWorkbench() {
   --c-checkbox-control-color-checked: #458c98;
 }
 
-        .task-calendar-workbench .quick-actions { border: 1px solid var(--c-color-border); border-radius: 6px; padding: 4px; }
-        .task-calendar-workbench .panel-title { font-size: 13px; font-weight: 600; color: var(--c-color-text-1); }
+        .task-calendar-workbench .quick-actions { border: 1px solid var(--c-sys-color-border-default); border-radius: 6px; padding: 4px; }
+        .task-calendar-workbench .panel-title { font-size: 13px; font-weight: 600; color: var(--c-sys-color-content-primary); }
 .task-calendar-workbench .pending-task {
-  color: var(--c-color-text-2);
+  color: var(--c-sys-color-content-secondary);
   display: flex;
   flex-direction: column;
   white-space: normal;
@@ -882,16 +882,16 @@ export default function TaskWorkbench() {
   background: #66708526;
   pointer-events: none;
 }
-        .task-calendar-workbench .panel-scroll { scrollbar-width: thin; scrollbar-color: var(--c-color-border) transparent; }
+        .task-calendar-workbench .panel-scroll { scrollbar-width: thin; scrollbar-color: var(--c-sys-color-border-default) transparent; }
         .task-calendar-workbench .source-scroll .c-tree-node-title-text,
-        .task-calendar-workbench .pending-panel .c-tree-node-title-text { color: var(--c-color-text-2); }
-        .task-calendar-workbench .pending-task { border-bottom: 1px solid var(--c-color-border); }
-        .task-calendar-workbench .pending-task > small { color: var(--c-color-text-3); }
+        .task-calendar-workbench .pending-panel .c-tree-node-title-text { color: var(--c-sys-color-content-secondary); }
+        .task-calendar-workbench .pending-task { border-bottom: 1px solid var(--c-sys-color-border-default); }
+        .task-calendar-workbench .pending-task > small { color: var(--c-sys-color-content-tertiary); }
         .task-calendar-workbench .pending-task:active { cursor: grabbing; }
         .task-calendar-workbench .task-card > :first-child { font-weight: 600; }
         .task-calendar-workbench .task-card > :not(:first-child) { opacity: 0.85; }
         .workbench-detail-tasks { display: flex; flex-direction: column; gap: 12px; width: 100%; }
-        .workbench-detail-task { padding: 8px 0; border-bottom: 1px solid var(--c-color-border); }
+        .workbench-detail-task { padding: 8px 0; border-bottom: 1px solid var(--c-sys-color-border-default); }
         .workbench-punch-list { max-height: 240px; overflow: auto; min-width: 220px; }
         .workbench-punch-list > div { padding: 8px; border-radius: 4px; }
         .workbench-punch-list [data-nearest="true"] { background: var(--c-color-primary-light-1); outline: 1px solid var(--c-primary-6); }
@@ -906,7 +906,7 @@ export default function TaskWorkbench() {
           if (target && dragging.current.length && canMerge(target)) event.preventDefault();
         }}
         onDragEnd={endDrag} onDropCapture={dropOnOrder}>
-        {navigationOpen && <nav aria-label="App navigation" style={{ flex: "0 0 88px", display: "flex", flexDirection: "column", border: "1px solid var(--c-color-border)" }}>
+        {navigationOpen && <nav aria-label="App navigation" style={{ flex: "0 0 88px", display: "flex", flexDirection: "column", border: "1px solid var(--c-sys-color-border-default)" }}>
           <CButton variant="text">Task calendar</CButton>
           <CButton variant="text" onClick={() => setNavigationOpen(false)}>Collapse navigation</CButton>
         </nav>}
@@ -1022,7 +1022,7 @@ export default function TaskWorkbench() {
           }} />
       </div>
       {notice && <CAlert status={noticeError ? "danger" : "warning"} role="status" style={{ marginTop: 12 }}>{notice}</CAlert>}
-      <CSpace wrap style={{ marginTop: 12, padding: "12px 16px", background: "var(--c-color-fill-1)", borderRadius: 8 }}>
+      <CSpace wrap style={{ marginTop: 12, padding: "12px 16px", background: "var(--c-sys-color-surface-muted)", borderRadius: 8 }}>
         <span>Integration demo</span>
         <CSelect style={{ width: 170 }} value={viewer ? "viewer" : "dispatcher"} disabled={pending}
           options={[{ value: "dispatcher", label: "Dispatcher (editable)" }, { value: "viewer", label: "Viewer (read only)" }]}

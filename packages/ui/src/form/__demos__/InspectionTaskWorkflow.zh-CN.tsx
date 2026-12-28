@@ -20,8 +20,8 @@ const titleRule = {
 const stepStyle = (active: boolean) => ({
   padding: "8px 12px",
   borderRadius: 8,
-  background: "var(--c-color-fill-1)",
-  color: active ? "var(--c-color-primary)" : undefined,
+  background: "var(--c-sys-color-surface-muted)",
+  color: active ? "var(--c-sys-color-action-primary)" : undefined,
   fontWeight: active ? 700 : undefined,
 } as const);
 
@@ -191,7 +191,7 @@ export default function InspectionTaskWorkflow() {
       <div>
         <CButton onClick={reset}>重置流程</CButton>
       </div>
-      <small style={{ display: "block", color: "var(--c-color-text-2)" }}>
+      <small style={{ display: "block", color: "var(--c-sys-color-content-secondary)" }}>
         本例使用本地模拟保存，不访问业务服务。校验、确认、保存与失败恢复由业务流程组合。
       </small>
     </section>

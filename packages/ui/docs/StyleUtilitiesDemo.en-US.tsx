@@ -6,9 +6,9 @@ export default function StyleUtilitiesDemo() {
 
   return (
     <CThemeProvider theme={dark ? "dark" : "light"} tag="section" aria-label="Styles and theme example">
-      <div className="c-bg-1 c-elevation--2" style={{ borderRadius: 8, padding: 16 }}>
-        <h3 className="c-text-1 c-text-subtitle-1-semibold" style={{ margin: 0 }}>Delivery status</h3>
-        <p className="c-text-2 c-text-body-2-regular">The order is ready for carrier pickup.</p>
+      <div className="c-surface-page c-elevation--2" style={{ borderRadius: 8, padding: 16 }}>
+        <h3 className="c-content-primary c-text-subtitle-1-semibold" style={{ margin: 0 }}>Delivery status</h3>
+        <p className="c-content-secondary c-text-body-2-regular">The order is ready for carrier pickup.</p>
         <CButton variant="outline" aria-pressed={dark} onClick={() => setDark(value => !value)}>
           Dark mode
         </CButton>

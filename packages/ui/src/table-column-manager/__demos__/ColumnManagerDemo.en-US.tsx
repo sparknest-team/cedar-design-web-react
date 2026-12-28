@@ -107,7 +107,7 @@ export default function ColumnManagerDemo() {
           Manage columns
         </CButton>
         <CLink onClick={manager.resetToDefault}>Restore defaults</CLink>
-        <span style={{ marginLeft: "auto", color: "var(--c-color-text-3)" }}>
+        <span style={{ marginLeft: "auto", color: "var(--c-sys-color-content-tertiary)" }}>
           Displayed {manager.leafColumns.length} / {columnDefinitions.length} Columns
         </span>
       </div>

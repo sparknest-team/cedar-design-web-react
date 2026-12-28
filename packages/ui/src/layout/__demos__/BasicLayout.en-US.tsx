@@ -5,7 +5,7 @@ const basicLayoutCss = `
   justify-content: center;
   align-items: center;
   background-color: var(--c-color-primary-light-3);
-  color: var(--c-color-text-1);
+  color: var(--c-sys-color-content-primary);
 }
 .demo-layout-basic-content {
   height: 100px;
@@ -13,26 +13,26 @@ const basicLayoutCss = `
   justify-content: center;
   align-items: center;
   background-color: var(--c-color-primary-light-4);
-  color: var(--c-color-text-1);
+  color: var(--c-sys-color-content-primary);
 }
 .demo-layout-basic-sider {
   min-height: 100px;
-  background-color: var(--c-color-primary);
+  background-color: var(--c-sys-color-action-primary);
 }
 .demo-layout-basic-sider .c-layout-sider-children {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100%;
-  color: var(--c-color-text-1);
+  color: var(--c-sys-color-content-primary);
 }
 .demo-layout-basic-footer {
   height: 100px;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--c-color-primary);
-  color: var(--c-color-text-1);
+  background-color: var(--c-sys-color-action-primary);
+  color: var(--c-sys-color-content-primary);
 }
 `;
 

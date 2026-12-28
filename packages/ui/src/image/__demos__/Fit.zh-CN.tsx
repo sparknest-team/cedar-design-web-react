@@ -13,7 +13,7 @@ export default function Fit() {
             src="https://cedar.show/vue/cat.jpg"
             alt="猫"
           />
-          <span style={{ color: "var(--c-color-text-3)", fontSize: 12 }}>
+          <span style={{ color: "var(--c-sys-color-content-tertiary)", fontSize: 12 }}>
             {fit}
           </span>
         </CSpace>

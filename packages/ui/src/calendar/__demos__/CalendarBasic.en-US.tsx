@@ -15,7 +15,7 @@ export default function CalendarBasic() {
   return (
     <CConfigProvider locale={cedarEnUS}>
       <CCalendar value={value} onValueChange={setValue} />
-      <p style={{ margin: "12px 0 0", color: "var(--c-color-text-2)" }}>
+      <p style={{ margin: "12px 0 0", color: "var(--c-sys-color-content-secondary)" }}>
         Current selection: {format(value)}
       </p>
     </CConfigProvider>

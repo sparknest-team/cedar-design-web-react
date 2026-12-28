@@ -238,7 +238,7 @@ it("keeps the localized quickstart path when switching languages and follows the
     expect(window.location.search).toBe("?preview=1");
     expect(screen.getByRole("heading", { level: 1, name: "开始使用" })).toBeTruthy();
 
-    const link = screen.getByRole("link", { name: "样式与主题" });
+    const link = screen.getByRole("link", { name: "设计变量" });
     expect(link.getAttribute("href")).toBe("/preview/zh-CN/guide/style/");
     fireEvent.click(link);
     expect(window.location.pathname).toBe("/preview/zh-CN/guide/style/");

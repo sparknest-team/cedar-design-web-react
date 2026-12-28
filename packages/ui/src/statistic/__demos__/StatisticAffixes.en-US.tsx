@@ -12,7 +12,7 @@ export default function StatisticAffixes() {
         value={12.8}
         precision={1}
         suffix="%"
-        valueStyle={{ color: "var(--c-color-success)" }}
+        valueStyle={{ color: "var(--c-sys-color-status-success)" }}
         prefix={
           <>
             <CIconArrowRise />
@@ -24,7 +24,7 @@ export default function StatisticAffixes() {
         value={3.2}
         precision={1}
         suffix="%"
-        valueStyle={{ color: "var(--c-color-danger)" }}
+        valueStyle={{ color: "var(--c-sys-color-status-danger)" }}
         prefix={
           <>
             <CIconArrowFall />

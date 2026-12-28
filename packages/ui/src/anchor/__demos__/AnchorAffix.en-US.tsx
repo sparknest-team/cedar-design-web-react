@@ -1,7 +1,7 @@
 export default function AnchorAffix() {
   return (
     <CAffix offsetTop={80}>
-      <CAnchor style={{ backgroundColor: "var(--c-color-bg-1)" }}>
+      <CAnchor style={{ backgroundColor: "var(--c-sys-color-surface-page)" }}>
         <CAnchorLink href="#anchor-AnchorDemo">Basic</CAnchorLink>
         <CAnchorLink href="#anchor-AnchorIndicators">Show Rail</CAnchorLink>
         <CAnchorLink

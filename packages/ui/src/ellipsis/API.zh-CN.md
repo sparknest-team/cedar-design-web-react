@@ -57,7 +57,7 @@ export type EllipsisInstance = HTMLDivElement
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-ellipsis-focus-color` | `var(--c-sys-color-action-primary)` | 组件样式 |
+| `--c-ellipsis-color-focus` | `var(--c-sys-color-action-primary)` | 组件样式 |
 | `--c-ellipsis-focus-offset` | `2px` | 组件样式 |
 | `--c-ellipsis-focus-width` | `2px` | 组件样式 |
 
@@ -67,7 +67,7 @@ export type EllipsisInstance = HTMLDivElement
 
 ```css
 .component-theme {
-  --c-ellipsis-focus-color: var(--c-sys-color-action-primary);
+  --c-ellipsis-color-focus: var(--c-sys-color-action-primary);
 }
 ```
 

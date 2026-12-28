@@ -43,7 +43,7 @@ test('discover tools, standalone TSX demos, 11 web practices, and theme generati
     const demo = await call('get_demo', { component: 'select', locale, source: refs[0] })
     assert.match(demo.content[0].text, /@cedar-design\/ui-react\/select/)
     const themes = await call('get_component', { component: 'themes', locale })
-    assert.ok(themes.content[0].text.includes('--c-sys-popup-radius'))
+    assert.ok(themes.content[0].text.includes('--c-sys-popup-border-radius'))
     assert.ok(themes.content[0].text.includes('--c-internal-*'))
   }
 

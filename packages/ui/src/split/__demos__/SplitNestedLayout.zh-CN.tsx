@@ -2,7 +2,7 @@ export default function SplitNestedLayout() {
   return (
     <div>
       <CSplit
-        style={{ height: 200, width: "100%", minWidth: 0, border: "1px solid var(--c-color-border-2)" }}
+        style={{ height: 200, width: "100%", minWidth: 0, border: "1px solid var(--c-sys-color-border-default)" }}
         first={<CTypography.Paragraph>左侧</CTypography.Paragraph>}
         second={
           <div>

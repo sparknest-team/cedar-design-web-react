@@ -212,7 +212,7 @@ export default function SchedulerCustomEvent() {
         renderEditor={controls => <EventForm key={controls.event.id} {...controls} />} />
     </CLoading>
     <CCollapse style={{ marginTop: 12 }}><CCollapseItem name="request" title="查看最近一次 Mock API 请求">
-      <pre style={{ maxHeight: 260, overflow: "auto", padding: 12, borderRadius: 8, background: "var(--c-color-fill-1)", fontSize: 12 }}>{lastRequest || "尚未提交"}</pre>
+      <pre style={{ maxHeight: 260, overflow: "auto", padding: 12, borderRadius: 8, background: "var(--c-sys-color-surface-muted)", fontSize: 12 }}>{lastRequest || "尚未提交"}</pre>
     </CCollapseItem></CCollapse>
   </CConfigProvider>;
 }

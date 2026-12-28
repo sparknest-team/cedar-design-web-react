@@ -20,20 +20,20 @@ export default function ThemesDemo() {
           style={{
             padding: 16,
             borderRadius: "var(--c-border-radius-md)",
-            background: "var(--c-color-fill-2)",
-            border: "1px solid var(--c-color-border-2)",
+            background: "var(--c-sys-color-fill-subtle)",
+            border: "1px solid var(--c-sys-color-border-default)",
           }}
         >
-          <div style={{ marginBottom: 8, color: "var(--c-color-text-1)" }}>Theme preview</div>
-          <div style={{ marginBottom: 16, color: "var(--c-color-text-3)" }}>
+          <div style={{ marginBottom: 8, color: "var(--c-sys-color-content-primary)" }}>Theme preview</div>
+          <div style={{ marginBottom: 16, color: "var(--c-sys-color-content-tertiary)" }}>
             The primary button and semantic text follow ThemeProvider changes.
           </div>
           <CSpace wrap align="center">
             <CButton status="primary">Primary</CButton>
             <CButton>Default</CButton>
-            <span style={{ color: "var(--c-color-primary)" }}>primary</span>
-            <span style={{ color: "var(--c-color-success)" }}>success</span>
-            <span style={{ color: "var(--c-color-warning)" }}>warning</span>
+            <span style={{ color: "var(--c-sys-color-action-primary)" }}>primary</span>
+            <span style={{ color: "var(--c-sys-color-status-success)" }}>success</span>
+            <span style={{ color: "var(--c-sys-color-status-warning)" }}>warning</span>
           </CSpace>
         </div>
       </CSpace>

@@ -53,7 +53,7 @@ export default function SiderOptions() {
           {collapsed ? "展开" : "收起"}
         </CButton>
       </div>
-      <CLayout hasSider style={{ height: 300, background: "var(--c-color-bg-2)" }}>
+      <CLayout hasSider style={{ height: 300, background: "var(--c-sys-color-surface-default)" }}>
         <CLayoutSider
           collapsed={collapsed}
           onCollapsedChange={setCollapsed}

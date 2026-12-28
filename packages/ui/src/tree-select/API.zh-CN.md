@@ -147,7 +147,7 @@ export type TreeSelectValue = null | TreeNodeValue | TreeNodeValue[] | TreeSelec
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-tree-select-highlight-font-weight` | `var(--c-sys-font-weight-medium)` | `font-weight` |
-| `--c-tree-select-option-active-background-color` | `var(--c-color-fill-2)` | `background` |
+| `--c-tree-select-option-background-color-active` | `var(--c-sys-color-fill-subtle)` | `background` |
 | `--c-tree-select-option-border-radius` | `var(--c-select-popup-option-border-radius)` | `border-radius` |
 | `--c-tree-select-popup-padding-left` | `var(--c-select-popup-padding-horizontal)` | `padding-inline-start` |
 | `--c-tree-select-popup-padding-right` | `var(--c-select-popup-padding-horizontal)` | `padding-inline-end` |
@@ -159,7 +159,7 @@ export type TreeSelectValue = null | TreeNodeValue | TreeNodeValue[] | TreeSelec
 
 ```css
 .component-theme {
-  --c-tree-select-option-active-background-color: var(--c-color-fill-2);
+  --c-tree-select-option-background-color-active: var(--c-sys-color-fill-subtle);
 }
 ```
 

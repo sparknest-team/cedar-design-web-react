@@ -37,7 +37,7 @@ export default function CalendarCustomCell() {
                   key={item.label}
                   style={{
                     overflow: "hidden",
-                    color: "var(--c-color-text-2)",
+                    color: "var(--c-sys-color-content-secondary)",
                     fontSize: 12,
                     lineHeight: "20px",
                     textOverflow: "ellipsis",

@@ -10,7 +10,7 @@ export default function CalendarCustomHeader() {
         value={value}
         onValueChange={setValue}
         renderHeader={({ year, month }) => (
-          <span style={{ margin: "0 8px", color: "var(--c-color-text-1)", fontWeight: 600 }}>
+          <span style={{ margin: "0 8px", color: "var(--c-sys-color-content-primary)", fontWeight: 600 }}>
             {new Date(year, month - 1, 1).toLocaleDateString("en-US", {
               year: "numeric",
               month: "long",

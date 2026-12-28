@@ -15,11 +15,11 @@ export default function LoadingAppearance() {
       <section data-comparison-scene="color" style={{ minWidth: 0, maxWidth: "100%" }}>
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>颜色</h4>
         <CSpace align="center" justify="space-between">
-          <CLoading color="var(--c-color-info)" />
-          <CLoading type="cube" color="var(--c-color-success)" />
-          <CLoading type="wave" color="var(--c-color-warning)" />
-          <CLoading type="rect" color="var(--c-color-danger)" />
-          <CLoading type="disappear" color="var(--c-color-text-disabled)" />
+          <CLoading color="var(--c-sys-color-status-info)" />
+          <CLoading type="cube" color="var(--c-sys-color-status-success)" />
+          <CLoading type="wave" color="var(--c-sys-color-status-warning)" />
+          <CLoading type="rect" color="var(--c-sys-color-status-danger)" />
+          <CLoading type="disappear" color="var(--c-sys-color-content-disabled)" />
         </CSpace>
       </section>
       <section data-comparison-scene="type" style={{ minWidth: 0, maxWidth: "100%" }}>

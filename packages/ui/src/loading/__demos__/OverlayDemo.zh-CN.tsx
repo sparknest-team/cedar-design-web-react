@@ -40,8 +40,8 @@ export default function OverlayDemo() {
         host={configuredHost}
         loading={configured}
         tip="加载中..."
-        color="var(--c-color-primary)"
-        background="color-mix(in srgb, var(--c-color-bg-1) 72%, transparent)"
+        color="var(--c-sys-color-action-primary)"
+        background="color-mix(in srgb, var(--c-sys-color-surface-page) 72%, transparent)"
       />
     </>
   );

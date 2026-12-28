@@ -51,8 +51,8 @@ export default function TagDynamicList() {
           icon={<CIconPlus aria-hidden="true" />}
           style={{
             width: 90,
-            backgroundColor: "var(--c-color-fill-2)",
-            border: "1px dashed var(--c-color-fill-3)",
+            backgroundColor: "var(--c-sys-color-fill-subtle)",
+            border: "1px dashed var(--c-sys-color-fill-default)",
             cursor: "pointer",
           }}
           onClick={edit}

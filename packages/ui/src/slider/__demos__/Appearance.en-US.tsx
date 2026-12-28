@@ -63,7 +63,7 @@ export default function Appearance() {
                   fontSize: "0.875em",
                   padding: "3px 6px",
                   borderRadius: 4,
-                  color: "var(--c-color-primary)",
+                  color: "var(--c-sys-color-action-primary)",
                 }}
               >
                 {`${axis}=${sample.label}`}

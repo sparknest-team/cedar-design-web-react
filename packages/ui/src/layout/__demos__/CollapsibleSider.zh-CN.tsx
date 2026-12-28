@@ -4,12 +4,12 @@ export default function CollapsibleSider() {
   const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <CLayout hasSider style={{ height: 300, background: "var(--c-color-bg-2)" }}>
+    <CLayout hasSider style={{ height: 300, background: "var(--c-sys-color-surface-default)" }}>
       <CLayoutSider collapsed={collapsed} onCollapsedChange={setCollapsed} collapsible>
         <div style={{ padding: 16 }}>{collapsed ? "导航" : "侧栏导航区域"}</div>
       </CLayoutSider>
       <CLayout>
-        <CLayoutHeader style={{ padding: 16, background: "var(--c-color-bg-3)" }}>
+        <CLayoutHeader style={{ padding: 16, background: "var(--c-sys-color-surface-raised)" }}>
           可折叠侧栏
         </CLayoutHeader>
         <CLayoutContent style={{ padding: 16 }}>
