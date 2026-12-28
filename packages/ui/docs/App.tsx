@@ -5,12 +5,14 @@ import { DocsNavigation, DocsSearch, type DocsSearchItem } from "@sparknest/ui-d
 import "@sparknest/ui-doc-preview-react/style.css";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import navigation from "./component-navigation.json";
-import { alarmPracticeRoute, approvalPracticeRoute, cardPracticeRoute, dashboardPracticeRoute, dedicatedComponentPages, detailPracticeRoute, docsHref, formPracticeRoute, i18nGuideRoute, isPracticeRoute, isToolsGuideRoute, listPracticeRoute, localizeDocsPath, mcpGuideRoute, practicePages, practicesRoute, quickstartRoute, readDocsLocation, referenceGuideRoute, resultPracticeRoute, schedulePracticeRoute, skillsGuideRoute, strategyPracticeRoute, styleGuideRoute, styleGuideSection, styleTopics, styleUtilitiesRoute, toolsReferenceGuideRoute, toolsRoute, warehousePracticeRoute } from "./doc-routes";
+import { alarmPracticeRoute, approvalPracticeRoute, cardPracticeRoute, dashboardPracticeRoute, dedicatedComponentPages, detailPracticeRoute, docsHref, formPracticeRoute, i18nGuideRoute, importOnDemandGuideRoute, platformGuideRoute, isPracticeRoute, isToolsGuideRoute, listPracticeRoute, localizeDocsPath, mcpGuideRoute, practicePages, practicesRoute, quickstartRoute, readDocsLocation, referenceGuideRoute, resultPracticeRoute, schedulePracticeRoute, skillsGuideRoute, strategyPracticeRoute, styleGuideRoute, styleGuideSection, styleTopics, styleUtilitiesRoute, toolsReferenceGuideRoute, toolsRoute, warehousePracticeRoute } from "./doc-routes";
 import brandLogo from "./brand-logo.svg";
 import InputPage from "./InputPage";
 import { ComponentApi, ComponentApiOutline } from "./ComponentApi";
 import { HeaderSelect } from "./HeaderSelect";
 import I18nGuidePage, { I18nGuideOutline } from "./I18nGuidePage";
+import ImportOnDemandPage, { ImportOnDemandOutline } from "./ImportOnDemandPage";
+import PlatformGuidePage, { PlatformGuideOutline } from "./PlatformGuidePage";
 import { ToolsGuideOutline, ToolsGuideView, toolsNavItems, type ToolsPageId } from "./ToolsGuidePages";
 import { PracticesOutline, PracticesPage } from "./PracticesPage";
 import QuickstartPage, { QuickstartOutline } from "./QuickstartPage";
@@ -32,6 +34,8 @@ const startNavGroups: ReadonlyArray<{
     en: "Getting started",
     items: [
       { route: quickstartRoute, zh: "安装与快速开始", en: "Installation and quick start" },
+      { route: importOnDemandGuideRoute, zh: "按需引入", en: "Import on demand" },
+      { route: platformGuideRoute, zh: "平台选择与兼容性", en: "Platforms and compatibility" },
     ],
   },
   {
@@ -149,7 +153,7 @@ function currentPage(hash: string, fallback = "button") {
   if (hash === toolsRoute) return "tools";
   if (hash === referenceGuideRoute || hash === mcpGuideRoute || hash === skillsGuideRoute || hash === toolsReferenceGuideRoute) return hash;
   if (isPracticeRoute(hash)) return hash;
-  if (hash === i18nGuideRoute) return i18nGuideRoute;
+  if (hash === i18nGuideRoute || hash === importOnDemandGuideRoute || hash === platformGuideRoute) return hash;
   if (styleGuideSection(hash)) return styleGuideRoute;
   const [section, id] = hash.split("/");
   if (section === "components" && dedicatedPages.has(id)) return id;
@@ -186,7 +190,7 @@ export default function Docs() {
   const exampleComponent = examplesPage ? page.slice("components/".length) : "";
   const practice = isPracticeRoute(page);
   const toolsPage = page === "tools" || isToolsGuideRoute(page) ? (page as ToolsPageId) : undefined;
-  const section = page === "start" || page === styleGuideRoute || page === i18nGuideRoute || practice || page === "components/themes" ? "start" : toolsPage ? "tools" : "components";
+  const section = page === "start" || page === styleGuideRoute || page === i18nGuideRoute || page === importOnDemandGuideRoute || page === platformGuideRoute || practice || page === "components/themes" ? "start" : toolsPage ? "tools" : "components";
   const activeStyleSection = page === styleGuideRoute ? (styleGuideSection(hash) ?? "style") : undefined;
   const activeStartRoute =
     page === "start"
@@ -346,6 +350,8 @@ export default function Docs() {
     const hasThemesInNav = groupedNavigation.some((group) => group.links.some((link) => link.route === "components/themes"));
     return [
       { path: quickstartRoute, title: temporalEnglish ? "Getting started" : "快速上手", category: guideCategory, lang: language },
+      { path: importOnDemandGuideRoute, title: temporalEnglish ? "Import on demand" : "按需引入", category: guideCategory, lang: language },
+      { path: platformGuideRoute, title: temporalEnglish ? "Platforms and compatibility" : "平台选择与兼容性", category: guideCategory, lang: language },
       { path: styleGuideRoute, title: temporalEnglish ? "Style & Tokens" : "样式与令牌", category: guideCategory, lang: language },
       ...styleTopics.map((topic) => ({
         path: `${styleGuideRoute}/${topic}`,
@@ -573,6 +579,10 @@ export default function Docs() {
           </nav>
           {page === styleGuideRoute ? (
             <StyleGuide english={temporalEnglish} section={styleGuideSection(hash)} />
+          ) : page === importOnDemandGuideRoute ? (
+            <ImportOnDemandPage english={temporalEnglish} />
+          ) : page === platformGuideRoute ? (
+            <PlatformGuidePage english={temporalEnglish} />
           ) : page === i18nGuideRoute ? (
             <I18nGuidePage english={temporalEnglish} />
           ) : page === "components/themes" ? (
@@ -585,6 +595,10 @@ export default function Docs() {
           <nav ref={tocRef} className="toc" onClick={repeatOutlineJump} aria-label={temporalEnglish ? "On this page" : "本页目录"}>
             {page === styleGuideRoute ? (
               <StyleGuideOutline english={temporalEnglish} section={styleGuideSection(hash)} activeId={activeOutlineId} />
+            ) : page === importOnDemandGuideRoute ? (
+              <ImportOnDemandOutline english={temporalEnglish} activeId={activeOutlineId} />
+            ) : page === platformGuideRoute ? (
+              <PlatformGuideOutline english={temporalEnglish} activeId={activeOutlineId} />
             ) : page === i18nGuideRoute ? (
               <I18nGuideOutline english={temporalEnglish} activeId={activeOutlineId} />
             ) : page === "components/themes" ? (
