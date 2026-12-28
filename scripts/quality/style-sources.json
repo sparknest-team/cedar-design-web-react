@@ -1,6 +1,6 @@
 {
   "sourceRepository": "loca-spirit/cedar-design-web",
-  "sourceCommit": "ec6c467c3e8f942b1b1925a92703d4399a7ec116",
+  "sourceCommit": "1499dac7c11eac66c620e8be1bb87a1099423220",
   "note": "1:1 mirror of packages/ui/src/**/*.{less,css} and packages/ui/reset/index.css from cedar-design-web. Build and check:styles read this React repository exclusively; sync via pnpm sync:styles.",
   "files": [
     {
@@ -881,7 +881,7 @@
     },
     {
       "path": "style/color/index.less",
-      "sha256": "811fba61418b9ef06364b0a89f1d3e4e1287ddac6e853d78ddf17890cbc80058"
+      "sha256": "b80304bf5f62e8ce5183c8d4f56b83386cabe3758a7a1eab1c14371fe666d142"
     },
     {
       "path": "style/elevation/index.less",
