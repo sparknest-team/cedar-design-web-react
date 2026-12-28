@@ -1,7 +1,7 @@
 const cardStyles = `
 .cedar-demo-checkbox-card {
   padding: 10px 16px;
-  border: 1px solid var(--c-color-border-2);
+  border: 1px solid var(--c-sys-color-border-default);
   border-radius: 4px;
   width: 250px;
   box-sizing: border-box;
@@ -14,7 +14,7 @@ const cardStyles = `
   align-items: center;
   justify-content: center;
   border-radius: 2px;
-  border: 1px solid var(--c-color-border-2);
+  border: 1px solid var(--c-sys-color-border-default);
   box-sizing: border-box;
 }
 
@@ -25,7 +25,7 @@ const cardStyles = `
 }
 
 .cedar-demo-checkbox-card-title {
-  color: var(--c-color-text-1);
+  color: var(--c-sys-color-content-primary);
   font-size: 14px;
   font-weight: bold;
   margin-bottom: 8px;

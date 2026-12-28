@@ -89,7 +89,7 @@ export default function ItemLabelShared() {
         <CButton onClick={reset}>Reset manual title</CButton>
       </CSpace>
 
-      <p style={{ margin: 0, color: "var(--c-color-text-3)" }}>
+      <p style={{ margin: 0, color: "var(--c-sys-color-content-tertiary)" }}>
         Active trigger: {activeItem ?? "None"}. Opening a trigger keeps the active state; selecting a leaf updates the shared highlight while each panel retains its own value.
       </p>
     </div>

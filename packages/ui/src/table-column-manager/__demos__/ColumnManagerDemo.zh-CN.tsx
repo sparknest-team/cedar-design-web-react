@@ -106,7 +106,7 @@ export default function ColumnManagerDemo() {
           管理列
         </CButton>
         <CLink onClick={manager.resetToDefault}>恢复默认</CLink>
-        <span style={{ marginLeft: "auto", color: "var(--c-color-text-3)" }}>
+        <span style={{ marginLeft: "auto", color: "var(--c-sys-color-content-tertiary)" }}>
           已展示 {manager.leafColumns.length} / {columnDefinitions.length} 列
         </span>
       </div>

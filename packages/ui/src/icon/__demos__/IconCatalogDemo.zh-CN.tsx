@@ -62,7 +62,7 @@ export default function IconCatalog() {
           <section key={group} style={{ marginTop: 24 }}>
             <h3 style={{ margin: "0 0 12px", fontSize: 16 }}>
               {group}
-              <small style={{ marginLeft: 6, color: "var(--c-color-text-3)", fontWeight: "normal" }}>
+              <small style={{ marginLeft: 6, color: "var(--c-sys-color-content-tertiary)", fontWeight: "normal" }}>
                 {names.length}
               </small>
             </h3>
@@ -86,8 +86,8 @@ export default function IconCatalog() {
                       height: "auto",
                       justifyContent: "center",
                       lineHeight: 1.5,
-                      color: "var(--c-color-text-1)",
-                      background: "var(--c-color-bg-2)",
+                      color: "var(--c-sys-color-content-primary)",
+                      background: "var(--c-sys-color-surface-default)",
                       display: "flex",
                       flexDirection: "column",
                       alignItems: "center",

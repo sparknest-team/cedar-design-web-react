@@ -89,7 +89,7 @@ export default function ItemLabelShared() {
         <CButton onClick={reset}>重置手动标题</CButton>
       </CSpace>
 
-      <p style={{ margin: 0, color: "var(--c-color-text-3)" }}>
+      <p style={{ margin: 0, color: "var(--c-sys-color-content-tertiary)" }}>
         当前激活入口：{activeItem ?? "暂无"}。打开入口不会激活，选择叶子节点后才会统一切换高亮；各面板内部数据仍各自保留。
       </p>
     </div>

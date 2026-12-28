@@ -199,7 +199,7 @@ export default function SchedulerCustomEvent() {
         renderEditor={controls => <EventForm key={controls.event.id} {...controls} />} />
     </CLoading>
     <CCollapse style={{ marginTop: 12 }}><CCollapseItem name="request" title="View latest Mock API Request">
-      <pre style={{ maxHeight: 260, overflow: "auto", padding: 12, borderRadius: 8, background: "var(--c-color-fill-1)", fontSize: 12 }}>{lastRequest || "Not submitted"}</pre>
+      <pre style={{ maxHeight: 260, overflow: "auto", padding: 12, borderRadius: 8, background: "var(--c-sys-color-surface-muted)", fontSize: 12 }}>{lastRequest || "Not submitted"}</pre>
     </CCollapseItem></CCollapse>
   </CConfigProvider>;
 }

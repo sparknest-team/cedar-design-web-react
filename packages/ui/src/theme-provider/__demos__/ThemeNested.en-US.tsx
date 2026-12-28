@@ -3,9 +3,9 @@ import { useState, type CSSProperties } from "react";
 const regionStyle: CSSProperties = {
   marginTop: 16,
   padding: 16,
-  color: "var(--c-color-text-1)",
-  background: "var(--c-color-bg-2)",
-  border: "1px solid var(--c-color-border-2)",
+  color: "var(--c-sys-color-content-primary)",
+  background: "var(--c-sys-color-surface-default)",
+  border: "1px solid var(--c-sys-color-border-default)",
 };
 
 export default function ThemeNested() {

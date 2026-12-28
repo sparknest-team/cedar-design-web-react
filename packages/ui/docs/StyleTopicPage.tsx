@@ -1,5 +1,6 @@
+import type { ComponentType } from "react";
+import { DemoSource } from "@sparknest/ui-doc-preview-react";
 import { ComponentApi, ComponentApiOutline } from "./ComponentApi";
-import { LocalizedExample } from "./ComponentExamples";
 import { docsHref, styleGuideRoute, styleTopics, type StyleTopic } from "./doc-routes";
 
 import colorChinese from "./style-topics/color.zh-CN.md?raw";
@@ -18,43 +19,94 @@ import alignmentChinese from "./style-topics/alignment.zh-CN.md?raw";
 import alignmentEnglish from "./style-topics/alignment.en-US.md?raw";
 import { AlignmentVisuals } from "./AlignmentVisuals";
 
+import StyleColorsDemoZh from "./style-topics/StyleColorsDemo.zh-CN";
+import StyleColorsDemoEn from "./style-topics/StyleColorsDemo.en-US";
+import styleColorsSourceZh from "./style-topics/StyleColorsDemo.zh-CN.tsx?raw";
+import styleColorsSourceEn from "./style-topics/StyleColorsDemo.en-US.tsx?raw";
+
+import StylePaletteDemoZh from "./style-topics/StylePaletteDemo.zh-CN";
+import StylePaletteDemoEn from "./style-topics/StylePaletteDemo.en-US";
+import stylePaletteSourceZh from "./style-topics/StylePaletteDemo.zh-CN.tsx?raw";
+import stylePaletteSourceEn from "./style-topics/StylePaletteDemo.en-US.tsx?raw";
+
+import StyleTypographyDemoZh from "./style-topics/StyleTypographyDemo.zh-CN";
+import StyleTypographyDemoEn from "./style-topics/StyleTypographyDemo.en-US";
+import styleTypographySourceZh from "./style-topics/StyleTypographyDemo.zh-CN.tsx?raw";
+import styleTypographySourceEn from "./style-topics/StyleTypographyDemo.en-US.tsx?raw";
+
+import StyleElevationDemoZh from "./style-topics/StyleElevationDemo.zh-CN";
+import StyleElevationDemoEn from "./style-topics/StyleElevationDemo.en-US";
+import styleElevationSourceZh from "./style-topics/StyleElevationDemo.zh-CN.tsx?raw";
+import styleElevationSourceEn from "./style-topics/StyleElevationDemo.en-US.tsx?raw";
+
+import AtomicCssDemoZh from "./style-topics/AtomicCssDemo.zh-CN";
+import AtomicCssDemoEn from "./style-topics/AtomicCssDemo.en-US";
+import atomicCssSourceZh from "./style-topics/AtomicCssDemo.zh-CN.tsx?raw";
+import atomicCssSourceEn from "./style-topics/AtomicCssDemo.en-US.tsx?raw";
+
+import AtomicUsageDemoZh from "./style-topics/AtomicUsageDemo.zh-CN";
+import AtomicUsageDemoEn from "./style-topics/AtomicUsageDemo.en-US";
+import atomicUsageSourceZh from "./style-topics/AtomicUsageDemo.zh-CN.tsx?raw";
+import atomicUsageSourceEn from "./style-topics/AtomicUsageDemo.en-US.tsx?raw";
+
 const topics: Record<
   StyleTopic,
   {
     heading: { "zh-CN": string; "en-US": string };
     reference: { "zh-CN": string; "en-US": string };
-    demo?: string;
+    demo?: {
+      Component: { "zh-CN": ComponentType; "en-US": ComponentType };
+      source: { "zh-CN": string; "en-US": string };
+    };
   }
 > = {
   color: {
     heading: { "zh-CN": "颜色工具类", "en-US": "Color utilities" },
     reference: { "zh-CN": colorChinese, "en-US": colorEnglish },
-    demo: "../src/style/__demos__/StyleColorsDemo",
+    demo: {
+      Component: { "zh-CN": StyleColorsDemoZh, "en-US": StyleColorsDemoEn },
+      source: { "zh-CN": styleColorsSourceZh, "en-US": styleColorsSourceEn },
+    },
   },
   palette: {
     heading: { "zh-CN": "色板", "en-US": "Color palette" },
     reference: { "zh-CN": paletteChinese, "en-US": paletteEnglish },
-    demo: "../src/style/__demos__/StylePaletteDemo",
+    demo: {
+      Component: { "zh-CN": StylePaletteDemoZh, "en-US": StylePaletteDemoEn },
+      source: { "zh-CN": stylePaletteSourceZh, "en-US": stylePaletteSourceEn },
+    },
   },
   typography: {
     heading: { "zh-CN": "排版样式", "en-US": "Typography styles" },
     reference: { "zh-CN": typographyChinese, "en-US": typographyEnglish },
-    demo: "../src/style/__demos__/StyleTypographyDemo",
+    demo: {
+      Component: { "zh-CN": StyleTypographyDemoZh, "en-US": StyleTypographyDemoEn },
+      source: { "zh-CN": styleTypographySourceZh, "en-US": styleTypographySourceEn },
+    },
   },
   elevation: {
     heading: { "zh-CN": "阴影层级", "en-US": "Elevation" },
     reference: { "zh-CN": elevationChinese, "en-US": elevationEnglish },
-    demo: "../src/style/__demos__/StyleElevationDemo",
+    demo: {
+      Component: { "zh-CN": StyleElevationDemoZh, "en-US": StyleElevationDemoEn },
+      source: { "zh-CN": styleElevationSourceZh, "en-US": styleElevationSourceEn },
+    },
   },
   "atomic-css": {
     heading: { "zh-CN": "原子样式", "en-US": "Atomic CSS" },
     reference: { "zh-CN": atomicCssChinese, "en-US": atomicCssEnglish },
-    demo: "../src/style/__demos__/AtomicCssDemo",
+    demo: {
+      Component: { "zh-CN": AtomicCssDemoZh, "en-US": AtomicCssDemoEn },
+      source: { "zh-CN": atomicCssSourceZh, "en-US": atomicCssSourceEn },
+    },
   },
   "atomic-usage": {
     heading: { "zh-CN": "常用原子样式", "en-US": "Common utility recipes" },
     reference: { "zh-CN": atomicUsageChinese, "en-US": atomicUsageEnglish },
-    demo: "../src/style/__demos__/AtomicUsageDemo",
+    demo: {
+      Component: { "zh-CN": AtomicUsageDemoZh, "en-US": AtomicUsageDemoEn },
+      source: { "zh-CN": atomicUsageSourceZh, "en-US": atomicUsageSourceEn },
+    },
   },
   alignment: {
     heading: { "zh-CN": "容器与表单对齐", "en-US": "Container and form alignment" },
@@ -102,15 +154,19 @@ export function StyleTopicOutline({
 export function StyleTopicPage({ english, topic }: { english: boolean; topic: StyleTopic }) {
   const locale = english ? "en-US" : "zh-CN";
   const { heading, reference, demo } = topics[topic];
+  const Demo = demo?.Component[locale];
   return (
     <main className="ds-md-doc" lang={locale}>
       <h1 className="ds-md-heading ds-md-h1">{heading[locale]}</h1>
       <ComponentApi page={"style-" + topic} english={english} reference={reference[locale]} />
       {topic === "alignment" && <AlignmentVisuals english={english} />}
-      {demo && (
+      {demo && Demo && (
         <section className="example-card">
           <h2 id={`style-${topic}-example`} className="ds-md-heading ds-md-h2">{english ? "Example" : "示例"}</h2>
-          <LocalizedExample path={`${demo}.${locale}.tsx`} locale={locale} />
+          <div className="docs-demo-content">
+            <Demo />
+          </div>
+          <DemoSource locale={locale} source={demo.source[locale]} collapsible />
         </section>
       )}
     </main>

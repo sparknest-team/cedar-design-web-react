@@ -1,6 +1,6 @@
 import { useState } from "react";
 const labelStyle = {
-  color: "var(--c-color-text-3)",
+  color: "var(--c-sys-color-content-tertiary)",
   fontSize: "var(--c-font-size-sm)",
 };
 export default function AvatarAutoFit() {

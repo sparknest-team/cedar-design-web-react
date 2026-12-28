@@ -34,7 +34,7 @@ export default function StickyOrderHeader() {
       <p
         style={{
           marginBottom: "8px",
-          color: "var(--c-color-text-3)",
+          color: "var(--c-sys-color-content-tertiary)",
           fontSize: "13px",
         }}
       >

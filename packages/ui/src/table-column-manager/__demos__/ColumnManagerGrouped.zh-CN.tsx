@@ -229,7 +229,7 @@ export default function ColumnManagerGrouped() {
           size="sm"
           aria-label="表格布局"
         />
-        <span style={{ color: "var(--c-color-text-3)", marginLeft: 8 }}>
+        <span style={{ color: "var(--c-sys-color-content-tertiary)", marginLeft: 8 }}>
           当前 {manager.leafColumns.length} 列
         </span>
       </CSpace>

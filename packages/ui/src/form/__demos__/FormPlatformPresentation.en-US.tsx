@@ -87,8 +87,8 @@ export default function FormPlatformPresentation() {
           width: "100%",
           padding: 12,
           borderRadius: 8,
-          background: "var(--c-color-fill-1)",
-          color: "var(--c-color-text-1)",
+          background: "var(--c-sys-color-surface-muted)",
+          color: "var(--c-sys-color-content-primary)",
         }}
       >
         <strong>Submitted model</strong>

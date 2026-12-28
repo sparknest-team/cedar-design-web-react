@@ -10,7 +10,7 @@ export default function CalendarCustomHeader() {
         value={value}
         onValueChange={setValue}
         renderHeader={({ year, month }) => (
-          <span style={{ margin: "0 8px", color: "var(--c-color-text-1)", fontWeight: 600 }}>
+          <span style={{ margin: "0 8px", color: "var(--c-sys-color-content-primary)", fontWeight: 600 }}>
             {year} 年 {month} 月工作日历
           </span>
         )}

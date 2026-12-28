@@ -10,7 +10,7 @@ const list = Array.from({ length: 10000 }, (_, index) => {
 export default function WindowedList() {
   return (
     <div>
-      <h3 style={{ color: "var(--c-color-text-2)" }}>10000 items</h3>
+      <h3 style={{ color: "var(--c-sys-color-content-secondary)" }}>10000 items</h3>
       <CList
         style={{ width: 600, maxWidth: "100%" }}
         virtualListProps={{ height: 560, itemKey: "key" }}
@@ -18,7 +18,7 @@ export default function WindowedList() {
         renderItem={({ item }) => (
           <CListItem key={item.key} prefix={<CAvatar shape="square">A</CAvatar>}>
             <div>{item.title}</div>
-            <div style={{ marginTop: 4, color: "var(--c-color-text-2)" }}>{item.description}</div>
+            <div style={{ marginTop: 4, color: "var(--c-sys-color-content-secondary)" }}>{item.description}</div>
           </CListItem>
         )}
       />

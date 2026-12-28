@@ -57,8 +57,8 @@ const outputStyle = {
   whiteSpace: "pre-wrap",
   overflowWrap: "anywhere",
   borderRadius: 6,
-  background: "var(--c-color-fill-1)",
-  color: "var(--c-color-text-2)",
+  background: "var(--c-sys-color-surface-muted)",
+  color: "var(--c-sys-color-content-secondary)",
   fontSize: 12,
   lineHeight: 1.6,
 } as const;

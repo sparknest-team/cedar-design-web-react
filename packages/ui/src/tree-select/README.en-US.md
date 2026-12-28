@@ -42,7 +42,7 @@ Use `dropdownClassName` to scope a theme to the panel.
 | `--c-tree-select-popup-padding-left`, `--c-tree-select-popup-padding-right` | Inline start and end padding of the tree list, following the reading direction |
 | `--c-tree-select-popup-padding-vertical` | Vertical panel padding, applied on the list side of a header or footer |
 | `--c-tree-select-option-border-radius` | Corner radius of each row |
-| `--c-tree-select-option-active-background-color` | Hover and keyboard focus background of an enabled, unselected row |
+| `--c-tree-select-option-background-color-active` | Hover and keyboard focus background of an enabled, unselected row |
 | `--c-tree-select-highlight-font-weight` | Font weight of custom label text with the `.c-tree-select-highlight` class |
 
 ## Searching with an input method

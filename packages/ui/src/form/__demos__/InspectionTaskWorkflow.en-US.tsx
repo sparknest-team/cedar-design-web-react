@@ -20,8 +20,8 @@ const titleRule = {
 const stepStyle = (active: boolean) => ({
   padding: "8px 12px",
   borderRadius: 8,
-  background: "var(--c-color-fill-1)",
-  color: active ? "var(--c-color-primary)" : undefined,
+  background: "var(--c-sys-color-surface-muted)",
+  color: active ? "var(--c-sys-color-action-primary)" : undefined,
   fontWeight: active ? 700 : undefined,
 } as const);
 
@@ -191,7 +191,7 @@ export default function InspectionTaskWorkflow() {
       <div>
         <CButton onClick={reset}>Reset workflow</CButton>
       </div>
-      <small style={{ display: "block", color: "var(--c-color-text-2)" }}>
+      <small style={{ display: "block", color: "var(--c-sys-color-content-secondary)" }}>
         This demo saves locally and shows how to combine validation, confirmation, saving, and recovery.
       </small>
     </section>

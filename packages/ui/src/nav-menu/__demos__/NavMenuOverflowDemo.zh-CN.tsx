@@ -36,8 +36,8 @@ export default function NavMenuOverflowDemo() {
           minHeight: 180,
           overflow: "auto",
           resize: "horizontal",
-          borderRight: "1px dashed var(--c-color-border-2)",
-          borderBottom: "1px dashed var(--c-color-border-2)",
+          borderRight: "1px dashed var(--c-sys-color-border-default)",
+          borderBottom: "1px dashed var(--c-sys-color-border-default)",
         }}
       >
         <CNavMenu aria-label="响应式横向导航" options={options} mode="horizontal" />

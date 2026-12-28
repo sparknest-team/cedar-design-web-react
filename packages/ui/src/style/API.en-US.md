@@ -6,21 +6,21 @@ Import `@cedar-design/ui-react/style` or `@cedar-design/ui-react/style.css` in y
 
 | Class | CSS Property | Description |
 | --- | --- | --- |
-| `c-text-1` | `color` | Primary text color (reads `--c-color-text-1`). |
-| `c-text-2` | `color` | Secondary text color (reads `--c-color-text-2`). |
-| `c-text-3` | `color` | Tertiary text color (reads `--c-color-text-3`). |
-| `c-text-4` | `color` | Quaternary or disabled text color (reads `--c-color-text-4`). |
-| `c-bg-0` | `background-color` | Base white surface background (reads `--c-color-bg-white`). |
-| `c-bg-1` | `background-color` | Level-1 surface background (reads `--c-color-bg-1`). |
-| `c-bg-2` | `background-color` | Level-2 surface background (reads `--c-color-bg-2`). |
-| `c-fill-1` | `background-color` | Level-1 fill background (reads `--c-color-fill-1`). |
-| `c-fill-2` | `background-color` | Level-2 fill background (reads `--c-color-fill-2`). |
-| `c-fill-3` | `background-color` | Level-3 fill background (reads `--c-color-fill-3`). |
-| `c-fill-4` | `background-color` | Level-4 fill background (reads `--c-color-fill-4`). |
-| `c-color-border-1` | `border-color` | Level-1 border color (reads `--c-color-border-1`). |
-| `c-color-border-2` | `border-color` | Level-2 border color (reads `--c-color-border-2`). |
-| `c-color-border-3` | `border-color` | Level-3 border color (reads `--c-color-border-3`). |
-| `c-color-border-4` | `border-color` | Level-4 border color (reads `--c-color-border-4`). |
+| `c-content-primary` | `color` | Primary text color (reads `--c-sys-color-content-primary`). |
+| `c-content-secondary` | `color` | Secondary text color (reads `--c-sys-color-content-secondary`). |
+| `c-content-tertiary` | `color` | Tertiary text color (reads `--c-sys-color-content-tertiary`). |
+| `c-content-decorative` | `color` | Quaternary or disabled text color (reads `--c-sys-color-content-decorative`). |
+| `c-surface-default` | `background-color` | Base white surface background (reads `--c-sys-color-surface-default`). |
+| `c-surface-page` | `background-color` | Level-1 surface background (reads `--c-sys-color-surface-page`). |
+| `c-surface-raised` | `background-color` | Level-2 surface background (reads `--c-sys-color-surface-default`). |
+| `c-surface-muted` | `background-color` | Level-1 fill background (reads `--c-sys-color-surface-muted`). |
+| `c-fill-subtle` | `background-color` | Level-2 fill background (reads `--c-sys-color-fill-subtle`). |
+| `c-fill-default` | `background-color` | Level-3 fill background (reads `--c-sys-color-fill-default`). |
+| `c-fill-strong` | `background-color` | Level-4 fill background (reads `--c-sys-color-fill-strong`). |
+| `c-border-subtle` | `border-color` | Level-1 border color (reads `--c-sys-color-border-subtle`). |
+| `c-border-default` | `border-color` | Level-2 border color (reads `--c-sys-color-border-default`). |
+| `c-border-emphasis` | `border-color` | Level-3 border color (reads `--c-sys-color-border-emphasis`). |
+| `c-border-strong` | `border-color` | Level-4 border color (reads `--c-sys-color-border-strong`). |
 
 ### Typography and Elevation Utilities
 

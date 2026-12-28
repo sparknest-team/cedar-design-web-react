@@ -6,21 +6,21 @@
 
 | 类名 | 作用属性 | 说明 |
 | --- | --- | --- |
-| `c-text-1` | `color` | 一级主要文字颜色（读取 `--c-color-text-1`）。 |
-| `c-text-2` | `color` | 二级次要文字颜色（读取 `--c-color-text-2`）。 |
-| `c-text-3` | `color` | 三级辅助文字颜色（读取 `--c-color-text-3`）。 |
-| `c-text-4` | `color` | 四级禁用或占位文字颜色（读取 `--c-color-text-4`）。 |
-| `c-bg-0` | `background-color` | 纯白基础背景色（读取 `--c-color-bg-white`）。 |
-| `c-bg-1` | `background-color` | 一级容器背景色（读取 `--c-color-bg-1`）。 |
-| `c-bg-2` | `background-color` | 二级次级容器背景色（读取 `--c-color-bg-2`）。 |
-| `c-fill-1` | `background-color` | 一级填充背景色（读取 `--c-color-fill-1`）。 |
-| `c-fill-2` | `background-color` | 二级填充背景色（读取 `--c-color-fill-2`）。 |
-| `c-fill-3` | `background-color` | 三级填充背景色（读取 `--c-color-fill-3`）。 |
-| `c-fill-4` | `background-color` | 四级填充背景色（读取 `--c-color-fill-4`）。 |
-| `c-color-border-1` | `border-color` | 一级边框颜色（读取 `--c-color-border-1`）。 |
-| `c-color-border-2` | `border-color` | 二级边框颜色（读取 `--c-color-border-2`）。 |
-| `c-color-border-3` | `border-color` | 三级边框颜色（读取 `--c-color-border-3`）。 |
-| `c-color-border-4` | `border-color` | 四级边框颜色（读取 `--c-color-border-4`）。 |
+| `c-content-primary` | `color` | 一级主要文字颜色（读取 `--c-sys-color-content-primary`）。 |
+| `c-content-secondary` | `color` | 二级次要文字颜色（读取 `--c-sys-color-content-secondary`）。 |
+| `c-content-tertiary` | `color` | 三级辅助文字颜色（读取 `--c-sys-color-content-tertiary`）。 |
+| `c-content-decorative` | `color` | 四级禁用或占位文字颜色（读取 `--c-sys-color-content-decorative`）。 |
+| `c-surface-default` | `background-color` | 纯白基础背景色（读取 `--c-sys-color-surface-default`）。 |
+| `c-surface-page` | `background-color` | 一级容器背景色（读取 `--c-sys-color-surface-page`）。 |
+| `c-surface-raised` | `background-color` | 二级次级容器背景色（读取 `--c-sys-color-surface-default`）。 |
+| `c-surface-muted` | `background-color` | 一级填充背景色（读取 `--c-sys-color-surface-muted`）。 |
+| `c-fill-subtle` | `background-color` | 二级填充背景色（读取 `--c-sys-color-fill-subtle`）。 |
+| `c-fill-default` | `background-color` | 三级填充背景色（读取 `--c-sys-color-fill-default`）。 |
+| `c-fill-strong` | `background-color` | 四级填充背景色（读取 `--c-sys-color-fill-strong`）。 |
+| `c-border-subtle` | `border-color` | 一级边框颜色（读取 `--c-sys-color-border-subtle`）。 |
+| `c-border-default` | `border-color` | 二级边框颜色（读取 `--c-sys-color-border-default`）。 |
+| `c-border-emphasis` | `border-color` | 三级边框颜色（读取 `--c-sys-color-border-emphasis`）。 |
+| `c-border-strong` | `border-color` | 四级边框颜色（读取 `--c-sys-color-border-strong`）。 |
 
 ### 排版与层级工具类
 

@@ -7,7 +7,7 @@ export default function ResultDemo() {
       subtitle="DNS_PROBE_FINISHED_NO_INTERNET"
       extra={<CButton status="primary">Refresh</CButton>}
     >
-      <CTypography style={{ background: "var(--c-color-fill-2, var(--color-fill-2))", padding: 24 }}>
+      <CTypography style={{ background: "var(--c-sys-color-fill-subtle, var(--color-fill-2))", padding: 24 }}>
         <CTypographyParagraph>Try:</CTypographyParagraph>
         <ul>
           <li>Checking the network cables, modem, and router</li>

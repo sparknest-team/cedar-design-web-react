@@ -9,7 +9,7 @@ export default function SplitBasic() {
         onSizeChange={setSize}
         min="80px"
         ariaLabel="Resize navigation panel"
-        style={{ height: 200, width: "100%", minWidth: 0, border: "1px solid var(--c-color-border-2)" }}
+        style={{ height: 200, width: "100%", minWidth: 0, border: "1px solid var(--c-sys-color-border-default)" }}
         first={<CTypography.Paragraph>Navigation</CTypography.Paragraph>}
         second={<CTypography.Paragraph>Content</CTypography.Paragraph>}
       />

@@ -57,7 +57,7 @@ export default function ItemLabelIndependent() {
         </CButton>
       </CSpace>
 
-      <p style={{ margin: 0, color: "var(--c-color-text-3)" }}>
+      <p style={{ margin: 0, color: "var(--c-sys-color-content-tertiary)" }}>
         Without a name prop, each Item updates its title and highlight independently while opening only one panel at a time.
       </p>
     </div>

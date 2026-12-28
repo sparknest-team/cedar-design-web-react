@@ -11,7 +11,7 @@ export default function Presentation() {
           src="https://cedar.show/vue/cat.jpg"
           alt="猫"
         />
-        <span style={{ color: "var(--c-color-text-3)", fontSize: 12 }}>
+        <span style={{ color: "var(--c-sys-color-content-tertiary)", fontSize: 12 }}>
           160×100 · left top
         </span>
       </CSpace>
@@ -25,7 +25,7 @@ export default function Presentation() {
           src="https://cedar.show/vue/cat.jpg"
           alt="猫"
         />
-        <span style={{ color: "var(--c-color-text-3)", fontSize: 12 }}>
+        <span style={{ color: "var(--c-sys-color-content-tertiary)", fontSize: 12 }}>
           radius 12
         </span>
       </CSpace>
@@ -39,7 +39,7 @@ export default function Presentation() {
           src="https://cedar.show/vue/cat.jpg"
           alt="猫"
         />
-        <span style={{ color: "var(--c-color-text-3)", fontSize: 12 }}>
+        <span style={{ color: "var(--c-sys-color-content-tertiary)", fontSize: 12 }}>
           radius 50%
         </span>
       </CSpace>

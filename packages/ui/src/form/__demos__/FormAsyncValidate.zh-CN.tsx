@@ -126,7 +126,7 @@ export default function FormAsyncValidate() {
       <p role="status">
         提交结果：{result}；活动校验：{pendingCount}
       </p>
-      <pre style={{ boxSizing: "border-box", width: "100%", maxHeight: 240, margin: 0, padding: 12, overflow: "auto", whiteSpace: "pre-wrap", overflowWrap: "anywhere", borderRadius: 6, background: "var(--c-color-fill-1)", color: "var(--c-color-text-2)", fontSize: 12, lineHeight: 1.6 }}>
+      <pre style={{ boxSizing: "border-box", width: "100%", maxHeight: 240, margin: 0, padding: 12, overflow: "auto", whiteSpace: "pre-wrap", overflowWrap: "anywhere", borderRadius: 6, background: "var(--c-sys-color-surface-muted)", color: "var(--c-sys-color-content-secondary)", fontSize: 12, lineHeight: 1.6 }}>
         {JSON.stringify(form, null, 2)}
       </pre>
     </section>

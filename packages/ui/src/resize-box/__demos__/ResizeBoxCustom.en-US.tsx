@@ -8,7 +8,7 @@ export default function ResizeBoxCustom() {
   justify-content: center;
   width: 100%;
   height: 100%;
-  background-color: var(--c-color-bg-white);
+  background-color: var(--c-sys-color-surface-default);
 }
 
 .custom-resize-grip::before,

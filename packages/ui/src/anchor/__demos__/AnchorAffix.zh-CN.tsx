@@ -1,7 +1,7 @@
 export default function AnchorAffix() {
   return (
     <CAffix offsetTop={80}>
-      <CAnchor style={{ backgroundColor: "var(--c-color-bg-1)" }}>
+      <CAnchor style={{ backgroundColor: "var(--c-sys-color-surface-page)" }}>
         <CAnchorLink href="#anchor-AnchorDemo">基础用法</CAnchorLink>
         <CAnchorLink href="#anchor-AnchorIndicators">无轴线模式</CAnchorLink>
         <CAnchorLink

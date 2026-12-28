@@ -133,7 +133,7 @@ for (const id of componentIds) {
 
 if (!filterComponents) {
   const docsIssues = [];
-  for await (const relDocDemo of glob("docs/{practices/*/*,i18n/*Demo,quickstart/*Demo,*Demo}.{zh-CN,en-US}.tsx", { cwd: reactUiRoot })) {
+  for await (const relDocDemo of glob("docs/{practices/*/*,style-topics/*Demo,i18n/*Demo,quickstart/*Demo,*Demo}.{zh-CN,en-US}.tsx", { cwd: reactUiRoot })) {
     const full = path.join(reactUiRoot, relDocDemo);
     const source = await readFile(full, "utf8");
     if (relDocDemo.endsWith(".en-US.tsx") && /[\u4e00-\u9fff]/.test(source)) {

@@ -26,7 +26,7 @@ export default function ListPrefixSuffix() {
           suffix={<CButton size="sm">编辑</CButton>}
         >
           <div style={{ fontWeight: "var(--c-font-weight-500)" }}>{item.title}</div>
-          <div style={{ marginTop: 4, color: "var(--c-color-text-2)" }}>{item.description}</div>
+          <div style={{ marginTop: 4, color: "var(--c-sys-color-content-secondary)" }}>{item.description}</div>
         </CListItem>
       ))}
     </CList>

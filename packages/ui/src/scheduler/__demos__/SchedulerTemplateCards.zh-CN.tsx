@@ -54,10 +54,10 @@ export default function TemplateCards() {
                   gap: 8,
                   padding: 12,
                   textAlign: "left",
-                  border: "1px solid var(--c-color-border)",
+                  border: "1px solid var(--c-sys-color-border-default)",
                   borderRadius: 8,
-                  color: "var(--c-color-text-1)",
-                  background: "var(--c-color-bg-2)",
+                  color: "var(--c-sys-color-content-primary)",
+                  background: "var(--c-sys-color-surface-default)",
                   cursor: disabled ? "not-allowed" : "grab",
                   opacity: disabled ? 0.5 : undefined,
                 }}
@@ -65,7 +65,7 @@ export default function TemplateCards() {
                 onDragEnd={cancelDrag}
               >
                 <strong>{card.title}</strong>
-                <span style={{ color: "var(--c-color-text-2)" }}>
+                <span style={{ color: "var(--c-sys-color-content-secondary)" }}>
                   {card.description} · {card.duration} 分钟
                 </span>
               </CButton>
