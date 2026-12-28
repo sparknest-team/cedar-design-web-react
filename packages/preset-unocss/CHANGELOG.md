@@ -1,5 +1,11 @@
 # @cedar-design/preset-unocss-react
 
+## 0.5.0
+
+### Minor Changes
+
+- [#24](https://github.com/sparknest-team/cedar-design-web-react/pull/24) [`0994aca`](https://github.com/sparknest-team/cedar-design-web-react/commit/0994aca2aed3b4be5fa51ec76beeeceae919e73f) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Upgrade `@sparknest/*-react` to `^1.2.0`, remove legacy `--c-color-*` pseudo-semantic CSS variable aliases in favor of canonical `--c-sys-color-*` tokens, standardize component & internal CSS variables to zero-abbreviation and property-before-state suffix ordering, emit W3C DTCG `$description` comments in `system.less`, and reorganize documentation sidebar navigation into "Themes and Foundations" and "Utilities and Atomic CSS".
+
 ## 0.4.2
 
 No changes in this release.
