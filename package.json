@@ -22,7 +22,7 @@
     "test:watch": "vitest",
     "check:styles": "node scripts/quality/style-source-check.mjs",
     "sync:styles": "node scripts/sync-styles.mjs",
-    "check:docs-structure": "node --test scripts/quality/docs-structure-check.test.mjs && node scripts/quality/docs-structure-check.mjs",
+    "check:docs-structure": "node --test scripts/quality/docs-structure-check.test.mjs && node scripts/quality/docs-structure-check.mjs && node scripts/quality/style-guide-parity-check.mjs",
     "sync:docs-manifest": "node scripts/sync-docs-manifest.mjs",
     "package:check": "node packages/resolver/generate.mjs --check && node scripts/quality/resolver-check.mjs && node scripts/quality/package-check.mjs",
     "check:publish-metadata": "node --test scripts/quality/publish-metadata-check.test.mjs && node scripts/quality/publish-metadata-check.mjs --repo sparknest-team/cedar-design-web-react",

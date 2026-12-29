@@ -1,7 +1,7 @@
-Cedar 色阶以 CSS 变量提供，前缀一律 `--c-*`（与 Maple 的 `--mp-*` 同构）。
-业务页优先用 [颜色 Color](doc:guide/style/color) 语义工具类（如 `c-content-primary` / `c-fill-subtle`）；需要精细色阶或主题覆盖时再直接引用色阶变量。
+Cedar 色阶以标准 CSS 颜色变量形式提供，前缀统一为 `--c-*`（与 Maple 的 `--mp-*` 同构）。
+业务页优先使用 [颜色工具类](doc:guide/style/color)（如 `c-content-primary`、`c-fill-subtle`）；需要精细色阶或主题覆盖时再直接引用色阶变量，分层体系见 [Design Token 与 CSS 变量](doc:guide/design-tokens)。
 
-完整色阶见 `style/color/css-variables.less`，语义见 `style/theme/css-variables.less`；暗色由 `:root[cedar-theme=dark]` 覆盖。
+暗色模式下色阶会随 `:root[cedar-theme=dark]` 或 `<ThemeProvider>` 自动翻转映射。
 
 ### 功能色阶（1–10）
 

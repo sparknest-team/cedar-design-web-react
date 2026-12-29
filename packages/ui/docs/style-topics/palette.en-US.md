@@ -1,7 +1,7 @@
 Cedar exposes color scales as `--c-*` CSS variables (isomorphic with `--mp-*` on Maple).
-In application views, prefer semantic utilities from [Color](doc:guide/style/color) (such as `c-content-primary` / `c-fill-subtle`); reference palette step tokens directly only when fine-grained steps or theme overrides are required.
+In application views, prefer semantic utilities from [Color Utilities](doc:guide/style/color) (such as `c-content-primary` and `c-fill-subtle`); reference palette step tokens directly only when fine-grained steps or theme overrides are required. For token hierarchy details, see [Design Tokens and CSS Variables](doc:guide/design-tokens).
 
-Full palette definitions live in `style/color/css-variables.less` and semantic mappings live in `style/theme/css-variables.less`, with dark mode inverted automatically under `:root[cedar-theme=dark]`.
+Dark mode automatically inverts palette steps under `:root[cedar-theme=dark]` or `<ThemeProvider>`.
 
 ### Functional Scales (1-10)
 
