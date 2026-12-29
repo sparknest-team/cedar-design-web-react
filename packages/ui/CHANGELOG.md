@@ -1,5 +1,11 @@
 # @cedar-design/ui-react
 
+## 0.5.1
+
+### Patch Changes
+
+- [#26](https://github.com/sparknest-team/cedar-design-web-react/pull/26) [`f8a8206`](https://github.com/sparknest-team/cedar-design-web-react/commit/f8a82066b3dcb79f189a0ced6fa5bec9d65d06e0) Thanks [@sparknest-team](https://github.com/sparknest-team)! - docs(ui): add mainstream bundler on-demand configuration (Vite, Rsbuild, Rspack, Webpack 5, Rollup, Next.js) and platform compatibility / Webpack 4 integration guide
+
 ## 0.5.0
 
 ### Minor Changes
