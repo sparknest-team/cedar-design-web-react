@@ -8,7 +8,7 @@ interface ElevationRow {
   properties: string;
 }
 
-const columns: TableColumnData<ElevationRow>[] = [
+const columns: TableColumnData[] = [
   {
     title: "Class",
     dataIndex: "class",
@@ -17,12 +17,12 @@ const columns: TableColumnData<ElevationRow>[] = [
         style={{ cursor: "pointer" }}
         onClick={() => {
           navigator.clipboard
-            ?.writeText(record.class)
+            ?.writeText(String(record.class))
             .then(() => Message.success("copy success"))
             .catch(() => Message.error("copy fail"));
         }}
       >
-        {record.class}
+        {String(record.class)}
       </div>
     ),
   },

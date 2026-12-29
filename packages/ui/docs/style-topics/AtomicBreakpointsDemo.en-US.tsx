@@ -8,7 +8,7 @@ interface BreakpointRow {
   cls: string;
 }
 
-const columns: TableColumnData<BreakpointRow>[] = [
+const columns: TableColumnData[] = [
   { title: "Prefix", dataIndex: "prefix" },
   { title: "Minimum width", dataIndex: "min" },
   { title: "Example class", dataIndex: "cls" },

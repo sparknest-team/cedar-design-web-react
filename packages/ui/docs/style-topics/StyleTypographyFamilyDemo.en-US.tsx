@@ -9,7 +9,7 @@ interface FontFamilyRow {
   effective: string;
 }
 
-const columns: TableColumnData<FontFamilyRow>[] = [
+const columns: TableColumnData[] = [
   {
     title: "Class",
     dataIndex: "class",
@@ -18,12 +18,12 @@ const columns: TableColumnData<FontFamilyRow>[] = [
         style={{ cursor: "pointer" }}
         onClick={() => {
           navigator.clipboard
-            ?.writeText(record.class)
+            ?.writeText(String(record.class))
             .then(() => Message.success("copy success"))
             .catch(() => Message.error("copy fail"));
         }}
       >
-        {record.class}
+        {String(record.class)}
       </div>
     ),
   },
@@ -32,9 +32,9 @@ const columns: TableColumnData<FontFamilyRow>[] = [
     dataIndex: "properties",
     render: ({ record }) => (
       <div>
-        <div style={{ fontWeight: 500 }}>{record.properties}</div>
-        <div className={record.class} style={{ marginTop: 5 }}>
-          {record.effective}
+        <div style={{ fontWeight: 500 }}>{String(record.properties)}</div>
+        <div className={String(record.class)} style={{ marginTop: 5 }}>
+          {String(record.effective)}
         </div>
       </div>
     ),

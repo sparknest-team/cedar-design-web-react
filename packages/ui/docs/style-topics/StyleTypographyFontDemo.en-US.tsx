@@ -9,7 +9,7 @@ interface FontScaleRow {
   effective: string;
 }
 
-const columns: TableColumnData<FontScaleRow>[] = [
+const columns: TableColumnData[] = [
   {
     title: "Class",
     dataIndex: "class",
@@ -18,12 +18,12 @@ const columns: TableColumnData<FontScaleRow>[] = [
         style={{ cursor: "pointer" }}
         onClick={() => {
           navigator.clipboard
-            ?.writeText(record.class)
+            ?.writeText(String(record.class))
             .then(() => Message.success("copy success"))
             .catch(() => Message.error("copy fail"));
         }}
       >
-        {record.class}
+        {String(record.class)}
       </div>
     ),
   },
@@ -33,12 +33,12 @@ const columns: TableColumnData<FontScaleRow>[] = [
     render: ({ record }) => (
       <div>
         <div>
-          {record.properties.split("\n").map(line => (
+          {String(record.properties).split("\n").map(line => (
             <div key={line}>{line}</div>
           ))}
         </div>
-        <div className={record.class} style={{ marginTop: 10 }}>
-          {record.effective.split("\n").map(line => (
+        <div className={String(record.class)} style={{ marginTop: 10 }}>
+          {String(record.effective).split("\n").map(line => (
             <div key={line}>{line}</div>
           ))}
         </div>

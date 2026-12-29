@@ -8,7 +8,7 @@ interface TextAlignRow {
   effective: string;
 }
 
-const columns: TableColumnData<TextAlignRow>[] = [
+const columns: TableColumnData[] = [
   {
     title: "Class",
     dataIndex: "class",
@@ -17,19 +17,19 @@ const columns: TableColumnData<TextAlignRow>[] = [
         style={{ cursor: "pointer" }}
         onClick={() => {
           navigator.clipboard
-            ?.writeText(record.class)
+            ?.writeText(String(record.class))
             .then(() => Message.success("copy success"))
             .catch(() => Message.error("copy fail"));
         }}
       >
-        {record.class}
+        {String(record.class)}
       </div>
     ),
   },
   {
     title: "Effective CSS",
     dataIndex: "effective",
-    render: ({ record }) => <div className={record.class}>{record.effective}</div>,
+    render: ({ record }) => <div className={String(record.class)}>{String(record.effective)}</div>,
   },
 ];
 

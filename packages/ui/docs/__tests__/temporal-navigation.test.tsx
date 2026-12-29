@@ -125,7 +125,7 @@ it("opens the style utilities overview under Getting started from a saved #guide
   try {
     window.history.replaceState(null, "", "#guide/style");
     render(<Docs />);
-    expect(screen.getByRole("heading", { level: 1, name: "总览 Utilities" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Utilities 工具类总览" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "开始使用" }).getAttribute("aria-current")).toBe("page");
     expect(screen.getByRole("link", { name: "组件" }).getAttribute("aria-current")).toBeNull();
     expect(scroll).toHaveBeenCalledWith(0, 0);
@@ -214,9 +214,9 @@ it("does not emit a new localized route for the deferred map", () => {
 it.each([
   ["/zh-CN/guide/design-tokens/", "Design Token 与 CSS 变量", "开始使用", "zh-CN"],
   ["/en-US/guide/design-tokens/", "Design Tokens and CSS Variables", "Getting started", "en-US"],
-  ["/zh-CN/guide/style/utilities/", "总览 Utilities", "开始使用", "zh-CN"],
-  ["/en-US/guide/style/utilities/", "Utilities Overview", "Getting started", "en-US"],
-  ["/en-US/guide/style/", "Utilities Overview", "Getting started", "en-US"],
+  ["/zh-CN/guide/style/utilities/", "Utilities 工具类总览", "开始使用", "zh-CN"],
+  ["/en-US/guide/style/utilities/", "Style Utilities", "Getting started", "en-US"],
+  ["/en-US/guide/style/", "Style Utilities", "Getting started", "en-US"],
 ])("opens dedicated Design Tokens and Utilities Overview pages from %s", (url, heading, navLabel, language) => {
   const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   try {
@@ -249,19 +249,25 @@ it("keeps the localized utilities link and #utilities anchor when switching lang
     expect(window.location.pathname).toBe("/preview/zh-CN/guide/style/utilities/");
     expect(window.location.search).toBe("?preview=1");
     expect(window.location.hash).toBe("#utilities");
-    expect(screen.getByRole("heading", { level: 1, name: "总览 Utilities" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Utilities 工具类总览" })).toBeTruthy();
   } finally {
     top.mockRestore();
   }
 });
 
 it.each([
-  ["/en-US/guide/style/color/", "Color utilities", "Getting started"],
+  ["/zh-CN/guide/style/color/", "颜色 Color", "开始使用"],
+  ["/en-US/guide/style/color/", "Style Color", "Getting started"],
   ["/preview/zh-CN/guide/style/typography/", "字体排版 Typography", "开始使用"],
-  ["/en-US/guide/style/palette/", "Palette", "Getting started"],
-  ["/preview/zh-CN/guide/style/elevation/", "阴影与层级 Elevation", "开始使用"],
-  ["/en-US/guide/style/atomic-css/", "Atomic CSS Setup", "Getting started"],
+  ["/en-US/guide/style/typography/", "Style Typography", "Getting started"],
+  ["/zh-CN/guide/style/palette/", "色板 Palette", "开始使用"],
+  ["/en-US/guide/style/palette/", "Style Palette", "Getting started"],
+  ["/preview/zh-CN/guide/style/elevation/", "海拔 Elevation", "开始使用"],
+  ["/en-US/guide/style/elevation/", "Style Elevation", "Getting started"],
+  ["/zh-CN/guide/style/atomic-css/", "原子化 CSS", "开始使用"],
+  ["/en-US/guide/style/atomic-css/", "Atomic CSS", "Getting started"],
   ["/preview/zh-CN/guide/style/atomic-usage/", "常用写法", "开始使用"],
+  ["/en-US/guide/style/atomic-usage/", "Style Atomic Usage", "Getting started"],
   ["/zh-CN/guide/style/alignment/", "容器与表单对齐", "开始使用"],
   ["/en-US/guide/style/alignment/", "Container and form alignment", "Getting started"],
 ])("opens a style topic from %s under Getting started", (url, heading, navigation) => {

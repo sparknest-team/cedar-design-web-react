@@ -7,7 +7,7 @@ interface OverviewRow {
   note: string;
 }
 
-const columns: TableColumnData<OverviewRow>[] = [
+const columns: TableColumnData[] = [
   { title: "Capability", dataIndex: "kind" },
   { title: "Example", dataIndex: "example" },
   { title: "Description", dataIndex: "note" },

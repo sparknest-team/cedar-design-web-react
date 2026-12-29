@@ -16,13 +16,13 @@ function copyText(value: string) {
     .catch(() => Message.error("Copy failed"));
 }
 
-const columns: TableColumnData<ColorRow>[] = [
+const columns: TableColumnData[] = [
   {
     title: "Class",
     dataIndex: "class",
     render: ({ record }) => (
-      <code style={{ cursor: "pointer" }} onClick={() => copyText(record.class)}>
-        {record.class}
+      <code style={{ cursor: "pointer" }} onClick={() => copyText(String(record.class))}>
+        {String(record.class)}
       </code>
     ),
   },
@@ -30,9 +30,9 @@ const columns: TableColumnData<ColorRow>[] = [
     title: "CSS 变量 / 实时效果",
     dataIndex: "properties",
     render: ({ record }) => (
-      <div style={{ cursor: "pointer" }} onClick={() => copyText(record.properties)}>
+      <div style={{ cursor: "pointer" }} onClick={() => copyText(String(record.properties))}>
         <div
-          className={record.class}
+          className={String(record.class)}
           style={{
             display: "inline-flex",
             alignItems: "center",
@@ -44,7 +44,7 @@ const columns: TableColumnData<ColorRow>[] = [
             borderStyle: "solid",
           }}
         >
-          {record.properties}
+          {String(record.properties)}
         </div>
       </div>
     ),

@@ -1,14 +1,9 @@
-import { DemoSource } from "@sparknest/ui-doc-preview-react";
 import { ComponentApi, ComponentApiOutline } from "./ComponentApi";
-import EnglishDemo from "./StyleUtilitiesDemo.en-US";
-import ChineseDemo from "./StyleUtilitiesDemo.zh-CN";
-import englishSource from "./StyleUtilitiesDemo.en-US.tsx?raw";
-import chineseSource from "./StyleUtilitiesDemo.zh-CN.tsx?raw";
 import utilitiesZh from "./style-topics/utilities.zh-CN.md?raw";
 import utilitiesEn from "./style-topics/utilities.en-US.md?raw";
 
 import type { styleGuideSection } from "./doc-routes";
-import { StyleTopicOutline, StyleTopicPage } from "./StyleTopicPage";
+import { renderStyleDemo, StyleTopicOutline, StyleTopicPage } from "./StyleTopicPage";
 
 export function StyleGuideOutline({
   english,
@@ -27,9 +22,6 @@ export function StyleGuideOutline({
     <>
       <p className="toc-title">{english ? "On this page" : "本页目录"}</p>
       <ComponentApiOutline page="style-utilities" english={english} activeId={activeId} reference={reference} />
-      <a href="#utilities" className={activeId === "utilities" ? "active" : undefined}>
-        {english ? "Quick preview" : "快速预览"}
-      </a>
     </>
   );
 }
@@ -44,25 +36,20 @@ export default function StyleGuide({
   if (section && section !== "style" && section !== "utilities") {
     return <StyleTopicPage english={english} topic={section} />;
   }
-  const Demo = english ? EnglishDemo : ChineseDemo;
   const locale = english ? "en-US" : "zh-CN";
   const reference = english ? utilitiesEn : utilitiesZh;
 
   return (
-    <main id="style-utilities" className="ds-md-doc" lang={locale}>
+    <main id="utilities" className="ds-md-doc" lang={locale}>
       <h1 className="ds-md-heading ds-md-h1">
-        {english ? "Utilities Overview" : "总览 Utilities"}
+        {english ? "Style Utilities" : "Utilities 工具类总览"}
       </h1>
-      <ComponentApi page="style-utilities" english={english} reference={reference} />
-      <h2 id="utilities" className="ds-md-heading ds-md-h2">
-        {english ? "Quick preview" : "快速预览"}
-      </h2>
-      <section className="example-card">
-        <div className="docs-demo-content">
-          <Demo />
-        </div>
-        <DemoSource locale={locale} source={english ? englishSource : chineseSource} collapsible />
-      </section>
+      <ComponentApi
+        page="style-utilities"
+        english={english}
+        reference={reference}
+        renderDemo={(src, key) => renderStyleDemo(src, locale, key)}
+      />
     </main>
   );
 }
