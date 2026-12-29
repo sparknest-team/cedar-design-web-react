@@ -1,56 +1,34 @@
-Semantic color utility classes always carry a library prefix: `c-*` in Cedar and `mp-*` in Maple (backed by `--c-*` and `--mp-*` CSS variables). See [Palette](doc:guide/style/palette) for 10-step color ramps and [Design Tokens and CSS Variables](doc:guide/design-tokens) for the full System role catalog.
+Built-in semantic color utilities carry the `c-*` prefix (`mp-*` on Maple) and map 1:1 to `--c-sys-color-*` tokens without requiring UnoCSS or Tailwind. For full palette scales, see [Palette](doc:guide/style/palette).
 
-- **Clear division of roles**: Apply utility classes (`c-content-primary`, `c-surface-raised`) in application JSX; override CSS variables (`--c-sys-color-content-primary`) in custom stylesheets or `<ThemeProvider styleVars={...}>`.
-- **Automatic dark mode**: Switching `:root[cedar-theme="dark"]` or nesting `<ThemeProvider theme="dark">` updates every semantic utility class automatically with zero dark-mode class branching.
-- **Pair border colors with border width**: `c-border-*` sets `border-color` only; pair it with a border width and style (`border: 1px solid` or `c-border c-border-solid`).
+- **Loaded automatically with base styles**: Bundled automatically when importing `@cedar-design/ui-react/style` or loading any component stylesheet on demand through `CedarResolver`.
+- **Division of responsibility**: Write semantic class names (`c-content-primary`) directly in JSX; use CSS variables (`--c-sys-color-content-primary`) when customizing themes or authoring custom components.
+- Click any Class or CSS Variable in the tables below to copy it; no unprefixed aliases are provided.
 
-## Semantic Color Utility Reference
+### Class naming rules
 
-### Foreground Text & Icons (Content)
+| Class | CSS Variable |
+| --- | --- |
+| `c-content-primary` ... `c-content-decorative` | `var(--c-sys-color-content-primary)` ... `var(--c-sys-color-content-decorative)` |
+| `c-surface-muted` ... `c-fill-strong` | `var(--c-sys-color-surface-muted)` ... `var(--c-sys-color-fill-strong)` |
+| `c-border-subtle` ... `c-border-strong` | `var(--c-sys-color-border-subtle)` ... `var(--c-sys-color-border-strong)` |
+| `c-surface-default` / `c-surface-page` / `c-surface-raised` | `var(--c-sys-color-surface-default)` / `var(--c-sys-color-surface-page)` / `var(--c-sys-color-surface-raised)` |
 
-| Class | CSS variable | Intended use |
-| --- | --- | --- |
-| `c-content-primary` | `var(--c-sys-color-content-primary)` | Headings, primary copy, and primary icons |
-| `c-content-secondary` | `var(--c-sys-color-content-secondary)` | Secondary labels, captions, and helper copy |
-| `c-content-tertiary` | `var(--c-sys-color-content-tertiary)` | Placeholders and low-emphasis metadata |
-| `c-content-decorative` | `var(--c-sys-color-content-decorative)` | Non-text decorative graphics and dividers |
-| `c-content-disabled` | `var(--c-sys-color-content-disabled)` | Disabled text and icons |
-| `c-content-on-dark` | `var(--c-sys-color-content-on-dark)` | Light foreground on confirmed dark surfaces |
-| `c-content-on-bright` | `var(--c-sys-color-content-on-bright)` | Dark foreground on confirmed bright surfaces (stays dark in dark mode) |
+## Basic examples
 
-### Container & Canvas Backgrounds (Surface)
+### Fill
 
-| Class | CSS variable | Intended use |
-| --- | --- | --- |
-| `c-surface-page` | `var(--c-sys-color-surface-page)` | Root page canvas background |
-| `c-surface-default` | `var(--c-sys-color-surface-default)` | Standard cards and content containers |
-| `c-surface-raised` | `var(--c-sys-color-surface-raised)` | Raised panels and modal surfaces |
-| `c-surface-elevated` | `var(--c-sys-color-surface-elevated)` | Nested raised panels and dark-mode depth tiers |
-| `c-surface-overlay` | `var(--c-sys-color-surface-overlay)` | Floating dropdowns and Popover surfaces |
-| `c-surface-muted` | `var(--c-sys-color-surface-muted)` | Subtle shaded blocks, headers, and secondary regions |
-| `c-surface-disabled` | `var(--c-sys-color-surface-disabled)` | Disabled container surfaces |
-| `c-bg-transparent` | `transparent` | Explicit transparent background |
+<demo src="color-fill"></demo>
 
-### Neutral Fills & Semantic Borders (Fill & Border)
+## Applying colors
 
-| Class | Property | CSS variable |
-| --- | --- | --- |
-| `c-fill-subtle` | `background-color` | `var(--c-sys-color-fill-subtle)` (light hover and soft chips) |
-| `c-fill-default` | `background-color` | `var(--c-sys-color-fill-default)` (tracks and default neutral fills) |
-| `c-fill-strong` | `background-color` | `var(--c-sys-color-fill-strong)` (high-emphasis neutral fills) |
-| `c-border-subtle` | `border-color` | `var(--c-sys-color-border-subtle)` (subtle hairlines and inner splits) |
-| `c-border-default` | `border-color` | `var(--c-sys-color-border-default)` (standard card and control borders) |
-| `c-border-emphasis` | `border-color` | `var(--c-sys-color-border-emphasis)` (hovered or medium-emphasis borders) |
-| `c-border-strong` | `border-color` | `var(--c-sys-color-border-strong)` (high-contrast borders) |
+### Border
 
-### Functional Status Foreground & Soft Tints (Status)
+<demo src="color-border"></demo>
 
-All five status families (`primary`, `success`, `warning`, `danger`, `info`) provide interactive foreground utilities and soft step-1 background utilities:
+### Text
 
-| Pattern (`{status}` in `primary \| success \| warning \| danger \| info`) | Property | Mapped token |
-| --- | --- | --- |
-| `c-{status}` | `color` | `var(--c-{status}-6)` |
-| `c-{status}-hover` | `color` | `var(--c-{status}-5)` |
-| `c-{status}-pressed` | `color` | `var(--c-{status}-7)` |
-| `c-{status}-disabled` | `color` | `var(--c-{status}-3)` |
-| `c-bg-{status}` | `background-color` | `var(--c-{status}-1)` |
+<demo src="color-text"></demo>
+
+### Background
+
+<demo src="color-background"></demo>

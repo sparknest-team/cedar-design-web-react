@@ -1,79 +1,24 @@
-## 职责分工与接入选择
+Cedar 提供官方的 **UnoCSS** 与 **Tailwind CSS** 预设（Preset），将通用布局、数值间距（`1 = 1px`）、圆角、字号和响应式断点统一挂载到 `c-` 前缀与 `--c-*` 主题 CSS 变量上。
 
-Cedar 提供两层互补的样式工具能力，按项目是否接入原子化 CSS 构建器选择：
+- **二选一接入**：UnoCSS 与 Tailwind CSS 生成相同的类名（如 `c-flex`、`c-p-16`、`c-gap-8`、`c-bg-primary`），项目中任选其一即可。
+- **自动跟随主题**：暗色模式与 `ThemeProvider` 切换只改 `--c-*` CSS 变量，JSX 类名无需变动。
+- **与内置语义工具类的分工**：若项目不接入 UnoCSS / Tailwind，组件库基础样式已内置语义文字、容器表面、填充、描边、排版与海拔等固定语义工具类（如 `c-content-primary`、`c-surface-muted`、`c-elevation--2`），详见 [Utilities 工具类总览](doc:guide/style/utilities)。
 
-| 能力层级 | 包 / 样式入口 | 覆盖范围 | 何时使用 |
-| --- | --- | --- | --- |
-| **固定语义工具类 `c-*`** | `@cedar-design/ui-react/style`（按需加载组件样式时自动包含基础层） | 语义文字前景（`c-content-*`）、容器表面（`c-surface-*`）、中性填充（`c-fill-*`）、语义描边（`c-border-*`）、字阶排版与海拔阴影（`c-elevation--*`） | 不接入 UnoCSS / Tailwind 时直接使用，同时也是原子化项目的 `--c-*` 主题变量来源 |
-| **UnoCSS / Tailwind Preset** | `@cedar-design/preset-unocss-react` 或 `@cedar-design/preset-tailwindcss-react` | 带 `c-` 前缀的完整原子化体系：Flex / Grid 布局、像素级间距与宽高（`1 = 1px`）、圆角、字号、响应式断点与主题色 | 需要使用 `c-flex`、`c-p-16`、`c-rounded-card`、`md:c-grid-cols-3` 等完整原子类的项目 |
+日常类名分类速查见 [常用写法](doc:guide/style/atomic-usage)。
 
-Preset 是**构建期配置**而非运行时组件：配置一次后即可在 JSX `className` 中组合 `c-*` 类名。暗色切换与 `<ThemeProvider>` 局部主题只改变底层 `--c-*` CSS 变量，类名无需分支。日常分类速查见 [常用写法](doc:guide/style/atomic-usage)。
+> 下方 Demo 用与 Preset 等价的 CSS（`var(--c-*)`）做视觉预览；真实项目中这些布局与原子类由 UnoCSS / Tailwind 在构建期生成。
 
-## 新手卡片示例
+## UnoCSS（Vite 项目推荐）
 
-UnoCSS 与 Tailwind CSS v3 **二选一接入**，JSX 中的 `c-*` 类名完全一致：
+### 1. 安装依赖
 
-```tsx
-import { Button } from "@cedar-design/ui-react/button";
-
-export function StarterAtomicCard() {
-  return (
-    <div className="c-flex c-max-w-md c-flex-col c-gap-12 c-rounded-card c-border c-border-solid c-border-border c-bg-surface c-p-16">
-      <h3 className="c-m-0 c-text-lg c-text-primary">第一张原子化卡片</h3>
-      <p className="c-m-0 c-text-sm c-text-content-secondary">
-        组合带 c- 前缀的原子类完成布局与表面配色，自动跟随亮暗主题。
-      </p>
-      <div className="c-flex c-items-center c-justify-between c-gap-8 c-rounded-md c-bg-surface-muted c-p-12">
-        <code>c-flex c-items-center c-gap-8</code>
-        <span className="c-text-success">Success</span>
-      </div>
-      <div>
-        <Button status="primary">保存配置</Button>
-      </div>
-    </div>
-  );
-}
-```
-
-## Preset 映射的 Cedar 主题刻度
-
-### 1. 颜色 Theme Keys
-
-主题色 key 使用无前缀语义名，编译生成的工具类统一带 `c-` 前缀（Tailwind v4 下为 `c:` 前缀）：
-
-| Theme key | 绑定的 CSS 变量 | 背景类 | 文字类 | 边框颜色类 |
-| --- | --- | --- | --- | --- |
-| `body` | `--c-sys-color-surface-page` | `c-bg-body` | — | — |
-| `surface` | `--c-sys-color-surface-default` | `c-bg-surface` | — | — |
-| `surface-raised` | `--c-sys-color-surface-raised` | `c-bg-surface-raised` | — | — |
-| `surface-muted` | `--c-sys-color-surface-muted` | `c-bg-surface-muted` | — | — |
-| `content` | `--c-sys-color-content-primary` | — | `c-text-content` | — |
-| `content-secondary` | `--c-sys-color-content-secondary` | — | `c-text-content-secondary` | — |
-| `border` | `--c-sys-color-border-default` | — | — | `c-border-border` |
-| `primary` | `--c-sys-color-action-primary` | `c-bg-primary` | `c-text-primary` | `c-border-primary` |
-| `accent` | `--c-sys-color-accent` | `c-bg-accent` | `c-text-accent` | `c-border-accent` |
-| `info` | `--c-sys-color-status-info` | `c-bg-info` | `c-text-info` | `c-border-info` |
-| `success` | `--c-sys-color-status-success` | `c-bg-success` | `c-text-success` | `c-border-success` |
-| `warning` | `--c-sys-color-status-warning` | `c-bg-warning` | `c-text-warning` | `c-border-warning` |
-| `danger` | `--c-sys-color-status-danger` | `c-bg-danger` | `c-text-danger` | `c-border-danger` |
-| `disabled` | `--c-sys-color-surface-disabled` | `c-bg-disabled` | `c-text-disabled` | — |
-
-::: warning 避免动态字符串拼接类名
-UnoCSS 与 Tailwind CSS 通过静态扫描源码提取完整类名。请勿编写 `` `c-bg-${status}` `` 这类动态模板字符串，而应使用完整类名映射表：`const toneMap = { success: "c-text-success", danger: "c-text-danger" }`。
-:::
-
-### 2. 字号、像素间距（`1 = 1px`）、圆角与断点
-
-- **字号（Font Size）**：`c-text-xs`（`var(--c-font-size-xs)`）、`c-text-sm`（`var(--c-font-size-sm)`）、`c-text-md`（`var(--c-font-size-md)`）、`c-text-lg`（`var(--c-font-size-lg)`）。
-- **间距与尺寸（Spacing `0..200`，`1 = 1px`）**：数值直接对应像素值，避免心算 `rem` 换算！例如 `c-p-16` = `16px`、`c-px-12` = `12px`、`c-mt-24` = `24px`、`c-gap-8` = `8px`、`c-h-32` = `32px`；同时保留 `c-w-full`、`c-w-1/2`、`c-mx-auto` 等标准比例类。
-- **语义圆角（Border Radius）**：除 `c-rounded-sm / md / lg / pill`（映射 `--c-sys-radius-*`）外，还内置共享原型圆角 `c-rounded-control`（`--c-sys-control-border-radius`）、`c-rounded-popup`（`--c-sys-popup-border-radius`）与 `c-rounded-card`（`--c-sys-surface-card-border-radius`）。
-- **响应式断点（Breakpoints / Screens）**：断点前缀本身**不加 `c-`**，统一为 `sm: 768px`、`md: 992px`、`lg: 1200px`、`xl: 1920px`（写法示例：`sm:c-grid-cols-2 lg:c-grid-cols-4`）。
-
-## UnoCSS 接入（Vite 推荐）
-
-```sh
+```shell
 pnpm add -D unocss @cedar-design/preset-unocss-react
 ```
+
+### 2. 构建配置
+
+新建 `uno.config.ts` 并在 `vite.config.ts` 中注册插件：
 
 ```ts
 // uno.config.ts
@@ -84,8 +29,6 @@ export default defineConfig({
   presets: [presetCedar()],
 });
 ```
-
-在 `vite.config.ts` 中注册 `UnoCSS()` 插件，并在 `src/main.tsx` 中确保加载 Cedar 主题变量与 `virtual:uno.css`：
 
 ```ts
 // vite.config.ts
@@ -98,21 +41,32 @@ export default defineConfig({
 });
 ```
 
-```ts
-// src/main.tsx
+可选参数：`presetCedar({ colors, fontSize, breakpoints })`，设为 `false` 可关闭对应映射。
+
+### 3. 入口引入样式
+
+在 `main.tsx` 中确保已加载 Cedar 主题变量，并引入 UnoCSS 虚拟样式表：
+
+```tsx
+// main.tsx
+// 1. 加载 --c-* 主题变量与内置语义工具类
+//    （若使用 CedarResolver 按需引入且页面已渲染 Cedar 组件，组件样式也会自动带入基础变量）
 import "@cedar-design/ui-react/style";
+// 2. 加载 UnoCSS 生成的原子类样式（c-flex / c-p-16 等由此生效）
 import "virtual:uno.css";
 ```
 
-*(注：UnoCSS 预设默认屏蔽了原生 `c-shadow-*`，阴影请统一使用 Cedar 的 `c-elevation--0…24` 海拔体系。)*
+---
 
-## Tailwind CSS 接入（v3 与 v4）
+## Tailwind CSS
 
-```sh
+### 1. 安装依赖
+
+```shell
 pnpm add -D tailwindcss @cedar-design/preset-tailwindcss-react
 ```
 
-### Tailwind CSS v3（生成 `c-*` 前缀）
+### 2. 配置与样式入口（Tailwind v3）
 
 ```js
 // tailwind.config.js
@@ -124,9 +78,22 @@ export default {
 };
 ```
 
-在 `src/style.css` 中声明 `@tailwind base; @tailwind components; @tailwind utilities;`，并在 `main.tsx` 中引入 `@cedar-design/ui-react/style` 与 `./style.css`。
+在全局样式文件（如 `src/style.css`）中添加 Tailwind 指令，并在 `main.tsx` 中与 Cedar 样式一同引入：
 
-### Tailwind CSS v4（传入 `tailwindVersion: 4`，生成 `c:*` 变体前缀）
+```css
+/* src/style.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+```tsx
+// main.tsx
+import "@cedar-design/ui-react/style";
+import "./style.css";
+```
+
+### 2. 配置与样式入口（Tailwind v4）
 
 ```js
 // tailwind.config.js
@@ -143,9 +110,184 @@ export default {
 @config "../tailwind.config.js";
 ```
 
-Tailwind v4 将 `prefix: "c"` 作为变体前缀处理，因此类名为 `c:p-16`、`c:bg-primary` 与 `c:md:grid-cols-3`。
+在 `main.tsx` 中同样引入 `@cedar-design/ui-react/style` 与 `./style.css`。Tailwind v4 的前缀为变体写法，如 `c:p-4`、`c:bg-primary` 和 `c:sm:p-4`。
 
-## 可选自定义配置与 Maple 跨端说明
+---
 
-- **局部关闭或扩展映射**：`presetCedar({ colors, fontSize, breakpoints })`（Tailwind 中断点参数名为 `screens`）均支持传 `false` 关闭对应映射，或传入部分键值覆盖默认变量（如 `colors: { primary: "var(--app-brand)" }`）。
-- **Maple 移动端对应包**：移动端项目请使用 `@maple-design/preset-unocss-react` 或 `@maple-design/preset-tailwindcss-react`（生成 `mp-*` 类名）。由于两套 Preset 使用同名语义 `theme` 键（`primary`、`surface` 等），且 Tailwind 的 `prefix` 为全局配置，请在同一构建实例中只加载当前目标端的一套 Preset。
+## 基础示例
+
+### 新手示例
+
+UnoCSS 和 Tailwind **二选一配置**，但组件里的类名完全相同。可以先复制下面这张卡片，再逐个调整类名观察效果：
+
+```tsx
+import { Button } from "@cedar-design/ui-react/button";
+import "@cedar-design/ui-react/button/style";
+
+export function StarterCard() {
+  return (
+    <div className="c-flex c-max-w-md c-flex-col c-gap-12 c-rounded-lg c-border c-border-solid c-border-gray-200 c-bg-body c-p-16">
+      <h3 className="c-m-0 c-text-lg c-text-primary">第一张原子化卡片</h3>
+      <p className="c-m-0 c-text-sm">组合小类完成布局，不需要另外写组件样式。</p>
+
+      <div className="c-flex c-items-center c-justify-between c-gap-8 c-rounded-md c-bg-gray-100 c-p-12">
+        <code>c-flex c-items-center c-gap-8</code>
+        <span className="c-text-success">Success</span>
+      </div>
+
+      <Button className="c-rounded-md c-border-0 c-bg-primary c-px-16 c-py-8 c-text-white hover:c-opacity-80">
+        保存
+      </Button>
+    </div>
+  );
+}
+```
+
+读法很简单：`c-` 是 Cedar 前缀；`flex` 是布局；`p/px/py/gap` 是间距；`bg/text/border` 是颜色；`rounded` 是圆角；`hover:` 是交互状态。
+
+<demo src="atomic-starter"></demo>
+
+### 与固定工具类的分工
+
+<demo src="atomic-overview"></demo>
+
+---
+
+## 颜色、文字与间距
+
+完整分类（Flex / 间距 / 尺寸 / 溢出 / 圆角等）见 [常用写法](doc:guide/style/atomic-usage)。下面列出 Preset 挂载到 Cedar Token 的部分。
+
+### 颜色 Color
+
+主题色 key 使用无前缀语义名，最终生成的 utility 统一带 `c-` 前缀。
+
+| Theme key | CSS 变量 | 背景 | 文字 | 边框颜色 |
+| --- | --- | --- | --- | --- |
+| `body` | `--c-sys-color-surface-page` | `c-bg-body` | — | — |
+| `primary` | `--c-sys-color-action-primary` | `c-bg-primary` | `c-text-primary` | `c-border-primary` |
+| `info` | `--c-sys-color-status-info` | `c-bg-info` | `c-text-info` | `c-border-info` |
+| `success` | `--c-sys-color-status-success` | `c-bg-success` | `c-text-success` | `c-border-success` |
+| `warning` | `--c-sys-color-status-warning` | `c-bg-warning` | `c-text-warning` | `c-border-warning` |
+| `danger` | `--c-sys-color-status-danger` | `c-bg-danger` | `c-text-danger` | `c-border-danger` |
+| `disabled` | `--c-sys-color-surface-disabled` | `c-bg-disabled` | `c-text-disabled` | — |
+
+颜色类只设置对应的颜色属性。比如 `c-border-primary` 只设置 `border-color`，需要和边框宽度类一起使用：
+
+```tsx
+<div className="c-border c-border-primary">primary border</div>
+<div className="c-border-2 c-border-danger">danger border</div>
+```
+
+常见组合方式：
+
+```tsx
+{/* 静态颜色 */}
+<div className="c-bg-body c-text-primary">primary</div>
+
+{/* 状态变体 */}
+<Button className="c-border c-border-primary hover:c-bg-primary">hover</Button>
+
+{/* 响应式变体；断点本身不加 c- 前缀 */}
+<div className="c-bg-primary sm:c-bg-info md:c-bg-warning">responsive</div>
+```
+
+UnoCSS / Tailwind 只扫描源码中完整出现的类名。不要用 `c-bg-${status}` 动态拼接；必须动态选择时，使用完整类名映射或生成器的 safelist。
+
+<demo src="atomic-colors"></demo>
+
+### 字号 Font size
+
+| 档位 | CSS 变量 | Uno / Tailwind 类名 |
+| --- | --- | --- |
+| xs | `--c-font-size-xs` | `c-text-xs` |
+| sm | `--c-font-size-sm` | `c-text-sm` |
+| md | `--c-font-size-md` | `c-text-md` |
+| lg | `--c-font-size-lg` | `c-text-lg` |
+
+> 两套引擎使用同一套类名。不要与内置语义文字前景类（`c-content-primary` … `c-content-decorative`）混淆。
+
+<demo src="atomic-font-size"></demo>
+
+### 间距 Spacing
+
+间距与宽高数值直接对应像素：`1 = 1px`。例如 `c-p-8` 为 8px、`c-mt-16` 为 16px、`c-h-10` 为 10px；
+百分比用 `c-w-full` / `c-h-full` 或 `c-w-1/2`。方向写法与 Uno / Tailwind 一致。
+
+| 类型 | 示例 |
+| --- | --- |
+| margin | `c-m-16` `c-mt-16` `c-mx-8` `c-my-24` |
+| padding | `c-p-16` `c-pt-16` `c-px-8` `c-py-24` |
+| gap | `c-gap-8` `c-gap-x-16` `c-gap-y-24` |
+| auto | `c-m-auto` `c-ml-auto` |
+| width / height | `c-w-10` `c-h-10` `c-w-full` `c-h-auto` `c-w-1/2` |
+
+<demo src="atomic-spacing"></demo>
+
+## 响应式与组合
+
+### 断点 Breakpoints / Screens
+
+两边数值一致（框架惯例，**不加** `c-` 前缀）：
+
+| 断点 | 宽度 |
+| --- | --- |
+| `sm` | 768px |
+| `md` | 992px |
+| `lg` | 1200px |
+| `xl` | 1920px |
+
+写法示例：`sm:c-bg-info` `md:c-bg-warning` `lg:c-bg-danger` `xl:c-bg-success`
+
+<demo src="atomic-breakpoints"></demo>
+
+### 组合示例
+
+```tsx
+<div className="c-bg-body c-text-md">
+  <span className="c-text-primary">primary</span>
+  <div className="c-bg-primary c-text-lg sm:c-bg-info md:c-bg-warning">responsive</div>
+</div>
+```
+
+<demo src="atomic-combined"></demo>
+
+---
+
+## 可选配置
+
+```js
+presetCedar({
+  colors: true, // 或 false / 覆盖部分 key
+  fontSize: true, // 设为 false 可关闭，也可传自定义 fontSize map
+  // Uno:
+  breakpoints: true,
+  // TW:
+  // screens: true,
+});
+```
+
+### 自定义主题映射
+
+`colors` 和 `fontSize` 可覆盖部分默认值，未传入的 key 保持默认映射：
+
+```js
+presetCedar({
+  colors: {
+    primary: "var(--app-color-brand)",
+    danger: "var(--app-color-error)",
+  },
+  fontSize: {
+    md: "15px",
+  },
+});
+```
+
+设为 `false` 会关闭 Cedar 对应的主题映射。生成器自身的默认 utility 仍可能存在，但与 Cedar CSS 变量相互独立。
+
+---
+
+## 注意事项与跨端说明
+
+- **统一前缀**：Preset 包含的完整原子类全部使用 `c-` 前缀（如 `c-flex`、`c-p-16`、`c-bg-primary`），不提供无前缀别名。
+- **单一生成器**：UnoCSS 与 Tailwind CSS 二选一，不要在同一应用中同时启用两套生成器。
+- **与 Maple（移动端）的关系**：Maple 对应预设包为 `@maple-design/preset-unocss-react` 与 `@maple-design/preset-tailwindcss-react`（前缀 `mp-`）。由于 Tailwind 的 `prefix` 是全局配置且两端共用同名 theme key，请按当前应用只加载对应端的一个 Preset，不要在同一个 UnoCSS / Tailwind 实例中混装两套 Preset。

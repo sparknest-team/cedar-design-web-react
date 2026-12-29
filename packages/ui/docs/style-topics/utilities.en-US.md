@@ -1,35 +1,32 @@
-Cedar and the mobile library Maple share identical utility semantics and naming structure. **Every utility class carries a library prefix** (`c-` in Cedar, `mp-` in Maple) paired with `--c-*` and `--mp-*` CSS variables to prevent collisions across platforms or third-party stylesheets. Unprefixed aliases are intentionally omitted.
+Cedar and Maple share a unified utility convention: **all class names carry the library prefix** (`c-` on Cedar, `mp-` on Maple) and consume `--c-*` / `--mp-*` CSS variables, with no unprefixed aliases.
 
-| Dimension | Cedar (Desktop) | Maple (Mobile) |
-| --- | --- | --- |
-| Class prefix | `c-content-primary`, `c-mt-16` | `mp-content-primary`, `mp-mt-16` |
-| Delivery | Built-in semantic utilities + UnoCSS / Tailwind preset | Standalone utilities + UnoCSS / Tailwind preset |
-| CSS variables | `--c-*` | `--mp-*` |
-| Dark mode & theming | Token values switch automatically; class names stay unchanged | Same |
-| Atomic presets | `@cedar-design/preset-unocss-react` / `@cedar-design/preset-tailwindcss-react` | `@maple-design/preset-unocss-react` / `@maple-design/preset-tailwindcss-react` |
+Utilities are organized in two layers depending on whether your app uses an atomic CSS generator:
 
-### Import
+| Layer | Package / Entry | Included Capabilities | When to Use |
+| --- | --- | --- | --- |
+| **Built-in Semantic Utilities** | `@cedar-design/ui-react/style` (also loaded automatically by on-demand `CedarResolver` component styles) | Semantic text foregrounds (`c-content-*`), container surfaces (`c-surface-*`), neutral fills (`c-fill-*`), semantic borders (`c-border-*`), typography scales, elevation (`c-elevation--*`), plus `--c-*` theme variables | Apps without UnoCSS / Tailwind, or alongside an atomic CSS generator |
+| **UnoCSS / Tailwind Preset** | `@cedar-design/preset-unocss-react` or `@cedar-design/preset-tailwindcss-react` | Full layout (`c-flex` / `c-grid`), numeric spacing and sizing (`c-p-16`, `1 = 1px`), border radius, font sizes, and breakpoints | Apps needing a full atomic layout system (see [Atomic CSS](doc:guide/style/atomic-css)) |
 
-Import `@cedar-design/ui-react/style` in your application entry (or load any component stylesheet `@cedar-design/ui-react/<component>/style` on demand) to include `--c-*` theme variables alongside built-in semantic color, typography, and elevation utility classes:
-
-```ts
-import "@cedar-design/ui-react/style";
-```
-
-Ten-step raw color ramps (`--c-red-1…10`, `--c-primary-1…10`, etc.) are documented in [Palette](doc:guide/style/palette) rather than emitted as static utility classes; layout, numeric spacing, sizing, and truncation utilities are generated on demand at build time by the UnoCSS or Tailwind CSS preset.
-
-### Sub-guides
-
-| Guide | Coverage |
-| --- | --- |
-| [Color utilities](doc:guide/style/color) | Foreground text, neutral fills, container surfaces, semantic borders, and status color classes |
-| [Common patterns](doc:guide/style/atomic-usage) | Daily `c-*` recipes for Flex, spacing, sizing, truncation, and corner radii |
-| [Elevation](doc:guide/style/elevation) | `c-elevation--0` … `c-elevation--24` Material-style shadow scale |
-| [Typography](doc:guide/style/typography) | Desktop type scale presets, font sizes, font families, weights, alignment, and line height |
-| [Atomic CSS Setup](doc:guide/style/atomic-css) | Setup and theme configuration for `@cedar-design/preset-unocss-react` and `@cedar-design/preset-tailwindcss-react` |
+Palette step variables (`--c-red-1...10`, etc.) are documented in [Palette](doc:guide/style/palette) and are excluded from the default utility bundle; spacing, sizing, and truncation classes are generated on demand at build time by the UnoCSS / Tailwind preset.
 
 ## Corner Radius and Component Shape Boundaries
 
-- **Custom layout containers**: Use atomic radius utilities (`c-rounded-md`) or System radius tokens (`--c-sys-radius-sm / md / lg / pill`).
-- **Interactive component defaults**: Driven uniformly by theme presets and public component radius tokens (`--c-button-border-radius`, `--c-tag-border-radius`, `--c-search-field-border-radius`); see [Theming](doc:themes) and [Design Tokens and CSS Variables](doc:guide/design-tokens).
+- **Custom layout containers**: Use atomic radius utilities or System radius tokens (`--c-sys-radius-sm / md / lg / pill`).
+- **Interactive component defaults**: Driven by theme presets and public component radius tokens (`--c-button-border-radius`, `--c-tag-border-radius`, `--c-search-field-border-radius`); see [Theme Customization](doc:themes) and [Design Tokens](doc:guide/design-tokens).
 - **Per-instance geometry**: Pass the component `shape` prop (`'default' | 'rounded' | 'pill' | 'circle'`) for bidirectional local overrides rather than forcing utility classes onto component internals; `variant` controls visual surface hierarchy only.
+
+## Basic examples
+
+### Overview
+
+<demo src="utilities-overview"></demo>
+
+### Sub-guides
+
+| Page | Summary |
+| --- | --- |
+| [Color](doc:guide/style/color) | Built-in semantic text, fill, border, and surface hierarchy utilities |
+| [Atomic CSS](doc:guide/style/atomic-css) | Three-step UnoCSS / Tailwind CSS installation, setup, and entry imports |
+| [Common patterns](doc:guide/style/atomic-usage) | Daily atomic class quick reference for Flex, spacing, sizing, overflow, and radius |
+| [Elevation](doc:guide/style/elevation) | Material elevation shadows `c-elevation--0` ... `c-elevation--24` |
+| [Typography](doc:guide/style/typography) | Desktop built-in typography scale utilities |

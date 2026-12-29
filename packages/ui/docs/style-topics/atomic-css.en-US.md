@@ -1,79 +1,24 @@
-## Responsibilities and Integration Options
+Cedar provides official **UnoCSS** and **Tailwind CSS** presets that map layout, numeric spacing (`1 = 1px`), border radius, font sizes, and responsive breakpoints to the `c-` prefix and `--c-*` theme CSS variables.
 
-Cedar provides two complementary layers of utility styling depending on whether your build pipeline uses an atomic CSS engine:
+- **Choose one generator**: UnoCSS and Tailwind CSS generate identical class names (such as `c-flex`, `c-p-16`, `c-gap-8`, `c-bg-primary`). Enable one per app.
+- **Automatic theme sync**: Dark mode and `ThemeProvider` updates only switch `--c-*` CSS variables; JSX class names stay unchanged.
+- **Division with built-in semantic utilities**: Without UnoCSS or Tailwind, Cedar's foundation stylesheet already bundles built-in semantic utilities for text hierarchy, surface levels, fills, borders, typography, and elevation (such as `c-content-primary`, `c-surface-muted`, `c-elevation--2`); see [Style Utilities](doc:guide/style/utilities).
 
-| Layer | Package / Entry | Scope | When to use |
-| --- | --- | --- | --- |
-| **Built-in semantic utilities `c-*`** | `@cedar-design/ui-react/style` (foundation tokens also load automatically with per-component styles) | Foreground text (`c-content-*`), container surfaces (`c-surface-*`), neutral fills (`c-fill-*`), semantic borders (`c-border-*`), desktop type scale, and elevation shadows (`c-elevation--*`) | Use directly without UnoCSS/Tailwind, and load as the `--c-*` token foundation in atomic CSS apps |
-| **UnoCSS / Tailwind Preset** | `@cedar-design/preset-unocss-react` or `@cedar-design/preset-tailwindcss-react` | Full `c-`-prefixed atomic system: Flex/Grid layout, pixel-exact spacing & sizing (`1 = 1px`), archetype corner radii, font sizes, breakpoints, and theme colors | Projects composing layouts directly in JSX with `c-flex`, `c-p-16`, `c-rounded-card`, `md:c-grid-cols-3`, etc. |
+Daily class cheat sheet: [Common patterns](doc:guide/style/atomic-usage).
 
-Presets run at **build time** rather than runtime: once configured, dark-mode toggles and nested `<ThemeProvider>` scopes update the underlying `--c-*` CSS variables automatically without changing class names. For daily layout recipes, see [Common patterns](doc:guide/style/atomic-usage).
+> The demos below render equivalent preview CSS (`var(--c-*)`) inside the documentation site; in real applications these layout and atomic classes are generated at build time by UnoCSS or Tailwind.
 
-## Starter Card Example
+## UnoCSS (Recommended for Vite)
 
-Choose **either** UnoCSS or Tailwind CSS v3—the `c-*` JSX class names are identical across both engines:
+### 1. Install
 
-```tsx
-import { Button } from "@cedar-design/ui-react/button";
-
-export function StarterAtomicCard() {
-  return (
-    <div className="c-flex c-max-w-md c-flex-col c-gap-12 c-rounded-card c-border c-border-solid c-border-border c-bg-surface c-p-16">
-      <h3 className="c-m-0 c-text-lg c-text-primary">First Atomic Card</h3>
-      <p className="c-m-0 c-text-sm c-text-content-secondary">
-        Compose c-prefixed atomic classes for layout and semantic surfaces that adapt to light and dark themes.
-      </p>
-      <div className="c-flex c-items-center c-justify-between c-gap-8 c-rounded-md c-bg-surface-muted c-p-12">
-        <code>c-flex c-items-center c-gap-8</code>
-        <span className="c-text-success">Success</span>
-      </div>
-      <div>
-        <Button status="primary">Save Configuration</Button>
-      </div>
-    </div>
-  );
-}
-```
-
-## Cedar Theme Scales Mapped by the Presets
-
-### 1. Semantic Color Theme Keys
-
-Theme color keys use unprefixed semantic names while generated utilities carry the `c-` prefix (`c:` under Tailwind v4):
-
-| Theme key | CSS variable | Background | Text | Border color |
-| --- | --- | --- | --- | --- |
-| `body` | `--c-sys-color-surface-page` | `c-bg-body` | — | — |
-| `surface` | `--c-sys-color-surface-default` | `c-bg-surface` | — | — |
-| `surface-raised` | `--c-sys-color-surface-raised` | `c-bg-surface-raised` | — | — |
-| `surface-muted` | `--c-sys-color-surface-muted` | `c-bg-surface-muted` | — | — |
-| `content` | `--c-sys-color-content-primary` | — | `c-text-content` | — |
-| `content-secondary` | `--c-sys-color-content-secondary` | — | `c-text-content-secondary` | — |
-| `border` | `--c-sys-color-border-default` | — | — | `c-border-border` |
-| `primary` | `--c-sys-color-action-primary` | `c-bg-primary` | `c-text-primary` | `c-border-primary` |
-| `accent` | `--c-sys-color-accent` | `c-bg-accent` | `c-text-accent` | `c-border-accent` |
-| `info` | `--c-sys-color-status-info` | `c-bg-info` | `c-text-info` | `c-border-info` |
-| `success` | `--c-sys-color-status-success` | `c-bg-success` | `c-text-success` | `c-border-success` |
-| `warning` | `--c-sys-color-status-warning` | `c-bg-warning` | `c-text-warning` | `c-border-warning` |
-| `danger` | `--c-sys-color-status-danger` | `c-bg-danger` | `c-text-danger` | `c-border-danger` |
-| `disabled` | `--c-sys-color-surface-disabled` | `c-bg-disabled` | `c-text-disabled` | — |
-
-::: warning Avoid dynamic string interpolation
-UnoCSS and Tailwind extract utilities statically from source files. Never construct class names dynamically such as `` `c-bg-${status}` ``; map status values to complete static strings instead (`const toneMap = { success: "c-text-success", danger: "c-text-danger" }`).
-:::
-
-### 2. Font Size, Pixel Spacing (`1 = 1px`), Corner Radius & Breakpoints
-
-- **Font size**: `c-text-xs` (`var(--c-font-size-xs)`), `c-text-sm` (`var(--c-font-size-sm)`), `c-text-md` (`var(--c-font-size-md)`), `c-text-lg` (`var(--c-font-size-lg)`).
-- **Spacing & sizing (`0..200`, `1 = 1px`)**: Numbers map directly to pixels with no `rem` mental math—`c-p-16` = `16px`, `c-px-12` = `12px`, `c-mt-24` = `24px`, `c-gap-8` = `8px`, `c-h-32` = `32px`—alongside fractional and auto classes (`c-w-full`, `c-w-1/2`, `c-mx-auto`).
-- **Corner radii**: Includes `c-rounded-sm / md / lg / pill` (`--c-sys-radius-*`) plus shared archetype radii `c-rounded-control` (`--c-sys-control-border-radius`), `c-rounded-popup` (`--c-sys-popup-border-radius`), and `c-rounded-card` (`--c-sys-surface-card-border-radius`).
-- **Responsive breakpoints**: Breakpoint variant prefixes remain **unprefixed**: `sm: 768px`, `md: 992px`, `lg: 1200px`, `xl: 1920px` (e.g., `sm:c-grid-cols-2 lg:c-grid-cols-4`).
-
-## UnoCSS Setup (Recommended for Vite)
-
-```sh
+```shell
 pnpm add -D unocss @cedar-design/preset-unocss-react
 ```
+
+### 2. Configure
+
+Create `uno.config.ts` and register the Vite plugin in `vite.config.ts`:
 
 ```ts
 // uno.config.ts
@@ -84,8 +29,6 @@ export default defineConfig({
   presets: [presetCedar()],
 });
 ```
-
-Register `UnoCSS()` in `vite.config.ts`, and load Cedar's theme variables before `virtual:uno.css` in `src/main.tsx`:
 
 ```ts
 // vite.config.ts
@@ -98,21 +41,32 @@ export default defineConfig({
 });
 ```
 
-```ts
-// src/main.tsx
+Optional `presetCedar({ colors, fontSize, breakpoints })`; `false` disables a section.
+
+### 3. Import Styles in App Entry
+
+Ensure Cedar's theme variables are loaded and import UnoCSS's virtual stylesheet in `main.tsx`:
+
+```tsx
+// main.tsx
+// 1. Load --c-* theme variables and built-in semantic utilities
+//    (On-demand CedarResolver setups also load foundation variables automatically when rendering Cedar components)
 import "@cedar-design/ui-react/style";
+// 2. Load UnoCSS generated atomic utilities (enables c-flex, c-p-16, etc.)
 import "virtual:uno.css";
 ```
 
-*(Note: The UnoCSS preset blocklists uncalibrated `c-shadow-*` utilities so elevation stays unified on `c-elevation--0…24`.)*
+---
 
-## Tailwind CSS Setup (v3 & v4)
+## Tailwind CSS
 
-```sh
+### 1. Install
+
+```shell
 pnpm add -D tailwindcss @cedar-design/preset-tailwindcss-react
 ```
 
-### Tailwind CSS v3 (`c-*` prefix)
+### 2. Configure & Import (Tailwind v3)
 
 ```js
 // tailwind.config.js
@@ -124,9 +78,22 @@ export default {
 };
 ```
 
-Add `@tailwind base; @tailwind components; @tailwind utilities;` to `src/style.css`, and import both `@cedar-design/ui-react/style` and `./style.css` in `main.tsx`.
+Add Tailwind directives to your global stylesheet (e.g. `src/style.css`) and import it alongside Cedar styles in `main.tsx`:
 
-### Tailwind CSS v4 (`tailwindVersion: 4` → `c:*` prefix)
+```css
+/* src/style.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+```tsx
+// main.tsx
+import "@cedar-design/ui-react/style";
+import "./style.css";
+```
+
+### 2. Configure & Import (Tailwind v4)
 
 ```js
 // tailwind.config.js
@@ -143,9 +110,155 @@ export default {
 @config "../tailwind.config.js";
 ```
 
-Tailwind v4 treats `prefix: "c"` as a variant prefix, so utilities are written `c:p-16`, `c:bg-primary`, and `c:md:grid-cols-3`.
+Import `@cedar-design/ui-react/style` and `./style.css` in `main.tsx`. In Tailwind v4, write `c:p-4`, `c:bg-primary`, and `c:sm:p-4`.
 
-## Optional Overrides & Maple Coexistence
+---
 
-- **Selective overrides**: `presetCedar({ colors, fontSize, breakpoints })` (`screens` in Tailwind) accepts `false` to disable a section or partial maps (such as `colors: { primary: "var(--app-brand)" }`) while preserving remaining defaults.
-- **Maple mobile counterpart**: Mobile React apps use `@maple-design/preset-unocss-react` or `@maple-design/preset-tailwindcss-react` (`mp-*`). Because both presets define matching semantic theme keys (`primary`, `surface`, etc.) and Tailwind's `prefix` is global, load only the target platform's preset per generator configuration.
+## Basic examples
+
+### Starter
+
+Configure **either** UnoCSS or Tailwind CSS — JSX class names remain identical:
+
+```tsx
+import { Button } from "@cedar-design/ui-react/button";
+import "@cedar-design/ui-react/button/style";
+
+export function StarterCard() {
+  return (
+    <div className="c-flex c-max-w-md c-flex-col c-gap-12 c-rounded-lg c-border c-border-solid c-border-gray-200 c-bg-body c-p-16">
+      <h3 className="c-m-0 c-text-lg c-text-primary">First standalone card</h3>
+      <p className="c-m-0 c-text-sm">Combine utility classes to lay out the example.</p>
+
+      <div className="c-flex c-items-center c-justify-between c-gap-8 c-rounded-md c-bg-gray-100 c-p-12">
+        <code>c-flex c-items-center c-gap-8</code>
+        <span className="c-text-success">Success</span>
+      </div>
+
+      <Button className="c-rounded-md c-border-0 c-bg-primary c-px-16 c-py-8 c-text-white hover:c-opacity-80">
+        Save
+      </Button>
+    </div>
+  );
+}
+```
+
+<demo src="atomic-starter"></demo>
+
+### Overview
+
+<demo src="atomic-overview"></demo>
+
+## Colors, typography and spacing
+
+See [Common patterns](doc:guide/style/atomic-usage) for all Flex, spacing, sizing, overflow, and radius classes. Utilities mapped to Cedar tokens are demonstrated below.
+
+### Colors
+
+Theme color keys use unprefixed semantic names while generated utilities carry the `c-` prefix:
+
+| Theme key | CSS Variable | Background | Text | Border |
+| --- | --- | --- | --- | --- |
+| `body` | `--c-sys-color-surface-page` | `c-bg-body` | — | — |
+| `primary` | `--c-sys-color-action-primary` | `c-bg-primary` | `c-text-primary` | `c-border-primary` |
+| `info` | `--c-sys-color-status-info` | `c-bg-info` | `c-text-info` | `c-border-info` |
+| `success` | `--c-sys-color-status-success` | `c-bg-success` | `c-text-success` | `c-border-success` |
+| `warning` | `--c-sys-color-status-warning` | `c-bg-warning` | `c-text-warning` | `c-border-warning` |
+| `danger` | `--c-sys-color-status-danger` | `c-bg-danger` | `c-text-danger` | `c-border-danger` |
+| `disabled` | `--c-sys-color-surface-disabled` | `c-bg-disabled` | `c-text-disabled` | — |
+
+Color classes only set the corresponding color property (`c-border-primary` sets `border-color`, so pair it with `c-border` or `c-border-2`), and UnoCSS / Tailwind only scan complete literal class names (avoid dynamic template strings like `c-bg-${status}`).
+
+<demo src="atomic-colors"></demo>
+
+### Font Size
+
+| Step | CSS Variable | Class |
+| --- | --- | --- |
+| xs | `--c-font-size-xs` | `c-text-xs` |
+| sm | `--c-font-size-sm` | `c-text-sm` |
+| md | `--c-font-size-md` | `c-text-md` |
+| lg | `--c-font-size-lg` | `c-text-lg` |
+
+> Do not confuse atomic font-size utilities with built-in semantic text foreground utilities (`c-content-primary` ... `c-content-decorative`).
+
+<demo src="atomic-font-size"></demo>
+
+### Spacing
+
+Numeric spacing and width/height utilities map directly to pixels (`1 = 1px`), such as `c-p-8` (`8px`), `c-mt-16` (`16px`), and `c-h-10` (`10px`):
+
+| Category | Examples |
+| --- | --- |
+| margin | `c-m-16` `c-mt-16` `c-mx-8` `c-my-24` |
+| padding | `c-p-16` `c-pt-16` `c-px-8` `c-py-24` |
+| gap | `c-gap-8` `c-gap-x-16` `c-gap-y-24` |
+| auto | `c-m-auto` `c-ml-auto` |
+| width / height | `c-w-10` `c-h-10` `c-w-full` `c-h-auto` `c-w-1/2` |
+
+<demo src="atomic-spacing"></demo>
+
+## Responsive layout and composition
+
+### Breakpoints
+
+Breakpoint variant prefixes follow standard UnoCSS / Tailwind conventions without a `c-` prefix:
+
+| Breakpoint | Minimum Width |
+| --- | --- |
+| `sm` | 768px |
+| `md` | 992px |
+| `lg` | 1200px |
+| `xl` | 1920px |
+
+<demo src="atomic-breakpoints"></demo>
+
+### Combined
+
+```tsx
+<div className="c-bg-body c-text-md">
+  <span className="c-text-primary">primary</span>
+  <div className="c-bg-primary c-text-lg sm:c-bg-info md:c-bg-warning">responsive</div>
+</div>
+```
+
+<demo src="atomic-combined"></demo>
+
+## Optional configuration
+
+```js
+presetCedar({
+  colors: true, // or false / partial key overrides
+  fontSize: true, // false disables it; custom fontSize maps are accepted
+  // Uno:
+  breakpoints: true,
+  // TW:
+  // screens: true,
+});
+```
+
+### Custom theme mapping
+
+`colors` and `fontSize` may override part of the defaults; omitted keys retain default mappings:
+
+```js
+presetCedar({
+  colors: {
+    primary: "var(--app-color-brand)",
+    danger: "var(--app-color-error)",
+  },
+  fontSize: {
+    md: "15px",
+  },
+});
+```
+
+`false` disables the corresponding Cedar theme mapping. Generator-native utilities may still exist but are independent of Cedar variables.
+
+---
+
+## Notes & Cross-Platform Usage
+
+- **Prefixed utilities**: All preset utilities carry the `c-` prefix (e.g. `c-flex`, `c-p-16`, `c-bg-primary`) without unprefixed aliases.
+- **Single generator**: Choose either UnoCSS or Tailwind CSS; do not enable both generators in one app.
+- **Maple (Mobile)**: Maple provides `@maple-design/preset-unocss-react` and `@maple-design/preset-tailwindcss-react` (prefix `mp-`). Because Tailwind's `prefix` is global and both presets share theme key names, load only the preset for the target app rather than merging Cedar and Maple presets in one generator instance.

@@ -1,35 +1,32 @@
-Cedar 与移动端组件库 Maple 保持工具类语义与结构一致，**所有类名均带库前缀**（Cedar 为 `c-`，Maple 为 `mp-`），对应 CSS 变量前缀分别为 `--c-*` 与 `--mp-*`，避免跨端或与第三方样式库混用撞名；不提供无前缀别名。
+Cedar 与 Maple 遵循统一的工具类设计规范：**所有类名均带库前缀**（Cedar 为 `c-`，Maple 为 `mp-`），分别消费 `--c-*` 与 `--mp-*` CSS 变量，避免与其他样式库冲突，不提供无前缀别名。
 
-| 维度 | Cedar（桌面端） | Maple（移动端） |
-| --- | --- | --- |
-| 类名前缀 | `c-content-primary`、`c-mt-16` | `mp-content-primary`、`mp-mt-16` |
-| 提供形态 | 内置语义工具类 + UnoCSS / Tailwind Preset | 独立工具类 + UnoCSS / Tailwind Preset |
-| CSS 变量 | `--c-*` | `--mp-*` |
-| 暗色与主题 | 只切换 Token 变量值，类名保持不变 | 同左 |
-| 原子化 Preset | `@cedar-design/preset-unocss-react` / `@cedar-design/preset-tailwindcss-react` | `@maple-design/preset-unocss-react` / `@maple-design/preset-tailwindcss-react` |
+按项目是否接入原子化引擎，分两层使用：
 
-### 引入方式
+| 层级 | 包 / 样式入口 | 包含内容 | 适用场景 |
+| --- | --- | --- | --- |
+| **内置语义工具类** | `@cedar-design/ui-react/style`（使用 `CedarResolver` 按需加载任意组件样式时也会自动带入） | 语义文字前景（`c-content-*`）、容器表面（`c-surface-*`）、中性填充（`c-fill-*`）、语义描边（`c-border-*`）、排版字阶、海拔阴影（`c-elevation--*`）及 `--c-*` 主题变量 | 不接 UnoCSS / Tailwind 时直接使用，也可与原子化引擎配合使用 |
+| **UnoCSS / Tailwind Preset** | `@cedar-design/preset-unocss-react` 或 `@cedar-design/preset-tailwindcss-react` | 完整布局（`c-flex` / `c-grid`）、数值间距与尺寸（`c-p-16`、`1 = 1px`）、圆角、字号与响应式断点 | 需要完整原子化布局体系的项目（详见 [原子化 CSS](doc:guide/style/atomic-css)） |
 
-在应用入口引入 `@cedar-design/ui-react/style`（或按需引入任意组件样式 `@cedar-design/ui-react/<component>/style`）即可自动加载 `--c-*` 主题变量与内置语义颜色、排版、海拔阴影工具类：
-
-```ts
-import "@cedar-design/ui-react/style";
-```
-
-十级基础色阶变量（`--c-red-1…10`、`--c-primary-1…10` 等）见 [色板 Palette](doc:guide/style/palette)，不生成全量静态工具类；弹性布局、数值间距、尺寸与文本溢出原子类由 UnoCSS / Tailwind Preset 在构建期按需生成。
-
-### 分册导航
-
-| 页面 | 内容范围 |
-| --- | --- |
-| [颜色工具类 Color](doc:guide/style/color) | 文字前景、中性填充、容器表面、语义边框与状态颜色类 |
-| [常用写法](doc:guide/style/atomic-usage) | Flex / 间距 / 尺寸 / 文本溢出 / 圆角等日常 `c-*` 原子类速查 |
-| [阴影与层级 Elevation](doc:guide/style/elevation) | `c-elevation--0` … `c-elevation--24` 二十五级立体阴影 |
-| [字体排版 Typography](doc:guide/style/typography) | 桌面端字阶组合、字号、字族、字重、对齐与行高工具类 |
-| [原子化配置](doc:guide/style/atomic-css) | `@cedar-design/preset-unocss-react` 与 `@cedar-design/preset-tailwindcss-react` 安装与配置 |
+色阶变量（`--c-red-1…10` 等）见 [色板 Palette](doc:guide/style/palette)，不进入默认工具包；间距、尺寸与溢出省略由 UnoCSS / Tailwind Preset 在构建期按需生成。
 
 ## 圆角与组件几何职责边界
 
-- **布局容器与自定义节点**：使用原子圆角工具类（如 `c-rounded-md`）或 System 圆角变量（`--c-sys-radius-sm / md / lg / pill`）。
-- **交互组件默认圆角**：由主题预设与组件公开圆角变量（如 `--c-button-border-radius`、`--c-tag-border-radius`、`--c-search-field-border-radius`）统一驱动，详见 [主题定制](doc:themes) 与 [Design Token 与 CSS 变量](doc:guide/design-tokens)。
-- **单实例几何形态**：优先使用组件的 `shape` 属性（`'default' | 'rounded' | 'pill' | 'circle'`）做双向几何覆写，不要在外层通过圆角工具类硬改组件内部 DOM；`variant` 属性仅负责填充与描边层级。
+- **布局容器与自定义节点**：使用原子圆角工具类或 System 圆角变量（`--c-sys-radius-sm / md / lg / pill`）。
+- **交互组件默认圆角**：由主题与组件公开圆角变量（如 `--c-button-border-radius`、`--c-tag-border-radius`、`--c-search-field-border-radius`）统一驱动，详见 [主题定制](doc:themes) 与 [Design Token 分层](doc:guide/design-tokens)。
+- **单实例几何形态**：优先使用组件的 `shape` 属性（`'default' | 'rounded' | 'pill' | 'circle'`）做双向几何覆写，不要用外层圆角工具类硬改组件内部结构；`variant` 属性仅负责填充与描边层级。
+
+## 基础示例
+
+### 快速预览
+
+<demo src="utilities-overview"></demo>
+
+### 分册
+
+| 页面 | 内容 |
+| --- | --- |
+| [颜色 Color](doc:guide/style/color) | 内置语义文字、填充、边框与容器表面层级 |
+| [原子化 CSS](doc:guide/style/atomic-css) | UnoCSS / Tailwind CSS 标准三步安装、配置与入口引入 |
+| [常用写法](doc:guide/style/atomic-usage) | Flex / 间距 / 尺寸 / 溢出 / 圆角等日常原子类速查 |
+| [海拔 Elevation](doc:guide/style/elevation) | 海拔阴影 `c-elevation--0` … `c-elevation--24` |
+| [字体排版 Typography](doc:guide/style/typography) | PC 端内置排版字阶工具类 |
