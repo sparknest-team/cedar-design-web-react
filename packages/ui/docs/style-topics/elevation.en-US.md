@@ -1,5 +1,15 @@
-## Surface shadows
+Material-style elevation shadow utilities `c-elevation--0` ... `c-elevation--24` for expressing surface depth and z-axis hierarchy.
 
-Import `@cedar-design/ui-react/style` to use `c-elevation--0` through `c-elevation--24`. Start with the lowest level that distinguishes the surface, such as `c-elevation--2` for a raised card.
+Maple counterpart: `mp-elevation--0` ... `mp-elevation--24` (imported via `elevation.css`).
 
-Elevation changes the visible shadow. Layout and `z-index` still determine stacking order. The example displays all 25 levels.
+## Basic examples
+
+### Class
+
+<demo src="elevation-class"></demo>
+
+## Shadow composition
+
+### Demo
+
+<demo src="elevation-demo"></demo>

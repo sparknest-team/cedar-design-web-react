@@ -1,5 +1,35 @@
-## 字号与字重
+样式工具类，用来设置文本与排版相关属性（Cedar PC 扩展；Maple 侧栏保留同名入口，能力见 Maple Typography 说明页）。
 
-在应用入口导入 `@cedar-design/ui-react/style`。根据页面结构给标题选用合适的 HTML 层级，再为标题和正文设置字号、字重。
+- 点击 Class 可快捷复制
+- Properties 表示该 Class 设置的属性值
+- Effective CSS 表示该 Class 最终生效的 CSS 属性
 
-用 `c-text-subtitle-1-semibold` 设置副标题，用 `c-text-body-2-regular` 设置正文。需要为整行短说明居中时，可用 `c-text-center`。
+## 基础示例
+
+### 字阶
+
+<demo src="typography-font"></demo>
+
+## 字号与字形
+
+### 字号
+
+<demo src="typography-font-size"></demo>
+
+### 字族
+
+<demo src="typography-font-family"></demo>
+
+### 字重
+
+<demo src="typography-font-weight"></demo>
+
+## 对齐与行高
+
+### 文本对齐
+
+<demo src="typography-text-align"></demo>
+
+### 行高
+
+<demo src="typography-line-height"></demo>

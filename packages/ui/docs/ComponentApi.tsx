@@ -1,4 +1,8 @@
 import { Fragment, type ReactNode } from "react";
+import { docsHref } from "./doc-routes";
+import { highlightCode } from "./highlight-code";
+
+export { highlightCode };
 
 const apiDocs = import.meta.glob<string>("../src/*/API.{zh-CN,en-US}.md", {
   eager: true,
@@ -12,10 +16,13 @@ export interface ApiOutlineItem {
   title: string;
 }
 
+export type DocContainerTone = "tip" | "info" | "warning" | "danger";
+
 export type DocFlowBlock =
   | { kind: "heading"; level: 2 | 3 | 4; id?: string; text: string }
   | { kind: "code"; lang: string; code: string }
   | { kind: "blockquote"; text: string }
+  | { kind: "container"; tone: DocContainerTone; title?: string; children: DocFlowBlock[] }
   | { kind: "ul"; items: string[] }
   | { kind: "ol"; items: string[] }
   | { kind: "table"; headers: string[]; rows: string[][] }
@@ -58,7 +65,19 @@ export function slugifyApiHeading(value: string) {
   );
 }
 
-function inlineFormatting(text: string, keyPrefix: string): ReactNode[] {
+function resolveInlineLinkHref(rawHref: string, locale: "zh-CN" | "en-US") {
+  if (rawHref.startsWith("doc:")) {
+    const target = rawHref.slice(4);
+    const [routePart, hashPart] = target.split("#", 2);
+    const base = docsHref(routePart.replace(/^\/|\/$/g, ""), locale);
+    return { href: hashPart ? `${base}#${hashPart}` : base, internal: true, external: false };
+  }
+  const external = /^https?:\/\//i.test(rawHref);
+  const internal = rawHref.startsWith("/") && !rawHref.startsWith("//");
+  return { href: rawHref, internal, external };
+}
+
+function inlineFormatting(text: string, keyPrefix: string, locale: "zh-CN" | "en-US"): ReactNode[] {
   const tokenPattern =
     /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)]+)\)|<br\s*\/?>|(?<![\w*])\*([^*\n]+)\*(?![\w*])|(?<![\w_])_([^_\n]+)_(?![\w_])/gi;
   const nodes: ReactNode[] = [];
@@ -76,14 +95,14 @@ function inlineFormatting(text: string, keyPrefix: string): ReactNode[] {
     if (match[1] !== undefined) {
       nodes.push(<strong key={`${keyPrefix}-b-${partIndex++}`}>{decodeHtmlEntities(match[1])}</strong>);
     } else if (match[2] !== undefined && match[3] !== undefined) {
-      const href = match[3];
-      const internal = href.startsWith("/") && !href.startsWith("//");
+      const { href, internal, external } = resolveInlineLinkHref(match[3], locale);
       nodes.push(
         <a
           key={`${keyPrefix}-a-${partIndex++}`}
           className="ds-md-link"
           href={href}
           {...(internal ? { "data-docs-link": true } : {})}
+          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         >
           {decodeHtmlEntities(match[2])}
         </a>,
@@ -105,7 +124,7 @@ function inlineFormatting(text: string, keyPrefix: string): ReactNode[] {
   return nodes;
 }
 
-export function apiText(text: string): ReactNode[] {
+export function apiText(text: string, locale: "zh-CN" | "en-US" = "zh-CN"): ReactNode[] {
   const codePattern = /<code>([\s\S]*?)<\/code>|`([^`]+)`/gi;
   const nodes: ReactNode[] = [];
   let lastIndex = 0;
@@ -114,7 +133,7 @@ export function apiText(text: string): ReactNode[] {
   while ((match = codePattern.exec(text)) !== null) {
     if (match.index > lastIndex) {
       const plain = text.slice(lastIndex, match.index).replace(/\\\|/g, "|");
-      nodes.push(<Fragment key={`p-${index}`}>{inlineFormatting(plain, String(index))}</Fragment>);
+      nodes.push(<Fragment key={`p-${index}`}>{inlineFormatting(plain, String(index), locale)}</Fragment>);
       index += 1;
     }
     const content = match[1] !== undefined ? decodeHtmlEntities(match[1]) : match[2].replace(/\\\|/g, "|");
@@ -128,53 +147,7 @@ export function apiText(text: string): ReactNode[] {
   }
   if (lastIndex < text.length) {
     const plain = text.slice(lastIndex).replace(/\\\|/g, "|");
-    nodes.push(<Fragment key={`p-${index}`}>{inlineFormatting(plain, String(index))}</Fragment>);
-  }
-  return nodes;
-}
-
-function highlightCode(code: string, lang: string): ReactNode[] {
-  const isStyle = /^(?:css|less|scss)$/i.test(lang);
-  const tokenRegex = isStyle
-    ? /(\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(--[\w-]+|[\w-]+(?=\s*:))|(\.[\w-]+)|(\b[\w-]+(?=\())|(\b\d+(?:\.\d+)?(?:px|rem|em|vh|vw|dvh|s|ms|%)?)|([{}();:,])/g
-    : /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(\b(?:import|export|from|type|interface|extends|implements|const|let|var|function|return|async|await|readonly|keyof|typeof|as|in|of|if|else|for|while|switch|case|default|new|class|void|null|undefined|never|unknown|any|boolean|string|number|object|bigint|symbol)\b)|(\b(?:true|false|\d+(?:\.\d+)?)\b)|(\b[A-Z][A-Za-z0-9_]*\b)|(\b[a-z_$][\w$]*(?=\s*\())|([{}()[\].,:;])|(=>|===|!==|==|!=|<=|>=|[=|+*/<>?&!-])/g;
-
-  const nodes: ReactNode[] = [];
-  let lastIndex = 0;
-  let match: RegExpExecArray | null;
-  let key = 0;
-
-  while ((match = tokenRegex.exec(code)) !== null) {
-    if (match.index > lastIndex) {
-      nodes.push(code.slice(lastIndex, match.index));
-    }
-    let tokenClass = "dsr-token-punctuation";
-    if (isStyle) {
-      if (match[1]) tokenClass = "dsr-token-comment";
-      else if (match[2]) tokenClass = "dsr-token-string";
-      else if (match[3]) tokenClass = "dsr-token-property";
-      else if (match[4]) tokenClass = "dsr-token-class-name";
-      else if (match[5]) tokenClass = "dsr-token-function";
-      else if (match[6]) tokenClass = "dsr-token-number";
-    } else {
-      if (match[1]) tokenClass = "dsr-token-comment";
-      else if (match[2]) tokenClass = "dsr-token-string";
-      else if (match[3]) tokenClass = "dsr-token-keyword";
-      else if (match[4]) tokenClass = "dsr-token-number";
-      else if (match[5]) tokenClass = "dsr-token-class-name";
-      else if (match[6]) tokenClass = "dsr-token-function";
-      else if (match[7]) tokenClass = "dsr-token-punctuation";
-      else if (match[8]) tokenClass = "dsr-token-operator";
-    }
-    nodes.push(
-      <span key={key++} className={tokenClass}>
-        {match[0]}
-      </span>,
-    );
-    lastIndex = tokenRegex.lastIndex;
-  }
-  if (lastIndex < code.length) {
-    nodes.push(code.slice(lastIndex));
+    nodes.push(<Fragment key={`p-${index}`}>{inlineFormatting(plain, String(index), locale)}</Fragment>);
   }
   return nodes;
 }
@@ -235,7 +208,7 @@ function parseFlowLines(lines: string[], options: ParseFlowOptions = {}): DocFlo
     const rawLine = lines[index];
     const trimmed = rawLine.trim();
 
-    if (!trimmed || /^<\/?div\b[^>]*>$/i.test(trimmed)) {
+    if (!trimmed || /^<\/?div\b[^>]*>$/i.test(trimmed) || /^-{3,}$/.test(trimmed)) {
       index += 1;
       continue;
     }
@@ -261,6 +234,26 @@ function parseFlowLines(lines: string[], options: ParseFlowOptions = {}): DocFlo
       }
       if (index < lines.length) index += 1;
       blocks.push({ kind: "code", lang, code: codeLines.join("\n") });
+      continue;
+    }
+
+    const admonitionMatch = /^:::\s*(tip|info|warning|danger)(?:\s+(.*))?$/i.exec(trimmed);
+    if (admonitionMatch) {
+      const tone = admonitionMatch[1].toLowerCase() as DocContainerTone;
+      const title = admonitionMatch[2]?.trim() || undefined;
+      index += 1;
+      const innerLines: string[] = [];
+      while (index < lines.length && lines[index].trim() !== ":::") {
+        innerLines.push(lines[index]);
+        index += 1;
+      }
+      if (index < lines.length) index += 1;
+      blocks.push({
+        kind: "container",
+        tone,
+        title,
+        children: parseFlowLines(innerLines, options),
+      });
       continue;
     }
 
@@ -369,10 +362,11 @@ function parseFlowLines(lines: string[], options: ParseFlowOptions = {}): DocFlo
     while (
       index < lines.length &&
       lines[index].trim() &&
+      !/^-{3,}$/.test(lines[index].trim()) &&
       !/^<\/?div\b[^>]*>$/i.test(lines[index].trim()) &&
       !/^<\/?details\b/i.test(lines[index].trim()) &&
       !/^<summary\b/i.test(lines[index].trim()) &&
-      !/^:::\s*details\b/i.test(lines[index].trim()) &&
+      !/^:::\s*(?:details|tip|info|warning|danger)\b/i.test(lines[index].trim()) &&
       !(options.allowDemos && /^<demo\s+src=/i.test(lines[index].trim())) &&
       !/^(`{3,}|~{3,})/.test(lines[index].trim()) &&
       !/^#{2,4}\s+/.test(lines[index].trim()) &&
@@ -398,7 +392,11 @@ export function parseDocFlowBlocks(markdown: string, options: { allowDemos?: boo
   return parseFlowLines(cleaned.split("\n"), options);
 }
 
-function parseApiDocument(page: string, reference: string): { blocks: ApiBlock[]; outline: ApiOutlineItem[] } {
+function parseApiDocument(
+  page: string,
+  reference: string,
+  options: { allowDemos?: boolean } = {},
+): { blocks: ApiBlock[]; outline: ApiOutlineItem[] } {
   const cleaned = reference.replace(/<!--[\s\S]*?-->/g, "").replace(/\r\n/g, "\n");
   const lines = cleaned.split("\n");
   const outline: ApiOutlineItem[] = [];
@@ -422,6 +420,7 @@ function parseApiDocument(page: string, reference: string): { blocks: ApiBlock[]
   }
 
   const blocks = parseFlowLines(lines, {
+    allowDemos: options.allowDemos,
     allocateHeadingId,
     onHeading(level, plain, id) {
       if (level === 2) {
@@ -451,7 +450,7 @@ export function componentApiOutline(
   reference = componentReference(page, english),
 ): ApiOutlineItem[] {
   if (!reference) return [];
-  return parseApiDocument(page, reference).outline;
+  return parseApiDocument(page, reference, { allowDemos: true }).outline;
 }
 
 export function ComponentApiOutline({
@@ -493,25 +492,29 @@ export function ComponentApiOutline({
   );
 }
 
-export function renderDocFlowBlock(block: Exclude<DocFlowBlock, { kind: "demo" }>, blockKey: string): ReactNode {
+export function renderDocFlowBlock(
+  block: Exclude<DocFlowBlock, { kind: "demo" }>,
+  blockKey: string,
+  locale: "zh-CN" | "en-US" = "zh-CN",
+): ReactNode {
   if (block.kind === "heading") {
     if (block.level === 2) {
       return (
         <h2 id={block.id} key={`h2-${blockKey}`} className="ds-md-heading ds-md-h2">
-          {apiText(block.text)}
+          {apiText(block.text, locale)}
         </h2>
       );
     }
     if (block.level === 3) {
       return (
         <h3 id={block.id} key={`h3-${blockKey}`} className="ds-md-heading ds-md-h3">
-          {apiText(block.text)}
+          {apiText(block.text, locale)}
         </h3>
       );
     }
     return (
       <h4 key={`h4-${blockKey}`} className="ds-md-heading ds-md-h4">
-        {apiText(block.text)}
+        {apiText(block.text, locale)}
       </h4>
     );
   }
@@ -525,15 +528,43 @@ export function renderDocFlowBlock(block: Exclude<DocFlowBlock, { kind: "demo" }
   if (block.kind === "blockquote") {
     return (
       <blockquote key={`bq-${blockKey}`} className="ds-md-blockquote ds-container">
-        <p>{apiText(block.text)}</p>
+        <p>{apiText(block.text, locale)}</p>
       </blockquote>
+    );
+  }
+  if (block.kind === "container") {
+    const toneClass =
+      block.tone === "warning"
+        ? "ds-container ds-container--warning"
+        : block.tone === "danger"
+          ? "ds-container ds-container--danger"
+          : "ds-container";
+    const defaultTitle =
+      block.tone === "warning"
+        ? locale === "en-US"
+          ? "WARNING"
+          : "注意"
+        : block.tone === "danger"
+          ? locale === "en-US"
+            ? "DANGER"
+            : "警告"
+          : locale === "en-US"
+            ? "TIP"
+            : "提示";
+    return (
+      <div key={`ct-${blockKey}`} className={toneClass}>
+        <p className="ds-container__title">{apiText(block.title ?? defaultTitle, locale)}</p>
+        {block.children.map((child, childIndex) =>
+          child.kind === "demo" ? null : renderDocFlowBlock(child, `${blockKey}-${childIndex}`, locale),
+        )}
+      </div>
     );
   }
   if (block.kind === "ul") {
     return (
       <ul key={`ul-${blockKey}`}>
         {block.items.map((item, itemIndex) => (
-          <li key={itemIndex}>{apiText(item)}</li>
+          <li key={itemIndex}>{apiText(item, locale)}</li>
         ))}
       </ul>
     );
@@ -542,7 +573,7 @@ export function renderDocFlowBlock(block: Exclude<DocFlowBlock, { kind: "demo" }
     return (
       <ol key={`ol-${blockKey}`}>
         {block.items.map((item, itemIndex) => (
-          <li key={itemIndex}>{apiText(item)}</li>
+          <li key={itemIndex}>{apiText(item, locale)}</li>
         ))}
       </ol>
     );
@@ -550,15 +581,15 @@ export function renderDocFlowBlock(block: Exclude<DocFlowBlock, { kind: "demo" }
   if (block.kind === "details") {
     return (
       <details key={`dt-${blockKey}`} className="ds-md-details">
-        <summary>{apiText(block.summary)}</summary>
+        <summary>{apiText(block.summary, locale)}</summary>
         {block.children.map((child, childIndex) =>
-          child.kind === "demo" ? null : renderDocFlowBlock(child, `${blockKey}-${childIndex}`),
+          child.kind === "demo" ? null : renderDocFlowBlock(child, `${blockKey}-${childIndex}`, locale),
         )}
       </details>
     );
   }
   if (block.kind === "paragraph") {
-    return <p key={`p-${blockKey}`}>{apiText(block.text)}</p>;
+    return <p key={`p-${blockKey}`}>{apiText(block.text, locale)}</p>;
   }
   const isTokenTable = /^--/.test(stripInlineSyntax(block.rows[0]?.[0] ?? ""));
   return (
@@ -571,7 +602,7 @@ export function renderDocFlowBlock(block: Exclude<DocFlowBlock, { kind: "demo" }
           <tr>
             {block.headers.map((column, colIdx) => (
               <th key={`${colIdx}-${column}`} scope="col">
-                {apiText(column)}
+                {apiText(column, locale)}
               </th>
             ))}
           </tr>
@@ -581,9 +612,9 @@ export function renderDocFlowBlock(block: Exclude<DocFlowBlock, { kind: "demo" }
             const [prop = "", ...rest] = row;
             return (
               <tr key={`${rowIndex}-${prop}`}>
-                <th scope="row">{apiText(prop)}</th>
+                <th scope="row">{apiText(prop, locale)}</th>
                 {block.headers.slice(1).map((_, colIdx) => (
-                  <td key={colIdx}>{apiText(rest[colIdx] ?? "")}</td>
+                  <td key={colIdx}>{apiText(rest[colIdx] ?? "", locale)}</td>
                 ))}
               </tr>
             );
@@ -598,14 +629,17 @@ export function ComponentApi({
   page,
   english,
   reference = componentReference(page, english),
+  renderDemo,
 }: {
   page: string;
   english: boolean;
   reference?: string;
+  renderDemo?: (src: string, key: string) => ReactNode;
 }) {
   if (!reference) return null;
 
-  const { blocks } = parseApiDocument(page, reference);
+  const locale = english ? "en-US" : "zh-CN";
+  const { blocks } = parseApiDocument(page, reference, { allowDemos: Boolean(renderDemo) });
   const primaryHeading = blocks.find(
     (block): block is Extract<ApiBlock, { kind: "heading" }> => block.kind === "heading" && block.level === 2,
   );
@@ -617,7 +651,9 @@ export function ComponentApi({
       aria-labelledby={primaryHeading?.id}
     >
       {blocks.map((block, blockIndex) =>
-        block.kind === "demo" ? null : renderDocFlowBlock(block, String(blockIndex)),
+        block.kind === "demo"
+          ? (renderDemo?.(block.src, String(blockIndex)) ?? null)
+          : renderDocFlowBlock(block, String(blockIndex), locale),
       )}
     </section>
   );

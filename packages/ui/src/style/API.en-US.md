@@ -1,6 +1,6 @@
 ## Stylesheet Entry
 
-Import `@cedar-design/ui-react/style` or `@cedar-design/ui-react/style.css` in your application entry to load component styles, theme variables, and built-in utility classes. When importing an individual component on demand, you can import that component's own stylesheet entry instead. The utility classes below rely on the full stylesheet and read from the active theme variables; use `ThemeProvider` to scope light mode, dark mode, or variable overrides to a specific region.
+Import `@cedar-design/ui-react/style` or `@cedar-design/ui-react/style.css` in your application entry to load component styles, `--c-*` theme variables, and built-in semantic utility classes; importing an individual component stylesheet on demand (such as `@cedar-design/ui-react/button/style`) also loads foundation theme variables and built-in utilities automatically. For full atomic layout and spacing utilities (`c-flex`, `c-p-16`, etc.), pair with `@cedar-design/preset-unocss-react` or `@cedar-design/preset-tailwindcss-react`. Use `ThemeProvider` to scope light mode, dark mode, or variable overrides to a specific region.
 
 ### Color and Theme Utilities
 
@@ -9,10 +9,10 @@ Import `@cedar-design/ui-react/style` or `@cedar-design/ui-react/style.css` in y
 | `c-content-primary` | `color` | Primary text color (reads `--c-sys-color-content-primary`). |
 | `c-content-secondary` | `color` | Secondary text color (reads `--c-sys-color-content-secondary`). |
 | `c-content-tertiary` | `color` | Tertiary text color (reads `--c-sys-color-content-tertiary`). |
-| `c-content-decorative` | `color` | Quaternary or disabled text color (reads `--c-sys-color-content-decorative`). |
-| `c-surface-default` | `background-color` | Base white surface background (reads `--c-sys-color-surface-default`). |
-| `c-surface-page` | `background-color` | Level-1 surface background (reads `--c-sys-color-surface-page`). |
-| `c-surface-raised` | `background-color` | Level-2 surface background (reads `--c-sys-color-surface-default`). |
+| `c-content-decorative` | `color` | Quaternary or decorative text color (reads `--c-sys-color-content-decorative`). |
+| `c-surface-default` | `background-color` | Default card and container surface background (reads `--c-sys-color-surface-default`). |
+| `c-surface-page` | `background-color` | Base page canvas background (reads `--c-sys-color-surface-page`). |
+| `c-surface-raised` | `background-color` | Raised container surface background (reads `--c-sys-color-surface-raised`). |
 | `c-surface-muted` | `background-color` | Level-1 fill background (reads `--c-sys-color-surface-muted`). |
 | `c-fill-subtle` | `background-color` | Level-2 fill background (reads `--c-sys-color-fill-subtle`). |
 | `c-fill-default` | `background-color` | Level-3 fill background (reads `--c-sys-color-fill-default`). |

@@ -1,5 +1,35 @@
-## Type size and weight
+Built-in desktop typography utility classes for setting text scale, size, font family, weight, alignment, and line height.
 
-Import `@cedar-design/ui-react/style` in your application entry. Choose a heading level that fits the document structure, then set the visual size and weight of headings and body text.
+- Click any Class to copy it to the clipboard
+- `Properties` shows the CSS variables assigned by the class
+- `Effective CSS` previews the resolved CSS values rendered live with that class
 
-Use `c-text-subtitle-1-semibold` for a subtitle and `c-text-body-2-regular` for body copy. Use `c-text-center` to center a short note when the layout calls for it.
+## Basic examples
+
+### Font
+
+<demo src="typography-font"></demo>
+
+## Font size and face
+
+### Font Size
+
+<demo src="typography-font-size"></demo>
+
+### Font Family
+
+<demo src="typography-font-family"></demo>
+
+### Font Weight
+
+<demo src="typography-font-weight"></demo>
+
+## Alignment and line height
+
+### Text Align
+
+<demo src="typography-text-align"></demo>
+
+### Line Height
+
+<demo src="typography-line-height"></demo>

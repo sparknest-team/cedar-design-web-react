@@ -169,7 +169,7 @@ export function ExampleChapters({id, english}: {id: string; english: boolean}) {
         </div>
       );
     }
-    return renderDocFlowBlock(block, key);
+    return renderDocFlowBlock(block, key, locale);
   }
   return <ConfigProvider locale={english ? cedarEnUS : cedarZhCN}>
     {guide?.introBlocks.map((block, index) => renderExampleBlock(block, `intro-${index}`))}
@@ -192,6 +192,7 @@ export function ExampleChapters({id, english}: {id: string; english: boolean}) {
 }
 
 function componentTitle(id: string, english: boolean) {
+  if (id === "themes") return english ? "Theme Customization" : "主题定制";
   const pascal = componentLinks.find(link => link.route === "components/" + id)?.name ?? id;
   if (english) return pascal;
   const nav = navigation.components.find(item => item.id === id);
@@ -201,7 +202,7 @@ function componentTitle(id: string, english: boolean) {
 
 export function ComponentExamples({route, english}: {route: string; english: boolean}) {
   const id = route.slice("components/".length);
-  return <main className="ds-md-doc" lang={english ? "en-US" : "zh-CN"}>
+  return <main id={id} className="ds-md-doc" lang={english ? "en-US" : "zh-CN"}>
     <h1 className="ds-md-heading ds-md-h1">{componentTitle(id, english)}</h1>
     {id === "themes" && <a className="ds-md-link" data-docs-link href={docsHref("components/theme-provider", english ? "en-US" : "zh-CN")}>
       {english ? "ThemeProvider API and examples" : "ThemeProvider API 与示例"}

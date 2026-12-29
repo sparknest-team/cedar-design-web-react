@@ -1,73 +1,68 @@
-## 安装组件库
+本页以已有的 React（18.3+ 或 19）项目为起点，先通过显式子路径导入运行第一个按钮组件。自动按需引入、图标与多构建工具的完整配置统一放在[按需引入](doc:guide/import-on-demand)。
 
-### 生成本地安装包
+## 1. 安装
 
-先将私有工具仓库 `sparknest-team/design-ui-react` 克隆到组件库仓库的同级目录。在组件库仓库根目录运行 `pnpm --dir ../design-ui-react install`，准备构建和文档预览工具。
-
-在组件库仓库根目录依次运行 `pnpm install` 和 `pnpm build:lib`。运行 `cd packages/ui` 进入组件包目录，再运行 `pnpm pack` 生成安装包。
-
-### 添加到 React 项目
-
-在使用 React 和 React DOM 18.3.1 或 19 的项目目录运行 `pnpm add /path/to/cedar-design-ui-react-0.1.0-alpha.0.tgz`。将示例路径替换成 `pnpm pack` 输出的实际安装包路径。
-
-### 配置自动导入
-
-在仓库根目录打包 Resolver，然后在应用目录安装开发依赖。
+确保项目已安装 `react` 与 `react-dom`（支持 **18.3.1+** 与 **19.x**），然后安装核心组件包与独立 SVG 图标包：
 
 ```sh
-pnpm --dir packages/resolver pack
+# pnpm
+pnpm add @cedar-design/ui-react @cedar-design/icons-react
+
+# npm
+npm i @cedar-design/ui-react @cedar-design/icons-react
+
+# yarn
+yarn add @cedar-design/ui-react @cedar-design/icons-react
 ```
 
-```sh
-pnpm add -D /path/to/cedar-design-resolver-react-0.1.0-alpha.0.tgz unplugin-auto-import@^21
+## 2. 使用第一个组件
+
+在 `App.tsx` 中显式导入 `Button` 组件及其按需样式入口：
+
+```tsx
+import { Button } from "@cedar-design/ui-react/button";
+import "@cedar-design/ui-react/button/style";
+
+export default function App() {
+  return <Button status="primary">确认</Button>;
+}
 ```
 
-**Vite** · 在 `vite.config.ts` 中加入插件：
+组件样式入口会自动带入所需的 `--c-*` 主题基础变量，且不会篡改宿主页面的 `body` 字号与外边距。若项目需要统一的 `normalize` 浏览器默认样式重置，可在应用入口（如 `main.tsx`）按需引入：
 
 ```ts
+import "@cedar-design/ui-react/reset.css";
+```
+
+## 3. 自动按需引入（可选）
+
+如果希望在 JSX 中直接使用 `<CButton>`、`<CSelect>`、`<CIconSearch>` 而无需手写组件与 CSS 导入，可安装官方解析器：
+
+```sh
+pnpm add -D @cedar-design/resolver-react unplugin-auto-import
+```
+
+在 `vite.config.ts` 中挂载 `CedarResolver()`，并在 `src/env.d.ts` 中启用全局类型声明：
+
+```ts
+// vite.config.ts
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import AutoImport from "unplugin-auto-import/vite";
 import { CedarResolver } from "@cedar-design/resolver-react";
 
 export default defineConfig({
-  plugins: [react(), AutoImport({ resolvers: [CedarResolver()], dts: false })],
+  plugins: [
+    react(),
+    AutoImport({ resolvers: [CedarResolver()], dts: false }),
+  ],
 });
 ```
 
-**Webpack 5** · 在 `webpack.config.mjs` 的 `plugins` 中加入：
-
-```js
-import AutoImport from "unplugin-auto-import/webpack";
-import { CedarResolver } from "@cedar-design/resolver-react";
-
-export default {
-  plugins: [AutoImport({ resolvers: [CedarResolver()], dts: false })],
-};
-```
-
-**Rsbuild** · 通过 `tools.rspack.plugins` 接入：
-
 ```ts
-import { defineConfig } from "@rsbuild/core";
-import { pluginReact } from "@rsbuild/plugin-react";
-import AutoImport from "unplugin-auto-import/rspack";
-import { CedarResolver } from "@cedar-design/resolver-react";
-
-export default defineConfig({
-  plugins: [pluginReact()],
-  tools: {
-    rspack: { plugins: [AutoImport({ resolvers: [CedarResolver()], dts: false })] },
-  },
-});
-```
-
-## TypeScript 与页面用法
-
-在项目已纳入 tsconfig 的 `src/env.d.ts` 里启用随包提供的声明：
-
-```ts
+// src/env.d.ts
 /// <reference types="@cedar-design/resolver-react/globals" />
+/// <reference types="@cedar-design/resolver-react/icons" />
 ```
 
-现在页面可以直接写：
+Rsbuild、Webpack 5、Rollup 与 Next.js 的完整接入方式请查阅[按需引入](doc:guide/import-on-demand)。

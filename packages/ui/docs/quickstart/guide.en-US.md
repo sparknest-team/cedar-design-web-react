@@ -1,73 +1,68 @@
-## Install the library
+Start from an existing React (**18.3+** or **19**) project and render your first button with explicit subpath imports. See [Import on demand](doc:guide/import-on-demand) for automatic JSX imports, icon resolution, and bundler configurations.
 
-### Build a local package
+## 1. Install
 
-Check out the private `sparknest-team/design-ui-react` tools repository next to the library repository. From the library repository root, run `pnpm --dir ../design-ui-react install` to prepare the build and preview tools.
-
-From the library repository root, run `pnpm install` and `pnpm build:lib`. Then run `cd packages/ui` and `pnpm pack` to create the installable archive.
-
-### Add it to a React project
-
-For an app using React and React DOM 18.3.1 or 19, run `pnpm add /path/to/cedar-design-ui-react-0.1.0-alpha.0.tgz` in the app directory. Replace the example path with the archive created by `pnpm pack`.
-
-### Configure auto-imports
-
-Pack the resolver in the repository root, then install the development dependencies in your app.
+Ensure `react` and `react-dom` (**18.3.1+** or **19.x**) are installed, then install the core UI package and standalone SVG icon package:
 
 ```sh
-pnpm --dir packages/resolver pack
+# pnpm
+pnpm add @cedar-design/ui-react @cedar-design/icons-react
+
+# npm
+npm i @cedar-design/ui-react @cedar-design/icons-react
+
+# yarn
+yarn add @cedar-design/ui-react @cedar-design/icons-react
 ```
 
-```sh
-pnpm add -D /path/to/cedar-design-resolver-react-0.1.0-alpha.0.tgz unplugin-auto-import@^21
+## 2. Render your first component
+
+Import `Button` and its on-demand stylesheet in `App.tsx`:
+
+```tsx
+import { Button } from "@cedar-design/ui-react/button";
+import "@cedar-design/ui-react/button/style";
+
+export default function App() {
+  return <Button status="primary">Confirm</Button>;
+}
 ```
 
-**Vite** — add the plugin to your Vite config.
+Each component style entry automatically includes the required `--c-*` foundation tokens without overriding your host page's `body` font or margin. If your project wants a baseline `normalize` reset, import it once in your application entry (`main.tsx`):
 
 ```ts
+import "@cedar-design/ui-react/reset.css";
+```
+
+## 3. Automatic on-demand imports (optional)
+
+To use `<CButton>`, `<CSelect>`, and `<CIconSearch>` directly in JSX without manual component or CSS imports, add the official resolver:
+
+```sh
+pnpm add -D @cedar-design/resolver-react unplugin-auto-import
+```
+
+Register `CedarResolver()` in `vite.config.ts` and reference the bundled global TypeScript declarations in `src/env.d.ts`:
+
+```ts
+// vite.config.ts
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import AutoImport from "unplugin-auto-import/vite";
 import { CedarResolver } from "@cedar-design/resolver-react";
 
 export default defineConfig({
-  plugins: [react(), AutoImport({ resolvers: [CedarResolver()], dts: false })],
+  plugins: [
+    react(),
+    AutoImport({ resolvers: [CedarResolver()], dts: false }),
+  ],
 });
 ```
 
-**Webpack 5** — add the plugin to your Webpack config.
-
-```js
-import AutoImport from "unplugin-auto-import/webpack";
-import { CedarResolver } from "@cedar-design/resolver-react";
-
-export default {
-  plugins: [AutoImport({ resolvers: [CedarResolver()], dts: false })],
-};
-```
-
-**Rsbuild** — register the Rspack plugin through Rsbuild.
-
 ```ts
-import { defineConfig } from "@rsbuild/core";
-import { pluginReact } from "@rsbuild/plugin-react";
-import AutoImport from "unplugin-auto-import/rspack";
-import { CedarResolver } from "@cedar-design/resolver-react";
-
-export default defineConfig({
-  plugins: [pluginReact()],
-  tools: {
-    rspack: { plugins: [AutoImport({ resolvers: [CedarResolver()], dts: false })] },
-  },
-});
-```
-
-## TypeScript and JSX
-
-Enable the bundled declarations in a file covered by your tsconfig, such as `src/env.d.ts`.
-
-```ts
+// src/env.d.ts
 /// <reference types="@cedar-design/resolver-react/globals" />
+/// <reference types="@cedar-design/resolver-react/icons" />
 ```
 
-Use the component directly in a page.
+See [Import on demand](doc:guide/import-on-demand) for Rsbuild, Webpack 5, Rollup, and Next.js setup.

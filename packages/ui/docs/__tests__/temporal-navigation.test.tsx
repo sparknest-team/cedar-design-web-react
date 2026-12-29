@@ -3,9 +3,17 @@ import { afterEach, expect, it, vi } from "vitest";
 import Docs from "../App";
 import { localizedComponentPages, readDocsLocation } from "../doc-routes";
 
+const englishDocMarkdowns = import.meta.glob<string>("../**/*.en-US.md", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+});
+
 vi.mock("@sparknest/ui-doc-preview-react", () => ({
   DemoSource: () => null,
-  DocsNavigation: ({ label, children }: { label: string; children: React.ReactNode }) => <nav aria-label={label}>{children}</nav>,
+  DocsNavigation: ({ label, children }: { label: string; children: React.ReactNode }) => (
+    <nav aria-label={label}>{children}</nav>
+  ),
   DocsSearch: () => null,
 }));
 vi.mock("../ComponentExamples", () => ({
@@ -17,7 +25,11 @@ vi.mock("../ComponentExamples", () => ({
   ],
   ComponentExamples: ({ route, english }: { route: string; english: boolean }) => {
     const page = route.split("/")[1];
-    return <main id={page} lang={english ? "en-US" : "zh-CN"}><section id={page + "-api"} /></main>;
+    return (
+      <main id={page} lang={english ? "en-US" : "zh-CN"}>
+        <section id={page + "-api"} />
+      </main>
+    );
   },
   ExampleOutline: () => null,
   LocalizedExample: () => null,
@@ -35,9 +47,54 @@ afterEach(() => {
   cleanup();
   window.history.replaceState(null, "", "/");
   localStorage.clear();
+  sessionStorage.clear();
   document.documentElement.lang = "";
   if (previousScroll) Object.defineProperty(Element.prototype, "scrollIntoView", previousScroll);
   else Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+});
+
+it.each([
+  ["/zh-CN/", "zh-CN", "同一套设计语言，从桌面到移动。", "快速上手", "/zh-CN/guide/quickstart/"],
+  ["/en-US/", "en-US", "One design language. Desktop to mobile.", "Get Started", "/en-US/guide/quickstart/"],
+  ["/preview/en-US/index.html", "en-US", "One design language. Desktop to mobile.", "Get Started", "/preview/en-US/guide/quickstart/"],
+])("renders the single-column Landing page at %s and links the primary CTA to Quickstart", (url, language, tagline, ctaLabel, ctaHref) => {
+  const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  try {
+    window.history.replaceState(null, "", url);
+    const { container } = render(<Docs />);
+    expect(screen.getByRole("main").id).toBe("landing");
+    expect(screen.getByRole("main").getAttribute("lang")).toBe(language);
+    expect(container.querySelector(".layout--no-sidebar")).not.toBeNull();
+    expect(container.querySelector(".component-sidebar")).toBeNull();
+    expect(screen.getByRole("heading", { level: 1, name: "Cedar Design Web" })).toBeTruthy();
+    expect(screen.getByText(tagline)).toBeTruthy();
+    expect(screen.getAllByRole("link", { name: ctaLabel })[0].getAttribute("href")).toBe(ctaHref);
+    expect(language === "en-US" && /[\u4e00-\u9fff]/.test(screen.getByRole("main").textContent ?? "")).toBe(false);
+    expect(scroll).toHaveBeenCalledWith(0, 0);
+  } finally {
+    scroll.mockRestore();
+  }
+});
+
+it("keeps #button opening Button and links the header brand back to the localized Landing page", () => {
+  const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  try {
+    window.history.replaceState(null, "", "/preview/en-US/components/button/");
+    render(<Docs />);
+    const brand = document.querySelector<HTMLAnchorElement>(".site-header .brand")!;
+    expect(brand.getAttribute("href")).toBe("/preview/en-US/");
+    fireEvent.click(brand);
+    expect(window.location.pathname).toBe("/preview/en-US/");
+    expect(screen.getByRole("main").id).toBe("landing");
+
+    act(() => {
+      window.history.pushState(null, "", "#button");
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    });
+    expect(screen.getByRole("main").id).toBe("button");
+  } finally {
+    scroll.mockRestore();
+  }
 });
 
 it.each([
@@ -50,21 +107,25 @@ it.each([
   const scrolled: string[] = [];
   Object.defineProperty(Element.prototype, "scrollIntoView", {
     configurable: true,
-    value(this: Element) { scrolled.push(this.id); },
+    value(this: Element) {
+      scrolled.push(this.id);
+    },
   });
   window.history.replaceState(null, "", hash);
   render(<Docs />);
   expect(screen.getByRole("main").id).toBe(page);
-  expect(document.querySelector('.component-sidebar a[aria-current="page"]')?.getAttribute("href")).toBe("/zh-CN/components/" + page + "/");
+  expect(document.querySelector('.component-sidebar a[aria-current="page"]')?.getAttribute("href")).toBe(
+    "/zh-CN/components/" + page + "/",
+  );
   expect(scrolled).toContain(page + "-picker");
 });
 
-it("opens the style guide under Getting started from a saved URL", () => {
+it("opens the style utilities overview under Getting started from a saved #guide/style URL", () => {
   const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   try {
     window.history.replaceState(null, "", "#guide/style");
     render(<Docs />);
-    expect(screen.getByRole("heading", { level: 1, name: "样式与主题" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Utilities 工具类总览" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "开始使用" }).getAttribute("aria-current")).toBe("page");
     expect(screen.getByRole("link", { name: "组件" }).getAttribute("aria-current")).toBeNull();
     expect(scroll).toHaveBeenCalledWith(0, 0);
@@ -81,7 +142,9 @@ it.each([
   const scrolled: string[] = [];
   Object.defineProperty(Element.prototype, "scrollIntoView", {
     configurable: true,
-    value(this: Element) { scrolled.push(this.id); },
+    value(this: Element) {
+      scrolled.push(this.id);
+    },
   });
   window.history.replaceState(null, "", url);
   render(<Docs />);
@@ -118,7 +181,9 @@ it("opens a catalog component with the requested locale and section", async () =
   const scrolled: string[] = [];
   Object.defineProperty(Element.prototype, "scrollIntoView", {
     configurable: true,
-    value(this: Element) { scrolled.push(this.id); },
+    value(this: Element) {
+      scrolled.push(this.id);
+    },
   });
   window.history.replaceState(null, "", "/preview/en-US/components/form/#formitem-props");
   render(<Docs />);
@@ -128,9 +193,7 @@ it("opens a catalog component with the requested locale and section", async () =
   await waitFor(() => expect(scrolled).toContain("form-api"));
 });
 
-it.each([
-  ["locale", "Locale"],
-])("opens the registered %s examples in the localized catalog", (route, name) => {
+it.each([["locale", "Locale"]])("opens the registered %s examples in the localized catalog", (route, name) => {
   const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   try {
     window.history.replaceState(null, "", "/preview/en-US/components/" + route + "/");
@@ -149,51 +212,62 @@ it("does not emit a new localized route for the deferred map", () => {
 });
 
 it.each([
-  ["/en-US/guide/style/", "Styles and themes", "Getting started", false],
-  ["/preview/zh-CN/guide/style/utilities/index.html", "样式与主题", "开始使用", true],
-])("opens the localized style guide from %s", (url, heading, navigation, utilities) => {
+  ["/zh-CN/guide/design-tokens/", "Design Token 与 CSS 变量", "开始使用", "zh-CN"],
+  ["/en-US/guide/design-tokens/", "Design Tokens and CSS Variables", "Getting started", "en-US"],
+  ["/zh-CN/guide/style/utilities/", "Utilities 工具类总览", "开始使用", "zh-CN"],
+  ["/en-US/guide/style/utilities/", "Style Utilities", "Getting started", "en-US"],
+  ["/en-US/guide/style/", "Style Utilities", "Getting started", "en-US"],
+])("opens dedicated Design Tokens and Utilities Overview pages from %s", (url, heading, navLabel, language) => {
   const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-  const scrolled: string[] = [];
-  Object.defineProperty(Element.prototype, "scrollIntoView", {
-    configurable: true,
-    value(this: Element) { scrolled.push(this.id); },
-  });
   try {
     window.history.replaceState(null, "", url);
     render(<Docs />);
     expect(screen.getByRole("heading", { level: 1, name: heading })).toBeTruthy();
-    expect(screen.getByRole("link", { name: navigation }).getAttribute("aria-current")).toBe("page");
-    expect(scrolled).toEqual(utilities ? ["utilities"] : []);
-    expect(top.mock.calls).toEqual(utilities ? [] : [[0, 0]]);
+    expect(screen.getByRole("link", { name: navLabel }).getAttribute("aria-current")).toBe("page");
+    expect(screen.getByRole("main").getAttribute("lang")).toBe(language);
+    expect(top).toHaveBeenCalledWith(0, 0);
   } finally {
     top.mockRestore();
   }
 });
 
-it("keeps the localized utilities link when switching languages", () => {
+it("keeps the localized utilities link and #utilities anchor when switching languages", () => {
   const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-  Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value() {} });
+  const scrolled: string[] = [];
+  Object.defineProperty(Element.prototype, "scrollIntoView", {
+    configurable: true,
+    value(this: Element) {
+      scrolled.push(this.id);
+    },
+  });
   try {
     window.history.replaceState(null, "", "/preview/en-US/guide/style/utilities/?preview=1#utilities");
     render(<Docs />);
+    expect(scrolled).toContain("utilities");
     fireEvent.click(screen.getByLabelText("Language"));
     fireEvent.click(screen.getByRole("button", { name: "中文" }));
     expect(window.location.pathname).toBe("/preview/zh-CN/guide/style/utilities/");
     expect(window.location.search).toBe("?preview=1");
     expect(window.location.hash).toBe("#utilities");
-    expect(screen.getByRole("heading", { level: 1, name: "样式与主题" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Utilities 工具类总览" })).toBeTruthy();
   } finally {
     top.mockRestore();
   }
 });
 
 it.each([
-  ["/en-US/guide/style/color/", "Color utilities", "Getting started"],
-  ["/preview/zh-CN/guide/style/typography/", "排版样式", "开始使用"],
-  ["/en-US/guide/style/palette/", "Color palette", "Getting started"],
-  ["/preview/zh-CN/guide/style/elevation/", "阴影层级", "开始使用"],
+  ["/zh-CN/guide/style/color/", "颜色 Color", "开始使用"],
+  ["/en-US/guide/style/color/", "Style Color", "Getting started"],
+  ["/preview/zh-CN/guide/style/typography/", "字体排版 Typography", "开始使用"],
+  ["/en-US/guide/style/typography/", "Style Typography", "Getting started"],
+  ["/zh-CN/guide/style/palette/", "色板 Palette", "开始使用"],
+  ["/en-US/guide/style/palette/", "Style Palette", "Getting started"],
+  ["/preview/zh-CN/guide/style/elevation/", "海拔 Elevation", "开始使用"],
+  ["/en-US/guide/style/elevation/", "Style Elevation", "Getting started"],
+  ["/zh-CN/guide/style/atomic-css/", "原子化 CSS", "开始使用"],
   ["/en-US/guide/style/atomic-css/", "Atomic CSS", "Getting started"],
-  ["/preview/zh-CN/guide/style/atomic-usage/", "常用原子样式", "开始使用"],
+  ["/preview/zh-CN/guide/style/atomic-usage/", "常用写法", "开始使用"],
+  ["/en-US/guide/style/atomic-usage/", "Style Atomic Usage", "Getting started"],
   ["/zh-CN/guide/style/alignment/", "容器与表单对齐", "开始使用"],
   ["/en-US/guide/style/alignment/", "Container and form alignment", "Getting started"],
 ])("opens a style topic from %s under Getting started", (url, heading, navigation) => {
@@ -210,16 +284,62 @@ it.each([
 });
 
 it.each([
-  ["#start", "开始使用", "zh-CN"],
-  ["/zh-CN/guide/quickstart/", "开始使用", "zh-CN"],
-  ["/preview/en-US/guide/quickstart/index.html", "Getting started", "en-US"],
-])("opens the quickstart from %s", (url, heading, language) => {
+  ["/zh-CN/guide/platform/", "平台选择与兼容性", "zh-CN"],
+  ["/en-US/guide/platform/", "Platforms and compatibility", "en-US"],
+  ["/zh-CN/guide/import-on-demand/", "按需引入", "zh-CN"],
+  ["/en-US/guide/import-on-demand/", "Import on demand", "en-US"],
+  ["/zh-CN/guide/configuration/", "默认值与全局配置", "zh-CN"],
+  ["/en-US/guide/configuration/", "Defaults and global configuration", "en-US"],
+  ["/zh-CN/guide/controlled-uncontrolled/", "受控、非受控与清空值：从操作结果理解", "zh-CN"],
+  ["/en-US/guide/controlled-uncontrolled/", "Controlled state, defaults and clear values", "en-US"],
+  ["/zh-CN/guide/empty-values/", "空值识别、清空输出与阅读空文案", "zh-CN"],
+  ["/en-US/guide/empty-values/", "Empty recognition, clear output and reading placeholders", "en-US"],
+  ["/zh-CN/changelog/", "变更记录", "zh-CN"],
+  ["/en-US/changelog/", "Changelog", "en-US"],
+  ["/zh-CN/showcase/", "特色与场景", "zh-CN"],
+  ["/en-US/showcase/", "Features and scenarios", "en-US"],
+  ["/zh-CN/showcase/strengths/", "体系特色", "zh-CN"],
+  ["/en-US/showcase/strengths/", "System features", "en-US"],
+  ["/zh-CN/showcase/cross-platform/", "桌面与移动", "zh-CN"],
+  ["/en-US/showcase/components/", "Component comparisons", "en-US"],
+])("opens localized guide, showcase, and changelog route %s", (url, heading, language) => {
   const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   try {
     window.history.replaceState(null, "", url);
     render(<Docs />);
     expect(screen.getByRole("heading", { level: 1, name: heading })).toBeTruthy();
-    expect(screen.getByRole("link", { name: heading }).getAttribute("aria-current")).toBe("page");
+    expect(screen.getByRole("main").getAttribute("lang")).toBe(language);
+    expect(
+      language === "en-US" &&
+        url.includes("/showcase/") &&
+        /[\u4e00-\u9fff]/.test(screen.getByRole("main").textContent ?? ""),
+    ).toBe(false);
+    expect(top).toHaveBeenCalledWith(0, 0);
+  } finally {
+    top.mockRestore();
+  }
+});
+
+it("contains zero Chinese characters across all English docs markdown guides", () => {
+  const entries = Object.entries(englishDocMarkdowns);
+  expect(entries.length).toBeGreaterThan(15);
+  for (const [filePath, content] of entries) {
+    const sanitized = filePath.endsWith("/llms.en-US.md") ? content.replace(/\|\s*中文\s*\|/g, "| Chinese |") : content;
+    expect(sanitized, `Unexpected Chinese character in ${filePath}`).not.toMatch(/[\u4e00-\u9fff]/);
+  }
+});
+
+it.each([
+  ["#start", "快速开始", "开始使用", "zh-CN"],
+  ["/zh-CN/guide/quickstart/", "快速开始", "开始使用", "zh-CN"],
+  ["/preview/en-US/guide/quickstart/index.html", "Quick start", "Getting started", "en-US"],
+])("opens the quickstart from %s", (url, heading, navLabel, language) => {
+  const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  try {
+    window.history.replaceState(null, "", url);
+    render(<Docs />);
+    expect(screen.getByRole("heading", { level: 1, name: heading })).toBeTruthy();
+    expect(screen.getByRole("link", { name: navLabel }).getAttribute("aria-current")).toBe("page");
     expect(screen.getByRole("main").getAttribute("lang")).toBe(language);
     expect(top).toHaveBeenCalledWith(0, 0);
   } finally {
@@ -227,7 +347,7 @@ it.each([
   }
 });
 
-it("keeps the localized quickstart path when switching languages and follows the canonical style guide path", () => {
+it("keeps the localized quickstart path when switching languages and follows the dedicated design-tokens path", () => {
   const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   try {
     window.history.replaceState(null, "", "/preview/en-US/guide/quickstart/?preview=1");
@@ -236,13 +356,13 @@ it("keeps the localized quickstart path when switching languages and follows the
     fireEvent.click(screen.getByRole("button", { name: "中文" }));
     expect(window.location.pathname).toBe("/preview/zh-CN/guide/quickstart/");
     expect(window.location.search).toBe("?preview=1");
-    expect(screen.getByRole("heading", { level: 1, name: "开始使用" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "快速开始" })).toBeTruthy();
 
     const link = screen.getByRole("link", { name: "设计变量" });
-    expect(link.getAttribute("href")).toBe("/preview/zh-CN/guide/style/");
+    expect(link.getAttribute("href")).toBe("/preview/zh-CN/guide/design-tokens/");
     fireEvent.click(link);
-    expect(window.location.pathname).toBe("/preview/zh-CN/guide/style/");
-    expect(screen.getByRole("heading", { level: 1, name: "样式与主题" })).toBeTruthy();
+    expect(window.location.pathname).toBe("/preview/zh-CN/guide/design-tokens/");
+    expect(screen.getByRole("heading", { level: 1, name: "Design Token 与 CSS 变量" })).toBeTruthy();
   } finally {
     top.mockRestore();
   }
@@ -254,7 +374,9 @@ it("opens the localized internationalization guide and preserves the locale when
     window.history.replaceState(null, "", "/preview/en-US/guide/i18n/index.html");
     render(<Docs />);
     expect(screen.getByRole("heading", { level: 1, name: "Internationalization" })).toBeTruthy();
-    expect(screen.getByRole("navigation", { name: "Main navigation" }).querySelector('[aria-current="page"]')?.textContent).toBe("Getting started");
+    expect(
+      screen.getByRole("navigation", { name: "Main navigation" }).querySelector('[aria-current="page"]')?.textContent,
+    ).toBe("Getting started");
     expect(screen.getByRole("main").getAttribute("lang")).toBe("en-US");
 
     fireEvent.click(screen.getByLabelText("Language"));
@@ -265,7 +387,7 @@ it("opens the localized internationalization guide and preserves the locale when
       window.history.pushState(null, "", "#start");
       window.dispatchEvent(new HashChangeEvent("hashchange"));
     });
-    expect(screen.getByRole("heading", { level: 1, name: "开始使用" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "快速开始" })).toBeTruthy();
 
     const guideLink = screen.getByRole("link", { name: "国际化" });
     act(() => {
@@ -288,11 +410,14 @@ it("links to the localized document pages under the deployment prefix", () => {
     expect(header.querySelector('a[href="/preview/en-US/guide/quickstart/"]')?.textContent).toBe("Getting started");
     expect(header.querySelector('a[href="/preview/en-US/components/button/"]')?.textContent).toBe("Components");
     expect(header.querySelector('a[href="/preview/en-US/guide/ai/"]')?.textContent).toBe("AI and tools");
-    expect(screen.getByRole("link", { name: "TimeRange" }).getAttribute("href"))
-      .toBe("/preview/en-US/components/time-range/");
+    expect(screen.getByRole("link", { name: "TimeRange" }).getAttribute("href")).toBe(
+      "/preview/en-US/components/time-range/",
+    );
     const mobile = screen.getByRole("combobox", { name: "Find a component" }) as HTMLSelectElement;
     expect(mobile.value).toBe("/preview/en-US/components/date-range/");
-    expect(Array.from(mobile.options).some(option => option.value === "/preview/en-US/components/time-range/")).toBe(true);
+    expect(Array.from(mobile.options).some(option => option.value === "/preview/en-US/components/time-range/")).toBe(
+      true,
+    );
 
     fireEvent.click(screen.getByLabelText("Language"));
     fireEvent.click(screen.getByRole("button", { name: "中文" }));
@@ -314,7 +439,9 @@ it.each([
   const scrolled: string[] = [];
   Object.defineProperty(Element.prototype, "scrollIntoView", {
     configurable: true,
-    value(this: Element) { scrolled.push(this.id); },
+    value(this: Element) {
+      scrolled.push(this.id);
+    },
   });
   try {
     window.history.replaceState(null, "", url);
@@ -354,50 +481,56 @@ it("links the AI guide across MCP setup, skills, tools reference, and localized 
     fireEvent.click(sidebar.querySelector('a[href="/preview/en-US/guide/llms/"]')!);
     expect(window.location.pathname).toBe("/preview/en-US/guide/llms/");
     expect(screen.getByRole("heading", { level: 1, name: "LLM documentation" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "https://cedar.show/react/llms.txt" }).getAttribute("href"))
-      .toBe("https://cedar.show/react/llms.txt");
-    expect(screen.getByRole("link", { name: "Open the text index" }).getAttribute("href"))
-      .toBe("/preview/llms.en-US.txt");
-    expect(screen.getByRole("link", { name: "Open full documentation" }).getAttribute("href"))
-      .toBe("/preview/llms-full.en-US.txt");
-    expect(screen.getByRole("link", { name: "Open the index for this version" }).getAttribute("href"))
-      .toMatch(/^\/preview\/reference\/[^/]+\/en-US\/index\.md$/);
+    expect(screen.getByRole("link", { name: "https://cedar.show/react/llms.txt" }).getAttribute("href")).toBe(
+      "https://cedar.show/react/llms.txt",
+    );
+    expect(screen.getByRole("link", { name: "Open the text index" }).getAttribute("href")).toBe(
+      "/preview/llms.en-US.txt",
+    );
+    expect(screen.getByRole("link", { name: "Open full documentation" }).getAttribute("href")).toBe(
+      "/preview/llms-full.en-US.txt",
+    );
+    expect(screen.getByRole("link", { name: "Open the index for this version" }).getAttribute("href")).toMatch(
+      /^\/preview\/reference\/[^/]+\/en-US\/index\.md$/,
+    );
 
     fireEvent.click(screen.getByLabelText("Language"));
     fireEvent.click(screen.getByRole("button", { name: "中文" }));
     expect(window.location.pathname).toBe("/preview/zh-CN/guide/llms/");
     expect(screen.getByRole("heading", { level: 1, name: "LLM 文档" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "打开文本索引" }).getAttribute("href"))
-      .toBe("/preview/llms.zh-CN.txt");
-    expect(screen.getByRole("link", { name: "打开完整文档" }).getAttribute("href"))
-      .toBe("/preview/llms-full.zh-CN.txt");
+    expect(screen.getByRole("link", { name: "打开文本索引" }).getAttribute("href")).toBe("/preview/llms.zh-CN.txt");
+    expect(screen.getByRole("link", { name: "打开完整文档" }).getAttribute("href")).toBe(
+      "/preview/llms-full.zh-CN.txt",
+    );
   } finally {
     top.mockRestore();
   }
 });
 
-it("renders the Getting started left sidebar across quickstart, style topics, themes, and practices", () => {
+it("renders all 7 Getting started sidebar groups across guides, tokens, utilities, showcase, practices, and changelog", () => {
   const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   try {
     window.history.replaceState(null, "", "/preview/zh-CN/guide/quickstart/");
     render(<Docs />);
-    const sidebar = screen.getByRole("navigation", { name: "开始使用导航" });
-    expect(sidebar.querySelector('a[aria-current="page"]')?.textContent).toBe("安装与快速开始");
+    const sidebar = () => screen.getByRole("navigation", { name: "开始使用导航" });
+    expect(sidebar().querySelector('a[aria-current="page"]')?.textContent).toBe("安装与快速开始");
 
-    fireEvent.click(sidebar.querySelector('a[href="/preview/zh-CN/guide/style/alignment/"]')!);
-    expect(window.location.pathname).toBe("/preview/zh-CN/guide/style/alignment/");
-    expect(screen.getByRole("navigation", { name: "开始使用导航" }).querySelector('a[aria-current="page"]')?.textContent)
-      .toBe("容器与表单对齐");
-
-    fireEvent.click(screen.getByRole("navigation", { name: "开始使用导航" }).querySelector('a[href="/preview/zh-CN/themes/"]')!);
-    expect(window.location.pathname).toBe("/preview/zh-CN/themes/");
-    expect(screen.getByRole("navigation", { name: "开始使用导航" }).querySelector('a[aria-current="page"]')?.textContent)
-      .toBe("主题定制");
-
-    fireEvent.click(screen.getByRole("navigation", { name: "开始使用导航" }).querySelector('a[href="/preview/zh-CN/practices/dashboard/"]')!);
-    expect(window.location.pathname).toBe("/preview/zh-CN/practices/dashboard/");
-    expect(screen.getByRole("navigation", { name: "开始使用导航" }).querySelector('a[aria-current="page"]')?.textContent)
-      .toBe("工作台看板");
+    for (const [subpath, expectedLabel] of [
+      ["guide/configuration/", "默认值与全局配置"],
+      ["guide/controlled-uncontrolled/", "受控与非受控"],
+      ["guide/empty-values/", "空值与阅读空文案"],
+      ["guide/style/alignment/", "容器与表单对齐"],
+      ["guide/design-tokens/", "设计变量"],
+      ["themes/", "主题定制"],
+      ["guide/style/utilities/", "工具类总览"],
+      ["showcase/", "全部能力与场景"],
+      ["practices/dashboard/", "工作台看板"],
+      ["changelog/", "变更记录"],
+    ] as const) {
+      fireEvent.click(sidebar().querySelector(`a[href="/preview/zh-CN/${subpath}"]`)!);
+      expect(window.location.pathname).toBe(`/preview/zh-CN/${subpath}`);
+      expect(sidebar().querySelector('a[aria-current="page"]')?.textContent).toBe(expectedLabel);
+    }
   } finally {
     top.mockRestore();
   }

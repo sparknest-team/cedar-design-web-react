@@ -58,33 +58,35 @@ const scenarios = [
 
 export function AlignmentVisuals({ english }: { english: boolean }) {
   return (
-    <section className="example-card" aria-labelledby="alignment-visual-scenarios">
+    <>
       <h2 id="alignment-visual-scenarios" className="ds-md-heading ds-md-h2">
         {english ? "Visual Scenario Comparisons (Before vs. After)" : "设计场景视觉对照（修复前 vs 统一对齐后）"}
       </h2>
-      <div style={{ display: "grid", gap: 24 }}>
-        {scenarios.map((item) => (
-          <figure key={item.id} style={{ margin: 0 }}>
-            <h3 className="ds-md-heading ds-md-h3" style={{ marginTop: 0 }}>
-              {english ? item.enTitle : item.zhTitle}
-            </h3>
-            <img
-              src={item.src}
-              alt={english ? item.enTitle : item.zhTitle}
-              loading="lazy"
-              style={{
-                width: "100%",
-                display: "block",
-                borderRadius: 8,
-                border: "1px solid var(--site-line, #e5e6eb)",
-              }}
-            />
-            <figcaption style={{ marginTop: 8, fontSize: 13.5, color: "var(--site-muted, #4e5969)" }}>
-              {english ? item.enCaption : item.zhCaption}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
+      <section className="example-card" aria-labelledby="alignment-visual-scenarios">
+        <div style={{ display: "grid", gap: 24 }}>
+          {scenarios.map((item) => (
+            <figure key={item.id} style={{ margin: 0 }}>
+              <h3 className="ds-md-heading ds-md-h3" style={{ marginTop: 0 }}>
+                {english ? item.enTitle : item.zhTitle}
+              </h3>
+              <img
+                src={item.src}
+                alt={english ? item.enTitle : item.zhTitle}
+                loading="lazy"
+                style={{
+                  width: "100%",
+                  display: "block",
+                  borderRadius: 8,
+                  border: "1px solid var(--site-line, #e5e6eb)",
+                }}
+              />
+              <figcaption style={{ marginTop: 8, fontSize: 13.5, color: "var(--site-muted, #4e5969)" }}>
+                {english ? item.enCaption : item.zhCaption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }

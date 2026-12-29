@@ -1,18 +1,101 @@
-import { useState } from "react";
 import "@cedar-design/ui-react/style";
 
 export default function StyleUtilitiesDemo() {
-  const [dark, setDark] = useState(false);
-
   return (
-    <CThemeProvider theme={dark ? "dark" : "light"} tag="section" aria-label="样式与主题示例">
-      <div className="c-surface-page c-elevation--2" style={{ borderRadius: 8, padding: 16 }}>
-        <h3 className="c-content-primary c-text-subtitle-1-semibold" style={{ margin: 0 }}>配送进度</h3>
-        <p className="c-content-secondary c-text-body-2-regular">订单已出库，等待承运方取件。</p>
-        <CButton variant="outline" aria-pressed={dark} onClick={() => setDark(value => !value)}>
-          暗色模式
-        </CButton>
-      </div>
-    </CThemeProvider>
+    <div style={{ fontSize: 13 }}>
+      <section>
+        <div className="c-content-tertiary" style={{ marginBottom: 8, fontWeight: 600 }}>
+          Content (语义文字前景)
+        </div>
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 16 }}>
+          <span className="c-content-primary">c-content-primary</span>
+          <span className="c-content-secondary">c-content-secondary</span>
+          <span className="c-content-tertiary">c-content-tertiary</span>
+          <span className="c-content-decorative">c-content-decorative</span>
+        </div>
+      </section>
+
+      <section style={{ marginTop: 24 }}>
+        <div className="c-content-tertiary" style={{ marginBottom: 8, fontWeight: 600 }}>
+          Surface (语义容器表面)
+        </div>
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
+          {(["c-surface-page", "c-surface-default", "c-surface-raised", "c-surface-muted"] as const).map(cls => (
+            <div
+              key={cls}
+              className={cls}
+              style={{
+                minWidth: 96,
+                padding: 8,
+                textAlign: "center",
+                borderRadius: 4,
+                border: "1px solid var(--c-sys-color-border-default)",
+              }}
+            >
+              {cls}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section style={{ marginTop: 24 }}>
+        <div className="c-content-tertiary" style={{ marginBottom: 8, fontWeight: 600 }}>
+          Spacing (UnoCSS / Tailwind Preset)
+        </div>
+        <div
+          className="c-fill-subtle"
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "flex-start",
+            gap: 12,
+            padding: 16,
+            borderRadius: 6,
+          }}
+        >
+          <div className="c-fill-default" style={{ display: "inline-block", marginTop: 16, paddingInline: 8, borderRadius: 4 }}>
+            <div className="c-surface-default" style={{ minWidth: 96, padding: "0 8px", textAlign: "center", lineHeight: "32px", borderRadius: 2 }}>
+              c-mt-16 c-px-8
+            </div>
+          </div>
+          <div className="c-fill-default" style={{ display: "inline-block", marginInline: 16, paddingBlock: 8, borderRadius: 4 }}>
+            <div className="c-surface-default" style={{ minWidth: 96, padding: "0 8px", textAlign: "center", lineHeight: "32px", borderRadius: 2 }}>
+              c-mx-16 c-py-8
+            </div>
+          </div>
+          <div className="c-fill-strong" style={{ display: "inline-block", padding: 24, borderRadius: 4 }}>
+            <div className="c-surface-default" style={{ minWidth: 96, padding: "0 8px", textAlign: "center", lineHeight: "32px", borderRadius: 2 }}>
+              c-p-24
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style={{ marginTop: 24 }}>
+        <div className="c-content-tertiary" style={{ marginBottom: 8, fontWeight: 600 }}>
+          Flex (UnoCSS / Tailwind Preset)
+        </div>
+        <div
+          className="c-fill-subtle"
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            padding: 16,
+            borderRadius: 6,
+          }}
+        >
+          <div className="c-surface-muted" style={{ minWidth: 64, padding: 8, textAlign: "center", borderRadius: 4 }}>
+            start
+          </div>
+          <div className="c-fill-default" style={{ minWidth: 64, padding: 8, textAlign: "center", borderRadius: 4 }}>
+            between
+          </div>
+          <div className="c-fill-strong" style={{ minWidth: 64, padding: 8, textAlign: "center", borderRadius: 4 }}>
+            end
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

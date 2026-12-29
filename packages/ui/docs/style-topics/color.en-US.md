@@ -1,7 +1,34 @@
-## Theme colors
+Built-in semantic color utilities carry the `c-*` prefix (`mp-*` on Maple) and map 1:1 to `--c-sys-color-*` tokens without requiring UnoCSS or Tailwind. For full palette scales, see [Palette](doc:guide/style/palette).
 
-Import `@cedar-design/ui-react/style` in your application entry. Use `c-content-primary` for primary text and `c-content-secondary` for supporting copy. Use `c-surface-page` and `c-surface-raised` to distinguish adjacent surfaces.
+- **Loaded automatically with base styles**: Bundled automatically when importing `@cedar-design/ui-react/style` or loading any component stylesheet on demand through `CedarResolver`.
+- **Division of responsibility**: Write semantic class names (`c-content-primary`) directly in JSX; use CSS variables (`--c-sys-color-content-primary`) when customizing themes or authoring custom components.
+- Click any Class or CSS Variable in the tables below to copy it; no unprefixed aliases are provided.
 
-Use `c-border-default` to set the border color. The element also needs a border width and line style. The example adds a solid outline to the delivery card.
+### Class naming rules
 
-The utilities read color variables from their surrounding theme. Use `ThemeProvider` to preview light and dark styles within the same page.
+| Class | CSS Variable |
+| --- | --- |
+| `c-content-primary` ... `c-content-decorative` | `var(--c-sys-color-content-primary)` ... `var(--c-sys-color-content-decorative)` |
+| `c-surface-muted` ... `c-fill-strong` | `var(--c-sys-color-surface-muted)` ... `var(--c-sys-color-fill-strong)` |
+| `c-border-subtle` ... `c-border-strong` | `var(--c-sys-color-border-subtle)` ... `var(--c-sys-color-border-strong)` |
+| `c-surface-default` / `c-surface-page` / `c-surface-raised` | `var(--c-sys-color-surface-default)` / `var(--c-sys-color-surface-page)` / `var(--c-sys-color-surface-raised)` |
+
+## Basic examples
+
+### Fill
+
+<demo src="color-fill"></demo>
+
+## Applying colors
+
+### Border
+
+<demo src="color-border"></demo>
+
+### Text
+
+<demo src="color-text"></demo>
+
+### Background
+
+<demo src="color-background"></demo>

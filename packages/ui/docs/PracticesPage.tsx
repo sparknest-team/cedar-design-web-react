@@ -319,7 +319,7 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
 function renderInline(text: string): ReactNode[] {
   return text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((part, index) => {
     if (part.startsWith("`") && part.endsWith("`")) {
-      return <code key={index}>{part.slice(1, -1)}</code>;
+      return <code key={index} className="ds-md-code">{part.slice(1, -1)}</code>;
     }
     if (part.startsWith("**") && part.endsWith("**")) {
       return <strong key={index}>{part.slice(2, -2)}</strong>;
@@ -501,7 +501,7 @@ export function PracticesPage({ english, route }: { english: boolean; route: str
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {item.components.map((comp) => (
-                    <code key={comp} style={{ fontSize: 12 }}>
+                    <code key={comp} className="ds-md-code" style={{ fontSize: 12 }}>
                       {comp}
                     </code>
                   ))}
@@ -515,17 +515,17 @@ export function PracticesPage({ english, route }: { english: boolean; route: str
         {english ? (
           <ol>
             <li>
-              <strong>Prefer high-level semantic components</strong>: Use <code>FilterForm</code> for query bars,{" "}
-              <code>Section</code> / <code>Paper</code> for content regions, <code>Split</code> for resizable panes,{" "}
-              <code>PeopleSelect</code> for assignees, and <code>Scheduler</code> for calendar shifts.
+              <strong>Prefer high-level semantic components</strong>: Use <code className="ds-md-code">FilterForm</code> for query bars,{" "}
+              <code className="ds-md-code">Section</code> / <code className="ds-md-code">Paper</code> for content regions, <code className="ds-md-code">Split</code> for resizable panes,{" "}
+              <code className="ds-md-code">PeopleSelect</code> for assignees, and <code className="ds-md-code">Scheduler</code> for calendar shifts.
             </li>
             <li>
-              <strong>Clear overlay boundaries</strong>: Use <code>Dialog</code> for lightweight 1-3 field confirmations
-              or single-step forms; use <code>Drawer</code> for multi-section forms, timelines, or contextual dispatch.
+              <strong>Clear overlay boundaries</strong>: Use <code className="ds-md-code">Dialog</code> for lightweight 1-3 field confirmations
+              or single-step forms; use <code className="ds-md-code">Drawer</code> for multi-section forms, timelines, or contextual dispatch.
             </li>
             <li>
-              <strong>Complete state loops</strong>: Explicitly cover empty filters (<code>Empty</code>), secondary
-              confirmations (<code>Popconfirm</code>), and 403 / failure recovery (<code>Result</code>).
+              <strong>Complete state loops</strong>: Explicitly cover empty filters (<code className="ds-md-code">Empty</code>), secondary
+              confirmations (<code className="ds-md-code">Popconfirm</code>), and 403 / failure recovery (<code className="ds-md-code">Result</code>).
             </li>
             <li>
               <strong>Shared desktop & mobile mental model</strong>: Share the same 11 scenario categories and semantic
@@ -535,17 +535,17 @@ export function PracticesPage({ english, route }: { english: boolean; route: str
         ) : (
           <ol>
             <li>
-              <strong>优先使用高阶语义组件</strong>：筛选栏统一使用 <code>FilterForm</code>，内容分区使用{" "}
-              <code>Section</code> / <code>Paper</code>，左右分栏使用 <code>Split</code>，人员指派使用{" "}
-              <code>PeopleSelect</code>，排班排期使用 <code>Scheduler</code>，避免手写繁琐布局。
+              <strong>优先使用高阶语义组件</strong>：筛选栏统一使用 <code className="ds-md-code">FilterForm</code>，内容分区使用{" "}
+              <code className="ds-md-code">Section</code> / <code className="ds-md-code">Paper</code>，左右分栏使用 <code className="ds-md-code">Split</code>，人员指派使用{" "}
+              <code className="ds-md-code">PeopleSelect</code>，排班排期使用 <code className="ds-md-code">Scheduler</code>，避免手写繁琐布局。
             </li>
             <li>
-              <strong>浮层边界清晰</strong>：3 个字段以内的轻量确认或单步录入用 <code>Dialog</code>
-              ；含多分组表单、流转时间线或关联明细的上下文处置统一用 <code>Drawer</code>。
+              <strong>浮层边界清晰</strong>：3 个字段以内的轻量确认或单步录入用 <code className="ds-md-code">Dialog</code>
+              ；含多分组表单、流转时间线或关联明细的上下文处置统一用 <code className="ds-md-code">Drawer</code>。
             </li>
             <li>
-              <strong>状态闭环完备</strong>：列表、详情与表单均需显式覆盖筛选空态（<code>Empty</code>）、提交防重、二次确认（
-              <code>Popconfirm</code>）及 403/失败恢复（<code>Result</code>）。
+              <strong>状态闭环完备</strong>：列表、详情与表单均需显式覆盖筛选空态（<code className="ds-md-code">Empty</code>）、提交防重、二次确认（
+              <code className="ds-md-code">Popconfirm</code>）及 403/失败恢复（<code className="ds-md-code">Result</code>）。
             </li>
             <li>
               <strong>双端同源心智</strong>：与移动端 Maple 共享同一套 11 类业务场景分类与语义状态，桌面端聚焦批量治理与多维配置，移动端聚焦现场处置与触控流转。

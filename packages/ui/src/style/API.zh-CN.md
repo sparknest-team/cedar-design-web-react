@@ -1,6 +1,6 @@
 ## 样式入口
 
-在应用入口导入 `@cedar-design/ui-react/style` 或 `@cedar-design/ui-react/style.css`，即可加载组件样式、主题变量和内置工具类。按需引入单个组件时，可仅导入该组件自身的样式入口。下面的内置工具类均基于全量样式并自动读取当前主题变量，可通过 `ThemeProvider` 将亮色、暗色或变量覆盖限定在局部区域内。
+在应用入口导入 `@cedar-design/ui-react/style` 或 `@cedar-design/ui-react/style.css`，即可加载组件样式、`--c-*` 主题变量和内置语义工具类；按需引入单个组件样式（如 `@cedar-design/ui-react/button/style`）时也会自动带入基础主题变量与内置工具类。需要完整布局与间距原子类（如 `c-flex`、`c-p-16`）时，可配合 `@cedar-design/preset-unocss-react` 或 `@cedar-design/preset-tailwindcss-react` 使用。内置工具类可通过 `ThemeProvider` 将亮色、暗色或变量覆盖限定在局部区域内。
 
 ### 颜色与主题工具类
 
@@ -10,9 +10,9 @@
 | `c-content-secondary` | `color` | 二级次要文字颜色（读取 `--c-sys-color-content-secondary`）。 |
 | `c-content-tertiary` | `color` | 三级辅助文字颜色（读取 `--c-sys-color-content-tertiary`）。 |
 | `c-content-decorative` | `color` | 四级禁用或占位文字颜色（读取 `--c-sys-color-content-decorative`）。 |
-| `c-surface-default` | `background-color` | 纯白基础背景色（读取 `--c-sys-color-surface-default`）。 |
-| `c-surface-page` | `background-color` | 一级容器背景色（读取 `--c-sys-color-surface-page`）。 |
-| `c-surface-raised` | `background-color` | 二级次级容器背景色（读取 `--c-sys-color-surface-default`）。 |
+| `c-surface-default` | `background-color` | 常规卡片与容器表面底色（读取 `--c-sys-color-surface-default`）。 |
+| `c-surface-page` | `background-color` | 页面底层画布背景色（读取 `--c-sys-color-surface-page`）。 |
+| `c-surface-raised` | `background-color` | 抬升容器表面底色（读取 `--c-sys-color-surface-raised`）。 |
 | `c-surface-muted` | `background-color` | 一级填充背景色（读取 `--c-sys-color-surface-muted`）。 |
 | `c-fill-subtle` | `background-color` | 二级填充背景色（读取 `--c-sys-color-fill-subtle`）。 |
 | `c-fill-default` | `background-color` | 三级填充背景色（读取 `--c-sys-color-fill-default`）。 |

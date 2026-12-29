@@ -32,9 +32,13 @@ export default function I18nGuidePage({ english }: { english: boolean }) {
     <main className="ds-md-doc" lang={locale}>
       <h1 className="ds-md-heading ds-md-h1">{english ? "Internationalization" : "国际化"}</h1>
       <ComponentApi page="i18n" english={english} reference={english ? englishGuide : chineseGuide} />
+      <h2 id="i18n-example" className="ds-md-heading ds-md-h2">
+        {english ? "Change language within this example" : "切换示例内的组件语言"}
+      </h2>
       <section className="example-card">
-        <h2 id="i18n-example" className="ds-md-heading ds-md-h2">{english ? "Change language within this example" : "切换示例内的组件语言"}</h2>
-        <Demo />
+        <div className="docs-demo-content">
+          <Demo />
+        </div>
         <DemoSource locale={locale} source={english ? englishSource : chineseSource} collapsible />
       </section>
     </main>

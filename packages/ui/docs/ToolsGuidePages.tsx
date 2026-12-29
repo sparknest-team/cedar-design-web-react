@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import packageInfo from "../package.json" with { type: "json" };
+import { highlightCode } from "./highlight-code";
 import {
   docsAssetHref,
   docsHref,
@@ -51,7 +52,7 @@ const guides: Record<ToolsPageId, { "zh-CN": string; "en-US": string; prefix: st
 
 type MarkdownBlock =
   | { kind: "heading"; level: 1 | 2 | 3; id?: string; text: string }
-  | { kind: "code"; code: string }
+  | { kind: "code"; lang: string; code: string }
   | { kind: "blockquote"; text: string }
   | { kind: "list"; items: string[] }
   | { kind: "table"; headers: string[]; rows: string[][] }
@@ -115,6 +116,7 @@ function parseMarkdown(raw: string, prefix: string): MarkdownBlock[] {
     }
 
     if (trimmed.startsWith("```")) {
+      const lang = trimmed.slice(3).trim() || "ts";
       const codeLines: string[] = [];
       index += 1;
       while (index < lines.length && !lines[index].trim().startsWith("```")) {
@@ -122,7 +124,7 @@ function parseMarkdown(raw: string, prefix: string): MarkdownBlock[] {
         index += 1;
       }
       if (index < lines.length) index += 1;
-      blocks.push({ kind: "code", code: codeLines.join("\n") });
+      blocks.push({ kind: "code", lang, code: codeLines.join("\n") });
       continue;
     }
 
@@ -339,7 +341,7 @@ export function ToolsGuideView({ page, english }: { page: ToolsPageId; english: 
           case "code":
             return (
               <pre key={`code-${index}`} className="ds-md-pre" dir="ltr">
-                <code>{block.code}</code>
+                <code>{highlightCode(block.code, block.lang)}</code>
               </pre>
             );
           case "blockquote":
