@@ -69,7 +69,7 @@ const topics: Record<
     },
   },
   palette: {
-    heading: { "zh-CN": "色板", "en-US": "Color palette" },
+    heading: { "zh-CN": "色板 Palette", "en-US": "Palette" },
     reference: { "zh-CN": paletteChinese, "en-US": paletteEnglish },
     demo: {
       Component: { "zh-CN": StylePaletteDemoZh, "en-US": StylePaletteDemoEn },
@@ -77,7 +77,7 @@ const topics: Record<
     },
   },
   typography: {
-    heading: { "zh-CN": "排版样式", "en-US": "Typography styles" },
+    heading: { "zh-CN": "字体排版 Typography", "en-US": "Typography" },
     reference: { "zh-CN": typographyChinese, "en-US": typographyEnglish },
     demo: {
       Component: { "zh-CN": StyleTypographyDemoZh, "en-US": StyleTypographyDemoEn },
@@ -85,7 +85,7 @@ const topics: Record<
     },
   },
   elevation: {
-    heading: { "zh-CN": "阴影层级", "en-US": "Elevation" },
+    heading: { "zh-CN": "阴影与层级 Elevation", "en-US": "Elevation" },
     reference: { "zh-CN": elevationChinese, "en-US": elevationEnglish },
     demo: {
       Component: { "zh-CN": StyleElevationDemoZh, "en-US": StyleElevationDemoEn },
@@ -93,7 +93,7 @@ const topics: Record<
     },
   },
   "atomic-css": {
-    heading: { "zh-CN": "原子样式", "en-US": "Atomic CSS" },
+    heading: { "zh-CN": "原子化 CSS", "en-US": "Atomic CSS Setup" },
     reference: { "zh-CN": atomicCssChinese, "en-US": atomicCssEnglish },
     demo: {
       Component: { "zh-CN": AtomicCssDemoZh, "en-US": AtomicCssDemoEn },
@@ -101,7 +101,7 @@ const topics: Record<
     },
   },
   "atomic-usage": {
-    heading: { "zh-CN": "常用原子样式", "en-US": "Common utility recipes" },
+    heading: { "zh-CN": "常用写法", "en-US": "Common patterns" },
     reference: { "zh-CN": atomicUsageChinese, "en-US": atomicUsageEnglish },
     demo: {
       Component: { "zh-CN": AtomicUsageDemoZh, "en-US": AtomicUsageDemoEn },
@@ -120,7 +120,9 @@ export function StyleTopicLinks({ english }: { english: boolean }) {
     <ul>
       {styleTopics.map(topic => (
         <li key={topic}>
-          <a className="guide-link" data-docs-link href={docsHref(styleGuideRoute + "/" + topic, locale)}>{topics[topic].heading[locale]}</a>
+          <a className="ds-md-link" data-docs-link href={docsHref(styleGuideRoute + "/" + topic, locale)}>
+            {topics[topic].heading[locale]}
+          </a>
         </li>
       ))}
     </ul>
@@ -142,6 +144,14 @@ export function StyleTopicOutline({
     <>
       <p className="toc-title">{english ? "On this page" : "本页目录"}</p>
       <ComponentApiOutline page={"style-" + topic} english={english} activeId={activeId} reference={reference[locale]} />
+      {topic === "alignment" && (
+        <a
+          href="#alignment-visual-scenarios"
+          className={activeId === "alignment-visual-scenarios" ? "active" : undefined}
+        >
+          {english ? "Visual Scenario Comparisons" : "设计场景视觉对照"}
+        </a>
+      )}
       {demo && (
         <a href={`#style-${topic}-example`} className={activeId === `style-${topic}-example` ? "active" : undefined}>
           {english ? "Example" : "示例"}
@@ -156,18 +166,22 @@ export function StyleTopicPage({ english, topic }: { english: boolean; topic: St
   const { heading, reference, demo } = topics[topic];
   const Demo = demo?.Component[locale];
   return (
-    <main className="ds-md-doc" lang={locale}>
+    <main id={`style-${topic}`} className="ds-md-doc" lang={locale}>
       <h1 className="ds-md-heading ds-md-h1">{heading[locale]}</h1>
       <ComponentApi page={"style-" + topic} english={english} reference={reference[locale]} />
       {topic === "alignment" && <AlignmentVisuals english={english} />}
       {demo && Demo && (
-        <section className="example-card">
-          <h2 id={`style-${topic}-example`} className="ds-md-heading ds-md-h2">{english ? "Example" : "示例"}</h2>
-          <div className="docs-demo-content">
-            <Demo />
-          </div>
-          <DemoSource locale={locale} source={demo.source[locale]} collapsible />
-        </section>
+        <>
+          <h2 id={`style-${topic}-example`} className="ds-md-heading ds-md-h2">
+            {english ? "Example" : "示例"}
+          </h2>
+          <section className="example-card">
+            <div className="docs-demo-content">
+              <Demo />
+            </div>
+            <DemoSource locale={locale} source={demo.source[locale]} collapsible />
+          </section>
+        </>
       )}
     </main>
   );

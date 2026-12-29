@@ -66,3 +66,25 @@ it("renders nested API subheadings, Types, topic chapters, and CSS Variables in 
   expect(document.getElementById("layout-css-variables")?.textContent).toBe("CSS Variables");
   expect(screen.getAllByText("--c-layout-border-color").length).toBeGreaterThanOrEqual(1);
 });
+
+it("renders ::: tip, warning, and danger containers with .ds-container variants", () => {
+  const markdown = [
+    "## Guide Alerts",
+    "",
+    "::: tip Custom Tip",
+    "Use `ThemeProvider` for scoped overrides.",
+    ":::",
+    "",
+    "::: warning Migration Note",
+    "Avoid `babel-plugin-import`.",
+    ":::",
+    "",
+    "::: danger Internal Boundary",
+    "Never override `--c-internal-*` tokens.",
+    ":::",
+  ].join("\n");
+  const { container } = render(<ComponentApi page="alerts-check" english={true} reference={markdown} />);
+  expect(container.querySelectorAll(".ds-container")).toHaveLength(3);
+  expect(container.querySelector(".ds-container--warning")?.textContent).toContain("Migration Note");
+  expect(container.querySelector(".ds-container--danger")?.textContent).toContain("Internal Boundary");
+});

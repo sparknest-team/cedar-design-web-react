@@ -1,10 +1,18 @@
-Cedar React targets desktop and enterprise web applications on React 18.3+ / React 19. For touch-first mobile apps, use Maple React rather than scaling desktop viewports.
+Cedar targets desktop and enterprise web applications; Maple targets touch-first mobile applications. Choose the library that matches your input model and information density rather than scaling desktop viewports down for mobile. Check the installed package `peerDependencies` and verify behavior in your target browsers.
 
-## React and SSR compatibility
+## React version and SSR / RSC compatibility
 
-- **React peer range**: Continuously verified against **React 18.3.1+** and **React 19.x** (`peerDependencies`: `^18.3.1 || ^19.0.0`).
-- **SSR and hydration**: Components use `React.useId` and deterministic initial rendering for `renderToString` / `renderToPipeableStream` and client hydration.
-- **React Server Components (RSC)**: Interactive entries ship with the standard `"use client"` directive at the module boundary, ready for Next.js App Router and other RSC frameworks.
+- **React peer range**: Continuously verified against **React 18.3.1+** and **React 19.x** (`peerDependencies`: `^18.3.1 || ^19.0.0`). Under React 19.2 `<Activity>`, selection and text fields automatically abort in-flight async requests and discard uncommitted IME composition drafts when hidden.
+- **SSR and hydration**: Components rely on `React.useId` and deterministic initial markup, supporting `renderToString`, `renderToPipeableStream`, and client hydration with zero recoverable errors.
+- **Initial filtered Table rows in SSR**: When server-rendered HTML must apply a default table filter on first paint, pass column definitions through the `columns` prop with `filterable.defaultFilteredValue` rather than declaring columns solely via `<TableColumn>` JSX children.
+- **Next.js App Router (RSC)**: Every interactive module entry includes the standard `"use client"` directive at the top boundary, so components can be imported directly from root or public subpaths in Next.js 14–16+ App Router with static per-component CSS extraction.
+
+## Server-rendered overlays and portals
+
+Floating components such as `Dialog`, `Drawer`, `Popover`, `Tooltip`, and `Select` mount into `document.body` on the client via `createPortal`.
+
+- **Default portal behavior**: Because `document.body` does not exist in Node SSR, `body`-portalled popups mount cleanly after client hydration without corrupting document root hydration markers. Imperative service calls (`Dialog.confirm(...)`, `Drawer.open(...)`, `Message.info(...)`, `Notification.info(...)`) are safe side-effect-free no-ops on the server.
+- **Inline SSR markup**: When an initially open popup or preview stage (such as `ImagePreview`) must appear directly inside the server-rendered HTML string, set `popupContainer={false}` to render it inline in place.
 
 ## Standard ESM-first dual package format
 
@@ -25,14 +33,14 @@ Cedar React targets desktop and enterprise web applications on React 18.3+ / Rea
 | **Vite 5–8+** | Native | `unplugin-auto-import/vite` + `CedarResolver` | None |
 | **Rsbuild / Rspack** | Native | `unplugin-auto-import/rspack` + `CedarResolver` | None |
 | **Webpack 5** | Native | `unplugin-auto-import/webpack` + `CedarResolver` | None |
-| **Next.js 14–15+** | Native | Public subpath imports or `webpack` plugin | None |
+| **Next.js 14–16+** | Native | Public subpath imports or `webpack` plugin | None |
 | **Rollup / Rolldown** | Native | `unplugin-auto-import/rollup` + `CedarResolver` | None |
 
 ## Legacy Webpack 4 configuration
 
 Webpack 4 predates Node `"exports"` and `"type": "module"`: it ignores `package.json` `"exports"`, omits `.cjs` from default `resolve.extensions`, and enforces strict ESM resolution without Webpack 5's `fullySpecified: false` option.
 
-To integrate with an existing Webpack 4 application, merge the following resolution rules and aliases into your `webpack.config.js`:
+To integrate with an existing Webpack 4 application, merge the following resolution aliases, `javascript/auto` interop rule, and Babel rule into your CommonJS `webpack.config.cjs` / `webpack.config.js` (Cedar's own published JavaScript already targets ES2019):
 
 ```js
 const path = require("path");
@@ -43,6 +51,7 @@ const uiRoot = path.dirname(require.resolve("@cedar-design/ui-react/package.json
 const iconsRoot = path.dirname(require.resolve("@cedar-design/icons-react/package.json"));
 
 module.exports = {
+  mode: "production",
   resolve: {
     // 1. Include .mjs and .cjs in extension resolution
     extensions: [".mjs", ".js", ".cjs", ".jsx", ".ts", ".tsx", ".json"],
@@ -57,11 +66,26 @@ module.exports = {
   },
   module: {
     rules: [
+      { test: /\.css$/, use: ["style-loader", "css-loader"] },
       {
         // 3. Use javascript/auto so Webpack 4 handles "type": "module" ESM tree-shaking and CJS interop cleanly
         test: /\.[cm]?js$/,
         include: /node_modules\/@(cedar-design|maple-design|sparknest)/,
         type: "javascript/auto",
+      },
+      {
+        // 4. Transpile application code and third-party dependencies above ES2019 while preserving ESM
+        test: /\.[cm]?js$/,
+        exclude: file => file.startsWith(uiRoot + path.sep),
+        type: "javascript/auto",
+        use: {
+          loader: "babel-loader",
+          options: {
+            babelrc: false,
+            configFile: false,
+            presets: [["@babel/preset-env", { targets: { chrome: "70" }, modules: false }]],
+          },
+        },
       },
     ],
   },
@@ -74,5 +98,9 @@ module.exports = {
 };
 ```
 
-- **Transpiling third-party dependencies above ES2019**: If other packages in `node_modules` emit untranspiled `?.` or `??`, attach `babel-loader` (`@babel/preset-env` with `modules: false`) to the rule above. Component library artifacts themselves are precompiled to ES2019.
-- **Modern CSS capabilities**: Bundler compatibility does not polyfill modern CSS features such as `color-mix()` or `:has()` in legacy browser engines; always verify rendering in your target browsers.
+### Configuration details and scope
+
+- **Alias precedence**: Exact stylesheet aliases (`style$` and `reset.css$`) must appear before the `@cedar-design/ui-react` prefix alias so component subpaths (`@cedar-design/ui-react/button` and `@cedar-design/ui-react/button/style`) resolve directly inside `es/`.
+- **Syntax target vs. browser CSS support**: The `chrome: "70"` Babel target is strictly a syntax downleveling target for Webpack 4's Acorn parser. It does not supply runtime API polyfills or CSS fallbacks for modern features such as `color-mix()` or `:has()`; always test rendering in your target browsers.
+
+[LLM documentation](doc:guide/llms) · [Import on demand](doc:guide/import-on-demand) · [Maple Design Mobile](https://maple.show/react/)
