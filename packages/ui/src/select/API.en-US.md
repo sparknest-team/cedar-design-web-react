@@ -6,7 +6,7 @@ Import `Select` (along with declarative subcomponents `Select.Option` / `Option`
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `value` | Controlled selection managed with `onValueChange`. Numbers and strings keep separate identities; objects are matched by the key configured in `fieldNames.value`. | `SelectValue` | - |
+| `value` | Controlled selection managed with `onChange`. Numbers and strings keep separate identities; objects are matched by the key configured in `fieldNames.value`. | `SelectValue` | - |
 | `defaultValue` | Initial uncontrolled selection. Single selection starts at `''`; multiple selection uses an array and starts at `[]`. | `SelectValue` | `''` (single) / `[]` (multiple) |
 | `multiple` | Enables multiple selection mode. | `boolean` | `false` |
 | `editMode` | Editing mode. Defaults to `'direct'` for an anchored list; use `'click'` or `'dblclick'` to open a delayed popup editor. | `'direct' \| 'click' \| 'dblclick'` | `'direct'` |
@@ -82,7 +82,7 @@ In a searchable click editor, **Clear search** clears the query and returns focu
 | `renderLabel` | `(data: SelectOptionData) => ReactNode` | Customizes the selected option label or tag content. |
 | `renderTrigger` | `(scope: { value: SelectValue; text: string; open: boolean; buttonProps: ButtonHTMLAttributes<HTMLButtonElement> & { ref: Ref<HTMLButtonElement> } }) => ReactNode` | Customizes the direct trigger element. Spread the provided `buttonProps` onto your custom trigger button. |
 | `renderSelected` | `() => ReactNode` | Customizes the entire selected value display inside the field. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Customizes the clear button. Spread the provided `buttonProps` onto your custom clear button. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Customizes the clear button. Spread the provided `buttonProps` onto your custom clear button. |
 | `renderArrowIcon` | `(scope: { focus: boolean; menuOpen: boolean }) => ReactNode` | Customizes the dropdown arrow icon. |
 | `renderSearchIcon` | `() => ReactNode` | Customizes the search indicator icon when filtering. |
 | `renderEmpty` | `() => ReactNode` | Customizes the empty state shown when no options match. |
@@ -92,8 +92,7 @@ In a searchable click editor, **Clear search** clears the query and returns focu
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: SelectValue) => void` | Receives a committed selection. In direct mode, if a selection callback closes and reopens the list, the new list stays open with its own search query. |
-| `onChange` | `(value: SelectValue, event: Event) => void` | Receives a committed selection and the originating event after `onValueChange`. In direct mode, if a selection callback closes and reopens the list, the new list stays open with its own search query. |
+| `onChange` | `(value: SelectValue, event: Event) => void` | Receives a committed selection and the originating event. In direct mode, if a selection callback closes and reopens the list, the new list stays open with its own search query. |
 | `onOpenChange` | `(value: boolean) => void` | Fired when menu or delayed editor visibility changes. |
 | `onInputValueChange` | `(value: string) => void` | Fired immediately when the search query changes. |
 | `onSearch` | `(query: string) => void` | Fired when a debounced search runs. |
@@ -210,7 +209,7 @@ Pass an `(query, { signal }) => ...` loader directly to `options` without extra 
 `filterable` enables entering a search query, while `filterOption` controls only local matching and never sends network requests. With an `options` loader, remote results are not locally filtered a second time by default; with a static array, built-in local matching is enabled by default, so most callers do not need to configure `filterOption`.
 
 ```tsx
-<Select value={value} onValueChange={setValue} options={loadOptions} filterable />
+<Select value={value} onChange={setValue} options={loadOptions} filterable />
 ```
 
 In single-select mode, `emptyValue` accepts an explicit `null` (or `() => null`) so clearing publishes `null` unchanged; omitting `emptyValue` preserves the default empty value. The UI renders `null` as unselected blank state without converting ordinary empty-string search input into `null`. In confirmation popup editing (`needConfirm`), clearing updates the draft first and commits upon confirmation; without confirmation, clearing commits directly.

@@ -11,23 +11,22 @@ it("keeps cycles and shared references connected to each edited model snapshot",
   const person = { name: "Initial" };
   const source: Record<string, unknown> = { person, alias: person, integer: BigInt(13) };
   source.self = source;
-  const value = vi.fn<(model: Record<string, unknown>) => void>();
   const change = vi.fn<(model: Record<string, unknown>, field: string) => void>();
-  const view = render(<FilterForm fields={fields} fieldMap={fieldMap} value={source} onValueChange={value} onChange={change} />);
-  fireEvent.change(view.getByRole("textbox", { name: "Name" }), { target: { value: "Edited" } });
-  const proposal = value.mock.calls[0][0];
-  expect(proposal.self).toBe(proposal);
-  expect(proposal.person).not.toBe(person);
-  expect(proposal.person).toBe(proposal.alias);
-  expect(proposal.person).toEqual({ name: "Edited" });
-  expect(proposal.integer).toBe(BigInt(13));
-  (proposal.person as { name: string }).name = "Consumer edit";
+  const view = render(<FilterForm fields={fields} fieldMap={fieldMap} value={source} onChange={change} />);
+  const input = view.getByRole("textbox", { name: "Name" });
+  fireEvent.change(input, { target: { value: "Edited" } });
   act(() => vi.runAllTimers());
   const [published, field] = change.mock.calls[0];
   expect(field).toBe("person.name");
   expect(published.self).toBe(published);
+  expect(published.person).not.toBe(person);
   expect(published.person).toBe(published.alias);
   expect(published.person).toEqual({ name: "Edited" });
+  expect(published.integer).toBe(BigInt(13));
+  (published.person as { name: string }).name = "Consumer edit";
+  fireEvent.keyUp(input, { key: "Enter" });
+  const [republished] = change.mock.calls[1];
+  expect(republished.person).toEqual({ name: "Edited" });
   expect(person.name).toBe("Initial");
 });
 
@@ -54,16 +53,16 @@ it("adopts nested external edits to the same model object and cancels a stale no
 
 it("creates missing paths, preserves date values and cancels the delayed notification after Enter",()=>{
   vi.useFakeTimers();
-  const value=vi.fn(),change=vi.fn();
+  const change=vi.fn();
   const date=new Date(2025,1,2);
-  const view=render(<FilterForm fields={fields} fieldMap={fieldMap} defaultValue={{date}} onChange={change} onValueChange={value}/>);
+  const view=render(<FilterForm fields={fields} fieldMap={fieldMap} defaultValue={{date}} onChange={change}/>);
   const input=view.getByRole("textbox",{name:"Name"});
   fireEvent.change(input,{target:{value:"Ada"}});
-  expect(value.mock.lastCall?.[0]).toEqual({date,person:{name:"Ada"}});
-  expect(value.mock.lastCall?.[0].date).not.toBe(date);
   fireEvent.keyUp(input,{key:"Enter"});
   act(()=>vi.runAllTimers());
   expect(change).toHaveBeenCalledTimes(1);
+  expect(change.mock.lastCall?.[0]).toEqual({date,person:{name:"Ada"}});
+  expect(change.mock.lastCall?.[0].date).not.toBe(date);
   expect(change.mock.lastCall?.[1]).toBe("person.name");
 });
 it("retains a structurally equal controlled echo and invalidates an external replacement",()=>{
@@ -83,9 +82,9 @@ it("retains a structurally equal controlled echo and invalidates an external rep
 });
 it("applies registration defaults, hides unknown controls and only publishes a manual field on blur",()=>{
   vi.useFakeTimers();
-  const change=vi.fn(),notify=vi.fn(),ref=createRef<FilterFormInstance>();
+  const change=vi.fn(),ref=createRef<FilterFormInstance>();
   const view=render(<FilterForm ref={ref} fields={[{...fields[0],autoEmitChange:false},{field:"unknown",component:"missing"}]}
-    fieldMap={fieldMap} defaultValue={{person:{name:"Initial"}}} onValueChange={notify} onChange={change}/>);
+    fieldMap={fieldMap} defaultValue={{person:{name:"Initial"}}} onChange={change}/>);
   const input=view.getByPlaceholderText("Search");
   fireEvent.change(input,{target:{value:"Typed"}});
   act(()=>vi.runAllTimers());
@@ -93,8 +92,9 @@ it("applies registration defaults, hides unknown controls and only publishes a m
   fireEvent.blur(input);act(()=>vi.runAllTimers());
   expect(change).toHaveBeenCalledTimes(1);
   act(()=>ref.current!.formRef!.resetFields());
+  act(()=>vi.runAllTimers());
   expect((input as HTMLInputElement).value).toBe("Initial");
-  expect(notify).toHaveBeenCalledTimes(1);
+  expect(change).toHaveBeenCalledTimes(1);
 });
 
 it("only resolves registered names, including fields whose names also exist on Object.prototype", () => {
@@ -195,7 +195,7 @@ it("cancels pending notifications on unmount",()=>{
 
 it("ignores a cached editor's late changes and Enter while hidden, then accepts fresh edits", () => {
   vi.useFakeTimers();
-  const change = vi.fn(), notify = vi.fn();
+  const change = vi.fn();
   let edit: (value: string) => void = () => {};
   function Editor({ value, onChange, onKeyUp }: {
     value: string;
@@ -209,7 +209,7 @@ it("ignores a cached editor's late changes and Enter while hidden, then accepts 
   const fields = [{ field: "query", component: Editor }];
   const form = (mode: "visible" | "hidden") => <Activity mode={mode}>
     <FilterForm fields={fields} defaultValue={{ query: "Initial" }}
-      onChange={change} onValueChange={notify} />
+      onChange={change} />
   </Activity>;
   const view = render(form("visible"));
   const input = view.getByRole("textbox", { name: "Query" }) as HTMLInputElement;
@@ -221,7 +221,6 @@ it("ignores a cached editor's late changes and Enter while hidden, then accepts 
   fireEvent.keyUp(input, { key: "Enter" });
   act(() => vi.runAllTimers());
   expect(change).not.toHaveBeenCalled();
-  expect(notify.mock.calls).toEqual([[{ query: "Before hiding" }]]);
 
   view.rerender(form("visible"));
   expect(input.value).toBe("Before hiding");
@@ -229,7 +228,6 @@ it("ignores a cached editor's late changes and Enter while hidden, then accepts 
   fireEvent.keyUp(input, { key: "Enter" });
   act(() => vi.runAllTimers());
   expect(change).toHaveBeenCalledExactlyOnceWith({ query: "Fresh edit" }, "query");
-  expect(notify.mock.lastCall).toEqual([{ query: "Fresh edit" }]);
 });
 
 it("clears a previously absent Input field when the parent resets the model",()=>{

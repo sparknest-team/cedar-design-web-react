@@ -3,7 +3,8 @@ import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { emptyProps } from "./props";
 import { forwardRef, type HTMLAttributes, type ReactNode, createContext, useContext } from "react";
 import { componentSizes, type ComponentSize } from "../_utils/constant";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { emptyDefault } from "../locale/defaults/empty";
 import { useConfig } from "../config-provider/context";
 const RenderingConfiguredEmpty = createContext(false);
 
@@ -23,7 +24,7 @@ const EmptyControl = forwardRef<EmptyInstance, EmptyProps>(function Empty({
   description, imageUrl, alt = "", imageSize = "md", showIcon = true, showDescription = true,
   image, extra, children, className, style, ...attrs
 }, ref) {
-  const { t } = useI18n();
+  const { t } = useI18n(emptyDefault);
   const config = useConfig();
   const nested = useContext(RenderingConfiguredEmpty);
   const custom = children != null || image != null || extra != null || imageUrl || description;

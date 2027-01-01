@@ -86,7 +86,7 @@ it("clears current-only selection when a controlled owner accepts the new page",
   const { result, rerender } = renderHook(
     ({ page }: { page: number | undefined }) => {
       const pager = useTablePage(
-        { modelValue: page, defaultPageSize: 1 },
+        { value: page, defaultPageSize: 1 },
         request,
         size,
       );

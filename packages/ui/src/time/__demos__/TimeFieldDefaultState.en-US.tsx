@@ -13,7 +13,7 @@ export default function TimeFieldDefaultState() {
       <CTime
         aria-label="Controlled time"
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         open={open}
         onOpenChange={setOpen}
         format="HH:mm"

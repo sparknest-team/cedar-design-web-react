@@ -84,7 +84,7 @@
 
 ### 默认值与受控值
 
-`defaultValue` 初始化非受控值；显式传入 `value`、`open` 并配合 `onValueChange`、`onOpenChange` 进行受控管理。
+`defaultValue` 初始化非受控值；显式传入 `value`、`open` 并配合 `onChange`、`onOpenChange` 进行受控管理。
 
 <demo src="./__demos__/TimeFieldDefaultState.zh-CN.tsx"></demo>
 
@@ -104,7 +104,7 @@
 
 设置 `openTriggerTarget="icon"` 时，点击输入区可编辑或复制文本，仅右侧图标响应点击打开面板。
 
-<demo src="./__demos__/OpenTriggerTarget.zh-CN.tsx"></demo>
+<demo src="./__demos__/TriggerTarget.zh-CN.tsx"></demo>
 
 ## TimePicker {#time-picker}
 
@@ -152,6 +152,6 @@
 
 #### 纯面板确认与禁用选项
 
-纯面板默认确认后提交：选择时仅触发 `onSelect`，确认后才通过 `onValueChange` / `onChange` 更新值并触发 `onConfirm`；开启 `disableConfirm` 后有效选择立即提交。`hideDisabledOptions` 可隐藏禁用项，`renderExtra` 可定制底部附加说明，外部受控 `value` 更新会重置未提交草稿且不主动触发选择或变更事件。
+纯面板默认确认后提交：选择时仅触发 `onSelect`，确认后才通过 `onChange` 更新值并触发 `onConfirm`；开启 `disableConfirm` 后有效选择立即提交。`hideDisabledOptions` 可隐藏禁用项，`renderExtra` 可定制底部附加说明，外部受控 `value` 更新会重置未提交草稿且不主动触发选择或变更事件。
 
 <demo src="./__demos__/TimePanelDemo.zh-CN.tsx"></demo>

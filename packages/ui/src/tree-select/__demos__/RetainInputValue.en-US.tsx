@@ -24,7 +24,7 @@ export default function RetainInputValue() {
       <CTreeSelect
         aria-label="Clear query after selecting"
         value={cleared}
-        onValueChange={(next) => setCleared(toStringList(next))}
+        onChange={(next) => setCleared(toStringList(next))}
         inputValue={clearQuery}
         onInputValueChange={setClearQuery}
         data={data}
@@ -38,7 +38,7 @@ export default function RetainInputValue() {
       <CTreeSelect
         aria-label="Keep query after selecting"
         value={retained}
-        onValueChange={(next) => setRetained(toStringList(next))}
+        onChange={(next) => setRetained(toStringList(next))}
         inputValue={retainedQuery}
         onInputValueChange={setRetainedQuery}
         data={data}

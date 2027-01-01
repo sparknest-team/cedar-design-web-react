@@ -23,7 +23,7 @@ export default function InputFormFeedback() {
       >
         <CInput
           value={account}
-          onValueChange={(next) => setAccount(next ?? "")}
+          onChange={(next) => setAccount(next ?? "")}
           placeholder="Enter account"
           clearable
         />

@@ -121,7 +121,7 @@ export default function RecurrenceFollowing() {
       <CAlert>Click a meeting to edit this occurrence or all future occurrences. A Friday customer visit is protected unless you clear exceptions. Keep the original weekday when rescheduling.</CAlert>
       <CSpace wrap>
         <CButton onClick={reset}>Reset values</CButton>
-        <CCheckbox checked={reject} onValueChange={value => setReject(value === true)}>Simulate save failure</CCheckbox>
+        <CCheckbox checked={reject} onChange={value => setReject(value === true)}>Simulate save failure</CCheckbox>
         <CTag>{state.series.length} series · {state.exceptions.length} exceptions</CTag>
       </CSpace>
       <CSpace wrap>{state.series.map(item => <CTag key={item.event.id}>{item.event.title} · {item.rule.count ?? "Any"} times</CTag>)}</CSpace>
@@ -131,14 +131,14 @@ export default function RecurrenceFollowing() {
       <CDialog open={!!selected} onOpenChange={open => { if (!open) setSelected(undefined); }} title="Adjust recurrence" footer={false}>
         {draft && <CForm layout="vertical" onSubmit={() => save(false)}>
           <CFormItem label="Change range"><CSelect aria-label="Change range" value={scope} options={scopes}
-            onValueChange={value => { if (value === "single" || value === "following") setScope(value); }} /></CFormItem>
+            onChange={value => { if (value === "single" || value === "following") setScope(value); }} /></CFormItem>
           {scope === "following" && <CFormItem label="Future exceptions"><CSelect aria-label="Handle future exceptions" value={policy} options={policies}
-            onValueChange={value => { if (value === "discard" || value === "reject") setPolicy(value); }} /></CFormItem>}
-          <CFormItem label="Meeting title"><CInput aria-label="Meeting title" value={draft.title} onValueChange={value => setDraft({ ...draft, title: value ?? "" })} /></CFormItem>
+            onChange={value => { if (value === "discard" || value === "reject") setPolicy(value); }} /></CFormItem>}
+          <CFormItem label="Meeting title"><CInput aria-label="Meeting title" value={draft.title} onChange={value => setDraft({ ...draft, title: value ?? "" })} /></CFormItem>
           <CFormItem label="Start time"><CDate aria-label="Meeting start" value={draft.start} showTime valueFormat="Date"
-            onValueChange={value => setDraft({ ...draft, start: value instanceof Date ? value : undefined })} /></CFormItem>
+            onChange={value => setDraft({ ...draft, start: value instanceof Date ? value : undefined })} /></CFormItem>
           <CFormItem label="End time"><CDate aria-label="Meeting end" value={draft.end} showTime valueFormat="Date"
-            onValueChange={value => setDraft({ ...draft, end: value instanceof Date ? value : undefined })} /></CFormItem>
+            onChange={value => setDraft({ ...draft, end: value instanceof Date ? value : undefined })} /></CFormItem>
           {error && <CAlert status="danger">{error}</CAlert>}
           <CSpace wrap>
             <CButton status="primary" onClick={() => save(false)}>Save changes</CButton>

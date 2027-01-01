@@ -18,21 +18,23 @@ export default function SelectionEvents() {
 
   return (
     <CSpace direction="column" size={12} style={{ width: "100%" }}>
-      <CCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>只读：可聚焦，不可修改</CCheckbox>
-      <CCheckbox checked={disabled} onValueChange={(next) => setDisabled(next === true)}>禁用：释放焦点，不可修改</CCheckbox>
-      <CCheckbox checked={immediate} onValueChange={(next) => setImmediate(next === true)}>选择后立即提交</CCheckbox>
+      <CCheckbox checked={readOnly} onChange={(next) => setReadOnly(next === true)}>只读：可聚焦，不可修改</CCheckbox>
+      <CCheckbox checked={disabled} onChange={(next) => setDisabled(next === true)}>禁用：释放焦点，不可修改</CCheckbox>
+      <CCheckbox checked={immediate} onChange={(next) => setImmediate(next === true)}>选择后立即提交</CCheckbox>
       <p>select 记录草稿，change 记录提交；取消不改模型，清除返回 undefined。</p>
       <CTime
         aria-label="选择时间"
         value={value}
-        onValueChange={setValue}
         disableConfirm={immediate}
         readOnly={readOnly}
         disabled={disabled}
         format="HH:mm"
         clearable
         onSelect={(next, dates) => record("select", next, dates)}
-        onChange={(next, dates) => record("change", next, dates)}
+        onChange={(next, dates) => {
+          setValue(next);
+          record("change", next, dates);
+        }}
         onClear={() => record("clear")}
         onClick={() => record("click")}
         onOpenChange={(open) => record("open-change", open)}

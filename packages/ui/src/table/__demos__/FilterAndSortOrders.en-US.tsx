@@ -98,7 +98,7 @@ export default function FilterAndSortOrders() {
         <CSwitch
           aria-label="Align filter icon left"
           value={alignLeft}
-          onValueChange={(v) => setAlignLeft(v === true)}
+          onChange={(v) => setAlignLeft(v === true)}
         />
         <span>Filter icon align left: {String(alignLeft)}</span>
       </CSpace>

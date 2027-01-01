@@ -1,10 +1,10 @@
 import { useState } from "react";
-import type { SpaceAlign, SpaceDirection, SpaceJustify } from "@cedar-design/ui-react/space";
+import type { SpaceProps } from "@cedar-design/ui-react/space";
 
 export default function SpaceLayout() {
-  const [direction, setDirection] = useState<SpaceDirection>("row");
-  const [align, setAlign] = useState<SpaceAlign>("flex-start");
-  const [justify, setJustify] = useState<SpaceJustify>("flex-start");
+  const [direction, setDirection] = useState<NonNullable<SpaceProps["direction"]>>("row");
+  const [align, setAlign] = useState<NonNullable<SpaceProps["align"]>>("flex-start");
+  const [justify, setJustify] = useState<NonNullable<SpaceProps["justify"]>>("flex-start");
   return (
     <CSpace direction="column" size={16}>
       <CForm layout="vertical">
@@ -15,7 +15,7 @@ export default function SpaceLayout() {
             aria-label="direction"
             value={direction}
             options={["row", "column"].map((value) => ({ label: value, value }))}
-            onValueChange={(value) => setDirection(value as SpaceDirection)}
+            onChange={(value) => setDirection(value as NonNullable<SpaceProps["direction"]>)}
           />
         </CFormItem>
         <CFormItem layout="vertical" size="sm" label="align">
@@ -28,7 +28,7 @@ export default function SpaceLayout() {
               label: value,
               value,
             }))}
-            onValueChange={(value) => setAlign(value as SpaceAlign)}
+            onChange={(value) => setAlign(value as NonNullable<SpaceProps["align"]>)}
           />
         </CFormItem>
         <CFormItem layout="vertical" size="sm" label="justify">
@@ -44,7 +44,7 @@ export default function SpaceLayout() {
               "space-between",
               "space-evenly",
             ].map((value) => ({ label: value, value }))}
-            onValueChange={(value) => setJustify(value as SpaceJustify)}
+            onChange={(value) => setJustify(value as NonNullable<SpaceProps["justify"]>)}
           />
         </CFormItem>
       </CForm>

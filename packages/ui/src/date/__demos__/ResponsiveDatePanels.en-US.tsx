@@ -28,7 +28,7 @@ export default function ResponsiveDatePanels() {
           size="sm"
           options={[...positions]}
           value={position}
-          onValueChange={(next) => setPosition(next as typeof position)}
+          onChange={(next) => setPosition(next as typeof position)}
         />
       </CFormItem>
 
@@ -47,7 +47,7 @@ export default function ResponsiveDatePanels() {
           shortcuts={shortcuts}
           shortcutsPosition={position}
           disableConfirm={false}
-          onValueChange={(value) => {
+          onChange={(value) => {
             if (typeof value === "string") setSelected(value);
           }}
         />
@@ -61,7 +61,7 @@ export default function ResponsiveDatePanels() {
           shortcuts={rangeShortcuts}
           shortcutsPosition={position}
           disableConfirm={false}
-          onValueChange={(value) => {
+          onChange={(value) => {
             if (Array.isArray(value) && value.every((part): part is string => typeof part === "string")) {
               setSelectedRange(value);
             }

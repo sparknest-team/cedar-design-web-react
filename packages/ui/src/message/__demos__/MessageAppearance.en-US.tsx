@@ -24,16 +24,16 @@ export default function MessageAppearance() {
 
   return <CSpace direction="column">
     <CRadioGroup aria-label="Message variant" value={variant} options={messageVariants.map(value => ({ label: value, value }))}
-      onValueChange={next => setVariant(next as MessageVariant)} />
+      onChange={next => setVariant(next as MessageVariant)} />
     <CRadioGroup aria-label="Message status" value={status} options={messageStatuses.map(value => ({ label: value, value }))}
-      onValueChange={next => setStatus(next as MessageStatus)} />
-    <CCheckbox checked={loading} onValueChange={next => setLoading(next === true)}>Show loading icon</CCheckbox>
+      onChange={next => setStatus(next as MessageStatus)} />
+    <CCheckbox checked={loading} onChange={next => setLoading(next === true)}>Show loading icon</CCheckbox>
     {loading && <CFormItem label="Loading duration (seconds, 0 keeps the message open)">
-      <CInputNumber aria-label="Loading duration (seconds, 0 keeps the message open)" min={0} step={0.5} value={seconds} onValueChange={setSeconds} />
+      <CInputNumber aria-label="Loading duration (seconds, 0 keeps the message open)" min={0} step={0.5} value={seconds} onChange={setSeconds} />
     </CFormItem>}
-    <CCheckbox checked={overlay} onValueChange={next => setOverlay(next === true)}>Show overlay</CCheckbox>
+    <CCheckbox checked={overlay} onChange={next => setOverlay(next === true)}>Show overlay</CCheckbox>
     {overlay && <CFormItem label="Overlay opacity">
-      <CInputNumber aria-label="Overlay opacity" min={0} max={1} step={0.1} value={opacity} onValueChange={setOpacity} />
+      <CInputNumber aria-label="Overlay opacity" min={0} max={1} step={0.1} value={opacity} onChange={setOpacity} />
     </CFormItem>}
     <CButton onClick={showMessage}>Show message</CButton>
   </CSpace>;

@@ -56,7 +56,7 @@ export default function TrailMaps() {
         <CButton onClick={() => CImage.preview({ src: maps[1], previewedImgProps: { alt: "Lake trail" } })}>Preview the lake map</CButton>
       </CSpace>
       <CImagePreviewGroup images={maps} open={open} onOpenChange={setOpen} loop
-        indicator={({ imageNumber, length }) => <span className="c-image-preview__indicator" dir="ltr">{imageNumber} / {length}</span>}
+        indicator={({ index, length }) => <span className="c-image-preview__indicator" dir="ltr">{index + 1} / {length}</span>}
       />
     </>
   );
@@ -94,10 +94,10 @@ export default function FabricSample() {
 
 | Entry | Usage |
 | --- | --- |
-| Image | Use `previewSrc` for a separate high-resolution source and `fallbackSrc` when the thumbnail fails. A ref exposes `showPreview()`. |
-| ImagePreview | Use `open` with `onOpenChange` for controlled visibility or `defaultOpen` for local state. The ref exposes open, close, reset, zoomTo, zoomIn, zoomOut, rotateLeft, rotateRight and toggleFullscreen. |
-| ImagePreviewGroup | Supply `images` or register nested Image components. The first image is number 1. Use `value` with `onChange(next, previous)` for controlled selection. Its ref also provides prev, next and to. |
-| Image.preview | Accepts a URL, URL array or options object. It returns a handle in the browser. Opening another preview retires the previous handle. The service exposes close, setDefaultOptions and resetDefaultOptions. |
+| Image | Use `previewSrc` for a separate high-resolution source and `fallbackSrc` when the thumbnail fails. For private storage, pass `resolveUrl` (`'thumbnail' \| 'preview' \| 'download'`) for on-demand signing, automatic preview URL reuse across close/reopen, and single 403 refresh, `beforeDownload` for async download validation or cross-origin `fetch -> Blob -> return false` local saving when `Content-Disposition: attachment` is absent, and `onDownload` for lossless analytics. A ref exposes `showPreview()`. |
+| ImagePreview | Use `open` with `onOpenChange` for controlled visibility or `defaultOpen` for local state. Supports `resolveUrl`, `beforeDownload` (auto-disabling the download button while pending), and `onDownload`. The ref exposes open, close, reset, zoomTo, zoomIn, zoomOut, rotateLeft, rotateRight and toggleFullscreen. |
+| ImagePreviewGroup | Supply `images` or register nested Image components. Image indices are 0-based. Use `value` with `onChange(index, previousIndex)` for controlled selection; `actions`, `extra`, and group-level `resolveUrl`, `beforeDownload`, and `onDownload` all receive 0-based `index` (preferring registered child Image handlers first). Its ref also provides prev, next and to. |
+| Image.preview | Accepts a URL, URL array or options object (including 0-based `resolveUrl`, `beforeDownload`, and `onDownload`). It returns a handle in the browser. Opening another preview retires the previous handle. The service exposes close, setDefaultOptions and resetDefaultOptions. |
 
 See [all image examples](EXAMPLES.en-US.md) for thumbnail state, preview controls, groups, and lifecycle.
 

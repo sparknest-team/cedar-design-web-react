@@ -26,7 +26,7 @@ export default function CalendarCustomCell() {
     <CConfigProvider locale={cedarEnUS}>
       <CCalendar
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         renderCell={({ year, month, date }) => {
           const list = items[key(year, month, date)];
           if (!list) return null;

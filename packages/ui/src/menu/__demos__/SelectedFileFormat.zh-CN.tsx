@@ -14,8 +14,8 @@ export default function SelectedFileFormat() {
   return (
     <CSpace direction="column">
       <CMenu
-        modelValue={active}
-        onModelValueChange={setActive}
+        value={active}
+        onChange={setActive}
         options={options}
         onSelect={(_value, option) => {
           setSelectedLabel(String(option.label ?? ""));

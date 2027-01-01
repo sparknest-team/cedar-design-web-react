@@ -3,7 +3,8 @@ import { useConfig } from "../config-provider/context";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { createNamespace, type ComponentSize } from "../_utils/constant";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { paginationDefault } from "../locale/defaults/pagination";
 import { IconCheck } from "@cedar-design/icons-react/icon-check";
 import { IconDown } from "@cedar-design/icons-react/icon-down";
 import { FieldDecorator } from "../field-decorator";
@@ -39,7 +40,7 @@ export function PageOptions({
   const { n } = createNamespace("pagination", prefixCls);
   const { n: sf } = createNamespace("selection-field", prefixCls);
   const selectPrefix = createNamespace("select", prefixCls).n();
-  const { t } = useI18n();
+  const { t } = useI18n(paginationDefault);
   const label = t("pagination.countPerPage");
   const values = sizeOptions.filter(
     (value) => Number.isInteger(value) && value > 0,

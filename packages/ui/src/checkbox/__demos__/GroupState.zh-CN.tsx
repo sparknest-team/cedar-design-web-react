@@ -15,14 +15,14 @@ export default function GroupState() {
     </div>
     <div>
       <p>受控：父级接受更新 {JSON.stringify(accepted)}</p>
-      <CCheckbox.Group value={accepted} onValueChange={setAccepted} options={options} readOnly={readOnly} />
+      <CCheckbox.Group value={accepted} onChange={setAccepted} options={options} readOnly={readOnly} />
       <CButton size="sm" onClick={() => setReadOnly(previous => !previous)}>
         {readOnly ? "解除只读" : "设为只读"}
       </CButton>
     </div>
     <div>
       <p>父级拒绝更新：仅记录提议 {JSON.stringify(proposed)}</p>
-      <CCheckbox.Group value={[]} onValueChange={setProposed} options={options} />
+      <CCheckbox.Group value={[]} onChange={setProposed} options={options} />
     </div>
   </CSpace>;
 }

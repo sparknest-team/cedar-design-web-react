@@ -18,12 +18,12 @@ export default function DateRangePickerQuarter() {
           { label: "按起止", value: "endpoint" },
           { label: "依次选起止", value: "part" },
         ]}
-        onValueChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
+        onChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
       />
       <CDateRangePicker
         disableConfirm={false}
         value={quarters}
-        onValueChange={setQuarters}
+        onChange={setQuarters}
         type="quarter"
         rangeGrouping={grouping}
         renderExtra={() => <small>报表按自然季度汇总。</small>}

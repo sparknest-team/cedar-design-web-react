@@ -6,7 +6,7 @@ export default function DemoParcelNumbersDemo() {
       <label htmlFor="feedback">反馈内容</label>
       <CTextarea
         value={value}
-        onValueChange={(next) => setValue(next ?? "")}
+        onChange={(next) => setValue(next ?? "")}
         aria-label="反馈内容"
         rows={4}
         id="feedback"

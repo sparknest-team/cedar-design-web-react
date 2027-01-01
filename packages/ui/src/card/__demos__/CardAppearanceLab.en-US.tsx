@@ -32,7 +32,7 @@ export default function CardAppearanceLab() {
             ]}
             variant="enclosed"
             size="sm"
-            onValueChange={next => {
+            onChange={next => {
               if (next === "default" || next === "outline" || next === "tonal") setVariant(next);
             }}
           />
@@ -50,7 +50,7 @@ export default function CardAppearanceLab() {
             ]}
             variant="enclosed"
             size="sm"
-            onValueChange={next => {
+            onChange={next => {
               if (next === "xs" || next === "sm" || next === "md" || next === "lg" || next === "xl") setSize(next);
             }}
           />
@@ -64,7 +64,7 @@ export default function CardAppearanceLab() {
               { label: "2", value: 2 },
               { label: "6", value: 6 },
             ]}
-            onValueChange={next => {
+            onChange={next => {
               if (typeof next === "number") setElevation(next);
             }}
           />
@@ -81,7 +81,7 @@ export default function CardAppearanceLab() {
           label: field.name,
           value: field.name,
         }))}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "variant" || next === "size" || next === "elevation") setCompareAxis(next);
         }}
       />

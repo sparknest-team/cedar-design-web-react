@@ -13,10 +13,10 @@ const data:TransferItem[]=[
 ];
 const base={sourceTitle:"Available",targetTitle:"Selected",clearText:"Clear",data};
 
-it("reports direct source selections through both callbacks in order", () => {
+it("reports direct source selections through onChange in order", () => {
   const report = vi.fn();
   const view = render(<Transfer {...base} defaultValue={[{value:"a"}]}
-    onValueChange={value => report("model", value)} onChange={value => report("change", value)}/>);
+    onChange={value => report("change", value)}/>);
   const numeric = view.getByRole("checkbox", {name:"Numeric"}) as HTMLInputElement;
   const string = view.getByRole("checkbox", {name:"String"}) as HTMLInputElement;
   fireEvent.click(numeric);
@@ -24,13 +24,13 @@ it("reports direct source selections through both callbacks in order", () => {
   const added = [{value:0, fixed:"left"}, {value:"a"}];
   const both = [...added, {value:"0", fixed:"right"}];
   expect(report.mock.calls).toEqual([
-    ["model", added], ["change", added], ["model", both], ["change", both],
+    ["change", added], ["change", both],
   ]);
   expect(numeric.checked).toBe(true);
   expect(string.checked).toBe(true);
 });
 
-it.each([false, true])("publishes only the newest target after another selection in onValueChange (controlled=%s)", controlled => {
+it.each([false, true])("applies a nested selection triggered inside onChange against the latest target (controlled=%s)", controlled => {
   const notify = vi.fn();
   const added = [{value: 0, fixed: "left"}];
   const both = [...added, {value: "0", fixed: "right"}];
@@ -39,12 +39,11 @@ it.each([false, true])("publishes only the newest target after another selection
   function Owner() {
     const [targets, setTargets] = useState<TransferTargetItem[] | null>([]);
     return <Transfer {...base} {...(controlled ? {value: targets} : {})}
-      onValueChange={next => {
-        notify("model", next);
+      onChange={next => {
+        notify("change", next);
         if (controlled) flushSync(() => setTargets(next));
         if (next?.length === 1 && next[0].value === 0) chooseString?.();
-      }}
-      onChange={next => notify("change", next)} />;
+      }} />;
   }
 
   const view = render(<Owner />);
@@ -53,7 +52,7 @@ it.each([false, true])("publishes only the newest target after another selection
   chooseString = () => fireEvent.click(string);
   fireEvent.click(numeric);
 
-  expect(notify.mock.calls).toEqual([["model", added], ["model", both], ["change", both]]);
+  expect(notify.mock.calls).toEqual([["change", added], ["change", both]]);
   expect([numeric.checked, string.checked]).toEqual([true, true]);
 });
 

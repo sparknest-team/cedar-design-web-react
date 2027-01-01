@@ -90,7 +90,7 @@ function RemoteSelect({ remote, dimensionId, excludeDimensions, resources, label
   return <Select editMode="direct" multiple clearable filterable filterOption={false} searchDelay={0} disabled={disabled}
     aria-label={label} placeholder={label} value={[...value]} options={[...options.values()].map(item => ({
       value: item.id, label: known.get(item.id)?.label ?? item.label, disabled: known.get(item.id)?.disabled ?? item.disabled,
-    }))} loading={!!page.loading && page.cursor === undefined} onValueChange={next => onChange(Array.isArray(next) ? next.map(String) : [])}
+    }))} loading={!!page.loading && page.cursor === undefined} onChange={next => onChange(Array.isArray(next) ? next.map(String) : [])}
     onOpenChange={next => { open.current = next; if (next) { void remote.resolveSelected(value); void load(""); } else { controller.current?.abort(); setPage({}); } }}
     onSearch={text => { if (text !== query.current) void load(text); }} onDropdownReachBottom={() => { if (!page.failed) more(); }}
     showFooterOnEmpty footer={page.failed || page.cursor ? <Button variant="text" disabled={disabled || page.loading} onClick={event => { event.stopPropagation(); more(); }}>

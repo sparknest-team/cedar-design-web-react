@@ -14,7 +14,7 @@ export default function VirtualReportTransfer() {
   return (
     <CTransfer
       value={value}
-      onValueChange={setValue}
+      onChange={setValue}
       data={data}
       virtualScroll
       sourceFilterable

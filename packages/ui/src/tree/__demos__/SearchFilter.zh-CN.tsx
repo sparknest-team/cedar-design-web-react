@@ -30,13 +30,13 @@ export default function SearchFilter() {
       <CInput
         aria-label="按名称搜索节点"
         value={query}
-        onValueChange={(next) => setQuery(next ?? "")}
+        onChange={(next) => setQuery(next ?? "")}
         placeholder="搜索节点"
         clearable
       />
       <CCheckbox
         checked={enabledOnly}
-        onValueChange={(next) => setEnabledOnly(Boolean(next))}
+        onChange={(next) => setEnabledOnly(Boolean(next))}
       >
         仅显示未禁用节点 (filterTreeNode)
       </CCheckbox>

@@ -631,6 +631,13 @@ export default function Docs() {
               {entry.label}
             </a>
           ))}
+          <a
+            href="https://themes.cedar.show/react/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {temporalEnglish ? "Themes" : "主题广场"}
+          </a>
         </DocsNavigation>
         <div className="site-actions">
           <DocsSearch

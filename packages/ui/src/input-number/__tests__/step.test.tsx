@@ -19,7 +19,7 @@ it.each(["readonly", "fieldset", "limit", "controlled value"] as const)(
       const [focused, setFocused] = useState(false);
       return <fieldset><InputNumber editMode="direct" value={focused && state === "controlled value" ? 7 : 2}
         max={focused && state === "limit" ? 2 : undefined} readOnly={focused && state === "readonly"}
-        plus="Increase quantity" onValueChange={updates} onStep={stepped}
+        plus="Increase quantity" onChange={(val) => updates(val)} onStep={stepped}
         onFocus={event => {
           if (state === "fieldset") {
             const fieldset = (event.currentTarget as HTMLElement).closest("fieldset") as HTMLFieldSetElement;
@@ -42,7 +42,7 @@ it.each(["readonly", "fieldset", "limit", "controlled value"] as const)(
 it("focuses the native input, repeats after 800 ms then every 150 ms and stops on outside release", () => {
   vi.useFakeTimers();
   const change = vi.fn();
-  render(<NumberField defaultValue={0} onChange={change} plus="Add"/>);
+  render(<NumberField defaultValue={0} onChange={(val) => change(val)} plus="Add"/>);
   const add = screen.getByText("Add").closest("button")!;
   down(add);
   expect(document.activeElement).toBe(screen.getByRole("spinbutton"));
@@ -60,7 +60,7 @@ it("focuses the native input, repeats after 800 ms then every 150 ms and stops o
 it("keeps the repeat owned by the initiating pointer until that pointer is released", () => {
   vi.useFakeTimers();
   const change = vi.fn();
-  render(<NumberField defaultValue={0} onChange={change} plus="Add" />);
+  render(<NumberField defaultValue={0} onChange={(val) => change(val)} plus="Add" />);
   const button = screen.getByText("Add").closest("button")!;
   function pointer(target: EventTarget, type: string, pointerId: number) {
     const event = new MouseEvent(type, {button: 0, bubbles: true, cancelable: true});
@@ -81,7 +81,7 @@ it("keeps the repeat owned by the initiating pointer until that pointer is relea
 it("stops repeating when the native fieldset is disabled, and waits for a new press after enabling", () => {
   vi.useFakeTimers();
   const change = vi.fn();
-  const view = render(<fieldset><NumberField defaultValue={0} onChange={change} plus="Add" /></fieldset>);
+  const view = render(<fieldset><NumberField defaultValue={0} onChange={(val) => change(val)} plus="Add" /></fieldset>);
   const fieldset = view.container.querySelector("fieldset")!;
   const button = screen.getByText("Add").closest("button")!;
   down(button);
@@ -103,7 +103,7 @@ it("stops repeating when the native fieldset is disabled, and waits for a new pr
 it("cancels a hold when the fieldset is disabled and re-enabled between ticks", async () => {
   vi.useFakeTimers();
   const change = vi.fn();
-  const view = render(<fieldset><NumberField defaultValue={0} onChange={change} plus="Add" /></fieldset>);
+  const view = render(<fieldset><NumberField defaultValue={0} onChange={(val) => change(val)} plus="Add" /></fieldset>);
   const fieldset = view.container.querySelector("fieldset")!;
   down(screen.getByText("Add").closest("button")!);
   await act(async () => { fieldset.disabled = true; });
@@ -115,12 +115,12 @@ it("cancels a hold when the fieldset is disabled and re-enabled between ticks", 
 it.each(["blur","field-blur","disable","readonly","unmount"] as const)("releases the repeat timer on %s", reason => {
   vi.useFakeTimers();
   const change = vi.fn();
-  const v = render(<NumberField defaultValue={0} onChange={change} plus="Add"/>);
+  const v = render(<NumberField defaultValue={0} onChange={(val) => change(val)} plus="Add"/>);
   down(screen.getByText("Add").closest("button")!);
   if (reason === "blur") fireEvent.blur(window);
   else if (reason === "field-blur") act(() => (screen.getByRole("spinbutton") as HTMLElement).blur());
-  else if (reason === "disable") v.rerender(<NumberField disabled onChange={change} plus="Add"/>);
-  else if (reason === "readonly") v.rerender(<NumberField readOnly onChange={change} plus="Add"/>);
+  else if (reason === "disable") v.rerender(<NumberField disabled onChange={(val) => change(val)} plus="Add"/>);
+  else if (reason === "readonly") v.rerender(<NumberField readOnly onChange={(val) => change(val)} plus="Add"/>);
   else v.unmount();
   advance(1400);
   expect(change.mock.calls.map(c=>c[0])).toEqual([1]);
@@ -141,7 +141,7 @@ it("supports button and input layouts, hides readonly buttons and honors directi
 it.each(["keyboard", "accessible click", "opposite press", "configuration"] as const)("retires an existing repeat on %s", reason => {
   vi.useFakeTimers();
   const change = vi.fn();
-  const props = {defaultValue: 0, onChange: change, plus: "Add", minus: "Subtract"};
+  const props = {defaultValue: 0, onChange: (val: unknown) => change(val), plus: "Add", minus: "Subtract"};
   const view = render(<NumberField {...props} />);
   down(screen.getByText("Add").closest("button")!);
   advance(500);

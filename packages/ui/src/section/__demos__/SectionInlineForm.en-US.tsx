@@ -9,13 +9,13 @@ export default function SectionInlineForm() {
         <CFormItem field="name" label="Name">
           <CInput
             value={model.name}
-            onValueChange={(name) => setModel((prev) => ({ ...prev, name: name ?? "" }))}
+            onChange={(name) => setModel((prev) => ({ ...prev, name: name ?? "" }))}
           />
         </CFormItem>
         <CFormItem field="department" label="Team">
           <CInput
             value={model.department}
-            onValueChange={(department) =>
+            onChange={(department) =>
               setModel((prev) => ({ ...prev, department: department ?? "" }))
             }
           />

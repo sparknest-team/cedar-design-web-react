@@ -5,7 +5,7 @@ const statuses: StepStatus[] = ["wait", "process", "finish", "error"];
 
 export default function StepsControlledNavigation() {
   const [status, setStatus] = useState<StepStatus>("process");
-  const [current, setCurrent] = useState(1);
+  const [current, setCurrent] = useState(0);
   return (
     <div>
       <CRadioGroup
@@ -14,9 +14,9 @@ export default function StepsControlledNavigation() {
         style={{ marginBottom: 16 }}
         value={status}
         options={statuses}
-        onValueChange={(value) => setStatus(value as StepStatus)}
+        onChange={(value) => setStatus(value as StepStatus)}
       />
-      <CSteps status={status} changeable modelValue={current} onValueChange={setCurrent}>
+      <CSteps status={status} changeable value={current} onChange={setCurrent}>
         <CSteps.Step title="Succeeded" description="This is a description" />
         <CSteps.Step title="Processing" description="This is a description" />
         <CSteps.Step title="Pending" description="This is a description" />
@@ -30,19 +30,19 @@ export default function StepsControlledNavigation() {
           color: "#C2C7CC",
         }}
       >
-        <div style={{ lineHeight: "160px" }}>Step{current} Content</div>
+        <div style={{ lineHeight: "160px" }}>Step {current + 1} Content</div>
         <CSpace size="lg">
           <CButton
             status="secondary"
-            disabled={current === 1}
-            onClick={() => setCurrent((value) => Math.max(1, value - 1))}
+            disabled={current === 0}
+            onClick={() => setCurrent((value) => Math.max(0, value - 1))}
           >
             <CIconLeft /> Back
           </CButton>
           <CButton
             status="primary"
-            disabled={current === 3}
-            onClick={() => setCurrent((value) => Math.min(3, value + 1))}
+            disabled={current === 2}
+            onClick={() => setCurrent((value) => Math.min(2, value + 1))}
           >
             Next <CIconRight />
           </CButton>

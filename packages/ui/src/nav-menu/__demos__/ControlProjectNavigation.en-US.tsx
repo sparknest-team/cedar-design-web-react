@@ -51,7 +51,7 @@ export default function ControlProjectNavigation() {
         options={options}
         value={selected}
         expandedKeys={expanded}
-        onValueChange={select}
+        onChange={select}
         onExpandedKeysChange={expand}
       />
       <p aria-live="polite">

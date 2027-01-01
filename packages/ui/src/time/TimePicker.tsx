@@ -9,7 +9,8 @@ import { RangeClockPanel } from "./RangeClockPanel";
 import { RangeEndpointContext } from "./range-endpoint";
 import { Button } from "../button";
 import { useConfig } from "../config-provider/context";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { datePickerDefault } from "../locale/defaults/date-picker";
 import { TimeColumns, moveRangeFocus } from "./TimeColumns";
 import type { ListRules } from "./time-columns";
 import { getTimeCommitValue } from "./time-commit";
@@ -31,13 +32,13 @@ interface Actions<T> { value?: T; canConfirm:boolean; confirm():boolean }
 interface SingleProps extends PanelProps {
   rangeGrouping?:never;
   type?:"time"; value?:TimeValue; defaultValue?:TimeValue;
-  onSelect?:SingleEvent; onChange?:SingleEvent; onValueChange?: (value: string) => void; onConfirm?:SingleEvent;
+  onSelect?:SingleEvent; onChange?:SingleEvent; onConfirm?:SingleEvent;
   renderActions?:(scope:Actions<TimeValue>)=>ReactNode;
 }
 export interface TimeRangePickerProps extends PanelProps {
   rangeGrouping?:"endpoint" | "part";
   value?:RangeDraft; defaultValue?:RangeDraft;
-  onSelect?:RangeSelect; onChange?:RangeCommit; onValueChange?: (value: string[]) => void; onConfirm?:RangeCommit;
+  onSelect?:RangeSelect; onChange?:RangeCommit; onConfirm?:RangeCommit;
   renderActions?:(scope:Actions<RangeDraft>)=>ReactNode;
 }
 export type TimePickerProps = SingleProps | (TimeRangePickerProps & {type:"time-range"});
@@ -52,11 +53,11 @@ export const HostedTimePanel = createContext<(() => boolean) | undefined>(undefi
 const PickerControl = forwardRef<HTMLDivElement, TimePickerProps>(function TimePicker(props, ref) {
   const {type="time",value,defaultValue,readOnly,disabled,disableConfirm,showNextDay,rangeGrouping="part",renderExtra,format,use12Hours,
     defaultFormat,step,min,max,disabledHours,disabledMinutes,disabledSeconds,hideDisabledOptions,className,
-    onSelect:_select,onValueChange:_update,onChange:_change,onConfirm:_confirm,renderActions:_actions,...attrs}=props;
+    onSelect:_select,onChange:_change,onConfirm:_confirm,renderActions:_actions,...attrs}=props;
   const rules={format,defaultFormat,use12Hours,step,min,max,disabledHours,disabledMinutes,disabledSeconds,hideDisabledOptions,disabled:disabled||readOnly,showNextDay};
-  const {t}=useI18n();
+  const {t}=useI18n(datePickerDefault);
   const prefix = (useConfig().prefixCls ?? "c") + "-timepicker";
-  const controlled=Object.hasOwn(props,"value");
+  const controlled=props.value!==undefined;
   const [local,setLocal]=useState<Draft>(() => controlled ? undefined : cloneEditorValue(defaultValue));
   if (controlled && local !== undefined) setLocal(undefined);
   const model=controlled ? value : local;
@@ -95,14 +96,12 @@ const PickerControl = forwardRef<HTMLDivElement, TimePickerProps>(function TimeP
     if (props.type==="time-range" && Array.isArray(output)) {
       const dates=output.map(v=>parseTimeValue(v,rules)!.toDate());
       if(changed) {
-        props.onValueChange?.([...output]);
         props.onChange?.([...output],dates);
       }
       props.onConfirm?.(output,dates);
     } else if (props.type!=="time-range" && typeof output==="string") {
       const date=parseTimeValue(output,rules)!.toDate();
       if(changed) {
-        props.onValueChange?.(output);
         props.onChange?.(output,date);
       }
       props.onConfirm?.(output,date);

@@ -19,7 +19,7 @@ it.each([false, true])("keeps the reopened direct Select and its query during se
       options={["Harbor", "Pier"]}
       onOpenChange={next => { visibility(next); setOpen(next); }}
       onInputValueChange={next => { queryChanged(next); setQuery(next); }}
-      onValueChange={next => {
+      onChange={next => {
         selected(next);
         if (selected.mock.calls.length > 1) { setValue(next); return; }
         flushSync(() => { setValue(next); setOpen(false); });
@@ -44,7 +44,7 @@ it.each([["direct", false], ["direct", true], ["click", false], ["click", true]]
     const changed = vi.fn();
     const options = ["North", { value: "Closed", disabled: true }, "West", "South"];
     render(<Select editMode={editMode} defaultOpen filterable defaultValue="North"
-      options={options} onValueChange={changed} />);
+      options={options} onChange={(val) => changed(val)} />);
     const field = screen.getByRole("combobox");
     const menu = screen.getByRole("listbox");
     act(() => {
@@ -86,7 +86,7 @@ it.each([["direct", false], ["direct", true]] as const)("repositions a resolved 
 it.each([["empty", []], ["populated", ["Pier"]]] as const)(
   "activates the first enabled result after replacing a previously %s option list", async (_initialList, initialOptions) => {
     const change = vi.fn();
-    const props = {defaultOpen: true, filterable: true, defaultActiveFirstOption: false, onValueChange: change};
+    const props = {defaultOpen: true, filterable: true, defaultActiveFirstOption: false, onChange: (val: unknown) => change(val)};
     const options = [{ value: "Disabled", disabled: true }, "Harbor", "Estuary"];
     const view = render(<Select {...props} options={initialOptions} />);
     const input = screen.getByRole("combobox");
@@ -108,7 +108,7 @@ it.each([["empty", []], ["populated", ["Pier"]]] as const)(
 it("filters a declarative group and emits one form change when choosing a row", async () => {
   const notify=vi.fn(), change=vi.fn();
   render(<FormFieldContext.Provider value={{notify}}>
-    <Select filterable aria-label="Stop" defaultValue="Harbor" onValueChange={change}>
+    <Select filterable aria-label="Stop" defaultValue="Harbor" onChange={(val) => change(val)}>
       <Select.OptGroup label="Coast" renderLabel={() => <strong>Coastal ports</strong>}><Select.Option value="Harbor">Harbor</Select.Option>
         <Option value="Pier" icon={<i aria-hidden="true">⚓</i>} suffix={<small>Ferry</small>}>Pier</Option></Select.OptGroup>
     </Select>
@@ -139,7 +139,7 @@ it.each(["direct", "click"] as const)("reveals the replacement keyboard target i
   const props = {
     editMode, defaultOpen: true, filterable: true, defaultValue: "Old 99", showExtraOptions: false,
     virtualListProps: { height: 60, estimatedSize: 20, fixedSize: true, buffer: 0 },
-    onValueChange: change,
+    onChange: (val: unknown) => change(val),
   };
   const view = render(<Select {...props} options={oldOptions} />);
   const input = screen.getByRole("combobox");
@@ -160,7 +160,7 @@ it("opens a virtual menu at the selected row and wraps to an unmounted keyboard 
   const options=Array.from({length:200},(_,i)=>i);
   const change=vi.fn();
   render(<Select options={options} defaultOpen defaultValue={199} virtualListProps={{height:60,estimatedSize:20,buffer:1}}
-    onValueChange={change}/>);
+    onChange={(val) => change(val)}/>);
   const input=screen.getByRole("combobox");
   expect(await screen.findByRole("option",{name:"199"})).toBeTruthy();
   expect(screen.getAllByRole("option").length).toBeLessThan(10);
@@ -210,7 +210,7 @@ it("clears a selected value by default and preserves a closed menu until unmount
   const common={defaultValue:"a",options:["a","b"]};
   const change=vi.fn();
   const notify=vi.fn();
-  const view=render(<FormFieldContext.Provider value={{notify}}><Select {...common} onValueChange={change}/></FormFieldContext.Provider>);
+  const view=render(<FormFieldContext.Provider value={{notify}}><Select {...common} onChange={(val) => change(val)}/></FormFieldContext.Provider>);
   const field=screen.getByRole("combobox");
   fireEvent.click(screen.getByRole("button",{name:/清空|清除|clear/i}));
   expect(change).toHaveBeenCalledWith("");
@@ -219,7 +219,7 @@ it("clears a selected value by default and preserves a closed menu until unmount
   const list=await screen.findByRole("listbox");
   fireEvent.keyDown(field,{key:"Escape"});
   expect(list.isConnected).toBe(true);
-  view.rerender(<FormFieldContext.Provider value={{notify}}><Select {...common} unmountOnClose onValueChange={change}/></FormFieldContext.Provider>);
+  view.rerender(<FormFieldContext.Provider value={{notify}}><Select {...common} unmountOnClose onChange={(val) => change(val)}/></FormFieldContext.Provider>);
   await waitFor(()=>expect(list.isConnected).toBe(false));
 });
 
@@ -286,7 +286,7 @@ it("preserves selected input text on a field click and still permits explicit ex
 it("resolves configured group and option props again for retained JSX", async () => {
   const rows = <Select.OptGroup><Select.Option/><Select.Option label="Explicit" value={1}/></Select.OptGroup>;
   const selected = vi.fn();
-  const field = () => <Select editMode="direct" defaultOpen onValueChange={selected}>{rows}</Select>;
+  const field = () => <Select editMode="direct" defaultOpen onChange={(val) => selected(val)}>{rows}</Select>;
   Select.OptGroup.setPropsDefaults({label:"Places"});
   Select.Option.setPropsDefaults({label:"Harbor", value:0, disabled:true});
   onTestFinished(() => {
@@ -310,7 +310,7 @@ it("resolves configured group and option props again for retained JSX", async ()
 it("clears from a custom direct-mode button once without opening the menu", () => {
   const change = vi.fn(), clear = vi.fn(), open = vi.fn();
   render(<Select editMode="direct" multiple options={[{value:"locked",disabled:true},"free"]}
-    defaultValue={["locked","free"]} clearable onValueChange={change} onClear={clear} onOpenChange={open}
+    defaultValue={["locked","free"]} clearable onChange={(val) => change(val)} onClear={clear} onOpenChange={open}
     renderClearIcon={({buttonProps}) => <button {...buttonProps}>Reset stops</button>}/>);
   const button = screen.getByText("Reset stops");
   expect(button.getAttribute("aria-label")).toBeTruthy();
@@ -362,7 +362,7 @@ it("renders the custom loading icon only for the default busy field", () => {
 it("anchors a custom trigger and supports keyboard selection on that button", () => {
   const changed = vi.fn();
   render(<Select editMode="direct" options={["Pier","Hill"]} aria-label="Delivery stop"
-    onValueChange={changed} renderTrigger={({buttonProps,text}) => <button {...buttonProps}>{text || "Choose"}</button>}/>);
+    onChange={(val) => changed(val)} renderTrigger={({buttonProps,text}) => <button {...buttonProps}>{text || "Choose"}</button>}/>);
   const button = screen.getByRole("combobox", {name:"Delivery stop"});
   expect(button.tagName).toBe("BUTTON");
   button.focus();
@@ -427,7 +427,7 @@ it.each(["uncontrolled", "accepted", "refused"] as const)(
       const [open, setOpen] = useState(true);
       return <Select editMode="direct" unmountOnClose={false} defaultOpen filterable
         open={visibility === "uncontrolled" ? undefined : open}
-        options={["Harbor", "West"]} onValueChange={changed}
+        options={["Harbor", "West"]} onChange={(val) => changed(val)}
         onOpenChange={next => {
           requested(next);
           if (visibility === "accepted") setOpen(next);

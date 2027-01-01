@@ -19,7 +19,7 @@ export default function PickupList() {
   const [virtual, setVirtual] = useState(true);
   return (
     <div>
-      <CCheckbox checked={virtual} onValueChange={checked => setVirtual(checked === true)}>Virtual scrolling</CCheckbox>
+      <CCheckbox checked={virtual} onChange={checked => setVirtual(checked === true)}>Virtual scrolling</CCheckbox>
       <CList ref={list} header="Parcels for pickup" data={reversed ? reversedParcels : parcels}
         maxHeight={160} scrollbar={{ type: "track" }}
         virtualListProps={virtual ? { height: 160, estimatedSize: 40, itemKey: "id", buffer: 2 } : undefined}

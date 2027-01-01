@@ -9,14 +9,14 @@ export default function RepeatingWatermark() {
     <section>
       <CCheckbox
         checked={dark}
-        onValueChange={(next) => setDark(next === true)}
+        onChange={(next) => setDark(next === true)}
       >
         {" "}
         Dark surface
       </CCheckbox>
       <CCheckbox
         checked={shown}
-        onValueChange={(next) => setShown(next === true)}
+        onChange={(next) => setShown(next === true)}
       >
         {" "}
         Show watermark
@@ -25,7 +25,7 @@ export default function RepeatingWatermark() {
         Watermark text
         <CInput
           value={content}
-          onValueChange={(next) => setContent(next ?? "")}
+          onChange={(next) => setContent(next ?? "")}
         />
       </label>
       {shown && (

@@ -219,7 +219,7 @@ import "@cedar-design/ui-react/reset.css";
 
 ## TypeScript configuration
 
-`@cedar-design/resolver-react` ships prebuilt global JSX types for all prefixed components and icons. Reference them once in a file included by your `tsconfig.json` (such as `src/env.d.ts`) instead of generating local `auto-imports.d.ts` files:
+`@cedar-design/resolver-react` ships prebuilt global JSX types for all prefixed components and icons. Include them once in a file covered by your `tsconfig.json` (such as `src/env.d.ts`) instead of generating local `auto-imports.d.ts` files:
 
 ```ts
 // src/env.d.ts

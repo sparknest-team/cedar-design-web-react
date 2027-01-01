@@ -8,7 +8,7 @@ export default function CustomDraft() {
       <p>Choose a suggestion to commit immediately, or confirm custom text.</p>
       <CAutoComplete
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         editMode="click"
         options={options}
         aria-label="Suggestions"

@@ -32,7 +32,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(model: Record<string, unknown>) => void` | 任意字段编辑后立即触发，接收最新模型副本。 |
 | `onChange` | `(model: Record<string, unknown>, field: string) => void` | 按 `changeDebounce` 防抖后（或按 `Enter` 立即、或 `autoEmitChange: false` 字段失焦后）触发，接收最新模型与变更字段名。 |
 | `onCollapsedChange` | `(collapsed: boolean) => void` | 点击折叠/展开按钮切换折叠状态后立即触发。 |
 

@@ -18,7 +18,6 @@ export interface ColorPickerColor {
 export interface ColorPickerTriggerSlotProps {
   describedBy?: string;
 }
-export type ColorPickerTriggerScope = ColorPickerTriggerSlotProps;
 export interface ColorPickerSlots {
   default?: (scope: ColorPickerTriggerSlotProps) => ReactElement<HTMLAttributes<HTMLElement>>;
 }
@@ -40,7 +39,6 @@ export interface ColorPickerProps extends Omit<HTMLAttributes<HTMLElement>, "onC
   presetColors?: readonly string[];
   triggerProps?: Omit<TriggerProps, "children" | "content">;
   children?: ReactElement<HTMLAttributes<HTMLElement>> | ColorPickerSlots["default"];
-  onValueChange?: (value: string) => void;
   onChange?: (value: string) => void;
   onOpenChange?: (open: boolean, value: string) => void;
   ref?: Ref<ColorPickerInstance>;

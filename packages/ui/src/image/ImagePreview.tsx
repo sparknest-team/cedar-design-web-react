@@ -13,7 +13,8 @@ import {
   type SyntheticEvent,
 } from "react";
 import { Overlay, type OverlayProps, type OverlayInstance } from "../overlay";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { imageDefault } from "../locale/defaults/image";
 import {
   PreviewStage,
   type PreviewTransform,
@@ -26,6 +27,21 @@ import {
 import { actionIcons, loadingIcon } from "./preview-icons";
 
 export type ImageInteraction = "auto" | "touch" | "desktop";
+export type ImagePreviewUrlAction = "preview" | "download";
+export interface ImageDownloadContext {
+  url: string | undefined;
+}
+export type ImageBeforeDownload = (
+  context: ImageDownloadContext,
+) => boolean | void | Promise<boolean | void>;
+export interface ImagePreviewResolveUrlContext {
+  src?: string;
+  action: ImagePreviewUrlAction;
+}
+export type ImagePreviewResolveUrl = (
+  context: ImagePreviewResolveUrlContext,
+) => string | undefined | Promise<string | undefined>;
+export type ImagePreviewBeforeDownload = ImageBeforeDownload;
 export interface ImagePreviewImageSlotProps extends PreviewTransform {
   src?: string;
   previewedImgProps?: ImgHTMLAttributes<HTMLImageElement>;
@@ -73,6 +89,9 @@ export interface ImagePreviewProps
   showToolbar?: boolean;
   actionsLayout?: ImagePreviewActionName[];
   previewedImgProps?: ImgHTMLAttributes<HTMLImageElement>;
+  resolveUrl?: ImagePreviewResolveUrl;
+  beforeDownload?: ImagePreviewBeforeDownload;
+  onDownload?: (context: ImageDownloadContext) => void;
   onPrev?(): void;
   onNext?(): void;
   onLongPress?(): void;
@@ -129,6 +148,9 @@ const ImagePreviewBase = forwardRef<ImagePreviewInstance, ImagePreviewProps>(
       showToolbar = true,
       actionsLayout,
       previewedImgProps,
+      resolveUrl,
+      beforeDownload,
+      onDownload,
       image,
       actions,
       closeIcon,
@@ -140,6 +162,27 @@ const ImagePreviewBase = forwardRef<ImagePreviewInstance, ImagePreviewProps>(
   ) {
     const [local, setLocal] = useState(defaultOpen);
     const shown = open ?? local;
+    const [resolvedSrc, setResolvedSrc] = useState<string>();
+    const [resolving, setResolving] = useState(false);
+    const [downloading, setDownloading] = useState(false);
+    const [cycle, setCycle] = useState({ src, resolveUrl });
+    if (cycle.src !== src || cycle.resolveUrl !== resolveUrl) {
+      setCycle({ src, resolveUrl });
+      setResolvedSrc(undefined);
+      setResolving(false);
+    }
+    const activeSrc = resolvedSrc ?? src;
+    const retriedRef = useRef(false);
+    const resolveGenRef = useRef(0);
+    const inFlightRef = useRef(false);
+    const wasShownRef = useRef(shown);
+    const prevSourceRef = useRef({ src, resolveUrl });
+    const openResolvedRef = useRef<{
+      src: string | undefined;
+      resolveUrl: ImagePreviewResolveUrl | undefined;
+    } | null>(null);
+    const downloadingRef = useRef(false);
+    const downloadSessionRef = useRef(0);
     const controls = useRef<StageControls>(null);
     const layer = useRef<OverlayInstance>(null);
     const origin = useRef<HTMLSpanElement>(null);
@@ -167,7 +210,7 @@ const ImagePreviewBase = forwardRef<ImagePreviewInstance, ImagePreviewProps>(
     const [rtl, setRtl] = useState(dir === "rtl");
     const [settled, setSettled] = useState<string>();
     const [focusSession] = useState(() => ({ generation: 0 }));
-    const { t } = useI18n();
+    const { t } = useI18n(imageDefault);
     useLayoutEffect(() => {
       const view = stage?.ownerDocument.defaultView;
       if (!stage || !view) return;
@@ -222,17 +265,124 @@ const ImagePreviewBase = forwardRef<ImagePreviewInstance, ImagePreviewProps>(
       };
     }, [shown, stage, focusSession]);
     useLayoutEffect(() => {
+      const prevSource = prevSourceRef.current;
+      if (
+        prevSource.src !== src ||
+        prevSource.resolveUrl !== resolveUrl
+      ) {
+        prevSourceRef.current = { src, resolveUrl };
+        openResolvedRef.current = null;
+        inFlightRef.current = false;
+        retriedRef.current = false;
+        resolveGenRef.current++;
+      }
+      const openedNow = shown && !wasShownRef.current;
+      wasShownRef.current = shown;
+      if (!shown) {
+        if (inFlightRef.current) {
+          inFlightRef.current = false;
+          resolveGenRef.current++;
+          setResolving(false);
+        }
+        retriedRef.current = false;
+        downloadSessionRef.current++;
+        downloadingRef.current = false;
+        setDownloading(false);
+        return;
+      }
+      if (openedNow) {
+        retriedRef.current = false;
+      }
+      if (image || !resolveUrl) {
+        openResolvedRef.current = null;
+        inFlightRef.current = false;
+        return;
+      }
+      const prev = openResolvedRef.current;
+      if (prev && prev.src === src && prev.resolveUrl === resolveUrl) {
+        return;
+      }
+      if (inFlightRef.current) {
+        return;
+      }
+      retriedRef.current = false;
+      const gen = ++resolveGenRef.current;
+      let result: string | undefined | Promise<string | undefined>;
+      try {
+        result = resolveUrl({ src, action: "preview" });
+      } catch {
+        openResolvedRef.current = null;
+        setResolving(false);
+        return;
+      }
+      if (
+        result &&
+        typeof (result as PromiseLike<string | undefined>).then === "function"
+      ) {
+        inFlightRef.current = true;
+        setResolving(true);
+        Promise.resolve(result).then(
+          (next) => {
+            if (resolveGenRef.current !== gen) return;
+            inFlightRef.current = false;
+            if (next) {
+              openResolvedRef.current = { src, resolveUrl };
+              setResolvedSrc(next);
+            } else if (src) {
+              openResolvedRef.current = { src, resolveUrl };
+            }
+            setResolving(false);
+          },
+          () => {
+            if (resolveGenRef.current !== gen) return;
+            inFlightRef.current = false;
+            setResolving(false);
+          },
+        );
+      } else {
+        if (result) {
+          openResolvedRef.current = { src, resolveUrl };
+          setResolvedSrc(result as string);
+        } else if (src) {
+          openResolvedRef.current = { src, resolveUrl };
+        }
+        setResolving(false);
+      }
+    }, [shown, src, image, resolveUrl]);
+    useLayoutEffect(() => {
+      const resolveGen = resolveGenRef;
+      const downloadSession = downloadSessionRef;
+      const downloadingState = downloadingRef;
+      const openResolved = openResolvedRef;
+      const inFlight = inFlightRef;
+      return () => {
+        openResolved.current = null;
+        inFlight.current = false;
+        resolveGen.current++;
+        downloadSession.current++;
+        downloadingState.current = false;
+      };
+    }, []);
+    useLayoutEffect(() => {
       const cached = Array.from(
         container?.querySelectorAll<HTMLImageElement>(
           "[data-image-preview-image]",
         ) ?? [],
-      ).some((img) => img.getAttribute("src") === src && img.complete);
-      setSettled(cached ? src : undefined);
-    }, [src, container]);
+      ).some((img) => img.getAttribute("src") === activeSrc && img.complete);
+      setSettled(cached ? activeSrc : undefined);
+    }, [activeSrc, container]);
     function settle(event: SyntheticEvent) {
+      if (
+        event.type === "error" &&
+        !image &&
+        resolveUrl &&
+        !retriedRef.current
+      ) {
+        return;
+      }
       const target = event.target as HTMLImageElement;
-      if (target.tagName === "IMG" && target.getAttribute("src") === src)
-        setSettled(src);
+      if (target.tagName === "IMG" && target.getAttribute("src") === activeSrc)
+        setSettled(activeSrc);
     }
     function toggleFullscreen() {
       const stage = committed.current?.stage;
@@ -267,11 +417,78 @@ const ImagePreviewBase = forwardRef<ImagePreviewInstance, ImagePreviewProps>(
         void toggleFullscreen()?.catch(() => undefined);
       },
       download: () => {
-        if (!src || !stage) return;
-        const a = stage.ownerDocument.createElement("a");
-        a.href = src;
-        a.download = "";
-        a.click();
+        if (!resolveUrl && !beforeDownload) {
+          const currentStage = committed.current?.stage;
+          if (!activeSrc || !currentStage) return;
+          const a = currentStage.ownerDocument.createElement("a");
+          a.href = activeSrc;
+          a.download = "";
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.click();
+          onDownload?.({ url: activeSrc });
+          return;
+        }
+        if (downloadingRef.current) return;
+        const session = downloadSessionRef.current;
+        downloadingRef.current = true;
+        setDownloading(true);
+        void (async () => {
+          try {
+            let targetUrl = activeSrc;
+            if (resolveUrl) {
+              try {
+                const resolved = await resolveUrl({
+                  src: targetUrl,
+                  action: "download",
+                });
+                if (resolved) targetUrl = resolved;
+              } catch {
+                return;
+              }
+              if (
+                !committed.current?.shown ||
+                downloadSessionRef.current !== session
+              )
+                return;
+            }
+            if (beforeDownload) {
+              let allowed: boolean | void;
+              try {
+                allowed = await beforeDownload({ url: targetUrl });
+              } catch {
+                return;
+              }
+              if (
+                allowed === false ||
+                !committed.current?.shown ||
+                downloadSessionRef.current !== session
+              )
+                return;
+            }
+            const currentStage = committed.current?.stage;
+            if (
+              !currentStage ||
+              !committed.current?.shown ||
+              downloadSessionRef.current !== session
+            )
+              return;
+            if (targetUrl) {
+              const a = currentStage.ownerDocument.createElement("a");
+              a.href = targetUrl;
+              a.download = "";
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              a.click();
+            }
+            onDownload?.({ url: targetUrl });
+          } finally {
+            if (downloadSessionRef.current === session) {
+              downloadingRef.current = false;
+              if (committed.current) setDownloading(false);
+            }
+          }
+        })();
       },
     };
     function label(key: ImagePreviewActionName) {
@@ -311,7 +528,7 @@ const ImagePreviewBase = forwardRef<ImagePreviewInstance, ImagePreviewProps>(
         >
           <PreviewStage
             {...stageProps}
-            src={src}
+            src={activeSrc}
             ref={controls}
             open={shown}
             desktop={desktop}
@@ -320,7 +537,12 @@ const ImagePreviewBase = forwardRef<ImagePreviewInstance, ImagePreviewProps>(
             onClose={operations.close}
             isTopLayer={(e) => layer.current?.isTopLayer(e) ?? false}
           >
-            {(state) => (
+            {(state) => {
+              const renderedSrc =
+                !image && resolving && resolvedSrc === undefined
+                  ? undefined
+                  : activeSrc;
+              return (
               <>
                 <div
                   className={base + "__backdrop"}
@@ -334,14 +556,14 @@ const ImagePreviewBase = forwardRef<ImagePreviewInstance, ImagePreviewProps>(
                   onErrorCapture={settle}
                 >
                   {image ? (
-                    image({ ...state, src, previewedImgProps })
+                    image({ ...state, src: activeSrc, previewedImgProps })
                   ) : (
                     <div className={base + "__image-frame"}>
                       <img
                         {...previewedImgProps}
                         data-image-preview-image=""
-                        src={src}
-                        alt={previewedImgProps?.alt ?? src}
+                        src={renderedSrc}
+                        alt={previewedImgProps?.alt ?? renderedSrc}
                         draggable={false}
                         className={[
                           previewedImgProps?.className,
@@ -354,6 +576,75 @@ const ImagePreviewBase = forwardRef<ImagePreviewInstance, ImagePreviewProps>(
                         style={{
                           ...previewedImgProps?.style,
                           transform: `translate(${state.translateX}px, ${state.translateY}px) rotate(${state.rotate}deg) scale(${state.scale})`,
+                        }}
+                        onError={(e) => {
+                          previewedImgProps?.onError?.(e);
+                          if (resolveUrl && !retriedRef.current) {
+                            retriedRef.current = true;
+                            const failedSrc = activeSrc;
+                            const gen = ++resolveGenRef.current;
+                            let result:
+                              | string
+                              | undefined
+                              | Promise<string | undefined>;
+                            try {
+                              result = resolveUrl({
+                                src: failedSrc,
+                                action: "preview",
+                              });
+                            } catch {
+                              openResolvedRef.current = null;
+                              setResolvedSrc(undefined);
+                              setSettled(failedSrc);
+                              setResolving(false);
+                              return;
+                            }
+                            if (
+                              result &&
+                              typeof (
+                                result as PromiseLike<string | undefined>
+                              ).then === "function"
+                            ) {
+                              setResolving(true);
+                              Promise.resolve(result).then(
+                                (next) => {
+                                  if (resolveGenRef.current !== gen) return;
+                                  if (next && next !== failedSrc) {
+                                    openResolvedRef.current = {
+                                      src,
+                                      resolveUrl,
+                                    };
+                                    setSettled(undefined);
+                                    setResolvedSrc(next);
+                                  } else {
+                                    openResolvedRef.current = null;
+                                    setResolvedSrc(undefined);
+                                    setSettled(failedSrc);
+                                  }
+                                  setResolving(false);
+                                },
+                                () => {
+                                  if (resolveGenRef.current !== gen) return;
+                                  openResolvedRef.current = null;
+                                  setResolvedSrc(undefined);
+                                  setSettled(failedSrc);
+                                  setResolving(false);
+                                },
+                              );
+                            } else {
+                              const next = result as string | undefined;
+                              if (next && next !== failedSrc) {
+                                openResolvedRef.current = { src, resolveUrl };
+                                setSettled(undefined);
+                                setResolvedSrc(next);
+                              } else {
+                                openResolvedRef.current = null;
+                                setResolvedSrc(undefined);
+                                setSettled(failedSrc);
+                              }
+                              setResolving(false);
+                            }
+                          }
                         }}
                         onClick={(e) => {
                           previewedImgProps?.onClick?.(e);
@@ -371,7 +662,7 @@ const ImagePreviewBase = forwardRef<ImagePreviewInstance, ImagePreviewProps>(
                     </div>
                   )}
                 </div>
-                {src && settled !== src && (
+                {(resolving || Boolean(activeSrc && settled !== activeSrc)) && (
                   <div className={base + "__loading"}>{loadingIcon}</div>
                 )}
                 {showToolbar && layout.length > 0 && (
@@ -381,6 +672,7 @@ const ImagePreviewBase = forwardRef<ImagePreviewInstance, ImagePreviewProps>(
                       key,
                       name: label(key),
                       content: actionIcons[key],
+                      disabled: key === "download" ? downloading : undefined,
                       onClick: handlers[key],
                     }))}
                   >
@@ -402,7 +694,8 @@ const ImagePreviewBase = forwardRef<ImagePreviewInstance, ImagePreviewProps>(
                 {overlay}
                 {extra}
               </>
-            )}
+              );
+            }}
           </PreviewStage>
         </Overlay>
       </>

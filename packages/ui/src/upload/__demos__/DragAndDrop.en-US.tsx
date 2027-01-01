@@ -24,7 +24,7 @@ export default function DragAndDrop() {
   return (
     <CUpload
       value={files}
-      onValueChange={setFiles}
+      onChange={setFiles}
       listType="picture"
       accept="image/*"
       multiple

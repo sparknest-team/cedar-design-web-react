@@ -72,11 +72,11 @@ When React `Activity` hides a table, pending child-row loads are retired. Restor
 | `renderExpandRow` | `(record: TableData) => ReactNode` | Renders detail content for an expanded row. |
 | `renderExpandIcon` | `(expanded: boolean, record: TableData) => ReactNode` | Custom renderer for the row expander icon. |
 | `renderPagination` | `(scope: TablePaginationSlotProps) => ReactNode` | Replaces just the pager within the table-managed footer; `scope` provides `{ page, pageSize, total, onChange, onPageSizeChange }`. |
-| `renderHead` | `TableHeadRenderer` | Replaces the native `<thead>` element using the supplied props while preserving header semantics. |
-| `renderHeaderCellElement` | `TableHeaderCellElementRenderer` | Replaces native `<th>` elements using `{ column, props, surface }`; preserve header association attributes in custom markup. |
-| `renderBody` | `TableBodyRenderer` | Replaces the native `<tbody>` element using the supplied props. |
-| `renderRow` | `TableRowRenderer` | Replaces native `<tr>` elements using `{ record, rowIndex, props }` while preserving row semantics. |
-| `renderCellElement` | `TableCellElementRenderer` | Replaces native `<td>` elements using `{ record, column, rowIndex, props }` while preserving header associations. |
+| `renderHead` | `(props: HTMLAttributes<HTMLTableSectionElement>) => ReactElement` | Replaces the native `<thead>` element using the supplied props while preserving header semantics. |
+| `renderHeaderCellElement` | `(scope: TableHeaderCellElementProps) => ReactNode` | Replaces native `<th>` elements using `{ column, props, surface }`; preserve header association attributes in custom markup. |
+| `renderBody` | `(props: HTMLAttributes<HTMLTableSectionElement>) => ReactElement` | Replaces the native `<tbody>` element using the supplied props. |
+| `renderRow` | `(scope: { record: TableData; rowIndex: number; props: HTMLAttributes<HTMLTableRowElement> }) => ReactElement` | Replaces native `<tr>` elements using `{ record, rowIndex, props }` while preserving row semantics. |
+| `renderCellElement` | `(scope: { record: TableData; column: TableColumnData; rowIndex: number; props: TdHTMLAttributes<HTMLTableCellElement> }) => ReactElement` | Replaces native `<td>` elements using `{ record, column, rowIndex, props }` while preserving header associations. |
 | `headerSlots` | `Record<string, (scope: { column: TableColumnData }) => ReactNode>` | Named header renderers keyed by column `titleSlotName`. |
 | `cellSlots` | `Record<string, (scope: { record: TableData; column: TableColumnData; rowIndex: number }) => ReactNode>` | Named cell renderers keyed by column `slotName`. |
 | `filterSlots` | `Record<string, NonNullable<TableFilterable['renderContent']>>` | Named filter dropdown renderers keyed by `filterable.slotName`. |
@@ -218,9 +218,7 @@ import {
   Tr,
   Th,
   Td,
-  type TableBodyRenderer,
   type TableBorder,
-  type TableCellElementRenderer,
   type TableChangeExtra,
   type TableColumnData,
   type TableColumnInstance,
@@ -234,14 +232,11 @@ import {
   type TableFilterable,
   type TableFilterData,
   type TableHeaderCellElementProps,
-  type TableHeaderCellElementRenderer,
-  type TableHeadRenderer,
   type TableInstance,
   type TableOperationColumn,
   type TablePaginationConfig,
   type TablePaginationSlotProps,
   type TableProps,
-  type TableRowRenderer,
   type TableRowSelection,
   type TableSortable,
   type TbodyInstance,

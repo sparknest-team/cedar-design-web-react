@@ -11,13 +11,13 @@ export default function TimeRangePanelBehavior() {
 
   return (
     <CSpace direction="column" size={12} style={{ width: "100%" }}>
-      <CCheckbox checked={immediate} onValueChange={(next) => setImmediate(next === true)}>Commit without confirmation</CCheckbox>
-      <CCheckbox checked={hideDisabled} onValueChange={(next) => setHideDisabled(next === true)}>Hide disabled hours (00–07)</CCheckbox>
-      <CCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>Read only (cannot submit draft)</CCheckbox>
+      <CCheckbox checked={immediate} onChange={(next) => setImmediate(next === true)}>Commit without confirmation</CCheckbox>
+      <CCheckbox checked={hideDisabled} onChange={(next) => setHideDisabled(next === true)}>Hide disabled hours (00–07)</CCheckbox>
+      <CCheckbox checked={readOnly} onChange={(next) => setReadOnly(next === true)}>Read only (cannot submit draft)</CCheckbox>
       <CButton variant="outline" onClick={() => setValue(["11:00", "20:00"])}>Replace value externally</CButton>
       <CTimeRangePicker
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         format="HH:mm"
         disableConfirm={immediate}
         readOnly={readOnly}

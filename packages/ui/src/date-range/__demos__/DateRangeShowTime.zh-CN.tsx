@@ -18,12 +18,12 @@ export default function DateRangeShowTime() {
           { label: "按起止", value: "endpoint" },
           { label: "按日期和时间", value: "part" },
         ]}
-        onValueChange={(next) => setGrouping(next === "part" ? "part" : "endpoint")}
+        onChange={(next) => setGrouping(next === "part" ? "part" : "endpoint")}
       />
       <CDateRange
         aria-label="日期时间范围"
         value={range}
-        onValueChange={setRange}
+        onChange={setRange}
         rangeGrouping={grouping}
         style={{ width: 380, maxWidth: "100%" }}
         showTime

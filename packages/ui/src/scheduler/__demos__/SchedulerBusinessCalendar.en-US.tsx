@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { SchedulerBeforeTransaction } from "@cedar-design/ui-react/scheduler";
+import type { SchedulerProps } from "@cedar-design/ui-react/scheduler";
 import {
   expandSchedulerRecurrences,
   getSchedulerAvailabilityIssues,
@@ -60,7 +60,7 @@ export default function BusinessCalendar() {
     ],
     { start: new Date(2026, 1, 1), end: new Date(2026, 4, 1) },
   );
-  const validateCalendar: SchedulerBeforeTransaction = ({ changes }) => {
+  const validateCalendar: NonNullable<SchedulerProps["beforeTransaction"]> = ({ changes }) => {
     for (const change of changes) {
       if (
         change.type === "remove" ||
@@ -94,7 +94,7 @@ export default function BusinessCalendar() {
         </CAlert>
         <CCheckbox
           checked={enabled}
-          onValueChange={(v) => setEnabled(v === true)}
+          onChange={(v) => setEnabled(v === true)}
         >
           Enable sample holidays and make-up days
         </CCheckbox>
@@ -111,7 +111,7 @@ export default function BusinessCalendar() {
         </CTag>
         <CScheduler
           value={bookings}
-          onValueChange={setBookings}
+          onChange={setBookings}
           defaultDate="2026-02-26"
           defaultMode="week"
           workingHours={hours}

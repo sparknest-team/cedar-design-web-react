@@ -19,7 +19,7 @@ export default function InteractionSession() {
     event.preventDefault();
   }}>
     <p>拖动滑块时按 D 禁用、R 只读、M 改上限。取消后仍会收到一次 end。</p>
-    <CSlider editMode="direct" value={value} onValueChange={setValue} disabled={disabled}
+    <CSlider editMode="direct" value={value} onChange={setValue} disabled={disabled}
       readOnly={readOnly} max={max} aria-label="交互收尾" onStart={() => setStarts(count => count + 1)}
       onEnd={next => setEnds(previous => [...previous, next])} />
     <p role="status">start: {starts}；end: {ends.length}；最后提案 {JSON.stringify(ends.at(-1)) ?? "—"}</p>

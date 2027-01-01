@@ -22,7 +22,7 @@ export default function ResultPreview() {
   const [status, setStatus] = useState<ResultStatus>("success");
   return <section>
     <CFormItem label="结果状态">
-      <CSelect aria-label="结果状态" value={status} onValueChange={value => { if (value) setStatus(value as ResultStatus); }}>
+      <CSelect aria-label="结果状态" value={status} onChange={value => { if (value) setStatus(value as ResultStatus); }}>
         {resultStatuses.map(value => <COption value={value} label={titles[value]} key={value} />)}
       </CSelect>
     </CFormItem>

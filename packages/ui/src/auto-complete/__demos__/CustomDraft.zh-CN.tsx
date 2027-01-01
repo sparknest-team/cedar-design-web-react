@@ -8,7 +8,7 @@ export default function CustomDraft() {
       <p>选择候选项会立即提交；输入自定义内容后点击确认。</p>
       <CAutoComplete
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         editMode="click"
         options={options}
         aria-label="输入建议"

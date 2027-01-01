@@ -8,8 +8,8 @@ Native form reset restores the uncontrolled default, keeps the accepted controll
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `modelValue` | Controlled standalone selection model. The input is checked when `modelValue` matches its own `value` | `RadioValue \| null` | `undefined` |
-| `defaultValue` | Initial uncontrolled model value for a standalone radio | `RadioValue \| null` | `null` |
+| `checked` | Controlled standalone selection state; checked when `checked` is `true` (for non-boolean `value`) or matches its own `value` | `RadioValue \| null` | `undefined` |
+| `defaultChecked` | Initial uncontrolled selection state for a standalone radio | `RadioValue \| null` | `null` |
 | `value` | Option value (`string \| number \| boolean`) | `RadioValue` | `true` |
 | `variant` | Choose `'default'`, `'capsule'`, `'enclosed'`, or `'outline'` appearance | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` |
 | `size` | Segment control size (`xs`–`xl`); inherits group or form when omitted | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `undefined` |
@@ -31,7 +31,7 @@ Native form reset restores the uncontrolled default, keeps the accepted controll
 | `popupContainer` | Mounting target for the deferred editor popup (`false` renders inline) | `string \| HTMLElement \| false` | `undefined` |
 | `beforeCommit` | Validation guard run before committing a deferred edit | `CommitGuard<RadioValue \| null>` | `-` |
 | `clearable` | Whether the deferred editor exposes a clear action | `boolean` | `false` |
-| `emptyValue` | Value written on clear (falls back to `defaultValue` when omitted) | `(RadioValue \| null) \| (() => RadioValue \| null)` | `undefined` |
+| `emptyValue` | Value written on clear (falls back to `defaultChecked` when omitted) | `(RadioValue \| null) \| (() => RadioValue \| null)` | `undefined` |
 | `emptyValues` | Values treated as empty for read presentation and form empty-value detection | `readonly unknown[]` | `[null, undefined, '']` |
 | `readPretty` | Renders the read-only display view | `boolean` | `undefined` |
 | `emptyText` | Fallback text displayed in read view when the value is empty | `string` | `'-'` |
@@ -50,8 +50,7 @@ Native form reset restores the uncontrolled default, keeps the accepted controll
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: RadioValue \| null) => void` | Emitted when the value updates, preceding `onChange` |
-| `onChange` | `(value: RadioValue \| null, event?: Event) => void` | Emitted after `onValueChange`; receives the native event when available |
+| `onChange` | `(value: RadioValue \| null, event?: Event) => void` | Emitted when the selection changes; receives the native event when available |
 | `onOpenChange` | `(open: boolean) => void` | Emitted when the deferred editor popup opens or closes |
 
 ### Radio Methods
@@ -107,8 +106,7 @@ Native form reset restores the uncontrolled default, keeps the accepted controll
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: RadioValue \| null) => void` | Emitted when the selected value updates, preceding `onChange` |
-| `onChange` | `(value: RadioValue \| null, event?: Event) => void` | Emitted after `onValueChange`; receives the native event when available |
+| `onChange` | `(value: RadioValue \| null, event?: Event) => void` | Emitted when the selected value changes; receives the native event when available |
 | `onLoadError` | `(reason: unknown) => void` | Emitted when an `options` loader throws or rejects |
 | `onOpenChange` | `(open: boolean) => void` | Emitted when the deferred editor popup opens or closes |
 | `onKeyDown` | `(event: React.KeyboardEvent<HTMLDivElement>) => void` | Keydown handler on the group. Arrow keys, `Home`, and `End` navigate the group, with Left/Right following reading direction; calling `preventDefault()` stops built-in navigation. Activation and group navigation are skipped during IME composition. Arrow navigation skips radios disabled by a native `fieldset`, while enabled controls in its first `legend` remain available |

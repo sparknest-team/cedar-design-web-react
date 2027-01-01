@@ -11,7 +11,7 @@ export default function TicketSearchButton() {
     <>
       <CSearch
         value={keyword}
-        onValueChange={setKeyword}
+        onChange={setKeyword}
         searchButton
         buttonText="查询"
         placeholder="点击查询按钮提交"

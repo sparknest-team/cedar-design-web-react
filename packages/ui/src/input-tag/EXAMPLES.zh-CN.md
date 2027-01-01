@@ -78,7 +78,7 @@
 
 `id`、`name`、`aria-*`、`data-*`、原生约束和键盘事件回调传给实际输入控件，`className` / `style` 保留在外壳。`name` 提交的是独立的输入草稿，不会序列化标签数组。`inputValue` 控制输入草稿，与标签的 `value` 分开。输入法组合只通知一次；被禁用、只读或关闭取消的组合输入不会在稍后提交。
 
-`loading` 由业务控制；`loadingMode="default"`（默认）或 `"line"` 只调整反馈形态，不禁止输入。默认清空入口支持键盘 Tab / Enter / Space 触发；`renderClearIcon={({ clear }) => ...}` 可定制入口并调用原有清空动作。清空保留独立输入草稿，并按顺序触发 `onValueChange`、`onChange`、`onClear`。
+`loading` 由业务控制；`loadingMode="default"`（默认）或 `"line"` 只调整反馈形态，不禁止输入。默认清空入口支持键盘 Tab / Enter / Space 触发；`renderClearIcon={({ clear }) => ...}` 可定制入口并调用原有清空动作。清空保留独立输入草稿，并按顺序触发 `onChange`、`onClear`。
 
 ### 原始值反显
 

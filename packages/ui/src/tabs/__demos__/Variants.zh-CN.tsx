@@ -38,7 +38,7 @@ export default function Variants() {
         <CRadioGroup
           value={orientation}
           aria-label="排列方向"
-          onValueChange={(value) => setOrientation(value as "horizontal" | "vertical")}
+          onChange={(value) => setOrientation(value as "horizontal" | "vertical")}
         >
           <CRadio value="horizontal">横向</CRadio>
           <CRadio value="vertical">纵向</CRadio>
@@ -46,7 +46,7 @@ export default function Variants() {
         <CRadioGroup
           value={variant}
           aria-label="外观变体"
-          onValueChange={(value) => setVariant(value as TabsVariant)}
+          onChange={(value) => setVariant(value as TabsVariant)}
         >
           <CRadio value="line">线条</CRadio>
           <CRadio value="card">卡片</CRadio>
@@ -58,7 +58,7 @@ export default function Variants() {
         <CRadioGroup
           value={size}
           aria-label="尺寸"
-          onValueChange={(value) => setSize(value as TabsSize)}
+          onChange={(value) => setSize(value as TabsSize)}
         >
           <CRadio value="xs">超小</CRadio>
           <CRadio value="sm">小</CRadio>

@@ -4,7 +4,11 @@ import { forwardRef, useImperativeHandle, useState } from "react";
 import { Button } from "../button";
 import { useConfig } from "../config-provider/context";
 import { scopedDate, scopeDateOptions } from "../date/date-locale";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { calendarDefault } from "../locale/defaults/calendar";
+import { datePickerDefault } from "../locale/defaults/date-picker";
+
+const calendarLocale = { ...calendarDefault, ...datePickerDefault };
 import { RadioGroup } from "../radio";
 import { positiveLength } from "../_utils/size-length";
 import { CalendarMonth } from "./CalendarMonth";
@@ -16,9 +20,9 @@ import { calendarProps, type CalendarProps, type CalendarMode, type CalendarInst
 const CalendarControl = forwardRef<CalendarInstance, CalendarProps>(function Calendar({
   value, defaultValue, mode: controlledMode, defaultMode = "month", modes = ["month", "year"],
   panel, panelWidth, panelTodayBtn, isWeek, dayStartOfWeek = 0, allowSelect = true,
-  onChange, onValueChange, onPanelChange, onModeChange, renderCell, renderHeader, className, style, dir, ...attrs
+  onChange, onPanelChange, onModeChange, renderCell, renderHeader, className, style, dir, ...attrs
 }, ref) {
-  const { t, locale } = useI18n();
+  const { t, locale } = useI18n(calendarLocale);
   const config = useConfig();
   const direction = dir ?? config.dir;
   const [selection, setSelection] = useState(() => {
@@ -46,7 +50,6 @@ const CalendarControl = forwardRef<CalendarInstance, CalendarProps>(function Cal
     if (!allowSelect) return;
     setSelection(next);
     onChange?.(next.toDate());
-    onValueChange?.(next.toDate());
     changePage(next);
   }
   const { root, cellProps } = useCalendarCells({page, mode, panel, allowSelect, onSelect: select, onPageChange: changePage});

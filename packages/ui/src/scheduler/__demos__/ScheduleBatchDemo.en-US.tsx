@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type {
-  SchedulerBeforeTransaction,
   SchedulerEvent,
+  SchedulerProps,
 } from "@cedar-design/ui-react/scheduler";
 import { cedarEnUS } from "@cedar-design/ui-react/locale";
 const resources = [
@@ -54,7 +54,7 @@ export default function BatchSchedule() {
   const [reject, setReject] = useState(false);
   const rejectSave = useRef(false);
   const [status, setStatus] = useState("Not submitted");
-  const persist: SchedulerBeforeTransaction = async (context) => {
+  const persist: NonNullable<SchedulerProps["beforeTransaction"]> = async (context) => {
     setStatus(`Submitting ${context.changes.length} changes…`);
     await new Promise((resolve) => setTimeout(resolve, 350));
     if (rejectSave.current) {
@@ -75,7 +75,7 @@ export default function BatchSchedule() {
         </CAlert>
         <CCheckbox
           checked={reject}
-          onValueChange={(v) => {
+          onChange={(v) => {
             rejectSave.current = v === true;
             setReject(v === true);
           }}
@@ -84,7 +84,7 @@ export default function BatchSchedule() {
         </CCheckbox>
         <CScheduler
           value={events}
-          onValueChange={setEvents}
+          onChange={setEvents}
           selectedKeys={selected}
           onSelectedKeysChange={setSelected}
           defaultDate="2026-09-09"

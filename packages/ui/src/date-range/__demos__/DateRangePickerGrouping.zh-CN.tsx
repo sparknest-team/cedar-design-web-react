@@ -20,16 +20,16 @@ export default function DateRangePickerGrouping() {
           { label: "按起止", value: "endpoint" },
           { label: "依次选起止", value: "part" },
         ]}
-        onValueChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
+        onChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
       />
-      <CCheckbox checked={withTime} onValueChange={(checked) => setWithTime(checked === true)}>
+      <CCheckbox checked={withTime} onChange={(checked) => setWithTime(checked === true)}>
         包含时间
       </CCheckbox>
       {withTime ? (
         <CDateRangePicker
           key="time-panel"
           value={times}
-          onValueChange={setTimes}
+          onChange={setTimes}
           rangeGrouping={grouping}
           showTime
         />
@@ -37,7 +37,7 @@ export default function DateRangePickerGrouping() {
         <CDateRangePicker
           key="date-panel"
           value={dates}
-          onValueChange={setDates}
+          onChange={setDates}
           rangeGrouping={grouping}
         />
       )}

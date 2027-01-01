@@ -63,17 +63,17 @@ export default function RenderExtra() {
       <CSpace wrap style={{ marginBottom: 12 }}>
         <CCheckbox
           checked={leafChecksOnly}
-          onValueChange={(next) => setLeafChecksOnly(Boolean(next))}
+          onChange={(next) => setLeafChecksOnly(Boolean(next))}
         >
           Leaf checkboxes only
         </CCheckbox>
         <CCheckbox
           checked={leafSelectionOnly}
-          onValueChange={(next) => setLeafSelectionOnly(Boolean(next))}
+          onChange={(next) => setLeafSelectionOnly(Boolean(next))}
         >
           Leaf selection only
         </CCheckbox>
-        <CCheckbox checked={strict} onValueChange={(next) => setStrict(Boolean(next))}>
+        <CCheckbox checked={strict} onChange={(next) => setStrict(Boolean(next))}>
           Strict checks
         </CCheckbox>
         <CTag>Checked: {checkedValues.join(", ") || "-"}</CTag>

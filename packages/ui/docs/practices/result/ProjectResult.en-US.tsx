@@ -79,7 +79,7 @@ export default function ProjectResult({
               { label: "404 Missing", value: "notfound" },
               { label: "Empty Filter", value: "empty" },
             ]}
-            onValueChange={(val) => setScene(val as SceneKey)}
+            onChange={(val) => setScene(val as SceneKey)}
           />
         }
       />

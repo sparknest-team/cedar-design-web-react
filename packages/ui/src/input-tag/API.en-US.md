@@ -18,7 +18,7 @@ Import `InputTag`, `InputTagProps`, and `InputTagInstance` from `@cedar-design/u
 | `clearable` | Enables the clear button when non-empty and editable. | `boolean` | `false` |
 | `emptyValue` | Resulting value on clear, or a factory computing it; if the clear callback or factory synchronously replaces the value, locks the field, or removes it, the pending clear is cancelled. | `InputTagValue \| (() => InputTagValue)` | - |
 | `emptyValues` | Values treated as empty. | `readonly unknown[]` | - |
-| `options` | Option array or async loader receiving `(query, { signal })`. Disabling an enclosing native `fieldset` cancels queued and running searches and prevents selecting stale candidates. | `readonly InputTagOption[] \| InputTagOptionsLoader` | - |
+| `options` | Option array or async loader receiving `(query, { signal })`. Disabling an enclosing native `fieldset` cancels queued and running searches and prevents selecting stale candidates. | `readonly InputTagOption[] \| ((query: string, context: { signal: AbortSignal }) => readonly InputTagOption[] \| Promise<readonly InputTagOption[]>)` | - |
 | `minSearchLength` | Minimum character count required to trigger candidate search (non-negative integer). | `number` | `1` |
 | `searchDelay` | Debounce delay in milliseconds before candidate search runs (finite non-negative number). | `number` | `250` |
 | `autoCommitSingle` | Auto-commits when search resolves to a single enabled option. Rapid arrow keys advance from the latest highlight while skipping disabled options, and dismissed candidates ignore queued `Enter` or pointer activation. | `boolean` | `false` |
@@ -50,14 +50,13 @@ Import `InputTag`, `InputTagProps`, and `InputTagInstance` from `@cedar-design/u
 | `renderLabel` | `(data: InputTagData) => ReactNode` | Customizes the content rendered inside each selected tag. |
 | `prefix` | `ReactNode` | Leading adornment inside the field. |
 | `suffix` | `ReactNode` | Trailing adornment inside the field. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom clear button renderer. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Custom clear button renderer. |
 | `renderRead` | `(scope: { value: InputTagValue; text: string }) => ReactNode` | Custom `readPretty` renderer receiving `{ value, text }`. |
 
 ### InputTag Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: InputTagValue) => void` | Emits committed tag model updates. |
 | `onChange` | `(value: InputTagValue, event: Event) => void` | Emits committed tag model updates along with the originating native event. |
 | `onInputValueChange` | `(text: string, event: Event) => void` | Fires when the query or entry text changes. |
 | `onPressEnter` | `(text: string, event: KeyboardEvent) => void` | Fires when `Enter` confirms entry text. |
@@ -94,7 +93,6 @@ import {
   type InputTagItem,
   type InputTagOption,
   type InputTagOptionGroup,
-  type InputTagOptionsLoader,
   type InputTagProps,
   type InputTagSlots,
   type InputTagValue,
@@ -117,7 +115,7 @@ Default text, disabled text, tag backgrounds, and focus backgrounds consume syst
 
 ### Editing and confirmation
 
-Configure editing behavior via `editMode`, following field > `FormItem` > `Form` precedence and defaulting to `'direct'`. Supported values are `'direct' | 'click' | 'dblclick'`. Non-direct modes (`editMode="click"` or `editMode="dblclick"`) open a popup editor near the field trigger (`Enter` or `F2` also opens it) and maintain an isolated draft; `onValueChange` and `onChange` fire only after confirmation, while cancelling (`Escape`), resetting, or enabling `readPretty` discards the draft.
+Configure editing behavior via `editMode`, following field > `FormItem` > `Form` precedence and defaulting to `'direct'`. Supported values are `'direct' | 'click' | 'dblclick'`. Non-direct modes (`editMode="click"` or `editMode="dblclick"`) open a popup editor near the field trigger (`Enter` or `F2` also opens it) and maintain an isolated draft; `onChange` fire only after confirmation, while cancelling (`Escape`), resetting, or enabling `readPretty` discards the draft.
 
 `beforeCommit(payload, done, context)` can guard popup editor commits synchronously or asynchronously; inside a `FormItem`, candidate validation runs first and keeps the editor open when validation fails. `open`, `defaultOpen`, and `onOpenChange` control popup editor visibility, and `renderRead={({ value, text }) => ...}` customizes read-pretty output.
 

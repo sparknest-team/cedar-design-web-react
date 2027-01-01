@@ -18,7 +18,6 @@ import type { NumberDraftHandle, NumberModel } from "./NumberEditor";
 export type InputNumberHandle = InputHandle;
 export interface InputNumberProps extends Omit<NumberFieldProps, "draftRef" | "sessionPending" | "descriptionOrigin" | "confirmDraft" | "readValue">,
   Pick<EditorOptions<NumberModel>, "editMode" | "open" | "defaultOpen" | "onOpenChange" | "popupContainer"> {
-  onValueChange?: (value: NumberModel) => void;
   instanceRef?: Ref<InputNumberHandle>;
   readPretty?: boolean;
   emptyText?: string;
@@ -26,7 +25,7 @@ export interface InputNumberProps extends Omit<NumberFieldProps, "draftRef" | "s
 }
 const InputNumberComponent = forwardRef<HTMLInputElement, InputNumberProps>(function InputNumber(options, ref: Ref<HTMLInputElement>) {
   const { instanceRef, inputAttrs: _removedInputAttrs, editMode, readPretty, emptyText, renderRead, open, defaultOpen, onOpenChange,
-  popupContainer, defaultValue, onValueChange, onChange, value, ...props } = options as InputNumberProps & { inputAttrs?: unknown };
+  popupContainer, defaultValue, onChange, value, ...props } = options as InputNumberProps & { inputAttrs?: unknown };
   const config = useConfig();
   const { settings, controlId } = useFormField(props.id);
   useFieldEmptyValues(settings, props.emptyValues);
@@ -58,7 +57,6 @@ const InputNumberComponent = forwardRef<HTMLInputElement, InputNumberProps>(func
       localValue.current = next;
       setLocal(next);
     }
-    onValueChange?.(next);
     onChange?.(next,event);
   }
   if (pretty) return <div id={controlId}

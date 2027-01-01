@@ -99,7 +99,7 @@ export default function DeliveryTree() {
         <CSwitch
           aria-label="Select tree nodes independently"
           value={strict}
-          onValueChange={(value) => setStrict(value === true)}
+          onChange={(value) => setStrict(value === true)}
         />
       </CSpace>
       <CTable

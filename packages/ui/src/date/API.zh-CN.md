@@ -60,9 +60,9 @@
 
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
-| `renderTrigger` | `(scope: DateTriggerScope) => ReactNode` | 替换延迟编辑或自定义触发按钮，接收 `{ value, text, open, buttonProps }`，需将 `buttonProps` 透传到新按钮。 |
+| `renderTrigger` | `(scope: DateTriggerSlotProps) => ReactNode` | 替换延迟编辑或自定义触发按钮，接收 `{ value, text, open, buttonProps }`，需将 `buttonProps` 透传到新按钮。 |
 | `renderSelected` | `() => ReactNode` | 自定义直输字段内已选值的展示内容。 |
-| `renderSuffixIcon` | `(scope: DateSuffixIconScope) => ReactNode` | 自定义字段右侧展开图标，接收 `{ focus, popupOpen }`。 |
+| `renderSuffixIcon` | `(scope: DateSuffixIconSlotProps) => ReactNode` | 自定义字段右侧展开图标，接收 `{ focus, popupOpen }`。 |
 | `renderClearIcon` | `(scope: ClearIconScope) => ReactNode` | 自定义清空图标按钮。 |
 | `renderRead` | `(scope: { value: DateSelection; text: string }) => ReactNode` | 自定义阅读态（`readPretty`）格式化内容。 |
 | `prefix` | `ReactNode` | 直输字段前缀节点。 |
@@ -75,13 +75,11 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: DateSelection) => void` | 已提交的日期值更新时触发，用于回写受控 `value`。 |
 | `onSelect` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | 监听草稿选择变化。取消弹层编辑后，随后到达的旧日期选择、快捷项和日历翻页事件会被丢弃；提交手输值时，若在 `onSelect` 中同步替换受控值或卸载字段，该手输的待提交更新会取消。 |
 | `onChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | 已提交的模型值实际发生变化时触发。 |
 | `onOpenChange` | `(open: boolean) => void` | 通知日历浮层或编辑层的展开或关闭请求。 |
 | `onClear` | `() => void` | 点击清空按钮完成清空操作时触发。 |
-| `onPickerValueUpdate` | `(value: DateSelection) => void` | 日历翻页导航时先触发，报告拟显示的视口值。 |
-| `onPickerValueChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | 日历翻页导航时紧随 `onPickerValueUpdate` 触发，提供视口日期对象与显示文本。 |
+| `onPickerValueChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | 日历翻页导航时紧随 `onPickerValueChange` 触发，提供视口日期对象与显示文本。 |
 | `onSelectShortcut` | `(shortcut: DateShortcut) => void` | 成功选择某个快捷项时触发。 |
 | `onFocus` | `(event: FocusEvent<HTMLElement>) => void` | 字段获得焦点时触发。 |
 | `onBlur` | `(event: FocusEvent<HTMLElement>) => void` | 字段失去焦点时触发。 |
@@ -141,11 +139,9 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: DateSelection) => void` | 选择确认提交后触发的模型更新回调。 |
 | `onSelect` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | 草稿选择更新时触发；在 `onSelect` 内同步卸载选择器会取消本次尚未提交的选择。 |
 | `onChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | 已提交值发生实际变化时触发。 |
 | `onConfirm` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | 点击确认按钮成功提交有效选择时触发。 |
-| `onPickerValueUpdate` | `(value: DateSelection) => void` | 翻页导航时先报告拟显示的视口日期值。 |
 | `onPickerValueChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | 翻页导航时报告视口日期对象与显示文本。 |
 | `onSelectShortcut` | `(shortcut: DateShortcut) => void` | 成功激活某个快捷项时触发。 |
 
@@ -182,9 +178,9 @@ import {
   type DateShortcut,
   type DateShortcutsPosition,
   type DateSide,
-  type DateSuffixIconScope,
+  type DateSuffixIconSlotProps,
   type DateTimePickerOptions,
-  type DateTriggerScope,
+  type DateTriggerSlotProps,
   type DateType,
   type DateValue,
   type DateValueOptions,

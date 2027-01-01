@@ -18,21 +18,23 @@ export default function SelectionEvents() {
 
   return (
     <CSpace direction="column" size={12} style={{ width: "100%" }}>
-      <CCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>Read-only: focus allowed, edits blocked</CCheckbox>
-      <CCheckbox checked={disabled} onValueChange={(next) => setDisabled(next === true)}>Disabled: focus released, edits blocked</CCheckbox>
-      <CCheckbox checked={immediate} onValueChange={(next) => setImmediate(next === true)}>Commit immediately on selection</CCheckbox>
+      <CCheckbox checked={readOnly} onChange={(next) => setReadOnly(next === true)}>Read-only: focus allowed, edits blocked</CCheckbox>
+      <CCheckbox checked={disabled} onChange={(next) => setDisabled(next === true)}>Disabled: focus released, edits blocked</CCheckbox>
+      <CCheckbox checked={immediate} onChange={(next) => setImmediate(next === true)}>Commit immediately on selection</CCheckbox>
       <p>onSelect records the draft, onChange records the submission. Cancel keeps the model. Clearing returns undefined.</p>
       <CTime
         aria-label="Select time"
         value={value}
-        onValueChange={setValue}
         disableConfirm={immediate}
         readOnly={readOnly}
         disabled={disabled}
         format="HH:mm"
         clearable
         onSelect={(next, dates) => record("select", next, dates)}
-        onChange={(next, dates) => record("change", next, dates)}
+        onChange={(next, dates) => {
+          setValue(next);
+          record("change", next, dates);
+        }}
         onClear={() => record("clear")}
         onClick={() => record("click")}
         onOpenChange={(open) => record("open-change", open)}

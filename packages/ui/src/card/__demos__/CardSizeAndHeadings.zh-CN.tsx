@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { CardHeadingLevel, CardSize } from "@cedar-design/ui-react/card";
+import type { CardProps, CardSize } from "@cedar-design/ui-react/card";
 
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
 const levels = [1, 2, 3, 4, 5, 6] as const;
@@ -11,7 +11,7 @@ function formatMetrics(element: Element, gap: string) {
 
 export default function CardSizeAndHeadings() {
   const [size, setSize] = useState<CardSize>("md");
-  const [level, setLevel] = useState<CardHeadingLevel | "default">("default");
+  const [level, setLevel] = useState<NonNullable<CardProps["headingLevel"]> | "default">("default");
   const [showDescription, setShowDescription] = useState(true);
   const [showContent, setShowContent] = useState(true);
   const previewRef = useRef<HTMLDivElement>(null);
@@ -37,7 +37,7 @@ export default function CardSizeAndHeadings() {
       <CRadioGroup
         value={size}
         aria-label="卡片尺寸"
-        onValueChange={next => {
+        onChange={next => {
           if (next === "xs" || next === "sm" || next === "md" || next === "lg" || next === "xl") setSize(next);
         }}
       >
@@ -51,9 +51,9 @@ export default function CardSizeAndHeadings() {
       <CRadioGroup
         value={level}
         aria-label="标题层级"
-        onValueChange={next => {
+        onChange={next => {
           if (next === "default") setLevel("default");
-          else if (typeof next === "number" && next >= 1 && next <= 6) setLevel(next as CardHeadingLevel);
+          else if (typeof next === "number" && next >= 1 && next <= 6) setLevel(next as NonNullable<CardProps["headingLevel"]>);
         }}
       >
         <CRadio value="default">默认</CRadio>
@@ -63,10 +63,10 @@ export default function CardSizeAndHeadings() {
           </CRadio>
         ))}
       </CRadioGroup>
-      <CCheckbox checked={showDescription} onValueChange={v => setShowDescription(v === true)}>
+      <CCheckbox checked={showDescription} onChange={v => setShowDescription(v === true)}>
         显示描述
       </CCheckbox>
-      <CCheckbox checked={showContent} onValueChange={v => setShowContent(v === true)}>
+      <CCheckbox checked={showContent} onChange={v => setShowContent(v === true)}>
         显示正文
       </CCheckbox>
       <output>

@@ -3,13 +3,13 @@ import { afterEach, expect, it } from "vitest";
 import { LoadingOverlay } from "../../loading/LoadingOverlay";
 import { BackTop } from "../../back-top";
 import { Menu } from "../../menu";
-import { ThemeProvider, type ThemeProviderDefaults, type ThemeProviderMode } from "../index";
+import { ThemeProvider, type ThemeProviderDefaults, type ThemeProviderProps } from "../index";
 
 afterEach(cleanup);
 it("keeps explicit overrides across theme boundaries and updates detached buttons", () => {
   const attr = "data-c-theme";
   const initial = document.documentElement.getAttribute(attr);
-  const tree = (mode?: ThemeProviderMode, local?: string) =>
+  const tree = (mode?: Extract<ThemeProviderProps["theme"], string>, local?: string) =>
     <ThemeProvider theme={{cColorScheme:"dark", cPreset:"outer"}} styleVars={{cAccent:"outer"}}>
       <ThemeProvider theme={mode} tag="article" data-testid="inner" styleVars={local ? {cAccent:local} : null}>
         <BackTop visibleHeight={0} />

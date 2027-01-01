@@ -120,21 +120,16 @@ import {
   type DialogBeforeHookDone,
   type DialogConfig,
   type DialogInstance,
-  type DialogMessageAlign,
   type DialogMethod,
   type DialogProps,
-  type DialogRenderContent,
   type DialogReturn,
   type DialogService,
   type DialogStatus,
-  type DialogTitleAlign,
   type DialogUpdateConfig,
 } from '@cedar-design/ui-react'
 ```
 
 ```ts
-export type DialogMessageAlign = NonNullable<import("./DialogPanel").DialogPanelProps["messageAlign"]>
-export type DialogTitleAlign = NonNullable<import("./DialogPanel").DialogPanelProps["titleAlign"]>
 export type DialogStatus = (typeof dialogStatuses)[number]
 ```
 

@@ -29,7 +29,7 @@ export default function WatermarkGeometry() {
             <CFormItem field="rotate" label="rotate">
               <CSlider
                 value={rotate}
-                onValueChange={(next) =>
+                onChange={(next) =>
                   setRotate(typeof next === "number" ? next : 0)
                 }
                 min={-180}
@@ -42,7 +42,7 @@ export default function WatermarkGeometry() {
               <CInputGroup>
                 <CInputNumber
                   value={gapX}
-                  onValueChange={(next) =>
+                  onChange={(next) =>
                     setGapX(typeof next === "number" ? next : 50)
                   }
                   placeholder="gap[x]"
@@ -50,7 +50,7 @@ export default function WatermarkGeometry() {
                 />
                 <CInputNumber
                   value={gapY}
-                  onValueChange={(next) =>
+                  onChange={(next) =>
                     setGapY(typeof next === "number" ? next : 50)
                   }
                   placeholder="gap[y]"
@@ -64,14 +64,14 @@ export default function WatermarkGeometry() {
               <CInputGroup>
                 <CInputNumber
                   value={offsetX}
-                  onValueChange={(next) =>
+                  onChange={(next) =>
                     setOffsetX(typeof next === "number" ? next : undefined)
                   }
                   placeholder="offsetLeft"
                 />
                 <CInputNumber
                   value={offsetY}
-                  onValueChange={(next) =>
+                  onChange={(next) =>
                     setOffsetY(typeof next === "number" ? next : undefined)
                   }
                   placeholder="offsetTop"
@@ -83,7 +83,7 @@ export default function WatermarkGeometry() {
             <CFormItem label="fontSize">
               <CInputNumber
                 value={fontSize}
-                onValueChange={(next) =>
+                onChange={(next) =>
                   setFontSize(typeof next === "number" ? next : 16)
                 }
                 mode="button"
@@ -94,7 +94,7 @@ export default function WatermarkGeometry() {
             <CFormItem label="zIndex">
               <CInputNumber
                 value={zIndex}
-                onValueChange={(next) =>
+                onChange={(next) =>
                   setZIndex(typeof next === "number" ? next : 6)
                 }
                 mode="button"
@@ -105,7 +105,7 @@ export default function WatermarkGeometry() {
             <CFormItem label="repeat">
               <CSwitch
                 value={repeat}
-                onValueChange={(next) => setRepeat(next === true)}
+                onChange={(next) => setRepeat(next === true)}
               />
             </CFormItem>
           </CCol>
@@ -113,7 +113,7 @@ export default function WatermarkGeometry() {
             <CFormItem label="staggered">
               <CSwitch
                 value={staggered}
-                onValueChange={(next) => setStaggered(next === true)}
+                onChange={(next) => setStaggered(next === true)}
               />
             </CFormItem>
           </CCol>

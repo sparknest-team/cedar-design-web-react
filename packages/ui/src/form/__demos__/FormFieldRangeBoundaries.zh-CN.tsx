@@ -32,7 +32,7 @@ export default function FormFieldRangeBoundaries() {
             value={model.days}
             valueFormat="YYYY-MM-DD"
             disabledDate={disabledDay}
-            onValueChange={days => setModel(previous => ({ ...previous, days }))}
+            onChange={days => setModel(previous => ({ ...previous, days }))}
           />
         </CFormItem>
         <CFormItem field="months" label="跨年月份">
@@ -41,7 +41,7 @@ export default function FormFieldRangeBoundaries() {
             type="month"
             valueFormat="YYYY-MM"
             disabledDate={disabledMonth}
-            onValueChange={months => setModel(previous => ({ ...previous, months }))}
+            onChange={months => setModel(previous => ({ ...previous, months }))}
           />
         </CFormItem>
         <CFormItem field="years" label="跨页年份">
@@ -50,7 +50,7 @@ export default function FormFieldRangeBoundaries() {
             type="year"
             valueFormat="YYYY"
             disabledDate={disabledYear}
-            onValueChange={years => setModel(previous => ({ ...previous, years }))}
+            onChange={years => setModel(previous => ({ ...previous, years }))}
           />
         </CFormItem>
       </CForm>

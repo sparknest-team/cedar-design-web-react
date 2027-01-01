@@ -28,7 +28,7 @@ Arrange three buttons vertically.
 
 Switch direction and cross-axis alignment to compare the positions of text, a button, and a card.
 
-<demo src="./__demos__/SpaceAlign.en-US.tsx"></demo>
+<demo src="./__demos__/SpaceAlignment.en-US.tsx"></demo>
 
 ### Wrap
 

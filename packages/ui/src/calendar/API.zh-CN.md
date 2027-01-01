@@ -29,8 +29,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(date: Date) => void` | 选择新日期时触发，返回选中的 `Date` 实例。 |
-| `onChange` | `(date: Date) => void` | 选择新日期时触发，与 `onValueChange` 同步通知选值更新。 |
+| `onChange` | `(date: Date) => void` | 选择新日期时触发，与 `onChange` 同步通知选值更新。 |
 | `onPanelChange` | `(date: Date) => void` | 翻页导航或选中日期引起当前展示面板时间变化时触发。 |
 | `onModeChange` | `(mode: CalendarMode) => void` | 在月视图（`'month'`）与年视图（`'year'`）之间切换时触发。 |
 

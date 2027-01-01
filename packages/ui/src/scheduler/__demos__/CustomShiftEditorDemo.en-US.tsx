@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { cedarEnUS } from "@cedar-design/ui-react/locale";
-import type { SchedulerEditorControls, SchedulerBeforeChange } from "@cedar-design/ui-react/scheduler";
+import type { SchedulerEditorControls, SchedulerProps } from "@cedar-design/ui-react/scheduler";
 import { schedulerDate, type SchedulerEvent } from "@cedar-design/ui-react/scheduler/core";
 
 const initialEvents: SchedulerEvent[] = [
@@ -21,19 +21,19 @@ function PlanForm({ action, event, errorMessage, pending, readonly, save, close,
     {errorMessage && <CAlert status="danger">{errorMessage}</CAlert>}
     <CForm layout="vertical" onSubmit={() => save(draft)}>
       <CFormItem label="Plan title">
-        <CInput value={draft.title} disabled={disabled} onValueChange={title => setDraft({ ...draft, title: title ?? "" })} />
+        <CInput value={draft.title} disabled={disabled} onChange={title => setDraft({ ...draft, title: title ?? "" })} />
       </CFormItem>
       <CFormItem label="Start time">
         <CDate style={{ width: "100%" }} value={draft.start == null ? undefined : schedulerDate(draft.start)} showTime={!draft.allDay}
-          valueFormat="Date" disabled={disabled} onValueChange={start => setDraft({ ...draft, start: start instanceof Date ? start : undefined })} />
+          valueFormat="Date" disabled={disabled} onChange={start => setDraft({ ...draft, start: start instanceof Date ? start : undefined })} />
       </CFormItem>
       <CFormItem label="End time (exclusive)">
         <CDate style={{ width: "100%" }} value={draft.end == null ? undefined : schedulerDate(draft.end)} showTime={!draft.allDay}
-          valueFormat="Date" disabled={disabled} onValueChange={end => setDraft({ ...draft, end: end instanceof Date ? end : undefined })} />
+          valueFormat="Date" disabled={disabled} onChange={end => setDraft({ ...draft, end: end instanceof Date ? end : undefined })} />
       </CFormItem>
       <CFormItem label="Acceptance notes">
         <CTextarea value={draft.description} disabled={disabled}
-          onValueChange={description => setDraft({ ...draft, description: description ?? "" })} />
+          onChange={description => setDraft({ ...draft, description: description ?? "" })} />
       </CFormItem>
       <CSpace>
         <CButton disabled={pending} onClick={close}>Cancel</CButton>
@@ -46,14 +46,14 @@ function PlanForm({ action, event, errorMessage, pending, readonly, save, close,
 export default function CustomShiftEditor() {
   const [events, setEvents] = useState(initialEvents);
   const [reject, setReject] = useState(false);
-  const beforeChange: SchedulerBeforeChange = async () => {
+  const beforeChange: NonNullable<SchedulerProps["beforeChange"]> = async () => {
     if (reject) throw new Error("Simulate API rejection");
     return true;
   };
   return <CConfigProvider locale={cedarEnUS}>
-    <CCheckbox checked={reject} onValueChange={value => setReject(value === true)}>Simulate rejected save</CCheckbox>
+    <CCheckbox checked={reject} onChange={value => setReject(value === true)}>Simulate rejected save</CCheckbox>
     <p>Keep the built-in drawer and replace its form to see newly created/Edit identifier and review validation or API errors.</p>
-    <CScheduler value={events} onValueChange={setEvents} defaultDate="2026-09-09" defaultMode="day"
+    <CScheduler value={events} onChange={setEvents} defaultDate="2026-09-09" defaultMode="day"
       beforeChange={beforeChange} renderEditor={controls => <PlanForm key={controls.event.id} {...controls} />} />
   </CConfigProvider>;
 }

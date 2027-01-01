@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import type { StepStatus, StepsSize, StepsType } from "@cedar-design/ui-react/steps";
 
 export default function StepsVertical() {
-  const [current, setCurrent] = useState(2);
+  const [current, setCurrent] = useState(1);
   const [stepType, setStepType] = useState<StepsType>("default");
   const [stepSize, setStepSize] = useState<StepsSize>("md");
   const [status, setStatus] = useState<StepStatus>("process");
@@ -17,7 +17,7 @@ export default function StepsVertical() {
       {
         title: "安全与冲突校验",
         description:
-          status === "error" && current === 2
+          status === "error" && current === 1
             ? "校验阻断：检测到 2 座场站存在时段重叠规则，请修正后重试"
             : "10:16 · 规则引擎自动完成阈值边界与时段冲突扫描",
         detail: "系统自动校验功率上限、计费精度与相邻时段连续性，防止重叠计费。",
@@ -36,7 +36,7 @@ export default function StepsVertical() {
     [current, status],
   );
 
-  const activeItem = items[current - 1] ?? items[0];
+  const activeItem = items[current] ?? items[0];
 
   return (
     <CSpace direction="column" block size="md">
@@ -50,7 +50,7 @@ export default function StepsVertical() {
             { label: "编号节点 (default)", value: "default" },
             { label: "点状节点 (dot)", value: "dot" },
           ]}
-          onValueChange={(val) => setStepType(val as StepsType)}
+          onChange={(val) => setStepType(val as StepsType)}
         />
         <CRadioGroup
           aria-label="节点尺寸"
@@ -61,7 +61,7 @@ export default function StepsVertical() {
             { label: "标准尺寸 (md)", value: "md" },
             { label: "紧凑尺寸 (sm)", value: "sm" },
           ]}
-          onValueChange={(val) => setStepSize(val as StepsSize)}
+          onChange={(val) => setStepSize(val as StepsSize)}
         />
         <CRadioGroup
           aria-label="当前步骤状态"
@@ -73,7 +73,7 @@ export default function StepsVertical() {
             { label: "异常 (error)", value: "error" },
             { label: "完成 (finish)", value: "finish" },
           ]}
-          onValueChange={(val) => setStatus(val as StepStatus)}
+          onChange={(val) => setStatus(val as StepStatus)}
         />
       </CSpace>
 
@@ -81,13 +81,13 @@ export default function StepsVertical() {
         <CGridItem span={{ xs: 1, md: 6 }}>
           <CCard>
             <CSteps
-              modelValue={current}
+              value={current}
               orientation="vertical"
               changeable
               type={stepType}
               size={stepSize}
               status={status}
-              onValueChange={setCurrent}
+              onChange={setCurrent}
             >
               {items.map((item) => (
                 <CSteps.Step key={item.title} title={item.title} description={item.description} />
@@ -98,7 +98,7 @@ export default function StepsVertical() {
 
         <CGridItem span={{ xs: 1, md: 6 }}>
           <CCard
-            title={`阶段 ${current} / ${items.length} · ${activeItem.title}`}
+            title={`阶段 ${current + 1} / ${items.length} · ${activeItem.title}`}
             titleAction={
               <CTag color={status === "error" ? "red" : status === "finish" ? "green" : "brand"}>
                 {status}
@@ -108,16 +108,16 @@ export default function StepsVertical() {
               <CSpace>
                 <CButton
                   variant="outline"
-                  disabled={current <= 1}
-                  onClick={() => setCurrent((v) => Math.max(1, v - 1))}
+                  disabled={current <= 0}
+                  onClick={() => setCurrent((v) => Math.max(0, v - 1))}
                 >
                   上一步
                 </CButton>
                 <CButton
                   status="primary"
                   variant="default"
-                  disabled={current >= items.length}
-                  onClick={() => setCurrent((v) => Math.min(items.length, v + 1))}
+                  disabled={current >= items.length - 1}
+                  onClick={() => setCurrent((v) => Math.min(items.length - 1, v + 1))}
                 >
                   下一步
                 </CButton>

@@ -998,7 +998,7 @@ export default function TaskWorkbench() {
               <CButton aria-expanded={navigationOpen} onClick={() => setNavigationOpen(value => !value)}>导航</CButton>
               <CButton aria-label="上一周" disabled={pending} onClick={() => navigate(-1)}>‹</CButton>
               <CPopover trigger="click" placement="bottom-start" open={pickerOpen} onOpenChange={setPickerOpen}
-                content={<CDatePicker value={activeDate} valueFormat="Date" onValueChange={value => {
+                content={<CDatePicker value={activeDate} valueFormat="Date" onChange={value => {
                   if (value instanceof Date && Number.isFinite(+value)) setDate(value);
                   setPickerOpen(false);
                 }} />}>
@@ -1026,7 +1026,7 @@ export default function TaskWorkbench() {
             <div className="workbench-panels">
               <section className="source-panel" aria-label="人员设备选择">
                 <strong className="panel-title">人员与设备</strong>
-                <CInput value={query} placeholder="搜索人员、账号或设备" clearable disabled={pending} onValueChange={value => {
+                <CInput value={query} placeholder="搜索人员、账号或设备" clearable disabled={pending} onChange={value => {
                   setQuery(value ?? "");
                   setExpandedSources(current => current.includes("search") ? current : [...current, "search"]);
                 }} />
@@ -1102,9 +1102,9 @@ export default function TaskWorkbench() {
         <span>联调演示</span>
         <CSelect style={{ width: 170 }} value={viewer ? "viewer" : "dispatcher"} disabled={pending}
           options={[{ value: "dispatcher", label: "调度员（可编辑）" }, { value: "viewer", label: "查看者（只读）" }]}
-          onValueChange={value => setViewer(value === "viewer")} />
-        <CCheckbox checked={reject} disabled={pending} onValueChange={value => setReject(value === true)}>模拟保存失败</CCheckbox>
-        <CCheckbox checked={conflict} disabled={pending} onValueChange={value => setConflict(value === true)}>模拟版本冲突</CCheckbox>
+          onChange={value => setViewer(value === "viewer")} />
+        <CCheckbox checked={reject} disabled={pending} onChange={value => setReject(value === true)}>模拟保存失败</CCheckbox>
+        <CCheckbox checked={conflict} disabled={pending} onChange={value => setConflict(value === true)}>模拟版本冲突</CCheckbox>
         <CButton disabled={pending} onClick={() => {
           const fresh = api.load();
           setData(fresh);
@@ -1128,11 +1128,11 @@ export default function TaskWorkbench() {
           </> : <CForm layout="vertical" onSubmit={() => void saveDraft(closing ? "close" : "save")}>
             <CSpace><CTag>{statuses[draft.status]}</CTag><span>{draft.id}</span></CSpace>
             <CFormItem label="执行人"><CSelect value={draft.personId} options={people.map(item => ({ value: item.id, label: item.label }))}
-              disabled={draftLocked} onValueChange={value => { if (typeof value === "string") setDraft({ ...draft, personId: value }); }} /></CFormItem>
+              disabled={draftLocked} onChange={value => { if (typeof value === "string") setDraft({ ...draft, personId: value }); }} /></CFormItem>
             <CFormItem label="开始"><CDate value={new Date(draft.start)} valueFormat="Date" showTime={!draft.allDay} disabled={draftLocked}
-              onValueChange={value => { if (value instanceof Date && Number.isFinite(+value)) setDraft({ ...draft, start: value.toISOString() }); }} /></CFormItem>
+              onChange={value => { if (value instanceof Date && Number.isFinite(+value)) setDraft({ ...draft, start: value.toISOString() }); }} /></CFormItem>
             {draft.allDay ? <CFormItem label="结束日期（不含）"><CDate value={new Date(draft.end)} valueFormat="Date" disabled={draftLocked}
-              onValueChange={value => { if (value instanceof Date && Number.isFinite(+value)) setDraft({ ...draft, end: value.toISOString() }); }} /></CFormItem>
+              onChange={value => { if (value instanceof Date && Number.isFinite(+value)) setDraft({ ...draft, end: value.toISOString() }); }} /></CFormItem>
               : <p style={{ lineHeight: 1.6 }}>计划结束：{formatTime(orderEnd(draft.start, draftTasks))}</p>}
             <CFormItem label="任务"><div className="workbench-detail-tasks">
               {draftTasks.map((task, index) => <div className="workbench-detail-task" key={task.id} data-task-id={task.id}>
@@ -1146,7 +1146,7 @@ export default function TaskWorkbench() {
                   const task = tasks.find(item => item.id === value);
                   return { value, label: task ? task.title + " · " + label(task.deviceId) : String(value) };
                 }} options={availableTasks.map(task => ({ value: task.id, label: task.title + " · " + label(task.deviceId) }))}
-                placeholder="选择同设备待办任务" disabled={pending} onValueChange={id => { if (typeof id === "string") {
+                placeholder="选择同设备待办任务" disabled={pending} onChange={id => { if (typeof id === "string") {
                   setLastAddedTask(id);
                   setDraft({ ...draft, taskIds: [...new Set([...draft.taskIds, id])] });
                 } }} />
@@ -1159,14 +1159,14 @@ export default function TaskWorkbench() {
             {draft.status === "closed" && actual?.map(item => <p key={item.id} style={{ lineHeight: 1.6 }}>实际：{formatTime(item.start)} – {formatTime(item.end)}</p>)}
             {closing && !readOnly && <><CDivider /><CFormItem label="关联打卡"><div className="workbench-detail-tasks">
               {eligiblePunches.map(item => <CCheckbox key={item.id} checked={draft.punchIds.includes(item.id)} disabled={pending}
-                onValueChange={value => setDraft({ ...draft, punchIds: toggle(draft.punchIds, item.id, value === true) })}>{formatTime(item.start)} – {eventTime(item.end)}</CCheckbox>)}
+                onChange={value => setDraft({ ...draft, punchIds: toggle(draft.punchIds, item.id, value === true) })}>{formatTime(item.start)} – {eventTime(item.end)}</CCheckbox>)}
               {!eligiblePunches.length && <CEmpty description="暂无匹配打卡，可手动补录" />}
             </div></CFormItem>
-            <CCheckbox checked={manualPunchEnabled} disabled={pending} onValueChange={on => setManualPunchEnabled(on === true)}>手动补录打卡</CCheckbox>
+            <CCheckbox checked={manualPunchEnabled} disabled={pending} onChange={on => setManualPunchEnabled(on === true)}>手动补录打卡</CCheckbox>
             {manualPunchEnabled && <><CFormItem label="登录"><CDate value={punch.start ? new Date(punch.start) : undefined} valueFormat="Date" showTime disabled={pending}
-              onValueChange={value => setPunch({ ...punch, start: value instanceof Date ? value.toISOString() : "" })} /></CFormItem>
+              onChange={value => setPunch({ ...punch, start: value instanceof Date ? value.toISOString() : "" })} /></CFormItem>
               <CFormItem label="注销"><CDate value={punch.end ? new Date(punch.end) : undefined} valueFormat="Date" showTime disabled={pending}
-                onValueChange={value => setPunch({ ...punch, end: value instanceof Date ? value.toISOString() : "" })} /></CFormItem></>}</>}
+                onChange={value => setPunch({ ...punch, end: value instanceof Date ? value.toISOString() : "" })} /></CFormItem></>}</>}
             <CSpace wrap>
               {!readOnly && <CButton htmlType="submit" status="primary" loading={pending}>{closing ? "确认关单" : "保存"}</CButton>}
               {!readOnly && !!draft.version && !closing && <CButton disabled={pending || !draft.taskIds.length} onClick={() => setClosing(true)}>关联打卡并关单</CButton>}

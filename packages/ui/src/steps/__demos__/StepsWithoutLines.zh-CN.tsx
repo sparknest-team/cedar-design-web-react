@@ -13,9 +13,9 @@ export default function StepsWithoutLines() {
         style={{ marginBottom: 16 }}
         value={status}
         options={statuses}
-        onValueChange={(value) => setStatus(value as StepStatus)}
+        onChange={(value) => setStatus(value as StepStatus)}
       />
-      <CSteps status={status} modelValue={2} showLine={false}>
+      <CSteps status={status} value={1} showLine={false}>
         <CSteps.Step title="已完成" description="这是描述信息" />
         <CSteps.Step title="进行中" description="这是描述信息" />
         <CSteps.Step title="待处理" description="这是描述信息" />

@@ -1,4 +1,4 @@
-Expandable and collapsible content panels for organizing grouped sections, managed via controlled `value` / `onValueChange` or uncontrolled `defaultValue`.
+Expandable and collapsible content panels for organizing grouped sections, managed via controlled `value` / `onChange` or uncontrolled `defaultValue`.
 
 ## Basic examples
 

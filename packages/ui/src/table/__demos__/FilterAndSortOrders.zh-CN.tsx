@@ -98,7 +98,7 @@ export default function FilterAndSortOrders() {
         <CSwitch
           aria-label="筛选图标左对齐"
           value={alignLeft}
-          onValueChange={(v) => setAlignLeft(v === true)}
+          onChange={(v) => setAlignLeft(v === true)}
         />
         <span>筛选图标左对齐：{String(alignLeft)}</span>
       </CSpace>

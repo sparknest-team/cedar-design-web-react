@@ -5,7 +5,8 @@ import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { forwardRef, useCallback, useMemo, useImperativeHandle, useRef, useState, type ReactNode, type Ref, type MouseEvent } from "react";
 import { statusIcons } from "../_components/status-icons";
 import { Button, type ButtonProps } from "../button";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { popconfirmDefault } from "../locale/defaults/popconfirm";
 import { useConfig } from "../config-provider/context";
 import { triggerPlacements, type TriggerPlacement } from "../trigger/contract";
 import { popupClassName } from "../trigger/class-value";
@@ -70,7 +71,7 @@ const PopconfirmControl = forwardRef<PopconfirmInstance, PopconfirmProps>(functi
   const trigger = useRef<PopupInstance>(null);
   useImperativeHandle(ref, () => trigger.current!);
   const [dialog, setDialog] = useState<HTMLDivElement | null>(null);
-  const { t } = useI18n();
+  const { t } = useI18n(popconfirmDefault);
   const confirmLabel = confirmButtonText || t("popconfirm.confirmButtonText");
   const cancelLabel = cancelText || t("popconfirm.cancelText");
   const retire = useCallback(() => {

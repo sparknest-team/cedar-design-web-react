@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from "react";
-import type { PopconfirmBeforeConfirm } from "@cedar-design/ui-react/popconfirm";
+import type { PopconfirmProps } from "@cedar-design/ui-react/popconfirm";
 
 export default function PopconfirmGuard() {
   const [open, setOpen] = useState(false);
@@ -7,7 +7,7 @@ export default function PopconfirmGuard() {
   const allowedRef = useRef(false);
   const [mode, setMode] = useState("promise");
   const [status, setStatus] = useState("");
-  const check = useCallback<PopconfirmBeforeConfirm>(({ action }, done, { signal }) => {
+  const check = useCallback<NonNullable<PopconfirmProps["beforeConfirm"]>>(({ action }, done, { signal }) => {
     setStatus("等待：" + action);
     function decide(finish: (value: boolean) => void) {
       const timer = window.setTimeout(() => {
@@ -31,12 +31,12 @@ export default function PopconfirmGuard() {
 
   return (
     <CSpace direction="column" align="stretch">
-      <CSwitch aria-label="允许确认" value={allowed} onValueChange={value => {
+      <CSwitch aria-label="允许确认" value={allowed} onChange={value => {
         allowedRef.current = value === true;
         setAllowed(allowedRef.current);
       }} />
       <CFormItem layout="vertical" size="sm" label="mode">
-        <CRadioGroup aria-label="mode" value={mode} onValueChange={value => setMode(String(value))}
+        <CRadioGroup aria-label="mode" value={mode} onChange={value => setMode(String(value))}
           options={[{ label: "Promise", value: "promise" }, { label: "done 回调", value: "done" }]}
           variant="enclosed" size="sm" />
       </CFormItem>

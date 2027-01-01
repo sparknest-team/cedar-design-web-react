@@ -22,7 +22,7 @@ function DeliveryNote({ id, value, onChange }: { id: string; value: string; onCh
       status={mergedStatus}
       value={value}
       onBlur={eventHandlers?.onBlur}
-      onValueChange={next => {
+      onChange={next => {
         onChange(next ?? "");
         eventHandlers?.onInput?.();
       }}
@@ -78,7 +78,7 @@ export default function NotificationSettings() {
         {saved && <p role="status">Settings saved.</p>}
       </CForm>
       <section aria-label="Delivery contact">
-        <CCheckbox checked={includePhone} onValueChange={checked => setIncludePhone(checked === true)}>
+        <CCheckbox checked={includePhone} onChange={checked => setIncludePhone(checked === true)}>
           Add a phone number
         </CCheckbox>
         <CForm.Item label="Delivery contact">

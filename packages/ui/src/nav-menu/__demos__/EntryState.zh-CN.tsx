@@ -29,7 +29,7 @@ export default function EntryState() {
       <CNavMenu aria-label="独立入口状态" mode="horizontal" style={{ width: "100%", minWidth: 0 }}>
         <CNavMenuItem
           value={value}
-          onValueChange={setValue}
+          onChange={setValue}
           options={options}
           highlight={highlight}
         >

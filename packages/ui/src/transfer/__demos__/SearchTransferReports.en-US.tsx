@@ -21,7 +21,7 @@ export default function SearchTransferReports() {
         targetFilterable
         data={data}
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         targetDraggable
         sourceFilterPlaceholder="Search available options"
         targetFilterPlaceholder="Search selected options"

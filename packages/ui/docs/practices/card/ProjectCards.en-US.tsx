@@ -92,7 +92,7 @@ export default function ProjectCards({ detailHref }: { detailHref?: (id: string)
         subtitle="Browse real-time gateway load, protocol tags, and power limits via cards"
         showBack={false}
         extra={
-          <CCheckbox checked={onlyStar} onValueChange={(v) => setOnlyStar(Boolean(v))}>
+          <CCheckbox checked={onlyStar} onChange={(v) => setOnlyStar(Boolean(v))}>
             Starred Only
           </CCheckbox>
         }
@@ -105,7 +105,7 @@ export default function ProjectCards({ detailHref }: { detailHref?: (id: string)
           placeholder="Search gateway name or ID"
           style={{ width: 260 }}
           clearable
-          onValueChange={(v) => setKeyword(v ?? "")}
+          onChange={(v) => setKeyword(v ?? "")}
         />
         <CRadioGroup
           aria-label="Gateway status filter"
@@ -117,7 +117,7 @@ export default function ProjectCards({ detailHref }: { detailHref?: (id: string)
             { label: "High Load", value: "High Load" },
             { label: "Upgrading", value: "Upgrading" },
           ]}
-          onValueChange={(v) => setStatusFilter(String(v))}
+          onChange={(v) => setStatusFilter(String(v))}
         />
       </CSpace>
 
@@ -189,7 +189,7 @@ export default function ProjectCards({ detailHref }: { detailHref?: (id: string)
               min={100}
               max={1200}
               step={20}
-              onValueChange={(v) => setActiveCard({ ...activeCard, limitKw: Number(v ?? 480) })}
+              onChange={(v) => setActiveCard({ ...activeCard, limitKw: Number(v ?? 480) })}
             />
           </CFormItem>
         </CForm>

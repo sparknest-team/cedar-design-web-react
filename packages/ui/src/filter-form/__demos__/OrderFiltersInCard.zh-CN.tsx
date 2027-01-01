@@ -42,7 +42,7 @@ export default function OrderFiltersInCard() {
       <CCard title="筛选订单" variant="outline">
         <CFilterForm
           value={filter}
-          onValueChange={setFilter}
+          onChange={setFilter}
           fields={fields}
           collapsible={false}
           actions={

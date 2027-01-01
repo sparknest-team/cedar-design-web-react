@@ -32,7 +32,7 @@ export default function ControlledMenuItem() {
           options={options}
           label="受控筛选"
           onOpenChange={updateOpen}
-          onValueChange={updateValue}
+          onChange={updateValue}
         />
         <CNavMenuItem label="禁用入口" disabled options={options} />
       </CNavMenu>

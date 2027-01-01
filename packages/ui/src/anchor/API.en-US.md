@@ -1,13 +1,13 @@
 ## API
 
-Import `Anchor`, `AnchorLink`, and the types `AnchorProps`, `AnchorLinkProps`, `AnchorBoundaryPosition`, `AnchorInstance`, and `AnchorLinkInstance` from `@cedar-design/ui-react` or `@cedar-design/ui-react/anchor`. For on-demand styles, import `@cedar-design/ui-react/anchor/style`.
+Import `Anchor`, `AnchorLink`, and the types `AnchorProps`, `AnchorLinkProps`, `AnchorInstance`, and `AnchorLinkInstance` from `@cedar-design/ui-react` or `@cedar-design/ui-react/anchor`. For on-demand styles, import `@cedar-design/ui-react/anchor/style`.
 
 ### Anchor Props
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
 | `scrollContainer` | Element, `Window`, or selector in the anchor's document. Passing an element bounds component-managed scrolling to that container and its descendants. | `HTMLElement \| Window \| string` | owner `Window` |
-| `boundary` | Target alignment. Passing a finite pixel number uses start alignment and adjusts the outermost managed scroll offset. | `AnchorBoundaryPosition \| number` (`'start' \| 'end' \| 'center' \| 'nearest' \| number`) | `'start'` |
+| `boundary` | Target alignment. Passing a finite pixel number uses start alignment and adjusts the outermost managed scroll offset. | `'start' \| 'end' \| 'center' \| 'nearest' \| number` | `'start'` |
 | `showLine` | Shows the guide line and moving active indicator. | `boolean` | `true` |
 | `showBackground` | Shows the background behind the active link, working independently of `showLine`. | `boolean` | `true` |
 | `changeHash` | Allows native fragment navigation when `true`. Set to `false` for component-managed scrolling without changing the address bar. | `boolean` | `true` |
@@ -59,7 +59,6 @@ Import `Anchor`, `AnchorLink`, and the types `AnchorProps`, `AnchorLinkProps`, `
 import {
   AnchorLink,
   Anchor,
-  type AnchorBoundaryPosition,
   type AnchorInstance,
   type AnchorLinkInstance,
   type AnchorLinkProps,
@@ -68,7 +67,6 @@ import {
 ```
 
 ```ts
-export type AnchorBoundaryPosition = "start" | "end" | "center" | "nearest"
 export type AnchorInstance = HTMLDivElement
 export type AnchorLinkInstance = HTMLLIElement
 ```

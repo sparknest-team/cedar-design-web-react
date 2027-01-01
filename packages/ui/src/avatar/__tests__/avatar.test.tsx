@@ -153,3 +153,98 @@ it("exposes one named image while a lazy source uses an image placeholder", () =
   expect(screen.getByRole("img", {name:"Reviewer"})).toBe(primary);
   expect(placeholder.isConnected).toBe(false);
 });
+
+it("resolves missing imageUrl on demand (honoring lazy IntersectionObserver) and retries once on 403 error", async () => {
+  let intersectionCb:
+    | ((entries: Array<{ isIntersecting: boolean; intersectionRatio: number }>) => void)
+    | undefined;
+  const disconnect = vi.fn();
+  class MockIO {
+    constructor(
+      cb: (entries: Array<{ isIntersecting: boolean; intersectionRatio: number }>) => void,
+    ) {
+      intersectionCb = cb;
+    }
+    observe = vi.fn();
+    disconnect = disconnect;
+  }
+  vi.stubGlobal("IntersectionObserver", MockIO);
+  try {
+    const onLoad = vi.fn();
+    const onError = vi.fn();
+    const lazyResolve = vi.fn(async () => "https://oss.example.com/avatar-lazy.png");
+
+    const view = render(
+      <Avatar lazy alt="Ada" resolveUrl={lazyResolve} onLoad={onLoad} onError={onError}>
+        AD
+      </Avatar>,
+    );
+    expect(screen.getByText("AD")).toBeTruthy();
+    expect(lazyResolve).not.toHaveBeenCalled();
+
+    await act(async () => {
+      intersectionCb?.([{ isIntersecting: true, intersectionRatio: 1 }]);
+    });
+    expect(disconnect).toHaveBeenCalledOnce();
+    expect(lazyResolve).toHaveBeenCalledExactlyOnceWith({
+      src: undefined,
+    });
+    const lazyImg = view.container.querySelector<HTMLImageElement>(
+      'img[src="https://oss.example.com/avatar-lazy.png"]',
+    )!;
+    fireEvent.load(lazyImg);
+    expect(onLoad).toHaveBeenCalledOnce();
+
+    // Short-lived imageUrl paints directly and retries once on 403 error
+    const refreshResolve = vi
+      .fn()
+      .mockResolvedValueOnce("https://oss.example.com/avatar-fresh.png");
+    view.rerender(
+      <Avatar
+        imageUrl="https://oss.example.com/avatar-expired.png"
+        alt="Ada"
+        resolveUrl={refreshResolve}
+        onLoad={onLoad}
+        onError={onError}
+      />,
+    );
+    expect(refreshResolve).not.toHaveBeenCalled();
+    const expiredImg = view.container.querySelector<HTMLImageElement>(
+      'img[src="https://oss.example.com/avatar-expired.png"]',
+    )!;
+    await act(async () => {
+      fireEvent.error(expiredImg);
+    });
+    expect(refreshResolve).toHaveBeenCalledExactlyOnceWith({
+      src: "https://oss.example.com/avatar-expired.png",
+    });
+    expect(onError).not.toHaveBeenCalled();
+    const freshImg = view.container.querySelector<HTMLImageElement>(
+      'img[src="https://oss.example.com/avatar-fresh.png"]',
+    )!;
+    fireEvent.load(freshImg);
+    expect(onLoad).toHaveBeenCalledTimes(2);
+
+    // Exhausting single retry transitions to error state and emits onError
+    const unrecoverable = vi.fn().mockResolvedValue("https://oss.example.com/broken-2.png");
+    view.rerender(
+      <Avatar
+        imageUrl="https://oss.example.com/broken-1.png"
+        alt="Ada"
+        errorContent={<span>Fallback Initials</span>}
+        resolveUrl={unrecoverable}
+        onError={onError}
+      />,
+    );
+    await act(async () => {
+      fireEvent.error(view.container.querySelector("img")!);
+    });
+    expect(unrecoverable).toHaveBeenCalledTimes(1);
+    fireEvent.error(view.container.querySelector("img")!);
+    expect(unrecoverable).toHaveBeenCalledTimes(1);
+    expect(screen.getByText("Fallback Initials")).toBeTruthy();
+    expect(onError).toHaveBeenCalledOnce();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

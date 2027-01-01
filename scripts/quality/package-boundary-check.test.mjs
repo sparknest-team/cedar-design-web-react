@@ -17,6 +17,7 @@ function fixture(t, change = {}) {
 }
 test('public and private names identify their framework', () => {
   validatePackageName(`@cedar-design/ui-${framework}`, 'fixture')
+  validateDependency('@sparknest/map-core', 'fixture')
   assert.throws(() => validatePackageName('@cedar-design/ui', 'fixture'), /must identify/)
   assert.throws(() => validateDependency(`@cedar-design/ui-${other}`, 'fixture'), /internal dependency/)
   assert.throws(() => validateDependency(other, 'fixture'), /cross-framework/)
@@ -97,4 +98,29 @@ test('rejects syntax damage left by directory-name replacements', t => {
   const {root,put}=fixture(t)
   put('packages/ui/src/index.mjs', "const pkg = source.'ui';")
   assert.throws(() => auditPackages(root), /source syntax error/)
+})
+
+test('enforces on-demand locale import boundaries inside packages/ui/src', t => {
+  const { root, put } = fixture(t)
+  put('packages/ui/src/index.ts', "export * from './locale'")
+  put('packages/ui/src/locale/index.ts', "export { default as cedarEnUS } from './lang/en-us'")
+  put('packages/ui/src/empty/Empty.tsx', "import { useI18n } from '../locale/runtime'; import { emptyDefault } from '../locale/defaults/empty'; export const x = [useI18n, emptyDefault];")
+  put('packages/ui/src/config-provider/context.ts', "import type { CedarLang } from '../locale/types'; export type X = CedarLang;")
+  put('packages/ui/src/empty/__demos__/Basic.en-US.tsx', "import { cedarEnUS } from '@cedar-design/ui-react/locale'; export const demo = cedarEnUS;")
+  put('packages/ui/src/empty/__tests__/empty.test.tsx', "import { cedarEnUS } from '../../locale'; export const spec = cedarEnUS;")
+  assert.equal(auditPackages(root).packages, 2)
+
+  for (const forbidden of [
+    "import { useI18n } from '../locale'",
+    "import { useI18n } from '../locale/index'",
+    "import enUS from '../locale/lang/en-us'",
+    "import zhCN from '../locale/lang/zh-cn'",
+    "import enUS from '../locale/en-us'",
+    "import zhCN from '../locale/zh-cn'",
+    "import { cedarEnUS } from '@cedar-design/ui-react/locale'",
+    "import enUS from '@cedar-design/ui-react/locale/en-US'",
+  ]) {
+    put('packages/ui/src/button/Button.tsx', `${forbidden}; export const Button = () => null;`)
+    assert.throws(() => auditPackages(root), /locale\/runtime or locale\/defaults\/\*|public locale barrel or language pack/)
+  }
 })

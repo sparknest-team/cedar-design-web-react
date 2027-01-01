@@ -35,7 +35,7 @@ export default function TemplateCards() {
     <CConfigProvider locale={cedarEnUS}>
       <CScheduler
         value={events}
-        onValueChange={setEvents}
+        onChange={setEvents}
         resources={resources}
         defaultDate="2026-09-09"
         renderSidebarExtra={({ startDrag, cancelDrag, disabled }) => (

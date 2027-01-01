@@ -9,7 +9,6 @@ interface ColorValueOptions {
   disabled?: boolean;
   disabledAlpha?: boolean;
   format?: "rgb" | "hex";
-  onValueChange?: (value: string) => void;
   onChange?: (value: string) => void;
 }
 
@@ -23,7 +22,7 @@ function serialize(color: HSVA, { format, disabledAlpha }: ColorValueOptions) {
 }
 
 export function useColorValue(options: ColorValueOptions) {
-  const { value, defaultValue, disabled, onValueChange, onChange } = options;
+  const { value, defaultValue, disabled, onChange } = options;
   const [draft, setDraft] = useState(() => formatInputToHSVA(value ?? defaultValue ?? ""));
   const authoritative = value === undefined ? draft : formatInputToHSVA(value);
   const formatted = serialize(authoritative, options);
@@ -41,7 +40,6 @@ export function useColorValue(options: ColorValueOptions) {
     setDraft(next);
     const nextValue = serialize(next, options);
     if (nextValue !== serialize(previous, options)) {
-      onValueChange?.(nextValue);
       onChange?.(nextValue);
     }
   }

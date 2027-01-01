@@ -29,7 +29,7 @@ export default function Placement() {
       </section>
       <section data-comparison-scene="location">
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>Location</h4>
-        <CRadioGroup value={position} onValueChange={value => setPosition(value as DrawerPlacement)} aria-label="Location">
+        <CRadioGroup value={position} onChange={value => setPosition(value as DrawerPlacement)} aria-label="Location">
           <CRadio value="top">Top</CRadio>
           <CRadio value="right">Right</CRadio>
           <CRadio value="bottom">Bottom</CRadio>

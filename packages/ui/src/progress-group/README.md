@@ -12,8 +12,8 @@ export default function StorageUsage() {
     ...(includeBackup ? [{label: "备份", value: 45, color: "#ad7545"}] : []),
   ];
   return <section>
-    <CCheckbox checked={circle} onValueChange={value => setCircle(value === true)}>环形视图</CCheckbox>
-    <CCheckbox checked={includeBackup} onValueChange={value => setIncludeBackup(value === true)}>计入备份</CCheckbox>
+    <CCheckbox checked={circle} onChange={value => setCircle(value === true)}>环形视图</CCheckbox>
+    <CCheckbox checked={includeBackup} onChange={value => setIncludeBackup(value === true)}>计入备份</CCheckbox>
     <CProgressGroup aria-label="存储用量" items={items} mode={circle ? "circle" : "line"} showText
       renderTooltip={({item}) => item.label + " · " + item.percent + "% 申请，" + item.displayPercent + "% 显示"}/>
   </section>;

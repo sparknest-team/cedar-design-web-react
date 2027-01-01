@@ -69,7 +69,7 @@ export default function AsyncSelection() {
 
   return <CSpace className="checkbox-async-demo" direction="column">
     <p>The selected value persists when options load or are removed: {JSON.stringify(value)}</p>
-    <CCheckbox editMode="direct" checked={manual} onValueChange={next => {
+    <CCheckbox editMode="direct" checked={manual} onChange={next => {
       setManual(next === true);
       remove();
     }}>Manual responses</CCheckbox>
@@ -80,8 +80,11 @@ export default function AsyncSelection() {
       <CButton size="sm" disabled={!pending} onClick={() => settle(true)}>Return latest load</CButton>
     </CSpace>
     <p aria-live="polite">{loading ? "Loading. Remove the option to cancel." : "The selected value and keyboard focus are retained after loading."}</p>
-    <CCheckbox.Group editMode="direct" value={value} onValueChange={setValue} options={options} max={2}
-      onChange={() => setChanges(count => count + 1)} />
+    <CCheckbox.Group editMode="direct" value={value} options={options} max={2}
+      onChange={(next) => {
+          setValue(next);
+          setChanges(count => count + 1);
+        }} />
     <p>User changes: {changes}</p>
     <p role="status">Applied: {applied} · Ignored: {ignored} · Pending: {pending}</p>
   </CSpace>;

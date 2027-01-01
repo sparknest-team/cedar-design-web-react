@@ -11,20 +11,20 @@ export default function FieldStates() {
       <CSpace wrap>
         <CCheckbox
           checked={disabled}
-          onValueChange={(next) => setDisabled(next === true)}
+          onChange={(next) => setDisabled(next === true)}
         >
           disabled
         </CCheckbox>
         <CCheckbox
           checked={readonly}
-          onValueChange={(next) => setReadonly(next === true)}
+          onChange={(next) => setReadonly(next === true)}
         >
           readonly
         </CCheckbox>
       </CSpace>
       <CAutoComplete
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         options={options}
         clearable
         disabled={disabled}

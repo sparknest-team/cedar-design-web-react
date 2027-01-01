@@ -6,7 +6,7 @@ export default function QuickNote() {
   return (
     <CPopover open={open} onOpenChange={setOpen} title="Quick note" content={
       <CSpace direction="column">
-        <CInput value={draft} onValueChange={value => setDraft(value ?? "")}
+        <CInput value={draft} onChange={value => setDraft(value ?? "")}
           placeholder="Reopen to see the retained draft." />
         <CButton status="primary" onClick={() => setOpen(false)}>Done</CButton>
       </CSpace>

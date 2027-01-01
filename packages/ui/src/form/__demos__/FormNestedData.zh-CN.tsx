@@ -40,7 +40,7 @@ export default function FormNestedData() {
                   aria-label="合并校验名字"
                   value={form.together.firstname}
                   placeholder="请输入名字..."
-                  onValueChange={firstname =>
+                  onChange={firstname =>
                     setForm(previous => ({ ...previous, together: { ...previous.together, firstname: firstname ?? "" } }))
                   }
                 />
@@ -57,7 +57,7 @@ export default function FormNestedData() {
                   aria-label="合并校验姓氏"
                   value={form.together.lastname}
                   placeholder="请输入姓氏..."
-                  onValueChange={lastname =>
+                  onChange={lastname =>
                     setForm(previous => ({ ...previous, together: { ...previous.together, lastname: lastname ?? "" } }))
                   }
                 />
@@ -79,7 +79,7 @@ export default function FormNestedData() {
                   aria-label="独立校验名字"
                   value={form.separate.firstname}
                   placeholder="请输入名字..."
-                  onValueChange={firstname =>
+                  onChange={firstname =>
                     setForm(previous => ({ ...previous, separate: { ...previous.separate, firstname: firstname ?? "" } }))
                   }
                 />
@@ -96,7 +96,7 @@ export default function FormNestedData() {
                   aria-label="独立校验姓氏"
                   value={form.separate.lastname}
                   placeholder="请输入姓氏..."
-                  onValueChange={lastname =>
+                  onChange={lastname =>
                     setForm(previous => ({ ...previous, separate: { ...previous.separate, lastname: lastname ?? "" } }))
                   }
                 />
@@ -110,7 +110,7 @@ export default function FormNestedData() {
               <CInput
                 value={form.posts.post1}
                 placeholder="请输入岗位..."
-                onValueChange={post1 =>
+                onChange={post1 =>
                   setForm(previous => ({ ...previous, posts: { ...previous.posts, post1: post1 ?? "" } }))
                 }
               />
@@ -119,7 +119,7 @@ export default function FormNestedData() {
               <CInput
                 value={form.posts.post2}
                 placeholder="请输入岗位..."
-                onValueChange={post2 =>
+                onChange={post2 =>
                   setForm(previous => ({ ...previous, posts: { ...previous.posts, post2: post2 ?? "" } }))
                 }
               />
@@ -129,7 +129,7 @@ export default function FormNestedData() {
         <CFormItem field="isRead">
           <CCheckbox
             checked={form.isRead}
-            onValueChange={isRead => setForm(previous => ({ ...previous, isRead: isRead === true }))}
+            onChange={isRead => setForm(previous => ({ ...previous, isRead: isRead === true }))}
           >
             我已阅读操作手册
           </CCheckbox>

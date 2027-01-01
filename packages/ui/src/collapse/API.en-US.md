@@ -28,8 +28,7 @@ Import `Collapse`, `CollapseItem`, and their types from `@cedar-design/ui-react/
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(names: CollapseActiveNames) => void` | Reports the proposed array of expanded panel names first. |
-| `onChange` | `(names: CollapseActiveNames, event: Event) => void` | Runs after `onValueChange` with the same proposed array and the triggering native event. |
+| `onChange` | `(names: CollapseActiveNames, event: Event) => void` | Runs with the same proposed array and the triggering native event. |
 
 ### Collapse Methods
 

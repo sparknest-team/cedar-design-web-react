@@ -1,4 +1,4 @@
-日程调度组件，用于日历排期展示与编辑。资源是可选关联，可表示人员、设备或会议室，也可完全不关联资源；内置编辑器与资源筛选，支持通过 `value` 与 `onValueChange` 受控管理日程列表（或用 `defaultValue` 非受控初始化），日期计算、重叠布局、资源分配与规则校验可独立调用，轻量日期展示与选择继续由 Calendar 承担。
+日程调度组件，用于日历排期展示与编辑。资源是可选关联，可表示人员、设备或会议室，也可完全不关联资源；内置编辑器与资源筛选，支持通过 `value` 与 `onChange` 受控管理日程列表（或用 `defaultValue` 非受控初始化），日期计算、重叠布局、资源分配与规则校验可独立调用，轻量日期展示与选择继续由 Calendar 承担。
 
 | 目标 | 从这里开始 |
 | --- | --- |
@@ -206,7 +206,7 @@
 
 `onTransaction(events, context)` 与 `onTransactionError(error, context)` 提供事务结果通知，`context` 包含 `action`（`'change' \| 'undo' \| 'redo'`）、`changes`、`previousValue` 和 `value`。单条 `onChange` / `onChangeError` 仅在事务只含一条变更时触发，多条变更不会逐条触发。
 
-通过 `beforeTransaction` 原子保存单条、批量、撤销和重做操作；仅配置 `beforeChange` 时只能处理单条操作，多条批量事务会返回 `transaction-hook-required`。受控模式下，父组件通过 `onValueChange` 接受提案后才记录历史；若拒绝提案或外部改写 `value`，本地历史会清空以避免覆盖外部修改。
+通过 `beforeTransaction` 原子保存单条、批量、撤销和重做操作；仅配置 `beforeChange` 时只能处理单条操作，多条批量事务会返回 `transaction-hook-required`。受控模式下，父组件通过 `onChange` 接受提案后才记录历史；若拒绝提案或外部改写 `value`，本地历史会清空以避免覆盖外部修改。
 
 ### 拖选、吸附间隔与月历更多日程
 

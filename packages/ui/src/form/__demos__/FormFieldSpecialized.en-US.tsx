@@ -51,7 +51,7 @@ export default function FormFieldSpecialized() {
           size="sm"
           value={editMode}
           editMode="direct"
-          onValueChange={mode => {
+          onChange={mode => {
             if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
           }}
         />
@@ -61,26 +61,26 @@ export default function FormFieldSpecialized() {
           <CMention
             options={["Engineering", "Design", "Operations"]}
             value={model.mention}
-            onValueChange={mention => setModel(previous => ({ ...previous, mention }))}
+            onChange={mention => setModel(previous => ({ ...previous, mention }))}
           />
         </CFormItem>
         <CFormItem field="color" label="Color">
           <CColor
             value={model.color}
-            onValueChange={color => setModel(previous => ({ ...previous, color }))}
+            onChange={color => setModel(previous => ({ ...previous, color }))}
           />
         </CFormItem>
         <CFormItem field="tags" label="Tags">
           <CInputTag
             value={model.tags}
-            onValueChange={tags => setModel(previous => ({ ...previous, tags }))}
+            onChange={tags => setModel(previous => ({ ...previous, tags }))}
           />
         </CFormItem>
         <CFormItem field="transferred" label="Transfer selection">
           <CTransfer
             data={choices}
             value={model.transferred}
-            onValueChange={transferred => setModel(previous => ({ ...previous, transferred }))}
+            onChange={transferred => setModel(previous => ({ ...previous, transferred }))}
           />
         </CFormItem>
       </CForm>

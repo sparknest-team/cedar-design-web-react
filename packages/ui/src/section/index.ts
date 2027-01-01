@@ -1,2 +1,15 @@
-export * from "./Section";
-export { Section as default, Section as _SectionComponent } from "./Section";
+export {
+  Section,
+  Section as default,
+  Section as _SectionComponent,
+  sectionProps,
+} from "./Section";
+export type {
+  SectionSize,
+  SectionMarkerPlacement,
+  SectionStatus,
+  SectionVariant,
+  SectionSlots,
+  SectionProps,
+  SectionInstance,
+} from "./Section";

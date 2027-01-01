@@ -33,7 +33,7 @@ export default function CustomSurface() {
     <>
       <CUpload
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         listType="picture-card"
         accept="image/*"
         multiple

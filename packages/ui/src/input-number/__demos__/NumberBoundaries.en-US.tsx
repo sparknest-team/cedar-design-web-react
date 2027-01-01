@@ -12,7 +12,7 @@ export default function NumberBoundaries() {
         <span>Scientific notation step: 1e-7</span>
         <CInputNumber
           value={tiny}
-          onValueChange={setTiny}
+          onChange={setTiny}
           step={1e-7}
           precision={0}
         />
@@ -22,7 +22,7 @@ export default function NumberBoundaries() {
         <span>Start empty, maximum -1</span>
         <CInputNumber
           value={negative}
-          onValueChange={setNegative}
+          onChange={setNegative}
           max={-1}
           clearable
         />
@@ -34,7 +34,7 @@ export default function NumberBoundaries() {
         <span>Bounds take precedence: maximum 0.15, precision 1</span>
         <CInputNumber
           value={bounded}
-          onValueChange={setBounded}
+          onChange={setBounded}
           min={0}
           max={0.15}
           step={0.1}
@@ -48,7 +48,7 @@ export default function NumberBoundaries() {
         <span>Formatted display, numeric value</span>
         <CInputNumber
           value={amount}
-          onValueChange={setAmount}
+          onChange={setAmount}
           formatter={formatter}
           parser={parser}
           modelEvent="input"

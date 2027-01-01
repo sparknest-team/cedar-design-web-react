@@ -58,7 +58,7 @@ export default function ScheduleResourcesDemo() {
         </CAlert>
         <CScheduler
           value={events}
-          onValueChange={setEvents}
+          onChange={setEvents}
           defaultMode="resource-timeline"
           defaultDate="2026-09-09"
           resources={resources}

@@ -5,8 +5,8 @@ const photos = [
 ];
 
 export default function ChangeEvent() {
-  const handleChange = (slideNumber: number) => {
-    console.log("slide:", slideNumber);
+  const handleChange = (index: number) => {
+    console.log("index:", index);
   };
 
   return (

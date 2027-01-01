@@ -54,5 +54,5 @@ const options = [
 
 export default function ClearRegion() {
   const [value, setValue] = useState<CascaderModel | null | undefined>("datunli");
-  return <CCascader value={value} onValueChange={setValue} options={options} placeholder="请选择..." clearable />;
+  return <CCascader value={value} onChange={setValue} options={options} placeholder="请选择..." clearable />;
 }

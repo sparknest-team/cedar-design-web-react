@@ -1,6 +1,6 @@
 ## API
 
-Import `Trigger` and related types (`TriggerProps`, `TriggerInstance`, `TriggerEvent`, `TriggerPlacement`, `TriggerStrategy`, `TriggerPopupTranslate`, `TriggerReferenceSlotProps`, `Reference`) from `@cedar-design/ui-react/trigger` and its stylesheet from `@cedar-design/ui-react/trigger/style`.
+Import `Trigger` and related types (`TriggerProps`, `TriggerInstance`, `TriggerEvent`, `TriggerPlacement`, `TriggerPopupTranslate`, `TriggerReferenceSlotProps`, `TriggerReference`) from `@cedar-design/ui-react/trigger` and its stylesheet from `@cedar-design/ui-react/trigger/style`.
 
 The default trigger mode is `hover`. The reference and popup can use separate containers. Same-origin `iframe` positioning accounts for frame borders, padding, and scaling.
 
@@ -12,7 +12,7 @@ The default trigger mode is `hover`. The reference and popup can use separate co
 | `defaultOpen` | Initial visibility in uncontrolled mode. | `boolean` | `false` |
 | `trigger` | Trigger mode: `'hover'`, `'click'`, `'focus'`, `'contextMenu'`, `'manual'`, or an array of modes. | `TriggerEvent \| readonly TriggerEvent[]` | `'hover'` |
 | `disabled` | Suppress trigger interaction; an open popup closes when `disabled` becomes `true`. | `boolean` | `false` |
-| `reference` | External reference anchor supplied as an existing HTML/SVG element or CSS selector (`Reference`). | `HTMLElement \| SVGElement \| string` | `-` |
+| `reference` | External reference anchor supplied as an existing HTML/SVG element or CSS selector (`TriggerReference`). | `HTMLElement \| SVGElement \| string` | `-` |
 | `mouseEnterDelay` | Delay in milliseconds before opening on mouse enter in `hover` mode. | `number` | `100` |
 | `mouseLeaveDelay` | Delay in milliseconds before closing on mouse leave in `hover` mode. | `number` | `100` |
 | `focusDelay` | Delay in milliseconds before opening on focus in `focus` mode. | `number` | `0` |
@@ -28,7 +28,7 @@ The default trigger mode is `hover`. The reference and popup can use separate co
 | --- | --- | --- | --- |
 | `popupContainer` | Mount target specified via a selector or element (defaults to the owning document's `body`), or `false` for inline placement. | `string \| HTMLElement \| false` | `-` |
 | `placement` | Popup placement: `'top'`, `'top-start'`, `'top-end'`, `'bottom'`, `'bottom-start'`, `'bottom-end'`, `'left'`, `'left-start'`, `'left-end'`, `'right'`, `'right-start'`, or `'right-end'`. | `TriggerPlacement` | `'bottom'` |
-| `strategy` | CSS positioning strategy (`TriggerStrategy`). | `'absolute' \| 'fixed'` | `'absolute'` |
+| `strategy` | CSS positioning strategy. | `'absolute' \| 'fixed'` | `'absolute'` |
 | `dir` | Explicit text and positioning direction; inherits from the reference anchor or `ConfigProvider` when omitted. | `'ltr' \| 'rtl'` | `-` |
 | `popupOffset` | Distance in pixels between the reference and popup along the main axis. | `number` | `0` |
 | `popupTranslate` | Extra translation (`TriggerPopupTranslate`), accepting a `[x, y]` coordinate pair or a per-placement map. | `readonly [number, number] \| Partial<Record<TriggerPlacement, readonly [number, number]>>` | `-` |
@@ -62,7 +62,7 @@ The default trigger mode is `hover`. The reference and popup can use separate co
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
-| `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | Reference element passed as a single child. |
+| `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | Trigger anchor element passed as a single child. |
 | `content` | `ReactNode` | Popup body content. |
 | `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | Render a custom reference using `{ open, bindReference }`, spreading `bindReference(props?)` onto the target element. |
 
@@ -88,7 +88,7 @@ Access `TriggerInstance` (aliased as `TriggerExpose`) via `ref`:
 | `close` | `() => void` | Clear pending timers and request the popup to close. |
 | `resize` | `() => void` | Remeasure and reposition the currently open popup. |
 | `focusReference` | `() => void` | Focus the connected reference element without scrolling. Can be called in the same event handler immediately after `setReference()` to focus the new anchor. |
-| `setReference` | `(target?: Reference) => void` | Override or clear the dynamic reference anchor; `getReference()` and `focusReference()` immediately reflect the new anchor within the same handler. |
+| `setReference` | `(target?: TriggerReference) => void` | Override or clear the dynamic reference anchor; `getReference()` and `focusReference()` immediately reflect the new anchor within the same handler. |
 | `getReference` | `() => HTMLElement \| SVGElement \| undefined` | Return the currently resolved reference DOM element. |
 | `isTopLayer` | `(event?: Event) => boolean` | Check whether this open popup owns top-layer dismissal in its document. |
 
@@ -106,7 +106,6 @@ import {
   type TriggerReference,
   type TriggerReferenceSlotProps,
   type TriggerSlots,
-  type TriggerStrategy,
 } from '@cedar-design/ui-react'
 ```
 
@@ -120,7 +119,7 @@ export type TriggerReference = HTMLElement | SVGElement | string
 
 With focus triggering, a single outside pointer press that causes both blur and an outside click requests closure only once (`onOpenChange(false)`). If a controlled parent keeps `open={true}`, subsequent independent outside clicks request closure again, while `onClickOutside` continues to report outside pointer events.
 
-## Reference event and attribute binding
+## Anchor event and attribute binding
 
 When a single host element (or a component forwarding props and `ref` to its root DOM element) is passed as `children`, `Trigger` clones the element to merge `ref`, `openedClass`, semantic ARIA attributes, and `onClick`, `onContextMenu`, `onMouseEnter`, `onMouseLeave`, `onFocus`, and `onBlur` handlers directly onto the reference element rather than the popup. Authored handlers on the child run first (respecting `event.preventDefault()` and `event.stopPropagation()`), and `Promise` values returned from event handlers never drive popup opening or loading state.
 

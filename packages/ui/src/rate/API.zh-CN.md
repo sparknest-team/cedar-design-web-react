@@ -48,7 +48,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: number \| null) => void` | 评分值更新回调，`onValueChange` 先于 `onChange` 触发 |
 | `onChange` | `(value: number \| null) => void` | 评分变更回调 |
 | `onHoverChange` | `(value: number \| null) => void` | 报告指针悬停预览分数（移出或锁定时报告 `0`） |
 | `onOpenChange` | `(open: boolean) => void` | 延迟编辑弹层打开状态变化回调 |

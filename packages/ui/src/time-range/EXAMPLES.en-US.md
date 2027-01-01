@@ -86,13 +86,13 @@ Toggle `disabled` and `readOnly` on the same specimen to compare editability and
 
 ### Default State
 
-Use `defaultValue` for uncontrolled initialization, or pass `value` and `open` with `onValueChange` and `onOpenChange` for controlled state.
+Use `defaultValue` for uncontrolled initialization, or pass `value` and `open` with `onChange` and `onOpenChange` for controlled state.
 
 <demo src="./__demos__/TimeRangeDefaultState.en-US.tsx"></demo>
 
 ### Selection Events
 
-`onSelect(value, dates)` reports draft changes, while `onValueChange` and `onChange(value, dates)` report committed updates. External `value` replacement resets the draft without firing `onSelect` or `onChange`.
+`onSelect(value, dates)` reports draft changes, while `onChange` and `onChange(value, dates)` report committed updates. External `value` replacement resets the draft without firing `onSelect` or `onChange`.
 
 <demo src="./__demos__/SelectionEvents.en-US.tsx"></demo>
 
@@ -100,7 +100,7 @@ Use `defaultValue` for uncontrolled initialization, or pass `value` and `open` w
 
 With `openTriggerTarget="icon"`, use the input area to edit or copy text and click the suffix button to open the panel. Existing text remains copyable when `inputEditable` is disabled.
 
-<demo src="./__demos__/OpenTriggerTarget.en-US.tsx"></demo>
+<demo src="./__demos__/TriggerTarget.en-US.tsx"></demo>
 
 ## TimeRangePicker {#time-range-picker}
 

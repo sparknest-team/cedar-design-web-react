@@ -94,7 +94,7 @@ export default function FormAsyncValidate() {
             id={`${demoId}-name`}
             value={form.name}
             placeholder="Enter admin"
-            onValueChange={name => setForm(previous => ({ ...previous, name: name ?? "" }))}
+            onChange={name => setForm(previous => ({ ...previous, name: name ?? "" }))}
           />
         </CFormItem>
         <CFormItem field="post" label="Role" htmlFor={`${demoId}-post`}>
@@ -102,13 +102,13 @@ export default function FormAsyncValidate() {
             id={`${demoId}-post`}
             value={form.post}
             placeholder="Enter a job title"
-            onValueChange={post => setForm(previous => ({ ...previous, post: post ?? "" }))}
+            onChange={post => setForm(previous => ({ ...previous, post: post ?? "" }))}
           />
         </CFormItem>
         <CFormItem field="isRead">
           <CCheckbox
             checked={form.isRead}
-            onValueChange={checked => setForm(previous => ({ ...previous, isRead: checked === true }))}
+            onChange={checked => setForm(previous => ({ ...previous, isRead: checked === true }))}
           >
             I have read the instructions
           </CCheckbox>

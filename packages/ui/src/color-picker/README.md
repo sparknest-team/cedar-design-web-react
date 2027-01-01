@@ -10,6 +10,6 @@
 
 触发按钮、面板控件和格式菜单均使用最近一层 ConfigProvider 的 `prefixCls`，包括传送到其他容器的面板。自定义样式使用对应的类名前缀。
 
-使用 `onValueChange` 回填受控值。同时传入两个回调时，先触发 `onValueChange(value)`，再触发 `onChange(value)`。
+使用 `onChange` 回填受控值。同时传入两个回调时，先触发 `onChange(value)`，再触发 `onChange(value)`。
 
 [API 参考](API.zh-CN.md)

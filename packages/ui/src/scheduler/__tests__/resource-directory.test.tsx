@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { afterEach, it, expect, vi } from "vitest";
 import { Scheduler } from "../Scheduler";
-import type { SchedulerRequestResources, SchedulerResolveResources } from "../props";
+import type { SchedulerProps, SchedulerRequestResources } from "../props";
 import type { SchedulerResource } from "../core";
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 const shift = { id: "s", title: "Dispatch", start: "2026-06-09T09:00", end: "2026-06-09T10:00", resourceIds: ["north"] };
@@ -18,7 +18,7 @@ function observeResourceError(behavior: "return" | "throw" | "reject") {
 }
 
 it.each(["return", "throw", "reject"] as const)("retries missing IDs and limits resolved results when the callback can %s", async behavior => {
-  const resolve = vi.fn<SchedulerResolveResources>().mockRejectedValueOnce(Error("offline"))
+  const resolve = vi.fn<NonNullable<SchedulerProps["resolveResources"]>>().mockRejectedValueOnce(Error("offline"))
     .mockResolvedValue([{ id: "north", label: "North yard" }, { id: "extra", label: "Not requested" }]);
   const {callback,reportError,expectedReports} = observeResourceError(behavior);
   const view = render(<Scheduler {...base} resolveResources={resolve} onResourceError={callback} />);
@@ -34,9 +34,9 @@ it.each(["return", "throw", "reject"] as const)("retries missing IDs and limits 
 });
 it("aborts the old resolver and refuses its delayed result after the resolver changes", async () => {
   let complete!: (items: SchedulerResource[]) => void;
-  const old = vi.fn<SchedulerResolveResources>(() => new Promise(done => { complete = done; }));
+  const old = vi.fn<NonNullable<SchedulerProps["resolveResources"]>>(() => new Promise(done => { complete = done; }));
   const view = render(<Scheduler {...base} resolveResources={old} />);
-  const current = vi.fn<SchedulerResolveResources>(() => [{ id: "north", label: "Current" }]);
+  const current = vi.fn<NonNullable<SchedulerProps["resolveResources"]>>(() => [{ id: "north", label: "Current" }]);
   view.rerender(<Scheduler {...base} resolveResources={current} />);
   expect(old.mock.calls[0][1].signal.aborted).toBe(true);
   await view.findByRole("button", { name: /Current/ });
@@ -47,7 +47,7 @@ it("aborts the old resolver and refuses its delayed result after the resolver ch
 it("delivers in-flight resource failures to the current callback", async () => {
   let rejectResolve!: (cause: unknown) => void;
   let rejectSearch!: (cause: unknown) => void;
-  const resolveResources: SchedulerResolveResources = () => new Promise((_, reject) => { rejectResolve = reject; });
+  const resolveResources: NonNullable<SchedulerProps["resolveResources"]> = () => new Promise((_, reject) => { rejectResolve = reject; });
   const requestResources: SchedulerRequestResources = () => new Promise((_, reject) => { rejectSearch = reject; });
   const previous = vi.fn(), current = vi.fn();
   const draw = (onResourceError: typeof current) => <Scheduler {...base} {...{resolveResources,requestResources,onResourceError}} />;

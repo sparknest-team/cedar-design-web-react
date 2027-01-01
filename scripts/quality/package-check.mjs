@@ -278,9 +278,9 @@ try {
   demoFiles.push("public-styles.ts");
   const aliasTypes = [`import * as root from "${pkg.name}";`];
   aliasTypes.push(
-    'export const timeUpdate: root.TimePickerEmits = { onValueChange(value) { const time: string = value; void time; } };',
-    'export const timeRangeUpdate: root.TimeRangePickerEmits = { onValueChange(value) { const pair: string[] = value; void pair; } };',
-    'export const dateValueEvents: root.DateRangePickerEmits = { onValueChange(value) { void value; } } satisfies root.DateEmits;',
+    'export const timeUpdate: root.TimePickerEmits = { onChange(value) { const time: string = value; void time; } };',
+    'export const timeRangeUpdate: root.TimeRangePickerEmits = { onChange(value) { const pair: string[] = value; void pair; } };',
+    'export const dateValueEvents: root.DateRangePickerEmits = { onChange(value) { void value; } } satisfies root.DateEmits;',
     `import type { DateRangeProps as NativeDateRangeProps } from "${pkg.name}/date-range";`,
     `import type { TimeRangeProps as NativeTimeRangeProps } from "${pkg.name}/time-range";`,
     'export const nativeRangeForm = {name:"delivery",form:"order",required:true,list:"slots",pattern:".+",minLength:2,maxLength:12} satisfies NativeDateRangeProps & NativeTimeRangeProps;',
@@ -317,7 +317,7 @@ try {
     `import type { SelectProps, SelectEmptyValue } from "${pkg.name}/select";`,
     'const clearSelect: SelectEmptyValue = () => undefined;',
     'export const nullableSelect: SelectProps = {value:null,defaultValue:null,emptyValue:clearSelect};',
-    'export function reportEmptySelect(callback: NonNullable<root.SelectProps["onValueChange"]>) { callback(null); callback(undefined); }',
+    'export function reportEmptySelect(callback: NonNullable<root.SelectProps["onChange"]>) { callback(null, new Event("change")); callback(undefined, new Event("change")); }',
     'root.Select.OptGroup.setPropsDefaults({label:"Ports"});',
     'root.Select.Option.setPropsDefaults({value:0,label:"Harbor"});',
     'root.Descriptions.setPropsDefaults({layout:"vertical"});',
@@ -362,7 +362,7 @@ try {
     'root.Breadcrumb.setPropsDefaults({maxCount: 4}); root.Breadcrumb.Item.setPropsDefaults({separator: "/"});',
     'root.Radio.setPropsDefaults({disabled: false}); root.Radio.Group.setPropsDefaults({orientation: "vertical"});',
     `import { Carousel, type CarouselSlots, type CarouselItemSlots, type CarouselEmits } from "${pkg.name}/carousel";`,
-    'export const carouselRendering: CarouselSlots = {renderIndicator:({slideNumber,length})=>slideNumber+"/"+length};',
+    'export const carouselRendering: CarouselSlots = {renderIndicator:({index,length})=>(index+1)+"/"+length};',
     'export const carouselContent: CarouselItemSlots = {children:"Route"};',
     'export const carouselEvents: CarouselEmits = {onChange:(current,previous,manual)=>{void [current,previous,manual];}};',
     'Carousel.setPropsDefaults({autoPlay:{interval:4000,hoverToPause:true}});',
@@ -425,7 +425,7 @@ try {
     'root.Date.setPropsDefaults({variant:dateProps.variant.default,emptyValue:()=>null});',
     'root.Date.Picker.setPropsDefaults({shortcuts:datePickerProps.shortcuts.default(),shortcutsPosition:datePickerProps.shortcutsPosition.default});',
     `import { mapProps, mapSelectProps } from "${pkg.name}/map";`,
-    'root.Map.setPropsDefaults({ mapType: mapProps.mapType.default, valueKeyScope: mapProps.valueKeyScope.default() });',
+    'root.Map.setPropsDefaults({ vendor: mapProps.vendor.default, fields: mapProps.fields.default() });',
     'root.Map.Select.setPropsDefaults({ mapStyle: mapSelectProps.mapStyle.default() });',
     `import { peopleSelectProps } from "${pkg.name}/people-select";`,
     'root.PeopleSelect.setPropsDefaults({ defaultValue: peopleSelectProps.defaultValue.default({ multiple: true }), searchFields: peopleSelectProps.searchFields.default() });',
@@ -465,8 +465,8 @@ try {
     '// @ts-expect-error reusable overlay options require an explicit loading state',
     'export const missingLoadingState: EntryOverlayOptions = { tip: "Refreshing" };',
     `import type { InputEmits, InputSlots, InputExpose, InputGroupSlots, InputPasswordEmits, InputPasswordSlots, InputPasswordExpose } from "${pkg.name}/input";`,
-    'export const numericEvents: root.InputNumberEmits = { onValueChange(value) { const quantity: number | null | undefined = value; void quantity; } };',
-    'export const inputEvents = { onClick(event) { const root: HTMLDivElement = event.currentTarget; void root; }, onValueChange(value) { const text: string | null = value; void text; }, onChange: (value, event) => { event.stopPropagation(); return value?.length; }, onPressEnter: event => event.currentTarget.select() } satisfies InputEmits;',
+    'export const numericEvents: root.InputNumberEmits = { onChange(value) { const quantity: number | null | undefined = value; void quantity; } };',
+    'export const inputEvents = { onClick(event) { const root: HTMLDivElement = event.currentTarget; void root; }, onChange: (value, event) => { event.stopPropagation(); return value?.length; }, onPressEnter: event => event.currentTarget.select() } satisfies InputEmits;',
     'export const inputContent: InputSlots = { prefix: "USD", renderRead: value => value ?? "Empty" };',
     'export const groupContent: InputGroupSlots = { children: "Account" };',
     'export const passwordEvents: InputPasswordEmits = { ...inputEvents, onVisibilityChange: visible => Boolean(visible) };',
@@ -503,9 +503,9 @@ try {
     `import type { RateEmits as RatingEvents } from "${pkg.name}/rate";`,
     `import type { CheckboxGroupProps as SelectionGroup } from "${pkg.name}/checkbox";`,
     `import type { RadioEmits as SelectionEvents } from "${pkg.name}/radio";`,
-    'export const ratingModel: root.RateEmits = { onValueChange: score => score?.toFixed(1) } satisfies RatingEvents;',
-    'export const checkboxModel: root.CheckboxGroupProps = { onValueChange: values => values?.map(String) } satisfies SelectionGroup;',
-    'export const radioModel: root.RadioGroupEmits = { onValueChange: value => String(value) } satisfies SelectionEvents;',
+    'export const ratingModel: root.RateEmits = { onChange: score => score?.toFixed(1) } satisfies RatingEvents;',
+    'export const checkboxModel: root.CheckboxGroupProps = { onChange: values => values?.map(String) } satisfies SelectionGroup;',
+    'export const radioModel: root.RadioGroupEmits = { onChange: value => String(value) } satisfies SelectionEvents;',
     `import type { SearchResolvedProps } from "${pkg.name}/search";`,
     'export function readSearchDefaults(props: root.SearchResolvedProps): number { const resolved: SearchResolvedProps = props; return resolved.maxSearchHistoryCount + resolved.fields.length + resolved.recentSearches.length; }',
     `import type { NotificationConfig } from "${pkg.name}/notification";`,
@@ -523,10 +523,10 @@ try {
     `import type { TriggerExpose } from "${pkg.name}/trigger";`,
     'export function triggerMethods(handle: root.TriggerExpose): TriggerExpose { handle.setReference(handle.getReference()); handle.focusReference(); handle.resize(); handle.allowClose(); return handle; }',
     `import type { TreeSelectEmits, TreeSelectSlots } from "${pkg.name}/tree-select";`,
-    'export const treeEvents: root.TreeSelectEmits = { onValueChange(value) { void value; } } satisfies TreeSelectEmits;',
+    'export const treeEvents: root.TreeSelectEmits = { onChange(value) { void value; } } satisfies TreeSelectEmits;',
     'export const treeSlots: root.TreeSelectSlots = { renderRead({ text }) { return text; }, renderLabel(item) { return item.label; }, renderArrowIcon({ focus, menuOpen }) { return String(focus || menuOpen); } } satisfies TreeSelectSlots;',
     `import type { PeopleSelectEmits, PeopleSelectExpose, PeopleSelectSlots } from "${pkg.name}/people-select";`,
-    'export const peopleEvents: root.PeopleSelectEmits = { onValueChange(value) { void value; }, onActionError(_error, action) { const kind: "call" | "chat" = action; void kind; } } satisfies PeopleSelectEmits;',
+    'export const peopleEvents: root.PeopleSelectEmits = { onChange(value) { void value; }, onActionError(_error, action) { const kind: "call" | "chat" = action; void kind; } } satisfies PeopleSelectEmits;',
     'export const peopleContent: PeopleSelectSlots = { renderOption: person => person.label, renderRead: ({ people, text }) => people?.length ?? text, renderActions: ({ person, disabled }) => disabled ? null : person.mobile, renderLabel: person => person.label } satisfies root.PeopleSelectSlots;',
     'export const peoplePropsForConsumer: root.PeopleSelectProps = { ...peopleEvents, ...peopleContent };',
     'export function refreshPeople(instance: PeopleSelectExpose): Promise<void> { const api: root.PeopleSelectExpose = instance; api.focus(); api.blur(); return api.refresh(); }',
@@ -1230,7 +1230,7 @@ try {
           "expandSchedulerRRule" in schedule)
         throw Error("Scheduler adapter entry mismatch");
       const people=await load(${JSON.stringify(pkg.name + "/people-select")});
-      const peopleHtml=renderToString(React.createElement(people.default,{isLabel:true,value:"owner",options:[{value:"owner",label:"Project owner"}]}));
+      const peopleHtml=renderToString(React.createElement(people.default,{readPretty:true,value:"owner",options:[{value:"owner",label:"Project owner"}]}));
       if(people.default!==ui.PeopleSelect || !peopleHtml.includes("Project owner")) throw Error("PeopleSelect entry or SSR mismatch");
       const tables=await load(${JSON.stringify(pkg.name + "/table")});
       if (!ui.tableProps || tables.tableProps !== ui.tableProps || tables.tableProps.data.default() === tables.tableProps.data.default()) throw Error("Table property export or default factory mismatch");
@@ -1304,17 +1304,18 @@ try {
         throw Error("Scheduler core packed cross-day layout mismatch");
       const maps=await load(${JSON.stringify(pkg.name + "/map")});
       const mapHtml=renderToString(React.createElement(ui.Map,{value:{address:"Warehouse"}}));
-      if(maps.default!==ui.Map || ui.Map.Select!==maps.MapSelect || !mapHtml.includes("Warehouse") ||
-        !mapHtml.includes("Map SDK unavailable")) throw Error("Map standalone entry or SSR mismatch");
+      if(maps.default!==ui.Map || ui.Map.Select!==maps.MapSelect ||
+        !mapHtml.includes("Warehouse") ||
+        !mapHtml.includes("c-map__local-notice")) throw Error("Map standalone entry or SSR mismatch");
       if (ui.mapProps !== maps.mapProps || ui.mapSelectProps !== maps.mapSelectProps)
         throw Error("Map property metadata missing from package entries");
-      ui.Map.setPropsDefaults({showMapTips:false});
+      ui.Map.setPropsDefaults({showTips:false});
       ui.MapSelect.setPropsDefaults({disabled:true});
       const configuredMap=renderToString(React.createElement(maps.default,{value:{}}));
       const configuredSelector=renderToString(React.createElement(maps.MapSelect,{value:{}}));
-      if(configuredMap.includes("map-tips") || !configuredSelector.includes('aria-disabled="true"'))
+      if(configuredMap.includes("c-map__tips") || !configuredSelector.includes('aria-disabled="true"'))
         throw Error("Map configured defaults missing in SSR");
-      ui.Map.setPropsDefaults({showMapTips:undefined});
+      ui.Map.setPropsDefaults({showTips:undefined});
       ui.MapSelect.setPropsDefaults({disabled:undefined});
       const nav = await load(${JSON.stringify(pkg.name + "/nav-menu")});
       const namedHtml=renderToString(React.createElement(ui.NavMenu,{defaultActiveItem:"home"},
@@ -1456,9 +1457,9 @@ try {
       const steps = await load(${JSON.stringify(pkg.name + "/steps")});
       if (ui.Steps !== steps.default || steps.default.Step !== ui.Step)
         throw new Error("Steps component identities differ across entries");
-      const stepMarkup = renderToString(React.createElement(ui.Steps, {modelValue:2},
+      const stepMarkup = renderToString(React.createElement(ui.Steps, {value:1},
         React.createElement(steps.Step,{title:"Packing"}),React.createElement(ui.Steps.Step,{title:"Shipped"})));
-      if (!stepMarkup.includes('aria-current="step"') || !stepMarkup.includes('data-step-index="2"') || !stepMarkup.includes("Shipped"))
+      if (!stepMarkup.includes('aria-current="step"') || !stepMarkup.includes('data-step-index="1"') || !stepMarkup.includes("Shipped"))
         throw new Error("Packed Steps SSR failed");
       const splitEntry = await load(${JSON.stringify(pkg.name + "/split")});
       const panesMarkup = renderToString(React.createElement(splitEntry.default,{first:"Outline",second:"Chapter",size:0.3,ariaLabel:"Column size"}));
@@ -1892,11 +1893,11 @@ try {
           root.peopleSelectProps.defaultValue.default() !== "" ||
           root.peopleSelectProps.defaultValue.default({multiple:true}) === root.peopleSelectProps.defaultValue.default({multiple:true}))
         throw new Error("PeopleSelect defaults or export identity mismatch");
-      root.PeopleSelect.setPropsDefaults({ multiple: true, isLabel: true });
+      root.PeopleSelect.setPropsDefaults({ multiple: true, readPretty: true });
       try {
         const markup = renderToString(React.createElement(peopleMeta.default, { renderRead: ({value}) => JSON.stringify(value) }));
-        if (markup !== "[]") throw new Error("PeopleSelect multiple default failed");
-      } finally { root.PeopleSelect.setPropsDefaults({ multiple: undefined, isLabel: undefined }); }
+        if (!markup.includes("[]")) throw new Error("PeopleSelect multiple default failed");
+      } finally { root.PeopleSelect.setPropsDefaults({ multiple: undefined, readPretty: undefined }); }
       const emptyEntry = await load(${JSON.stringify(pkg.name + "/empty")});
       const loadingEntry = await load(${JSON.stringify(pkg.name + "/loading")});
       if (root.emptyProps !== emptyEntry.emptyProps || root.loadingProps !== loadingEntry.loadingProps ||

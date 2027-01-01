@@ -14,7 +14,7 @@ export default function CalendarBasic() {
 
   return (
     <CConfigProvider locale={cedarZhCN}>
-      <CCalendar value={value} onValueChange={setValue} />
+      <CCalendar value={value} onChange={setValue} />
       <p style={{ margin: "12px 0 0", color: "var(--c-sys-color-content-secondary)" }}>
         当前选择：{format(value)}
       </p>

@@ -9,7 +9,7 @@
 | `value` | 受控人员标识（单选为字符串，多选为字符串数组）；受控模式以传入的 `value` 为准。 | `string \| string[] \| null` | `-` |
 | `defaultValue` | 非受控初始选中值；非受控模式连续选择时会累积已选人员。 | `string \| string[] \| null` | 单选 `''`；多选 `[]` |
 | `multiple` | 是否启用多选模式。 | `boolean` | `false` |
-| `options` | 人员选项数组，或接收 `(query, { signal })` 的异步加载函数。 | `readonly PeopleSelectOption[] \| PeopleSelectOptionsLoader` | `-` |
+| `options` | 人员选项数组，或接收 `(query, { signal })` 的异步加载函数。 | `readonly PeopleSelectOption[] \| ((query: string, context: { signal: AbortSignal }) => readonly PeopleSelectOption[] \| Promise<readonly PeopleSelectOption[]>)` | `-` |
 | `filterable` | 是否启用搜索过滤。 | `boolean` | `true` |
 | `filterOption` | 自定义本地候选匹配规则；使用加载函数时远程结果默认由数据源过滤。 | `boolean \| ((query: string, option: SelectOptionData) => boolean)` | `-` |
 | `caseSensitive` | 内置本地匹配是否区分大小写。 | `boolean` | `false` |
@@ -17,7 +17,6 @@
 | `searchDelay` | 搜索通知与加载函数请求的防抖毫秒数（有限非负数）。 | `number` | `500` |
 | `fallbackOption` | 配置人员目录缺少某个已选标识时的回退展示；可传布尔值或返回人员回退记录的函数。 | `boolean \| ((value: string) => PeopleSelectOption)` | `true` |
 | `label` | 单选在目录尚未包含对应人员时的回退展示名称。 | `string` | `''` |
-| `defaultText` | 目录缺少已选标识且关闭回退选项时的默认展示文本。 | `string` | `'-'` |
 | `clearable` | 是否允许清空已选人员。 | `boolean` | `false` |
 | `emptyValue` | 清空操作提交的值或返回值工厂。 | `PeopleSelectValue \| (() => PeopleSelectValue)` | `-` |
 | `emptyValues` | 视为未选空值的列表，默认继承表单或 `[undefined, null, '']`。 | `readonly unknown[]` | `-` |
@@ -36,8 +35,7 @@
 | `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `undefined` |
 | `readOnly` | 只读状态。 | `boolean` | `-` |
 | `readPretty` | 是否以纯阅读态渲染，未指定时继承表单上下文。 | `boolean` | `-` |
-| `emptyText` | 阅读态或标签态下无已选人员时的占位文案（最终回退为 `'-'`）。 | `string` | `-` |
-| `isLabel` | 启用纯人员标签展示模式，不渲染选择输入框外壳。 | `boolean` | `false` |
+| `emptyText` | 阅读态下无已选人员或关闭回退选项时的占位文案（最终回退为 `'-'`）。 | `string` | `-` |
 | `showAvatar` | 是否在人员项与标签中显示头像。 | `boolean` | `true` |
 | `showPhone` | 是否展示拨号联系按钮。 | `boolean` | `false` |
 | `showChat` | 是否展示发起聊天按钮。 | `boolean` | `false` |
@@ -50,7 +48,7 @@
 | --- | --- | --- |
 | `renderOption` | `(person: PeopleSelectOption) => ReactNode` | 自定义下拉列表中的人员候选行内容。 |
 | `renderLabel` | `(person: PeopleSelectOption) => ReactNode` | 自定义字段中单个已选人员的标签内容。 |
-| `renderRead` | `(scope: PeopleSelectReadSlotProps) => ReactNode` | 自定义阅读态与 `isLabel` 模式下的展示内容，参数包含 `{ value, person, people, text }`。 |
+| `renderRead` | `(scope: PeopleSelectReadSlotProps) => ReactNode` | 自定义阅读态下的展示内容，参数包含 `{ value, person, people, text }`。 |
 | `renderActions` | `(scope: PeopleSelectActionSlotProps) => ReactNode` | 自定义人员卡片/标签的联系操作区，参数包含 `{ person, disabled }`。 |
 | `children` | `ReactNode` | 可选的声明式 `Select.Option` 子项，用于补充静态人员目录。 |
 
@@ -58,7 +56,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: PeopleSelectValue) => void` | 已提交人员值变化时调用，接收最新选值。 |
 | `onChange` | `(value: PeopleSelectValue) => void` | 已提交人员值变化时调用，接收最新选值。 |
 | `onOpenChange` | `(open: boolean) => void` | 下拉列表或编辑弹层展开状态变化时调用。 |
 | `onSearch` | `(query: string) => void` | 搜索查询触发时调用。 |
@@ -87,10 +84,8 @@ import {
   type PeopleSelectFallbackOption,
   type PeopleSelectInstance,
   type PeopleSelectOption,
-  type PeopleSelectOptionsLoader,
   type PeopleSelectProps,
   type PeopleSelectReadSlotProps,
-  type PeopleSelectRenderActions,
   type PeopleSelectSlots,
   type PeopleSelectValue,
 } from '@cedar-design/ui-react'
@@ -98,10 +93,8 @@ import {
 
 ```ts
 export type PeopleSelectValue = string | string[] | null
-export type PeopleSelectOptionsLoader = OptionsLoader<PeopleSelectOption>
 export type PeopleSelectAction = (person: PeopleSelectOption) => void | Promise<unknown>
 export type PeopleSelectFallbackOption = boolean | ((value: string) => PeopleSelectOption)
-export type PeopleSelectRenderActions = (scope: PeopleSelectActionSlotProps) => ReactNode
 ```
 
 ## CSS Variables

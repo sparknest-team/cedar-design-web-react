@@ -18,7 +18,7 @@ export default function FormDecoration() {
           id={`${demoId}-name`}
           value={model.name}
           placeholder="Enter a public name"
-          onValueChange={name => setModel(previous => ({ ...previous, name: name ?? "" }))}
+          onChange={name => setModel(previous => ({ ...previous, name: name ?? "" }))}
         />
       </CFormItem>
       <CFormItem
@@ -32,7 +32,7 @@ export default function FormDecoration() {
             aria-labelledby={`${demoId}-notes-label`}
             value={model.notes}
             placeholder="Custom content layout"
-            onValueChange={notes => setModel(previous => ({ ...previous, notes: notes ?? "" }))}
+            onChange={notes => setModel(previous => ({ ...previous, notes: notes ?? "" }))}
           />
           <small>Set contentFlex=false and arrange the layout in your application.</small>
         </div>

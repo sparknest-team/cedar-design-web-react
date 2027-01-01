@@ -2,7 +2,8 @@ import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { useRef, type KeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { hsvToRgb } from "../_utils/color";
 import { useConfig } from "../config-provider/context";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { colorPickerDefault } from "../locale/defaults/color-picker";
 import type { useColorValue } from "./use-color-value";
 
 type PickerValue = ReturnType<typeof useColorValue>;
@@ -14,7 +15,7 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
 export function ColorControl({ current, propose, kind, disabled }: Props) {
   const prefix = (useConfig().prefixCls ?? "c") + "-color-picker";
-  const { colorPicker: labels } = useI18n().i18nMessage;
+  const { colorPicker: labels } = useI18n(colorPickerDefault).i18nMessage;
   const active = useRef<(() => void) | undefined>(undefined);
   const latest = useRef(propose);
   useLayoutEffect(() => { latest.current = propose; });

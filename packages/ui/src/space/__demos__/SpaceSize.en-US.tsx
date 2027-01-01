@@ -9,7 +9,7 @@ export default function SpaceSize() {
         <CRadioGroup
           variant="outline"
           value={size}
-          onValueChange={(value) => setSize(value as ComponentSize)}
+          onChange={(value) => setSize(value as ComponentSize)}
           aria-label="Gap"
         >
           {(["xs", "sm", "md", "lg", "xl"] as const).map((value) => (

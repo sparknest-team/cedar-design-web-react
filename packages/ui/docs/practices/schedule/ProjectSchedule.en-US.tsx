@@ -89,7 +89,7 @@ export default function ProjectSchedule() {
                 { label: "Inspections", value: "inspect" },
                 { label: "Firmware", value: "upgrade" },
               ]}
-              onValueChange={(val) => setFilterType(val as typeof filterType)}
+              onChange={(val) => setFilterType(val as typeof filterType)}
             />
             <CButton status="primary" variant="default" onClick={() => setDialogOpen(true)}>
               Schedule Task
@@ -102,7 +102,7 @@ export default function ProjectSchedule() {
         <CScheduler
           value={visibleEvents}
           defaultDate="2026-12-21"
-          onValueChange={(next) =>
+          onChange={(next) =>
             setAllEvents((prev) =>
               filterType === "all"
                 ? (next as TaggedEvent[])
@@ -124,7 +124,7 @@ export default function ProjectSchedule() {
             <CInput
               aria-label="Target Station"
               value={draft.station}
-              onValueChange={(val) => setDraft({ ...draft, station: val ?? "" })}
+              onChange={(val) => setDraft({ ...draft, station: val ?? "" })}
             />
           </CFormItem>
           <CFormItem label="Task Type">
@@ -135,7 +135,7 @@ export default function ProjectSchedule() {
                 { label: "Field Inspection", value: "inspect" },
                 { label: "Firmware Upgrade", value: "upgrade" },
               ]}
-              onValueChange={(val) => setDraft({ ...draft, category: (val as "inspect" | "upgrade") ?? "inspect" })}
+              onChange={(val) => setDraft({ ...draft, category: (val as "inspect" | "upgrade") ?? "inspect" })}
             />
           </CFormItem>
           <CFormItem label="Engineer">
@@ -143,7 +143,7 @@ export default function ProjectSchedule() {
               aria-label="Engineer"
               value={draft.owner}
               options={engineers}
-              onValueChange={(val) => setDraft({ ...draft, owner: String(val ?? "Noah") })}
+              onChange={(val) => setDraft({ ...draft, owner: String(val ?? "Noah") })}
             />
           </CFormItem>
           <CFormItem label="Time Slot (2026-12-21)">
@@ -155,7 +155,7 @@ export default function ProjectSchedule() {
                 { label: "13:30 - 15:30", value: "13:30-15:30" },
                 { label: "19:00 - 21:00", value: "19:00-21:00" },
               ]}
-              onValueChange={(val) => setDraft({ ...draft, slot: String(val ?? "09:00-11:00") })}
+              onChange={(val) => setDraft({ ...draft, slot: String(val ?? "09:00-11:00") })}
             />
           </CFormItem>
         </CForm>

@@ -12,16 +12,16 @@ export default function TimeRangeFormats() {
       <section style={{ minWidth: 0, maxWidth: "100%" }}>
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>format</h4>
         <CSpace direction="column">
-          <CTimeRange value={range} onValueChange={setRange} format="HH:mm" style={{ width: "100%", maxWidth: 360 }} clearable />
-          <CTimeRange value={literalRange} onValueChange={setLiteralRange} format="[Time] HH:mm" style={{ width: "100%", maxWidth: 360 }} clearable />
-          <CTimeRange value={rangeSeconds} onValueChange={setRangeSeconds} format="HH:mm:ss" style={{ width: "100%", maxWidth: 360 }} clearable />
+          <CTimeRange value={range} onChange={setRange} format="HH:mm" style={{ width: "100%", maxWidth: 360 }} clearable />
+          <CTimeRange value={literalRange} onChange={setLiteralRange} format="[Time] HH:mm" style={{ width: "100%", maxWidth: 360 }} clearable />
+          <CTimeRange value={rangeSeconds} onChange={setRangeSeconds} format="HH:mm:ss" style={{ width: "100%", maxWidth: 360 }} clearable />
         </CSpace>
       </section>
       <section style={{ minWidth: 0, maxWidth: "100%" }}>
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>ampm</h4>
         <CSpace direction="column" size={12} style={{ width: "100%" }}>
           <p>Toggle each endpoint separately using AM/PM; 12 AM is midnight, 12 PM is noon.</p>
-          <CTimeRange value={overnight} onValueChange={setOvernight} use12Hours showNextDay style={{ width: "100%", maxWidth: 360 }} />
+          <CTimeRange value={overnight} onChange={setOvernight} use12Hours showNextDay style={{ width: "100%", maxWidth: 360 }} />
           <span>Current value: {overnight === undefined ? "undefined" : JSON.stringify(overnight)}</span>
         </CSpace>
       </section>

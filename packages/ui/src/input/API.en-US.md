@@ -49,7 +49,7 @@ Import `Input`, `InputPassword`, `InputGroup`, `InputGroupLabel`, and their type
 | `prefix` | `ReactNode` | Content rendered before the native input; use native `<label>` or ARIA attributes when this content names or describes the field. |
 | `suffix` | `ReactNode` | Content rendered after the native input; use native `<label>` or ARIA attributes when this content names or describes the field. |
 | `loadingIcon` | `ReactNode` | Replaces the inline spinner when `loadingMode` is `'default'`. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom clear control renderer receiving `{ clear, buttonProps }` for an accessible button. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Custom clear control renderer receiving `{ clear, buttonProps }` for an accessible button. |
 | `renderRead` | `(value: string \| null) => ReactNode` | Custom `readPretty` renderer receiving the current string or `null`. |
 
 ### Input Events
@@ -58,7 +58,6 @@ Cancelling a deferred popup editor discards queued input, paste, keyboard, and c
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | Publishes the suggested model (live as text changes in direct mode, or after confirmation in deferred mode). |
 | `onChange` | `(value: string \| null, event: SyntheticEvent<HTMLInputElement> \| SyntheticEvent<HTMLButtonElement>) => void` | Reports the same model publication alongside its React event (clearing or confirming can originate from a button). |
 | `onCommit` | `(value: string \| null, event: SyntheticEvent<HTMLInputElement> \| SyntheticEvent<HTMLButtonElement>) => void` | Reports committed values (blur after change, `Enter` submission, clearing, or an approved deferred draft). |
 | `onInput` | `(event: FormEvent<HTMLInputElement>) => void` | Follows native input events on the field. |
@@ -95,7 +94,6 @@ Cancelling a deferred popup editor discards queued input, paste, keyboard, and c
 | Callback | Parameters | Description |
 | --- | --- | --- |
 | `onVisibilityChange` | `(visible: boolean) => void` | Reports requested visibility changes first when the toggle button is clicked. |
-| `onVisibilityUpdate` | `(visible: boolean) => void` | Reports requested visibility changes immediately after `onVisibilityChange`. |
 
 ### InputPassword Methods
 
@@ -167,7 +165,7 @@ import {
 } from '@cedar-design/ui-react'
 
 import {
-  type InputClearIconScope,
+  type InputClearIconSlotProps,
 } from '@cedar-design/ui-react/input'
 ```
 

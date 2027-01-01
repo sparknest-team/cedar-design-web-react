@@ -67,7 +67,7 @@ it("uses current root and item callbacks through retained handles and ignores su
     <Activity mode={mode}><NavMenu ref={root} onActiveItemChange={key => notify("active", key)}
       onCollapsedChange={next => notify("collapsed", next)}>
       <NavMenu.Item ref={item} name="mail" label="Mail" popupContainer={false}
-        options={[{...leaf, disabled:blocked}]} onValueChange={key => notify("model", key)}
+        options={[{...leaf, disabled:blocked}]} onChange={key => notify("model", key)}
         onSelect={key => notify("select", key)} onOpenChange={next => notify("open", next)}/>
     </NavMenu></Activity>;
   const view = render(menu("visible", false, old));
@@ -121,7 +121,7 @@ it("reveals the ancestors of the current leaf and keeps selection distinct from 
 it("emits typed keys and respects rejected controlled expansion and selection",()=>{
   const change=vi.fn(), expand=vi.fn();
   const menu=(keys:string[])=><NavMenu options={options} value="archive" expandedKeys={keys}
-    onValueChange={change} onExpandedKeysChange={expand}/>;
+    onChange={change} onExpandedKeysChange={expand}/>;
   const view=render(menu([]));
   fireEvent.click(view.getByText("Workspace"));
   expect(expand).toHaveBeenLastCalledWith(["main"]);

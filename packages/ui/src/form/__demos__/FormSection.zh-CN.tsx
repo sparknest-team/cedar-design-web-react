@@ -89,7 +89,7 @@ export default function FormSection() {
             aria-label="表单尺寸"
             options={sizeOptions}
             value={size}
-            onValueChange={next => {
+            onChange={next => {
               if (next === "xs" || next === "sm" || next === "md" || next === "lg" || next === "xl") setSize(next);
             }}
           />
@@ -99,7 +99,7 @@ export default function FormSection() {
             aria-label="编辑模式"
             options={editModeOptions}
             value={editMode}
-            onValueChange={next => {
+            onChange={next => {
               if (next === "direct" || next === "click" || next === "dblclick") setEditMode(next);
             }}
           />
@@ -109,20 +109,20 @@ export default function FormSection() {
             aria-label="分组风格"
             options={variantOptions}
             value={variant}
-            onValueChange={next => {
+            onChange={next => {
               if (next === "heading-line" || next === "plain" || next === "outline") setVariant(next);
             }}
           />
         </CFormItem>
         <CFormItem label="展示选项">
           <CSpace wrap>
-            <CCheckbox checked={itemDivider} onValueChange={next => setItemDivider(next === true)}>
+            <CCheckbox checked={itemDivider} onChange={next => setItemDivider(next === true)}>
               字段分割线
             </CCheckbox>
-            <CCheckbox checked={showDetails} onValueChange={next => setShowDetails(next === true)}>
+            <CCheckbox checked={showDetails} onChange={next => setShowDetails(next === true)}>
               显示处置要点
             </CCheckbox>
-            <CCheckbox checked={showMarker} onValueChange={next => setShowMarker(next === true)}>
+            <CCheckbox checked={showMarker} onChange={next => setShowMarker(next === true)}>
               显示标题标记
             </CCheckbox>
           </CSpace>
@@ -143,14 +143,14 @@ export default function FormSection() {
             clearable
             options={eventOptions}
             value={model.event}
-            onValueChange={event => setModel(previous => ({ ...previous, event: typeof event === "string" ? event : "" }))}
+            onChange={event => setModel(previous => ({ ...previous, event: typeof event === "string" ? event : "" }))}
           />
         </CFormItem>
         <CFormItem field="level" rules={[{ required: true, message: "请选择事件级别" }]} label="事件级别" required>
           <CSelect
             options={levelOptions}
             value={model.level}
-            onValueChange={level => setModel(previous => ({ ...previous, level: typeof level === "string" ? level : "" }))}
+            onChange={level => setModel(previous => ({ ...previous, level: typeof level === "string" ? level : "" }))}
           />
         </CFormItem>
         <CFormItem field="tags" label="标签">
@@ -158,7 +158,7 @@ export default function FormSection() {
             multiple
             options={tagsOptions}
             value={model.tags}
-            onValueChange={tags => setModel(previous => ({ ...previous, tags: toStringList(tags) }))}
+            onChange={tags => setModel(previous => ({ ...previous, tags: toStringList(tags) }))}
           />
         </CFormItem>
         <CFormItem field="remote" label="远程处置SOP">
@@ -166,7 +166,7 @@ export default function FormSection() {
             multiple
             options={remoteOptions}
             value={model.remote}
-            onValueChange={remote => setModel(previous => ({ ...previous, remote: toStringList(remote) }))}
+            onChange={remote => setModel(previous => ({ ...previous, remote: toStringList(remote) }))}
           />
         </CFormItem>
 
@@ -176,7 +176,7 @@ export default function FormSection() {
               multiple
               options={onsiteOptions}
               value={model.onsite}
-              onValueChange={onsite => setModel(previous => ({ ...previous, onsite: toStringList(onsite) }))}
+              onChange={onsite => setModel(previous => ({ ...previous, onsite: toStringList(onsite) }))}
             />
           </CFormItem>
           <CFormItem field="safety" required rules={[{ required: true, message: "请填写安全须知" }]} label="安全须知">
@@ -184,7 +184,7 @@ export default function FormSection() {
               maxLength={200}
               showWordLimit
               value={model.safety}
-              onValueChange={safety => setModel(previous => ({ ...previous, safety: safety ?? "" }))}
+              onChange={safety => setModel(previous => ({ ...previous, safety: safety ?? "" }))}
             />
           </CFormItem>
           {showDetails && (
@@ -193,7 +193,7 @@ export default function FormSection() {
                 maxLength={200}
                 showWordLimit
                 value={model.points}
-                onValueChange={points => setModel(previous => ({ ...previous, points: points ?? "" }))}
+                onChange={points => setModel(previous => ({ ...previous, points: points ?? "" }))}
               />
             </CFormItem>
           )}
@@ -204,7 +204,7 @@ export default function FormSection() {
           <CSelect
             options={skillOptions}
             value={model.skill}
-            onValueChange={skill => setModel(previous => ({ ...previous, skill: typeof skill === "string" ? skill : "" }))}
+            onChange={skill => setModel(previous => ({ ...previous, skill: typeof skill === "string" ? skill : "" }))}
           />
         </CFormItem>
         <CFormItem field="certificates" label="作业证">
@@ -212,7 +212,7 @@ export default function FormSection() {
             multiple
             options={certificateOptions}
             value={model.certificates}
-            onValueChange={certificates => setModel(previous => ({ ...previous, certificates: toStringList(certificates) }))}
+            onChange={certificates => setModel(previous => ({ ...previous, certificates: toStringList(certificates) }))}
           />
         </CFormItem>
         <CButton htmlType="submit" status="primary">提交</CButton>

@@ -30,7 +30,6 @@ export interface UploadUseUploaderOptions extends UploadTransportProps {
   onReplace?:(file:UploadFileItem,previous:UploadFileItem)=>void;
   onRemove?:(file:UploadFileItem)=>void;
   onChange?:(files:UploadFileItem[],changed?:UploadFileItem)=>void;
-  onValueChange?:(files:UploadFileItem[])=>void;
 }
 
 type FileIdentity = Pick<UploadFileItem, "uid" | "file" | "url">;
@@ -85,7 +84,7 @@ export function useUploadControl(options:UploadUseUploaderOptions & {canInteract
       if (!live.current || generation.current !== epoch) return;
       const {queue, requests, options} = latest.current;
       for (const file of queue.files) {
-        if (auto.current.delete(file.uid) && file.status === "ready" && (options.autoUpload ?? true))
+        if (auto.current.delete(file.uid) && file.status === "ready" && (options.autoUpload ?? true) && Boolean(options.request))
           void requests.submit(file);
       }
     });

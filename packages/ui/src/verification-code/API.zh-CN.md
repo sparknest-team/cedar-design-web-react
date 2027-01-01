@@ -1,6 +1,6 @@
 ## API
 
-从 `@cedar-design/ui-react/verification-code` 导入 `VerificationCode`、`VerificationCodeProps`、`VerificationCodeInstance` 及相关类型（`VerificationCodeType`、`VerificationCodeAlign`、`VerificationCodeVariant`、`VerificationCodeFormatter`、`VerificationCodeSeparator`）。样式入口为 `@cedar-design/ui-react/verification-code/style`。
+从 `@cedar-design/ui-react/verification-code` 导入 `VerificationCode`、`VerificationCodeProps`、`VerificationCodeInstance` 及 `VerificationCodeExpose`。样式入口为 `@cedar-design/ui-react/verification-code/style`。
 
 根元素支持透传原生 `HTMLAttributes<HTMLDivElement>`（如 `aria-label`、`aria-labelledby`、`aria-describedby`）。首个原生输入格声明 `autocomplete="one-time-code"`，其余格使用 `off`。
 
@@ -11,14 +11,14 @@
 | `value` | 受控验证码字符串值；需要保留前导零时请使用字符串。 | `string \| null` | `-` |
 | `defaultValue` | 非受控模式下的初始字符串码值。 | `string` | `''` |
 | `length` | 输入格数量（大于 `0` 的整数）。 | `number` | `6` |
-| `type` | 允许输入的字符类型（`VerificationCodeType`）。 | `'digit' \| 'text' \| 'alphanumeric'` | `'digit'` |
-| `formatter` | 字符格式化与过滤函数（`VerificationCodeFormatter`）；返回字符串替换当前格字符，返回 `false` 忽略本次字符。 | `(inputValue: string, index: number, value: string) => string \| boolean` | `-` |
+| `type` | 允许输入的字符类型。 | `'digit' \| 'text' \| 'alphanumeric'` | `'digit'` |
+| `formatter` | 字符格式化与过滤函数；返回字符串替换当前格字符，返回 `false` 忽略本次字符。 | `(inputValue: string, index: number, value: string) => string \| boolean` | `-` |
 | `masked` | 是否遮蔽已输入字符。 | `boolean` | `false` |
 | `maskSymbol` | 开启 `masked` 时用于展示的遮蔽符（取首个字符）。 | `string` | `'•'` |
 | `gutter` | 相邻输入格之间的间距（数字按 `px` 计算；设为 `0` 或 `'0px'` 时启用紧凑叠边模式）。 | `number \| string` | `-` |
-| `align` | 输入格组在容器内的对齐方式（`VerificationCodeAlign`）。 | `'start' \| 'center' \| 'end'` | `'center'` |
+| `align` | 输入格组在容器内的对齐方式。 | `'start' \| 'center' \| 'end'` | `'center'` |
 | `size` | 输入格尺寸（可继承外层 `Form` 尺寸）。 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` |
-| `variant` | 输入格外观变体（`VerificationCodeVariant`）。 | `'filled' \| 'outline' \| 'standard'` | `'outline'` |
+| `variant` | 输入格外观变体。 | `'filled' \| 'outline' \| 'standard'` | `'outline'` |
 | `disabled` | 是否禁用（默认继承表单 `disabled` 状态）。 | `boolean` | `-` |
 | `readOnly` | 是否只读（默认继承表单 `readOnly` 状态）。 | `boolean` | `-` |
 | `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `undefined` |
@@ -43,14 +43,13 @@
 
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
-| `separator` | `(index: number, character: string) => ReactNode` | 自定义相邻输入格之间的分隔内容，接收当前格索引（`0` 至 `length - 2`）和对应字符（`VerificationCodeSeparator`）。 |
+| `separator` | `(index: number, character: string) => ReactNode` | 自定义相邻输入格之间的分隔内容，接收当前格索引（`0` 至 `length - 2`）和对应字符。 |
 | `renderRead` | `(scope: { value: string \| null; text: string }) => ReactNode` | 只读展示态（`readPretty`）下的自定义渲染函数，接收原始码值与格式化后的展示文本。 |
 
 ### VerificationCode Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | 验证码值变化时触发。 |
 | `onChange` | `(value: string \| null) => void` | 验证码值变化时触发。 |
 | `onFinish` | `(value: string) => void` | 完整长度码值被接受后报告最终字符串；受控 `value` 模式下需要父组件接受更新后才会触发。 |
 | `onInput` | `(character: string, index: number, event: Event) => void` | 单次输入修改字符时触发，接收当前格字符、格索引和原生事件。 |
@@ -75,24 +74,16 @@
 ```ts
 import {
   VerificationCode,
-  type VerificationCodeAlign,
   type VerificationCodeEmits,
   type VerificationCodeExpose,
-  type VerificationCodeFormatter,
   type VerificationCodeInstance,
   type VerificationCodeProps,
-  type VerificationCodeSeparator,
   type VerificationCodeSlots,
-  type VerificationCodeType,
-  type VerificationCodeVariant,
 } from '@cedar-design/ui-react'
 ```
 
 ```ts
-export type VerificationCodeAlign = "start" | "center" | "end"
-export type VerificationCodeVariant = InputProps["variant"]
 export type VerificationCodeInstance = VerificationCodeExpose
-export type VerificationCodeType = "digit" | "text" | "alphanumeric"
 ```
 
 ## CSS Variables

@@ -21,20 +21,17 @@ it("keeps the calendar usable when a controlled date is invalid", () => {
 });
 
 it("keeps navigation independent of controlled selection and syncs a replacement value", () => {
-  const change = vi.fn(), valueChange = vi.fn(), panel = vi.fn();
-  const props = {value:new Date(2024,0,31), onChange:change, onValueChange:valueChange, onPanelChange:panel,
+  const change = vi.fn(), panel = vi.fn();
+  const props = {value:new Date(2024,0,31), onChange:change, onPanelChange:panel,
     renderHeader:({month}:{month:number}) => `Month ${month}`};
   const view = render(<Calendar {...props}/>);
   fireEvent.click(view.container.querySelectorAll(".c-calendar-header-icon")[1]);
   expect(view.getByText("Month 2")).toBeTruthy();
   expect(panel.mock.calls[0][0]).toEqual(new Date(2024,1,29));
   expect(change).not.toHaveBeenCalled();
-  expect(valueChange).not.toHaveBeenCalled();
   fireEvent.click(view.getByRole("button",{name:"2024-02-13"}));
-  expect(change.mock.calls[0][0]).toEqual(new Date(2024,1,13));
-  expect(valueChange).toHaveBeenCalledExactlyOnceWith(new Date(2024,1,13));
-  expect(change.mock.invocationCallOrder[0]).toBeLessThan(valueChange.mock.invocationCallOrder[0]);
-  expect(valueChange.mock.invocationCallOrder[0]).toBeLessThan(panel.mock.invocationCallOrder[1]);
+  expect(change).toHaveBeenCalledExactlyOnceWith(new Date(2024,1,13));
+  expect(change.mock.invocationCallOrder[0]).toBeLessThan(panel.mock.invocationCallOrder[1]);
   expect(view.container.querySelector(".c-calendar-cell-selected")?.textContent).toBe("31");
   view.rerender(<Calendar {...props} value={new Date(2026,5,3)}/>);
   expect(view.getByText("Month 6")).toBeTruthy();

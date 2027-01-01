@@ -23,16 +23,16 @@ export default function DynamicTimeSteps() {
 
   return (
     <CSpace className="time-step-demo" direction="column" size={12} style={{ width: "100%" }}>
-      <CCheckbox checked={fiveHours} onValueChange={(next) => setFiveHours(next === true)}>
+      <CCheckbox checked={fiveHours} onChange={(next) => setFiveHours(next === true)}>
         十二小时显示 + 5 小时步长
       </CCheckbox>
-      <CCheckbox checked={coarse} onValueChange={(next) => setCoarse(next === true)}>
+      <CCheckbox checked={coarse} onChange={(next) => setCoarse(next === true)}>
         切换为 30 分钟步长
       </CCheckbox>
-      <CCheckbox checked={blockAfternoon} onValueChange={(next) => setBlockAfternoon(next === true)}>
+      <CCheckbox checked={blockAfternoon} onChange={(next) => setBlockAfternoon(next === true)}>
         禁用 15 点（03 PM）
       </CCheckbox>
-      <CCheckbox checked={accept} onValueChange={(next) => setAccept(next === true)}>
+      <CCheckbox checked={accept} onChange={(next) => setAccept(next === true)}>
         父级接受更新
       </CCheckbox>
       <p>确认时按当前步长重新校验；切换规则不会自动修改已提交值。</p>
@@ -44,7 +44,7 @@ export default function DynamicTimeSteps() {
         step={step}
         disabledHours={disabledHours}
         style={{ width: "100%", maxWidth: 360 }}
-        onValueChange={update}
+        onChange={update}
       />
       <span>{String(value ?? "")}</span>
       <span role="status">提议次数：{proposals}</span>

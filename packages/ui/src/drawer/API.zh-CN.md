@@ -45,7 +45,7 @@
 | `aria-label` | 自定义或隐藏页头时，为抽屉提供可访问名称。 | `string` | - |
 | `aria-labelledby` | 关联外部元素 ID 为抽屉命名。 | `string` | - |
 | `ariaLabel` | `aria-label` 的驼峰属性别名。 | `string` | - |
-| `beforeClose` | 拦截 `confirm`、`cancel` 或 `close` 动作；守卫可返回布尔值、`Promise` 或调用 `done`，并可通过 `context.signal` 处理取消。 | `DrawerBeforeClose` | - |
+| `beforeClose` | 拦截 `confirm`、`cancel` 或 `close` 动作；守卫可返回布尔值、`Promise` 或调用 `done`，并可通过 `context.signal` 处理取消。 | `(payload: { action: DrawerAction }, done: (allowed?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => boolean \| void \| Promise<boolean \| void>` | - |
 
 ### Drawer Slots
 
@@ -95,7 +95,6 @@
 import {
   Drawer,
   type DrawerAction,
-  type DrawerBeforeClose,
   type DrawerConfig,
   type DrawerInstance,
   type DrawerMethod,

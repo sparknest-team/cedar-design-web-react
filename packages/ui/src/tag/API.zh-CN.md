@@ -34,8 +34,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(checked: boolean) => void` | 可选中标签切换状态时首先触发，报告提议的选中布尔值。 |
-| `onChange` | `(checked: boolean) => void` | 在 `onValueChange` 之后触发，报告提议的选中布尔值。 |
+| `onChange` | `(checked: boolean) => void` | 报告提议的选中布尔值。 |
 | `onCheck` | `(checked: boolean, event: MouseEvent<HTMLSpanElement>) => void` | 在 `onChange` 之后触发，同时接收提议的选中布尔值与触发点击事件。 |
 | `onShowChange` | `(visible: boolean) => void` | 激活关闭控件时触发，请求将可见状态设为 `false`。 |
 | `onClose` | `(event: MouseEvent<HTMLSpanElement>) => void` | 激活关闭控件时在 `onShowChange` 之后触发，接收关闭控件的点击事件。 |
@@ -63,7 +62,7 @@ import {
 ```ts
 export type TagColor = typeof TAG_COLORS[number]
 export type TagVariant = SurfaceVariant
-export type TagShape = ControlShape
+export type TagShape = "square" | "round"
 export type TagInstance = HTMLSpanElement
 ```
 

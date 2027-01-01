@@ -12,7 +12,7 @@
 | panelTodayBtn | 在紧凑面板底部增加“今天”按钮。 |
 | dayStartOfWeek、isWeek | 以周日（0，默认）或周一（1）开始，可显示周号。 |
 | renderHeader、renderCell | 自定义标题或日期内容，参数分别为 {year, month} 和 {year, month, date}。月份从 1 开始。 |
-| onChange、onValueChange、onPanelChange | 选择日期时依次回调，各收到一个 Date。仅翻页时只触发 onPanelChange。 |
+| onChange、onChange、onPanelChange | 选择日期时依次回调，各收到一个 Date。仅翻页时只触发 onPanelChange。 |
 | onModeChange | 切换视图时收到 month 或 year。受控时由调用方更新 mode。 |
 
 使用 Tab 进入日期区域，方向键移动焦点，Enter 或空格选择。普通年视图允许选择具体日期。紧凑年视图按三列排列，选择月份时返回该月第一天。

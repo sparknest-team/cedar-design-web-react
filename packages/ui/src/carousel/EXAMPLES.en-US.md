@@ -1,4 +1,4 @@
-Present a sequence of slides that users can navigate manually or play automatically. Slide numbers are 1-based, supporting uncontrolled initialization via `defaultValue` or controlled state via `value` and `onValueChange`.
+Present a sequence of slides that users can navigate manually or play automatically. Slide indices are 0-based, supporting uncontrolled initialization via `defaultValue` or controlled state via `value` and `onChange`.
 
 The `autoPlay` interval controls the playback cadence rather than CSS transition duration: disabled by default, `true` uses a `3000ms` interval, and a number or `{ interval, hoverToPause }` object customizes timing while pausing on hover, focus within, or hidden visibility. Hiding via React `Activity` or unmounting cancels pending timers and disables imperative `next` / `prev` / `to`, keyboard, and wheel navigation until reactivated.
 
@@ -106,7 +106,7 @@ Listen to slide transitions with `onChange`.
 
 ### Controlled
 
-Control the active slide with `value` and `onValueChange`.
+Control the active slide with `value` and `onChange`.
 
 <demo src="./__demos__/Controlled.en-US.tsx"></demo>
 

@@ -47,9 +47,11 @@ export default function CalendarControlled() {
       </CSpace>
       <CCalendar
         value={value}
-        onValueChange={setValue}
         style={{ margin: "12px 0" }}
-        onChange={(date) => record("selected", date)}
+        onChange={(date) => {
+          setValue(date);
+          record("selected", date);
+        }}
         onPanelChange={(date) => record("panel", date)}
       />
       <CAlert status="info">{lastAction}</CAlert>

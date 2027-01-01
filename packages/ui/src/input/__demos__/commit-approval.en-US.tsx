@@ -6,7 +6,7 @@ export default function InputCommit() {
     <CSpace direction="column">
       <CInput
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         editMode="click"
         clearable
         emptyValue={null}

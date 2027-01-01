@@ -17,7 +17,7 @@ export default function ShippingSection() {
           { label: "Outline", value: "outline" },
           { label: "Tonal", value: "tonal" },
         ]}
-        onValueChange={next => setVariant(next === "tonal" ? "tonal" : "outline")}
+        onChange={next => setVariant(next === "tonal" ? "tonal" : "outline")}
       />
     }>
     North entrance, reception

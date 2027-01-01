@@ -49,7 +49,7 @@
 | `prefix` | `ReactNode` | 在原生输入前渲染的前缀内容；该内容用于命名或说明输入时，请使用原生 `<label>` 或 ARIA 属性建立关联。 |
 | `suffix` | `ReactNode` | 在原生输入后渲染的后缀内容；用于命名或说明输入时请通过原生 `<label>` 或 ARIA 建立关联。 |
 | `loadingIcon` | `ReactNode` | `loadingMode="default"` 时的自定义行内加载图标。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空按钮渲染函数，接收 `{ clear, buttonProps }` 以构建可访问清空按钮。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清空按钮渲染函数，接收 `{ clear, buttonProps }` 以构建可访问清空按钮。 |
 | `renderRead` | `(value: string \| null) => ReactNode` | 自定义阅读态（`readPretty`）展示内容，接收当前字符串或 `null`。 |
 
 ### Input Events
@@ -58,7 +58,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | 发布建议模型值；直接输入随文本修改实时发布，延迟编辑在确认后发布。 |
 | `onChange` | `(value: string \| null, event: SyntheticEvent<HTMLInputElement> \| SyntheticEvent<HTMLButtonElement>) => void` | 用 React 合成事件通知同一次模型变更（清空或确认时的事件源可能来自按钮）。 |
 | `onCommit` | `(value: string \| null, event: SyntheticEvent<HTMLInputElement> \| SyntheticEvent<HTMLButtonElement>) => void` | 通知已提交的值，包括修改后的失焦、`Enter` 提交、清空或已获准的延迟编辑草稿。 |
 | `onInput` | `(event: FormEvent<HTMLInputElement>) => void` | 随原生输入交互触发。 |
@@ -95,7 +94,6 @@
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
 | `onVisibilityChange` | `(visible: boolean) => void` | 点击显隐切换按钮时率先报告拟更新的可见性布尔值。 |
-| `onVisibilityUpdate` | `(visible: boolean) => void` | 紧随 `onVisibilityChange` 报告拟更新的可见性布尔值。 |
 
 ### InputPassword Methods
 
@@ -167,7 +165,7 @@ import {
 } from '@cedar-design/ui-react'
 
 import {
-  type InputClearIconScope,
+  type InputClearIconSlotProps,
 } from '@cedar-design/ui-react/input'
 ```
 

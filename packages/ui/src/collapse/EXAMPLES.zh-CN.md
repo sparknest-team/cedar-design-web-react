@@ -1,4 +1,4 @@
-可以折叠与展开的分段内容区域，通过受控 `value` / `onValueChange` 或非受控 `defaultValue` 管理展开面板列表。
+可以折叠与展开的分段内容区域，通过受控 `value` / `onChange` 或非受控 `defaultValue` 管理展开面板列表。
 
 ## 基础示例
 

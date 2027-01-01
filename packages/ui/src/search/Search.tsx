@@ -2,13 +2,15 @@
 import { IconSearch } from "@cedar-design/icons-react/icon-search";
 import { useSearchSubmission } from "./useSearchSubmission";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
+import { useControlledWarning } from "../_utils/use-controlled-warning";
 import { searchProps } from "./props";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { forwardRef, useContext, useId, useImperativeHandle, useRef, useState, type MouseEvent } from "react";
 import { Button } from "../button";
 import { Input } from "../input";
 import { InputInteractionContext, useInputGroup } from "../input/context";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { searchDefault } from "../locale/defaults/search";
 import { Icon } from "../icon";
 import { DirectSelect } from "../select/DirectSelect";
 import { Loading } from "../loading";
@@ -19,16 +21,21 @@ import type { SearchExpose, SearchProps } from "./props";
 
 const SearchComponent = forwardRef<SearchExpose,SearchProps>(function Search({
   fields=[],modelField,defaultField,model,value,defaultValue="",recentSearches=[],maxSearchHistoryCount=5,
-  onModelFieldChange,onModelChange,onValueChange,onInput,onChange,onSearch,onCancel,onClear,
+  onModelFieldChange,onModelChange,onInput,onChange,onSearch,onCancel,onClear,
   searchButton,searchIcon="search",showAction,actionType="cancel",buttonText,actionText,buttonProps,selectStyle,label,renderLabel,renderAction,renderButtonIcon,renderButtonContent,
   shape="default",background,inputBackground,className,style,renderRead,suffix,onFocus,onPressEnter,...props
 },ref) {
-  const {t}=useI18n();
+  const {t}=useI18n(searchDefault);
   const form=useContext(FormFieldContext);
   const merged=useInputGroup(props);
   const direct=(props.editMode ?? form.editMode ?? "direct")==="direct";
   const reading=props.readPretty ?? form.readPretty;
   const blocked=!!(merged.disabled || merged.readOnly || props.loading || reading);
+  useControlledWarning("Search", value!==undefined && model===undefined, Boolean(onChange), {
+    disabled: merged.disabled,
+    readOnly: merged.readOnly,
+    readPretty: reading,
+  });
   const input=useRef<HTMLInputElement>(null);
   const cancelling=useRef(false);
   const generated=useId();
@@ -73,9 +80,9 @@ const SearchComponent = forwardRef<SearchExpose,SearchProps>(function Search({
     };
   }, []);
   useImperativeHandle(ref,()=>({focus:()=>input.current?.focus(),blur:()=>input.current?.blur()}),[]);
-  function update(next:string|null,key=modelField ?? latestField.current) {
+  function update(next:string|null,event?:Event,key=modelField ?? latestField.current) {
     setLocal(next);
-    onValueChange?.(next);
+    onChange?.(next,event);
     if (model && fields.length) {
       const proposal={...model};
       for (const item of fields) proposal[item.value]=undefined;
@@ -106,7 +113,7 @@ const SearchComponent = forwardRef<SearchExpose,SearchProps>(function Search({
     placeholder={fields.find(item=>item.value===currentField)?.placeholder ?? props.placeholder}
     renderRead={renderRead ? val=>renderRead({value:val,text:val ?? ""}) : undefined}
     suffix={<>{!searchButton && direct && icon}{suffix}</>}
-    onChange={updateValue => update(updateValue)} onCommit={(next,event)=>{onChange?.(next,event.nativeEvent);props.onCommit?.(next,event);}}
+    onChange={(updateValue,event) => update(updateValue,event.nativeEvent)} onCommit={(next,event)=>{props.onCommit?.(next,event);}}
     onFocus={event=>{openHistory();onFocus?.(event);}}
     onClear={event=>{onClear?.(event.nativeEvent);openHistory();}}
     onPressEnter={event=>{onPressEnter?.(event);if (direct && !event.defaultPrevented) search(event.nativeEvent);}}/>;
@@ -120,7 +127,7 @@ const SearchComponent = forwardRef<SearchExpose,SearchProps>(function Search({
         onChange={(next,event)=>{
           if (typeof next!=="string") return;
           if (historySession.current) replaceHistory({});
-          latestField.current=next;setField(next);onModelFieldChange?.(next);update("",next);onChange?.("",event);
+          latestField.current=next;setField(next);onModelFieldChange?.(next);update("",event,next);
           form.notify?.("change");input.current?.focus();
         }}/>
     </FormFieldContext.Provider>}
@@ -129,7 +136,7 @@ const SearchComponent = forwardRef<SearchExpose,SearchProps>(function Search({
       onSelect={(word,_option,event)=>{
         if (blocked || !history || historySession.current !== history) return;
         replaceHistory(null);
-        const next=String(word);update(next);onChange?.(next,event.nativeEvent);form.notify?.("change");search(event.nativeEvent);
+        const next=String(word);update(next,event.nativeEvent);form.notify?.("change");search(event.nativeEvent);
       }}><div className="c-search__input"><InputInteractionContext.Provider value={{
         shouldCommitOnBlur:target=>target!==input.current || !cancelling.current,
         onProcessedInput:(target,text,event)=>{
@@ -153,9 +160,8 @@ const SearchComponent = forwardRef<SearchExpose,SearchProps>(function Search({
         else {
           replaceHistory(null);
           cancelPending();
-          update("");
+          update("",event.nativeEvent);
           onCancel?.(event.nativeEvent);
-          onChange?.("",event.nativeEvent);
           form.notify?.("change");
           cancelling.current=true;
           try {input.current?.blur();} finally {cancelling.current=false;}

@@ -29,10 +29,7 @@ Import `Space`, `SpaceProps`, and `SpaceInstance` from `@cedar-design/ui-react/s
 ```ts
 import {
   Space,
-  type SpaceAlign,
-  type SpaceDirection,
   type SpaceInstance,
-  type SpaceJustify,
   type SpaceProps,
   type SpaceSize,
 } from '@cedar-design/ui-react'

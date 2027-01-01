@@ -37,7 +37,7 @@ export default function OrderScroll() {
         <CSwitch
           aria-label="虚拟滚动条"
           value={scrollbar}
-          onValueChange={(value) => setScrollbar(value === true)}
+          onChange={(value) => setScrollbar(value === true)}
         />{" "}
         虚拟滚动条
       </div>

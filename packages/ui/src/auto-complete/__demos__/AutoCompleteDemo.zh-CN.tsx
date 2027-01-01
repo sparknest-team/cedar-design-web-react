@@ -12,7 +12,7 @@ export default function AutoCompleteDemo() {
     <>
       <CAutoComplete
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         options={options}
         placeholder="输入或选择城市"
         clearable

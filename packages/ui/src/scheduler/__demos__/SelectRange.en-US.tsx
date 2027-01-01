@@ -31,13 +31,13 @@ export default function SelectRange() {
             { label: "Drag to schedule", value: "week" },
             { label: "View more calendar events", value: "month" },
           ]}
-          onValueChange={(next) => {
+          onChange={(next) => {
             if (next === "week" || next === "month") setMode(next);
           }}
         />
         <CScheduler
           value={events}
-          onValueChange={setEvents}
+          onChange={setEvents}
           mode={mode}
           onModeChange={setMode}
           defaultDate="2026-09-22"

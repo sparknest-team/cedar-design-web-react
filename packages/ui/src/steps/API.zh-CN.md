@@ -6,8 +6,8 @@
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `modelValue` | 受控的当前步骤序号，从 `1` 开始计数。 | `number` | - |
-| `defaultValue` | 非受控模式下的初始步骤序号，从 `1` 开始计数。 | `number` | `1` |
+| `value` | 受控的当前步骤索引，从 `0` 开始计数（设为 `-1` 表示尚未开始任何步骤）。 | `number` | - |
+| `defaultValue` | 非受控模式下的初始步骤索引，从 `0` 开始计数。 | `number` | `0` |
 | `changeable` | 是否开启点击与键盘交互切换步骤。开启后，方向键在未禁用的步骤间移动焦点，`Home` 和 `End` 分别定位首尾可用步骤，`Enter` 或空格键选择当前聚焦的步骤。 | `boolean` | `false` |
 | `type` | 步骤条视觉类型。其中 `'arrow'` 与 `'navigation'` 始终保持横向布局。 | `'default' \| 'arrow' \| 'dot' \| 'navigation'` | `'default'` |
 | `orientation` | 步骤条排列方向（`'arrow'` 与 `'navigation'` 类型下忽略 `'vertical'`，保持横向）。 | `'horizontal' \| 'vertical'` | `'horizontal'` |
@@ -18,7 +18,7 @@
 
 ### Steps Slots
 
-下列图标插槽若传入渲染函数，会接收 `StepScope` 参数：`{ index: number; status: StepStatus; active: boolean; disabled: boolean }`。
+下列图标插槽若传入渲染函数，会接收 `StepScope` 参数：`{ index: number; status: StepStatus; active: boolean; disabled: boolean }`（`index` 从 `0` 开始计数，默认编号节点展示 `index + 1`）。
 
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
@@ -30,8 +30,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(current: number) => void` | 用户通过点击或键盘激活新步骤时触发，接收新的步骤序号（从 `1` 开始）。 |
-| `onChange` | `(current: number, previous: number, event: Event) => void` | 步骤切换时在 `onValueChange` 之后触发，依次接收新步骤序号、上一步骤序号和原生事件。 |
+| `onChange` | `(index: number, previousIndex: number, event: Event) => void` | 用户通过点击或键盘激活新步骤时触发，依次接收从 `0` 开始的新步骤索引、上一步骤索引和原生事件。 |
 
 ### Steps Methods
 
@@ -41,7 +40,7 @@
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `status` | 单独覆盖当前步骤项的状态；省略时根据 `Steps` 的当前序号和 `status` 自动推导。 | `'wait' \| 'process' \| 'finish' \| 'error'` | - |
+| `status` | 单独覆盖当前步骤项的状态；省略时根据 `Steps` 的当前索引和 `status` 自动推导。 | `'wait' \| 'process' \| 'finish' \| 'error'` | - |
 | `disabled` | 禁用该步骤项的选择与键盘焦点停靠。 | `boolean` | `false` |
 
 ### StepsStep Slots
@@ -90,7 +89,7 @@ export type StepInstance = HTMLDivElement
 
 `Steps` 自动继承 `ConfigProvider` 的 `dir` 或最近的 DOM `dir="ltr"` / `dir="rtl"` 属性，并支持运行时动态切换。横向步骤条的步骤节点、连接线与方向箭头均随当前阅读方向排列，纵向步骤条（`orientation="vertical"`）保持从上到下排布；步骤序号、当前进度状态与自定义图标内容保持原有语义不变。
 
-开启 `changeable` 后，横向模式下 `ArrowLeft` / `ArrowRight` 按当前阅读方向在未禁用步骤之间移动焦点，纵向模式下使用 `ArrowUp` / `ArrowDown`；`Home` 与 `End` 分别聚焦首尾可用步骤，处于 `disabled` 的步骤会被自动跳过。按下 `Enter` 或 `Space` 确认激活当前聚焦步骤（触发 `onValueChange` 与 `onChange`）；仅移动键盘焦点或切换阅读方向不会修改当前步骤进度。
+开启 `changeable` 后，横向模式下 `ArrowLeft` / `ArrowRight` 按当前阅读方向在未禁用步骤之间移动焦点，纵向模式下使用 `ArrowUp` / `ArrowDown`；`Home` 与 `End` 分别聚焦首尾可用步骤，处于 `disabled` 的步骤会被自动跳过。按下 `Enter` 或 `Space` 确认激活当前聚焦步骤（触发 `onChange`）；仅移动键盘焦点或切换阅读方向不会修改当前步骤进度。
 
 ## CSS Variables
 

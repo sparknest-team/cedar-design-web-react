@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
-import type { CascaderLoader, CascaderOption } from "@cedar-design/ui-react/cascader";
+import type { CascaderOption, CascaderProps } from "@cedar-design/ui-react/cascader";
 
-type Done = Parameters<CascaderLoader>[1];
+type Done = Parameters<NonNullable<CascaderProps["loadMore"]>>[1];
 const roots = (): CascaderOption[] => [{ value: "root", label: "Remote group", isLeaf: false }];
 
 export default function LoadMore() {
@@ -9,7 +9,7 @@ export default function LoadMore() {
   const [pending, setPending] = useState<Done[]>([]);
   const [stale, setStale] = useState<Done[]>([]);
   const [status, setStatus] = useState("展开 Remote group 后选择返回结果");
-  const loadMore = useCallback<CascaderLoader>((_, done) => {
+  const loadMore = useCallback<NonNullable<CascaderProps["loadMore"]>>((_, done) => {
     setPending(requests => [...requests, done]);
   }, []);
   function settle(success: boolean) {

@@ -26,7 +26,7 @@ export default function ReportTransferHeader() {
             aria-label="Select all"
             checked={checked}
             indeterminate={indeterminate}
-            onValueChange={(next) => onSelectAllChange(next === true)}
+            onChange={(next) => onSelectAllChange(next === true)}
           />
         </div>
       )}

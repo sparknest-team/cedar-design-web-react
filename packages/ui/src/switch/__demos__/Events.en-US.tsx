@@ -11,8 +11,10 @@ export default function Events() {
     <p>Use Tab to focus, then Space or Enter to toggle.</p>
     <CSwitch size="md" aria-label="Event sequence" value={value}
       onFocus={() => record("focus")} onBlur={() => record("blur")} onClick={() => record("click")}
-      onValueChange={next => { setValue(next === true); record("update: " + String(next)); }}
-      onChange={next => record("change: " + String(next))} />
+      onChange={(next) => {
+          setValue(next === true); record("update: " + String(next));
+          record("change: " + String(next));
+        }} />
     <p aria-live="polite">{events.join(" → ") || "No events yet"}</p>
     <CButton onClick={() => setEvents([])}>Clear events</CButton>
   </>;

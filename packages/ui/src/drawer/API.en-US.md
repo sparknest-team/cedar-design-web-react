@@ -45,7 +45,7 @@ When focus wraps from a modal edge into a named native radio group, it lands on 
 | `aria-label` | Names the drawer when it uses a custom or hidden header. | `string` | - |
 | `aria-labelledby` | Element ID reference naming the drawer. | `string` | - |
 | `ariaLabel` | CamelCase alias for `aria-label`. | `string` | - |
-| `beforeClose` | Intercepts `confirm`, `cancel`, or `close`; return a boolean or `Promise`, or call `done`, and listen to `context.signal` for cancellation. | `DrawerBeforeClose` | - |
+| `beforeClose` | Intercepts `confirm`, `cancel`, or `close`; return a boolean or `Promise`, or call `done`, and listen to `context.signal` for cancellation. | `(payload: { action: DrawerAction }, done: (allowed?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => boolean \| void \| Promise<boolean \| void>` | - |
 
 ### Drawer Slots
 
@@ -95,7 +95,6 @@ Access imperative drawer actions via `ref` (`DrawerInstance`).
 import {
   Drawer,
   type DrawerAction,
-  type DrawerBeforeClose,
   type DrawerConfig,
   type DrawerInstance,
   type DrawerMethod,

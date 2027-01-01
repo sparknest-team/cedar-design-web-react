@@ -8,13 +8,13 @@
 | --- | --- | --- | --- |
 | `options` | 提供菜单项（`type: 'item'`）、分组（`'group'`）或分隔线（`'divider'`）数据记录。 | `MenuOptionData[]` | `[]` |
 | `fieldNames` | 将业务数据字段映射为标签、值、子项及禁用字段。 | `MenuFieldNames`（`{ label?, value?, children?, disabled? }`） | - |
-| `modelValue` | 受控当前选中的菜单项值。 | `MenuValue` | - |
+| `value` | 受控当前选中的菜单项值。 | `MenuValue` | - |
 | `defaultValue` | 非受控初始选中的菜单项值。 | `MenuValue` | - |
 | `submenuTrigger` | 子菜单的展开触发方式（点击或悬停）。 | `'click' \| 'hover'` | `'hover'` |
 | `hideOnSelect` | 选中菜单项后是否自动关闭菜单。若在选择回调中关闭并重新打开菜单，新打开的菜单会保持可见。 | `boolean` | `true` |
 | `size` | 菜单尺寸。 | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` |
 | `disabled` | 是否禁用整个菜单交互。 | `boolean` | `false` |
-| `reference` | 指定外部元素或选择器作为菜单触发锚点。 | `Reference`（`HTMLElement \| SVGElement \| string`） | - |
+| `reference` | 指定外部元素或选择器作为菜单触发锚点。 | `MenuReference`（`HTMLElement \| SVGElement \| string`） | - |
 | `trigger` | 菜单触发方式，支持点击（`'click'`）、悬停（`'hover'`）或右键菜单（`'contextMenu'`）等。 | `TriggerEvent \| TriggerEvent[]` | `'click'` |
 | `open` | 受控控制菜单弹层的展开状态。 | `boolean` | - |
 | `defaultOpen` | 非受控初始展开状态。 | `boolean` | `false` |
@@ -40,9 +40,9 @@
 | --- | --- | --- |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | 作为菜单触发点的单个子元素。 |
 | `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | 自定义触发点渲染函数；自定义触发点应保留回调中 `scope.bindReference(...)` 提供的绑定属性。 |
-| `optionLabel` | `(context: MenuRenderContext) => ReactNode` | 根据 `{ option, active, level }`（原始选项、选中状态与嵌套层级）自定义选项标签。 |
-| `optionIcon` | `(context: MenuRenderContext) => ReactNode` | 根据 `{ option, active, level }` 自定义选项前置图标。 |
-| `optionExtra` | `(context: MenuRenderContext) => ReactNode` | 根据 `{ option, active, level }` 自定义选项右侧附加内容。 |
+| `optionLabel` | `(context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode` | 根据 `{ option, active, level }`（原始选项、选中状态与嵌套层级）自定义选项标签。 |
+| `optionIcon` | `(context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode` | 根据 `{ option, active, level }` 自定义选项前置图标。 |
+| `optionExtra` | `(context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode` | 根据 `{ option, active, level }` 自定义选项右侧附加内容。 |
 | `content` | `ReactNode` | 自定义菜单正文内容（可组合独立 `MenuOption`）。 |
 | `footer` | `ReactNode` | 自定义菜单底部页脚内容。 |
 | `empty` | `ReactNode` | 无可用菜单项时的自定义空态内容。 |
@@ -51,8 +51,8 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onModelValueChange` | `(value: MenuValue) => void` | 选中值变化时触发；选择菜单项时会先通知模型更新（`onModelValueChange`），再触发 `onSelect`。 |
-| `onSelect` | `(value: MenuValue, option: MenuOptionData, event: MouseEvent<HTMLElement>) => void` | 选中某个菜单项时触发，接收选中值、原始选项对象和鼠标事件（在 `onModelValueChange` 之后触发）。 |
+| `onChange` | `(value: MenuValue) => void` | 选中值变化时触发；选择菜单项时会先触发 `onChange`，再触发 `onSelect`。 |
+| `onSelect` | `(value: MenuValue, option: MenuOptionData, event: MouseEvent<HTMLElement>) => void` | 选中某个菜单项时触发，接收选中值、原始选项对象和鼠标事件（在 `onChange` 之后触发）。 |
 | `onOpenChange` | `(open: boolean) => void` | 菜单展开或收起请求变化时触发。 |
 | `onOpen` | `() => void` | 菜单开始展开时触发。 |
 | `onOpened` | `() => void` | 菜单展开过渡完成时触发。 |
@@ -70,7 +70,7 @@
 | `close` | `() => void` | 命令式关闭菜单。 |
 | `resize` | `() => void` | 重新测量并更新菜单弹层定位与最大高度。 |
 | `focusReference` | `() => void` | 将焦点移回菜单触发锚点元素。 |
-| `setReference` | `(reference?: Reference) => void` | 动态替换外部触发锚点元素。 |
+| `setReference` | `(reference?: MenuReference) => void` | 动态替换外部触发锚点元素。 |
 
 ### MenuOption Props
 
@@ -88,10 +88,10 @@
 
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
-| `label` | `ReactNode \| ((context: MenuRenderContext) => ReactNode)` | 菜单项主文案（未提供 `children` 时使用）。 |
-| `children` | `ReactNode \| ((context: MenuRenderContext) => ReactNode)` | 菜单项自定义主体内容（优先级高于 `label`）。 |
-| `icon` | `ReactNode \| ((context: MenuRenderContext) => ReactNode)` | 菜单项前置图标内容。 |
-| `suffix` | `ReactNode \| ((context: MenuRenderContext) => ReactNode)` | 菜单项尾部附加内容。 |
+| `label` | `ReactNode \| ((context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode)` | 菜单项主文案（未提供 `children` 时使用）。 |
+| `children` | `ReactNode \| ((context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode)` | 菜单项自定义主体内容（优先级高于 `label`）。 |
+| `icon` | `ReactNode \| ((context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode)` | 菜单项前置图标内容。 |
+| `suffix` | `ReactNode \| ((context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode)` | 菜单项尾部附加内容。 |
 
 ### MenuOption Events
 
@@ -120,17 +120,14 @@ import {
   type MenuOptionData,
   type MenuOptionInstance,
   type MenuOptionLabel,
-  type MenuOptionLabelRender,
   type MenuOptionProps,
   type MenuOptionSlots,
   type MenuPlacement,
   type MenuProps,
   type MenuReference,
-  type MenuRenderContext,
   type MenuSize,
   type MenuSlots,
   type MenuStrategy,
-  type MenuSubmenuTrigger,
   type MenuValue,
 } from '@cedar-design/ui-react'
 ```
@@ -140,10 +137,8 @@ export type MenuPlacement = TriggerPlacement
 export type MenuReference = TriggerReference
 export type MenuSize = ComponentSize
 export type MenuStrategy = NonNullable<TriggerProps["strategy"]>
-export type MenuSubmenuTrigger = "click" | "hover"
 export type MenuValue = string | number | boolean | object | undefined
-export type MenuOptionLabelRender = (context:MenuRenderContext) => ReactNode
-export type MenuContent = ReactNode | MenuOptionLabelRender
+export type MenuContent = ReactNode | ((context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode)
 export type MenuOptionLabel = MenuContent
 ```
 

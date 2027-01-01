@@ -7,7 +7,7 @@ export default function DeliveryRating() {
   const id = useId();
   const [score, setScore] = useState<number | null>(2.5);
   return <CFormItem label="Delivery rating" htmlFor={id}>
-    <CRate id={id} allowHalf clearable value={score} onValueChange={setScore} />
+    <CRate id={id} allowHalf clearable value={score} onChange={setScore} />
   </CFormItem>;
 }
 ```
@@ -26,6 +26,6 @@ With `editMode="click"`, calling `ref.current?.focus()` requests the editor and 
 
 [Custom rating symbols](__demos__/RateAppearanceDemo.en-US.tsx) · [Ten-point rating](__demos__/RateRulesDemo.en-US.tsx)
 
-Use `onValueChange` to update the controlled value. It receives the proposed value before `onChange`.
+Use `onChange` to update the controlled value. It receives the proposed value before `onChange`.
 
 [API reference](API.en-US.md)

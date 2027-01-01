@@ -1,6 +1,6 @@
 ## API
 
-Import `VerificationCode`, `VerificationCodeProps`, `VerificationCodeInstance`, and related types (`VerificationCodeType`, `VerificationCodeAlign`, `VerificationCodeVariant`, `VerificationCodeFormatter`, `VerificationCodeSeparator`) from `@cedar-design/ui-react/verification-code`. The stylesheet is `@cedar-design/ui-react/verification-code/style`.
+Import `VerificationCode`, `VerificationCodeProps`, `VerificationCodeInstance`, and `VerificationCodeExpose` from `@cedar-design/ui-react/verification-code`. The stylesheet is `@cedar-design/ui-react/verification-code/style`.
 
 The root element accepts native `HTMLAttributes<HTMLDivElement>` attributes (including `aria-label`, `aria-labelledby`, and `aria-describedby`). The first native cell declares `autocomplete="one-time-code"`, while other cells use `off`.
 
@@ -11,14 +11,14 @@ The root element accepts native `HTMLAttributes<HTMLDivElement>` attributes (inc
 | `value` | Controlled code value; use a string to preserve leading zeros. | `string \| null` | `-` |
 | `defaultValue` | Initial code value in uncontrolled mode. | `string` | `''` |
 | `length` | Number of input cells (positive integer). | `number` | `6` |
-| `type` | Allowed character type (`VerificationCodeType`). | `'digit' \| 'text' \| 'alphanumeric'` | `'digit'` |
-| `formatter` | Per-character formatter and validator (`VerificationCodeFormatter`); return a string to replace the character or `false` to skip it. | `(inputValue: string, index: number, value: string) => string \| boolean` | `-` |
+| `type` | Allowed character type. | `'digit' \| 'text' \| 'alphanumeric'` | `'digit'` |
+| `formatter` | Per-character formatter and validator; return a string to replace the character or `false` to skip it. | `(inputValue: string, index: number, value: string) => string \| boolean` | `-` |
 | `masked` | Mask entered characters visually. | `boolean` | `false` |
 | `maskSymbol` | Masking symbol shown when `masked` is enabled (uses the first character). | `string` | `'•'` |
 | `gutter` | Spacing between adjacent cells (numbers are treated as `px`; `0` or `'0px'` enables compact collapsed-border mode). | `number \| string` | `-` |
-| `align` | Horizontal alignment of the cell group (`VerificationCodeAlign`). | `'start' \| 'center' \| 'end'` | `'center'` |
+| `align` | Horizontal alignment of the cell group. | `'start' \| 'center' \| 'end'` | `'center'` |
 | `size` | Cell input size (inherits from an enclosing `Form` when omitted). | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` |
-| `variant` | Cell input visual variant (`VerificationCodeVariant`). | `'filled' \| 'outline' \| 'standard'` | `'outline'` |
+| `variant` | Cell input visual variant. | `'filled' \| 'outline' \| 'standard'` | `'outline'` |
 | `disabled` | Disable interaction (inherits from form context when omitted). | `boolean` | `-` |
 | `readOnly` | Make cells read-only (inherits from form context when omitted). | `boolean` | `-` |
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `undefined` |
@@ -43,14 +43,13 @@ The root element accepts native `HTMLAttributes<HTMLDivElement>` attributes (inc
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
-| `separator` | `(index: number, character: string) => ReactNode` | Render custom separator content after cell `index` (`0` to `length - 2`) using its current `character` (`VerificationCodeSeparator`). |
+| `separator` | `(index: number, character: string) => ReactNode` | Render custom separator content after cell `index` (`0` to `length - 2`) using its current `character`. |
 | `renderRead` | `(scope: { value: string \| null; text: string }) => ReactNode` | Custom renderer for the `readPretty` presentation, receiving the raw `value` and formatted display `text`. |
 
 ### VerificationCode Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | Fired when the code value changes. |
 | `onChange` | `(value: string \| null) => void` | Fired when the code value changes. |
 | `onFinish` | `(value: string) => void` | Receives the complete code string once accepted; with a controlled `value`, the owner must accept the update first. |
 | `onInput` | `(character: string, index: number, event: Event) => void` | Fired on character edits, receiving the character, zero-based cell index, and native event. |
@@ -75,24 +74,16 @@ Access `VerificationCodeInstance` (aliased as `VerificationCodeExpose`) via `ref
 ```ts
 import {
   VerificationCode,
-  type VerificationCodeAlign,
   type VerificationCodeEmits,
   type VerificationCodeExpose,
-  type VerificationCodeFormatter,
   type VerificationCodeInstance,
   type VerificationCodeProps,
-  type VerificationCodeSeparator,
   type VerificationCodeSlots,
-  type VerificationCodeType,
-  type VerificationCodeVariant,
 } from '@cedar-design/ui-react'
 ```
 
 ```ts
-export type VerificationCodeAlign = "start" | "center" | "end"
-export type VerificationCodeVariant = InputProps["variant"]
 export type VerificationCodeInstance = VerificationCodeExpose
-export type VerificationCodeType = "digit" | "text" | "alphanumeric"
 ```
 
 ## CSS Variables

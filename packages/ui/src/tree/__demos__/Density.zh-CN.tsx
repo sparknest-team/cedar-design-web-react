@@ -86,7 +86,7 @@ export default function Density() {
             aria-label="树节点尺寸"
             variant="enclosed"
             value={size}
-            onValueChange={(next) => {
+            onChange={(next) => {
               if (
                 next === "xs" ||
                 next === "sm" ||
@@ -126,7 +126,7 @@ export default function Density() {
           <CSwitch
             aria-label="显示连接线"
             value={showLine}
-            onValueChange={(next) => setShowLine(Boolean(next))}
+            onChange={(next) => setShowLine(Boolean(next))}
           />
         </div>
         <CTree

@@ -1,7 +1,7 @@
 export { DateRangePicker, DateRangePicker as _DateRangePickerComponent } from "../date/DatePicker";
 export type { DateRangePickerProps } from "../date/DatePicker";
 export { DateRangeField as DateRange, DateRangeField as _DateRangeComponent, DateRangeField as default } from "../date/DateField";
-export type { DateRangeProps, DateRangeInstance, DateSuffixIconScope, DateTriggerScope } from "../date/DateField";
+export type { DateRangeProps, DateRangeInstance, DateSuffixIconSlotProps, DateTriggerSlotProps } from "../date/DateField";
 export { dateRangeProps, dateRangePickerProps } from "./props";
 export type DateRangePickerInstance = HTMLDivElement;
 export type { DateValue, DateSide, DateValueOptions, DateRules, DateDisabledTime, DateTimePickerOptions,

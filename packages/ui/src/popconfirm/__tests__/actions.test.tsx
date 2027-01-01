@@ -3,15 +3,15 @@ import { Activity, useState } from "react";
 import { flushSync } from "react-dom";
 import { afterEach, onTestFinished, expect, it, vi } from "vitest";
 import { ConfigProvider } from "../../config-provider";
-import { Popconfirm, type PopconfirmBeforeConfirm } from "../index";
+import { Popconfirm, type PopconfirmProps } from "../index";
 
 afterEach(cleanup);
 const reference = <button>Remove</button>;
 const common = {content:"Remove draft?", confirmButtonText:"Confirm", cancelText:"Cancel", children:reference};
 
 it("ignores a click when the consumer replaces the guard in the button handler", async () => {
-  const initial = vi.fn<PopconfirmBeforeConfirm>(() => true);
-  const replacement = vi.fn<PopconfirmBeforeConfirm>(() => true);
+  const initial = vi.fn<NonNullable<PopconfirmProps["beforeConfirm"]>>(() => true);
+  const replacement = vi.fn<NonNullable<PopconfirmProps["beforeConfirm"]>>(() => true);
   const confirm = vi.fn();
   function Owner() {
     const [updated, setUpdated] = useState(false);
@@ -60,7 +60,7 @@ it("focuses and describes the dialog, then emits the action before the close req
 
 it("blocks duplicate actions, accepts callback denial and permits retry after errors", async () => {
   const failed = vi.fn(), confirm = vi.fn(), close = vi.fn();
-  const hook = vi.fn<PopconfirmBeforeConfirm>().mockImplementationOnce(() => {})
+  const hook = vi.fn<NonNullable<PopconfirmProps["beforeConfirm"]>>().mockImplementationOnce(() => {})
     .mockRejectedValueOnce(Error("offline")).mockResolvedValueOnce(true);
   render(<Popconfirm {...common} open beforeConfirm={hook} onConfirm={confirm} onGuardError={failed} onOpenChange={close} />);
   const button = screen.getByRole("button", {name:"Confirm"});
@@ -77,7 +77,7 @@ it("blocks duplicate actions, accepts callback denial and permits retry after er
 });
 
 it("aborts stale guards on replacement and ignores late completion after unmount", async () => {
-  const hook = vi.fn<PopconfirmBeforeConfirm>(() => {}), next = vi.fn<PopconfirmBeforeConfirm>(() => {});
+  const hook = vi.fn<NonNullable<PopconfirmProps["beforeConfirm"]>>(() => {}), next = vi.fn<NonNullable<PopconfirmProps["beforeConfirm"]>>(() => {});
   const confirm = vi.fn();
   const view = render(<Popconfirm {...common} defaultOpen beforeConfirm={hook} onConfirm={confirm} />);
   fireEvent.click(screen.getByRole("button",{name:"Confirm"}));
@@ -91,7 +91,7 @@ it("aborts stale guards on replacement and ignores late completion after unmount
 });
 
 it("ignores an old cancel completion after an external close and accepts a fresh cancellation", async () => {
-  const cancel = vi.fn(), guard = vi.fn<import("../index").PopconfirmBeforeCancel>(() => {});
+  const cancel = vi.fn(), guard = vi.fn<NonNullable<PopconfirmProps["beforeCancel"]>>(() => {});
   const view = render(<Popconfirm {...common} open beforeCancel={guard} onCancel={cancel} />);
   fireEvent.click(screen.getByRole("button", {name:"Cancel"}));
   view.rerender(<Popconfirm {...common} open={false} beforeCancel={guard} onCancel={cancel} />);
@@ -106,7 +106,7 @@ it("ignores an old cancel completion after an external close and accepts a fresh
 
 it("resets busy actions when a hidden confirmation is restored", async () => {
   const confirm = vi.fn();
-  const guard = vi.fn<PopconfirmBeforeConfirm>(() => {});
+  const guard = vi.fn<NonNullable<PopconfirmProps["beforeConfirm"]>>(() => {});
   const draw = (mode: "visible" | "hidden") => (
     <Activity mode={mode}>
       <Popconfirm {...common} defaultOpen beforeConfirm={guard} onConfirm={confirm} />
@@ -178,7 +178,7 @@ it("keeps the confirmation usable when a JavaScript caller supplies an unknown s
 });
 
 it("reports a pending confirmation through the latest committed callbacks", async () => {
-  const guard = vi.fn<PopconfirmBeforeConfirm>(() => {});
+  const guard = vi.fn<NonNullable<PopconfirmProps["beforeConfirm"]>>(() => {});
   const oldConfirm = vi.fn(), nextConfirm = vi.fn();
   const oldChange = vi.fn(), nextChange = vi.fn();
   const view = render(<Popconfirm {...common} open beforeConfirm={guard}

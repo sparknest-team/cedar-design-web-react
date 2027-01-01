@@ -53,7 +53,7 @@ export type SchedulerEditorSlotProps = SchedulerEditorControls;
 export type SchedulerEmits = Pick<SchedulerProps,
   "onRuleWarning" | "onResourceFiltersChange" | "onResourceDimensionChange" | "onSelectedKeysChange" |
   "onTransaction" | "onTransactionError" | "onZoomChange" | "onScaleChange" | "onExpandedKeysChange" |
-  "onValueChange" | "onModeChange" | "onDateChange" | "onChange" | "onChangeError" | "onEventClick" |
+  "onModeChange" | "onDateChange" | "onChange" | "onChangeError" | "onEventClick" |
   "onCellClick" | "onRangeChange" | "onResourceError" | "onEditorRequest"
 >;
 export interface SchedulerInstance {
@@ -121,8 +121,7 @@ export interface SchedulerProps extends SchedulerAvailabilityOptions, Omit<HTMLA
   onTransactionError?: (error: unknown, context: SchedulerTransactionContext) => void;
   beforeChange?: SchedulerBeforeChange | readonly SchedulerBeforeChange[];
   onChangeError?: (error: unknown, change: SchedulerChange) => void;
-  onValueChange?: (value: SchedulerEvent[]) => void;
-  onChange?: (value: SchedulerEvent[], context: SchedulerChangeContext) => void;
+  onChange?: (value: SchedulerEvent[], context?: SchedulerChangeContext) => void;
   hiddenDays?: readonly number[];
   firstDayOfWeek?: number;
   monthEventLimit?: number;

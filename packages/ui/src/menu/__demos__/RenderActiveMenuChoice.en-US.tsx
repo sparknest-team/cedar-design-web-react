@@ -1,7 +1,7 @@
 import { useState } from "react";
-import type { MenuOptionData, MenuRenderContext, MenuValue } from "@cedar-design/ui-react/menu";
+import type { MenuOptionData, MenuProps, MenuValue } from "@cedar-design/ui-react/menu";
 
-const status = ({ active }: MenuRenderContext) =>
+const status = ({ active }: Parameters<NonNullable<MenuProps["optionExtra"]>>[0]) =>
   active ? "Current item selected" : "Current item unselected";
 
 const options: MenuOptionData[] = [
@@ -17,7 +17,7 @@ const options: MenuOptionData[] = [
   { label: "Help", value: "help", extra: status },
 ];
 
-const helpLabel = ({ active }: MenuRenderContext) =>
+const helpLabel = ({ active }: Parameters<NonNullable<MenuProps["optionExtra"]>>[0]) =>
   active ? "Help (selected)" : "Help (unselected, visually highlighted)";
 
 export default function RenderActiveMenuChoice() {
@@ -30,8 +30,8 @@ export default function RenderActiveMenuChoice() {
       </p>
       <CSpace wrap>
         <CMenu
-          modelValue={selectedValue}
-          onModelValueChange={setSelectedValue}
+          value={selectedValue}
+          onChange={setSelectedValue}
           options={options}
           hideOnSelect={false}
           submenuTrigger="click"
@@ -39,8 +39,8 @@ export default function RenderActiveMenuChoice() {
           <CButton>active in render function</CButton>
         </CMenu>
         <CMenu
-          modelValue={selectedValue}
-          onModelValueChange={setSelectedValue}
+          value={selectedValue}
+          onChange={setSelectedValue}
           options={options}
           hideOnSelect={false}
           submenuTrigger="click"
@@ -53,8 +53,8 @@ export default function RenderActiveMenuChoice() {
           <CButton>active in optionExtra</CButton>
         </CMenu>
         <CMenu
-          modelValue={selectedValue}
-          onModelValueChange={setSelectedValue}
+          value={selectedValue}
+          onChange={setSelectedValue}
           hideOnSelect={false}
           content={
             <>

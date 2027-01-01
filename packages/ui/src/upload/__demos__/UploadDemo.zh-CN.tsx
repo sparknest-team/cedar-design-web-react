@@ -12,7 +12,7 @@ export default function ExpenseAttachments() {
   const [reading, setReading] = useState(false);
   return (
     <CSpace direction="column" size={12}>
-      <CCheckbox checked={reading} onValueChange={(next) => setReading(next === true)}>
+      <CCheckbox checked={reading} onChange={(next) => setReading(next === true)}>
         查看附件清单
       </CCheckbox>
       <CUpload

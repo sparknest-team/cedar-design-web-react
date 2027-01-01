@@ -10,7 +10,7 @@ export default function DeliveryUpdates() {
   return (
     <label>
       配送通知
-      <CSwitch value={enabled} onValueChange={next => setEnabled(next === true)}
+      <CSwitch value={enabled} onChange={next => setEnabled(next === true)}
         aria-label="配送通知" checkedText="已开启" uncheckedText="已关闭" />
     </label>
   );
@@ -29,7 +29,7 @@ export default function DeliveryEditor() {
     <section>
       <CSwitch aria-label="配送通知" editMode="click" clearable emptyValue={null}
         emptyText="未设置" checkedValue="已开启" uncheckedValue="已关闭"
-        value={setting} onValueChange={setSetting} />
+        value={setting} onChange={setSetting} />
       <p>当前设置</p>
       <CSwitch readPretty aria-label="当前设置" emptyText="未设置" value={setting} />
     </section>

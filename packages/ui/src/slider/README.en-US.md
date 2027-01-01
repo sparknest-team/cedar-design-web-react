@@ -14,7 +14,7 @@ export default function PriceRange() {
   const invalid = minimum !== undefined && maximum !== undefined && maximum - minimum < 10;
   return (
     <CFormItem label="Price range" htmlFor={sliderId}>
-      <CSlider id={sliderId} range showInput value={price} onValueChange={setPrice} min={0} max={100} step={5}
+      <CSlider id={sliderId} range showInput value={price} onChange={setPrice} min={0} max={100} step={5}
         status={invalid ? "danger" : undefined} aria-describedby={helpId} ariaLabel={["Minimum price", "Maximum price"]} showTooltip="always"
         formatTooltip={amount => `¥${amount}`} />
       <p id={helpId}>{invalid ? "Choose prices at least ¥10 apart." : "Drag a handle or enter a price in steps of ¥5."}</p>

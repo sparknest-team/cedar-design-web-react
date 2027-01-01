@@ -48,7 +48,7 @@
 
 ### 分组状态与只读
 
-`value !== undefined` 表示受控，父级不回写时保留原值；`defaultValue` 只初始化非受控值。分组内只由 `Radio.Group` 触发 `onValueChange` 与 `onChange(value, event?)`，并通知 `FormItem` 一次，子项不重复发值变化回调。
+`value !== undefined` 表示受控，父级不回写时保留原值；`defaultValue` 只初始化非受控值。分组内只由 `Radio.Group` 触发 `onChange` 与 `onChange(value, event?)`，并通知 `FormItem` 一次，子项不重复发值变化回调。
 
 原生输入的选中值、ARIA 状态和选中样式与值模型保持一致。受控分组拒绝选择时，同时恢复原选中项和被点击项；标签、Enter 和空格激活各只提出一次更新。`Radio.Group` 的 `disabled`、`readOnly`、`status` 未设置时继承表单，显式值可以覆盖表单；子项不能绕过分组的禁用或只读限制。
 
@@ -64,7 +64,7 @@
 
 ### 独立值模型与方法
 
-`Radio` 的值为 `string | number | boolean | null`，`null` 表示未选中；重复点击已选项不会取消，父级可传入 `null` 清空。使用 `defaultValue` 初始化非受控值；受控提议被拒绝时保持原值。用户选择依次触发 `onValueChange` 与 `onChange(value, event?)`，命令式调用的 `event` 为 `undefined`。
+`Radio` 的值为 `string | number | boolean | null`，`null` 表示未选中；重复点击已选项不会取消，父级可传入 `null` 清空。使用 `defaultValue` 初始化非受控值；受控提议被拒绝时保持原值。用户选择依次触发 `onChange` 与 `onChange(value, event?)`，命令式调用的 `event` 为 `undefined`。
 
 实例引用提供 `select()`、`focus(options?)`、`blur()`。禁用时禁止选择和聚焦，只读时允许聚焦但禁止改值。Enter 按下与空格释放激活当前控件，长按不重复激活，失焦或停用会取消待处理的空格操作。
 
@@ -80,7 +80,7 @@
 
 ### 受控
 
-独立 `Radio` 通过 `modelValue` 与 `onValueChange` 控制选中值（`Radio.Group` 通过 `value` 与 `onValueChange` 控制），未受控时可通过 `defaultValue` 设置初始值。
+独立 `Radio` 通过 `checked` 与 `onChange` 控制选中状态（`Radio.Group` 通过 `value` 与 `onChange` 控制），未受控时可通过 `defaultChecked` / `defaultValue` 设置初始值。
 
 <demo src="./__demos__/ValueBinding.zh-CN.tsx"></demo>
 

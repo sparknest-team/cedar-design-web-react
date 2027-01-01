@@ -16,13 +16,13 @@
 
 The field and standalone panel edit the same selection. Switching **Include time** preserves separate values for dates and date-times. [Complete grouping example](__demos__/DateRangeGrouping.en-US.tsx)
 
-Use `onValueChange(value)` to update a controlled field or standalone picker. Use `onChange(value, dates, texts)` when you also need parsed dates and display text. When both callbacks are supplied, `onValueChange` runs first.
+Use `onChange(value)` to update a controlled field or standalone picker. Use `onChange(value, dates, texts)` when you also need parsed dates and display text. When both callbacks are supplied, `onChange` runs first.
 
 With endpoint grouping, a controlled value of `[null, null]` represents two empty dates. With confirmation enabled, choosing one endpoint leaves a draft. Choosing both and confirming calls `onChange`.
 
 Import `DateRange` or `DateRangePicker` from `@cedar-design/ui-react/date-range` and load the styles from `@cedar-design/ui-react/date-range/style`.
 
-In direct editing mode, set `openTriggerTarget="icon"` to open the panel by clicking the trigger icon. Keyboard users can still press Arrow Down in the input. The default `"field"` mode also lets users select and copy text. [Complete panel trigger example](__demos__/OpenTriggerTarget.en-US.tsx)
+In direct editing mode, set `openTriggerTarget="icon"` to open the panel by clicking the trigger icon. Keyboard users can still press Arrow Down in the input. The default `"field"` mode also lets users select and copy text. [Complete panel trigger example](__demos__/TriggerTarget.en-US.tsx)
 
 [Controlled popup placement](__demos__/PopupPlacement.en-US.tsx)
 

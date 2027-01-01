@@ -6,7 +6,7 @@ import type { CascaderProps } from "./Cascader";
 import type { CascaderPanelProps } from "./CascaderPanel";
 
 export type CascaderEditMode = NonNullable<CascaderProps["editMode"]>;
-export type CascaderEmits = Pick<CascaderProps, "onChange" | "onValueChange" | "onOpenChange" |
+export type CascaderEmits = Pick<CascaderProps, "onChange" | "onOpenChange" |
   "onInputValueChange" | "onSearch" | "onClear" | "onLoadError" | "onFocus" | "onBlur" | "onKeyDown">;
 export type CascaderSlots = Pick<CascaderProps, "empty" | "renderRead" | "renderOption" | "renderLabel" | "renderSelected" |
   "prefix" | "suffix" | "renderClearIcon" | "renderArrowIcon" | "loadingIcon" | "renderSearchIcon">;

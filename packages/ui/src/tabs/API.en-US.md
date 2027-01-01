@@ -10,6 +10,7 @@ A disabled surrounding native `fieldset` prevents tab activation and editing, an
 | --- | --- | --- | --- |
 | `value` | Controlled active tab identifier (`TabsName = string \| number`). | `TabsName` | `-` |
 | `defaultValue` | Initial active tab identifier in uncontrolled mode. | `TabsName` | `-` |
+| `beforeChange` | Async pre-switch guard receiving `(name, previousName)`; while a returned `Promise` is pending, the root `.c-tabs` sets `aria-busy` and ignores duplicate requests to the same target (newer targets supersede older requests, and external `value` / `beforeChange` updates or unmount cancel pending work), aborting the switch without firing `onChange` when returning `false` or rejecting (ideal for unsaved-form confirmation or async permission checks). | `(name: TabsName, previousName: TabsName \| undefined) => boolean \| void \| Promise<boolean \| void>` | `-` |
 | `variant` | Visual style variant of the tabs. | `'line' \| 'card' \| 'outline' \| 'plain' \| 'capsule' \| 'enclosed'` | `'line'` |
 | `size` | Tab size; inherits from global configuration when omitted. | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `-` |
 | `orientation` | Layout axis of the tab list. | `'horizontal' \| 'vertical'` | `'horizontal'` |
@@ -46,8 +47,7 @@ A disabled surrounding native `fieldset` prevents tab activation and editing, an
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(name: TabsName) => void` | Reports the proposed tab name first when a tab switch is requested. |
-| `onChange` | `(name: TabsName) => void` | Called after `onValueChange` when the selected tab changes. |
+| `onChange` | `(name: TabsName) => void` | Pure post-switch notification called for state sync and lossless analytics (suppressed when `beforeChange` vetoes). |
 | `onTabClick` | `(name: TabsName, event: Event) => void` | Called when a tab is clicked, supplying the tab name and native event. |
 | `onAdd` | `(event: Event) => void` | Called when the add button is activated. |
 | `onDelete` | `(name: TabsName, event: Event) => void` | Called when a closable tab's delete control is activated. |
@@ -174,9 +174,7 @@ import {
   type TabPaneInstance,
   type TabPaneProps,
   type TabPaneSlots,
-  type TabsActivationMode,
   type TabsEmits,
-  type TabsIndicatorPosition,
   type TabsInstance,
   type TabsItemsInstance,
   type TabsItemsProps,
@@ -187,9 +185,7 @@ import {
   type TabsNavsProps,
   type TabsNavsSlots,
   type TabsProps,
-  type TabsScrollPosition,
   type TabsSlots,
-  type TabsTrigger,
   type TabsVariant,
 } from '@cedar-design/ui-react'
 ```
@@ -197,10 +193,6 @@ import {
 ```ts
 export type TabsName = string | number
 export type TabsVariant = "line" | "card" | "outline" | "plain" | "capsule" | "enclosed"
-export type TabsTrigger = "click" | "hover"
-export type TabsIndicatorPosition = "normal" | "reverse"
-export type TabsScrollPosition = "start" | "end" | "center" | "auto" | number
-export type TabsActivationMode = "manual" | "automatic"
 export type TabPaneSlots = TabNavSlots
 export type TabItemSlots = TabsSlots
 export type TabsItemsSlots = TabsSlots

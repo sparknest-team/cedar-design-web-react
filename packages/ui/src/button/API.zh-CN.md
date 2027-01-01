@@ -106,12 +106,8 @@ import {
   type ButtonProps,
   type ButtonShape,
   type ButtonVariant,
-  type LoadingType,
 } from '@cedar-design/ui-react'
 
-import {
-  type ButtonOwnProps,
-} from '@cedar-design/ui-react/button'
 ```
 
 ```ts

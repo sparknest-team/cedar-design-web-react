@@ -11,7 +11,7 @@ export default function KeyboardGuide() {
       <label htmlFor={inputId}>Frontend framework</label>
       <CAutoComplete
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         options={options}
         id={inputId}
         aria-describedby={helpId}

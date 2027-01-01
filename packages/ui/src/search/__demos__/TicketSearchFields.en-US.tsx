@@ -46,7 +46,7 @@ export default function TicketSearchFields() {
     <CSpace direction="column">
       <CSearch
         value={keyword}
-        onValueChange={setKeyword}
+        onChange={setKeyword}
         modelField={modelField}
         onModelFieldChange={setModelField}
         model={model}
@@ -59,7 +59,7 @@ export default function TicketSearchFields() {
         placeholder="Enter search text"
         aria-label="Device search"
         searchButton
-        onChange={(value) => setLatestChange(value ?? "")}
+        onCommit={(value) => setLatestChange(value ?? "")}
         onSearch={handleSearch}
       />
       <div>

@@ -7,7 +7,7 @@ export default function DemoGroup() {
     <CSpace direction="column">
       <CRadioGroup
         value={variant}
-        onValueChange={(next) => {
+        onChange={(next) => {
           if (next === "filled" || next === "outline" || next === "standard")
             setVariant(next);
         }}

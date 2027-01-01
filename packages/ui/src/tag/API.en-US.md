@@ -34,8 +34,7 @@ Import `Tag`, `TagProps`, `TagInstance`, `TagColor`, and `TagVariant` from `@ced
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(checked: boolean) => void` | Fired first when a checkable tag toggles, reporting the proposed checked state. |
-| `onChange` | `(checked: boolean) => void` | Fired after `onValueChange` with the proposed checked state. |
+| `onChange` | `(checked: boolean) => void` | Fired with the proposed checked state. |
 | `onCheck` | `(checked: boolean, event: MouseEvent<HTMLSpanElement>) => void` | Fired after `onChange` with the proposed checked state and the activation mouse event. |
 | `onShowChange` | `(visible: boolean) => void` | Fired with `false` when the close control is activated. |
 | `onClose` | `(event: MouseEvent<HTMLSpanElement>) => void` | Fired after `onShowChange` with the click event from the close control. |
@@ -63,7 +62,7 @@ import {
 ```ts
 export type TagColor = typeof TAG_COLORS[number]
 export type TagVariant = SurfaceVariant
-export type TagShape = ControlShape
+export type TagShape = "square" | "round"
 export type TagInstance = HTMLSpanElement
 ```
 

@@ -38,7 +38,7 @@ export default function Variants() {
         <CRadioGroup
           value={orientation}
           aria-label="Orientation"
-          onValueChange={(value) => setOrientation(value as "horizontal" | "vertical")}
+          onChange={(value) => setOrientation(value as "horizontal" | "vertical")}
         >
           <CRadio value="horizontal">Horizontal</CRadio>
           <CRadio value="vertical">Vertical</CRadio>
@@ -46,7 +46,7 @@ export default function Variants() {
         <CRadioGroup
           value={variant}
           aria-label="Variant"
-          onValueChange={(value) => setVariant(value as TabsVariant)}
+          onChange={(value) => setVariant(value as TabsVariant)}
         >
           <CRadio value="line">Line</CRadio>
           <CRadio value="card">Card</CRadio>
@@ -58,7 +58,7 @@ export default function Variants() {
         <CRadioGroup
           value={size}
           aria-label="Size"
-          onValueChange={(value) => setSize(value as TabsSize)}
+          onChange={(value) => setSize(value as TabsSize)}
         >
           <CRadio value="xs">Xs</CRadio>
           <CRadio value="sm">Sm</CRadio>

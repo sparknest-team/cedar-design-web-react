@@ -66,7 +66,6 @@ Disabling a native `fieldset` closes direct suggestions (including suggestions m
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | Emits the proposed model value on direct edits or after deferred confirmation. |
 | `onInput` | `(value: string, event: Event) => void` | Fires on native text input changes. |
 | `onChange` | `(value: string \| null, event: Event) => void` | Fires with the updated value and underlying event when the component value changes. |
 | `onCommit` | `(value: string \| null, event: Event) => void` | Reports committed values (blur after change, `Enter`, candidate selection, clear, or approved deferred commit). |
@@ -100,7 +99,6 @@ import {
   type AutoCompleteEntry,
   type AutoCompleteExpose,
   type AutoCompleteFieldNames,
-  type AutoCompleteFilterOption,
   type AutoCompleteGroup,
   type AutoCompleteInstance,
   type AutoCompleteOption,
@@ -115,7 +113,6 @@ import {
 ```ts
 export type AutoCompleteOption = string | number | AutoCompleteOptionData
 export type AutoCompleteEntry = AutoCompleteOption | AutoCompleteGroup
-export type AutoCompleteFilterOption = boolean | ((query: string, raw: AutoCompleteOptionData) => boolean)
 export type AutoCompleteFieldNames = SelectFieldNames
 export type AutoCompleteTriggerOptions = SelectTriggerOptions
 ```
@@ -127,7 +124,7 @@ Pass an `(query, { signal }) => ...` loader directly to `options` without wrappi
 `AutoComplete` text input always supports searching; `filterOption` only controls local candidate matching and never issues network requests. Passing an `options` loader disables secondary local filtering by default, whereas passing an array enables built-in local matching, so application code rarely needs to set `filterOption`. `caseSensitive` only affects built-in local matching (`ap` matches `Apple` when `false`, and does not match when `true`) without forcing selection from the list or validating free text; a custom `filterOption` callback takes precedence, and `filterOption={false}` disables local filtering altogether.
 
 ```tsx
-<AutoComplete value={text} onValueChange={setText} options={loadSuggestions} />
+<AutoComplete value={text} onChange={setText} options={loadSuggestions} />
 ```
 
 `emptyValue` accepts an explicit `null` (or `() => null`) so clearing publishes `null` unchanged; omitting `emptyValue` preserves the default empty-string behavior. The UI renders `null` as blank text without converting ordinary empty-string typing (`""`) into `null`. In confirmation popup editing (`needConfirm`), clearing updates the draft first and commits upon confirmation; without confirmation, clearing commits immediately.

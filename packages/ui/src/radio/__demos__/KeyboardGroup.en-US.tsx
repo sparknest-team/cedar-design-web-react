@@ -12,7 +12,7 @@ export default function KeyboardGroup() {
   const [value, setValue] = useState<RadioValue | null>("email");
   return <section style={{ display: "flex", flexDirection: "column", gap: 12 }}>
     <p style={{ margin: 0 }}>Tab enters the group; arrow keys wrap around, and Home / End jump to the first or last item. Read-only items receive focus without changing selection.</p>
-    <CRadio.Group value={value} onValueChange={setValue} options={options} aria-label="Notification channel" />
+    <CRadio.Group value={value} onChange={setValue} options={options} aria-label="Notification channel" />
     <p style={{ margin: 0 }}>Current value: {value}</p>
     <CButton onClick={() => setValue(null)}>Clear</CButton>
   </section>;

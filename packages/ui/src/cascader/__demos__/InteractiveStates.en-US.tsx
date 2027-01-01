@@ -19,14 +19,14 @@ export default function InteractiveStates() {
   return (
     <CSpace direction="column" size={16}>
       <CSpace wrap>
-        <CCheckbox checked={disabled} onValueChange={(next) => setDisabled(next === true)}>
+        <CCheckbox checked={disabled} onChange={(next) => setDisabled(next === true)}>
           disabled
         </CCheckbox>
-        <CCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>
+        <CCheckbox checked={readOnly} onChange={(next) => setReadOnly(next === true)}>
           readonly
         </CCheckbox>
       </CSpace>
-      <CCascader clearable options={options} value={value} onValueChange={setValue} disabled={disabled} readOnly={readOnly} />
+      <CCascader clearable options={options} value={value} onChange={setValue} disabled={disabled} readOnly={readOnly} />
     </CSpace>
   );
 }

@@ -1,7 +1,8 @@
 import dayjs, { type Dayjs } from "dayjs";
 import weekOfYear from "dayjs/plugin/weekOfYear.js";
 import type { HTMLAttributes, ReactNode } from "react";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { calendarDefault } from "../locale/defaults/calendar";
 
 dayjs.extend(weekOfYear);
 
@@ -21,7 +22,7 @@ interface MonthProps {
 export function CalendarMonth({
   page, value, panel, yearView, isWeek, dayStartOfWeek = 0, renderCell, cellProps,
 }: MonthProps) {
-  const { t } = useI18n();
+  const { t } = useI18n(calendarDefault);
   const start = page.startOf("month");
   const first = start.subtract((start.day() - dayStartOfWeek + 7) % 7, "day");
   const headings = [...weekdays.slice(dayStartOfWeek), ...weekdays.slice(0, dayStartOfWeek)];

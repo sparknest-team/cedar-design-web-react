@@ -1,6 +1,6 @@
 ## API
 
-Import `Transfer` and public types (`TransferProps`, `TransferInstance`, `TransferItem`, `TransferTargetItem`, `TransferValue`, `TransferFixed`, `TransferFilter`, `TransferTargetAction`, `TransferTargetOperation`) from `@cedar-design/ui-react/transfer`. Load `@cedar-design/ui-react/transfer/style` for on-demand styles.
+Import `Transfer` and public types (`TransferProps`, `TransferInstance`, `TransferItem`, `TransferTargetItem`, `TransferValue`, `TransferTargetAction`) from `@cedar-design/ui-react/transfer`. Load `@cedar-design/ui-react/transfer/style` for on-demand styles.
 
 The root container accepts native `HTMLAttributes<HTMLDivElement>` attributes (excluding `onChange`, `defaultValue`, `title`, and `children`).
 
@@ -23,14 +23,14 @@ The root container accepts native `HTMLAttributes<HTMLDivElement>` attributes (e
 | `showSearch` | Enable search inputs on both source and target panels. | `boolean` | `false` |
 | `sourceFilterable` | Enable search on the source panel individually. | `boolean` | `false` |
 | `targetFilterable` | Enable search on the target panel individually. | `boolean` | `false` |
-| `filter` | Custom item predicate `(search: string, item: TransferItem, type: 'source' \| 'target') => boolean`. | `TransferFilter` | `-` |
+| `filter` | Custom item predicate `(search: string, item: TransferItem, type: 'source' \| 'target') => boolean`. | `(search: string, item: TransferItem, type: 'source' \| 'target') => boolean` | `-` |
 | `sourceFilterPlaceholder` | Placeholder text for the source search input. | `string` | `-` |
 | `targetFilterPlaceholder` | Placeholder text for the target search input. | `string` | `-` |
 | `sourceSearchProps` | Native input props forwarded to the source search input. | `InputHTMLAttributes<HTMLInputElement>` | `-` |
 | `targetSearchProps` | Native input props forwarded to the target search input. | `InputHTMLAttributes<HTMLInputElement>` | `-` |
 | `virtualScroll` | Enable virtual scrolling for panels (the target panel renders a draggable list when `targetDraggable` is enabled). | `boolean` | `false` |
 | `targetDraggable` | Enable drag-and-drop reordering in the target list while preserving items outside the active filter. | `boolean` | `false` |
-| `targetOperation` | Target row operation mode: `'remove'` renders a remove button, while `'menu'` renders an action menu with rename, freeze left/right, unfreeze, custom actions, and remove (`TransferTargetOperation`). | `'remove' \| 'menu'` | `'remove'` |
+| `targetOperation` | Target row operation mode: `'remove'` renders a remove button, while `'menu'` renders an action menu with rename, freeze left/right, unfreeze, custom actions, and remove. | `'remove' \| 'menu'` | `'remove'` |
 | `targetActions` | Custom menu actions appended when `targetOperation="menu"`. | `readonly TransferTargetAction[]` | `[]` |
 | `editMode` | Field editing mode; in popup modes (`'click'` or `'dblclick'`), source and target list operations update the same popup draft, and drafts stay in the popup until confirmation. | `'direct' \| 'click' \| 'dblclick'` | `'direct'` |
 | `open` | Controlled popup visibility in popup editing modes. | `boolean` | `-` |
@@ -59,8 +59,7 @@ The root container accepts native `HTMLAttributes<HTMLDivElement>` attributes (e
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: TransferTargetItem[] \| null) => void` | Reports the target value first on direct edits or accepted popup confirmation (drafts stay in the popup until confirmation). If `onValueChange` starts another selection synchronously, the stale `onChange` is skipped and `onChange` reports the newer target. |
-| `onChange` | `(value: TransferTargetItem[] \| null) => void` | Reports the target value in order after `onValueChange`. |
+| `onChange` | `(value: TransferTargetItem[] \| null) => void` | Reports the target value in order. |
 | `onSearch` | `(query: string, side: 'source' \| 'target') => void` | Fired when the search query changes on either `'source'` or `'target'` panel. |
 | `onLoadError` | `(error: unknown) => void` | Reports asynchronous source loader errors. |
 | `onTargetAction` | `(key: string, item: TransferItem) => void` | Fired when a custom action from `targetActions` is selected in the target menu. |
@@ -81,7 +80,7 @@ Access `TransferInstance` via `ref`:
 | --- | --- | --- | --- |
 | `value` | Unique item identifier (`TransferValue`). | `string \| number` | `-` |
 | `label` | Optional overridden display name (such as a renamed label). | `string` | `-` |
-| `fixed` | Fixed position slot (`TransferFixed`), pinning the item to the leading or trailing group. | `'left' \| 'right'` | `-` |
+| `fixed` | Fixed position slot, pinning the item to the leading or trailing group. | `'left' \| 'right'` | `-` |
 
 ### TransferItem Props
 
@@ -109,23 +108,17 @@ Access `TransferInstance` via `ref`:
 ```ts
 import {
   Transfer,
-  type TransferFilter,
-  type TransferFixed,
   type TransferInstance,
   type TransferItem,
   type TransferProps,
   type TransferTargetAction,
   type TransferTargetItem,
-  type TransferTargetOperation,
   type TransferValue,
 } from '@cedar-design/ui-react'
 ```
 
 ```ts
 export type TransferValue = string | number
-export type TransferFixed = "left" | "right"
-export type TransferTargetOperation = "remove" | "menu"
-export type TransferFilter = (search:string,item:TransferItem,type:TransferSide)=>boolean
 ```
 
 ## Reading direction and keyboard interaction

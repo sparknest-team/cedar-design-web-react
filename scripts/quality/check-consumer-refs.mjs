@@ -155,7 +155,7 @@ try {
   const codeFinishes = []
   const codeField = createElement(VerificationCode, {
     type: 'text', length: 3, defaultValue: 'A',
-    onValueChange: value => codeChanges.push(value),
+    onChange: value => codeChanges.push(value),
     onFinish: value => codeFinishes.push(value),
   })
   const renderCode = mode => root.render(Activity
@@ -302,7 +302,7 @@ try {
       createElement(Input, {
         ref: customerRef, instanceRef: customerEditor, defaultValue: 'Harbor',
         'aria-label': 'Customer', editMode: 'click',
-        onValueChange: value => packedFormEvents.push(['update', value]),
+        onChange: value => packedFormEvents.push(['update', value]),
         onCommit: value => packedFormEvents.push(['commit', value]),
       })),
     createElement(Button.Group, null,
@@ -393,7 +393,7 @@ try {
     onCollapsedChange: collapsed => collapseEvents.push(collapsed), ...defaults,
   }))
   const statusFilter = () => document.querySelector('input[aria-label="Status"]')
-  const foldFilter = () => document.querySelector('.c-filter-form button[aria-expanded]')
+  const foldFilter = () => document.querySelector('.c-filter-form .c-filter-form__collapse[aria-expanded]')
   const statusHidden = () => statusFilter().closest('.c-grid-item').style.display === 'none'
   await act(async () => renderFilters('plain'))
   assert.equal(statusHidden(), true)
@@ -580,7 +580,7 @@ try {
   const dateValues = []
   await act(async () => root.render(createElement(DateRange, {
     key: 'date-icon-fixture', editMode: 'direct', defaultValue: ['2026-09-12', '2026-11-20'], emptyValue: null, clearable: true,
-    openTriggerTarget: 'icon', onValueChange: value => dateValues.push(value),
+    openTriggerTarget: 'icon', onChange: value => dateValues.push(value),
     renderSuffixIcon: ({popupOpen}) => createElement('span', null, popupOpen ? 'Open state' : 'Closed state'),
     renderClearIcon: ({buttonProps}) => createElement('button', {...buttonProps, 'aria-label': 'Erase dates'}, 'Erase'),
   })))

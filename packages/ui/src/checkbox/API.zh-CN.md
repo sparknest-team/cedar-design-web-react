@@ -55,7 +55,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(checked: boolean \| CheckboxValue[] \| null) => void` | 模型更新通知，调用时机先于 `onChange`。 |
 | `onChange` | `(checked: boolean \| CheckboxValue[] \| null, event?: Event) => void` | 勾选变更通知，存在触发源原生事件时作为第二参数传入。 |
 | `onOpenChange` | `(open: boolean) => void` | 延迟编辑器展开状态变化时触发。 |
 
@@ -114,7 +113,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: CheckboxValue[] \| null) => void` | 分组已选数组更新时触发，先于 `onChange` 调用。 |
 | `onChange` | `(value: CheckboxValue[] \| null, event?: Event) => void` | 分组已选数组变化时触发，携带可选的底层原生事件。 |
 | `onLoadError` | `(error: unknown) => void` | 异步 `options` 加载函数失败时触发。 |
 | `onOpenChange` | `(open: boolean) => void` | 分组延迟编辑器展开状态变化时触发。 |

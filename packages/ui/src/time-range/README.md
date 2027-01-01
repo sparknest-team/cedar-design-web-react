@@ -16,7 +16,7 @@
 
 可以给 `emptyValue` 传函数，每次清空时计算新值。直接编辑模式立即更新；单击或双击打开的编辑器中，取消会丢弃草稿，确认才会更新字段。
 
-受控字段和独立面板都可以用 `onValueChange(value)` 接收提交值。需要本地日期对象时可用 `onChange`。同时提供两个回调时，值更新先触发；取消弹层草稿不会提交。
+受控字段和独立面板都可以用 `onChange(value)` 接收提交值。需要本地日期对象时可用 `onChange`。同时提供两个回调时，值更新先触发；取消弹层草稿不会提交。
 
 设置 rangeGrouping="endpoint" 可分别编辑起点和终点，showNextDay 可标记跨午夜的时段。给表单字段设置 name 后，通过 FormData.getAll 依次取得两个端点。
 
@@ -24,7 +24,7 @@
 
 默认的并排面板会在标题中显示每个端点的时间。用方向键从开始面板移到结束面板时，活动标题会随焦点更新。使用 `rangeGrouping="endpoint"` 时，点顶部的起止时间按钮切换面板，开启 `showNextDay` 后，跨午夜的结束时间显示「次日」。
 
-在直接编辑模式下，`openTriggerTarget="icon"` 将鼠标打开面板的区域限定为触发图标。键盘用户仍可在输入框中按向下方向键打开面板。默认的 `"field"` 模式也支持选中文字进行复制。 [完整打开区域示例](__demos__/OpenTriggerTarget.zh-CN.tsx)
+在直接编辑模式下，`openTriggerTarget="icon"` 将鼠标打开面板的区域限定为触发图标。键盘用户仍可在输入框中按向下方向键打开面板。默认的 `"field"` 模式也支持选中文字进行复制。 [完整打开区域示例](__demos__/TriggerTarget.zh-CN.tsx)
 
 独立面板的 `defaultValue` 用于首次选择。随后传入 `value` 再清空时，确认按钮会禁用，直到重新选好有效范围。
 
@@ -42,7 +42,7 @@ export default function PickupSchedule() {
   const [open, setOpen] = useState(false);
   const [savedHours, setSavedHours] = useState("");
   return <div>
-    <CTime name="pickupTime" required aria-label="取件时间" value={pickup} onValueChange={setPickup} format="HH:mm"
+    <CTime name="pickupTime" required aria-label="取件时间" value={pickup} onChange={setPickup} format="HH:mm"
       min="09:00" max="17:30" step={{minute:15}}/>
     <CForm onSubmit={(_result, event) => {
       const hours = new FormData(event.currentTarget).getAll("pickupHours");
@@ -55,7 +55,7 @@ export default function PickupSchedule() {
     </CForm>
     <CTime editMode="dblclick" aria-label="发运截止时间" defaultValue="16:00" format="HH:mm"
       step={{minute:15}}/>
-    <CTime value={reminder} onValueChange={setReminder} format="HH:mm" step={{minute:15}}
+    <CTime value={reminder} onChange={setReminder} format="HH:mm" step={{minute:15}}
       open={open} onOpenChange={setOpen}>
       <CButton aria-haspopup="dialog" aria-expanded={open}>
         提醒时间 {typeof reminder === "string" ? reminder : ""}

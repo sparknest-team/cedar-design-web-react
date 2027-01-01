@@ -34,14 +34,12 @@ export default function DateFieldTools() {
         aria-label="Select date and time"
         showTime
         defaultValue={initial}
-        onValueChange={(value) => setSelected(value)}
+        onChange={(value) => setSelected(value)}
         inputEditable={false}
         format="DD/MM/YYYY HH:mm:ss"
         datePickerProps={{ pickerValue: viewport, shortcuts }}
-        onPickerValueUpdate={(value) => {
+        onPickerValueChange={(value, _dates, texts) => {
           if (typeof value === "string") setViewport(value);
-        }}
-        onPickerValueChange={(_value, _dates, texts) => {
           setNotice(String(texts));
         }}
         onSelectShortcut={(shortcut) => {

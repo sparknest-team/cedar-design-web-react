@@ -82,7 +82,7 @@ export default function ColumnManagerBasic() {
         open={openDrawer}
         onOpenChange={setOpenDrawer}
         value={items}
-        onValueChange={setItems}
+        onChange={setItems}
         columns={columns}
         options={columnDefinitions}
         fallbackItem={fallbackItem}
@@ -109,7 +109,7 @@ export default function ColumnManagerBasic() {
             ref={dialogManagerRef}
             inline
             value={items}
-            onValueChange={setItems}
+            onChange={setItems}
             columns={columns}
             options={columnDefinitions}
           />

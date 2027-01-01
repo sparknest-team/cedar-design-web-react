@@ -136,7 +136,7 @@ export default function ProjectApplication({
       />
 
       <CCard>
-        <CSteps modelValue={step + 1} status={step === 3 ? "finish" : "process"}>
+        <CSteps value={step} status={step === 3 ? "finish" : "process"}>
           <CStep description="名称与归属">基础信息</CStep>
           <CStep description="排期与经费">周期与预算</CStep>
           <CStep description="提交前复核">核对提交</CStep>
@@ -160,7 +160,7 @@ export default function ProjectApplication({
                 value={form.name}
                 placeholder="例如：华东换电站冬季巡检专项"
                 clearable
-                onValueChange={(val) => setForm({ ...form, name: val ?? "" })}
+                onChange={(val) => setForm({ ...form, name: val ?? "" })}
               />
             </CFormItem>
             <CGrid cols={{ xs: 1, md: 2 }} colGap={16}>
@@ -171,7 +171,7 @@ export default function ProjectApplication({
                     value={form.owner}
                     options={people}
                     placeholder="选择负责人"
-                    onValueChange={(val) => setForm({ ...form, owner: String(val ?? "") })}
+                    onChange={(val) => setForm({ ...form, owner: String(val ?? "") })}
                   />
                 </CFormItem>
               </CGridItem>
@@ -185,7 +185,7 @@ export default function ProjectApplication({
                       { label: "现场运营", value: "现场运营" },
                       { label: "设计体验", value: "设计体验" },
                     ]}
-                    onValueChange={(val) => setForm({ ...form, category: String(val ?? "工程研发") })}
+                    onChange={(val) => setForm({ ...form, category: String(val ?? "工程研发") })}
                   />
                 </CFormItem>
               </CGridItem>
@@ -195,7 +195,7 @@ export default function ProjectApplication({
                 aria-label="立项说明"
                 value={form.description}
                 placeholder="简述交付目标与验收口径"
-                onValueChange={(val) => setForm({ ...form, description: val ?? "" })}
+                onChange={(val) => setForm({ ...form, description: val ?? "" })}
               />
             </CFormItem>
           </CForm>
@@ -225,7 +225,7 @@ export default function ProjectApplication({
                     value={form.budget}
                     min={0}
                     step={2000}
-                    onValueChange={(val) => setForm({ ...form, budget: Number(val ?? 0) })}
+                    onChange={(val) => setForm({ ...form, budget: Number(val ?? 0) })}
                   />
                 </CFormItem>
               </CGridItem>
@@ -236,7 +236,7 @@ export default function ProjectApplication({
                     value={form.period}
                     format="YYYY-MM-DD"
                     valueFormat="YYYY-MM-DD"
-                    onValueChange={(val) =>
+                    onChange={(val) =>
                       setForm({
                         ...form,
                         period: Array.isArray(val) ? val.map((item) => String(item ?? "")).filter(Boolean) : [],
@@ -267,7 +267,7 @@ export default function ProjectApplication({
           <CSpace direction="column" block size="md">
             {submitError && <CAlert status="danger" title={submitError} />}
             <CDescriptions data={summaryItems} column={{ xs: 1, md: 2 }} />
-            <CCheckbox checked={simulateFail} onValueChange={(v) => setSimulateFail(Boolean(v))}>
+            <CCheckbox checked={simulateFail} onChange={(v) => setSimulateFail(Boolean(v))}>
               模拟服务端超时失败（验证就地重试）
             </CCheckbox>
           </CSpace>

@@ -1,252 +1,432 @@
 "use client";
-import {withPropsDefaults} from "../_utils/with-props-defaults";
-import {mapProps} from "./props";
-import { useLayoutEffect } from "../_utils/use-layout-effect";
-import {forwardRef,useEffect,useMemo,useRef,useState,type HTMLAttributes} from "react";
-import {Popconfirm,type PopconfirmProps} from "../popconfirm";
-import {useI18n} from "../locale";
-import {mapFields,type MapValue} from "./model";
-import {getMapInitData} from "./utils";
-import {startMapSession} from "./sdk-session";
-import type {MapSdk} from "./sdk";
-import type {MapFetch,MapGeocoderHandler,MapPoiKeys} from "./types";
+import {
+  forwardRef,
+  useContext,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  type CSSProperties,
+} from "react";
+import { createNamespace } from "../_utils/constant";
+import { withPropsDefaults } from "../_utils/with-props-defaults";
+import { Button } from "../button";
+import { useConfig } from "../config-provider/context";
+import { FormFieldContext } from "../form/context";
+import { commonDefault } from "../locale/defaults/common";
+import { mapDefault } from "../locale/defaults/map";
+import { useI18n } from "../locale/runtime";
+import { MapPoiCard } from "./components/MapPoiCard";
+import { MapSearchBar } from "./components/MapSearchBar";
+import { DEFAULT_MAP_ZOOM, DEFAULT_SEARCH_DELAY, serializeEngineConfig } from "./core/config";
+import {
+  dataToScope,
+  isMapValueEmpty,
+  isSameCoordinate,
+  mergeScopedPoiFields,
+  needsDisplayBackfill,
+  readCoordinates,
+  resolvePoiAlias,
+  resolvePoiScope,
+} from "./core/value-model";
+import {
+  joinClasses as classes,
+  mapDefaultsConfiguration,
+  MapGeocodingBusyContext,
+  useLatest,
+} from "./hooks/defaults";
+import { useMapEngine } from "./hooks/use-map-engine";
+import { useMapGeocode } from "./hooks/use-map-geocode";
+import { useMapSearch } from "./hooks/use-map-search";
+import { useMapValue } from "./hooks/use-map-value";
+import { mapProps } from "./props";
+import type { MapInstance, MapLoadErrorSource, MapProps, MapValue, MapVendor } from "./types";
 
-export interface MapProps extends Omit<HTMLAttributes<HTMLDivElement>,"onChange"|"onError"|"defaultValue"> {
-  sdk?:MapSdk;
-  mapType?:"amaps"|"google"|"qqmaps";
-  basePath?:string;
-  isInternational?:boolean;
-  geocoderUrl?:string;
-  enableGisSearch?:boolean;
-  geocoderHandler?:MapGeocoderHandler;
-  driver?:unknown;
-  fetch?:MapFetch;
-  value:MapValue;
-  defaultValue?:MapValue;
-  valueKeyScope?:MapPoiKeys[];
-  valueKeyAlias?:Partial<Record<MapPoiKeys,string>>;
-  showMapTips?:boolean;
-  showName?:boolean;
-  showLocateMeButton?:boolean;
-  showEditAddressButton?:boolean;
-  popupContainer?:PopconfirmProps["popupContainer"];
-  onValueChange?:(value:MapValue)=>void;
-  onChange?:(changes:MapValue,full:MapValue)=>void;
-  onInit?:(initial:MapValue,completed:MapValue)=>void;
-  onError?:(error:unknown)=>void;
-  onLoadingAddress?:()=>void;
-  onLoadedAddress?:()=>void;
+const mapViewLocale = { ...commonDefault, ...mapDefault };
+
+const MAP_CONTROL_THEME_VARS: CSSProperties = {
+  "--sparknest-map-control-bg": "color-mix(in srgb, var(--c-sys-color-surface-overlay) 86%, transparent)",
+  "--sparknest-map-control-color": "var(--c-sys-color-content-primary)",
+  "--sparknest-map-control-border": "color-mix(in srgb, var(--c-sys-color-border-default) 80%, transparent)",
+  "--sparknest-map-control-border-width": "var(--c-sys-border-width)",
+  "--sparknest-map-control-radius": "var(--c-sys-radius-pill)",
+  "--sparknest-map-control-hover-bg": "var(--c-sys-color-state-hover)",
+  "--sparknest-map-control-accent": "var(--c-sys-color-action-primary)",
+  "--sparknest-map-control-focus-ring": "var(--c-sys-focus-ring-color, var(--c-sys-color-action-primary))",
+  "--sparknest-map-control-danger": "var(--c-sys-color-content-danger, #ef4444)",
+  "--sparknest-map-control-shadow": "var(--c-sys-shadow-md)",
+  "--sparknest-map-control-font-family": "var(--c-sys-font-family)",
+} as CSSProperties;
+
+function CenterAnchorSvg({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 12 12" aria-hidden="true">
+      <circle cx="6" cy="6" r="5" fill="currentColor" fillOpacity="0.22" />
+      <circle cx="6" cy="6" r="2.5" fill="currentColor" />
+    </svg>
+  );
 }
-type Session=ReturnType<typeof startMapSession>;
-type Center=readonly [number,number];
-const validSdk=(sdk?:MapSdk)=>!!sdk && typeof sdk.Map==="function" && typeof sdk.LngLat==="function" &&
-  typeof sdk.MapService?.init==="function" && typeof sdk.SearchService==="function";
 
-const MapViewControl=forwardRef<HTMLDivElement,MapProps>(({sdk,mapType="qqmaps",isInternational=false,basePath="/pe/powerpro",driver,fetch,geocoderHandler,geocoderUrl,
-  value,defaultValue,valueKeyScope,valueKeyAlias,onChange,onInit,onValueChange,onError,onLoadedAddress,onLoadingAddress,
-  enableGisSearch=false,showMapTips=true,showName=false,showLocateMeButton=false,showEditAddressButton=false,popupContainer,...attrs},ref)=>{
-  const {t,i18nMessage,locale}=useI18n();
-  const container=useRef<HTMLDivElement>(null), owner=useRef<Session|null>(null);
-  const [status,setStatus]=useState<"unavailable"|"pending"|"ready"|"failed">(() => validSdk(sdk) ? "pending" : "unavailable");
-  const [retry,setRetry]=useState(0),[query,setQuery]=useState(""),[results,setResults]=useState<MapValue[]>([]);
-  const [draftAddress,setDraftAddress]=useState("");
-  const [revision,refresh]=useState(0);
-  const fields=useMemo(()=>mapFields(valueKeyScope,valueKeyAlias),[valueKeyScope,valueKeyAlias]);
-  const initial=fields.initial(value,defaultValue,isInternational);
-  const longitude=Number(initial[fields.key("longitude")]),latitude=Number(initial[fields.key("latitude")]);
-  const center:Center=[longitude,latitude];
-  const latest=useRef({value,initial,fields,center,onChange,onInit,onValueChange,onError,onLoadingAddress,onLoadedAddress});
-  const position=useRef<Center|null>(null), generation=useRef(0);
-  const searchConfiguration=useRef(0);
-  const loading=useRef(false);
-  const locating=useRef<Session|null>(null);
-  const [locatingSession,setLocatingSession]=useState<Session|null>(null);
-  function invalidate(){generation.current++;}
-  function finishAddress(){
-    if(loading.current){loading.current=false;latest.current.onLoadedAddress?.();}
-  }
-  useLayoutEffect(()=>{
-    latest.current={value,initial,fields,center,onChange,onInit,onValueChange,onError,onLoadingAddress,onLoadedAddress};
+const MapViewControl = forwardRef<MapInstance, MapProps>(function MapView(
+  {
+    value: controlledValue,
+    defaultValue,
+    vendor,
+    provider,
+    apiKey,
+    securityJsCode,
+    serviceHost,
+    mapId,
+    sdkUrl,
+    plugins,
+    language,
+    region,
+    coordinateType,
+    adcodeResolver,
+    locator,
+    loader,
+    search,
+    geocoder,
+    searchDelay = DEFAULT_SEARCH_DELAY,
+    fields,
+    fieldNames,
+    center,
+    zoom = DEFAULT_MAP_ZOOM,
+    searchable = true,
+    showName = true,
+    controls,
+    showEditButton = false,
+    showTips = true,
+    disabled: explicitDisabled,
+    readOnly: explicitReadOnly,
+    popupContainer,
+    onChange,
+    onInit,
+    onStatusChange,
+    onSearch,
+    onLoadError,
+    onClick,
+    onMoveEnd,
+    onZoomEnd,
+    onTilesLoaded,
+    onLocate,
+    onLocateError,
+    onFullscreenChange,
+    className,
+    style,
+    ...attrs
+  },
+  ref,
+) {
+  const { prefixCls } = useConfig();
+  const { n } = createNamespace("map", prefixCls);
+  const { t } = useI18n(mapViewLocale);
+  const notifyGeocoding = useContext(MapGeocodingBusyContext);
+  const formSettings = useContext(FormFieldContext);
+
+  const mergedDisabled = Boolean(explicitDisabled ?? formSettings.disabled);
+  const mergedReadonly = Boolean(explicitReadOnly ?? formSettings.readOnly);
+  const alias = useMemo(() => resolvePoiAlias(fieldNames), [fieldNames]);
+  const scope = useMemo(() => resolvePoiScope(fields), [fields]);
+  const effectiveVendor: MapVendor = vendor ?? "amap";
+  const hasEngineSource = Boolean((apiKey && apiKey.trim()) || provider);
+  const engineConfigSig = useMemo(
+    () =>
+      serializeEngineConfig({
+        vendor: effectiveVendor,
+        apiKey,
+        securityJsCode,
+        serviceHost,
+        mapId,
+        sdkUrl,
+        plugins,
+        language,
+        region,
+        coordinateType,
+        loader,
+      }),
+    [effectiveVendor, apiKey, securityJsCode, serviceHost, mapId, sdkUrl, plugins, language, region, coordinateType, loader],
+  );
+
+  const valueState = useMapValue({
+    componentName: "Map",
+    controlledValue,
+    defaultValue,
+    scope,
+    alias,
+    hasOnChange: onChange !== undefined,
+    disabled: mergedDisabled,
+    readOnly: mergedReadonly,
+    syncDraftOnControlledChange: true,
+    cloneInitial: val => ({ ...val }),
   });
-  useLayoutEffect(()=>{
-    searchConfiguration.current++;
-    owner.current?.cancelSearch();
-    setResults(previous=>previous.length ? [] : previous);
-  },[enableGisSearch,isInternational,basePath,fetch,fields]);
-  useLayoutEffect(()=>{
-    generation.current++;finishAddress();
-    const previous=position.current;
-    if(owner.current && previous && (previous[0]!==longitude || previous[1]!==latitude)){
-      position.current=[longitude,latitude];
-      owner.current.setCenter(position.current);
-    }
-  },[longitude,latitude,revision,value,fields]);
-  function publish(full:MapValue){
-    const state=latest.current;
-    const next=state.fields.proposal(state.value,full);
-    state.onValueChange?.(next.value);
-    state.onChange?.(next.changes,next.full);
-    refresh(n=>n+1);
-  }
-  useEffect(()=>{
-    // A replacement session settles the previous drag even if the new SDK is unavailable.
-    finishAddress();
-    setResults(previous=>previous.length ? [] : previous);
-    setQuery("");
-    setLocatingSession(null);
-    const target=container.current;
-    const adapter=sdk ?? target?.ownerDocument.defaultView as unknown as MapSdk|undefined;
-    if(!target || !adapter || !validSdk(adapter)){
-      setStatus("unavailable");
+
+  const prevControlledCoordsRef = useRef<[number, number] | undefined>(
+    readCoordinates(controlledValue, alias),
+  );
+  const callbacks = useLatest({
+    onChange,
+    onInit,
+    onStatusChange,
+    onLoadError,
+    formNotify: formSettings.notify,
+    currentValue: valueState.currentValue,
+    alias,
+    scope,
+  });
+
+  const reportError = (error: unknown, source: MapLoadErrorSource) => {
+    callbacks.current.onLoadError?.(error, source);
+  };
+
+  const commitUserValue = (nextDraft: MapValue) => {
+    const committed = valueState.buildCommit(nextDraft);
+    valueState.commitLocal(committed.value);
+    prevControlledCoordsRef.current = readCoordinates(committed.value, callbacks.current.alias);
+    callbacks.current.onChange?.(committed.scoped, committed.full);
+    callbacks.current.formNotify?.("change");
+  };
+
+  const engineHolderRef = useRef<ReturnType<typeof useMapEngine> | undefined>(undefined);
+  const searchHolderRef = useRef<ReturnType<typeof useMapSearch> | undefined>(undefined);
+
+  const geocode = useMapGeocode({
+    alias,
+    scope,
+    vendor: effectiveVendor,
+    geocoder,
+    adcodeResolver,
+    showName: Boolean(showName),
+    getMap: () => engineHolderRef.current?.mapInstanceRef.current,
+    notifyBusy: notifyGeocoding,
+    onError: error => reportError(error, "geocoder"),
+  });
+
+  const backfillIfNeeded = () =>
+    geocode.resolveDisplayBackfill(
+      callbacks.current.currentValue,
+      resolved => {
+        const merged = mergeScopedPoiFields({
+          target: valueState.draftRef.current,
+          origin: resolved,
+          scope: callbacks.current.scope,
+          alias: callbacks.current.alias,
+          exclude: ["longitude", "latitude"],
+          onlyMissing: true,
+        });
+        valueState.updateDraft(merged);
+      },
+      () => callbacks.current.currentValue,
+    );
+
+  const engine = useMapEngine({
+    alias,
+    vendor: effectiveVendor,
+    provider,
+    apiKey,
+    securityJsCode,
+    serviceHost,
+    mapId,
+    sdkUrl,
+    plugins,
+    language,
+    region,
+    coordinateType,
+    loader,
+    geocoder,
+    adcodeResolver,
+    locator,
+    controls,
+    center,
+    zoom,
+    currentValue: valueState.currentValue,
+    defaultValue,
+    hasEngineSource,
+    engineConfigSig,
+    disabled: mergedDisabled,
+    readOnly: mergedReadonly,
+    getDraft: () => valueState.draftRef.current,
+    onStatus: status => callbacks.current.onStatusChange?.(status),
+    onError: reportError,
+    onReady: () => searchHolderRef.current?.flushPendingSearch(),
+    onAfterInit: async () => {
+      const snap = dataToScope({
+        origin: callbacks.current.currentValue,
+        scope: callbacks.current.scope,
+        alias: callbacks.current.alias,
+      });
+      await backfillIfNeeded();
+      callbacks.current.onInit?.(snap, { ...valueState.draftRef.current });
+    },
+    commitUserValue,
+    cancelGeocode: geocode.cancel,
+    reverseGeocodePoint: geocode.reverseGeocodePoint,
+    scheduleReverseGeocode: geocode.scheduleReverseGeocode,
+    onClick,
+    onMoveEnd,
+    onZoomEnd,
+    onTilesLoaded,
+    onLocate,
+    onLocateError,
+    onFullscreenChange,
+  });
+
+  const searchState = useMapSearch({
+    alias,
+    scope,
+    mapInstanceRef: engine.mapInstanceRef,
+    mapStatus: engine.mapStatus,
+    hasEngineSource,
+    disabled: mergedDisabled || mergedReadonly,
+    searchDelay,
+    search,
+    geocoder,
+    getDraft: () => valueState.draftRef.current,
+    getCameraCenter: () => [engine.actualCameraRef.current.lng, engine.actualCameraRef.current.lat],
+    panMapTo: engine.panMapTo,
+    reverseGeocodePoint: geocode.reverseGeocodePoint,
+    commitUserValue,
+    onSearch,
+    onError: error => reportError(error, "search"),
+  });
+
+  useEffect(() => {
+    engineHolderRef.current = engine;
+    searchHolderRef.current = searchState;
+  });
+
+  useEffect(() => {
+    if (!valueState.isControlled) return;
+    const nextCoords = readCoordinates(controlledValue, alias);
+    const prevCoords = prevControlledCoordsRef.current;
+    prevControlledCoordsRef.current = nextCoords;
+    if (!nextCoords) {
+      if (prevCoords) {
+        engine.panMapTo(engine.actualCameraRef.current.lng, engine.actualCameraRef.current.lat);
+      }
       return;
     }
-    setStatus("pending");
-    const controller=new AbortController();
-    const type=isInternational ? "google" : mapType;
-    const {key,geoUrl}=getMapInitData(type,basePath);
-    function showResults(data:{list:MapValue[]},status:unknown){setResults(status==="success" ? data.list : []);}
-    async function moved(point:Center){
-      if(controller.signal.aborted)return;
-      const ticket=++generation.current;
-      position.current=point;
-      if(point.every((v,i)=>v===latest.current.center[i])){finishAddress();return;}
-      loading.current=true;
-      try{
-        latest.current.onLoadingAddress?.();
-        if(controller.signal.aborted || generation.current!==ticket)return;
-        const data=await session.geocode(point);
-        if(!controller.signal.aborted && ticket===generation.current && data)publish(latest.current.fields.reverse(data,...point));
-      }catch(error){if(!controller.signal.aborted && ticket===generation.current)latest.current.onError?.(error);}
-      finally{if(!controller.signal.aborted && ticket===generation.current)finishAddress();}
+    if (isSameCoordinate(nextCoords, prevCoords)) return;
+    const cam: [number, number] = [engine.actualCameraRef.current.lng, engine.actualCameraRef.current.lat];
+    if (!isSameCoordinate(nextCoords, cam)) engine.panMapTo(nextCoords[0], nextCoords[1]);
+    if (needsDisplayBackfill(controlledValue, scope, alias, Boolean(showName))) {
+      void backfillIfNeeded();
     }
-    const session=startMapSession({sdk:adapter,type,key,container:target,driver,fetch,geocoderHandler,geocoderUrl:geocoderUrl || geoUrl,
-      center(){position.current=latest.current.center;return position.current;},moved,
-      legacyComplete:sdk ? undefined : showResults,cleanupError:error=>latest.current.onError?.(error)},controller.signal);
-    owner.current=session;
-    const initialize=async()=>{
-      await session.ready;
-      if(controller.signal.aborted)return;
-      const state=latest.current, ticket=generation.current;
-      const data=await session.geocode(state.center);
-      if(controller.signal.aborted)return;
-      const fresh=latest.current;
-      const completed={...fresh.initial};
-      if(ticket===generation.current && data)for(const [field,item] of Object.entries(fresh.fields.fromSdk(data))){
-        if(completed[field]===undefined)completed[field]=item;
-      }
-      setStatus("ready");fresh.onInit?.(fresh.initial,completed);
-    };
-    void initialize().catch(error=>{if(!controller.signal.aborted){
-      session.dispose();owner.current=null;setStatus("failed");latest.current.onError?.(error);
-    }});
-    return ()=>{owner.current=null;locating.current=null;position.current=null;invalidate();controller.abort();};
-  },[sdk,mapType,isInternational,basePath,driver,fetch,geocoderHandler,geocoderUrl,retry]);
-  async function locate(){
-    const session=owner.current;
-    if(!session || status!=="ready" || locating.current===session)return;
-    locating.current=session;
-    setLocatingSession(session);
-    try{
-      const geolocation=container.current?.ownerDocument.defaultView?.navigator.geolocation;
-      if(!geolocation)throw new Error("Geolocation is unavailable");
-      const result=await new Promise<GeolocationPosition>((resolve,reject)=>geolocation.getCurrentPosition(resolve,reject));
-      if(owner.current!==session)return;
-      const coords=result?.coords;
-      if(!coords || !Number.isFinite(coords.longitude) || !Number.isFinite(coords.latitude))throw new Error("Geolocation returned no coordinates");
-      const point:Center=[coords.longitude,coords.latitude];
-      const previousMove=generation.current;
-      session.setCenter(point);
-      if(owner.current===session && generation.current===previousMove){
-        const ticket=++generation.current;
-        loading.current=true;
-        try{
-          latest.current.onLoadingAddress?.();
-          if(owner.current!==session || generation.current!==ticket)return;
-          const data=await session.geocode(point);
-          if(owner.current===session && generation.current===ticket && data){
-            publish(latest.current.fields.reverse(data,...point));
-          }
-        }catch(error){
-          if(owner.current===session && generation.current===ticket)latest.current.onError?.(error);
-        }finally{
-          if(owner.current===session && generation.current===ticket)finishAddress();
-        }
-      }
-    }catch(error){if(owner.current===session)latest.current.onError?.(error);}
-    finally{if(locating.current===session){locating.current=null;setLocatingSession(null);}}
-  }
-  async function search(text:string){
-    const session=owner.current,ticket=++generation.current;
-    const configuration=searchConfiguration.current;
-    const current=()=>owner.current===session && ticket===generation.current && configuration===searchConfiguration.current;
-    setQuery(text);setResults([]);finishAddress();
-    if(!session)return;
-    if(!text){session.cancelSearch();return;}
-    try{
-      const coords=/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/.exec(text);
-      if(coords){
-        session.cancelSearch();
-        const lng=Number(coords[1]),lat=Number(coords[2]);
-        const data=await session.geocode([lng,lat]);
-        if(data && current()){
-          setResults([{...data,longitude:lng,latitude:lat}]);
-          publish(latest.current.fields.reverse(data,lng,lat));
-        }
-      }else if(enableGisSearch && !isInternational){
-        session.cancelSearch();
-        const params:{keywords:string;location?:string}={keywords:text};
-        if(Number.isFinite(longitude) && Number.isFinite(latitude))params.location=longitude.toFixed(6)+","+latitude.toFixed(6);
-        const response=await fetch?.get(basePath+"/gis/v2/in/map/suggest",{params});
-        if(current()){
-          const records:MapValue[]=Array.isArray(response?.data) ? response.data : [];
-          setResults(records.map(({lng,lat,area_code,...rest})=>({...rest,longitude:lng,latitude:lat,adcode:area_code})));
-        }
-      }else await session.search(text,(items,status)=>{if(current())setResults(status==="success" ? items.list : []);});
-    }
-    catch(error){if(current())latest.current.onError?.(error);}
-  }
-  async function select(item:MapValue){
-    const session=owner.current,ticket=++generation.current;
-    const configuration=searchConfiguration.current;
-    const current=()=>owner.current===session && ticket===generation.current && configuration===searchConfiguration.current;
-    if(!session)return;
-    session.cancelSearch();setResults([]);
-    try{
-      if(typeof item.updatePlaceDetail==="function")await item.updatePlaceDetail();
-      if(!current())return;
-      const point:Center=[Number(item.longitude),Number(item.latitude)];
-      const data=await session.geocode(point);
-      if(!current())return;
-      publish(latest.current.fields.selection(item,data ?? {}));
-    }catch(error){if(current())latest.current.onError?.(error);}
-  }
-  const editLabel=i18nMessage.map.editAddress ?? (locale.startsWith("zh") ? "编辑地址" : "Edit address");
-  return <>{showMapTips && <div className="map-tips">{t("map.dragAndSelectTips")}</div>}<div ref={ref} className="map-wrapper">
-    <div className="map-search">
-      <input className="map-search-input" aria-label={t("map.searchPlaceholder")} placeholder={t("map.searchPlaceholder")}
-        disabled={status!=="ready"} value={query} onChange={e=>void search(e.target.value)}/>
-      {results.length>0 ? <div className="map-search-box">{results.map((item,index)=><button type="button" className="map-search-box-item" key={index}
-        onClick={()=>void select(item)}><span className="map-search-box-item-name">{String(item.name ?? "")}</span>
-        <span className="map-search-box-item-address">{String(item.address ?? "")}</span></button>)}</div> :
-        status==="unavailable" ? <div role="status" className="map-search-box-empty">Map SDK unavailable / 地图服务未配置</div> :
-        status==="failed" ? <div role="status">{t("map.initError")} <button type="button" onClick={()=>setRetry(n=>n+1)}>{t("map.retry")}</button></div> :
-        status==="ready" && <div role="status" className="map-search-box-empty">{t("map.noData")}</div>}
-    </div>
-    <svg viewBox="0 0 24 24" className="position-dot" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 10a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
-    {showLocateMeButton && <button type="button" className="locate-me-btn" disabled={status!=="ready"}
-      aria-label={i18nMessage.map.locateMe ?? (locale.startsWith("zh") ? "定位到当前位置" : "Locate me")}
-      aria-busy={!!locatingSession || undefined} onClick={()=>void locate()}>
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
-        <circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/>
-      </svg></button>}
-    <div className="poi">{showName && <div className="poi-name">{String(initial[fields.key("name")] ?? "-")}</div>}
-      <div className="poi-address"><span>{String(initial[fields.key("address")] ?? "-")}</span>
-        {showEditAddressButton && <Popconfirm icon={false} popupContainer={popupContainer}
-          onOpenChange={open=>{if(open)setDraftAddress(String(initial[fields.key("address")] ?? ""));}}
-          onConfirm={()=>publish({...initial,[fields.key("address")]:draftAddress})}
-          content={<textarea className="new-address-input" aria-label={editLabel} value={draftAddress} onChange={e=>setDraftAddress(e.target.value)}/>}>
-          <button type="button" className="edit-address-btn" aria-label={editLabel}>✎</button></Popconfirm>}</div></div>
-    <div {...attrs} ref={container}/>
-  </div></>;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [controlledValue, valueState.isControlled, alias, scope, showName, engine.panMapTo]);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      getMap: () => engine.mapInstanceRef.current,
+      retry: engine.retry,
+      locate: engine.locateMe,
+    }),
+    [engine.mapInstanceRef, engine.retry, engine.locateMe],
+  );
+
+  const draft = valueState.draftState;
+  const poiName = String(draft[alias.name] ?? "").trim();
+  const poiAddress = String(draft[alias.address] ?? "").trim();
+  const coords = readCoordinates(draft, alias);
+  const hasSelection = !isMapValueEmpty(draft, alias);
+  const displayAddress = hasSelection
+    ? poiAddress || (coords ? `${coords[0]}, ${coords[1]}` : !showName ? poiName : "")
+    : t("common.placeholderSelect");
+  const canEditAddress = Boolean(hasSelection && showEditButton && !mergedDisabled && !mergedReadonly);
+  const phase = engine.mapStatus.phase;
+
+  return (
+    <FormFieldContext.Provider value={{}}>
+      <div
+        {...attrs}
+        className={classes(
+          n(),
+          [mergedDisabled, n("--disabled")],
+          [mergedReadonly, n("--readonly")],
+          [phase === "idle", n("--local")],
+          [phase === "error", n("--error")],
+          className,
+        )}
+        style={{ ...MAP_CONTROL_THEME_VARS, ...style }}
+      >
+        {showTips ? <div className={n("tips")}>{t("map.dragAndSelectTips")}</div> : null}
+        <div className={n("viewport")}>
+          {searchable && phase !== "error" ? (
+            <MapSearchBar
+              n={n}
+              classes={classes}
+              rootRef={searchState.searchRootRef}
+              query={searchState.searchQuery}
+              placeholder={t("map.searchPlaceholder")}
+              emptyText={t("map.noData")}
+              disabled={!searchState.canSearch}
+              loading={searchState.isSearching}
+              dropdownOpen={searchState.dropdownOpen}
+              searchExecuted={searchState.searchExecuted}
+              suggestions={searchState.suggestions}
+              activeIndex={searchState.activeSuggestionIndex}
+              onInput={searchState.handleSearchInput}
+              onFocus={() => {
+                if (
+                  searchState.searchQuery.trim() &&
+                  (searchState.suggestions.length > 0 || searchState.searchExecuted)
+                ) {
+                  searchState.setDropdownOpen(true);
+                }
+              }}
+              onClose={searchState.closeDropdown}
+              onHover={searchState.setActiveSuggestionIndex}
+              onSelect={item => void searchState.selectSuggestion(item)}
+            />
+          ) : null}
+
+          <CenterAnchorSvg className={n("position-dot")} />
+
+          {phase !== "error" ? (
+            <MapPoiCard
+              n={n}
+              classes={classes}
+              hasSelection={hasSelection}
+              isGeocoding={geocode.isGeocoding}
+              showName={Boolean(showName)}
+              poiName={poiName}
+              poiAddress={poiAddress}
+              displayAddress={displayAddress}
+              canEditAddress={canEditAddress}
+              editLabel={t("map.editAddress")}
+              popupContainer={popupContainer}
+              onCommitAddress={addr =>
+                commitUserValue({ ...valueState.draftRef.current, [alias.address]: addr })
+              }
+            />
+          ) : null}
+
+          {phase === "error" ? (
+            <div className={n("fallback")} role="alert">
+              <div className={n("fallback-content")}>
+                <span>{t("map.initError")}</span>
+                <Button size="sm" onClick={() => void engine.retry()}>
+                  {t("map.retry")}
+                </Button>
+              </div>
+            </div>
+          ) : phase === "idle" ? (
+            <div className={n("local-notice")} role="note">
+              {t("map.noSdkTips")}
+            </div>
+          ) : null}
+
+          <div ref={engine.canvasRef} className={n("canvas")} />
+        </div>
+      </div>
+    </FormFieldContext.Provider>
+  );
 });
-export const MapView=withPropsDefaults<MapProps,HTMLDivElement>(MapViewControl,mapProps);
+
+export const MapView = withPropsDefaults<MapProps, MapInstance>(
+  MapViewControl,
+  mapProps,
+  mapDefaultsConfiguration,
+);
+export default MapView;

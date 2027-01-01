@@ -27,11 +27,11 @@ export default function GrowthAnimation() {
       <legend>Growth animation</legend>
       <CStatistic title="Monthly growth" value={50.52} precision={2} suffix="%" tabularNums
         animation start={playing} valueFrom={origin} animationDuration={duration} />
-      <label>Starting value <CSelect aria-label="Starting value" value={origin} onValueChange={value => { if (typeof value === "number") setOrigin(value); }}>
+      <label>Starting value <CSelect aria-label="Starting value" value={origin} onChange={value => { if (typeof value === "number") setOrigin(value); }}>
         <COption value={0}>0%</COption>
         <COption value={20}>20%</COption>
       </CSelect></label>
-      <label>Duration <CSelect aria-label="Duration" value={duration} onValueChange={value => { if (typeof value === "number") setDuration(value); }}>
+      <label>Duration <CSelect aria-label="Duration" value={duration} onChange={value => { if (typeof value === "number") setDuration(value); }}>
         <COption value={800}>800 ms</COption>
         <COption value={1600}>1600 ms</COption>
       </CSelect></label>

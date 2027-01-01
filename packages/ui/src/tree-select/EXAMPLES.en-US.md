@@ -63,4 +63,4 @@ With `openTriggerTarget="icon"`, use the input area to edit or copy text and cli
 
 TreeSelect inherits the source `dir`. Horizontal arrow keys expand, enter children, return, or collapse according to reading direction; vertical keys and Home/End keep logical order. Values and multiple-value arrays are not reversed in RTL, and portaled popups retain the source direction in custom containers.
 
-<demo src="./__demos__/OpenTriggerTarget.en-US.tsx"></demo>
+<demo src="./__demos__/TriggerTarget.en-US.tsx"></demo>

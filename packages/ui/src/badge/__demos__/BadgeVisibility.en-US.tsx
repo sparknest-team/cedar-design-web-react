@@ -8,7 +8,7 @@ export default function BadgeVisibility() {
       <CSpace wrap>
         <CSwitch
           value={show}
-          onValueChange={(value) => setShow(value === true)}
+          onChange={(value) => setShow(value === true)}
           aria-label="Show badge"
         />
         <CButton onClick={() => setContent((value) => value + 1)}>Add</CButton>

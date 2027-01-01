@@ -22,10 +22,9 @@ export interface MentionProps extends Omit<ControlProps,"value"|"onChange">,Edit
   emptyText?:string;
   emptyValues?:readonly unknown[];
   renderRead?:(scope:{value:string|null;text:string})=>ReactNode;
-  onValueChange?:(value:string|null)=>void;
   onChange?:(value:string|null)=>void;
 }
-const MentionComponent = forwardRef<MentionInstance, MentionProps>(function Mention({onValueChange,...props}, ref) {
+const MentionComponent = forwardRef<MentionInstance, MentionProps>(function Mention(props, ref) {
   const config = useConfig();
   const {settings,controlId}=useFormField(props.id);
   useFieldEmptyValues(settings, props.emptyValues);
@@ -87,7 +86,6 @@ const MentionComponent = forwardRef<MentionInstance, MentionProps>(function Ment
   function publish(next:string|null,labels?:Map<string,string>) {
     if (labels) setProposal({value:next,labels});
     if (props.value===undefined) setLocal(next);
-    onValueChange?.(next);
     props.onChange?.(next);
     settings.notify?.("change");
   }

@@ -1,7 +1,8 @@
 "use client";
 import { createNamespace } from "@cedar-design/shared-react";
 import { useConfig } from "../config-provider/context";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { commonDefault } from "../locale/defaults/common";
 import { forwardRef, useCallback, useRef, useState, type HTMLAttributes, type MouseEvent, type ReactNode } from "react";
 import { controlShapes, type ComponentSize, type ControlShape, type SemanticStatus } from "../_utils/constant";
 import { surfaceVariants, type SurfaceVariant } from "../_utils/surface-variants";
@@ -46,26 +47,25 @@ export interface TagProps extends Omit<HTMLAttributes<HTMLSpanElement>, "default
   icon?: ReactNode;
   closeIcon?: ReactNode;
   onShowChange?: (visible: boolean) => void;
-  onValueChange?: (checked: boolean) => void;
   onChange?: (checked: boolean) => void;
   onCheck?: (checked: boolean, event: MouseEvent<HTMLSpanElement>) => void;
   onClose?: (event: MouseEvent<HTMLSpanElement>) => void;
 }
 
 export type TagSlots = Pick<TagProps, "children" | "icon" | "closeIcon">;
-export type TagEmits = Pick<TagProps, "onShowChange" | "onValueChange" | "onChange" | "onCheck" | "onClose">;
+export type TagEmits = Pick<TagProps, "onShowChange" | "onChange" | "onCheck" | "onClose">;
 
 const interactive = 'a[href],button,input,select,textarea,[contenteditable]:not([contenteditable="false"]),[role="button"],[role="link"],[role="checkbox"],[role="switch"]';
 
 const TagControl = forwardRef<TagInstance, TagProps>(function Tag({
   size = "md", status = "default", variant = "tonal", shape = "default", show, defaultShow = true,
   checkable = false, value, defaultValue = true, closable, loading, closeButtonAriaLabel,
-  icon, closeIcon, nowrap, color, textColor, onShowChange, onClose, onValueChange, onChange, onCheck,
+  icon, closeIcon, nowrap, color, textColor, onShowChange, onClose, onChange, onCheck,
   children, className, style, onClick, onKeyDown, ...attrs
 }, ref) {
   const { prefixCls } = useConfig();
   const { n } = createNamespace("tag", prefixCls);
-  const { t } = useI18n();
+  const { t } = useI18n(commonDefault);
   const [localShow, setLocalShow] = useState(defaultShow);
   const [localChecked, setLocalChecked] = useState(defaultValue);
   const latestChecked = useRef(localChecked);
@@ -124,7 +124,6 @@ const TagControl = forwardRef<TagInstance, TagProps>(function Tag({
       const next = !(value ?? latestChecked.current);
       latestChecked.current = next;
       setLocalChecked(next);
-      onValueChange?.(next);
       onChange?.(next);
       onCheck?.(next, event);
     }}

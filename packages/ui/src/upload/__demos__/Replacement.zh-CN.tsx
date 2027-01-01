@@ -24,7 +24,7 @@ export default function Replacement() {
   return (
     <CUpload
       value={files}
-      onValueChange={setFiles}
+      onChange={setFiles}
       listType="picture-card"
       accept="image/*"
       maxFiles={1}

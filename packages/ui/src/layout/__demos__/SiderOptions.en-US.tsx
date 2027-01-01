@@ -24,7 +24,7 @@ export default function SiderOptions() {
         <CRadioGroup
           aria-label="Sidebar placement"
           value={placement}
-          onValueChange={(value) => {
+          onChange={(value) => {
             if (value === "left" || value === "right") setPlacement(value);
           }}
         >
@@ -34,7 +34,7 @@ export default function SiderOptions() {
         <CRadioGroup
           aria-label="Collapse mode"
           value={mode}
-          onValueChange={(value) => {
+          onChange={(value) => {
             if (value === "width" || value === "transform") setMode(value);
           }}
         >
@@ -46,7 +46,7 @@ export default function SiderOptions() {
           <CSwitch
             id={switchId}
             value={zero}
-            onValueChange={(value) => setZero(Boolean(value))}
+            onChange={(value) => setZero(Boolean(value))}
           />
         </div>
         <CButton size="sm" onClick={() => setCollapsed((prev) => !prev)}>

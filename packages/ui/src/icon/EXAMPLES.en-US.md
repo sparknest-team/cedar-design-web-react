@@ -209,7 +209,7 @@ Remote JS is outside the library's npm package but still contributes to applicat
 | Works locally but fails after deployment | Resource base paths, network requests, CSP `script-src`, and script execution errors |
 | Wrong icon with multiple collections | Symbol ID collisions, duplicate scripts, and the unique IDs in actual output |
 
-References: [React Custom HTML Elements](https://react.dev/reference/react-dom/components#custom-html-elements), [SVG use element](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/use).
+References: [React Custom HTML Elements](https://react.dev/reference/react-dom/components#custom-html-elements), [SVG use element](https://developer.mozilla.org/en-US/docs/Web/SVG/%52eference/Element/use).
 
 ## Interaction and control
 

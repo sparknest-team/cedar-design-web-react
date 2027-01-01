@@ -30,7 +30,7 @@ export default function ControlSizes() {
       <CSpace wrap size={12}>
         <CRadioGroup
           value={size}
-          onValueChange={(next) => {
+          onChange={(next) => {
             const selection = sizes.find((item) => item === next);
             if (selection) setSize(selection);
           }}
@@ -44,7 +44,7 @@ export default function ControlSizes() {
         </CRadioGroup>
         <CRadioGroup
           value={variant}
-          onValueChange={(next) => {
+          onChange={(next) => {
             const selection = variants.find((item) => item === next);
             if (selection) setVariant(selection);
           }}

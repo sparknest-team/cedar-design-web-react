@@ -25,7 +25,7 @@ export default function Basic() {
     <CSpace direction="column">
       <CTreeSelect
         value={value}
-        onValueChange={(next) => setValue(typeof next === "string" ? next : undefined)}
+        onChange={(next) => setValue(typeof next === "string" ? next : undefined)}
         data={data}
         treeProps={{ defaultExpandAll: true }}
         selectable="leaf"

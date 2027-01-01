@@ -3,7 +3,8 @@ import { IconLeft } from "@cedar-design/icons-react/icon-left";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { forwardRef, type HTMLAttributes, type MouseEventHandler, type ReactNode } from "react";
 import { useConfig } from "../config-provider/context";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { commonDefault } from "../locale/defaults/common";
 
 export interface PageHeaderSlots {
   header?: ReactNode;
@@ -36,7 +37,7 @@ const PageHeaderControl = forwardRef<PageHeaderInstance, PageHeaderProps>(functi
   function region(name: string, value: ReactNode) {
     return hasContent(value) ? <div className={base + "__" + name}>{value}</div> : null;
   }
-  const { i18nMessage } = useI18n();
+  const { i18nMessage } = useI18n(commonDefault);
   const backLabel = i18nMessage.common.back ?? (i18nMessage.locale.startsWith("zh") ? "返回" : "Back");
   const heading = showBack || [avatar, title, subtitle, extra].some(hasContent);
   return <div {...attrs} ref={ref} className={[base + "__wrapper", className].filter(Boolean).join(" ")}>

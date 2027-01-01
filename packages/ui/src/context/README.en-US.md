@@ -21,7 +21,7 @@ export default function RipplePreference() {
   }
   return (
     <div>
-      <CCheckbox checked={enabled} onValueChange={(next) => change(next === true)}>
+      <CCheckbox checked={enabled} onChange={(next) => change(next === true)}>
         Enable ripple effects
       </CCheckbox>
       <CButton>Preview ripple</CButton>

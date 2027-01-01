@@ -181,14 +181,14 @@ export default function SchedulerEventPopover() {
       </CAlert>
       <CCheckbox
         checked={readOnly}
-        onValueChange={(v) => {
+        onChange={(v) => {
           setReadOnly(v === true);
           dismiss();
         }}
       >
         Read-only view
       </CCheckbox>
-      <CCheckbox checked={reject} onValueChange={(v) => setReject(v === true)}>
+      <CCheckbox checked={reject} onChange={(v) => setReject(v === true)}>
         Simulate API save failure
       </CCheckbox>
       <div
@@ -201,7 +201,7 @@ export default function SchedulerEventPopover() {
         <CScheduler
           ref={scheduler}
           value={events}
-          onValueChange={setEvents}
+          onChange={setEvents}
           editable={false}
           readOnly={readOnly}
           defaultDate="2026-09-22"
@@ -257,7 +257,7 @@ export default function SchedulerEventPopover() {
                   <CFormItem label="Task name">
                     <CInput
                       value={draft.title}
-                      onValueChange={(v) =>
+                      onChange={(v) =>
                         setDraft({ ...draft, title: String(v ?? "") })
                       }
                       disabled={disabled}
@@ -324,7 +324,7 @@ export default function SchedulerEventPopover() {
               <CFormItem label="Task name">
                 <CInput
                   value={draft.title}
-                  onValueChange={(v) =>
+                  onChange={(v) =>
                     setDraft({ ...draft, title: String(v ?? "") })
                   }
                   disabled={disabled}
@@ -338,7 +338,7 @@ export default function SchedulerEventPopover() {
                   valueFormat="Date"
                   showTime={!draft.allDay}
                   disabled={disabled}
-                  onValueChange={(v) =>
+                  onChange={(v) =>
                     setDraft({
                       ...draft,
                       start: v instanceof Date ? v : undefined,
@@ -354,7 +354,7 @@ export default function SchedulerEventPopover() {
                   valueFormat="Date"
                   showTime={!draft.allDay}
                   disabled={disabled}
-                  onValueChange={(v) =>
+                  onChange={(v) =>
                     setDraft({
                       ...draft,
                       end: v instanceof Date ? v : undefined,
@@ -365,7 +365,7 @@ export default function SchedulerEventPopover() {
               <CFormItem label="Work instructions">
                 <CTextarea
                   value={draft.description ?? ""}
-                  onValueChange={(v) =>
+                  onChange={(v) =>
                     setDraft({ ...draft, description: String(v ?? "") })
                   }
                   disabled={disabled}

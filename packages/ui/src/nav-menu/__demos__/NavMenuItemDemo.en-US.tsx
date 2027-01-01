@@ -39,13 +39,13 @@ export default function NavMenuItemDemo() {
       <CNavMenu mode="horizontal" aria-label="Horizontal filter bar">
         <CNavMenuItem
           value={category}
-          onValueChange={setCategory}
+          onChange={setCategory}
           label="Category"
           options={categories}
         />
         <CNavMenuItem
           value={region}
-          onValueChange={setRegion}
+          onChange={setRegion}
           label="Region"
           options={regions}
           optionsMode="horizontal"
@@ -63,7 +63,7 @@ export default function NavMenuItemDemo() {
                   <strong>Filter by keyword</strong>
                   <CInput
                     value={keyword}
-                    onValueChange={(next) => setKeyword(next ?? "")}
+                    onChange={(next) => setKeyword(next ?? "")}
                     placeholder="Enter resource name"
                     aria-label="Resource name"
                   />

@@ -104,7 +104,7 @@ export default function FormPresentationState() {
           options={scenarios}
           variant="enclosed"
           size="sm"
-          onValueChange={value => {
+          onChange={value => {
             if (typeof value === "string") {
               const nextScenario = value as Scenario;
               scenarioRef.current = nextScenario;
@@ -113,10 +113,10 @@ export default function FormPresentationState() {
           }}
         />
       </CFormItem>
-      <CCheckbox checked={disabled} onValueChange={checked => setDisabled(checked === true)}>
+      <CCheckbox checked={disabled} onChange={checked => setDisabled(checked === true)}>
         禁用状态示例
       </CCheckbox>
-      <CCheckbox checked={readOnly} onValueChange={checked => setReadOnly(checked === true)}>
+      <CCheckbox checked={readOnly} onChange={checked => setReadOnly(checked === true)}>
         只读状态示例
       </CCheckbox>
       <p>
@@ -139,14 +139,14 @@ export default function FormPresentationState() {
           <CInput
             value={model.title}
             beforeCommit={save}
-            onValueChange={title => setModel(previous => ({ ...previous, title: title ?? "" }))}
+            onChange={title => setModel(previous => ({ ...previous, title: title ?? "" }))}
           />
         </CFormItem>
         <CFormItem field="note" label="事务备注">
           <CTextarea
             value={model.note}
             beforeCommit={save}
-            onValueChange={note => setModel(previous => ({ ...previous, note: note ?? "" }))}
+            onChange={note => setModel(previous => ({ ...previous, note: note ?? "" }))}
           />
         </CFormItem>
         <CFormItem field="department" label="事务部门">
@@ -155,7 +155,7 @@ export default function FormPresentationState() {
             options={choices}
             filterable
             beforeCommit={save}
-            onValueChange={department =>
+            onChange={department =>
               setModel(previous => ({ ...previous, department: typeof department === "string" ? department : "" }))
             }
           />

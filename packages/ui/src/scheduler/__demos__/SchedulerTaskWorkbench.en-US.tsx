@@ -922,7 +922,7 @@ export default function TaskWorkbench() {
               <CButton aria-expanded={navigationOpen} onClick={() => setNavigationOpen(value => !value)}>Navigation</CButton>
               <CButton aria-label="Previous week" disabled={pending} onClick={() => navigate(-1)}>‹</CButton>
               <CPopover trigger="click" placement="bottom-start" open={pickerOpen} onOpenChange={setPickerOpen}
-                content={<CDatePicker value={activeDate} valueFormat="Date" onValueChange={value => {
+                content={<CDatePicker value={activeDate} valueFormat="Date" onChange={value => {
                   if (value instanceof Date && Number.isFinite(+value)) setDate(value);
                   setPickerOpen(false);
                 }} />}>
@@ -950,7 +950,7 @@ export default function TaskWorkbench() {
             <div className="workbench-panels">
               <section className="source-panel" aria-label="Select people and devices">
                 <strong className="panel-title">People and devices</strong>
-                <CInput value={query} placeholder="Search people, accounts or devices" clearable disabled={pending} onValueChange={value => {
+                <CInput value={query} placeholder="Search people, accounts or devices" clearable disabled={pending} onChange={value => {
                   setQuery(value ?? "");
                   setExpandedSources(current => current.includes("search") ? current : [...current, "search"]);
                 }} />
@@ -1026,9 +1026,9 @@ export default function TaskWorkbench() {
         <span>Integration demo</span>
         <CSelect style={{ width: 170 }} value={viewer ? "viewer" : "dispatcher"} disabled={pending}
           options={[{ value: "dispatcher", label: "Dispatcher (editable)" }, { value: "viewer", label: "Viewer (read only)" }]}
-          onValueChange={value => setViewer(value === "viewer")} />
-        <CCheckbox checked={reject} disabled={pending} onValueChange={value => setReject(value === true)}>Simulate save failure</CCheckbox>
-        <CCheckbox checked={conflict} disabled={pending} onValueChange={value => setConflict(value === true)}>Simulate version conflict</CCheckbox>
+          onChange={value => setViewer(value === "viewer")} />
+        <CCheckbox checked={reject} disabled={pending} onChange={value => setReject(value === true)}>Simulate save failure</CCheckbox>
+        <CCheckbox checked={conflict} disabled={pending} onChange={value => setConflict(value === true)}>Simulate version conflict</CCheckbox>
         <CButton disabled={pending} onClick={() => {
           const fresh = api.load();
           setData(fresh);
@@ -1052,11 +1052,11 @@ export default function TaskWorkbench() {
           </> : <CForm layout="vertical" onSubmit={() => void saveDraft(closing ? "close" : "save")}>
             <CSpace><CTag>{statuses[draft.status]}</CTag><span>{draft.id}</span></CSpace>
             <CFormItem label="Assignee"><CSelect value={draft.personId} options={people.map(item => ({ value: item.id, label: item.label }))}
-              disabled={draftLocked} onValueChange={value => { if (typeof value === "string") setDraft({ ...draft, personId: value }); }} /></CFormItem>
+              disabled={draftLocked} onChange={value => { if (typeof value === "string") setDraft({ ...draft, personId: value }); }} /></CFormItem>
             <CFormItem label="Start"><CDate value={new Date(draft.start)} valueFormat="Date" showTime={!draft.allDay} disabled={draftLocked}
-              onValueChange={value => { if (value instanceof Date && Number.isFinite(+value)) setDraft({ ...draft, start: value.toISOString() }); }} /></CFormItem>
+              onChange={value => { if (value instanceof Date && Number.isFinite(+value)) setDraft({ ...draft, start: value.toISOString() }); }} /></CFormItem>
             {draft.allDay ? <CFormItem label="End date (exclusive)"><CDate value={new Date(draft.end)} valueFormat="Date" disabled={draftLocked}
-              onValueChange={value => { if (value instanceof Date && Number.isFinite(+value)) setDraft({ ...draft, end: value.toISOString() }); }} /></CFormItem>
+              onChange={value => { if (value instanceof Date && Number.isFinite(+value)) setDraft({ ...draft, end: value.toISOString() }); }} /></CFormItem>
               : <p style={{ lineHeight: 1.6 }}>Plan end: {formatTime(orderEnd(draft.start, draftTasks))}</p>}
             <CFormItem label="Task"><div className="workbench-detail-tasks">
               {draftTasks.map((task, index) => <div className="workbench-detail-task" key={task.id} data-task-id={task.id}>
@@ -1070,7 +1070,7 @@ export default function TaskWorkbench() {
                   const task = tasks.find(item => item.id === value);
                   return { value, label: task ? task.title + " · " + label(task.deviceId) : String(value) };
                 }} options={availableTasks.map(task => ({ value: task.id, label: task.title + " · " + label(task.deviceId) }))}
-                placeholder="Select pending tasks for the same device." disabled={pending} onValueChange={id => { if (typeof id === "string") {
+                placeholder="Select pending tasks for the same device." disabled={pending} onChange={id => { if (typeof id === "string") {
                   setLastAddedTask(id);
                   setDraft({ ...draft, taskIds: [...new Set([...draft.taskIds, id])] });
                 } }} />
@@ -1083,14 +1083,14 @@ export default function TaskWorkbench() {
             {draft.status === "closed" && actual?.map(item => <p key={item.id} style={{ lineHeight: 1.6 }}>Actual: {formatTime(item.start)} – {formatTime(item.end)}</p>)}
             {closing && !readOnly && <><CDivider /><CFormItem label="Link check-in"><div className="workbench-detail-tasks">
               {eligiblePunches.map(item => <CCheckbox key={item.id} checked={draft.punchIds.includes(item.id)} disabled={pending}
-                onValueChange={value => setDraft({ ...draft, punchIds: toggle(draft.punchIds, item.id, value === true) })}>{formatTime(item.start)} – {eventTime(item.end)}</CCheckbox>)}
+                onChange={value => setDraft({ ...draft, punchIds: toggle(draft.punchIds, item.id, value === true) })}>{formatTime(item.start)} – {eventTime(item.end)}</CCheckbox>)}
               {!eligiblePunches.length && <CEmpty description="No matching check-in. Add one manually." />}
             </div></CFormItem>
-            <CCheckbox checked={manualPunchEnabled} disabled={pending} onValueChange={on => setManualPunchEnabled(on === true)}>Add a check-in manually</CCheckbox>
+            <CCheckbox checked={manualPunchEnabled} disabled={pending} onChange={on => setManualPunchEnabled(on === true)}>Add a check-in manually</CCheckbox>
             {manualPunchEnabled && <><CFormItem label="Sign in"><CDate value={punch.start ? new Date(punch.start) : undefined} valueFormat="Date" showTime disabled={pending}
-              onValueChange={value => setPunch({ ...punch, start: value instanceof Date ? value.toISOString() : "" })} /></CFormItem>
+              onChange={value => setPunch({ ...punch, start: value instanceof Date ? value.toISOString() : "" })} /></CFormItem>
               <CFormItem label="Sign out"><CDate value={punch.end ? new Date(punch.end) : undefined} valueFormat="Date" showTime disabled={pending}
-                onValueChange={value => setPunch({ ...punch, end: value instanceof Date ? value.toISOString() : "" })} /></CFormItem></>}</>}
+                onChange={value => setPunch({ ...punch, end: value instanceof Date ? value.toISOString() : "" })} /></CFormItem></>}</>}
             <CSpace wrap>
               {!readOnly && <CButton htmlType="submit" status="primary" loading={pending}>{closing ? "Confirm closure" : "Save"}</CButton>}
               {!readOnly && !!draft.version && !closing && <CButton disabled={pending || !draft.taskIds.length} onClick={() => setClosing(true)}>Link check-in and close ticket</CButton>}

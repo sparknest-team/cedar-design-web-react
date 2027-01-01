@@ -4,7 +4,8 @@ import { Input, InputGroup } from "../input";
 import InputNumber from "../input-number";
 import Select from "../select";
 import { useConfig } from "../config-provider/context";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { colorPickerDefault } from "../locale/defaults/color-picker";
 import { ColorControl } from "./ColorControl";
 import { colors } from "./colors";
 import type { useColorValue } from "./use-color-value";
@@ -57,7 +58,7 @@ export const ColorPanel = forwardRef<HTMLDivElement, PanelProps>(function ColorP
   historyColors, presetColors = colors, className, ...attrs }, ref) {
   const [mode, setMode] = useState(format);
   const prefix = (useConfig().prefixCls ?? "c") + "-color-picker";
-  const { colorPicker: labels } = useI18n().i18nMessage;
+  const { colorPicker: labels } = useI18n(colorPickerDefault).i18nMessage;
   const { current, propose } = model;
   const rgb = hsvToRgb(current.h, current.s, current.v);
   const common = { current, propose, disabled };
@@ -87,7 +88,7 @@ export const ColorPanel = forwardRef<HTMLDivElement, PanelProps>(function ColorP
           className={prefix + "-select"} aria-label={labels.format ?? "Hex / RGB"} value={mode} disabled={disabled}
           options={[{ value: "hex", label: "Hex" }, { value: "rgb", label: "RGB" }]}
           triggerProps={{ popupClass: prefix + "-select-popup", unmountOnClose: true }}
-          onValueChange={next => { if (next === "hex" || next === "rgb") setMode(next); }} />
+          onChange={next => { if (next === "hex" || next === "rgb") setMode(next); }} />
         <div className={prefix + "-group-wrapper"}><InputGroup className={prefix + "-input-group"}>
           {mode === "hex" ? <HexInput prefix={prefix} model={model} disabled={disabled} label={labels.hex} /> :
             (Object.keys(channels) as (keyof typeof channels)[]).map(channel =>

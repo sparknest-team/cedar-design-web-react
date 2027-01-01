@@ -16,11 +16,11 @@ If a controlled popup stays open after confirmation, the same draft submits once
 
 Pass a function to `emptyValue` to compute a fresh value each time the field is cleared. In direct mode the value changes immediately. In click and double-click editors, Cancel discards the draft and Confirm applies it.
 
-Use `onValueChange(value)` to receive the committed value from a field or standalone picker. Use `onChange` when you need the local dates as well. The value callback runs first when both are supplied. Canceling the editor discards the draft.
+Use `onChange(value)` to receive the committed value from a field or standalone picker. Use `onChange` when you need the local dates as well. The value callback runs first when both are supplied. Canceling the editor discards the draft.
 
 Use format="HH:mm" to display hours and minutes. Set min and max for the available window and step for the minute interval. Store the value from onChange to control the pickup time.
 
-In direct editing mode, set `openTriggerTarget="icon"` to open the panel by clicking the trigger icon. Keyboard users can still press Arrow Down in the input. The default `"field"` mode also lets users select and copy text. [Complete panel trigger example](__demos__/OpenTriggerTarget.en-US.tsx)
+In direct editing mode, set `openTriggerTarget="icon"` to open the panel by clicking the trigger icon. Keyboard users can still press Arrow Down in the input. The default `"field"` mode also lets users select and copy text. [Complete panel trigger example](__demos__/TriggerTarget.en-US.tsx)
 
 On the standalone picker, `defaultValue` sets the initial selection. If you later supply `value` and then clear it, confirmation stays disabled until you choose a valid time.
 
@@ -38,7 +38,7 @@ export default function PickupSchedule() {
   const [open, setOpen] = useState(false);
   const [savedHours, setSavedHours] = useState("");
   return <div>
-    <CTime name="pickupTime" required aria-label="Pickup time" value={pickup} onValueChange={setPickup} format="HH:mm"
+    <CTime name="pickupTime" required aria-label="Pickup time" value={pickup} onChange={setPickup} format="HH:mm"
       min="09:00" max="17:30" step={{minute:15}}/>
     <CForm onSubmit={(_result, event) => {
       const hours = new FormData(event.target as HTMLFormElement).getAll("pickupHours");
@@ -51,7 +51,7 @@ export default function PickupSchedule() {
     </CForm>
     <CTime editMode="dblclick" aria-label="Dispatch cutoff" defaultValue="16:00" format="HH:mm"
       step={{minute:15}}/>
-    <CTime value={reminder} onValueChange={setReminder} format="HH:mm" step={{minute:15}}
+    <CTime value={reminder} onChange={setReminder} format="HH:mm" step={{minute:15}}
       open={open} onOpenChange={setOpen}>
       <CButton htmlType="button" aria-haspopup="dialog" aria-expanded={open}>
         Reminder {typeof reminder === "string" ? reminder : ""}

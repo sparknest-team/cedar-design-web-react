@@ -38,7 +38,7 @@
 
 ### 分组状态与只读
 
-`value !== undefined` 表示受控，父级不回写时保留原值；`defaultValue` 只初始化非受控值。分组内只由 Group 依次触发 `onValueChange` 与 `onChange(value, event?)`，并通知 `FormItem` 一次，子项不重复触发值变化回调。
+`value !== undefined` 表示受控，父级不回写时保留原值；`defaultValue` 只初始化非受控值。分组内只由 Group 依次触发 `onChange` 与 `onChange(value, event?)`，并通知 `FormItem` 一次，子项不重复触发值变化回调。
 Group 的 `disabled`、`readOnly`、`status` 未设置时继承表单，显式值可以覆盖表单；子项不能绕过 Group 的禁用或只读限制。
 
 <demo src="./__demos__/GroupState.zh-CN.tsx"></demo>
@@ -48,7 +48,7 @@ Group 的 `disabled`、`readOnly`、`status` 未设置时继承表单，显式�
 ### 独立值模型与方法
 
 `Checkbox` 的布尔模型始终返回 `boolean`；数组模型按 `value` 增删选项，不修改传入数组。`indeterminate` 只用于展示，由业务方计算，不会自动回写。
-使用 `defaultChecked` 初始化非受控值；受控提议被拒绝时保持原值。用户选择依次触发 `onValueChange` 与 `onChange(value, event?)`，命令式调用的 `event` 为 `undefined`。
+使用 `defaultChecked` 初始化非受控值；受控提议被拒绝时保持原值。用户选择依次触发 `onChange` 与 `onChange(value, event?)`，命令式调用的 `event` 为 `undefined`。
 实例方法提供 `toggle(checked?: boolean)`、`focus(options?)`、`blur()`。禁用禁止选择和聚焦，只读允许聚焦、禁止改值。Enter 按下与空格释放激活当前控件，长按不重复激活，失焦/卸载会取消待处理的空格操作。
 
 <demo src="./__demos__/ControlValue.zh-CN.tsx"></demo>
@@ -64,7 +64,7 @@ Group 的 `disabled`、`readOnly`、`status` 未设置时继承表单，显式�
 
 ### 受控
 
-通过 `checked` 与 `onValueChange` 控制独立复选框的选中状态，`defaultChecked` 用于非受控初始值。
+通过 `checked` 与 `onChange` 控制独立复选框的选中状态，`defaultChecked` 用于非受控初始值。
 
 <demo src="./__demos__/ValueBinding.zh-CN.tsx"></demo>
 
@@ -86,7 +86,7 @@ Group 的 `disabled`、`readOnly`、`status` 未设置时继承表单，显式�
 
 实例提供 `checkAll()` 和 `inverseAll()`，返回独立数组副本。仅操作已挂载且可编辑的子项，保留禁用、只读及未加载的已选值；重复值只要有一项被锁定，该值就不参与批量修改。
 `checkAll` 保留原模型顺序，按当前 DOM 顺序追加未选值；`inverseAll` 先移除可编辑的已选值，再按 DOM 顺序加入此前未选值。新增选择遵守 `max`，不裁剪外部传入的超限值。
-受控模式返回提议，需父级回写；拒绝的提议不保存。分组禁用/只读时只返回当前值副本。有实际变化才按 `onValueChange → onChange(value, undefined) → FormItem` 通知一次，无变化不触发回调。
+受控模式返回提议，需父级回写；拒绝的提议不保存。分组禁用/只读时只返回当前值副本。有实际变化才按 `onChange → onChange(value, undefined) → FormItem` 通知一次，无变化不触发回调。
 
 <demo src="./__demos__/GroupMethods.zh-CN.tsx"></demo>
 

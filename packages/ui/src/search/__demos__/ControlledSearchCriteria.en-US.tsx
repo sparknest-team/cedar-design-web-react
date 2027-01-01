@@ -33,7 +33,7 @@ export default function ControlledSearchCriteria() {
     <div style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: "100%" }}>
       <CCheckbox
         checked={accepted}
-        onValueChange={(checked) => setAccepted(checked === true)}
+        onChange={(checked) => setAccepted(checked === true)}
       >
         Accept updates (uncheck to demonstrate controlled rejection)
       </CCheckbox>

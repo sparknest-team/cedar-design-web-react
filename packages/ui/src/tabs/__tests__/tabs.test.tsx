@@ -58,12 +58,11 @@ it("keeps manual focus separate from selection and skips disabled tabs", () => {
   expect(change).toHaveBeenCalledWith("C");
   expect(c!.getAttribute("aria-selected")).toBe("true");
 });
-it("leaves controlled selection with its parent and reports the proposed value before change", () => {
-  const valueChange = vi.fn(),
-    change = vi.fn(),
+it("leaves controlled selection with its parent and reports change", () => {
+  const change = vi.fn(),
     click = vi.fn();
   render(
-    <Tabs value="A" onValueChange={valueChange} onChange={change} onTabClick={click}>
+    <Tabs value="A" onChange={change} onTabClick={click}>
       <TabPane name="A" />
       <TabPane name="B" />
     </Tabs>,
@@ -72,9 +71,7 @@ it("leaves controlled selection with its parent and reports the proposed value b
   fireEvent.click(a!);
   fireEvent.click(b!);
   expect(a!.getAttribute("aria-selected")).toBe("true");
-  expect(valueChange.mock.calls).toEqual([["B"]]);
   expect(change.mock.calls).toEqual([["B"]]);
-  expect(valueChange).toHaveBeenCalledBefore(change);
   expect(click).toHaveBeenCalledTimes(2);
 });
 it.each([false, true])("selects from the correct state when several clicks land in one batch (controlled=%s)", controlled => {
@@ -306,8 +303,8 @@ it("updates inherited Cedar size and direction and allows a local override", () 
 
 it("waits for a new enabled tab to render before switching after Add", async () => {
   const add = vi.fn();
-  const valueChange = vi.fn(), change = vi.fn();
-  const view = (names: string[]) => <Tabs editable showAddButton autoSwitch onAdd={add} onValueChange={valueChange} onChange={change}>
+  const change = vi.fn();
+  const view = (names: string[]) => <Tabs editable showAddButton autoSwitch onAdd={add} onChange={change}>
     {names.map(name => <TabPane name={name} key={name} />)}
   </Tabs>;
   const host = render(view(["A", "B"]));
@@ -323,7 +320,6 @@ it("waits for a new enabled tab to render before switching after Add", async () 
   fireEvent.click(screen.getByRole("tab", {name: "B"}));
   host.rerender(view(["A", "B", "C", "D"]));
   expect(change.mock.calls).toEqual([["C"], ["B"]]);
-  expect(valueChange.mock.calls).toEqual(change.mock.calls);
   expect(screen.getByRole("tab", {name: "B"}).getAttribute("aria-selected")).toBe("true");
 });
 
@@ -621,4 +617,137 @@ it("propagates flush from Tabs to TabPane and allows per-pane boolean overrides 
   expect(panes[0]!.classList.contains("c-tabs__pane--flush")).toBe(false);
   expect(panes[1]!.classList.contains("c-tabs__pane--flush")).toBe(false);
   expect(panes[2]!.classList.contains("c-tabs__pane--flush")).toBe(true);
+});
+
+it("guards tab switches via beforeChange with aria-busy, deduplication, superseding, veto, and cancellation", async () => {
+  function deferred<T>() {
+    let resolve!: (value: T) => void;
+    let reject!: (reason?: unknown) => void;
+    const promise = new Promise<T>((res, rej) => {
+      resolve = res;
+      reject = rej;
+    });
+    return { promise, resolve, reject };
+  }
+
+  const onChange = vi.fn();
+
+  // Synchronous veto aborts without emitting change events
+  const syncVeto = vi.fn(() => false);
+  const view = render(
+    <Tabs
+      defaultValue="A"
+      beforeChange={syncVeto}
+      onChange={onChange}
+    >
+      <TabPane name="A" title="Tab A">Panel A</TabPane>
+      <TabPane name="B" title="Tab B">Panel B</TabPane>
+      <TabPane name="C" title="Tab C">Panel C</TabPane>
+    </Tabs>,
+  );
+  const root = view.container.querySelector(".c-tabs")!;
+  const [tabA, tabB, tabC] = screen.getAllByRole("tab");
+  fireEvent.click(tabB!);
+  expect(syncVeto).toHaveBeenCalledExactlyOnceWith("B", "A");
+  expect(tabA!.getAttribute("aria-selected")).toBe("true");
+  expect(onChange).not.toHaveBeenCalled();
+
+  // Async guard sets aria-busy, ignores duplicate clicks to same target, and lets newer target supersede older
+  const gateB = deferred<boolean>();
+  const gateC = deferred<boolean>();
+  const asyncGuard = vi.fn((name: TabsName) =>
+    name === "B" ? gateB.promise : gateC.promise,
+  );
+  view.rerender(
+    <Tabs
+      defaultValue="A"
+      beforeChange={asyncGuard}
+      onChange={onChange}
+    >
+      <TabPane name="A" title="Tab A">Panel A</TabPane>
+      <TabPane name="B" title="Tab B">Panel B</TabPane>
+      <TabPane name="C" title="Tab C">Panel C</TabPane>
+    </Tabs>,
+  );
+
+  fireEvent.click(tabB!);
+  fireEvent.click(tabB!);
+  expect(asyncGuard).toHaveBeenCalledTimes(1);
+  expect(asyncGuard).toHaveBeenLastCalledWith("B", "A");
+  expect(root.getAttribute("aria-busy")).toBe("true");
+
+  // Newer target C supersedes pending target B
+  fireEvent.click(tabC!);
+  expect(asyncGuard).toHaveBeenCalledTimes(2);
+  expect(asyncGuard).toHaveBeenLastCalledWith("C", "A");
+  await act(async () => {
+    gateB.resolve(true);
+  });
+  expect(tabA!.getAttribute("aria-selected")).toBe("true");
+  expect(root.getAttribute("aria-busy")).toBe("true");
+  expect(onChange).not.toHaveBeenCalled();
+
+  await act(async () => {
+    gateC.resolve(true);
+  });
+  expect(root.hasAttribute("aria-busy")).toBe(false);
+  expect(tabC!.getAttribute("aria-selected")).toBe("true");
+  expect(onChange.mock.calls).toEqual([["C"]]);
+  expect(onChange.mock.calls).toEqual([["C"]]);
+
+  // Rejected promise aborts switch and clears aria-busy
+  const gateReject = deferred<boolean>();
+  const rejectGuard = vi.fn(() => gateReject.promise);
+  view.rerender(
+    <Tabs
+      defaultValue="A"
+      beforeChange={rejectGuard}
+      onChange={onChange}
+    >
+      <TabPane name="A" title="Tab A">Panel A</TabPane>
+      <TabPane name="B" title="Tab B">Panel B</TabPane>
+      <TabPane name="C" title="Tab C">Panel C</TabPane>
+    </Tabs>,
+  );
+  fireEvent.click(tabA!);
+  expect(root.getAttribute("aria-busy")).toBe("true");
+  await act(async () => {
+    gateReject.reject(new Error("Denied"));
+  });
+  expect(root.hasAttribute("aria-busy")).toBe(false);
+  expect(tabC!.getAttribute("aria-selected")).toBe("true");
+  expect(onChange).toHaveBeenCalledTimes(1);
+
+  // Changing controlled value cancels in-flight guard
+  const gateControlled = deferred<boolean>();
+  const controlledGuard = vi.fn(() => gateControlled.promise);
+  view.rerender(
+    <Tabs
+      value="A"
+      beforeChange={controlledGuard}
+      onChange={onChange}
+    >
+      <TabPane name="A" title="Tab A">Panel A</TabPane>
+      <TabPane name="B" title="Tab B">Panel B</TabPane>
+      <TabPane name="C" title="Tab C">Panel C</TabPane>
+    </Tabs>,
+  );
+  fireEvent.click(tabB!);
+  expect(root.getAttribute("aria-busy")).toBe("true");
+  view.rerender(
+    <Tabs
+      value="C"
+      beforeChange={controlledGuard}
+      onChange={onChange}
+    >
+      <TabPane name="A" title="Tab A">Panel A</TabPane>
+      <TabPane name="B" title="Tab B">Panel B</TabPane>
+      <TabPane name="C" title="Tab C">Panel C</TabPane>
+    </Tabs>,
+  );
+  expect(root.hasAttribute("aria-busy")).toBe(false);
+  await act(async () => {
+    gateControlled.resolve(true);
+  });
+  expect(onChange).toHaveBeenCalledTimes(1);
 });

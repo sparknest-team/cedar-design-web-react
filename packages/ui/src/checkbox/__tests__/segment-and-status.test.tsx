@@ -44,7 +44,7 @@ it("propagates variant, size and status in RadioGroup and CheckboxGroup with ite
         variant="enclosed"
         size="sm"
         status="warning"
-        onValueChange={onCheckboxChange}
+        onChange={(val) => onCheckboxChange(val)}
       >
         <Checkbox value="day">日</Checkbox>
         <Checkbox value="week" status="info">周</Checkbox>

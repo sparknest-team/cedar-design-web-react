@@ -55,7 +55,6 @@ While an input method (IME) is composing text, the IME handles `Enter` and `Spac
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(checked: boolean \| CheckboxValue[] \| null) => void` | Runs before `onChange` with the proposed model value. |
 | `onChange` | `(checked: boolean \| CheckboxValue[] \| null, event?: Event) => void` | Reports model changes along with the originating native event when available. |
 | `onOpenChange` | `(open: boolean) => void` | Fires when the deferred editor visibility changes. |
 
@@ -114,7 +113,6 @@ Access instance methods through `ref` (`CheckboxInstance`).
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: CheckboxValue[] \| null) => void` | Emits proposed array updates before `onChange`. |
 | `onChange` | `(value: CheckboxValue[] \| null, event?: Event) => void` | Reports group selection updates along with any originating native event. |
 | `onLoadError` | `(error: unknown) => void` | Fires when an async `options` loader fails. |
 | `onOpenChange` | `(open: boolean) => void` | Fires when the group's deferred editor visibility changes. |

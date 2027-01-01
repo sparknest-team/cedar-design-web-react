@@ -87,7 +87,7 @@ export default function FormFieldSelection() {
           size="sm"
           value={editMode}
           editMode="direct"
-          onValueChange={mode => {
+          onChange={mode => {
             if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
           }}
         />
@@ -98,7 +98,7 @@ export default function FormFieldSelection() {
             options={devices}
             filterable
             value={model.device}
-            onValueChange={device => setModel(previous => ({ ...previous, device: typeof device === "string" ? device : "" }))}
+            onChange={device => setModel(previous => ({ ...previous, device: typeof device === "string" ? device : "" }))}
           />
         </CFormItem>
         <CFormItem field="devices" label="Select multiple devices">
@@ -108,7 +108,7 @@ export default function FormFieldSelection() {
             filterable
             limit={3}
             value={model.devices}
-            onValueChange={nextDevices =>
+            onChange={nextDevices =>
               setModel(previous => ({
                 ...previous,
                 devices: Array.isArray(nextDevices) ? nextDevices.filter((item): item is string => typeof item === "string") : [],
@@ -122,7 +122,7 @@ export default function FormFieldSelection() {
             clearable
             placeholder="Enter or select a team"
             value={model.keyword}
-            onValueChange={keyword => setModel(previous => ({ ...previous, keyword }))}
+            onChange={keyword => setModel(previous => ({ ...previous, keyword }))}
           />
         </CFormItem>
         <CFormItem field="person" label="Staff">
@@ -132,7 +132,7 @@ export default function FormFieldSelection() {
             clearable
             placeholder="Search people"
             value={model.person}
-            onValueChange={person => setModel(previous => ({ ...previous, person }))}
+            onChange={person => setModel(previous => ({ ...previous, person }))}
           />
         </CFormItem>
       </CForm>

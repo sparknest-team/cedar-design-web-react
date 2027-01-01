@@ -14,7 +14,7 @@ Scheduler 跟随最近的原生 `dir` 或 `ConfigProvider` 的阅读方向。切
 
 `resources` 为资源列表，事件通过 `resourceIds` 关联资源。`resource-timeline` 支持日和小时刻度，`resource-day` 按资源显示当天的时间列。
 
-传入 `value` 时，通过 `onValueChange` 接受编辑结果。使用 `defaultValue` 时组件保存修改。内置编辑器支持更改起止时间、全天日程、里程碑和资源分配，也可以取消排期、复制或删除日程。使用 `editable={false}` 与 `onEditorRequest` 接入业务编辑器。`readOnly` 下仍可查看已有日程。
+传入 `value` 时，通过 `onChange` 接受编辑结果。使用 `defaultValue` 时组件保存修改。内置编辑器支持更改起止时间、全天日程、里程碑和资源分配，也可以取消排期、复制或删除日程。使用 `editable={false}` 与 `onEditorRequest` 接入业务编辑器。`readOnly` 下仍可查看已有日程。
 
 使用 `renderToolbarExtra` 在新建按钮前添加内容。使用 `renderToolbar` 替换整个工具栏，回调提供当前日期、视图、按视图翻页的 `navigate(direction)` 和新建日程的 `create()`。
 
@@ -63,7 +63,7 @@ export default function ShiftEditor() {
   const [notice, setNotice] = useState("");
   return <>
     <CScheduler defaultDate="2026-06-09" defaultMode="agenda" value={events}
-    resources={resources} rulePolicy={{ capacity: "warn" }} showAssignmentDetails onValueChange={setEvents}
+    resources={resources} rulePolicy={{ capacity: "warn" }} showAssignmentDetails onChange={setEvents}
       beforeChange={({ event, type }) => {
         if (type !== "remove" && !event.resourceIds?.length) {
           setNotice("请先选择负责资源，再保存日程。");
@@ -158,8 +158,8 @@ export default function ResourceSchedule() {
   const [crossGroup, setCrossGroup] = useState(true);
   const [showProposal, setShowProposal] = useState(false);
   return <>
-    <CCheckbox checked={crossGroup} onValueChange={value => setCrossGroup(value === true)}>按场地和班组交叉分组</CCheckbox>
-    <CCheckbox checked={showProposal} onValueChange={value => setShowProposal(value === true)}>预览办公室排班</CCheckbox>
+    <CCheckbox checked={crossGroup} onChange={value => setCrossGroup(value === true)}>按场地和班组交叉分组</CCheckbox>
+    <CCheckbox checked={showProposal} onChange={value => setShowProposal(value === true)}>预览办公室排班</CCheckbox>
     <CScheduler previewEvent={showProposal ? proposal : undefined} defaultDate="2026-06-09" defaultMode="resource-timeline" defaultValue={shifts}
       renderSidebarExtra={({ startDrag, cancelDrag, disabled }) => <CButton draggable={!disabled}
         disabled={disabled} onDragEnd={cancelDrag} onDragStart={event => startDrag({
@@ -176,7 +176,7 @@ export default function ResourceSchedule() {
 打开侧栏的资源选择框可按名称搜索或加载下一页。日程中的西仓通过 ID 单独加载，即使未翻到对应页也会显示名称。
 
 ```tsx
-import type { SchedulerRequestResources, SchedulerResolveResources } from "@cedar-design/ui-react/scheduler";
+import type { SchedulerProps, SchedulerRequestResources } from "@cedar-design/ui-react/scheduler";
 
 const directory = [
   { id: "north", label: "北仓" },
@@ -185,7 +185,7 @@ const directory = [
 ];
 const shifts = [{ id: "delivery", title: "入库排班", start: "2026-06-09T09:00", end: "2026-06-09T10:00", resourceIds: ["west"] }];
 
-const resolveResources: SchedulerResolveResources = async (ids, { signal }) => {
+const resolveResources: NonNullable<SchedulerProps["resolveResources"]> = async (ids, { signal }) => {
   signal.throwIfAborted();
   return directory.filter(resource => ids.includes(resource.id));
 };
@@ -224,7 +224,7 @@ const dependencies = [{ id: "handover-after-audit", fromId: "audit", toId: "hand
 export default function RoomTimeline() {
   const [rtl, setRtl] = useState(false);
   return <>
-    <CCheckbox checked={rtl} onValueChange={value => setRtl(value === true)}>从右向左排列</CCheckbox>
+    <CCheckbox checked={rtl} onChange={value => setRtl(value === true)}>从右向左排列</CCheckbox>
     <CScheduler dir={rtl ? "rtl" : "ltr"} defaultDate="2026-06-09" defaultMode="resource-timeline" defaultScale="hour"
     resources={resources} dependencies={dependencies} defaultValue={shifts} virtualListProps={{ height: 240, estimatedSize: 64, buffer: 3 }} showSidebar={false} />
   </>;
@@ -245,7 +245,7 @@ function ShiftForm({ event, errorMessage, pending, readonly, save, close }: Sche
   const [title, setTitle] = useState(event.title);
   return <CForm layout="vertical" onSubmit={() => save({ ...event, title })}>
     <CFormItem label="班次名称">
-      <CInput value={title} disabled={pending || readonly} onValueChange={value => setTitle(value ?? "")} />
+      <CInput value={title} disabled={pending || readonly} onChange={value => setTitle(value ?? "")} />
     </CFormItem>
     {errorMessage && <CAlert status="danger">{errorMessage}</CAlert>}
     <CSpace>

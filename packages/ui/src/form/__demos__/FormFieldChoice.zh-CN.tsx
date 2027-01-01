@@ -52,7 +52,7 @@ export default function FormFieldChoice() {
           size="sm"
           value={editMode}
           editMode="direct"
-          onValueChange={mode => {
+          onChange={mode => {
             if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
           }}
         />
@@ -61,13 +61,13 @@ export default function FormFieldChoice() {
         <CFormItem field="enabled" label="启用">
           <CSwitch
             value={model.enabled}
-            onValueChange={enabled => setModel(previous => ({ ...previous, enabled: enabled === true }))}
+            onChange={enabled => setModel(previous => ({ ...previous, enabled: enabled === true }))}
           />
         </CFormItem>
         <CFormItem field="agreed" label="确认状态">
           <CCheckbox
             checked={model.agreed}
-            onValueChange={agreed => setModel(previous => ({ ...previous, agreed: agreed === true }))}
+            onChange={agreed => setModel(previous => ({ ...previous, agreed: agreed === true }))}
           >
             已阅读说明
           </CCheckbox>
@@ -76,14 +76,14 @@ export default function FormFieldChoice() {
           <CCheckboxGroup
             options={choices}
             value={model.teams}
-            onValueChange={teams => setModel(previous => ({ ...previous, teams: teams ?? [] }))}
+            onChange={teams => setModel(previous => ({ ...previous, teams: teams ?? [] }))}
           />
         </CFormItem>
         <CFormItem field="role" label="所属部门">
           <CRadioGroup
             options={choices}
             value={model.role}
-            onValueChange={role => setModel(previous => ({ ...previous, role }))}
+            onChange={role => setModel(previous => ({ ...previous, role }))}
           />
         </CFormItem>
       </CForm>

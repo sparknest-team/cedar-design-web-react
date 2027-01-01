@@ -31,7 +31,7 @@ export default function DateRangeAppearance() {
             size="sm"
             options={[...editModes]}
             value={editMode}
-            onValueChange={(next) => setEditMode(next as typeof editMode)}
+            onChange={(next) => setEditMode(next as typeof editMode)}
           />
         </CFormItem>
         <CFormItem layout="vertical" size="sm" label="variant">
@@ -41,7 +41,7 @@ export default function DateRangeAppearance() {
             size="sm"
             options={[...variants]}
             value={variant}
-            onValueChange={(next) => setVariant(next as typeof variant)}
+            onChange={(next) => setVariant(next as typeof variant)}
           />
         </CFormItem>
         <CFormItem layout="vertical" size="sm" label="size">
@@ -51,7 +51,7 @@ export default function DateRangeAppearance() {
             size="sm"
             options={[...sizes]}
             value={size}
-            onValueChange={(next) => setSize(next as typeof size)}
+            onChange={(next) => setSize(next as typeof size)}
           />
         </CFormItem>
         <CFormItem layout="vertical" size="sm" label="status">
@@ -61,7 +61,7 @@ export default function DateRangeAppearance() {
             size="sm"
             options={[...statuses]}
             value={status}
-            onValueChange={(next) => setStatus(next as typeof status)}
+            onChange={(next) => setStatus(next as typeof status)}
           />
         </CFormItem>
       </CForm>
@@ -73,7 +73,7 @@ export default function DateRangeAppearance() {
         aria-label="Compare configuration"
         options={["variant", "size", "status", "editMode"]}
         value={axis}
-        onValueChange={(next) => setAxis(String(next))}
+        onChange={(next) => setAxis(String(next))}
       />
       <div
         style={{
@@ -97,7 +97,7 @@ export default function DateRangeAppearance() {
               status={sample.status}
               valueFormat="YYYY-MM-DD"
               value={value}
-              onValueChange={(next) =>
+              onChange={(next) =>
                 setValue(Array.isArray(next) ? next.map((item) => (typeof item === "string" ? item : "")) : [])
               }
             />

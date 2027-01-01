@@ -25,13 +25,13 @@ export default function ItemLabelIndependent() {
       <CNavMenu aria-label="Independent active filter triggers" mode="horizontal">
         <CNavMenuItem
           value={category}
-          onValueChange={setCategory}
+          onChange={setCategory}
           label="Select category"
           options={categories}
         />
         <CNavMenuItem
           value={region}
-          onValueChange={setRegion}
+          onChange={setRegion}
           label="Select region"
           options={regions}
         />

@@ -111,7 +111,7 @@ export default function CrossFieldSubmit() {
           <CInput
             id={`${id}-source`}
             value={model.source}
-            onValueChange={source => {
+            onChange={source => {
               const nextSource = source ?? "";
               sourceRef.current = nextSource;
               setModel(previous => ({ ...previous, source: nextSource }));
@@ -129,7 +129,7 @@ export default function CrossFieldSubmit() {
           <CInput
             id={`${id}-confirmation`}
             value={model.confirmation}
-            onValueChange={confirmation => setModel(previous => ({ ...previous, confirmation: confirmation ?? "" }))}
+            onChange={confirmation => setModel(previous => ({ ...previous, confirmation: confirmation ?? "" }))}
           />
         </CFormItem>
         <CSpace wrap>
@@ -142,7 +142,7 @@ export default function CrossFieldSubmit() {
       <CSpace wrap align="center">
         <CCheckbox
           checked={paused}
-          onValueChange={value => {
+          onChange={value => {
             const next = value === true;
             pausedRef.current = next;
             setPaused(next);

@@ -23,7 +23,7 @@ export default function FormClearTrigger() {
           value={keyword}
           clearable
           placeholder="清空后立即校验"
-          onValueChange={value => setKeyword(value ?? "")}
+          onChange={value => setKeyword(value ?? "")}
         />
       </CFormItem>
       <CSpace>

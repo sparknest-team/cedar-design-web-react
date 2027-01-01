@@ -11,12 +11,12 @@ export default function SelectChildOptions() {
   return (
     <CSpace direction="column">
       <CSpace>
-        <CCheckbox checked={multiple} onValueChange={next => {
+        <CCheckbox checked={multiple} onChange={next => {
           setMultiple(next === true);
           setValue(next === true ? [] : undefined);
         }}>多选</CCheckbox>
-        <CCheckbox checked={filterable} onValueChange={next => setFilterable(next === true)}>允许搜索</CCheckbox>
-        <CCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>禁用研发选项</CCheckbox>
+        <CCheckbox checked={filterable} onChange={next => setFilterable(next === true)}>允许搜索</CCheckbox>
+        <CCheckbox checked={disabled} onChange={next => setDisabled(next === true)}>禁用研发选项</CCheckbox>
         <CButton onClick={() => setValue(multiple ? [] : undefined)}>清空选择</CButton>
       </CSpace>
       <CSelect
@@ -27,7 +27,7 @@ export default function SelectChildOptions() {
         filterable={filterable}
         clearable
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
       >
         <CSelect.OptGroup label="研发组" renderLabel={() => <CTag>研发组插槽</CTag>}>
           <CSelect.Option

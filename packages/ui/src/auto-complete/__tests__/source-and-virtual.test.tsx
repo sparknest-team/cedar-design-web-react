@@ -222,7 +222,7 @@ it.each(["queued", "running"] as const)("resets a discarded %s search when reope
   const selected = vi.fn(), changed = vi.fn();
   const field = (open: boolean) => <AutoComplete aria-label="Destination" editMode="click"
     open={open} defaultValue="Depot" needConfirm options={options} searchDelay={100}
-    onSelect={selected} onValueChange={changed} />;
+    onSelect={selected} onChange={(val) => changed(val)} />;
   const view = render(field(true));
   const input = () => screen.getByRole<HTMLInputElement>("combobox", {name:"Destination"});
   await act(async () => { jobs[0].complete(["Initial depot"]); });

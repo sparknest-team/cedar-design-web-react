@@ -1,21 +1,21 @@
 import { useState } from "react";
 
 export default function MultiSlides() {
-  const [current, setCurrent] = useState(1);
-  const [proposal, setProposal] = useState(1);
+  const [current, setCurrent] = useState(0);
+  const [proposal, setProposal] = useState(0);
   const [changes, setChanges] = useState(0);
   const [accept, setAccept] = useState(true);
   const [loop, setLoop] = useState(true);
 
-  function update(value: number) {
-    setProposal(value);
-    if (accept) setCurrent(value);
+  function update(index: number) {
+    setProposal(index);
+    if (accept) setCurrent(index);
   }
 
   return (
     <section className="multi-slides-demo">
-      <CCheckbox checked={accept} onValueChange={v => setAccept(v === true)}>Accept changes</CCheckbox>
-      <CCheckbox checked={loop} onValueChange={v => setLoop(v === true)}>Loop</CCheckbox>
+      <CCheckbox checked={accept} onChange={v => setAccept(v === true)}>Accept changes</CCheckbox>
+      <CCheckbox checked={loop} onChange={v => setLoop(v === true)}>Loop</CCheckbox>
       <p role="status">
         Current: {current} · Proposal: {proposal} · Changes: {changes}
       </p>
@@ -27,8 +27,10 @@ export default function MultiSlides() {
         loop={loop}
         draggable
         keyboard
-        onValueChange={update}
-        onChange={() => setChanges(count => count + 1)}
+        onChange={(next) => {
+          update(next);
+          setChanges(count => count + 1);
+        }}
       >
         {[1, 2, 3, 4, 5, 6].map(i => (
           <CCarousel.Item key={i}>

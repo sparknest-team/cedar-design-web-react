@@ -8,7 +8,7 @@ export default function SelectOpenTarget() {
     <CSpace direction="column" align="stretch">
       <CRadioGroup
         value={target}
-        onValueChange={(next) => setTarget(next === "field" ? "field" : "icon")}
+        onChange={(next) => setTarget(next === "field" ? "field" : "icon")}
         options={[
           { label: "Whole field", value: "field" },
           { label: "Suffix icon only", value: "icon" },
@@ -17,14 +17,14 @@ export default function SelectOpenTarget() {
       <label>
         <CSwitch
           value={editable}
-          onValueChange={(next) => setEditable(next === true)}
+          onChange={(next) => setEditable(next === true)}
         />{" "}
         Allow editing / search
       </label>
       <CFormItem layout="vertical" hideLabel>
         <CSelect
           value={value}
-          onValueChange={(next) =>
+          onChange={(next) =>
             setValue(typeof next === "string" ? next : "")
           }
           editMode="direct"

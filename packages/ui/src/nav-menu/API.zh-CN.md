@@ -30,7 +30,7 @@
 | `rootIndent` | 纵向根节点基础内边距像素值。 | `number` | `12` |
 | `collapsedWidth` | 纵向折叠态下的导航宽度（像素）。 | `number` | `56` |
 | `iconSize` | 菜单图标尺寸（像素）。 | `number` | `20` |
-| `nodeProps` | 根据节点渲染上下文 `{ option, active, expanded, level }` 为选项节点注入原生 DOM 属性。 | `(context: NavMenuRenderContext) => HTMLAttributes<HTMLDivElement>` | - |
+| `nodeProps` | 根据节点渲染上下文 `{ option, active, expanded, level }` 为选项节点注入原生 DOM 属性。 | `(context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => HTMLAttributes<HTMLDivElement>` | - |
 | `popupContainer` | 折叠态、横向子菜单及内部入口弹层的默认挂载容器。 | `PopupContainer`（`string \| HTMLElement \| false`） | - |
 | `popupClass` | 弹层附加样式类名。 | `string` | - |
 
@@ -39,16 +39,16 @@
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
 | `children` | `ReactNode` | 通过 `NavMenu.Item`（`NavMenuItem`）声明顶层业务入口列表。 |
-| `renderLabel` | `(context: NavMenuRenderContext) => ReactNode` | 根据 `{ option, active, expanded, level }` 自定义菜单节点标签。 |
-| `renderIcon` | `(context: NavMenuRenderContext) => ReactNode` | 根据 `{ option, active, expanded, level }` 自定义菜单节点图标。 |
-| `renderExtra` | `(context: NavMenuRenderContext) => ReactNode` | 根据 `{ option, active, expanded, level }` 自定义菜单节点尾部附加内容。 |
+| `renderLabel` | `(context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode` | 根据 `{ option, active, expanded, level }` 自定义菜单节点标签。 |
+| `renderIcon` | `(context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode` | 根据 `{ option, active, expanded, level }` 自定义菜单节点图标。 |
+| `renderExtra` | `(context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode` | 根据 `{ option, active, expanded, level }` 自定义菜单节点尾部附加内容。 |
 
 ### NavMenu Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
 | `onActiveItemChange` | `(key: NavMenuKey \| null) => void` | 激活的 `NavMenu.Item` 业务入口变化时触发。 |
-| `onValueChange` | `(key: NavMenuKey) => void` | 选中的树形末级菜单项键值变化时触发。 |
+| `onChange` | `(key: NavMenuKey) => void` | 选中的树形末级菜单项键值变化时触发。 |
 | `onSelect` | `(key: NavMenuKey, option: NavMenuOption, event: Event) => void` | 选中树形菜单项时触发，接收键值、原始选项对象和触发事件。 |
 | `onExpandedKeysChange` | `(keys: NavMenuKey[]) => void` | 展开的子菜单键值集合变化时触发。 |
 | `onCollapsedChange` | `(collapsed: boolean) => void` | 纵向折叠状态变化时触发。 |
@@ -95,18 +95,18 @@
 
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
-| `label` | `ReactNode \| ((context: NavMenuRenderContext) => ReactNode)` | 业务入口触发按钮展示文案（未提供 `children` 时使用）。 |
+| `label` | `ReactNode \| ((context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode)` | 业务入口触发按钮展示文案（未提供 `children` 时使用）。 |
 | `children` | `ReactNode \| ((scope: NavMenuItemSlotProps) => ReactNode)` | 业务入口触发区自定义内容或作用域渲染函数。 |
 | `content` | `ReactNode \| ((scope: NavMenuItemSlotProps) => ReactNode)` | 自定义入口弹出业务面板内容或作用域渲染函数。 |
-| `renderOptionLabel` | `(context: NavMenuRenderContext) => ReactNode` | 自定义入口面板内 `options` 节点的标签渲染。 |
-| `renderOptionIcon` | `(context: NavMenuRenderContext) => ReactNode` | 自定义入口面板内 `options` 节点的图标渲染。 |
-| `renderOptionExtra` | `(context: NavMenuRenderContext) => ReactNode` | 自定义入口面板内 `options` 节点的附加内容渲染。 |
+| `renderOptionLabel` | `(context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode` | 自定义入口面板内 `options` 节点的标签渲染。 |
+| `renderOptionIcon` | `(context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode` | 自定义入口面板内 `options` 节点的图标渲染。 |
+| `renderOptionExtra` | `(context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode` | 自定义入口面板内 `options` 节点的附加内容渲染。 |
 
 ### NavMenuItem Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(key: NavMenuKey \| null) => void` | 观察入口建议更新的选中键值。 |
+| `onChange` | `(key: NavMenuKey \| null) => void` | 观察入口建议更新的选中键值。 |
 | `onSelect` | `(key: NavMenuKey \| null, option?: NavMenuOption, event?: Event) => void` | 入口内发生选择时触发，接收选中的键、对应的原始选项（存在时）和触发事件。 |
 | `onOpenChange` | `(open: boolean) => void` | 入口弹层展开状态变化时触发。 |
 
@@ -135,11 +135,8 @@ import {
   type NavMenuItemProps,
   type NavMenuItemSlotProps,
   type NavMenuKey,
-  type NavMenuMode,
   type NavMenuOption,
-  type NavMenuPopupLayout,
   type NavMenuProps,
-  type NavMenuRenderContext,
 } from '@cedar-design/ui-react'
 ```
 

@@ -13,7 +13,7 @@ export default function StepsContentPlacement() {
         style={{ marginBottom: 16 }}
         value={status}
         options={statuses}
-        onValueChange={(value) => setStatus(value as StepStatus)}
+        onChange={(value) => setStatus(value as StepStatus)}
       />
       <CSteps status={status} contentPlacement="bottom">
         <CSteps.Step title="Succeeded" description="This is a description" />

@@ -19,10 +19,10 @@ export default function Form() {
       <CDialog open={open} onOpenChange={setOpen} title="Dialog Form" beforeClose={beforeClose}>
         <CForm model={values}>
           <CFormItem field="name" label="Name">
-            <CInput value={values.name} onValueChange={name => setValues(previous => ({ ...previous, name: name ?? "" }))} />
+            <CInput value={values.name} onChange={name => setValues(previous => ({ ...previous, name: name ?? "" }))} />
           </CFormItem>
           <CFormItem field="post" label="Post">
-            <CSelect value={values.post} onValueChange={post => setValues(previous => ({ ...previous, post: String(post ?? "") }))}>
+            <CSelect value={values.post} onChange={post => setValues(previous => ({ ...previous, post: String(post ?? "") }))}>
               <COption value="post1">Post1</COption>
               <COption value="post2">Post2</COption>
               <COption value="post3">Post3</COption>

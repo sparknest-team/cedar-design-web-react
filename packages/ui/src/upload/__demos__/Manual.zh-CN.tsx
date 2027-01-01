@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type {
-  UploadCustomRequest,
   UploadFileItem,
   UploadInstance,
-  UploadProgressEvent,
+  UploadProps,
 } from "@cedar-design/ui-react/upload";
 
 export default function Manual() {
@@ -43,43 +42,44 @@ export default function Manual() {
     ]);
   }
 
-  const request: UploadCustomRequest = ({ file, onProgress, onSuccess, onError }) => {
-    const attempt = (attempts.current.get(file.uid) ?? 0) + 1;
-    attempts.current.set(file.uid, attempt);
-    const reject = failOnce && attempt === 1;
-    let percent = 0;
-    const timer = setInterval(() => {
-      percent += 10;
-      onProgress({ percent } as UploadProgressEvent);
-      if (percent >= 100) {
-        stop();
-        if (reject) {
-          onError(new Error("模拟上传失败，请重试"));
-        } else {
-          onSuccess({ ok: true });
+  const request: NonNullable<UploadProps["request"]> = (file, { signal, onProgress }) =>
+    new Promise((resolve, reject) => {
+      const attempt = (attempts.current.get(file.uid) ?? 0) + 1;
+      attempts.current.set(file.uid, attempt);
+      const shouldReject = failOnce && attempt === 1;
+      let percent = 0;
+      const timer = setInterval(() => {
+        percent += 10;
+        onProgress(percent);
+        if (percent >= 100) {
+          stop();
+          if (shouldReject) {
+            reject(new Error("模拟上传失败，请重试"));
+          } else {
+            resolve({ ok: true });
+          }
         }
+      }, 150);
+      function stop() {
+        clearInterval(timer);
+        timers.current.delete(timer);
       }
-    }, 150);
-    function stop() {
-      clearInterval(timer);
-      timers.current.delete(timer);
-    }
-    timers.current.add(timer);
-    return { abort: stop };
-  };
+      signal.addEventListener("abort", stop, { once: true });
+      timers.current.add(timer);
+    });
 
   return (
     <CSpace direction="column">
-      <CCheckbox checked={failOnce} onValueChange={(next) => setFailOnce(next === true)}>
+      <CCheckbox checked={failOnce} onChange={(next) => setFailOnce(next === true)}>
         模拟首次失败
       </CCheckbox>
       <CUpload
         ref={uploader}
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         multiple
         autoUpload={false}
-        customRequest={request}
+        request={request}
       />
       <CSpace wrap>
         <CButton onClick={addSample}>加入示例文件</CButton>

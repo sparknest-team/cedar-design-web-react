@@ -30,7 +30,7 @@ Retained `NavMenu` and `NavMenuItem` handles always read the latest committed pr
 | `rootIndent` | Base horizontal padding in pixels for root-level vertical nodes. | `number` | `12` |
 | `collapsedWidth` | Width in pixels when vertically collapsed. | `number` | `56` |
 | `iconSize` | Icon size in pixels. | `number` | `20` |
-| `nodeProps` | Supplies custom DOM attributes for each option node from `{ option, active, expanded, level }`. | `(context: NavMenuRenderContext) => HTMLAttributes<HTMLDivElement>` | - |
+| `nodeProps` | Supplies custom DOM attributes for each option node from `{ option, active, expanded, level }`. | `(context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => HTMLAttributes<HTMLDivElement>` | - |
 | `popupContainer` | Default portal mount target for collapsed/horizontal submenus and child item popups. | `PopupContainer` (`string \| HTMLElement \| false`) | - |
 | `popupClass` | Additional class name applied to floating submenu panels. | `string` | - |
 
@@ -39,16 +39,16 @@ Retained `NavMenu` and `NavMenuItem` handles always read the latest committed pr
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `children` | `ReactNode` | Renders `NavMenu.Item` (`NavMenuItem`) business entries. |
-| `renderLabel` | `(context: NavMenuRenderContext) => ReactNode` | Customizes option labels from `{ option, active, expanded, level }`. |
-| `renderIcon` | `(context: NavMenuRenderContext) => ReactNode` | Customizes option icons from `{ option, active, expanded, level }`. |
-| `renderExtra` | `(context: NavMenuRenderContext) => ReactNode` | Customizes option trailing extra content from `{ option, active, expanded, level }`. |
+| `renderLabel` | `(context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode` | Customizes option labels from `{ option, active, expanded, level }`. |
+| `renderIcon` | `(context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode` | Customizes option icons from `{ option, active, expanded, level }`. |
+| `renderExtra` | `(context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode` | Customizes option trailing extra content from `{ option, active, expanded, level }`. |
 
 ### NavMenu Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
 | `onActiveItemChange` | `(key: NavMenuKey \| null) => void` | Fires when the active `NavMenu.Item` business entry changes. |
-| `onValueChange` | `(key: NavMenuKey) => void` | Fires when the selected leaf option key changes. |
+| `onChange` | `(key: NavMenuKey) => void` | Fires when the selected leaf option key changes. |
 | `onSelect` | `(key: NavMenuKey, option: NavMenuOption, event: Event) => void` | Fires when an option is selected, receiving its key, original option record, and event. |
 | `onExpandedKeysChange` | `(keys: NavMenuKey[]) => void` | Fires when the expanded branch keys change. |
 | `onCollapsedChange` | `(collapsed: boolean) => void` | Fires when the vertical collapse state changes. |
@@ -95,18 +95,18 @@ Access imperative controls via `ref` (`NavMenuInstance` / `NavMenuExpose`).
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
-| `label` | `ReactNode \| ((context: NavMenuRenderContext) => ReactNode)` | Entry trigger label used when `children` is omitted. |
+| `label` | `ReactNode \| ((context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode)` | Entry trigger label used when `children` is omitted. |
 | `children` | `ReactNode \| ((scope: NavMenuItemSlotProps) => ReactNode)` | Custom entry trigger content or render function. |
 | `content` | `ReactNode \| ((scope: NavMenuItemSlotProps) => ReactNode)` | Custom business panel rendered inside the entry popup. |
-| `renderOptionLabel` | `(context: NavMenuRenderContext) => ReactNode` | Customizes option labels inside the entry's `options` tree. |
-| `renderOptionIcon` | `(context: NavMenuRenderContext) => ReactNode` | Customizes option icons inside the entry's `options` tree. |
-| `renderOptionExtra` | `(context: NavMenuRenderContext) => ReactNode` | Customizes option trailing content inside the entry's `options` tree. |
+| `renderOptionLabel` | `(context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode` | Customizes option labels inside the entry's `options` tree. |
+| `renderOptionIcon` | `(context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode` | Customizes option icons inside the entry's `options` tree. |
+| `renderOptionExtra` | `(context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode` | Customizes option trailing content inside the entry's `options` tree. |
 
 ### NavMenuItem Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(key: NavMenuKey \| null) => void` | Observes the proposed item value when selection changes. |
+| `onChange` | `(key: NavMenuKey \| null) => void` | Observes the proposed item value when selection changes. |
 | `onSelect` | `(key: NavMenuKey \| null, option?: NavMenuOption, event?: Event) => void` | Fires on selection with the selected key, original option record when present, and event. |
 | `onOpenChange` | `(open: boolean) => void` | Fires when entry popup visibility requests an update. |
 
@@ -135,11 +135,8 @@ import {
   type NavMenuItemProps,
   type NavMenuItemSlotProps,
   type NavMenuKey,
-  type NavMenuMode,
   type NavMenuOption,
-  type NavMenuPopupLayout,
   type NavMenuProps,
-  type NavMenuRenderContext,
 } from '@cedar-design/ui-react'
 ```
 

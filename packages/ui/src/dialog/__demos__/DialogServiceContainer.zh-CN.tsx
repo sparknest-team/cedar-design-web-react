@@ -14,7 +14,7 @@ function Draft({ move }: { move: (next: Target) => void }) {
   return (
     <div>
       <p>当前挂载区域： {target}</p>
-      <CInput editMode="direct" aria-label="服务草稿" value={text} onValueChange={value => setText(value ?? "")} />
+      <CInput editMode="direct" aria-label="服务草稿" value={text} onChange={value => setText(value ?? "")} />
       <p>切换挂载区域后，输入草稿仍保留。</p>
       <CButton onClick={() => relocate("A")}>移动到 A</CButton>
       <CButton onClick={() => relocate("B")}>移动到 B</CButton>

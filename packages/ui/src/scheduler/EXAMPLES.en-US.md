@@ -1,4 +1,4 @@
-Display and edit scheduled events across calendar and resource views. Resources such as people, equipment, or rooms are optional; built-in editing and resource filtering work alongside controlled (`value` + `onValueChange`) or uncontrolled (`defaultValue`) event state, while Calendar continues to handle lightweight date display and selection.
+Display and edit scheduled events across calendar and resource views. Resources such as people, equipment, or rooms are optional; built-in editing and resource filtering work alongside controlled (`value` + `onChange`) or uncontrolled (`defaultValue`) event state, while Calendar continues to handle lightweight date display and selection.
 
 | Goal | Where to start |
 | --- | --- |
@@ -206,7 +206,7 @@ Open a booking from the calendar or drop a template. A separate form handles edi
 
 `onTransaction(events, context)` and `onTransactionError(error, context)` report transaction outcomes, where `context` includes `action` (`'change' \| 'undo' \| 'redo'`), `changes`, `previousValue`, and `value`. Single-item `onChange` / `onChangeError` only fire when a transaction contains one change.
 
-Use `beforeTransaction` to persist single, batch, undo, and redo operations atomically; configuring only `beforeChange` handles single changes and rejects multi-item transactions with `transaction-hook-required`. In controlled mode (`value` + `onValueChange`), history records after the parent accepts the proposed snapshot, and external rewrites or updates clear local history.
+Use `beforeTransaction` to persist single, batch, undo, and redo operations atomically; configuring only `beforeChange` handles single changes and rejects multi-item transactions with `transaction-hook-required`. In controlled mode (`value` + `onChange`), history records after the parent accepts the proposed snapshot, and external rewrites or updates clear local history.
 
 ### Interaction Completion
 

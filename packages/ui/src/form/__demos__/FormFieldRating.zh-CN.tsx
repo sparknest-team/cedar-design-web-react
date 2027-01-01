@@ -39,7 +39,7 @@ export default function FormFieldRating() {
           size="sm"
           value={editMode}
           editMode="direct"
-          onValueChange={mode => {
+          onChange={mode => {
             if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
           }}
         />
@@ -48,13 +48,13 @@ export default function FormFieldRating() {
         <CFormItem field="progress" label="进度">
           <CSlider
             value={model.progress}
-            onValueChange={progress => setModel(previous => ({ ...previous, progress }))}
+            onChange={progress => setModel(previous => ({ ...previous, progress }))}
           />
         </CFormItem>
         <CFormItem field="score" label="评分">
           <CRate
             value={model.score}
-            onValueChange={score => setModel(previous => ({ ...previous, score }))}
+            onChange={score => setModel(previous => ({ ...previous, score }))}
           />
         </CFormItem>
       </CForm>

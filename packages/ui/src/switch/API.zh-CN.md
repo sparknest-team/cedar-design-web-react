@@ -1,6 +1,6 @@
 ## API
 
-从 `@cedar-design/ui-react/switch` 导入 `Switch`、`SwitchProps`、`SwitchValue`、`SwitchSize`、`SwitchVariant`、`SwitchInstance`、`SwitchBeforeChange`。按需样式入口为 `@cedar-design/ui-react/switch/style`。
+从 `@cedar-design/ui-react/switch` 导入 `Switch`、`SwitchProps`、`SwitchValue`、`SwitchSize`、`SwitchVariant`、`SwitchInstance`。按需样式入口为 `@cedar-design/ui-react/switch/style`。
 
 在 `onClick` 中调用 `event.preventDefault()` 会取消本次切换（鼠标点击、`Enter` 和空格键激活均适用），取消后不会执行 `beforeChange`。渲染到开关按钮 DOM 外的 Portal 内容可独立接收点击、按键和焦点事件。
 
@@ -25,7 +25,7 @@
 | `readOnly` | 是否只读；只读状态下阻止值切换，但仍可聚焦并触发 `onClick` 通知。 | `boolean` | `false` |
 | `loading` | 是否处于加载状态；加载时阻止激活，并用加载指示器替换滑块图标。 | `boolean` | `false` |
 | `aria-label` | 无可见关联标签时的纯图标开关无障碍名称。 | `string` | `-` |
-| `beforeChange` | 切换前拦截函数，签名为 `(payload: { value: SwitchValue; previousValue: SwitchValue \| null }, done: (allowed?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => boolean \| void \| Promise<boolean \| void>`。可同步返回布尔值、返回 Promise 或调用 `done` 完成检查；返回 `false` 或拒绝时取消切换，等待期间阻止重复激活。 | `SwitchBeforeChange` | `-` |
+| `beforeChange` | 切换前拦截函数，签名为 `(payload: { value: SwitchValue; previousValue: SwitchValue \| null }, done: (allowed?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => boolean \| void \| Promise<boolean \| void>`。可同步返回布尔值、返回 Promise 或调用 `done` 完成检查；返回 `false` 或拒绝时取消切换，等待期间阻止重复激活。 | `(payload: { value: SwitchValue; previousValue: SwitchValue \| null }, done: (allowed?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => boolean \| void \| Promise<boolean \| void>` | `-` |
 | `editMode` | 字段编辑模式；`click` 或 `dblclick` 启用延迟弹层编辑。弹层打开后连续操作会逐次更新最新草稿；取消弹层后，已排队的点击和按键事件会被丢弃。 | `'direct' \| 'click' \| 'dblclick'` | `'direct'` |
 | `open` | 延迟编辑模式下弹层的受控展开状态。 | `boolean` | `-` |
 | `defaultOpen` | 延迟编辑模式下弹层的非受控初始展开状态。 | `boolean` | `false` |
@@ -52,8 +52,7 @@
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
 | `onClick` | `(event: MouseEvent<HTMLButtonElement> \| KeyboardEvent<HTMLButtonElement>) => void` | 允许的指针点击或键盘（`Enter` / 空格）激活时首先触发。输入法组字期间，`Enter` 和空格交由输入法处理，不触发开关激活。 |
-| `onValueChange` | `(value: SwitchValue \| null) => void` | 新值通过拦截并被接受后触发，先于 `onChange` 调用。 |
-| `onChange` | `(value: SwitchValue \| null, event: Event) => void` | 新值被接受后在 `onValueChange` 之后触发，同时接收触发切换的原生事件。 |
+| `onChange` | `(value: SwitchValue \| null, event: Event) => void` | 新值被接受后同时接收触发切换的原生事件。 |
 | `onOpenChange` | `(open: boolean) => void` | 延迟编辑弹层请求打开或关闭时触发。 |
 | `onFocus` | `(event: FocusEvent<HTMLButtonElement>) => void` | 开关按钮获得焦点时触发（忽略按钮外 Portal 冒泡事件）。 |
 | `onBlur` | `(event: FocusEvent<HTMLButtonElement>) => void` | 开关按钮失去焦点时触发（忽略按钮外 Portal 冒泡事件）。 |
@@ -67,7 +66,6 @@
 ```ts
 import {
   Switch,
-  type SwitchBeforeChange,
   type SwitchInstance,
   type SwitchProps,
   type SwitchShape,
@@ -80,7 +78,7 @@ import {
 ```ts
 export type SwitchValue = string | number | boolean
 export type SwitchSize = "sm" | "md" | "lg"
-export type SwitchShape = ControlShape
+export type SwitchShape = "square" | "round"
 export type SwitchVariant = (typeof switchVariants)[number]
 export type SwitchInstance = HTMLButtonElement
 ```

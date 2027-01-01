@@ -29,13 +29,13 @@ export default function SelectRange() {
             { label: "拖选排期", value: "week" },
             { label: "查看月历更多日程", value: "month" },
           ]}
-          onValueChange={(next) => {
+          onChange={(next) => {
             if (next === "week" || next === "month") setMode(next);
           }}
         />
         <CScheduler
           value={events}
-          onValueChange={setEvents}
+          onChange={setEvents}
           mode={mode}
           onModeChange={setMode}
           defaultDate="2026-09-22"

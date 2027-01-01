@@ -14,7 +14,7 @@ In multiple selection, a positive `maxTagCount` limits the visible tags. The fie
 
 The field inherits `size` and `status` from the form. Set `border={false}` for the standard field style. Set `loading` with `loadingMode="line"` to show progress along the field line.
 
-Use `onValueChange` to update a controlled selection. When you also supply `onChange`, both callbacks receive the same value in that order. Canceling a draft that requires confirmation skips both callbacks.
+Use `onChange` to update a controlled selection. When you also supply `onChange`, both callbacks receive the same value in that order. Canceling a draft that requires confirmation skips both callbacks.
 
 Use `prefix` and `suffix` for field content, `renderLabel` for each selected depot, or `renderSelected` for the entire selection. `renderArrowIcon` receives the input focus and panel state. An open searchable panel shows `renderSearchIcon`. Spread the `buttonProps` from `renderClearIcon` onto a custom clear button. Use `loadingIcon` for the field and `renderLoader` for the panel.
 

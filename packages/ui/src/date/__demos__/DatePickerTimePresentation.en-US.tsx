@@ -7,7 +7,7 @@ export default function DatePickerTimePresentation() {
 
   return (
     <CSpace direction="column" size={12}>
-      <CCheckbox checked={use12Hours} onValueChange={(next) => setUse12Hours(next === true)}>12-hour clock</CCheckbox>
+      <CCheckbox checked={use12Hours} onChange={(next) => setUse12Hours(next === true)}>12-hour clock</CCheckbox>
       <CDatePicker
         value="2025-01-05 13:30"
         showTime

@@ -39,7 +39,7 @@ export default function ReadAsyncMentions() {
       <p>Select @xiaoming, search @lisi, then switch to reading mode.</p>
       <CMention
         value={content}
-        onValueChange={setContent}
+        onChange={setContent}
         atomic
         type="textarea"
         options={searchPeople}

@@ -53,7 +53,7 @@ export default function VirtualScheduleDemo() {
         </CSpace>
         <CScheduler
           value={events}
-          onValueChange={setEvents}
+          onChange={setEvents}
           resourceFilters={filters}
           onResourceFiltersChange={setFilters}
           resources={resources}

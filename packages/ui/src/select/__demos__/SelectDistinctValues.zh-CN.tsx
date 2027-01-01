@@ -18,7 +18,7 @@ export default function SelectDistinctValues() {
         clearable
         options={devices}
         value={ids}
-        onValueChange={next => setIds(Array.isArray(next) ? next.filter(id => typeof id === "number") : [])}
+        onChange={next => setIds(Array.isArray(next) ? next.filter(id => typeof id === "number") : [])}
       />
       <span>已选 ID：{ids.join(", ") || "无"}</span>
     </CSpace>

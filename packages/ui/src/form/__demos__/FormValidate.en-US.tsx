@@ -42,7 +42,7 @@ export default function FormValidate() {
         <CInput
           value={form.name}
           placeholder="Please enter your username..."
-          onValueChange={name => setForm(previous => ({ ...previous, name: name ?? "" }))}
+          onChange={name => setForm(previous => ({ ...previous, name: name ?? "" }))}
         />
       </CFormItem>
       <CFormItem
@@ -56,7 +56,7 @@ export default function FormValidate() {
         <CInputNumber
           value={form.age}
           placeholder="Please enter your age..."
-          onValueChange={age => setForm(previous => ({ ...previous, age }))}
+          onChange={age => setForm(previous => ({ ...previous, age }))}
         />
       </CFormItem>
       <CFormItem
@@ -68,7 +68,7 @@ export default function FormValidate() {
           value={form.date}
           valueFormat="YYYY-MM-DD"
           placeholder="Please select a date..."
-          onValueChange={date => setForm(previous => ({ ...previous, date }))}
+          onChange={date => setForm(previous => ({ ...previous, date }))}
         />
       </CFormItem>
       <CFormItem
@@ -80,7 +80,7 @@ export default function FormValidate() {
           value={form.section}
           placeholder="Please select..."
           clearable
-          onValueChange={section => setForm(previous => ({ ...previous, section: typeof section === "string" ? section : "" }))}
+          onChange={section => setForm(previous => ({ ...previous, section: typeof section === "string" ? section : "" }))}
         >
           <COption value="section one">Section One</COption>
           <COption value="section two">Section Two</COption>

@@ -24,20 +24,20 @@ export default function DateRangeEntryBoundary() {
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
           value={fieldValue}
-          onValueChange={setFieldValue}
+          onChange={setFieldValue}
           dayStartOfWeek={1}
         />
       </div>
       <div>
         <p>范围面板：日历从周一开始，点击确认后才提交。</p>
-        <CCheckbox checked={blockEnd20} onValueChange={(next) => setBlockEnd20(next === true)}>
+        <CCheckbox checked={blockEnd20} onChange={(next) => setBlockEnd20(next === true)}>
           禁用20日结束（不改已提交值）
         </CCheckbox>
         <CDateRangePicker
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
           value={panelValue}
-          onValueChange={setPanelValue}
+          onChange={setPanelValue}
           dayStartOfWeek={1}
           disableConfirm={false}
           disabledDate={(date, side) => side === "end" && blockEnd20 && date.getDate() === 20}

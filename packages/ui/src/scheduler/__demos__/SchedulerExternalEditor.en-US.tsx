@@ -89,8 +89,8 @@ export default function SchedulerExternalEditor() {
   return (
     <CConfigProvider locale={cedarEnUS}>
       <p>Turn off the built-in editor and handle toolbar, date cell, drop and existing event requests with a separate Dialog.Cancel discards changes. A failed save keeps the form.</p>
-      <CCheckbox checked={reject} onValueChange={value => setReject(value === true)}>Fail the next submission</CCheckbox>
-      <CScheduler ref={scheduler} value={events} onValueChange={setEvents} editable={false}
+      <CCheckbox checked={reject} onChange={value => setReject(value === true)}>Fail the next submission</CCheckbox>
+      <CScheduler ref={scheduler} value={events} onChange={setEvents} editable={false}
         defaultDate="2026-09-09" defaultMode="day" onEditorRequest={activate}
         beforeChange={() => {
           if (reject) {
@@ -129,7 +129,7 @@ export default function SchedulerExternalEditor() {
               <CFormItem label="Task name">
                 <CInput
                   value={draft.title}
-                  onValueChange={(v) =>
+                  onChange={(v) =>
                     setDraft({ ...draft, title: String(v ?? "") })
                   }
                   disabled={disabled}
@@ -144,7 +144,7 @@ export default function SchedulerExternalEditor() {
                   valueFormat="Date"
                   showTime={!draft.allDay}
                   disabled={disabled}
-                  onValueChange={(v) =>
+                  onChange={(v) =>
                     setDraft({ ...draft, start: v instanceof Date ? v : undefined })
                   }
                 />
@@ -158,7 +158,7 @@ export default function SchedulerExternalEditor() {
                   valueFormat="Date"
                   showTime={!draft.allDay}
                   disabled={disabled}
-                  onValueChange={(v) =>
+                  onChange={(v) =>
                     setDraft({ ...draft, end: v instanceof Date ? v : undefined })
                   }
                 />
@@ -166,7 +166,7 @@ export default function SchedulerExternalEditor() {
               <CFormItem label="Work instructions">
                 <CTextarea
                   value={draft.description ?? ""}
-                  onValueChange={(v) =>
+                  onChange={(v) =>
                     setDraft({ ...draft, description: String(v ?? "") })
                   }
                   disabled={disabled}

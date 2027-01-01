@@ -10,12 +10,12 @@ export default function TimeRangeSteps() {
   return (
     <CSpace direction="column" size={12} style={{ width: "100%" }}>
       <p>小时步长 1，分钟步长 15，秒步长 10。</p>
-      <CCheckbox checked={use12Hours} onValueChange={(next) => setUse12Hours(next === true)}>
+      <CCheckbox checked={use12Hours} onChange={(next) => setUse12Hours(next === true)}>
         12 小时面板，模型仍为 HH:mm:ss
       </CCheckbox>
       <CTimeRange
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         format="HH:mm:ss"
         use12Hours={use12Hours}
         step={step}

@@ -70,7 +70,7 @@
 
 ### 默认值与双向绑定
 
-`value` 是受控值，配合 `onValueChange` 更新；父组件提供的值优先（包括空字符串）。`defaultValue` 是非受控初始值，仅在首次挂载时读取，后续修改 `defaultValue` 不会重置已输入内容，重新挂载才会重新读取。配合 `modelModifiers={{ trim: true }}` 可在更新模型值时自动去除首尾空白。
+`value` 是受控值，配合 `onChange` 更新；父组件提供的值优先（包括空字符串）。`defaultValue` 是非受控初始值，仅在首次挂载时读取，后续修改 `defaultValue` 不会重置已输入内容，重新挂载才会重新读取。配合 `modelModifiers={{ trim: true }}` 可在更新模型值时自动去除首尾空白。
 
 <demo src="./__demos__/default-value.zh-CN.tsx"></demo>
 
@@ -88,7 +88,7 @@
 
 ### 主体与事件契约
 
-输入时按 `onInput → onValueChange` 通知；清空时按 `onClear → onInput → onValueChange → onChange` 各通知一次，失焦或按 Enter 提交时触发 `onChange`。只读、禁用和输入法组合期间禁止清空；受控提议被父组件拒绝后自动恢复输入框显示内容。
+输入时按 `onInput → onChange` 通知；清空时按 `onClear → onInput → onChange → onChange` 各通知一次，失焦或按 Enter 提交时触发 `onChange`。只读、禁用和输入法组合期间禁止清空；受控提议被父组件拒绝后自动恢复输入框显示内容。
 
 <demo src="./__demos__/events.zh-CN.tsx"></demo>
 

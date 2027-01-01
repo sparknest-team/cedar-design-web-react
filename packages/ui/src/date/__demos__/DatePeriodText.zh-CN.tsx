@@ -11,11 +11,11 @@ export default function DatePeriodText() {
   return (
     <div>
       <p>周一起始，中文可手输 2020-53周；切换英文后使用英文序数。提交为该周起始日。</p>
-      <CDate aria-label="周手输" type="week" value={week} onValueChange={setWeek} datePickerProps={{ dayStartOfWeek: 1 }} />
+      <CDate aria-label="周手输" type="week" value={week} onChange={setWeek} datePickerProps={{ dayStartOfWeek: 1 }} />
       <p>周模型：{String(week ?? "")}</p>
-      <CDate aria-label="季度手输" type="quarter" value={quarter} onValueChange={setQuarter} />
+      <CDate aria-label="季度手输" type="quarter" value={quarter} onChange={setQuarter} />
       <p>季度输入 2025-Q2，模型为季度首月：{String(quarter ?? "")}</p>
-      <CDateRange type="week" dayStartOfWeek={1} value={range} onValueChange={setRange} />
+      <CDateRange type="week" dayStartOfWeek={1} value={range} onChange={setRange} />
       <p>周范围不自动交换手输端点：{JSON.stringify(range)}</p>
     </div>
   );

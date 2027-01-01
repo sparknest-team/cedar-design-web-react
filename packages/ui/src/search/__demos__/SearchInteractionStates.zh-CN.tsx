@@ -11,13 +11,13 @@ export default function SearchInteractionStates() {
       <CSpace wrap>
         <CCheckbox
           checked={disabled}
-          onValueChange={(checked) => setDisabled(checked === true)}
+          onChange={(checked) => setDisabled(checked === true)}
         >
           disabled
         </CCheckbox>
         <CCheckbox
           checked={readonly}
-          onValueChange={(checked) => setReadonly(checked === true)}
+          onChange={(checked) => setReadonly(checked === true)}
         >
           readonly
         </CCheckbox>

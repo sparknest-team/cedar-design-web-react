@@ -17,11 +17,11 @@ export default function CalendarModes() {
           { label: "月视图", value: "month" },
           { label: "年视图", value: "year" },
         ]}
-        onValueChange={(next) => setMode(next === "year" ? "year" : "month")}
+        onChange={(next) => setMode(next === "year" ? "year" : "month")}
       />
       <CCalendar
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         mode={mode}
         onModeChange={setMode}
         modes={["month", "year"]}

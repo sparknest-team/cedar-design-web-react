@@ -17,7 +17,7 @@ export default function GroupMethods() {
 
   return <section style={{ display: "flex", flexDirection: "column", gap: 12 }}>
     <p style={{ margin: 0 }}>Up to 4 items (including unloaded remote). Check all or invert selection while retaining read-only and unloaded selections.</p>
-    <CCheckbox.Group ref={group} value={selected} onValueChange={setSelected} max={4}
+    <CCheckbox.Group ref={group} value={selected} onChange={setSelected} max={4}
       orientation="vertical" options={reverse ? [...options].reverse() : options} />
     <CSpace wrap>
       <CButton onClick={() => setProposal(group.current?.checkAll() ?? [])}>Check all</CButton>

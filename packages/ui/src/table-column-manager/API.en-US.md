@@ -30,8 +30,7 @@ Saved catalog reload and search methods read from the latest column source after
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(items: ColumnManagerItem[]) => void` | Called first after an editor change with the updated column items. |
-| `onChange` | `(items: ColumnManagerItem[]) => void` | Called after `onValueChange` with the updated column items. |
+| `onChange` | `(items: ColumnManagerItem[]) => void` | Called with the updated column items. |
 | `onOpenChange` | `(open: boolean) => void` | Reports drawer open and close requests. |
 | `onConfirm` | `(result: ColumnManagerResult) => void` | Called when the drawer is confirmed with the resulting `ColumnManagerResult`. |
 | `onLoadError` | `(cause: unknown, source: 'catalog' \| 'search') => void` | Observes errors thrown by `loadOptions` (`'catalog'`) or `remoteSearch` (`'search'`). |

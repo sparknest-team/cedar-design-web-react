@@ -12,7 +12,7 @@ export default function TextareaAutoSizeModes() {
       />
       <CTextarea
         value={content}
-        onValueChange={(next) => setContent(next ?? "")}
+        onChange={(next) => setContent(next ?? "")}
         autoSize
         placeholder="Grow with content"
       />
@@ -32,7 +32,7 @@ export default function TextareaAutoSizeModes() {
           <CTextarea
             className={"textarea-autosize-" + box}
             value={bounded}
-            onValueChange={(next) => setBounded(next ?? "")}
+            onChange={(next) => setBounded(next ?? "")}
             autoSize={{ minRows: 2, maxRows }}
             aria-label={"Bounded " + box}
           />

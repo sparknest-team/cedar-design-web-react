@@ -10,19 +10,19 @@ export default function ButtonGroupContent() {
       <CSpace wrap>
         <CCheckbox
           checked={stacked}
-          onValueChange={(next) => setStacked(next === true)}
+          onChange={(next) => setStacked(next === true)}
         >
           图文堆叠
         </CCheckbox>
         <CCheckbox
           checked={vertical}
-          onValueChange={(next) => setVertical(next === true)}
+          onChange={(next) => setVertical(next === true)}
         >
           纵向按钮组
         </CCheckbox>
         <CCheckbox
           checked={loading}
-          onValueChange={(next) => setLoading(next === true)}
+          onChange={(next) => setLoading(next === true)}
         >
           首个按钮加载中
         </CCheckbox>

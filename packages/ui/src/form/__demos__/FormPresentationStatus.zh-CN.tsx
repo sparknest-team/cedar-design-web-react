@@ -15,7 +15,7 @@ export default function FormPresentationStatus() {
         aria-label="校验展示状态"
         options={statusOptions}
         value={status}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "success" || next === "warning" || next === "danger" || next === "validating") {
             setStatus(next);
           }

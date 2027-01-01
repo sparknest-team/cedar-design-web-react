@@ -5,10 +5,10 @@ export default function ValueBinding() {
   const [external, setExternal] = useState(false);
   return <>
     <CSpace wrap size="lg">
-      <CRadio modelValue={checked} onValueChange={next => setChecked(next === true)}>受控双向绑定</CRadio>
-      <CRadio modelValue={true}>固定选中</CRadio>
-      <CRadio modelValue={external}>外部控制状态</CRadio>
-      <CRadio defaultValue>非受控初始选中</CRadio>
+      <CRadio checked={checked} onChange={next => setChecked(next === true)}>受控双向绑定</CRadio>
+      <CRadio checked={true}>固定选中</CRadio>
+      <CRadio checked={external}>外部控制状态</CRadio>
+      <CRadio defaultChecked>非受控初始选中</CRadio>
     </CSpace>
     <div style={{ marginTop: 20 }}>
       <CSpace wrap size="lg">

@@ -84,7 +84,7 @@ SplitButton 已封装按钮与下拉命令菜单的组合，并通过 `MenuOptio
 
 ### 选中值与 select 事件
 
-通过 `modelValue` 与 `onModelValueChange` 受控管理当前激活值，或使用 `defaultValue` 初始化非受控选中项。激活命令时先触发 `onModelValueChange`，再触发 `onSelect(value, option, event)`；`onSelect` 表示激活菜单项，不表示表单值变化。
+通过 `value` 与 `onChange` 受控管理当前激活值，或使用 `defaultValue` 初始化非受控选中项。激活命令时先触发 `onChange`，再触发 `onSelect(value, option, event)`；`onSelect` 表示激活菜单项，不表示表单值变化。
 
 <demo src="./__demos__/SelectedFileFormat.zh-CN.tsx"></demo>
 

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type {
-  SectionHeadingLevel,
   SectionMarkerPlacement,
+  SectionProps,
   SectionSize,
   SectionStatus,
   SectionVariant,
@@ -26,7 +26,7 @@ export default function SectionSizes() {
   const [preferredPlacement, setPreferredPlacement] =
     useState<SectionMarkerPlacement>("title");
   const [size, setSize] = useState<SectionSize>("md");
-  const [level, setLevel] = useState<SectionHeadingLevel>(4);
+  const [level, setLevel] = useState<NonNullable<SectionProps["headingLevel"]>>(4);
   const [showContent, setShowContent] = useState(true);
   const preview = useRef<HTMLDivElement>(null);
   const [titleMetrics, setTitleMetrics] = useState("");
@@ -77,7 +77,7 @@ export default function SectionSizes() {
       <CRadioGroup
         aria-label="分区尺寸"
         value={size}
-        onValueChange={(next) => {
+        onChange={(next) => {
           const found = sizes.find((item) => item === next);
           if (found) setSize(found);
         }}
@@ -92,7 +92,7 @@ export default function SectionSizes() {
       <CRadioGroup
         aria-label="标题层级"
         value={level}
-        onValueChange={(next) => {
+        onChange={(next) => {
           const found = levels.find((item) => item === next);
           if (found) setLevel(found);
         }}
@@ -107,7 +107,7 @@ export default function SectionSizes() {
         aria-label="分组风格"
         value={variant}
         options={variants.map((value) => ({ value, label: value }))}
-        onValueChange={(next) => {
+        onChange={(next) => {
           const found = variants.find((item) => item === next);
           if (found) setVariant(found);
         }}
@@ -116,7 +116,7 @@ export default function SectionSizes() {
         aria-label="分区状态"
         value={status}
         options={statuses.map((value) => ({ value, label: value }))}
-        onValueChange={(next) => {
+        onChange={(next) => {
           const found = statuses.find((item) => item === next);
           if (found) setStatus(found);
         }}
@@ -124,25 +124,25 @@ export default function SectionSizes() {
       <CSpace wrap>
         <CCheckbox
           checked={showTitle}
-          onValueChange={(checked) => setShowTitle(checked === true)}
+          onChange={(checked) => setShowTitle(checked === true)}
         >
           显示标题
         </CCheckbox>
         <CCheckbox
           checked={showDescription}
-          onValueChange={(checked) => setShowDescription(checked === true)}
+          onChange={(checked) => setShowDescription(checked === true)}
         >
           显示描述
         </CCheckbox>
         <CCheckbox
           checked={showMarker}
-          onValueChange={(checked) => setShowMarker(checked === true)}
+          onChange={(checked) => setShowMarker(checked === true)}
         >
           显示色条
         </CCheckbox>
         <CCheckbox
           checked={showContent}
-          onValueChange={(checked) => setShowContent(checked === true)}
+          onChange={(checked) => setShowContent(checked === true)}
         >
           显示正文
         </CCheckbox>
@@ -155,7 +155,7 @@ export default function SectionSizes() {
           { value: "title", label: "标题旁", disabled: !showTitle },
           { value: "section", label: "整个分区" },
         ]}
-        onValueChange={(next) =>
+        onChange={(next) =>
           setPreferredPlacement(next === "section" ? "section" : "title")
         }
       />

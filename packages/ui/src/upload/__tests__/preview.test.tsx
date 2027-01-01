@@ -71,17 +71,22 @@ it("uses the Cedar bottom drawer for video and exposes the remove action to a cu
   expect(ref.current!.getFiles()).toHaveLength(0);
 });
 
-it("uses the file URL for a standalone preview and the thumbnail URL for a listed image", () => {
+it("prefers the full file URL over thumbnailUrl in preview and falls back to thumbnailUrl when url is omitted", () => {
   const ref=createRef<UploadInstance>();
   const file={...image, thumbnailUrl:"/small.png"};
-  const view=render(<Upload ref={ref} value={[]}/>);
+  const thumbOnly:UploadFileItem={...image, uid:"thumb-only", url:undefined, thumbnailUrl:"/only-small.png"};
+  const view=render(<Upload listType="picture-card" ref={ref} value={[]}/>);
   const source=()=>document.querySelector("[data-image-preview-image]")?.getAttribute("src");
   act(()=>ref.current!.preview(file));
   expect(source()).toBe(image.url);
   act(()=>ref.current!.closePreview());
-  view.rerender(<Upload ref={ref} value={[file]}/>);
+  view.rerender(<Upload listType="picture-card" ref={ref} value={[file, thumbOnly]}/>);
+  expect(view.container.querySelector(".c-upload__thumb img")?.getAttribute("src")).toBe(file.thumbnailUrl);
   act(()=>ref.current!.preview(file));
-  expect(source()).toBe(file.thumbnailUrl);
+  expect(source()).toBe(image.url);
+  act(()=>ref.current!.closePreview());
+  act(()=>ref.current!.preview(thumbOnly));
+  expect(document.querySelector('[data-image-preview-image][src="/only-small.png"]')).not.toBeNull();
 });
 
 it.each([false,true])("releases replaced local URLs for a retained UID (preview open: %s)",async open=>{
@@ -129,6 +134,9 @@ it("opens the requested image when the upload list contains other previews", () 
   act(() => ref.current!.preview(inferred));
   expect(document.querySelector('[class$="image-preview__indicator"]')?.textContent).toBe("2 / 2");
   expect(document.querySelector('[data-image-preview-image][src="/inferred.png?download=1"]')).not.toBeNull();
+  act(() => ref.current!.closePreview());
+  act(() => ref.current!.preview(image));
+  expect(document.querySelector('[class$="image-preview__indicator"]')?.textContent).toBe("1 / 2");
   act(() => ref.current!.closePreview());
   act(() => ref.current!.preview(detached));
   expect(source()).toBe(detached.url);

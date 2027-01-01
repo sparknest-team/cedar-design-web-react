@@ -35,7 +35,7 @@ export default function HorizontalSubmenus() {
         mode="horizontal"
         options={options}
         value={selected}
-        onValueChange={setSelected}
+        onChange={setSelected}
       />
       <p>当前页面：{String(selected)}</p>
     </div>

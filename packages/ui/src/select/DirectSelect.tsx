@@ -19,7 +19,11 @@ import { InputFeedback } from "../input/InputFeedback";
 import { FormFieldContext } from "../form/context";
 import { useDecoratedInputGroup } from "../input/context";
 import { Trigger, type TriggerProps } from "../trigger";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { commonDefault } from "../locale/defaults/common";
+import { fieldPresentationDefault } from "../locale/defaults/field-presentation";
+
+const directSelectLocale = { ...commonDefault, ...fieldPresentationDefault };
 import { SelectMenu, type SelectMenuProps } from "./SelectMenu";
 import { useOptionCatalog } from "./declarative";
 import { filterOptions, type SelectFilterOption, type OptionInfo, type OptionSearchField,
@@ -87,7 +91,6 @@ export interface DirectSelectProps extends AriaAttributes, ExtraOptionProps, Sel
   popupContainer?: TriggerProps["popupContainer"];
   triggerProps?: Partial<TriggerProps>;
   renderOption?: (option: SelectOptionData) => ReactNode;
-  onValueChange?: (value: SelectValue) => void;
   onChange?: (value: SelectValue, event: Event) => void;
   onClear?: (event: Event) => void;
   onExceedLimit?: (value: SelectOptionValue | undefined, event: Event) => void;
@@ -131,7 +134,7 @@ export const SelectControl = forwardRef<SelectInstance, SelectControlProps>(func
   const [localValue,setLocalValue] = useState<SelectValue>(() => props.defaultValue !== undefined ? props.defaultValue : (multiple ? [] : ""));
   const [localOpen,setLocalOpen] = useState(!!props.defaultOpen);
   const [localQuery,setLocalQuery] = useState(props.defaultInputValue ?? "");
-  const controlled = Object.hasOwn(props, "value");
+  const controlled = props.value !== undefined;
   const value = controlled ? props.value : localValue;
   const { readValue: readDirectValue, stageValue } = useSelectionDraft(value, props.selectionIsLocal ?? !controlled);
   const readValue = props.readSelection ?? readDirectValue;
@@ -181,7 +184,7 @@ export const SelectControl = forwardRef<SelectInstance, SelectControlProps>(func
   const [focused,setFocused]=useState(false);
   const [viewport,setViewport] = useState<HTMLDivElement | null>(null);
   const busy = !!props.loading || source.loading;
-  const { t, i18nMessage } = useI18n();
+  const { t, i18nMessage } = useI18n(directSelectLocale);
   useImperativeHandle(ref, () => ({focus:() => (triggerButton.current ?? input.current)?.focus(), blur:() => (triggerButton.current ?? input.current)?.blur(), refresh:async () => {
     await source.refresh(!isFieldsetDisabled());
   }}));
@@ -211,7 +214,6 @@ export const SelectControl = forwardRef<SelectInstance, SelectControlProps>(func
     stageValue(next);
     if (!controlled) setLocalValue(next);
     props.onDraftOptions?.(next,options.byKey);
-    props.onValueChange?.(next);
     props.onChange?.(next,event);
   }
   function choose(option: OptionInfo, event: Event) {

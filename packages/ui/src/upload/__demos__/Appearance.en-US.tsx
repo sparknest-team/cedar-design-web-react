@@ -40,7 +40,7 @@ export default function Appearance() {
             size="sm"
             options={[...listTypes]}
             value={listType}
-            onValueChange={(next) => setListType(next as typeof listType)}
+            onChange={(next) => setListType(next as typeof listType)}
           />
         </CFormItem>
         <CFormItem layout="vertical" size="sm" label="status">
@@ -50,7 +50,7 @@ export default function Appearance() {
             size="sm"
             options={[...statuses]}
             value={status}
-            onValueChange={(next) => setStatus(next as typeof status)}
+            onChange={(next) => setStatus(next as typeof status)}
           />
         </CFormItem>
       </CForm>
@@ -62,7 +62,7 @@ export default function Appearance() {
         aria-label="Compare configuration"
         options={["listType", "status"]}
         value={axis}
-        onValueChange={(next) => setAxis(String(next))}
+        onChange={(next) => setAxis(String(next))}
       />
       <div
         style={{
@@ -92,7 +92,7 @@ export default function Appearance() {
             <CUpload
               aria-label={axis + "=" + sample.label}
               value={files}
-              onValueChange={setFiles}
+              onChange={setFiles}
               autoUpload={false}
               listType={sample.listType}
               status={sample.status}

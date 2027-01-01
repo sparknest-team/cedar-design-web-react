@@ -9,28 +9,28 @@ export default function DividerAppearance() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
         <CCheckbox
           checked={vertical}
-          onValueChange={(value) => setVertical(Boolean(value))}
+          onChange={(value) => setVertical(Boolean(value))}
           style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
         >
           竖直分割线
         </CCheckbox>
         <CCheckbox
           checked={text}
-          onValueChange={(value) => setText(Boolean(value))}
+          onChange={(value) => setText(Boolean(value))}
           style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
         >
           显示文字
         </CCheckbox>
         <CCheckbox
           checked={invisible}
-          onValueChange={(value) => setInvisible(Boolean(value))}
+          onChange={(value) => setInvisible(Boolean(value))}
           style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
         >
           透明
         </CCheckbox>
         <CCheckbox
           checked={hairline}
-          onValueChange={(value) => setHairline(Boolean(value))}
+          onChange={(value) => setHairline(Boolean(value))}
           style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
         >
           细线

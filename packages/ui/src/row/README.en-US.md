@@ -9,7 +9,7 @@ export default function DeliveryDetails() {
   const [plain, setPlain] = useState(false);
   return (
     <section>
-      <CCheckbox checked={plain} onValueChange={checked => setPlain(checked === true)}>
+      <CCheckbox checked={plain} onChange={checked => setPlain(checked === true)}>
         Use plain layout
       </CCheckbox>
       <CRow div={plain} gutter={[{ xs: 8, md: 24 }, 12]}>
@@ -59,4 +59,4 @@ Breakpoint minimum widths in pixels
 
 Both the package root and the component entry export `Row`, `_RowComponent` and `rowProps`. Use `Row.setPropsDefaults` to configure defaults. The ref points to the rendered div.
 
-Exported types include `RowProps`, `RowGutter`, `RowAlign`, `RowJustify`, `RowInstance`.
+Exported types include `RowProps`, `RowGutter`, `RowInstance`.

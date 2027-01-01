@@ -3,7 +3,8 @@ import { useLayoutEffect } from "../_utils/use-layout-effect";
 import {Fragment, useId, useRef, useState} from "react";
 import type {useOptionSource} from "../_utils/use-option-source";
 import {useFormErrorDescription, useFormField} from "../form/context";
-import {useI18n} from "../locale";
+import {useI18n} from "../locale/runtime";
+import {transferDefault} from "../locale/defaults/transfer";
 import {VirtualList} from "../list/VirtualList";
 import {useConfig} from "../config-provider/context";
 import { IconDragDotVertical } from "@cedar-design/icons-react/icon-drag-dot-vertical";
@@ -19,6 +20,55 @@ import type {TransferItem,TransferSide,TransferTargetItem,TransferValue} from ".
 
 import type {TransferControlProps} from "./Transfer";
 const empty:readonly TransferItem[]=[];
+
+function TransferRenameDialog({
+  initialText,
+  english,
+  ownedPopupClass,
+  dir,
+  onClose,
+  onConfirm,
+}: {
+  initialText: string;
+  english: boolean;
+  ownedPopupClass?: string;
+  dir?: "rtl" | "ltr";
+  onClose: () => void;
+  onConfirm: (label: string) => void;
+}) {
+  const [text, setText] = useState(initialText);
+  const trimmed = text.trim();
+  const submit = () => {
+    if (trimmed) onConfirm(trimmed);
+  };
+  return (
+    <Dialog
+      open
+      className={ownedPopupClass}
+      title={english ? "Rename" : "重命名"}
+      width={420}
+      dir={dir}
+      confirmButtonDisabled={!trimmed}
+      onOpenChange={next => {
+        if (!next) onClose();
+      }}
+      onConfirm={submit}
+    >
+      <input
+        aria-label={english ? "Name" : "名称"}
+        value={text}
+        onChange={event => setText(event.target.value)}
+        onKeyDown={event => {
+          if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+            event.preventDefault();
+            submit();
+          }
+        }}
+      />
+    </Dialog>
+  );
+}
+
 export function DirectTransfer(props:Omit<TransferControlProps,"defaultValue"|"data"|"onLoadError"> & {
   ownedPopupClass?: string;
   source: ReturnType<typeof useOptionSource<TransferItem>>;
@@ -30,7 +80,7 @@ export function DirectTransfer(props:Omit<TransferControlProps,"defaultValue"|"d
   const base = (useConfig().prefixCls ?? "c") + "-transfer";
   const {settings,controlId}=useFormField(id);
   const {describe}=useFormErrorDescription();
-  const {t,locale}=useI18n();
+  const {t,locale}=useI18n(transferDefault);
   const english=locale?.toLowerCase().startsWith("en");
   const locked=disabled ?? settings.disabled ?? false;
   const blocked=locked || (readOnly ?? settings.readOnly ?? false);
@@ -46,13 +96,12 @@ export function DirectTransfer(props:Omit<TransferControlProps,"defaultValue"|"d
   const [queries,setQueries]=useState({source:"",target:""});
   useLayoutEffect(() => source.syncQuery(queries.source), [source, queries.source]);
   const uid=useId();
-  const [rename,setRename]=useState<{value:TransferValue;text:string}>();
+  const [rename,setRename]=useState<{value:TransferValue;initialText:string}>();
   if(rename && (blocked || !lists.state.has(rename.value) || lists.byKey.get(rename.value)?.disabled))setRename(undefined);
   function currentTarget() {
     return readTarget ? readTarget() ?? [] : selected;
   }
-  function saveName() {
-    const label=rename?.text.trim();
+  function saveName(label: string) {
     if (!rename || !label || blocked) return;
     const target = currentTarget();
     if (!target.some(item => item.value === rename.value)) return;
@@ -131,7 +180,7 @@ export function DirectTransfer(props:Omit<TransferControlProps,"defaultValue"|"d
             <span className={base+"-list-item-tip"} tabIndex={0} aria-label={item.label}><IconInfoCircle /></span>
           </Tooltip>}
         </div>{!left && !blocked && !item.disabled && (targetOperation==="menu" ? <TargetMenu popupClass={ownedPopupClass} item={item} english={!!english}
-          label={t("transfer.actions")} actions={targetActions} rename={()=>setRename({value:item.value,text:item.label})}
+          label={t("transfer.actions")} actions={targetActions} rename={()=>setRename({value:item.value,initialText:item.label})}
           freeze={side=>{const next=freezeTarget(currentTarget(),item.value,side);if(next)publish(next);}}
           remove={()=>{if(!item.required)remove(new Set([item.value]));}} run={action=>onTargetAction?.(action.key,item)}/> : <button type="button" className={base+"-list-item-remove-btn"} disabled={item.required}
           aria-label={(english?"Remove ":"移回候选：")+item.label} onClick={event=>{event.stopPropagation();remove(new Set([item.value]));}}><IconClose /></button>)}</div>
@@ -166,9 +215,15 @@ export function DirectTransfer(props:Omit<TransferControlProps,"defaultValue"|"d
   return <div data-form-composite={settings.hasOuterLabel ? "" : undefined} {...attrs} id={controlId} className={[base,blocked && base+"-disabled",className].filter(Boolean).join(" ")}
     role={attrs.role ?? (attrs["aria-label"] || attrs["aria-labelledby"] || formLabel || description ? "group" : undefined)}
     aria-labelledby={labelledBy} aria-describedby={description}>{renderPanel("source")}{renderPanel("target")}
-    {rename && <Dialog open className={ownedPopupClass} title={english?"Rename":"重命名"} width={420} dir={attrs.dir==="rtl"?"rtl":attrs.dir==="ltr"?"ltr":undefined}
-      confirmButtonDisabled={!rename.text.trim()} onOpenChange={next=>{if(!next)setRename(undefined);}} onConfirm={saveName}>
-      <input aria-label={english?"Name":"名称"} value={rename.text} onChange={event=>setRename({...rename,text:event.target.value})}
-        onKeyDown={event=>{if(event.key==="Enter" && !event.nativeEvent.isComposing){event.preventDefault();saveName();}}}/>
-    </Dialog>}</div>;
+    {rename && (
+      <TransferRenameDialog
+        key={String(typeof rename.value) + ":" + String(rename.value)}
+        initialText={rename.initialText}
+        english={!!english}
+        ownedPopupClass={ownedPopupClass}
+        dir={attrs.dir === "rtl" ? "rtl" : attrs.dir === "ltr" ? "ltr" : undefined}
+        onClose={() => setRename(undefined)}
+        onConfirm={saveName}
+      />
+    )}</div>;
 }

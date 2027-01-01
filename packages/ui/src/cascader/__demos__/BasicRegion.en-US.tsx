@@ -56,7 +56,7 @@ export default function BasicRegion() {
   const [value, setValue] = useState<CascaderModel | null>();
   return (
     <CSpace direction="column" size="lg">
-      <CCascader value={value} onValueChange={setValue} options={options} placeholder="Select a region" />
+      <CCascader value={value} onChange={setValue} options={options} placeholder="Select a region" />
       <p role="status">Current value: {value == null ? "Not selected" : String(value)}</p>
     </CSpace>
   );

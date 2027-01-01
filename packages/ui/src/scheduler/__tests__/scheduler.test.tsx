@@ -191,7 +191,7 @@ it("uses the same guards for external editor commands, duplication and controlle
   const guard = vi.fn(() => false);
   const value = [event, { id: "backlog", title: "Backlog" }, { ...event, id: "locked", readonly: true }];
   const view = render(<Scheduler ref={ref} editable={false} value={value} date="2026-06-09"
-    onEditorRequest={request} onValueChange={change} onDateChange={dateChange} beforeChange={guard} />);
+    onEditorRequest={request} onChange={(val) => change(val)} onDateChange={dateChange} beforeChange={guard} />);
   const handle = ref.current!;
   act(() => {
     expect(handle.duplicateEvent("missing")).toBe(false);
@@ -248,8 +248,8 @@ it("runs detached save guards in order, locks the drawer, and lets a rejected dr
   });
   const second = vi.fn();
   const view = render(<Scheduler defaultMode="agenda" defaultDate="2026-06-09" defaultValue={[source]}
-    beforeChange={[first, second]} onChange={change} onChangeError={failure}
-    onValueChange={next => { (next[0].metadata!.audit as { revision: number }).revision = 3; }} />);
+    beforeChange={[first, second]} onChangeError={failure}
+    onChange={(next, ctx) => { change(next.map(item => ({ ...item, metadata: structuredClone(item.metadata) })), ctx); (next[0].metadata!.audit as { revision: number }).revision = 3; }} />);
   fireEvent.click(view.getByRole("button", { name: /Pickup/ }));
   fireEvent.change(view.getByLabelText("标题"), { target: { value: "Approved" } });
   const form = view.getByLabelText("标题").closest("form")!;
@@ -371,9 +371,9 @@ it.each(["throw", "reject"] as const)("keeps the transaction result and notifies
   const reportError = vi.fn();
   const guardError = new Error("Persistence unavailable");
   const beforeTransaction = vi.fn().mockRejectedValueOnce(guardError).mockResolvedValueOnce(true);
-  const observerErrors = ["change error","transaction error","warning","value change","change","transaction"]
+  const observerErrors = ["change error","transaction error","warning","change","transaction"]
     .map(name=>new Error("Observer failed: " + name));
-  const [onChangeError,onTransactionError,onRuleWarning,onValueChange,onChange,onTransaction] = observerErrors.map(error =>
+  const [onChangeError,onTransactionError,onRuleWarning,onChange,onTransaction] = observerErrors.map(error =>
     vi.fn(() => {
       if (failure === "throw") throw error;
       return Promise.reject(error);
@@ -383,14 +383,14 @@ it.each(["throw", "reject"] as const)("keeps the transaction result and notifies
     const view = render(<Scheduler ref={ref} defaultDate="2026-06-09" defaultMode="agenda"
       defaultValue={[event,{...event,id:"b",title:"Unload"}]} resources={resources}
       allowOverlap={false} rulePolicy={{conflict:"warn",capacity:"allow"}} beforeTransaction={beforeTransaction}
-      {...{onChangeError,onTransactionError,onRuleWarning,onValueChange,onChange,onTransaction}}/>);
+      {...{onChangeError,onTransactionError,onRuleWarning,onChange,onTransaction}}/>);
     const change = {type:"update" as const,event:{...event,title:"Rescheduled"}};
     await act(async()=>{
       await expect(ref.current!.change(change)).resolves.toBe(false);
     });
     expect(onChangeError).toHaveBeenCalledExactlyOnceWith(guardError,expect.objectContaining({event:change.event}));
     expect(onTransactionError).toHaveBeenCalledExactlyOnceWith(guardError,expect.objectContaining({action:"change"}));
-    expect(onValueChange).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
     expect(onTransaction).not.toHaveBeenCalled();
     expect(view.getByRole("button",{name:/Pickup/})).toBeTruthy();
     expect(view.getByRole("region").getAttribute("aria-busy")).toBe("false");
@@ -398,7 +398,6 @@ it.each(["throw", "reject"] as const)("keeps the transaction result and notifies
       await expect(ref.current!.change(change)).resolves.toBe(true);
     });
     expect(onRuleWarning).toHaveBeenCalledExactlyOnceWith([expect.objectContaining({code:"conflict"})]);
-    expect(onValueChange).toHaveBeenCalledTimes(1);
     expect(onChange).toHaveBeenCalledTimes(1);
     expect(onTransaction).toHaveBeenCalledTimes(1);
     expect(view.getByRole("button",{name:/Rescheduled/})).toBeTruthy();
@@ -523,18 +522,18 @@ it("keeps controlled selection across views and delegates ordinary clicks after 
 });
 
 it("moves selected events in a single transaction and preserves elapsed and all-day duration", async () => {
-  const change = vi.fn(), batch = vi.fn(), update = vi.fn(), singleGuard = vi.fn();
+  const change = vi.fn(), batch = vi.fn(), singleGuard = vi.fn();
   const allDay = { id: "delivery", title: "Freight", start: "2026-06-08", end: "2026-06-10", allDay: true };
   const guard = vi.fn(() => true);
   const view = render(<Scheduler selectable defaultSelectedKeys={[event.id, allDay.id]} defaultMode="agenda" defaultDate="2026-06-09"
-    defaultValue={[event, allDay]} beforeTransaction={guard} beforeChange={singleGuard} onChange={change} onValueChange={update} onTransaction={batch} />);
+    defaultValue={[event, allDay]} beforeTransaction={guard} beforeChange={singleGuard} onChange={change} onTransaction={batch} />);
   fireEvent.click(view.getByRole("checkbox", { name: "多选" }));
   await act(async () => { fireEvent.click(view.getByRole("button", { name: "后移一天" })); });
   expect(singleGuard).not.toHaveBeenCalled();
-  expect(change).not.toHaveBeenCalled();
+  expect(change).toHaveBeenCalledTimes(1);
+  expect(change.mock.lastCall).toHaveLength(1);
   expect(guard).toHaveBeenCalledTimes(1);
   expect(batch).toHaveBeenCalledTimes(1);
-  expect(update).toHaveBeenCalledTimes(1);
   const [next, context] = batch.mock.lastCall!;
   expect(next[0].start).toBe(new Date(2026, 5, 10, 8).toISOString());
   expect(next[1]).toMatchObject({ start: "2026-06-09", end: "2026-06-11" });
@@ -545,7 +544,7 @@ it("moves selected events in a single transaction and preserves elapsed and all-
 it("rejects an entire batch on a read-only member and requires a batch guard for multi-event persistence", () => {
   const update = vi.fn(), error = vi.fn(), guard = vi.fn();
   const second = { ...event, id: "b", title: "Inspect" };
-  const props = { selectable: true, defaultSelectedKeys: [event.id, second.id], defaultMode: "agenda", defaultDate: "2026-06-09", onTransactionError: error, onValueChange: update } as const;
+  const props = { selectable: true, defaultSelectedKeys: [event.id, second.id], defaultMode: "agenda", defaultDate: "2026-06-09", onTransactionError: error, onChange: (val: SchedulerEvent[]) => update(val) } as const;
   const view = render(<Scheduler {...props} value={[event, { ...second, readonly: true }]} />);
   fireEvent.click(view.getByRole("checkbox", { name: "多选" }));
   fireEvent.click(view.getByRole("button", { name: "删除所选" }));
@@ -559,7 +558,7 @@ it("rejects an entire batch on a read-only member and requires a batch guard for
 
 it("applies sequential instance transactions to the latest local events before rerender", async () => {
   const ref = createRef<SchedulerInstance>(), update = vi.fn(), error = vi.fn();
-  const view = render(<Scheduler ref={ref} defaultMode="agenda" defaultDate="2026-06-09" onValueChange={update} onTransactionError={error} />);
+  const view = render(<Scheduler ref={ref} defaultMode="agenda" defaultDate="2026-06-09" onChange={(val) => update(val)} onTransactionError={error} />);
   const run = ref.current!.transaction;
   await act(async () => {
     expect(await run([{ type: "create", event }])).toBe(true);
@@ -576,16 +575,16 @@ it("applies sequential instance transactions to the latest local events before r
 
 it("reads controlled state on every ref call, including when a parent does not accept a proposal", async () => {
   const ref = createRef<SchedulerInstance>(), update = vi.fn();
-  const view = render(<Scheduler ref={ref} value={[]} onValueChange={update} />);
+  const view = render(<Scheduler ref={ref} value={[]} onChange={(val) => update(val)} />);
   const run = ref.current!.transaction;
   await act(async () => {
     expect(await run([{ type: "create", event }])).toBe(true);
     expect(await run([{ type: "remove", event }])).toBe(false);
   });
-  view.rerender(<Scheduler ref={ref} value={[event]} onValueChange={update} />);
+  view.rerender(<Scheduler ref={ref} value={[event]} onChange={(val) => update(val)} />);
   expect(ref.current!.transaction).toBe(run);
   await act(async () => { expect(await run([{ type: "remove", event }])).toBe(true); });
-  view.rerender(<Scheduler ref={ref} value={[event]} readOnly onValueChange={update} />);
+  view.rerender(<Scheduler ref={ref} value={[event]} readOnly onChange={(val) => update(val)} />);
   expect(await run([{ type: "remove", event }])).toBe(false);
   expect(update).toHaveBeenCalledTimes(2);
 });
@@ -637,7 +636,7 @@ it("restores deleted items in order, redoes the batch and discards redo on a new
 
 it("records controlled history only when the parent accepts the proposed list and clears history on external replacement", async () => {
   const ref = createRef<SchedulerInstance>(), update = vi.fn();
-  const field = (value: SchedulerEvent[]) => <Scheduler ref={ref} history value={value} onValueChange={update} />;
+  const field = (value: SchedulerEvent[]) => <Scheduler ref={ref} history value={value} onChange={(val) => update(val)} />;
   const view = render(field([event]));
   const api = ref.current!;
   await act(async () => { expect(await api.transaction([{ type: "update", event: { ...event, title: "Revised" } }])).toBe(true); });
@@ -658,7 +657,7 @@ it("discards an unaccepted undo on hide and treats a late controlled value as ex
   const original = [event], accepted = [{...event, title:"Accepted"}];
   const field = (mode: "visible" | "hidden", value: SchedulerEvent[]) =>
     <Activity mode={mode}><Scheduler ref={ref} history defaultMode="agenda" defaultDate="2026-06-09"
-      value={value} onValueChange={update} /></Activity>;
+      value={value} onChange={(val) => update(val)} /></Activity>;
   const view = render(field("visible", original));
   const api = ref.current!;
   await act(async () => { expect(await api.change({type:"update", event:accepted[0]!})).toBe(true); });
@@ -682,7 +681,7 @@ it("restores accepted history when a newer transaction rejects an outstanding pr
   const ref = createRef<SchedulerInstance>(), update = vi.fn();
   const accepted = {...event, title:"Accepted"};
   const field = (value: SchedulerEvent[]) => <Scheduler ref={ref} history defaultMode="agenda" defaultDate="2026-06-09"
-    value={value} onValueChange={update} beforeChange={change => change.event.title !== "Rejected"} />;
+    value={value} onChange={(val) => update(val)} beforeChange={change => change.event.title !== "Rejected"} />;
   const view = render(field([event]));
   const api = ref.current!;
   await act(async () => { expect(await api.change({type:"update",event:accepted})).toBe(true); });
@@ -720,7 +719,7 @@ it("replaces only one assignment dimension, retaining unresolved IDs and other a
   const update = vi.fn();
   const source = { ...event, resourceIds: ["dock", "outside", "east"], resourceDetails: { east: { role: "Lead" } } };
   const view = render(<Scheduler defaultMode="agenda" defaultDate="2026-06-09" defaultValue={[source]} resources={directory}
-    resourceDimensions={dimensions} onValueChange={update} />);
+    resourceDimensions={dimensions} onChange={(val) => update(val)} />);
   fireEvent.click(view.getByRole("button", { name: /Pickup/ }));
   const drawer = within(view.getByRole("dialog"));
   const rooms = drawer.getByRole("listbox", { name: "Room" }) as HTMLSelectElement;
@@ -758,7 +757,7 @@ it("reclassifies unresolved assignments if the resource directory changes while 
   const update = vi.fn();
   const source = { ...event, resourceIds: ["dock", "legacy"] };
   const props = { defaultMode: "agenda", defaultDate: "2026-06-09", defaultValue: [source], resourceDimensions: dimensions,
-    onValueChange: update, showSidebar: false } as const;
+    onChange: (val: SchedulerEvent[]) => update(val), showSidebar: false } as const;
   const view = render(<Scheduler {...props} resources={directory} />);
   fireEvent.click(view.getByRole("button", { name: /Pickup/ }));
   const other = view.getByRole("listbox", { name: "其他资源" }) as HTMLSelectElement;
@@ -775,7 +774,7 @@ it("matches all grouped row assignments and saves the real resource IDs for a ne
   const click = vi.fn(), update = vi.fn();
   const view = render(<Scheduler defaultMode="resource-timeline" defaultDate="2026-06-09" resources={directory}
     resourceDimension="room" resourceDimensions={dimensions} resourceGroupDimensions={["room", "team"]}
-    defaultValue={[{ ...event, resourceIds: ["east", "west", "dock"] }]} onCellClick={click} onValueChange={update} />);
+    defaultValue={[{ ...event, resourceIds: ["east", "west", "dock"] }]} onCellClick={click} onChange={(val) => update(val)} />);
   expect(view.queryByRole("combobox", { name: "展示维度" })).toBeNull();
   expect(view.getAllByRole("button", { name: "Pickup" })).toHaveLength(2);
   fireEvent.click(view.getByRole("button", { name: "Dock (2)" }));
@@ -888,11 +887,12 @@ it("moves just one recurrence across grouped resources and announces the saved d
     const occurrences = expandSchedulerRecurrences(series, range, { exceptions });
     return <Scheduler ref={api} value={occurrences} history defaultMode="resource-timeline" defaultDate="2026-06-09"
       resources={directory} resourceDimensions={dimensions} resourceGroupDimensions={["room", "team"]}
-      onChange={onChange} beforeTransaction={beforeTransaction} renderEvent={item => <span data-occurrence={item.id}>{item.title}</span>}
-      onValueChange={next => {
+      beforeTransaction={beforeTransaction} renderEvent={item => <span data-occurrence={item.id}>{item.title}</span>}
+      onChange={(next, ctx) => {
         const [change] = diffSchedulerEvents(occurrences, next);
         const original = occurrences.find(item => item.id === change.event.id)!;
         setExceptions(setSchedulerRecurrenceException(exceptions, original, change.event));
+        onChange(next, ctx);
       }} />;
   }
 
@@ -1086,7 +1086,7 @@ it("copies reusable templates into real grouped resources only after saving the 
   const change = vi.fn(), click = vi.fn();
   const template = { title: "Inspection", duration: 45, resourceIds: ["legacy"], metadata: { category: "audit" }, backgroundPattern: "dots" } as const;
   const view = render(<Scheduler defaultDate="2026-06-09" defaultMode="resource-timeline" defaultScale="day"
-    resources={directory} resourceDimensions={dimensions} resourceGroupDimensions={["room","team"]} onValueChange={change} onCellClick={click}
+    resources={directory} resourceDimensions={dimensions} resourceGroupDimensions={["room","team"]} onChange={(val) => change(val)} onCellClick={click}
     renderSidebarExtra={({ startDrag, cancelDrag, disabled }) => <button disabled={disabled} draggable
       onDragStart={event => startDrag({...template, resourceIds: [...template.resourceIds]}, event)} onDragEnd={cancelDrag}>Template</button>} />);
   const add = () => {
@@ -1152,7 +1152,7 @@ it("validates custom editor drafts, exposes errors, and guards operations during
   const changed = vi.fn();
   let release!: (ok: boolean) => void;
   const view = render(<Scheduler defaultDate="2026-06-09" defaultMode="agenda" defaultValue={[event]}
-    beforeChange={() => new Promise<boolean>(resolve => { release = resolve; })} onValueChange={changed}
+    beforeChange={() => new Promise<boolean>(resolve => { release = resolve; })} onChange={(val) => changed(val)}
     renderEditor={({ action, event: draft, error, errorMessage, pending, save, remove, duplicate, close }) => <>
       <span>{action} {draft.title}</span><output>{pending ? "saving" : error && error.code + " " + errorMessage}</output>
       <button onClick={() => save({ ...draft, id: "replacement" })}>Wrong ID</button>
@@ -1192,7 +1192,7 @@ it("ignores retained editor actions after reopening the same event", () => {
   const changed = vi.fn();
   let controls!: SchedulerEditorSlotProps;
   const view = render(<Scheduler defaultDate="2026-06-09" defaultMode="agenda" defaultValue={[event]}
-    onValueChange={changed} renderEditor={current => {
+    onChange={(val) => changed(val)} renderEditor={current => {
       controls = current;
       return <button onClick={current.close}>Dismiss this editor</button>;
     }} />);
@@ -1212,7 +1212,7 @@ it("starts a fresh draft when another request opens the same event before the ed
   const changed = vi.fn();
   let controls!: SchedulerEditorSlotProps;
   const panel = (item: SchedulerEvent) => <Scheduler defaultDate="2026-06-09" defaultMode="agenda" value={[item]}
-    onValueChange={changed} renderEditor={current => {
+    onChange={(val) => changed(val)} renderEditor={current => {
       controls = current;
       return <output>{current.event.title}</output>;
     }} />;

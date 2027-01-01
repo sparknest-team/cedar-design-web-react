@@ -11,7 +11,7 @@ export default function EmptyMarkers() {
         <CFormItem field="quantity" label="数量">
           <CInputNumber
             value={model.quantity}
-            onValueChange={setQuantity}
+            onChange={setQuantity}
             editMode="direct"
             clearable
             emptyValues={[null, undefined, -1]}
@@ -31,7 +31,7 @@ export default function EmptyMarkers() {
         <CFormItem label="清空恢复有效的 0">
           <CInputNumber
             value={restored}
-            onValueChange={setRestored}
+            onChange={setRestored}
             editMode="direct"
             clearable
             emptyValue={0}

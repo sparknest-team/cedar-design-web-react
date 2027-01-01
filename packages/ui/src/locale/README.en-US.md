@@ -1,9 +1,9 @@
 # Locale
 
-Import the language pack from the locale entry and pass it to ConfigProvider through locale. The alert uses this setting for the accessible name of its built-in close button.
+Ships 6 built-in language packs (`zh-CN`, `en-US`, `zh-TW`, `zh-HK`, `ja-JP`, `fa-IR`). Import the target language pack on demand from `@cedar-design/ui-react/locale/<lang>` and pass it to `ConfigProvider` through `locale` so unused language packs are excluded from component bundles.
 
 ```tsx
-import { cedarEnUS } from "@cedar-design/ui-react/locale";
+import cedarEnUS from "@cedar-design/ui-react/locale/en-US";
 import { useState } from "react";
 
 export default function NotificationSettings() {

@@ -7,7 +7,7 @@ export default function Base64Example() {
   return <section>
     <div style={{ display: "grid", gap: 4, maxWidth: 280 }}>
       <span>原文</span>
-      <CInput aria-label="原文" value={text} onValueChange={next => setText(next ?? "")} />
+      <CInput aria-label="原文" value={text} onChange={next => setText(next ?? "")} />
     </div>
     <p>编码 <output>{encoded}</output></p>
     <p>解码 <output>{base64ToString(encoded)}</output></p>

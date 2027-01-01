@@ -32,26 +32,34 @@ export default function FormChangeSource() {
         <CInput
           value={model.input}
           editMode="click"
-          onValueChange={input => setModel(previous => ({ ...previous, input: input ?? "" }))}
-          onChange={(value, event) => record("input", value, event)}
+          onChange={(value, event) => {
+          { const input = value; setModel(previous => ({ ...previous, input: input ?? "" })); }
+          record("input", value, event);
+        }}
         />
         <CTextarea
           value={model.textarea}
           editMode="click"
-          onValueChange={textarea => setModel(previous => ({ ...previous, textarea: textarea ?? "" }))}
-          onChange={(value, event) => record("textarea", value, event)}
+          onChange={(value, event) => {
+          { const textarea = value; setModel(previous => ({ ...previous, textarea: textarea ?? "" })); }
+          record("textarea", value, event);
+        }}
         />
         <CInputNumber
           value={model.number}
           editMode="click"
-          onValueChange={number => setModel(previous => ({ ...previous, number }))}
-          onChange={(value, event) => record("number", value, event)}
+          onChange={(value, event) => {
+          { const number = value; setModel(previous => ({ ...previous, number })); }
+          record("number", value, event);
+        }}
         />
         <CSwitch
           value={model.toggle}
           editMode="click"
-          onValueChange={toggle => setModel(previous => ({ ...previous, toggle: toggle === true }))}
-          onChange={(value, event) => record("switch", value, event)}
+          onChange={(value, event) => {
+          { const toggle = value; setModel(previous => ({ ...previous, toggle: toggle === true })); }
+          record("switch", value, event);
+        }}
         />
       </CSpace>
       <pre

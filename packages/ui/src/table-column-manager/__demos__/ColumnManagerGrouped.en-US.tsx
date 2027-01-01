@@ -215,7 +215,7 @@ export default function ColumnManagerGrouped() {
         <CLink onClick={resetToDefault}>Reset</CLink>
         <CSwitch
           value={fit}
-          onValueChange={val => setFit(Boolean(val))}
+          onChange={val => setFit(Boolean(val))}
           checkedText="fit"
           uncheckedText="fit"
           size="sm"
@@ -223,7 +223,7 @@ export default function ColumnManagerGrouped() {
         />
         <CSwitch
           value={tableLayout === "fixed"}
-          onValueChange={val => setTableLayout(val ? "fixed" : "auto")}
+          onChange={val => setTableLayout(val ? "fixed" : "auto")}
           checkedText="fixed"
           uncheckedText="auto"
           size="sm"

@@ -9,11 +9,11 @@ export default function FormatModel() {
   return (
     <CSpace direction="column" style={{ width: "100%" }}>
       <p>Date and timestamps display in local time. Selecting returns a formatted string.</p>
-      <CTime aria-label="Date object" value={value} onValueChange={setValue} format="hh:mm A" style={{ width: "100%", maxWidth: 360 }} />
+      <CTime aria-label="Date object" value={value} onChange={setValue} format="hh:mm A" style={{ width: "100%", maxWidth: 360 }} />
       <span>Current model: {String(value ?? "")}</span>
-      <CTime aria-label="Millisecond timestamp" value={timestamp} onValueChange={setTimestamp} format="HH:mm:ss" style={{ width: "100%", maxWidth: 360 }} />
+      <CTime aria-label="Millisecond timestamp" value={timestamp} onChange={setTimestamp} format="HH:mm:ss" style={{ width: "100%", maxWidth: 360 }} />
       <span>Timestamp model: {String(timestamp ?? "")}</span>
-      <CTime aria-label="Literal format" value={literal} onValueChange={setLiteral} format="[Time] HH:mm" style={{ width: "100%", maxWidth: 360 }} />
+      <CTime aria-label="Literal format" value={literal} onChange={setLiteral} format="[Time] HH:mm" style={{ width: "100%", maxWidth: 360 }} />
       <span>Literal format: {String(literal ?? "")}</span>
     </CSpace>
   );

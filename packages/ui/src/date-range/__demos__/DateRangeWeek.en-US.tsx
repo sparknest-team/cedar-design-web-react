@@ -6,5 +6,5 @@ type CalendarSelection = CalendarDay | CalendarDay[];
 export default function DateRangeWeek() {
   const [value, setValue] = useState<CalendarSelection>();
 
-  return <CDateRange aria-label="Select week range" type="week" value={value} onValueChange={setValue} style={{ width: 300 }} clearable />;
+  return <CDateRange aria-label="Select week range" type="week" value={value} onChange={setValue} style={{ width: 300 }} clearable />;
 }

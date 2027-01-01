@@ -327,6 +327,60 @@
       "@cedar-design/ui-react/locale": [
         "./packages/ui/src/locale/index.ts"
       ],
+      "@cedar-design/ui-react/locale/zh-CN": [
+        "./packages/ui/src/locale/zh-cn/index.ts"
+      ],
+      "@cedar-design/ui-react/locale/zh-cn": [
+        "./packages/ui/src/locale/zh-cn/index.ts"
+      ],
+      "@cedar-design/ui-react/locale/lang/zh-cn": [
+        "./packages/ui/src/locale/zh-cn/index.ts"
+      ],
+      "@cedar-design/ui-react/locale/en-US": [
+        "./packages/ui/src/locale/en-us/index.ts"
+      ],
+      "@cedar-design/ui-react/locale/en-us": [
+        "./packages/ui/src/locale/en-us/index.ts"
+      ],
+      "@cedar-design/ui-react/locale/lang/en-us": [
+        "./packages/ui/src/locale/en-us/index.ts"
+      ],
+      "@cedar-design/ui-react/locale/zh-TW": [
+        "./packages/ui/src/locale/zh-tw/index.ts"
+      ],
+      "@cedar-design/ui-react/locale/zh-tw": [
+        "./packages/ui/src/locale/zh-tw/index.ts"
+      ],
+      "@cedar-design/ui-react/locale/lang/zh-tw": [
+        "./packages/ui/src/locale/zh-tw/index.ts"
+      ],
+      "@cedar-design/ui-react/locale/zh-HK": [
+        "./packages/ui/src/locale/zh-hk/index.ts"
+      ],
+      "@cedar-design/ui-react/locale/zh-hk": [
+        "./packages/ui/src/locale/zh-hk/index.ts"
+      ],
+      "@cedar-design/ui-react/locale/lang/zh-hk": [
+        "./packages/ui/src/locale/zh-hk/index.ts"
+      ],
+      "@cedar-design/ui-react/locale/ja-JP": [
+        "./packages/ui/src/locale/ja-jp/index.ts"
+      ],
+      "@cedar-design/ui-react/locale/ja-jp": [
+        "./packages/ui/src/locale/ja-jp/index.ts"
+      ],
+      "@cedar-design/ui-react/locale/lang/ja-jp": [
+        "./packages/ui/src/locale/ja-jp/index.ts"
+      ],
+      "@cedar-design/ui-react/locale/fa-IR": [
+        "./packages/ui/src/locale/fa-ir/index.ts"
+      ],
+      "@cedar-design/ui-react/locale/fa-ir": [
+        "./packages/ui/src/locale/fa-ir/index.ts"
+      ],
+      "@cedar-design/ui-react/locale/lang/fa-ir": [
+        "./packages/ui/src/locale/fa-ir/index.ts"
+      ],
       "@cedar-design/ui-react/config-provider": [
         "./packages/ui/src/config-provider/index.ts"
       ],

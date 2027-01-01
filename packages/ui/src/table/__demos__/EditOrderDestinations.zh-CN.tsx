@@ -77,7 +77,7 @@ export default function EditOrderDestinations() {
           <CInput
             aria-label={`姓名 ${record.key}`}
             value={String(record.name)}
-            onValueChange={(value) =>
+            onChange={(value) =>
               update(record.key, rowIndex, { name: value ?? "" })
             }
           />
@@ -94,7 +94,7 @@ export default function EditOrderDestinations() {
               aria-label={`省份 ${record.key}`}
               value={String(record.province ?? "")}
               options={Object.keys(options)}
-              onValueChange={(value) =>
+              onChange={(value) =>
                 update(record.key, rowIndex, {
                   province: String(value ?? ""),
                   city: "",
@@ -113,7 +113,7 @@ export default function EditOrderDestinations() {
               aria-label={`城市 ${record.key}`}
               value={String(record.city ?? "")}
               options={options[String(record.province ?? "")] ?? []}
-              onValueChange={(value) =>
+              onChange={(value) =>
                 update(record.key, rowIndex, { city: String(value ?? "") })
               }
             />

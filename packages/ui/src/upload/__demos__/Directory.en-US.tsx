@@ -11,7 +11,7 @@ export default function Directory() {
         selection is available as a fallback.
       </p>
       <p>Select a directory</p>
-      <CUpload value={files} onValueChange={setFiles} directory multiple />
+      <CUpload value={files} onChange={setFiles} directory multiple />
       <p>Select multiple files</p>
       <CUpload multiple />
     </CSpace>

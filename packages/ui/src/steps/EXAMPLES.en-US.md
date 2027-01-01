@@ -62,6 +62,6 @@ Customize step node icons via the `icon` prop.
 
 ### Changeable
 
-Enable `changeable` to select a step by clicking, or use Back and Next to update `modelValue`.
+Enable `changeable` to select a step by clicking, or use Back and Next to update `value`.
 
 <demo src="./__demos__/StepsControlledNavigation.en-US.tsx"></demo>

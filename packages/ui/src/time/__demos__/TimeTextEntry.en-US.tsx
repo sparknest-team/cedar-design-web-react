@@ -7,12 +7,12 @@ export default function TimeTextEntry() {
 
   return (
     <CSpace direction="column" size={12} style={{ width: "100%" }}>
-      <CCheckbox checked={editable} onValueChange={(next) => setEditable(next === true)}>Allow typing</CCheckbox>
+      <CCheckbox checked={editable} onChange={(next) => setEditable(next === true)}>Allow typing</CCheckbox>
       <p>Press Enter or leave the field to submit, Esc to undo. Valid range: 08:00–18:00.</p>
       <CTime
         aria-label="Select time"
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         inputEditable={editable}
         format="HH:mm"
         min="08:00"

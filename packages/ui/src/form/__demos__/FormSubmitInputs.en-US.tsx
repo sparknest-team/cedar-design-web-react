@@ -54,7 +54,7 @@ export default function FormSubmitInputs() {
         }}
       >
         <CFormItem field="name" label="Name" htmlFor={id} rules={rules} validateTrigger={[]} feedback>
-          <CInput id={id} value={name} editMode="direct" onValueChange={value => setName(value ?? "")} />
+          <CInput id={id} value={name} editMode="direct" onChange={value => setName(value ?? "")} />
         </CFormItem>
         <CSpace>
           <CButton htmlType="submit">Submit</CButton>

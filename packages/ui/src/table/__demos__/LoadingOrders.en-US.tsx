@@ -17,7 +17,7 @@ export default function LoadingOrders() {
           editMode="direct"
           aria-labelledby={labelId}
           value={loading}
-          onValueChange={(value) => setLoading(value === true)}
+          onChange={(value) => setLoading(value === true)}
         />
         <span id={labelId}>Manually control loading in both tables.</span>
       </CSpace>
@@ -40,7 +40,7 @@ export default function LoadingOrders() {
             <CTd>
               <CInput
                 value={draft}
-                onValueChange={(value) => setDraft(value ?? "")}
+                onChange={(value) => setDraft(value ?? "")}
                 editMode="direct"
                 aria-label="Table draft"
               />

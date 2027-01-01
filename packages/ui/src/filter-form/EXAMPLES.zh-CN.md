@@ -1,6 +1,6 @@
 列表页筛选项。FilterForm **不内置**输入组件，通过 `fields[].component` 直接传入组件（也可使用可选的 `fieldMap` 注册表），避免无用依赖进包。
 
-持久化（记住筛选）由业务侧自行处理：组件只通过 `value` 与 `onValueChange` 同步值，不读写 storage。
+持久化（记住筛选）由业务侧自行处理：组件只通过 `value` 与 `onChange` 同步值，不读写 storage。
 
 ## 基础示例
 
@@ -26,7 +26,7 @@ const fields: FilterFormField[] = [
 ];
 ```
 
-所有字段组件统一使用 `value` / `onValueChange` 同步值。自定义组件也应遵循该协议；其他协议可通过包装组件适配。值同步与 FilterForm 的防抖 `onChange` 通知独立，`autoEmitChange: false` 时值仍会即时同步。
+所有字段组件统一使用 `value` / `onChange` 同步值。自定义组件也应遵循该协议；其他协议可通过包装组件适配。值同步与 FilterForm 的防抖 `onChange` 通知独立，`autoEmitChange: false` 时值仍会即时同步。
 
 ### 直接放在表格上方
 

@@ -18,6 +18,7 @@ const api = new API()
 
 const framework = 'react'
 const internalScope = /^@(cedar-design|maple-design|sparknest)\//
+const frameworkNeutralInternalPackages = new Set(['@sparknest/map-core'])
 const opposite = framework === 'vue'
   ? /^(react(?:-dom)?(?:\/|$)|@types\/react(?:-dom)?(?:\/|$)|@vitejs\/plugin-react(?:-|$))/
   : /^(vue(?:-router|press)?(?:\/|$)|@vue(?:use)?\/|@types\/vue(?:\/|$)|@vitejs\/plugin-vue(?:-|$)|@vuepress\/|unplugin-vue-components(?:\/|$))/
@@ -31,7 +32,8 @@ export function validatePackageName(name, where) {
 }
 export function validateDependency(name, where) {
   if (opposite.test(name)) throw new Error(`${where}: cross-framework dependency ${name}`)
-  if (internalScope.test(name) && !packageName(name).endsWith(`-${framework}`)) throw new Error(`${where}: internal dependency must end in -${framework}: ${name}`)
+  const pkgName = packageName(name)
+  if (internalScope.test(name) && !frameworkNeutralInternalPackages.has(pkgName) && !pkgName.endsWith(`-${framework}`)) throw new Error(`${where}: internal dependency must end in -${framework}: ${name}`)
   if (/^@(?:cedarjs|maplejs|cedar|maple)\//.test(name) || name === '@bfehub/vuepress-plugin-code-block') throw new Error(`${where}: obsolete package reference ${name}`)
 }
 function validateFrameworkReference(value, where) {
@@ -39,6 +41,23 @@ function validateFrameworkReference(value, where) {
     ? /(?:^|\/)(?:design-ui|cedar-design-web|maple-design-mobile)(?:\/|$)/
     : /(?:^|\/)(?:design-ui-react|cedar-design-web-react|maple-design-mobile-react)(?:\/|$)/
   if (other.test(value)) throw new Error(`${where}: cross-framework repository reference ${value}`)
+}
+export function validateUiLocaleBoundary(root, file, specifier, where) {
+  const normalized = relative(root, file).replaceAll('\\', '/')
+  if (!normalized.startsWith('packages/ui/src/') || normalized === 'packages/ui/src/index.ts' || normalized.startsWith('packages/ui/src/locale/')) return
+  const segments = normalized.split('/')
+  if (segments.includes('__tests__') || segments.includes('__demos__')) return
+  if (/^@(?:cedar-design|maple-design)\/ui-[^/]+\/locale(?:\/|$)/.test(specifier)) {
+    throw new Error(`${where}: internal UI source must not import public locale barrel or language pack (${specifier})`)
+  }
+  if (!specifier.startsWith('.')) return
+  const localeRoot = resolve(root, 'packages/ui/src/locale').replaceAll('\\', '/')
+  const target = resolve(dirname(file), specifier).replaceAll('\\', '/').replace(/\.(?:[cm]?[jt]sx?)$/, '')
+  if (target !== localeRoot && !target.startsWith(`${localeRoot}/`)) return
+  const allowed = target === `${localeRoot}/runtime` || target === `${localeRoot}/types` || target.startsWith(`${localeRoot}/defaults/`)
+  if (!allowed) {
+    throw new Error(`${where}: internal UI source must import locale/runtime or locale/defaults/* instead of full locale pack or barrel (${specifier})`)
+  }
 }
 function excluded(root, folder) {
   const path = relative(root, folder).replaceAll('\\', '/')
@@ -171,6 +190,7 @@ export function auditPackages(root) {
     for (const specifier of sourceImports(file, readFileSync(file, 'utf8'))) {
       validateDependency(specifier, label)
       validateFrameworkReference(specifier, label)
+      validateUiLocaleBoundary(root, file, specifier, label)
     }
   })
   const result = { packages: workspaceNames.size, templates: Object.keys(templates).length, sourceCount }

@@ -98,7 +98,7 @@ export default function FilterFormBasic() {
     <CConfigProvider locale={cedarZhCN}>
       <CFilterForm
         value={filter}
-        onValueChange={setFilter}
+        onChange={setFilter}
         collapsed={collapsed}
         onCollapsedChange={setCollapsed}
         fields={fields}

@@ -1,25 +1,51 @@
-用于展示地图位置、逆地址解析与地点搜索，支持通过 `sdk` 传入显式地图 SDK 适配器，在未配置 SDK 时提供安全的降级展示。
+基于 `@sparknest/map-core` 多厂商适配内核构建的地图选点组件，统一支持 AMap（高德）、QQMap（腾讯 2D）、QQMap GL（腾讯 WebGL `TMap`）、Google Maps 与 Baidu MapGL。组件内零内置密钥、零硬编码网关地址；厂商密钥、搜索与逆地理服务全部由应用通过 `setPropsDefaults` 或实例属性显式注入。
 
 ## 基础示例
 
+### 本地调试密钥配置
+
+优先读取 `.env.development.local`，未配置时回退 `localStorage` 并通过 `Map.setPropsDefaults` 自动同步至本页全部示例（未配置密钥时各示例自动回退本地无密钥演示模式）。注意：腾讯 2D（`qqmap`）默认直通内置检索与逆地理，而腾讯 GL（`qqmapgl`）内置 `TMap.service` 需在腾讯控制台为该 Key 额外勾选「WebServiceAPI（域名白名单）」，或传入业务 `search` / `geocoder` 函数替换。
+
+<demo src="./__demos__/SdkConfig.zh-CN.tsx"></demo>
+
 ### 基础用法
 
-无需登录或配置密钥即可运行示例。点击按钮更新本地位置模型；未接入可用 SDK 时显示降级提示并禁用搜索，不请求定位权限。
+无需密钥即可运行本地位置模型示例。点击按钮更新受控位置对象；组件不原地修改外部传入的引用。
 
-<demo src="./__demos__/MapBasic.zh-CN.tsx"></demo>
+<demo src="./__demos__/Basic.zh-CN.tsx"></demo>
+
+### 弹窗选点与异步检索
+
+`MapSelect` 使用 `FieldDecorator` 标准表单触发器与 `Dialog` 选点弹窗，编辑期间隔离草稿；未选择地址时地图中心气泡显示「请选择」，确定按钮保持禁用直至用户完成选点；开启 `clearable` 且存在已选值或草稿时，弹窗底部提供「清空」按钮；传入 `(query, { signal })` 搜索函数与逆地理处理器即可完成异步检索、取消过期请求和坐标回填。
+
+<demo src="./__demos__/Picker.zh-CN.tsx"></demo>
 
 ## 内容与展示
 
-### 接入地图 SDK
+### 原生 SDK 覆盖物扩展
 
-当前未内置地图运行时依赖。应用可通过 `sdk` 显式传入 `MapSdk` 适配对象（包含 `Map`、`LngLat`、`MapService` 与 `SearchService`）；未提供有效实现时显示降级状态。显式适配器优先，不需要覆盖浏览器原生 `Map`，适配器需要按自身地图服务完成初始化、授权和资源释放。
+地图进入 `ready` 状态后，可通过实例方法 `getMap()` 直接调用 `@sparknest/map-core` v1.3 统一句柄接口 `addMarker`、`addMarkerLayer`、`addPolyline`、`addPolygon`、`addCircle` 与 `addInfoWindow` 绘制业务覆盖物（纯坐标输入，零 `new LngLat()` 包装），并在卸载时调用 `.remove()` 销毁。
 
-<demo src="./__demos__/MapAuth.zh-CN.tsx"></demo>
+<demo src="./__demos__/Overlays.zh-CN.tsx"></demo>
 
 ## 数据与选项
 
-### 国际地图配置
+### 字段别名与范围映射
 
-通过 `mapType="google"` 和 `isInternational` 配置国际地图；未接入 SDK 时保留同样的降级展示。启用 `isInternational` 时实际地图类型为 `google`，否则使用 `mapType`；SDK 初始化和默认逆地址服务共用该生效类型，显式 `geocoderUrl` 优先。
+通过 `fieldNames` 将 9 个标准 POI 字段（含 `province`）映射为业务字段名，`fields` 控制参与同步的字段子集；仅传入坐标时自动调用逆地理补全缺失字段，并保留业务对象上的非地图属性。
 
-<demo src="./__demos__/InternationalMap.zh-CN.tsx"></demo>
+<demo src="./__demos__/FieldAlias.zh-CN.tsx"></demo>
+
+## 外观与状态
+
+### 表单状态与阅读态
+
+`MapSelect` 与 `PeopleSelect` 共享同一套表单状态协议：支持 `outline` / `filled` / `standard` 外观变体、`disabled`、`readOnly`、`readPretty`、`emptyValue`、`emptyText` 与自定义 `renderRead`。
+
+<demo src="./__demos__/FormStates.zh-CN.tsx"></demo>
+
+### 编辑模式切换
+
+支持在运行期动态切换 `MapSelect` 的 `editMode`（`direct` / `click` / `dblclick`）与阅读态，以及内联 `Map` 的可编辑 / 只读（`readOnly`）/ 禁用（`disabled`）状态与地址微调按钮（`showEditButton`）。
+
+<demo src="./__demos__/EditMode.zh-CN.tsx"></demo>

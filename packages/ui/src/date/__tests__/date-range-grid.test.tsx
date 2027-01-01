@@ -130,16 +130,16 @@ it("requests paired outer navigation, keeping a controlled gap until the parent 
 
 it("advances both uncontrolled range months for each outer navigation in the same batch", () => {
   const onSelect = vi.fn();
-  const onPickerValueUpdate = vi.fn();
+  const onPickerValueChange = vi.fn();
   render(<DateRangePicker defaultPickerValue={["2024-01-01", "2024-06-01"]}
-    onPickerValueUpdate={onPickerValueUpdate} onSelect={onSelect} />);
+    onPickerValueChange={(val) => onPickerValueChange(val)} onSelect={onSelect} />);
   const buttons = document.querySelectorAll<HTMLButtonElement>(".c-picker-header-icon");
   const nextMonth = buttons[2]!;
   act(() => {
     fireEvent.click(nextMonth);
     fireEvent.click(nextMonth);
   });
-  expect(onPickerValueUpdate.mock.calls.map(([value]) => value)).toEqual([
+  expect(onPickerValueChange.mock.calls.map(([value]) => value)).toEqual([
     ["2024-02-01", "2024-07-01"],
     ["2024-03-01", "2024-08-01"],
   ]);
@@ -210,21 +210,18 @@ it("opens a saved range at the start month and the following month without emitt
 });
 
 it("navigates to an accepted shortcut even when hover preview is disabled", () => {
-  const onPickerValueUpdate = vi.fn(), onPickerValueChange = vi.fn(), onSelectShortcut = vi.fn();
+  const onPickerValueChange = vi.fn(), onSelectShortcut = vi.fn();
   const shortcut = {label: "March delivery", value: ["2027-03-12", "2027-03-17"]};
   render(<DateRangePicker defaultValue={["2026-11-20", "2026-11-22"]}
-    previewShortcut={false} shortcuts={[shortcut]} onPickerValueUpdate={onPickerValueUpdate}
+    previewShortcut={false} shortcuts={[shortcut]}
     onPickerValueChange={onPickerValueChange}
     onSelectShortcut={onSelectShortcut} />);
   const button = screen.getByRole("button", {name: shortcut.label});
   fireEvent.mouseEnter(button);
-  expect(onPickerValueUpdate).not.toHaveBeenCalled();
   expect(onPickerValueChange).not.toHaveBeenCalled();
   fireEvent.click(button);
   expect(panel(0).getByRole("button", {name: "2027-03-12"})).toBeTruthy();
   expect(panel(1).getByRole("button", {name: "2027-04-12"})).toBeTruthy();
   expect(onPickerValueChange.mock.calls.map(([value]) => value)).toEqual([["2027-03-12", "2027-04-12"]]);
-  expect(onPickerValueUpdate).toHaveBeenCalledExactlyOnceWith(["2027-03-12", "2027-04-12"]);
-  expect(onPickerValueUpdate).toHaveBeenCalledBefore(onPickerValueChange);
   expect(onPickerValueChange).toHaveBeenCalledBefore(onSelectShortcut);
 });

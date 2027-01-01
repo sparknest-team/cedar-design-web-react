@@ -18,14 +18,14 @@ export default function FormLabelWidths() {
         aria-label="标签宽度方案"
         options={choices}
         value={mode}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "auto" || next === "columns" || next === "fixed") setMode(next);
         }}
       />
       <p style={{ margin: 0, overflowWrap: "anywhere" }}>
         切换标签宽度方案，输入数据保持不变。栅格在 576px 以下上下排列；固定标签为 6rem，联系方式一项覆盖为 8rem。
       </p>
-      <CCheckbox checked={showExtra} onValueChange={next => setShowExtra(next === true)}>
+      <CCheckbox checked={showExtra} onChange={next => setShowExtra(next === true)}>
         显示额外字段
       </CCheckbox>
       <label style={{ display: "grid", gap: 4 }}>
@@ -33,7 +33,7 @@ export default function FormLabelWidths() {
         <CInput
           value={customLabel}
           placeholder="联系方式"
-          onValueChange={value => setCustomLabel(value ?? "")}
+          onChange={value => setCustomLabel(value ?? "")}
         />
       </label>
       <CForm
@@ -48,13 +48,13 @@ export default function FormLabelWidths() {
         <CFormItem field="name" label="姓名">
           <CInput
             value={model.name}
-            onValueChange={name => setModel(previous => ({ ...previous, name: name ?? "" }))}
+            onChange={name => setModel(previous => ({ ...previous, name: name ?? "" }))}
           />
         </CFormItem>
         <CFormItem field="department" label="部门">
           <CInput
             value={model.department}
-            onValueChange={department => setModel(previous => ({ ...previous, department: department ?? "" }))}
+            onChange={department => setModel(previous => ({ ...previous, department: department ?? "" }))}
           />
         </CFormItem>
         {showExtra && (
@@ -65,7 +65,7 @@ export default function FormLabelWidths() {
           >
             <CInput
               value={model.contact}
-              onValueChange={contact => setModel(previous => ({ ...previous, contact: contact ?? "" }))}
+              onChange={contact => setModel(previous => ({ ...previous, contact: contact ?? "" }))}
             />
           </CFormItem>
         )}

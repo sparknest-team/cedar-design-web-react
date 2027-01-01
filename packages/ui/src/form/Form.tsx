@@ -27,7 +27,8 @@ export type { FormValidateTrigger } from "./validate-trigger";
 import { FormLayoutContext, FormFieldContext, type FormFieldSettings, type FormLayout, type OpenEditor } from "./context";
 import type { SemanticStatus } from "../_utils/constant";
 
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { formDefault } from "../locale/defaults/form";
 import { validateItem, type FormRule, type FormRules, type FormValidatedError } from "./rules";
 export type { FormRule, FormRules, FormValidatedError, FormFieldRule } from "./rules";
 export type FormValidateErrors<E extends Pick<FormValidatedError, "field" | "message"> = FormValidatedError> = Record<string, E> | undefined;
@@ -172,7 +173,7 @@ const ItemRoot = forwardRef<HTMLDivElement, FormItemProps>(function FormItem({
   if ((source !== nextRules && !equivalentRules) || !isEqual(ruleState.snapshot, nextRules)) {
     setRuleState({source: nextRules, snapshot: snapshotField(nextRules)});
   }
-  const { i18nMessage } = useI18n();
+  const { i18nMessage } = useI18n(formDefault);
   const validateMessages = i18nMessage.form?.validateMessages;
   const requiredMark = Boolean(required || (Array.isArray(source) ? source.some(rule => rule?.required) : source?.required));
   const registerField = form?.register;
@@ -430,7 +431,7 @@ const FormRoot = forwardRef<FormInstance, FormProps>(function Form({
   const { prefixCls = "c", size: configuredSize } = useConfig();
   const formBase = prefixCls + "-form";
   const resolvedSize = size ?? configuredSize ?? "md";
-  const { i18nMessage } = useI18n();
+  const { i18nMessage } = useI18n(formDefault);
   const editingMessage = i18nMessage.form?.editing ?? "请先完成当前字段编辑";
   const [defaultModel] = useState(formProps.model.default);
   const model: Record<string, unknown> = providedModel ?? defaultModel;

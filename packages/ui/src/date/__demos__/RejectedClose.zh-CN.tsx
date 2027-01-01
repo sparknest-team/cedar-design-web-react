@@ -17,10 +17,10 @@ export default function RejectedClose() {
           if (next) setOpen(true);
           else setCloseRequests((count) => count + 1);
         }}
-        onValueChange={(next) => {
+        onChange={(next) => {
           if (typeof next === "string") setValue(next);
+          setCommits((count) => count + 1);
         }}
-        onChange={() => setCommits((count) => count + 1)}
         actions={({ confirm, disabled }) => (
           <>
             <CButton disabled={disabled} onClick={confirm}>确认</CButton>

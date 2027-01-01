@@ -51,7 +51,7 @@ export default function FormPlatformPresentation() {
             value={model.title}
             editMode="direct"
             placeholder="Enter task name"
-            onValueChange={title => setModel(previous => ({ ...previous, title: title ?? "" }))}
+            onChange={title => setModel(previous => ({ ...previous, title: title ?? "" }))}
           />
         </CFormItem>
         <CFormItem label="Responsible department" field="department">
@@ -60,7 +60,7 @@ export default function FormPlatformPresentation() {
             options={departments}
             editMode="direct"
             placeholder="Select department"
-            onValueChange={department =>
+            onChange={department =>
               setModel(previous => ({ ...previous, department: typeof department === "string" ? department : "" }))
             }
           />
@@ -70,7 +70,7 @@ export default function FormPlatformPresentation() {
             value={model.date}
             editMode="direct"
             placeholder="Select date"
-            onValueChange={date => setModel(previous => ({ ...previous, date }))}
+            onChange={date => setModel(previous => ({ ...previous, date }))}
           />
         </CFormItem>
         <CFormItem label="Execution time" field="time">
@@ -78,7 +78,7 @@ export default function FormPlatformPresentation() {
             value={model.time}
             editMode="direct"
             placeholder="Select time"
-            onValueChange={time => setModel(previous => ({ ...previous, time }))}
+            onChange={time => setModel(previous => ({ ...previous, time }))}
           />
         </CFormItem>
       </CForm>

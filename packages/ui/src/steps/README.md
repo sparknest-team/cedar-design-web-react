@@ -2,14 +2,14 @@
 
 通过 React Portal 渲染步骤条时，左右方向键按最近 DOM 元素的阅读方向移动焦点。没有显式方向时使用 ConfigProvider 提供的方向。切换方向立即生效，按 Enter 或空格才选中当前步骤。
 
-受控状态传入 `modelValue`。激活新步骤时，`onValueChange` 通知提议值，随后 `onChange` 提供新旧步骤和原始事件。
+受控状态传入从 `0` 开始计数的 `value`。激活新步骤时，`onChange` 通知提议索引，随后 `onChange` 提供新旧步骤索引和原始事件。
 
 ```tsx
 import { useState } from "react";
 import { type StepsType } from "@cedar-design/ui-react/steps";
 
 export default function ShipmentProgress() {
-  const [current, setCurrent] = useState(2);
+  const [current, setCurrent] = useState(1);
   const [type, setType] = useState<StepsType>("default");
   return (
     <>
@@ -24,10 +24,10 @@ export default function ShipmentProgress() {
             { label: "点状", value: "dot" },
             { label: "导航", value: "navigation" },
           ]}
-          onValueChange={value => setType(value as StepsType)}
+          onChange={value => setType(value as StepsType)}
         />
       </CFormItem>
-      <CSteps type={type} aria-label="发货进度" modelValue={current} changeable onValueChange={setCurrent}>
+      <CSteps type={type} aria-label="发货进度" value={current} changeable onChange={setCurrent}>
         <CSteps.Step title="已接单" />
         <CSteps.Step title="打包中" />
         <CSteps.Step title="已发货" />

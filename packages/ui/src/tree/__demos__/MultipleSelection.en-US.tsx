@@ -39,7 +39,7 @@ export default function MultipleSelection() {
     <div style={{ display: "grid", gap: 16 }}>
       <CCheckbox
         checked={multiple}
-        onValueChange={(next) => {
+        onChange={(next) => {
           setMultiple(Boolean(next));
           setSelectedValues([]);
         }}

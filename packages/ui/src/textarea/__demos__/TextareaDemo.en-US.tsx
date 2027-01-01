@@ -6,7 +6,7 @@ export default function DemoTextareaDemo() {
     <CSpace direction="column">
       <CTextarea
         value={value}
-        onValueChange={(next) => setValue(next ?? "")}
+        onChange={(next) => setValue(next ?? "")}
         clearable
         placeholder="Enter multiline text"
         aria-label="Controlled text"
@@ -19,7 +19,7 @@ export default function DemoTextareaDemo() {
       <CTextarea
         modelModifiers={{ trim: true }}
         value={trimmed}
-        onValueChange={(next) => setTrimmed(next ?? "")}
+        onChange={(next) => setTrimmed(next ?? "")}
         placeholder="Type leading and trailing spaces to inspect the model."
         aria-label="Trim leading and trailing whitespace"
       />

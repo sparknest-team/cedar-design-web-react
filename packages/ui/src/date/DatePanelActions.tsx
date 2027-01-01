@@ -1,7 +1,8 @@
 "use client";
 import type { ReactNode } from "react";
 import { Button } from "../button";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { datePickerDefault } from "../locale/defaults/date-picker";
 export interface DateActionScope {
   confirm: () => void;
   disabled: boolean;
@@ -18,7 +19,7 @@ interface ActionProps {
   children?: (scope: DateActionScope) => ReactNode;
 }
 export function DatePanelActions(props: ActionProps) {
-  const { t } = useI18n();
+  const { t } = useI18n(datePickerDefault);
   if (!props.showNow && !props.showConfirm && !props.children) return null;
   return (
     <div className="c-date-panel-actions">

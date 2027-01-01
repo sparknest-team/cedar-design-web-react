@@ -9,7 +9,7 @@ export default function OvernightRange() {
     <section style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: 360 }}>
       <CTimeRange
         value={range}
-        onValueChange={setRange}
+        onChange={setRange}
         format="HH:mm"
         inputEditable
         showNextDay

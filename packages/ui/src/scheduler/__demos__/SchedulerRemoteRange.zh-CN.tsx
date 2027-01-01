@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from "react";
-import { useSchedulerDataSource, type SchedulerBeforeTransaction, type SchedulerRequestEvents } from "@cedar-design/ui-react/scheduler";
+import { useSchedulerDataSource, type SchedulerProps, type SchedulerRequestEvents } from "@cedar-design/ui-react/scheduler";
 import { applySchedulerTransaction, cloneSchedulerEvent, isSchedulerEventInRange, schedulerDate, type SchedulerEvent, type SchedulerRange } from "@cedar-design/ui-react/scheduler/core";
 import { cedarZhCN } from "@cedar-design/ui-react/locale";
 
@@ -43,7 +43,7 @@ export default function SchedulerRemoteRange() {
     return result;
   }, []);
   const { events, loading, error, refresh, setEvents } = useSchedulerDataSource({ range, requestEvents });
-  const persist: SchedulerBeforeTransaction = ({ changes }) => {
+  const persist: NonNullable<SchedulerProps["beforeTransaction"]> = ({ changes }) => {
     const backend = server.current!;
     backend.events = applySchedulerTransaction(backend.events, changes);
     setStatus(`已保存 ${changes.length} 项变更；查询缓存随更新失效`);
@@ -62,15 +62,15 @@ export default function SchedulerRemoteRange() {
         <CButton onClick={() => void refresh()}>刷新 / 重试</CButton>
         <CButton onClick={() => jump(1)}>下一天</CButton>
         <CButton onClick={() => jump(-1)}>上一天</CButton>
-        <CCheckbox checked={fail} onValueChange={value => { const next = value === true; server.current!.fail = next; setFail(next); }}>模拟加载失败</CCheckbox>
-        <CCheckbox checked={outOfOrder} onValueChange={value => { const next = value === true; server.current!.outOfOrder = next; setOutOfOrder(next); }}>模拟乱序响应</CCheckbox>
+        <CCheckbox checked={fail} onChange={value => { const next = value === true; server.current!.fail = next; setFail(next); }}>模拟加载失败</CCheckbox>
+        <CCheckbox checked={outOfOrder} onChange={value => { const next = value === true; server.current!.outOfOrder = next; setOutOfOrder(next); }}>模拟乱序响应</CCheckbox>
       </CSpace>
       <CSpace wrap>
         <CTag>请求 {requests} 次</CTag>
         <CTag>{loading ? "加载中" : error ? "加载失败，请重试" : `已加载 ${events.length} 项`}</CTag>
         <CTag>{status}</CTag>
       </CSpace>
-      <CScheduler value={events} onValueChange={setEvents} date={date} onDateChange={setDate}
+      <CScheduler value={events} onChange={setEvents} date={date} onDateChange={setDate}
         defaultMode="day" readOnly={loading || !!error} beforeTransaction={persist} onRangeChange={setRange} />
     </CSpace>
   </CConfigProvider>;

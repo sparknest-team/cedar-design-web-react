@@ -9,7 +9,7 @@ export default function DeliveryDetails() {
   const [plain, setPlain] = useState(false);
   return (
     <section>
-      <CCheckbox checked={plain} onValueChange={checked => setPlain(checked === true)}>
+      <CCheckbox checked={plain} onChange={checked => setPlain(checked === true)}>
         使用普通布局
       </CCheckbox>
       <CRow div={plain} gutter={[{ xs: 8, md: 24 }, 12]}>
@@ -59,4 +59,4 @@ export default function DeliveryDetails() {
 
 包根和组件子路径均导出 `Row`、`_RowComponent` 和 `rowProps`。使用 `Row.setPropsDefaults` 设置默认属性，ref 指向实际渲染的 div。
 
-公开类型包括 `RowProps`, `RowGutter`, `RowAlign`, `RowJustify`, `RowInstance`。
+公开类型包括 `RowProps`, `RowGutter`, `RowInstance`。

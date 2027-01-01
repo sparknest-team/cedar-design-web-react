@@ -18,7 +18,7 @@
 | `clearable` | 是否显示清空按钮。 | `boolean` | `false` |
 | `emptyValue` | 清空后产出的值，支持由函数计算；若清空回调或工厂同步替换选值、锁定或移除字段，本次待执行的清空会取消。 | `InputTagValue \| (() => InputTagValue)` | - |
 | `emptyValues` | 判定为空值的集合。 | `readonly unknown[]` | - |
-| `options` | 本地候选选项数组，或接收查询词和 `AbortSignal` 的异步加载函数。禁用外层原生 `fieldset` 时，会取消排队中和进行中的搜索，且已失效的旧候选无法再被选中。 | `readonly InputTagOption[] \| InputTagOptionsLoader` | - |
+| `options` | 本地候选选项数组，或接收查询词和 `AbortSignal` 的异步加载函数。禁用外层原生 `fieldset` 时，会取消排队中和进行中的搜索，且已失效的旧候选无法再被选中。 | `readonly InputTagOption[] \| ((query: string, context: { signal: AbortSignal }) => readonly InputTagOption[] \| Promise<readonly InputTagOption[]>)` | - |
 | `minSearchLength` | 触发候选搜索所需的最小字符数（非负整数）。 | `number` | `1` |
 | `searchDelay` | 触发候选搜索的防抖延迟毫秒数（有限非负数）。 | `number` | `250` |
 | `autoCommitSingle` | 当搜索结果仅剩唯一一项可用候选时是否自动提交选中。快速连按方向键会基于最新高亮项移动并跳过禁用项；候选面板关闭后，随后到达的 `Enter` 或点击不会选中已关闭的旧候选。 | `boolean` | `false` |
@@ -50,14 +50,13 @@
 | `renderLabel` | `(data: InputTagData) => ReactNode` | 自定义单个已选标签内部的展示内容。 |
 | `prefix` | `ReactNode` | 字段前侧装饰节点。 |
 | `suffix` | `ReactNode` | 字段后侧装饰节点。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空图标按钮渲染函数。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清空图标按钮渲染函数。 |
 | `renderRead` | `(scope: { value: InputTagValue; text: string }) => ReactNode` | 自定义阅读态（`readPretty`）展示内容。 |
 
 ### InputTag Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: InputTagValue) => void` | 已提交的标签模型更新时触发。 |
 | `onChange` | `(value: InputTagValue, event: Event) => void` | 标签模型更新时连同触发源原生事件一起通知。 |
 | `onInputValueChange` | `(text: string, event: Event) => void` | 搜索或键入文本变化时触发。 |
 | `onPressEnter` | `(text: string, event: KeyboardEvent) => void` | 按下 `Enter` 确认当前输入时触发。 |
@@ -94,7 +93,6 @@ import {
   type InputTagItem,
   type InputTagOption,
   type InputTagOptionGroup,
-  type InputTagOptionsLoader,
   type InputTagProps,
   type InputTagSlots,
   type InputTagValue,
@@ -117,7 +115,7 @@ export type InputTagOption = InputTagItem | InputTagOptionGroup
 
 ### 编辑与确认
 
-通过 `editMode` 配置编辑交互方式，按「字段属性 > `FormItem` > `Form`」顺序继承，未指定时默认为 `'direct'`，支持 `'direct' | 'click' | 'dblclick'`。非 `'direct'` 模式通过点击或双击字段值区域（也可按 `Enter` / `F2`）在字段附近打开编辑浮层并维护独立草稿；只有确认后才会触发 `onValueChange` 与 `onChange`，取消（或按 `Escape`）、表单重置或切换为 `readPretty` 时都会丢弃未提交草稿。
+通过 `editMode` 配置编辑交互方式，按「字段属性 > `FormItem` > `Form`」顺序继承，未指定时默认为 `'direct'`，支持 `'direct' | 'click' | 'dblclick'`。非 `'direct'` 模式通过点击或双击字段值区域（也可按 `Enter` / `F2`）在字段附近打开编辑浮层并维护独立草稿；只有确认后才会触发 `onChange`，取消（或按 `Escape`）、表单重置或切换为 `readPretty` 时都会丢弃未提交草稿。
 
 `beforeCommit(payload, done, context)` 可在延迟编辑弹层提交前进行同步或异步拦截；若位于 `FormItem` 内，表单项会先校验候选值，校验未通过时保持编辑浮层打开。`open`、`defaultOpen` 与 `onOpenChange` 控制编辑弹层的展开状态，`renderRead={({ value, text }) => ...}` 用于自定义阅读态内容。
 

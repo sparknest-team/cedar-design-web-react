@@ -49,7 +49,7 @@ export default function LinkTitle() {
       </p>
       <CInputTag
         value={links}
-        onValueChange={setLinks}
+        onChange={setLinks}
         options={searchLinks}
         minSearchLength={8}
         searchDelay={300}

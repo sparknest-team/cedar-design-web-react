@@ -26,7 +26,7 @@ it.each(["part", "endpoint"] as const)("focuses the requested endpoint in the %s
   const ref = createRef<TimeInstance>();
   const change = vi.fn();
   const view = render(<TimeRange ref={ref} editMode="click" rangeGrouping={rangeGrouping} format="HH:mm"
-    defaultValue={["09:00", "18:00"]} popupContainer={false} onValueChange={change} />);
+    defaultValue={["09:00", "18:00"]} popupContainer={false} onChange={(val) => change(val)} />);
   act(() => ref.current!.focus(1));
   const dialog = within(view.getByRole("dialog"));
   const hour = (value: string) => dialog.getByRole("option", {name:value, selected:true});
@@ -105,8 +105,7 @@ it("keeps both typed endpoints until focus leaves the group and accepts overnigh
 
 it("returns a controlled field to its supplied value after typed commit and honors custom clear output",()=>{
   const change=vi.fn(),clear=vi.fn();
-  const update = vi.fn();
-  const view=render(<Time value="12:00" format="HH:mm" emptyValue={null} onValueChange={update} onChange={change} onClear={clear}/>);
+  const view=render(<Time value="12:00" format="HH:mm" emptyValue={null} onChange={change} onClear={clear}/>);
   const input=view.getByRole("combobox") as HTMLInputElement;
   fireEvent.change(input,{target:{value:"11:15"}});
   fireEvent.keyDown(input,{key:"Enter"});
@@ -115,7 +114,6 @@ it("returns a controlled field to its supplied value after typed commit and hono
   fireEvent.click(view.container.querySelector(".c-field-decorator__clear-btn")!);
   expect(change.mock.calls[1]).toEqual([null,undefined]);
   expect(clear).toHaveBeenCalledTimes(1);
-  expect(update.mock.calls).toEqual([["11:15"], [null]]);
 });
 
 it("reports one field focus and blur while moving between native range inputs",()=>{
@@ -184,15 +182,13 @@ it("opens the end panel from the second input and preserves its draft across gro
 
 it("calls the direct clear factory on demand and emits the new value before clear", () => {
   const factory=vi.fn(()=>undefined);
-  const update=vi.fn(), change=vi.fn(), clear=vi.fn();
+  const change=vi.fn(), clear=vi.fn();
   const view=render(<Time defaultValue="12:00" format="HH:mm" emptyValue={factory}
-    onValueChange={update} onChange={change} onClear={clear}/>);
+    onChange={change} onClear={clear}/>);
   expect(factory).not.toHaveBeenCalled();
   fireEvent.click(view.container.querySelector(".c-field-decorator__clear-btn")!);
   expect(factory).toHaveBeenCalledOnce();
-  expect(update.mock.calls).toEqual([[undefined]]);
   expect(change.mock.calls).toEqual([[undefined,undefined]]);
-  expect(update).toHaveBeenCalledBefore(change);
   expect(change).toHaveBeenCalledBefore(clear);
 });
 

@@ -4,7 +4,11 @@ import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { useId, useRef, useState, type KeyboardEvent, type Ref } from "react";
 import Loading from "../loading";
 import Empty from "../empty";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { commonDefault } from "../locale/defaults/common";
+import { fieldPresentationDefault } from "../locale/defaults/field-presentation";
+
+const cascaderEditorLocale = { ...commonDefault, ...fieldPresentationDefault };
 import { FieldDecorator } from "../field-decorator";
 import { FieldClearButton } from "../_components/FieldClearButton";
 import { useFormErrorDescription } from "../form/context";
@@ -31,7 +35,7 @@ export function CascaderEditor(props: CascaderPanelProps & CascaderSearchProps &
   const panel = usePanelSelection(props, props.model, { showSelectionOnOpen: true, readValue: props.readValue, canInteract: props.canInteract });
   const cancelPending = props.model.lazy.cancelPending;
   useLayoutEffect(() => cancelPending, [cancelPending]);
-  const { t, i18nMessage } = useI18n();
+  const { t, i18nMessage } = useI18n(cascaderEditorLocale);
   const { errorId } = useFormErrorDescription();
   const [input, setInput] = useState(props.defaultInputValue ?? "");
   const query = props.directQuery ?? props.inputValue ?? input;

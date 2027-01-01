@@ -1,5 +1,6 @@
+import { IconMore } from "@cedar-design/icons-react";
 import { Menu } from "../menu";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
 import type { TableColumnData } from "../table/types";
 
 const labels = {
@@ -43,8 +44,8 @@ export function TableColumnHeaderAction({column, actions = defaultHeaderActions,
       case "delete": return onDelete();
     }
   }}>
-    <button type="button" className="c-table-header-cell-action"
+    <span role="button" tabIndex={0} className="c-table-header-cell-action"
       aria-label={[name, chinese ? "列操作" : "Column actions"].filter(Boolean).join(" ")}
-      >⋯</button>
+      ><IconMore /></span>
   </Menu></span>;
 }

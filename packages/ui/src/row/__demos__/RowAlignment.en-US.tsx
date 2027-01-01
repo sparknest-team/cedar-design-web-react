@@ -1,14 +1,14 @@
 import { useState, type CSSProperties } from "react";
-import type { RowAlign, RowJustify } from "@cedar-design/ui-react/row";
+import type { RowProps } from "@cedar-design/ui-react/row";
 
-const justifies: readonly RowJustify[] = [
+const justifies: readonly NonNullable<RowProps["justify"]>[] = [
   "start",
   "center",
   "end",
   "space-around",
   "space-between",
 ];
-const aligns: readonly RowAlign[] = ["start", "center", "end", "stretch"];
+const aligns: readonly NonNullable<RowProps["align"]>[] = ["start", "center", "end", "stretch"];
 
 const cellStyle: CSSProperties = {
   boxSizing: "border-box",
@@ -22,15 +22,15 @@ const cellStyle: CSSProperties = {
 };
 
 export default function RowAlignment() {
-  const [justify, setJustify] = useState<RowJustify>("space-between");
-  const [align, setAlign] = useState<RowAlign>("center");
+  const [justify, setJustify] = useState<NonNullable<RowProps["justify"]>>("space-between");
+  const [align, setAlign] = useState<NonNullable<RowProps["align"]>>("center");
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <CRadioGroup
         aria-label="Horizontal alignment"
         value={justify}
-        onValueChange={(value) => {
+        onChange={(value) => {
           const found = justifies.find((item) => item === value);
           if (found) setJustify(found);
         }}
@@ -44,7 +44,7 @@ export default function RowAlignment() {
       <CRadioGroup
         aria-label="Vertical alignment"
         value={align}
-        onValueChange={(value) => {
+        onChange={(value) => {
           const found = aligns.find((item) => item === value);
           if (found) setAlign(found);
         }}

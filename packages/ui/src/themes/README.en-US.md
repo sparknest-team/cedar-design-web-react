@@ -4,12 +4,32 @@
 import { useState } from "react";
 import { Themes } from "@cedar-design/ui-react/themes";
 
+type Brand = "default" | "firefly";
+
 export default function BrandPreview() {
+  const [brand, setBrand] = useState<Brand>("default");
   const [dark, setDark] = useState(false);
-  return <CThemeProvider theme={dark ? Themes.default.dark : Themes.default.light}>
-    <CCheckbox checked={dark} onValueChange={checked => setDark(checked === true)}>Dark preset</CCheckbox>
-    <CButton status="primary">{"Preview"}</CButton>
-  </CThemeProvider>;
+  return (
+    <CThemeProvider theme={Themes[brand][dark ? "dark" : "light"]}>
+      <CSpace align="center" size={12}>
+        <CRadioGroup
+          aria-label="Brand preset"
+          variant="enclosed"
+          size="sm"
+          value={brand}
+          options={[
+            { label: "Default", value: "default" },
+            { label: "Firefly", value: "firefly" },
+          ]}
+          onChange={next => setBrand(next === "firefly" ? "firefly" : "default")}
+        />
+        <CCheckbox checked={dark} onChange={checked => setDark(checked === true)}>
+          Dark mode
+        </CCheckbox>
+        <CButton status="primary">Preview</CButton>
+      </CSpace>
+    </CThemeProvider>
+  );
 }
 ```
 
@@ -24,7 +44,7 @@ When customizing `styleVars` on `CThemeProvider`, tokens follow four explicit la
 | Public Component tokens | `--c-button-border-radius`, `--c-dialog-background-color`, `--c-field-border-radius` | Scoped overrides targeting a single component or form field shell |
 | Internal implementation tokens | `--c-internal-*` (and camelCase `cInternal*`) | **Never override**: reserved for internal state registers, parent–child layout math, and JS runtime measurements; rejected at compile time by `StyleVars` (`never`) |
 
-### Shared Archetype Reference (`--c-sys-*`)
+### Shared Archetype Catalog (`--c-sys-*`)
 
 | Variable | Default mapping | Linked surfaces |
 | --- | --- | --- |

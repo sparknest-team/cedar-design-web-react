@@ -11,7 +11,7 @@ export default function FieldDecoration() {
         <CAutoComplete
           key={variant}
           value={value}
-          onValueChange={setValue}
+          onChange={setValue}
           options={options}
           variant={variant}
           placeholder={variant}
@@ -21,7 +21,7 @@ export default function FieldDecoration() {
       ))}
       <CAutoComplete
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         options={options}
         placeholder="Semantic status"
         status="primary"

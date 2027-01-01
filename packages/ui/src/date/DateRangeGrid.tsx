@@ -7,7 +7,8 @@ import dayjs from "dayjs";
 import { calendarPeriodStart } from "./calendar-grid-layout";
 import { DateGrid, type GridProps } from "./DateGrid";
 import { resolveDefaultDateClock } from "./DateTimeColumns";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { datePickerDefault } from "../locale/defaults/date-picker";
 import { formatDateValue, outputDateValue, parseDateValue, type DateValue } from "./date-value";
 import type { DateSelection } from "./use-date-selection";
 import { normalizeDateRange } from "./normalize-date-range";
@@ -30,7 +31,7 @@ export function DateRangeGrid(props: GridProps & { feedback?: ReactNode }) {
     const current = readValue();
     return Array.isArray(current) ? current : [];
   }
-  const { i18nMessage, t } = useI18n();
+  const { i18nMessage, t } = useI18n(datePickerDefault);
   const parts = Array.isArray(value) ? value : [];
   const locked = Array.isArray(options.disabled) ? options.disabled : [];
   const first = parseDateValue(parts[0], options),

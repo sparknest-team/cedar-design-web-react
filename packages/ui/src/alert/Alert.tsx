@@ -1,5 +1,6 @@
 "use client";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { commonDefault } from "../locale/defaults/common";
 import { motionCompletion } from "../_utils/motion-duration";
 import { forwardRef, useCallback, useEffect, useRef, useState, type HTMLAttributes, type MouseEvent, type ReactNode } from "react";
 import { useConfig } from "../config-provider/context";
@@ -46,7 +47,7 @@ const AlertControl = forwardRef<AlertInstance, AlertProps>(function Alert({
   status = "info", variant = "standard", title, message, showIcon = true, closable, banner, center,
   elevation = false, icon, action, closeIcon, children, onClose, onClosed, color, className, style, ...attrs
 }, ref) {
-  const { t } = useI18n();
+  const { t } = useI18n(commonDefault);
   const { prefixCls } = useConfig();
   const { n } = createNamespace("alert", prefixCls);
   const [phase, setPhase] = useState<"visible" | "leaving" | "closed">("visible");

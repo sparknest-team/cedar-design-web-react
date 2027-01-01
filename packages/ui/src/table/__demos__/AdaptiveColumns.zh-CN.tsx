@@ -70,7 +70,7 @@ export default function AdaptiveColumns() {
         variant="enclosed"
         aria-label="表格宽度"
         value={tableWidth}
-        onValueChange={(v) => setTableWidth(String(v))}
+        onChange={(v) => setTableWidth(String(v))}
       >
         <CRadio value="480px">定宽 480px</CRadio>
         <CRadio value="100%">100% 宽度</CRadio>

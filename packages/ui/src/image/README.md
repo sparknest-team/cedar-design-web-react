@@ -56,7 +56,7 @@ export default function TrailMaps() {
         <CButton onClick={() => CImage.preview({ src: maps[1], previewedImgProps: { alt: "湖畔步道" } })}>预览湖畔地图</CButton>
       </CSpace>
       <CImagePreviewGroup images={maps} open={open} onOpenChange={setOpen} loop
-        indicator={({ imageNumber, length }) => <span className="c-image-preview__indicator" dir="ltr">{imageNumber} / {length}</span>}
+        indicator={({ index, length }) => <span className="c-image-preview__indicator" dir="ltr">{index + 1} / {length}</span>}
       />
     </>
   );
@@ -94,10 +94,10 @@ export default function FabricSample() {
 
 | 入口 | 用法 |
 | --- | --- |
-| Image | 通过 `previewSrc` 指定高清预览图，`fallbackSrc` 指定缩略图加载失败时的替代图。可通过 ref 调用 `showPreview()`。 |
-| ImagePreview | 用 `open` 和 `onOpenChange` 控制显隐，也可以用 `defaultOpen` 设置初始状态。ref 提供 open、close、reset、zoomTo、zoomIn、zoomOut、rotateLeft、rotateRight 和 toggleFullscreen。 |
-| ImagePreviewGroup | 传入 `images`，或在组件内放置 Image。图片从 1 开始编号。通过 `value` 和 `onChange(next, previous)` 控制选中项。ref 还提供 prev、next 和 to。 |
-| Image.preview | 接受图片地址、地址数组或选项对象，在浏览器中返回操作句柄。打开下一组预览后，旧句柄失效。服务提供 close、setDefaultOptions 和 resetDefaultOptions。 |
+| Image | 通过 `previewSrc` 指定高清预览图，`fallbackSrc` 指定缩略图加载失败时的替代图；私有存储场景可通过 `resolveUrl` 按 `'thumbnail' \| 'preview' \| 'download'` 按需获取与 403 单次刷新签名（预览弹窗反复开关期间自动复用已解析地址），并用 `beforeDownload` 异步拦截或针对无 `Content-Disposition: attachment` 的跨域地址执行 `fetch -> Blob -> return false` 自定义本地保存、`onDownload` 做无损下载埋点。可通过 ref 调用 `showPreview()`。 |
+| ImagePreview | 用 `open` 和 `onOpenChange` 控制显隐，也可以用 `defaultOpen` 设置初始状态；支持 `resolveUrl`、`beforeDownload`（`Promise` 等待期间自动锁定下载按钮）与 `onDownload`。ref 提供 open、close、reset、zoomTo、zoomIn、zoomOut、rotateLeft、rotateRight 和 toggleFullscreen。 |
+| ImagePreviewGroup | 传入 `images`，或在组件内放置 Image。图片索引从 0 开始计数。通过 `value` 和 `onChange(index, previousIndex)` 控制选中项；`actions` / `extra` 渲染属性及组级 `resolveUrl`、`beforeDownload`、`onDownload` 均携带当前 `{ url, index }`（优先使用子 Image 注册的处理器）。ref 还提供 prev、next 和 to。 |
+| Image.preview | 接受图片地址、地址数组或选项对象（含带 0-based `index` 的 `resolveUrl`、`beforeDownload`、`onDownload`），在浏览器中返回操作句柄。打开下一组预览后，旧句柄失效。服务提供 close、setDefaultOptions 和 resetDefaultOptions。 |
 
 查看[完整图片示例](EXAMPLES.zh-CN.md)，包括缩略图状态、预览控制、分组和生命周期。
 

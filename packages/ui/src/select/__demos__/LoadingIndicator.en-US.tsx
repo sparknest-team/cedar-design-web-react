@@ -16,13 +16,13 @@ export default function LoadingIndicator() {
         <CFormItem label="Loading">
           <CSwitch
             value={busy}
-            onValueChange={(next) => setBusy(next === true)}
+            onChange={(next) => setBusy(next === true)}
           />
         </CFormItem>
         <CFormItem label="Default">
           <CSelect
             value={value}
-            onValueChange={setValue}
+            onChange={setValue}
             loading={busy}
             options={options}
             editMode="direct"
@@ -32,7 +32,7 @@ export default function LoadingIndicator() {
         <CFormItem label="Line">
           <CSelect
             value={value}
-            onValueChange={setValue}
+            onChange={setValue}
             loading={busy}
             options={options}
             editMode="direct"
@@ -42,7 +42,7 @@ export default function LoadingIndicator() {
         <CFormItem label="Multiple actions">
           <CSelect
             value={selected}
-            onValueChange={setSelected}
+            onChange={setSelected}
             loading={busy}
             options={options}
             multiple

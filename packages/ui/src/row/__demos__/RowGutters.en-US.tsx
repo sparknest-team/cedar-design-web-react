@@ -26,7 +26,7 @@ export default function RowGutters() {
         <CRadioGroup
           aria-label="Gutter"
           value={gap}
-          onValueChange={(value) => {
+          onChange={(value) => {
             if (typeof value === "number") setGap(value);
           }}
         >
@@ -38,7 +38,7 @@ export default function RowGutters() {
         </CRadioGroup>
         <CSwitch
           value={vertical}
-          onValueChange={(value) => setVertical(Boolean(value))}
+          onChange={(value) => setVertical(Boolean(value))}
           aria-label="Vertical gutter"
         />
         <span>Vertical gap</span>

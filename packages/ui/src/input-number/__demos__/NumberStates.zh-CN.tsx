@@ -9,13 +9,13 @@ export default function NumberStates() {
       <CSpace wrap>
         <CCheckbox
           checked={disabled}
-          onValueChange={(next) => setDisabled(next === true)}
+          onChange={(next) => setDisabled(next === true)}
         >
           disabled
         </CCheckbox>
         <CCheckbox
           checked={readOnly}
-          onValueChange={(next) => setReadOnly(next === true)}
+          onChange={(next) => setReadOnly(next === true)}
         >
           readonly
         </CCheckbox>
@@ -24,7 +24,7 @@ export default function NumberStates() {
         min={0}
         max={10}
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         disabled={disabled}
         readOnly={readOnly}
       />

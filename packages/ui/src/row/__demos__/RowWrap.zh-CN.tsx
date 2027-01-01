@@ -20,13 +20,13 @@ export default function RowWrap() {
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
         <CSwitch
           value={wrap}
-          onValueChange={(value) => setWrap(Boolean(value))}
+          onChange={(value) => setWrap(Boolean(value))}
           aria-label="换行"
         />
         <span>换行</span>
         <CSwitch
           value={div}
-          onValueChange={(value) => setDiv(Boolean(value))}
+          onChange={(value) => setDiv(Boolean(value))}
           aria-label="普通 div"
         />
         <span>普通 div</span>

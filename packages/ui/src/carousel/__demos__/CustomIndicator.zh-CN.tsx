@@ -8,24 +8,21 @@ export default function CustomIndicator() {
   return (
     <CCarousel
       style={{ width: 600, height: 240 }}
-      renderIndicator={({ slideNumber, length, to }) => (
+      renderIndicator={({ index, length, to }) => (
         <div style={{ position: "absolute", bottom: 10, left: "50%", transform: "translateX(-50%)", display: "flex", gap: 4 }}>
-          {Array.from({ length }, (_, index) => {
-            const i = index + 1;
-            return (
-              <CButton
-                key={i}
-                size="xs"
-                shape="circle"
-                variant={i === slideNumber ? "default" : "tonal"}
-                status={i === slideNumber ? "primary" : "default"}
-                aria-label={`跳转至第 ${i} 页`}
-                onClick={() => to(i)}
-              >
-                {i}
-              </CButton>
-            );
-          })}
+          {Array.from({ length }, (_, i) => (
+            <CButton
+              key={i}
+              size="xs"
+              shape="circle"
+              variant={i === index ? "default" : "tonal"}
+              status={i === index ? "primary" : "default"}
+              aria-label={`跳转至第 ${i + 1} 页`}
+              onClick={() => to(i)}
+            >
+              {i + 1}
+            </CButton>
+          ))}
         </div>
       )}
     >

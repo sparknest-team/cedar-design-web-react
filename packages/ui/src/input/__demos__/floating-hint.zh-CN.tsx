@@ -7,21 +7,21 @@ export default function DemoFloatingHint() {
     <CSpace direction="column" style={{ width: "100%" }}>
       <CInput
         value={name}
-        onValueChange={(next) => setName(next ?? "")}
+        onChange={(next) => setName(next ?? "")}
         hint
         placeholder="姓名"
         clearable
       />
       <CInput
         value={email}
-        onValueChange={(next) => setEmail(next ?? "")}
+        onChange={(next) => setEmail(next ?? "")}
         hint
         variant="standard"
         placeholder="邮箱"
       />
       <CInput
         value={phone}
-        onValueChange={(next) => setPhone(next ?? "")}
+        onChange={(next) => setPhone(next ?? "")}
         hint
         placeholder="带前缀的电话"
         clearable

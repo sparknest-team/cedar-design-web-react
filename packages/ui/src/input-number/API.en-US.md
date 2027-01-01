@@ -31,7 +31,7 @@ Import `InputNumber`, `InputNumberProps`, `InputNumberInstance`, and `InputNumbe
 | `open` | Controlled visibility of the deferred popup editor. | `boolean` | - |
 | `defaultOpen` | Initial uncontrolled visibility of the deferred popup editor. | `boolean` | `false` |
 | `popupContainer` | Mount target for the deferred popup editor (`false` mounts inline). | `PopupContainer` | - |
-| `beforeCommit` | Commit guard returning a boolean or `Promise`, or calling `done`; a denied commit can be retried. | `(payload: { value: InputNumberValue; previousValue: InputNumberValue }, done: BeforeHookDone, context: { signal: AbortSignal }) => BeforeHookResult` | - |
+| `beforeCommit` | Commit guard returning a boolean or `Promise`, or calling `done`; a denied commit can be retried. | `(payload: { value: InputNumberValue; previousValue: InputNumberValue }, done: (allowed?: boolean) => void, context: { signal: AbortSignal }) => BeforeHookResult` | - |
 | `readPretty` | Enables read-pretty presentation. | `boolean` | - |
 | `emptyText` | Fallback text displayed for empty values in `readPretty` mode. | `string` | - |
 | `size` | Field size. | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | - |
@@ -53,14 +53,13 @@ Import `InputNumber`, `InputNumberProps`, `InputNumberInstance`, and `InputNumbe
 | `minus` | `ReactNode` | Custom content inside the decrement step control. |
 | `prepend` | `ReactNode` | Content rendered outside before the field. |
 | `append` | `ReactNode` | Content rendered outside after the field. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom clear button renderer. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Custom clear button renderer. |
 | `renderRead` | `(value: InputNumberValue, text: string) => ReactNode` | Custom `readPretty` renderer receiving the numeric value and formatted text. |
 
 ### InputNumber Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: InputNumberValue) => void` | Emits updated model values. |
 | `onInput` | `(value: InputNumberValue, text: string, event: Event) => void` | Fires during typing with the parsed number, raw display text, and event. |
 | `onChange` | `(value: InputNumberValue, event: Event) => void` | Fires on model updates with the numeric value and event. |
 | `onCommit` | `(value: InputNumberValue, event: Event) => void` | Fires when a value is normalized, approved by `beforeCommit`, and committed. |
@@ -90,12 +89,10 @@ import {
   inputNumberModelEvents,
   type InputNumberEmits,
   type InputNumberExpose,
-  type InputNumberFormatter,
   type InputNumberHandle,
   type InputNumberInstance,
   type InputNumberMode,
   type InputNumberModelEvent,
-  type InputNumberParser,
   type InputNumberProps,
   type InputNumberSize,
   type InputNumberSlots,
@@ -111,8 +108,6 @@ export type InputNumberMode = NonNullable<InputNumberProps["mode"]>
 export type InputNumberModelEvent = NonNullable<InputNumberProps["modelEvent"]>
 export type InputNumberSize = NonNullable<InputNumberProps["size"]>
 export type InputNumberVariant = NonNullable<InputNumberProps["variant"]>
-export type InputNumberFormatter = NonNullable<InputNumberProps["formatter"]>
-export type InputNumberParser = NonNullable<InputNumberProps["parser"]>
 ```
 
 ## CSS Variables

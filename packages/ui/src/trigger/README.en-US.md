@@ -9,7 +9,7 @@ export default function DeliveryDetails() {
   const id = useId();
   const [atPointer, setAtPointer] = useState(false);
   return <section>
-    <CCheckbox checked={atPointer} onValueChange={next => setAtPointer(next === true)}>
+    <CCheckbox checked={atPointer} onChange={next => setAtPointer(next === true)}>
       Open at the pointer with a right-click
     </CCheckbox>
     <CTrigger key={String(atPointer)} trigger={atPointer ? "contextMenu" : "click"} alignPoint={atPointer}

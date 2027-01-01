@@ -36,7 +36,7 @@ export default function DialogUpload() {
       >
         <CUpload
           value={files}
-          onValueChange={setFiles}
+          onChange={setFiles}
           listType="picture"
           accept="image/*"
           multiple

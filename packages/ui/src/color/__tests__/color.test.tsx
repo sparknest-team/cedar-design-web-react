@@ -50,30 +50,27 @@ it.each([
   { name: "explicit null", emptyValue: null, expected: null },
   { name: "factory", emptyValue: () => "#000000", expected: "#000000" },
 ])("resolves the $name clear value only when its draft is accepted", async ({defaultValue, emptyValue, expected}) => {
-  const update = vi.fn(), change = vi.fn();
+  const change = vi.fn();
   const guard = vi.fn().mockReturnValueOnce(false).mockReturnValueOnce(true);
   const { getByRole } = render(<Color aria-label="Accent" editMode="click" value="#FFFFFF" clearable
-    defaultValue={defaultValue} emptyValue={emptyValue} onValueChange={update} onChange={change} beforeCommit={guard} />);
+    defaultValue={defaultValue} emptyValue={emptyValue} onChange={change} beforeCommit={guard} />);
   fireEvent.click(getByRole("button", {name:"Accent"}));
   fireEvent.click(getByRole("button", {name:"清空"}));
   const confirm = getByRole("button", {name:"确定"}) as HTMLButtonElement;
   fireEvent.click(confirm);
   await waitFor(() => expect(confirm.disabled).toBe(false));
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect(guard.mock.calls[0][0]).toEqual({value:expected, previousValue:"#FFFFFF"});
   fireEvent.click(confirm);
   await waitFor(() => expect(change).toHaveBeenCalledWith(expected));
   expect(change).toHaveBeenCalledTimes(1);
-  expect(update.mock.calls).toEqual([[expected]]);
-  expect(update).toHaveBeenCalledBefore(change);
 });
 
-it("aborts a pending clear on an external reset and preserves an explicitly undefined controlled value", async () => {
+it("aborts a pending clear on an external reset and preserves an explicitly null controlled value", async () => {
   const change = vi.fn();
   let finish!: (allowed: boolean) => void;
   let signal!: AbortSignal;
-  const view = (value: string | undefined) => <Color aria-label="Accent" value={value} defaultValue="#112233"
+  const view = (value: string | null) => <Color aria-label="Accent" value={value} defaultValue="#112233"
     editMode="click" clearable emptyValue={null} emptyText="Unassigned" onChange={change}
     beforeCommit={(_, done, context) => { signal = context.signal; finish = done; }} />;
   const { getByRole, queryByRole, rerender } = render(view("#FFFFFF"));
@@ -81,7 +78,7 @@ it("aborts a pending clear on an external reset and preserves an explicitly unde
   fireEvent.click(getByRole("button", {name:"清空"}));
   fireEvent.click(getByRole("button", {name:"确定"}));
   expect(signal.aborted).toBe(false);
-  rerender(view(undefined));
+  rerender(view(null));
   expect(signal.aborted).toBe(true);
   await act(async () => { finish(true); });
   expect(change).not.toHaveBeenCalled();
@@ -120,22 +117,19 @@ it("honors the field defaultOpen and supports closing an uncontrolled direct pic
   expect(opened.mock.calls).toEqual([[false]]);
 });
 
-it.each(["direct","click"] as const)("delivers a %s choice through both field callbacks once", async editMode => {
-  const update = vi.fn(), change = vi.fn(), innerUpdate = vi.fn();
+it.each(["direct","click"] as const)("delivers a %s choice through the field callback once", async editMode => {
+  const change = vi.fn(), innerChange = vi.fn();
   const {getByRole} = render(<Color aria-label="Accent" editMode={editMode} value="#123456"
-    showPreset presetColors={["#00FF00"]} onValueChange={update} onChange={change}
-    colorPickerProps={{onValueChange:innerUpdate}}/>);
+    showPreset presetColors={["#00FF00"]} onChange={change}
+    colorPickerProps={{onChange:innerChange}}/>);
   fireEvent.click(getByRole("button", {name:"Accent"}));
   fireEvent.click(getByRole("button", {name:"Select color #00FF00"}));
   const callsBeforeConfirmation = editMode === "click" ? 0 : 1;
-  expect(update).toHaveBeenCalledTimes(callsBeforeConfirmation);
   expect(change).toHaveBeenCalledTimes(callsBeforeConfirmation);
   if (editMode === "click") fireEvent.click(getByRole("button", {name:"确定"}));
   await waitFor(() => expect(change).toHaveBeenCalledWith("#00FF00"));
-  expect(update.mock.calls).toEqual([["#00FF00"]]);
   expect(change.mock.calls).toEqual([["#00FF00"]]);
-  expect(update).toHaveBeenCalledBefore(change);
-  expect(innerUpdate).not.toHaveBeenCalled();
+  expect(innerChange).not.toHaveBeenCalled();
 });
 
 it("keeps the color editor group described when its popup crosses DOM roots", async () => {
@@ -147,11 +141,11 @@ it("keeps the color editor group described when its popup crosses DOM roots", as
   const hint = popup.appendChild(document.createElement("p"));
   hint.id = "accent-palette-hint";
   const model = { accent: "#113355" };
-  const onValueChange = vi.fn();
+  const onChange = vi.fn();
   const field = (help?: string) => <Form ref={form} model={model}>
     <Form.Item field="accent" label="Accent" help={help}>
       <Color aria-label="Accent" aria-describedby={hint.id} popupContainer={popup} open editMode="click"
-        value={model.accent} presetColors={["#00FF00"]} showPreset onValueChange={onValueChange} />
+        value={model.accent} presetColors={["#00FF00"]} showPreset onChange={onChange} />
     </Form.Item>
   </Form>;
   const view = render(field("Choose an accent from the brand palette"), { container });
@@ -174,9 +168,9 @@ it("keeps the color editor group described when its popup crosses DOM roots", as
     expect(document.getElementById(feedbackId)).toBeNull();
 
     fireEvent.click(within(group).getByRole("button", { name: "Select color #00FF00" }));
-    expect(onValueChange).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
     await act(async () => { fireEvent.click(within(dialog).getByRole("button", { name: "确定" })); });
-    expect(onValueChange).toHaveBeenCalledExactlyOnceWith("#00FF00");
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("#00FF00");
   } finally {
     view.unmount();
     host.remove();

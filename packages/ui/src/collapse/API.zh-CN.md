@@ -28,8 +28,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(names: CollapseActiveNames) => void` | 面板展开项切换时先调用，报告本次提议的展开 `name` 数组。 |
-| `onChange` | `(names: CollapseActiveNames, event: Event) => void` | 紧随 `onValueChange` 调用，报告同一提议的展开数组及触发该变更的原生事件。 |
+| `onChange` | `(names: CollapseActiveNames, event: Event) => void` | 紧随 `onChange` 调用，报告同一提议的展开数组及触发该变更的原生事件。 |
 
 ### Collapse Methods
 

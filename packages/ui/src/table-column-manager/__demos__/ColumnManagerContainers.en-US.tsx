@@ -97,7 +97,7 @@ export default function ColumnManagerContainers() {
           open={visible}
           onOpenChange={setVisible}
           value={items}
-          onValueChange={setItems}
+          onChange={setItems}
           columns={columns}
           options={columnDefinitions}
           drawerTitle="Manage columns"
@@ -121,7 +121,7 @@ export default function ColumnManagerContainers() {
               ref={dialogManagerRef}
               inline
               value={items}
-              onValueChange={setItems}
+              onChange={setItems}
               columns={columns}
               options={columnDefinitions}
             />

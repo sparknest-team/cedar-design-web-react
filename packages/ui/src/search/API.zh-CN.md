@@ -51,18 +51,18 @@
 | `renderAction` | `() => ReactNode` | 自定义尾部动作按钮（`showAction`）内容 |
 | `renderButtonContent` | `() => ReactNode` | 自定义主搜索按钮（`searchButton`）内容 |
 | `renderButtonIcon` | `() => ReactNode` | 自定义主搜索按钮（`searchButton`）图标 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义输入框清空图标渲染 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义输入框清空图标渲染 |
 | `renderRead` | `(scope: { value: string \| null; text: string }) => ReactNode` | 自定义阅读态（`readPretty`）展示内容 |
 
 ### Search Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | 查询文本变化时触发，接收建议的新值 |
+| `onChange` | `(value: string \| null, event?: Event) => void` | 查询文本实时变化时触发（输入、清空、取消、点选历史或切换字段） |
 | `onModelFieldChange` | `(field: string) => void` | 切换搜索字段时触发；切换字段后当前查询清空且后续查询写入所选字段 |
 | `onModelChange` | `(model: Record<string, unknown>) => void` | 配置 `model` 与 `fields` 时，随查询或字段切换输出更新后的业务模型副本 |
 | `onInput` | `(value: string, event: Event) => void` | 监听输入框即时输入事件 |
-| `onChange` | `(value: string \| null, event: Event) => void` | 监听提交变化（输入提交、切换字段、点选历史或取消搜索） |
+| `onCommit` | `(value: string \| null, event?: Event) => void` | 监听回车或失焦时的输入确认提交 |
 | `onSearch` | `(result: SearchResult, event: Event) => void` | 在本次更新提交后调用，接收基于当前已接受值生成的 `SearchResult` 和原始事件。取消搜索、禁用、加载或卸载组件会丢弃尚未交付的搜索请求；关闭历史或切换搜索字段后，旧历史列表上的操作也会被丢弃 |
 | `onCancel` | `(event: Event) => void` | 点击取消动作按钮时触发，同时清空输入并丢弃待交付的搜索请求 |
 | `onClear` | `(event: Event) => void` | 点击输入框清空按钮时触发 |
@@ -84,7 +84,6 @@
 ```ts
 import {
   Search,
-  type SearchActionType,
   type SearchEditMode,
   type SearchEmits,
   type SearchExpose,
@@ -100,8 +99,7 @@ import {
 
 ```ts
 export type SearchInstance = SearchExpose
-export type SearchActionType = "search"|"cancel"
-export type SearchShape = ControlShape
+export type SearchShape = "square" | "round"
 export type SearchEditMode = NonNullable<InputProps["editMode"]>
 ```
 
@@ -109,11 +107,11 @@ export type SearchEditMode = NonNullable<InputProps["editMode"]>
 
 查询文本的取值优先级为：`value` > `model[当前字段]` > 非受控 `defaultValue`。当同时传入 `model` 且存在活动字段时，`model` 中缺失或为 `null` / `undefined` 的字段展示为空字符串 `""`；同时受控绑定多个模型属性时，请在父组件状态中保持它们同步一致。字段键值优先级为 `modelField` > `defaultField` > `fields[0]?.value`；组件内部逻辑不会强制覆盖外部受控值。
 
-`model` **不会被原地修改**。每次逻辑更新都会通过 `onModelChange` 输出一份浅拷贝新对象：将 `fields` 中已声明的其他字段置为 `undefined`，保留未在 `fields` 中声明的其余业务属性并把当前查询写入活动字段。切换前置字段选择器时，依次触发一次 `onModelFieldChange(nextField)` → `onValueChange("")` → `onModelChange(nextModel)` → `onChange("", event)` 并聚焦输入框。父组件可拒绝受控更新提议；按下 `Enter`、点击搜索按钮或点选历史记录触发搜索时，组件都会等待当轮渲染提交后再读取实际生效的字段、关键词和 `model` 构造 `SearchResult` 传给 `onSearch`。
+`model` **不会被原地修改**。每次逻辑更新都会通过 `onModelChange` 输出一份浅拷贝新对象：将 `fields` 中已声明的其他字段置为 `undefined`，保留未在 `fields` 中声明的其余业务属性并把当前查询写入活动字段。切换前置字段选择器时，依次触发一次 `onModelFieldChange(nextField)` → `onChange("", event)` → `onModelChange(nextModel)` 并聚焦输入框。父组件可拒绝受控更新提议；按下 `Enter`、点击搜索按钮或点选历史记录触发搜索时，组件都会等待当轮渲染提交后再读取实际生效的字段、关键词和 `model` 构造 `SearchResult` 传给 `onSearch`。
 
 `recentSearches` 不会按当前键入文本过滤，也不会在组件内部持久化；`onSearch` 回调产出的 `SearchResult.recentSearches` 会自动对关键词去除首尾空白、剔除空项、去重并按 `maxSearchHistoryCount` 截取上限（空白关键词不会写入历史，非有限数或负数上限按 `0` 处理）。点击清空按钮不会自动提交搜索；点击尾部取消动作按钮（`showAction` 且 `actionType="cancel"`）会提议置空查询、取消待交付搜索请求，并触发 `onCancel` 与 `onChange("", event)`，同样不会提交搜索。
 
-直接编辑（`editMode="direct"`）键入时先触发 `onInput`，再触发 `onValueChange`；失焦或确认提交且值实际发生变化时才触发 `onChange`。点击清空按钮依次触发 `onClear` → `onInput` → `onValueChange`（配置 `model` 与 `fields` 时同步触发一次 `onModelChange`）→ `onChange`，不自动触发 `onSearch`。`disabled`、`readOnly`、`readPretty` 与 `loading` 状态均会阻止搜索提交、取消、历史点选与字段切换操作；`disabled` 与 `readOnly` 支持从外层 `Form`、`FormItem` 或 `InputGroup` 继承，组件进入阻塞态或卸载时会自动丢弃尚未交付的搜索请求。
+直接编辑（`editMode="direct"`）键入时先触发 `onInput`，再触发 `onChange`；回车或失焦确认提交且值实际发生变化时触发 `onCommit`。点击清空按钮依次触发 `onClear` → `onInput` → `onChange`（配置 `model` 与 `fields` 时同步触发一次 `onModelChange`）→ `onCommit`，不自动触发 `onSearch`。`disabled`、`readOnly`、`readPretty` 与 `loading` 状态均会阻止搜索提交、取消、历史点选与字段切换操作；`disabled` 与 `readOnly` 支持从外层 `Form`、`FormItem` 或 `InputGroup` 继承，组件进入阻塞态或卸载时会自动丢弃尚未交付的搜索请求。
 
 ### 外观与编辑形态
 

@@ -63,9 +63,9 @@ On the field, supplying the `value` prop opts into controlled mode even when its
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `renderSeparator` | `() => ReactNode` | Custom separator node between start and end values, overriding `separator`. |
-| `renderTrigger` | `(scope: DateTriggerScope) => ReactNode` | Replaces the field trigger; receives `{ value, text, open, buttonProps }` to forward `buttonProps` onto the custom button. |
+| `renderTrigger` | `(scope: DateTriggerSlotProps) => ReactNode` | Replaces the field trigger; receives `{ value, text, open, buttonProps }` to forward `buttonProps` onto the custom button. |
 | `renderSelected` | `() => ReactNode` | Customizes the selected-value display inside the direct field. |
-| `renderSuffixIcon` | `(scope: DateSuffixIconScope) => ReactNode` | Customizes the trailing trigger icon, receiving `{ focus, popupOpen }`. |
+| `renderSuffixIcon` | `(scope: DateSuffixIconSlotProps) => ReactNode` | Customizes the trailing trigger icon, receiving `{ focus, popupOpen }`. |
 | `renderClearIcon` | `(scope: ClearIconScope) => ReactNode` | Customizes the clear icon button. |
 | `renderRead` | `(scope: { value: DateSelection; text: string }) => ReactNode` | Customizes formatted `readPretty` content. |
 | `prefix` | `ReactNode` | Prefix content inside the direct field. |
@@ -78,12 +78,10 @@ On the field, supplying the `value` prop opts into controlled mode even when its
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: DateSelection) => void` | Updates the controlled value when a range commits. |
 | `onSelect` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | Fires on draft selection. Cancelling the editor discards queued date selection, shortcut, and calendar navigation events; when committing typed input, synchronously replacing the controlled value or unmounting the field inside `onSelect` cancels that input's pending update. Closing the editor or disabling its native `fieldset` also stops pending endpoint and date/time view switches. |
 | `onChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | Fires when the committed range value changes. |
 | `onOpenChange` | `(open: boolean) => void` | Reports open or close requests for the popup or deferred editor. |
 | `onClear` | `() => void` | Fires when the clear operation completes. |
-| `onPickerValueUpdate` | `(value: DateSelection) => void` | Reports the proposed viewport value during calendar navigation before `onPickerValueChange`. |
 | `onPickerValueChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | Reports viewport `Date` objects and formatted display text during calendar navigation. |
 | `onSelectShortcut` | `(shortcut: DateShortcut) => void` | Fires when a shortcut range is selected. |
 | `onFocus` | `(event: FocusEvent<HTMLElement>) => void` | Fires when the field receives focus. |
@@ -144,11 +142,9 @@ Use `DateRangePicker` or `DateRange.Picker` for a standalone range panel. The ca
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: DateSelection) => void` | Emits committed range updates. |
 | `onSelect` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | Fires on draft range selection. |
 | `onChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | Fires when the committed range value changes. |
 | `onConfirm` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | Fires upon successful confirmation. |
-| `onPickerValueUpdate` | `(value: DateSelection) => void` | Reports the proposed viewport value during calendar navigation before `onPickerValueChange`. |
 | `onPickerValueChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | Reports viewport `Date` objects and formatted display text during calendar navigation. |
 | `onSelectShortcut` | `(shortcut: DateShortcut) => void` | Fires when a shortcut range is selected. |
 
@@ -175,9 +171,9 @@ import {
   type DateRangeType,
   type DateRules,
   type DateSide,
-  type DateSuffixIconScope,
+  type DateSuffixIconSlotProps,
   type DateTimePickerOptions,
-  type DateTriggerScope,
+  type DateTriggerSlotProps,
   type DateValue,
   type DateValueOptions,
 } from '@cedar-design/ui-react'

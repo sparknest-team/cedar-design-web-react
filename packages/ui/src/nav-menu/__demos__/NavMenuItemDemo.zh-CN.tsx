@@ -39,13 +39,13 @@ export default function NavMenuItemDemo() {
       <CNavMenu mode="horizontal" aria-label="横向筛选栏">
         <CNavMenuItem
           value={category}
-          onValueChange={setCategory}
+          onChange={setCategory}
           label="分类"
           options={categories}
         />
         <CNavMenuItem
           value={region}
-          onValueChange={setRegion}
+          onChange={setRegion}
           label="地区"
           options={regions}
           optionsMode="horizontal"
@@ -63,7 +63,7 @@ export default function NavMenuItemDemo() {
                   <strong>按关键词筛选</strong>
                   <CInput
                     value={keyword}
-                    onValueChange={(next) => setKeyword(next ?? "")}
+                    onChange={(next) => setKeyword(next ?? "")}
                     placeholder="输入资源名称"
                     aria-label="资源名称"
                   />

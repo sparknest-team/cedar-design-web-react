@@ -16,10 +16,10 @@ export default function DateRangePickerEndpointLock() {
         本地日期：锁定一个端点，修改另一端并确认。两端都锁定时不允许选择；切换锁定不提交草稿。
       </p>
       <CSpace wrap>
-        <CCheckbox checked={lockStart} onValueChange={(next) => setLockStart(next === true)}>
+        <CCheckbox checked={lockStart} onChange={(next) => setLockStart(next === true)}>
           锁定起点
         </CCheckbox>
-        <CCheckbox checked={lockEnd} onValueChange={(next) => setLockEnd(next === true)}>
+        <CCheckbox checked={lockEnd} onChange={(next) => setLockEnd(next === true)}>
           锁定终点
         </CCheckbox>
       </CSpace>
@@ -28,7 +28,7 @@ export default function DateRangePickerEndpointLock() {
       </CButton>
       <CDateRangePicker
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         disableConfirm={false}
         disabled={[lockStart, lockEnd]}
         onSelect={() => setSelections((count) => count + 1)}

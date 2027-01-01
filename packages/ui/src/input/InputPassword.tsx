@@ -3,7 +3,8 @@ import { IconEye } from "@cedar-design/icons-react/icon-eye";
 import { IconEyeInvisible } from "@cedar-design/icons-react/icon-eye-invisible";
 import { createNamespace } from "../_utils/constant";
 import { useConfig } from "../config-provider/context";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { commonDefault } from "../locale/defaults/common";
 import { forwardRef, useContext, useRef, useState } from "react";
 import { FormFieldContext } from "../form/context";
 import { Input } from "./Input";
@@ -17,7 +18,6 @@ export const InputPassword = forwardRef<HTMLInputElement, InputPasswordProps>(
       defaultVisibility = false,
       visibilityToggle = true,
       onVisibilityChange,
-      onVisibilityUpdate,
       suffix,
       ...props
     },
@@ -25,7 +25,7 @@ export const InputPassword = forwardRef<HTMLInputElement, InputPasswordProps>(
   ) {
     const { prefixCls } = useConfig();
     const { n } = createNamespace("input-password", prefixCls);
-    const { t } = useI18n();
+    const { t } = useI18n(commonDefault);
     const [local, setLocal] = useState(defaultVisibility);
     const latestLocal = useRef(local);
     const visible = visibility ?? local;
@@ -57,7 +57,6 @@ export const InputPassword = forwardRef<HTMLInputElement, InputPasswordProps>(
                   latestLocal.current = next;
                   setLocal(next);
                   onVisibilityChange?.(next);
-                  onVisibilityUpdate?.(next);
                 }}
               >
                 {visible ? <IconEyeInvisible /> : <IconEye />}

@@ -1,4 +1,4 @@
-用于展示多张图片或卡片等内容的循环轮播，支持手动切换与自动播放。页码从 `1` 开始，支持通过 `defaultValue` 非受控初始化或通过 `value` 与 `onValueChange` 受控管理。
+用于展示多张图片或卡片等内容的循环轮播，支持手动切换与自动播放。轮播索引从 `0` 开始，支持通过 `defaultValue` 非受控初始化或通过 `value` 与 `onChange` 受控管理。
 
 `autoPlay` 的间隔是业务播放节奏而非 CSS 过渡时长：默认关闭，设为 `true` 时使用默认 `3000ms` 间隔，也支持传入毫秒数字或 `{ interval, hoverToPause }` 对象，在悬停、聚焦或页面隐藏时暂停。组件经 React `Activity` 隐藏或卸载时会取消旧计时任务并使命令式 `next` / `prev` / `to`、键盘和滚轮翻页失效，重新激活后按新周期重新计时。
 
@@ -18,7 +18,7 @@
 
 ### 多图同屏
 
-通过 `slidesPerView` 和 `spaceBetween` 控制每屏显示的轮播项数量及间距。受控模式下先触发 `onValueChange` 再触发 `onChange`，拒绝更新时视图保持在父级接受的 `value`。
+通过 `slidesPerView` 和 `spaceBetween` 控制每屏显示的轮播项数量及间距。受控模式下先触发 `onChange` 再触发 `onChange`，拒绝更新时视图保持在父级接受的 `value`。
 
 <demo src="./__demos__/MultiSlides.zh-CN.tsx"></demo>
 
@@ -44,7 +44,7 @@
 
 ### 指示器样式与位置
 
-所有指示器方案共用同一组幻灯片与受控页码 `value`，点击任一方案的指示器或翻页箭头会同步切换，对比 `dot`、`line`、`slider` 样式与 `top`、`outer` 位置。
+所有指示器方案共用同一组幻灯片与受控索引 `value`，点击任一方案的指示器或翻页箭头会同步切换，对比 `dot`、`line`、`slider` 样式与 `top`、`outer` 位置。
 
 <demo src="./__demos__/IndicatorComparison.zh-CN.tsx"></demo>
 
@@ -106,7 +106,7 @@
 
 ### controlled
 
-通过 `value` 与 `onValueChange` 受控管理页码，关闭“接受切换”后可观察切换提议而保持当前页不变。
+通过 `value` 与 `onChange` 受控管理当前索引，关闭“接受切换”后可观察切换提议而保持当前页不变。
 
 <demo src="./__demos__/Controlled.zh-CN.tsx"></demo>
 

@@ -23,7 +23,7 @@ export default function AvatarAutoFit() {
       </CSpace>
       <CInput
         value={text}
-        onValueChange={(next) => setText(next ?? "")}
+        onChange={(next) => setText(next ?? "")}
         style={{ width: "240px" }}
         placeholder="Type a longer text to see it resize"
         clearable

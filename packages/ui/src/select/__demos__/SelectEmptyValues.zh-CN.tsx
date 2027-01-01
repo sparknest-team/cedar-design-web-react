@@ -16,7 +16,7 @@ export default function SelectEmptyValues() {
         <CFormItem field="status" label="状态">
           <CSelect
             value={status}
-            onValueChange={setStatus}
+            onChange={setStatus}
             options={options}
             editMode="direct"
             clearable
@@ -34,7 +34,7 @@ export default function SelectEmptyValues() {
         <CFormItem label="多选：清空返回 []">
           <CSelect
             value={multiple}
-            onValueChange={setMultiple}
+            onChange={setMultiple}
             options={options}
             editMode="direct"
             multiple
@@ -46,7 +46,7 @@ export default function SelectEmptyValues() {
         <CFormItem label="单选：清空返回 undefined">
           <CSelect
             value={optional}
-            onValueChange={setOptional}
+            onChange={setOptional}
             options={options}
             editMode="direct"
             clearable

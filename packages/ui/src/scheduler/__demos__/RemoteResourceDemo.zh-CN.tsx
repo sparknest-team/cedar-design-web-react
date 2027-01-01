@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cedarZhCN } from "@cedar-design/ui-react/locale";
-import type { SchedulerEvent, SchedulerBeforeChange, SchedulerRequestResources, SchedulerResolveResources, SchedulerResourceErrorContext } from "@cedar-design/ui-react/scheduler";
+import type { SchedulerEvent, SchedulerProps, SchedulerRequestResources, SchedulerResourceErrorContext } from "@cedar-design/ui-react/scheduler";
 
 type Kind = "device" | "person";
 const kinds = [{ value: "device", label: "设备接口" }, { value: "person", label: "人员接口" }];
@@ -58,7 +58,7 @@ function ResourceSchedule({ kind, onKindChange }: { kind: Kind; onKindChange: (k
     }
     return { items: matches.slice(offset, offset + 4), nextCursor: offset + 4 < matches.length ? String(offset + 4) : undefined };
   }, [directory]);
-  const resolveResources = useCallback<SchedulerResolveResources>(async (ids, { signal }) => {
+  const resolveResources = useCallback<NonNullable<SchedulerProps["resolveResources"]>>(async (ids, { signal }) => {
     const fail = failResolve.current;
     failResolve.current = false;
     await delay(signal);
@@ -69,7 +69,7 @@ function ResourceSchedule({ kind, onKindChange }: { kind: Kind; onKindChange: (k
     }
     return directory.filter(item => ids.includes(item.id));
   }, [directory]);
-  const beforeChange: SchedulerBeforeChange = async ({ event, type }) => {
+  const beforeChange: NonNullable<SchedulerProps["beforeChange"]> = async ({ event, type }) => {
     if (!lifetime.current) return false;
     await delay(lifetime.current.signal);
     if (type !== "remove" && event.resourceIds?.some(id => !directory.some(item => item.id === id))) throw new Error("资源不存在");
@@ -83,7 +83,7 @@ function ResourceSchedule({ kind, onKindChange }: { kind: Kind; onKindChange: (k
   return <>
     <CSpace direction="column" align="stretch" wrap>
       <CFormItem layout="vertical" hideLabel>
-        <CSelect value={kind} options={kinds} onValueChange={value => { if (value === "device" || value === "person") onKindChange(value); }} />
+        <CSelect value={kind} options={kinds} onChange={value => { if (value === "device" || value === "person") onKindChange(value); }} />
       </CFormItem>
       <CButton onClick={() => { failSearch.current = true; }}>下次搜索模拟失败</CButton>
       <CButton onClick={() => { failResolve.current = true; setRevision(value => value + 1); }}>模拟回显失败并重新加载</CButton>
@@ -91,7 +91,7 @@ function ResourceSchedule({ kind, onKindChange }: { kind: Kind; onKindChange: (k
     </CSpace>
     <p>当前仅提供 {visibleResources.length} 条可见资源。已有日程关联第 12 条，不在本页，仍通过 ID 接口回显名称。进入编辑器，搜索“12”或滚动加载更多。</p>
     <p role="status">{feedback}</p>
-    <CScheduler key={revision} value={events} onValueChange={setEvents} resources={visibleResources}
+    <CScheduler key={revision} value={events} onChange={setEvents} resources={visibleResources}
       resourceLabel={kind === "device" ? "设备" : "人员"} requestResources={requestResources}
       resolveResources={resolveResources} beforeChange={beforeChange} onResourceError={resourceError}
       defaultMode="agenda" defaultDate="2026-09-09" />

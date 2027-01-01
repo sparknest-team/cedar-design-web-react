@@ -50,18 +50,18 @@ export default function ItemLabelShared() {
       >
         <CNavMenuItem
           value={automatic}
-          onValueChange={setAutomatic}
+          onChange={setAutomatic}
           name="automatic"
           label="Automatic title"
           options={options}
         />
-        <CNavMenuItem value={fixed} onValueChange={setFixed} name="fixed" options={options}>
+        <CNavMenuItem value={fixed} onChange={setFixed} name="fixed" options={options}>
           <span className="c-nav-menu__label">Fixed title</span>
           <span aria-hidden="true" className="c-nav-menu__arrow">
             ⌄
           </span>
         </CNavMenuItem>
-        <CNavMenuItem value={manual} onValueChange={setManual} name="manual" options={options}>
+        <CNavMenuItem value={manual} onChange={setManual} name="manual" options={options}>
           <span className="c-nav-menu__label">{manualLabel}</span>
           <span aria-hidden="true" className="c-nav-menu__arrow">
             ⌄

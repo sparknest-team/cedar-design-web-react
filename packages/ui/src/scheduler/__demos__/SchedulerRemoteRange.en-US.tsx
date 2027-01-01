@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from "react";
-import { useSchedulerDataSource, type SchedulerBeforeTransaction, type SchedulerRequestEvents } from "@cedar-design/ui-react/scheduler";
+import { useSchedulerDataSource, type SchedulerProps, type SchedulerRequestEvents } from "@cedar-design/ui-react/scheduler";
 import { applySchedulerTransaction, cloneSchedulerEvent, isSchedulerEventInRange, schedulerDate, type SchedulerEvent, type SchedulerRange } from "@cedar-design/ui-react/scheduler/core";
 import { cedarEnUS } from "@cedar-design/ui-react/locale";
 
@@ -43,7 +43,7 @@ export default function SchedulerRemoteRange() {
     return result;
   }, []);
   const { events, loading, error, refresh, setEvents } = useSchedulerDataSource({ range, requestEvents });
-  const persist: SchedulerBeforeTransaction = ({ changes }) => {
+  const persist: NonNullable<SchedulerProps["beforeTransaction"]> = ({ changes }) => {
     const backend = server.current!;
     backend.events = applySchedulerTransaction(backend.events, changes);
     setStatus(`Saved ${changes.length} changes. Query cache invalidated`);
@@ -62,15 +62,15 @@ export default function SchedulerRemoteRange() {
         <CButton onClick={() => void refresh()}>Refresh / Retry</CButton>
         <CButton onClick={() => jump(1)}>Next day</CButton>
         <CButton onClick={() => jump(-1)}>Previous day</CButton>
-        <CCheckbox checked={fail} onValueChange={value => { const next = value === true; server.current!.fail = next; setFail(next); }}>Simulate load failure</CCheckbox>
-        <CCheckbox checked={outOfOrder} onValueChange={value => { const next = value === true; server.current!.outOfOrder = next; setOutOfOrder(next); }}>Simulate out-of-order responses</CCheckbox>
+        <CCheckbox checked={fail} onChange={value => { const next = value === true; server.current!.fail = next; setFail(next); }}>Simulate load failure</CCheckbox>
+        <CCheckbox checked={outOfOrder} onChange={value => { const next = value === true; server.current!.outOfOrder = next; setOutOfOrder(next); }}>Simulate out-of-order responses</CCheckbox>
       </CSpace>
       <CSpace wrap>
         <CTag>Request {requests} times</CTag>
         <CTag>{loading ? "Loading" : error ? "Could not load. Try again." : `Loaded ${events.length} items`}</CTag>
         <CTag>{status}</CTag>
       </CSpace>
-      <CScheduler value={events} onValueChange={setEvents} date={date} onDateChange={setDate}
+      <CScheduler value={events} onChange={setEvents} date={date} onDateChange={setDate}
         defaultMode="day" readOnly={loading || !!error} beforeTransaction={persist} onRangeChange={setRange} />
     </CSpace>
   </CConfigProvider>;

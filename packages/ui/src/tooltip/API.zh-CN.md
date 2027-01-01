@@ -55,7 +55,7 @@
 | `close` | `() => void` | 清除延迟定时器并请求关闭提示。 |
 | `resize` | `() => void` | 重新测量并定位已打开的提示弹层。 |
 | `focusReference` | `() => void` | 聚焦当前触发锚点元素；调用 `setReference()` 后可在同一事件处理函数内调用以聚焦新锚点。 |
-| `setReference` | `(target?: Reference) => void` | 动态更新或清除触发锚点；可在同一事件处理函数内立即通过 `getReference()` 或 `focusReference()` 读取并聚焦新锚点。 |
+| `setReference` | `(target?: TriggerReference) => void` | 动态更新或清除触发锚点；可在同一事件处理函数内立即通过 `getReference()` 或 `focusReference()` 读取并聚焦新锚点。 |
 | `getReference` | `() => HTMLElement \| SVGElement \| undefined` | 获取当前解析后的触发锚点元素。 |
 | `isTopLayer` | `(event?: Event) => boolean` | 判断当前已打开的提示是否处于所属文档顶层。 |
 

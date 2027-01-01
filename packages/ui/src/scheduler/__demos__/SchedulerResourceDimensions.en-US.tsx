@@ -113,7 +113,7 @@ export default function SchedulerResourceDimensions() {
               { label: "Group by station", value: "station" },
               { label: "Group by person", value: "person" },
             ]}
-            onValueChange={(next) => setAxis(String(next))}
+            onChange={(next) => setAxis(String(next))}
           />
           <CTag>
             Match {matching.length} / {events.length} tasks
@@ -121,7 +121,7 @@ export default function SchedulerResourceDimensions() {
         </CSpace>
         <CScheduler
           value={events}
-          onValueChange={setEvents}
+          onChange={setEvents}
           resourceFilters={filters}
           onResourceFiltersChange={setFilters}
           resourceDimension={axis}

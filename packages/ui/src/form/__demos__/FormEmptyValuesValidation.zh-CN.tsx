@@ -33,7 +33,7 @@ export default function FormEmptyValuesValidation() {
             editMode="direct"
             clearable
             emptyValue={-1}
-            onValueChange={value => setDepartment(typeof value === "number" ? value : -1)}
+            onChange={value => setDepartment(typeof value === "number" ? value : -1)}
           />
         </CFormItem>
       </CForm>

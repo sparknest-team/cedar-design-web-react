@@ -19,11 +19,11 @@ export default function DateFieldProtocol() {
         commit.
       </p>
       <span>Disable fields</span>
-      <CSwitch aria-label="Disable fields" value={disabled} onValueChange={(next) => setDisabled(next === true)} />
-      <CDate aria-label="Date" value={date} onValueChange={setDate} disabled={disabled} clearable placeholder="Date" />
-      <CDateRange value={dateRange} onValueChange={setDateRange} disabled={disabled} clearable placeholder={["Start date", "End date"]} />
-      <CTime aria-label="Time" value={time} onValueChange={setTime} disabled={disabled} clearable placeholder="Time" />
-      <CTimeRange value={timeRange} onValueChange={setTimeRange} disabled={disabled} clearable showNextDay placeholder={["Start time", "End time"]} />
+      <CSwitch aria-label="Disable fields" value={disabled} onChange={(next) => setDisabled(next === true)} />
+      <CDate aria-label="Date" value={date} onChange={setDate} disabled={disabled} clearable placeholder="Date" />
+      <CDateRange value={dateRange} onChange={setDateRange} disabled={disabled} clearable placeholder={["Start date", "End date"]} />
+      <CTime aria-label="Time" value={time} onChange={setTime} disabled={disabled} clearable placeholder="Time" />
+      <CTimeRange value={timeRange} onChange={setTimeRange} disabled={disabled} clearable showNextDay placeholder={["Start time", "End time"]} />
       <p>Date: {typeof date === "string" && date ? date : "No selection"}; Date range: {JSON.stringify(dateRange)}</p>
       <p>Time: {typeof time === "string" && time ? time : "No selection"}; Time range: {JSON.stringify(timeRange)}</p>
     </CSpace>

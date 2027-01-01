@@ -20,14 +20,14 @@ export default function GridCollapse() {
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
         <CSwitch
           value={collapsed}
-          onValueChange={(value) => setCollapsed(Boolean(value))}
+          onChange={(value) => setCollapsed(Boolean(value))}
           aria-label="Collapsed"
         />
         <span>Collapsed</span>
         <CRadioGroup
           aria-label="Collapsed rows"
           value={rows}
-          onValueChange={(value) => {
+          onChange={(value) => {
             if (value === 1 || value === 2) setRows(value);
           }}
         >

@@ -11,7 +11,7 @@ export default function MultipleTimeFields() {
 
   return (
     <CSpace direction="column" size={12} style={{ width: "100%" }}>
-      <CCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>
+      <CCheckbox checked={readOnly} onChange={(next) => setReadOnly(next === true)}>
         Readonly fields remain focusable
       </CCheckbox>
       <CInput aria-label="Notes" placeholder="Press Enter here to keep the time panel closed" />
@@ -24,7 +24,7 @@ export default function MultipleTimeFields() {
       <p>Click the fields in turn. Opening a new panel closes the previous one and discards its unconfirmed draft.</p>
       <CTime
         value={start}
-        onValueChange={setStart}
+        onChange={setStart}
         readOnly={readOnly}
         aria-label="Start time"
         placeholder="Start time"
@@ -35,7 +35,7 @@ export default function MultipleTimeFields() {
       />
       <CTime
         value={end}
-        onValueChange={setEnd}
+        onChange={setEnd}
         readOnly={readOnly}
         aria-label="End time"
         placeholder="End time"
@@ -46,7 +46,7 @@ export default function MultipleTimeFields() {
       />
       <CTimeRange
         value={range}
-        onValueChange={setRange}
+        onChange={setRange}
         readOnly={readOnly}
         format="HH:mm:ss"
         onFocus={() => setLastEvent("range: focus")}

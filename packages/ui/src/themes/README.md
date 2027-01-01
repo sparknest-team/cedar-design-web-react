@@ -4,12 +4,32 @@
 import { useState } from "react";
 import { Themes } from "@cedar-design/ui-react/themes";
 
+type Brand = "default" | "firefly";
+
 export default function BrandPreview() {
+  const [brand, setBrand] = useState<Brand>("default");
   const [dark, setDark] = useState(false);
-  return <CThemeProvider theme={dark ? Themes.default.dark : Themes.default.light}>
-    <CCheckbox checked={dark} onValueChange={checked => setDark(checked === true)}>深色预设</CCheckbox>
-    <CButton status="primary">{"预览"}</CButton>
-  </CThemeProvider>;
+  return (
+    <CThemeProvider theme={Themes[brand][dark ? "dark" : "light"]}>
+      <CSpace align="center" size={12}>
+        <CRadioGroup
+          aria-label="品牌预设"
+          variant="enclosed"
+          size="sm"
+          value={brand}
+          options={[
+            { label: "默认", value: "default" },
+            { label: "Firefly", value: "firefly" },
+          ]}
+          onChange={next => setBrand(next === "firefly" ? "firefly" : "default")}
+        />
+        <CCheckbox checked={dark} onChange={checked => setDark(checked === true)}>
+          深色模式
+        </CCheckbox>
+        <CButton status="primary">预览</CButton>
+      </CSpace>
+    </CThemeProvider>
+  );
 }
 ```
 

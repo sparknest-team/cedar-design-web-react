@@ -5,7 +5,8 @@ import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { typographyProps, typographyTextProps, typographyTitleProps, typographyParagraphProps } from "./props";
 import { Tooltip } from "../tooltip";
 import { Popover } from "../popover";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { typographyDefault } from "../locale/defaults/typography";
 import { useMeasurement, type TypographyEllipsisConfig } from "./measurement";
 import type { SemanticStatus } from "../_utils/constant";
 import { EditOperation, type EditProps } from "./EditOperation";
@@ -43,7 +44,7 @@ function Content({as:Element,status,disabled,bold,underline,delete:deleted,code,
   },[]);
   const [localEditing,setLocalEditing] = useState(defaultEditing);
   const active = Boolean(editable && (editing ?? localEditing));
-  const {t} = useI18n();
+  const {t} = useI18n(typographyDefault);
   const actions = useRef<HTMLSpanElement>(null);
   const [expanded,setExpanded] = useState(false);
   const config = typeof ellipsis === "object" ? ellipsis : {};

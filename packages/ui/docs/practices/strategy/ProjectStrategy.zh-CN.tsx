@@ -79,7 +79,7 @@ export default function ProjectStrategy() {
         <CSwitch
           aria-label={`启用 ${String(record.name ?? "")}`}
           value={Boolean(record.enabled)}
-          onValueChange={(v) => toggleRule(record as PolicyRule, Boolean(v))}
+          onChange={(v) => toggleRule(record as PolicyRule, Boolean(v))}
         />
       ),
     },
@@ -145,7 +145,7 @@ export default function ProjectStrategy() {
               aria-label="触发条件与执行阈值"
               value={editForm.threshold}
               placeholder="请输入新的阈值表达式"
-              onValueChange={(val) => setEditForm({ ...editForm, threshold: val ?? "" })}
+              onChange={(val) => setEditForm({ ...editForm, threshold: val ?? "" })}
             />
           </CFormItem>
         </CForm>

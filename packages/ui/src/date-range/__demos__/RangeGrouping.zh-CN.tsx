@@ -23,9 +23,9 @@ export default function RangeGrouping() {
           { label: "按起止", value: "endpoint" },
           { label: "依次选起止", value: "part" },
         ]}
-        onValueChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
+        onChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
       />
-      <CCheckbox checked={withTime} onValueChange={(checked) => setWithTime(checked === true)}>
+      <CCheckbox checked={withTime} onChange={(checked) => setWithTime(checked === true)}>
         包含时间
       </CCheckbox>
       {withTime ? (
@@ -33,7 +33,7 @@ export default function RangeGrouping() {
           key="time-field"
           aria-label="日期时间范围"
           value={datesWithTime}
-          onValueChange={setDatesWithTime}
+          onChange={setDatesWithTime}
           rangeGrouping={grouping}
           showTime
         />
@@ -42,7 +42,7 @@ export default function RangeGrouping() {
           key="date-field"
           aria-label="日期范围"
           value={dates}
-          onValueChange={setDates}
+          onChange={setDates}
           rangeGrouping={grouping}
         />
       )}

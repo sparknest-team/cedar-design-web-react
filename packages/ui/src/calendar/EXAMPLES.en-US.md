@@ -8,7 +8,7 @@ Display a monthly or yearly calendar with single-date selection, custom cell con
 
 Use Tab to enter the date area, arrow keys to move focus, and Enter or Space to select. Moving focus does not change the selection. The compact year panel moves by month; browsing remains available when selection is disabled.
 
-`renderCell` receives `{ year, month, date }` for dates in month and full year views. The compact year panel displays month choices and does not invoke `renderCell`. Selecting a date or Today triggers `onChange`, `onValueChange`, and `onPanelChange`; navigating pages or changing the displayed year or month triggers `onPanelChange`. Switching modes triggers `onModeChange`.
+`renderCell` receives `{ year, month, date }` for dates in month and full year views. The compact year panel displays month choices and does not invoke `renderCell`. Selecting a date or Today triggers `onChange`, `onChange`, and `onPanelChange`; navigating pages or changing the displayed year or month triggers `onPanelChange`. Switching modes triggers `onModeChange`.
 
 When the timestamp of controlled `value` changes, the view moves to that date. Browsing or passing the same timestamp again does not reset the view. External updates do not trigger an additional `onPanelChange`.
 
@@ -38,7 +38,7 @@ Choose the first day of the week with `dayStartOfWeek` and toggle week numbers w
 
 ### Controlled
 
-Control the selected date via `value` and `onValueChange`, and distinguish selection from page navigation with `onChange` and `onPanelChange`.
+Control the selected date via `value` and `onChange`, and distinguish selection from page navigation with `onChange` and `onPanelChange`.
 
 <demo src="./__demos__/CalendarControlled.en-US.tsx"></demo>
 

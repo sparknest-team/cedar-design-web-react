@@ -55,7 +55,7 @@ Access `TooltipInstance` via `ref`:
 | `close` | `() => void` | Clear pending delay timers and request the tooltip to close. |
 | `resize` | `() => void` | Remeasure and reposition the open tooltip popup. |
 | `focusReference` | `() => void` | Focus the reference element; can be called in the same handler after `setReference()` to focus the new anchor. |
-| `setReference` | `(target?: Reference) => void` | Set or clear a dynamic reference anchor; `getReference()` and `focusReference()` can use the new anchor immediately in the same handler. |
+| `setReference` | `(target?: TriggerReference) => void` | Set or clear a dynamic reference anchor; `getReference()` and `focusReference()` can use the new anchor immediately in the same handler. |
 | `getReference` | `() => HTMLElement \| SVGElement \| undefined` | Return the currently resolved reference DOM element. |
 | `isTopLayer` | `(event?: Event) => boolean` | Check whether this open tooltip is the top-most active layer in its document. |
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 export default function AutoSized() {
-  const [current, setCurrent] = useState(1);
+  const [current, setCurrent] = useState(0);
   const [changes, setChanges] = useState(0);
   const [wider, setWider] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -16,22 +16,24 @@ export default function AutoSized() {
 
   return (
     <section className="auto-sized-demo">
-      <CCheckbox checked={wider} onValueChange={v => setWider(v === true)}>加宽卡片</CCheckbox>
-      <CCheckbox checked={compact} onValueChange={v => setCompact(v === true)}>窄容器</CCheckbox>
-      <CCheckbox checked={extra} onValueChange={v => setExtra(v === true)}>增加末项</CCheckbox>
-      <CCheckbox checked={empty} onValueChange={v => setEmpty(v === true)}>清空项目</CCheckbox>
-      <CCheckbox checked={reversed} onValueChange={v => setReversed(v === true)}>反转顺序</CCheckbox>
-      <p role="status">当前页：{current} · 切换次数：{changes}</p>
+      <CCheckbox checked={wider} onChange={v => setWider(v === true)}>加宽卡片</CCheckbox>
+      <CCheckbox checked={compact} onChange={v => setCompact(v === true)}>窄容器</CCheckbox>
+      <CCheckbox checked={extra} onChange={v => setExtra(v === true)}>增加末项</CCheckbox>
+      <CCheckbox checked={empty} onChange={v => setEmpty(v === true)}>清空项目</CCheckbox>
+      <CCheckbox checked={reversed} onChange={v => setReversed(v === true)}>反转顺序</CCheckbox>
+      <p role="status">当前索引：{current} · 切换次数：{changes}</p>
       <CCarousel
         value={current}
-        onValueChange={setCurrent}
         slidesPerView="auto"
         spaceBetween={12}
         style={{ width: compact ? "300px" : "100%" }}
         height="180px"
         centeredSlides
         draggable
-        onChange={() => setChanges(count => count + 1)}
+        onChange={(next) => {
+          setCurrent(next);
+          setChanges(count => count + 1);
+        }}
       >
         {widths.map(width => (
           <CCarousel.Item key={width} style={{ width: `${width}px` }}>

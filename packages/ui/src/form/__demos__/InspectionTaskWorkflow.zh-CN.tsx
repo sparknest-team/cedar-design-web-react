@@ -114,7 +114,7 @@ export default function InspectionTaskWorkflow() {
               editMode="direct"
               placeholder="例如：巡检展厅设备"
               value={task.title}
-              onValueChange={title => setTask(previous => ({ ...previous, title: title ?? "" }))}
+              onChange={title => setTask(previous => ({ ...previous, title: title ?? "" }))}
             />
           </CForm.Item>
           <CForm.Item field="department" label="负责部门">
@@ -122,7 +122,7 @@ export default function InspectionTaskWorkflow() {
               editMode="direct"
               options={departments}
               value={task.department}
-              onValueChange={department => {
+              onChange={department => {
                 if (typeof department === "string") setTask(previous => ({ ...previous, department }));
               }}
             />
@@ -132,7 +132,7 @@ export default function InspectionTaskWorkflow() {
               editMode="direct"
               options={priorities}
               value={task.priority}
-              onValueChange={priority => {
+              onChange={priority => {
                 if (typeof priority === "string") setTask(previous => ({ ...previous, priority }));
               }}
             />
@@ -158,7 +158,7 @@ export default function InspectionTaskWorkflow() {
               {priorities.find(option => option.value === task.priority)?.label}
             </dd>
           </dl>
-          <CCheckbox checked={failNext} disabled={busy} onValueChange={value => setFailNext(value === true)}>
+          <CCheckbox checked={failNext} disabled={busy} onChange={value => setFailNext(value === true)}>
             模拟下次保存失败
           </CCheckbox>
           <div style={{ marginTop: 8 }}>

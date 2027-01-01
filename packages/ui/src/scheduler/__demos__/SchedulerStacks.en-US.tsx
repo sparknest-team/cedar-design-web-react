@@ -61,14 +61,14 @@ export default function SchedulerStacks() {
           </CButton>
           <CCheckbox
             checked={readOnly}
-            onValueChange={(v) => setReadOnly(v === true)}
+            onChange={(v) => setReadOnly(v === true)}
           >
             Read-only view
           </CCheckbox>
         </CSpace>
         <CScheduler
           value={events}
-          onValueChange={setEvents}
+          onChange={setEvents}
           defaultDate="2026-09-22"
           defaultMode="week"
           eventLayout={layout}

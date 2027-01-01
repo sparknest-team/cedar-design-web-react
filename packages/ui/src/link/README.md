@@ -9,7 +9,7 @@ export default function GuideLink() {
   const [enabled, setEnabled] = useState(true);
   return (
     <CSpace direction="column" align="flex-start" size="sm">
-      <CCheckbox checked={enabled} onValueChange={next => setEnabled(next === true)}>
+      <CCheckbox checked={enabled} onChange={next => setEnabled(next === true)}>
         启用指南链接
       </CCheckbox>
       <CLink

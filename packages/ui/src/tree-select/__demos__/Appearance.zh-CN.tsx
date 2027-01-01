@@ -35,7 +35,7 @@ export default function Appearance() {
             size="sm"
             options={[...variants]}
             value={variant}
-            onValueChange={(next) => setVariant(next as typeof variant)}
+            onChange={(next) => setVariant(next as typeof variant)}
           />
         </CFormItem>
         <CFormItem layout="vertical" size="sm" label="size">
@@ -45,7 +45,7 @@ export default function Appearance() {
             size="sm"
             options={[...sizes]}
             value={size}
-            onValueChange={(next) => setSize(next as typeof size)}
+            onChange={(next) => setSize(next as typeof size)}
           />
         </CFormItem>
         <CFormItem layout="vertical" size="sm" label="status">
@@ -55,7 +55,7 @@ export default function Appearance() {
             size="sm"
             options={[...statuses]}
             value={status}
-            onValueChange={(next) => setStatus(next as typeof status)}
+            onChange={(next) => setStatus(next as typeof status)}
           />
         </CFormItem>
       </CForm>
@@ -64,7 +64,7 @@ export default function Appearance() {
         aria-label="对比配置"
         options={["variant", "size", "status"]}
         value={axis}
-        onValueChange={(next) => setAxis(String(next))}
+        onChange={(next) => setAxis(String(next))}
       />
       <div
         style={{
@@ -91,7 +91,7 @@ export default function Appearance() {
                 {`${axis}=${sample.label}`}
               </code>
             </p>
-            <CTreeSelect aria-label={axis + "=" + sample.label} data={data} clearable variant={sample.variant} size={sample.size} status={sample.status} value={value} onValueChange={(next) => setValue(typeof next === "string" ? next : "")} />
+            <CTreeSelect aria-label={axis + "=" + sample.label} data={data} clearable variant={sample.variant} size={sample.size} status={sample.status} value={value} onChange={(next) => setValue(typeof next === "string" ? next : "")} />
           </section>
         ))}
       </div>

@@ -53,11 +53,11 @@ export default function DatePanelTools() {
       <CDatePicker
         showTime
         value={selected}
-        onValueChange={(value) => setSelected(String(value ?? ""))}
+        onChange={(value) => setSelected(String(value ?? ""))}
         pickerValue={viewport}
         shortcuts={shortcuts}
         disableConfirm={false}
-        onPickerValueUpdate={(value) => {
+        onPickerValueChange={(value) => {
           if (typeof value === "string") setViewport(value);
         }}
       />
@@ -71,7 +71,7 @@ export default function DatePanelTools() {
           { label: "Select in sequence", value: "part" },
           { label: "Edit each endpoint", value: "endpoint" },
         ]}
-        onValueChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
+        onChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
       />
       <CDateRangePicker
         rangeGrouping={grouping}

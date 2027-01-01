@@ -46,14 +46,13 @@
 | --- | --- | --- |
 | `prefix` | `ReactNode` | 文本域装饰框内的前缀节点。 |
 | `suffix` | `ReactNode` | 文本域装饰框内的后缀节点。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空按钮渲染函数，`scope` 提供 `{ clear, buttonProps }`。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清空按钮渲染函数，`scope` 提供 `{ clear, buttonProps }`。 |
 | `renderRead` | `(value: string \| null, text: string) => ReactNode` | 自定义 `readPretty` 阅读态展示内容。 |
 
 ### Textarea Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | 文本值更新时触发，接收更新后的组件值。 |
 | `onInput` | `(event: FormEvent<HTMLTextAreaElement>) => void` | 原生多行输入事件对应的 React 回调。 |
 | `onChange` | `(value: string \| null, event: SyntheticEvent<HTMLElement>) => void` | 文本值变更时触发，接收组件值和对应合成事件。 |
 | `onCommit` | `(value: string \| null, event: SyntheticEvent<HTMLElement>) => void` | 失焦或弹层确认提交时触发，接收提交后的组件值和事件。 |

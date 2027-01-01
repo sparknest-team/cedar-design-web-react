@@ -14,10 +14,10 @@ export default function TimeRangePickerGrouping() {
         { label: "并排显示起止列", value: "part" },
         { label: "逐端点编辑", value: "endpoint" },
       ]}
-      onValueChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
+      onChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
     />
     <CTimeRangePicker format="HH:mm" step={{ minute: 15 }} rangeGrouping={grouping}
-      value={value} onValueChange={setValue} />
+      value={value} onChange={setValue} />
     <p>已保存时段{" "}<output aria-label="已保存时段">{value.join(" – ")}</output></p>
   </section>;
 }

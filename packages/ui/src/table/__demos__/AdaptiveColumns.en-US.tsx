@@ -83,7 +83,7 @@ export default function AdaptiveColumns() {
         variant="enclosed"
         aria-label="Table width"
         value={tableWidth}
-        onValueChange={(v) => setTableWidth(String(v))}
+        onChange={(v) => setTableWidth(String(v))}
       >
         <CRadio value="480px">Fixed width 480px</CRadio>
         <CRadio value="100%">100% Width</CRadio>

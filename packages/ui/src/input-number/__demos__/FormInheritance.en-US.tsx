@@ -10,13 +10,13 @@ export default function FormInheritance() {
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <CCheckbox
         checked={disabled}
-        onValueChange={(next) => setDisabled(next === true)}
+        onChange={(next) => setDisabled(next === true)}
       >
         Disable form
       </CCheckbox>
       <CCheckbox
         checked={readonly}
-        onValueChange={(next) => setReadonly(next === true)}
+        onChange={(next) => setReadonly(next === true)}
       >
         Read-only form
       </CCheckbox>
@@ -24,14 +24,14 @@ export default function FormInheritance() {
         <CFormItem field="quantity" label="Inherited state">
           <CInputNumber
             value={model.quantity}
-            onValueChange={setQuantity}
+            onChange={setQuantity}
             clearable
           />
         </CFormItem>
         <CFormItem field="editable" label="Explicit override">
           <CInputNumber
             value={model.editable}
-            onValueChange={setEditable}
+            onChange={setEditable}
             disabled={false}
             readOnly={false}
             size="sm"

@@ -27,7 +27,7 @@ export default function ExternalTrigger() {
     <CSpace direction="column">
       <CForm>
         <CFormItem label="按钮位置">
-          <CRadioGroup value={position} onValueChange={(next) => setPosition(String(next))} aria-label="按钮位置">
+          <CRadioGroup value={position} onChange={(next) => setPosition(String(next))} aria-label="按钮位置">
             <CRadio value="before">列表之前</CRadio>
             <CRadio value="after">列表之后</CRadio>
           </CRadioGroup>
@@ -38,7 +38,7 @@ export default function ExternalTrigger() {
         ref={uploader}
         key="files"
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         listType="picture"
         multiple
         showUploadButton={false}

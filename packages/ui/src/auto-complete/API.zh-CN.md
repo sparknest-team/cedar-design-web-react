@@ -66,7 +66,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | 输入或选择导致建议模型值更新时触发；延迟编辑模式下在确认提交后触发。 |
 | `onInput` | `(value: string, event: Event) => void` | 原生文本输入变化时触发。 |
 | `onChange` | `(value: string \| null, event: Event) => void` | 组件值变更时连同底层事件一起触发。 |
 | `onCommit` | `(value: string \| null, event: Event) => void` | 值完成提交（如失焦、`Enter`、选中候选、清空或延迟草稿确认）时触发。 |
@@ -100,7 +99,6 @@ import {
   type AutoCompleteEntry,
   type AutoCompleteExpose,
   type AutoCompleteFieldNames,
-  type AutoCompleteFilterOption,
   type AutoCompleteGroup,
   type AutoCompleteInstance,
   type AutoCompleteOption,
@@ -115,7 +113,6 @@ import {
 ```ts
 export type AutoCompleteOption = string | number | AutoCompleteOptionData
 export type AutoCompleteEntry = AutoCompleteOption | AutoCompleteGroup
-export type AutoCompleteFilterOption = boolean | ((query: string, raw: AutoCompleteOptionData) => boolean)
 export type AutoCompleteFieldNames = SelectFieldNames
 export type AutoCompleteTriggerOptions = SelectTriggerOptions
 ```
@@ -127,7 +124,7 @@ export type AutoCompleteTriggerOptions = SelectTriggerOptions
 `AutoComplete` 的文本输入始终可搜索；`filterOption` 仅控制本地候选匹配，不负责发起远程请求。传入 `options` 加载函数时默认关闭本地二次过滤；传入静态数组时默认启用本地匹配，业务通常无需手动配置 `filterOption`。`caseSensitive` 仅控制内置本地过滤是否区分大小写（默认 `false` 时输入 `ap` 可匹配 `Apple`，设为 `true` 时不匹配），不强制要求从候选中取值，也不校验输入文本；自定义 `filterOption` 函数优先，`filterOption={false}` 关闭本地过滤后 `caseSensitive` 不再生效。
 
 ```tsx
-<AutoComplete value={text} onValueChange={setText} options={loadSuggestions} />
+<AutoComplete value={text} onChange={setText} options={loadSuggestions} />
 ```
 
 `emptyValue` 可显式设为 `null`（或 `() => null`），点击清空时原样产出 `null`；省略时保持默认的空字符串行为。界面会将 `null` 显示为空白文本，但不会把普通键入产生的空字符串 `""` 自动转为 `null`。在需要确认的延迟弹层编辑（`needConfirm`）中，清空会先更新草稿并在确认后提交；无需确认时清空直接提交。

@@ -12,7 +12,7 @@ import { ImagePreview, type ImagePreviewProps } from "./ImagePreview";
 import { ImageGroupContext } from "./group-state";
 export interface ImageProps
   extends
-    Omit<ThumbnailProps, "onPreviewRequest" | "previewContent">,
+    Omit<ThumbnailProps, "onPreviewRequest" | "previewContent" | "renderPreview">,
     Pick<ImageSlots, "previewActions">,
     Pick<
       ImagePreviewProps,
@@ -45,14 +45,29 @@ const ImageBase = forwardRef<ImageInstance, ImageProps>(function Image(
     if (open === undefined) setLocal(value);
     onOpenChange?.(value);
   }
-  const url = thumbnail.previewSrc || thumbnail.src;
   return (
     <ImageThumbnail
       {...thumbnail}
       ref={ref}
       onPreviewRequest={() => request(true)}
-      previewContent={
-        !group && !thumbnail.previewDisabled && url ? (
+      renderPreview={({ resolvedThumbSrc, isError }) => {
+        const url =
+          thumbnail.previewSrc || resolvedThumbSrc || thumbnail.src;
+        const effectiveResolveUrl =
+          thumbnail.resolveUrl ?? previewProps?.resolveUrl;
+        const effectiveBeforeDownload =
+          thumbnail.beforeDownload ?? previewProps?.beforeDownload;
+        const effectiveOnDownload =
+          thumbnail.onDownload || previewProps?.onDownload
+            ? (ctx: { url: string | undefined }) => {
+                thumbnail.onDownload?.(ctx);
+                previewProps?.onDownload?.(ctx);
+              }
+            : undefined;
+        return !group &&
+          !thumbnail.previewDisabled &&
+          !isError &&
+          Boolean(url || effectiveResolveUrl) ? (
           <ImagePreview
             {...previewProps}
             src={url}
@@ -62,11 +77,16 @@ const ImageBase = forwardRef<ImageInstance, ImageProps>(function Image(
               previewProps?.onOpenChange?.(value);
             }}
             popupContainer={popupContainer ?? previewProps?.popupContainer}
-            previewedImgProps={previewedImgProps}
+            previewedImgProps={
+              previewedImgProps ?? previewProps?.previewedImgProps
+            }
             actions={previewActions ?? previewProps?.actions}
+            resolveUrl={effectiveResolveUrl}
+            beforeDownload={effectiveBeforeDownload}
+            onDownload={effectiveOnDownload}
           />
-        ) : null
-      }
+        ) : null;
+      }}
     />
   );
 });

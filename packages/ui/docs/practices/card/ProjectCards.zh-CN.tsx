@@ -92,7 +92,7 @@ export default function ProjectCards({ detailHref }: { detailHref?: (id: string)
         subtitle="可视化卡片浏览设备实时负载、协议标签与功率调控"
         showBack={false}
         extra={
-          <CCheckbox checked={onlyStar} onValueChange={(v) => setOnlyStar(Boolean(v))}>
+          <CCheckbox checked={onlyStar} onChange={(v) => setOnlyStar(Boolean(v))}>
             仅看重点关注
           </CCheckbox>
         }
@@ -105,7 +105,7 @@ export default function ProjectCards({ detailHref }: { detailHref?: (id: string)
           placeholder="搜索网关名称或编号"
           style={{ width: 260 }}
           clearable
-          onValueChange={(v) => setKeyword(v ?? "")}
+          onChange={(v) => setKeyword(v ?? "")}
         />
         <CRadioGroup
           aria-label="网关状态筛选"
@@ -117,7 +117,7 @@ export default function ProjectCards({ detailHref }: { detailHref?: (id: string)
             { label: "高负载", value: "高负载" },
             { label: "升级中", value: "升级中" },
           ]}
-          onValueChange={(v) => setStatusFilter(String(v))}
+          onChange={(v) => setStatusFilter(String(v))}
         />
       </CSpace>
 
@@ -189,7 +189,7 @@ export default function ProjectCards({ detailHref }: { detailHref?: (id: string)
               min={100}
               max={1200}
               step={20}
-              onValueChange={(v) => setActiveCard({ ...activeCard, limitKw: Number(v ?? 480) })}
+              onChange={(v) => setActiveCard({ ...activeCard, limitKw: Number(v ?? 480) })}
             />
           </CFormItem>
         </CForm>

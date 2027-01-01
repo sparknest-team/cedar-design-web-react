@@ -11,7 +11,7 @@ export default function MultipleTimeFields() {
 
   return (
     <CSpace direction="column" size={12} style={{ width: "100%" }}>
-      <CCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>
+      <CCheckbox checked={readOnly} onChange={(next) => setReadOnly(next === true)}>
         只读字段仍可聚焦，但不能展开修改
       </CCheckbox>
       <CInput aria-label="备注" placeholder="在这里按 Enter，不会打开时间面板" />
@@ -24,7 +24,7 @@ export default function MultipleTimeFields() {
       <p>依次点击各个字段，之前的面板会关闭，不提交未确认草稿。</p>
       <CTime
         value={start}
-        onValueChange={setStart}
+        onChange={setStart}
         readOnly={readOnly}
         aria-label="开始时间"
         placeholder="开始时间"
@@ -35,7 +35,7 @@ export default function MultipleTimeFields() {
       />
       <CTime
         value={end}
-        onValueChange={setEnd}
+        onChange={setEnd}
         readOnly={readOnly}
         aria-label="结束时间"
         placeholder="结束时间"
@@ -46,7 +46,7 @@ export default function MultipleTimeFields() {
       />
       <CTimeRange
         value={range}
-        onValueChange={setRange}
+        onChange={setRange}
         readOnly={readOnly}
         format="HH:mm:ss"
         onFocus={() => setLastEvent("range: focus")}

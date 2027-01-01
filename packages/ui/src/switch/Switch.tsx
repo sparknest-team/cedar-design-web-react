@@ -157,7 +157,6 @@ export interface SwitchProps extends Omit<ControlProps, "value" | "readValue" | 
   emptyValues?: readonly unknown[];
   emptyValue?: PresentedValue | (() => PresentedValue);
   emptyText?: string;
-  onValueChange?: (value: PresentedValue) => void;
   onChange?: (value: PresentedValue, event: Event) => void;
 }
 
@@ -169,7 +168,7 @@ const PresentedSwitch = forwardRef<SwitchInstance, SwitchProps>(function Switch(
     editMode = settings.editMode ?? "direct", readPretty = settings.readPretty, renderRead, clearable,
     emptyValues = settings.emptyValues ?? [null, undefined, ""], emptyValue, emptyText = settings.emptyText ?? "-",
     open, defaultOpen, onOpenChange, beforeCommit, popupContainer, placeholder,
-    value, defaultValue, uncheckedValue = false, onValueChange, onChange, ...localControl
+    value, defaultValue, uncheckedValue = false, onChange, ...localControl
   } = props;
   const resolvedStatus = localControl.status ?? settings.status;
   const control = { ...localControl, disabled: localControl.disabled ?? settings.disabled,
@@ -180,7 +179,7 @@ const PresentedSwitch = forwardRef<SwitchInstance, SwitchProps>(function Switch(
     "aria-describedby": mergeDescription(localControl["aria-describedby"], settings.descriptionId),
   };
   const { current, readCurrent, publish: publishValue } = useChoiceModel(
-    value, defaultValue === undefined ? uncheckedValue : defaultValue, undefined, onValueChange,
+    value, defaultValue === undefined ? uncheckedValue : defaultValue,
   );
   const [locked, setLocked] = useState(false);
   function publish(next: PresentedValue, event: Event) {

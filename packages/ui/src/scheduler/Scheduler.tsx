@@ -15,14 +15,14 @@ import { Empty } from "../empty";
 import { Checkbox } from "../checkbox";
 import { Alert } from "../alert";
 import { Tag } from "../tag";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { schedulerDefaultLocale } from "../locale/defaults/scheduler";
 import { useConfig } from "../config-provider/context";
 import { usePortalDirection } from "../config-provider/use-portal-direction";
 import { AgendaView } from "./AgendaView";
 import { MonthView } from "./MonthView";
 import { TimeGrid } from "./TimeGrid";
 import { TimelineView } from "./TimelineView";
-import { schedulerMessages } from "./locale";
 import { isValidSchedulerHiddenDays } from "./core/visible-days";
 import {
   createSchedulerResourceRows, filterSchedulerEventsByResources, applySchedulerTransaction, diffSchedulerEvents, type SchedulerTransactionAction, moveSchedulerEvent, type SchedulerTransactionContext, getSchedulerDependencyIssues, getSchedulerCapacityIssues, getSchedulerAvailabilityIssues, duplicateSchedulerEvent, getSchedulerConflicts, SchedulerError, addSchedulerDays, cloneSchedulerEvent, getSchedulerRange, getSchedulerVisibleDays, navigateSchedulerDate,
@@ -44,14 +44,14 @@ const SchedulerControl = forwardRef<SchedulerInstance, SchedulerProps>(function 
   value, previewEvent, defaultValue = empty, resources: visibleResources = empty, requestResources, resolveResources, onResourceError, date, defaultDate, mode, defaultMode = "week", modes = schedulerModes,
   history = false, historyLimit = 20, selectable, selectedKeys: controlledKeys, defaultSelectedKeys = empty, onSelectedKeysChange, beforeTransaction, onTransaction, onTransactionError,
   allowOverlap = true, dependencies = empty, rulePolicy, workingHours, dateWorkingHours, disabledRanges, onRuleWarning,
-  scale, defaultScale = "day", showAssignmentDetails, disabled, readOnly, editable = true, beforeChange, onChangeError, onChange, onValueChange, hiddenDays = empty, firstDayOfWeek = 1, monthEventLimit,
+  scale, defaultScale = "day", showAssignmentDetails, disabled, readOnly, editable = true, beforeChange, onChangeError, onChange, hiddenDays = empty, firstDayOfWeek = 1, monthEventLimit,
   showNowIndicator, initialScrollMinute, overlapEventLimit, eventLayout, resourceLabel,
   startHour = 8, endHour = 20, step = 30, slotDuration, snapDuration, defaultDuration, dragToCreate,
   onDateChange, onModeChange, onScaleChange, onRangeChange, onEventClick, onCellClick, onEditorRequest,
   renderEditor, renderToolbar, renderToolbarExtra, renderSidebar, renderSidebarExtra, renderResourceHeader, renderColumnBackground, renderEvent, renderEmpty, className,
   onClickCapture, onFocusCapture, onKeyDown, ...attributes
 }, ref) {
-  const { locale } = useI18n();
+  const { locale, i18nMessage } = useI18n(schedulerDefaultLocale);
   const { dir: configuredDirection } = useConfig();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const explicitDirection = attributes.dir === "rtl" || attributes.dir === "ltr" ? attributes.dir : undefined;
@@ -59,7 +59,7 @@ const SchedulerControl = forwardRef<SchedulerInstance, SchedulerProps>(function 
   const forcedDirection = attributes.style?.direction;
   const direction = forcedDirection === "rtl" || forcedDirection === "ltr"
     ? forcedDirection : inheritedDirection === "rtl" ? "rtl" : "ltr";
-  const baseMessages = schedulerMessages[locale.startsWith("zh") ? "zh-CN" : "en-US"];
+  const baseMessages = i18nMessage.scheduler ?? schedulerDefaultLocale.scheduler;
   const messages = useMemo(() => resourceLabel ? { ...baseMessages, resources: resourceLabel } : baseMessages, [baseMessages, resourceLabel]);
   const [localDate, setLocalDate] = useState(() => schedulerDate(defaultDate ?? new Date()));
   const [localMode, setLocalMode] = useState(defaultMode);
@@ -104,7 +104,7 @@ const SchedulerControl = forwardRef<SchedulerInstance, SchedulerProps>(function 
   const mounted = useRef(false);
   const revision = useRef(0);
   const idSequence = useRef(0);
-  const latest = useRef({ events, history, disabled, readOnly, resources, ruleSnapshot, onTransaction, onTransactionError, onRuleWarning, onChange, onChangeError, onValueChange });
+  const latest = useRef({ events, history, disabled, readOnly, resources, ruleSnapshot, onTransaction, onTransactionError, onRuleWarning, onChange, onChangeError });
   useLayoutEffect(() => {
     revision.current++;
     mounted.current = true;
@@ -120,7 +120,7 @@ const SchedulerControl = forwardRef<SchedulerInstance, SchedulerProps>(function 
       (previous.events !== events && (previous.events.length !== events.length || previous.events.some((item, i) => item !== events[i])))) {
       revision.current++;
     }
-    latest.current = { events, history, disabled, readOnly, resources, ruleSnapshot, onTransaction, onTransactionError, onRuleWarning, onChange, onChangeError, onValueChange };
+    latest.current = { events, history, disabled, readOnly, resources, ruleSnapshot, onTransaction, onTransactionError, onRuleWarning, onChange, onChangeError };
   });
   const [selecting, setSelecting] = useState(false);
   const [localKeys, setLocalKeys] = useState(() => [...defaultSelectedKeys]);
@@ -400,9 +400,12 @@ const SchedulerControl = forwardRef<SchedulerInstance, SchedulerProps>(function 
     if (request || (changes.length === 1 && (changes[0].type === "move" || changes[0].type === "resize"))) setSaved(true);
     setWarnings(notices);
     if (notices.length) notifyService(owner, latest.current.onRuleWarning, [...notices]);
-    if (latest.current.onValueChange) notifyService(owner, latest.current.onValueChange, cloneDeep(next));
-    if (changes.length === 1 && latest.current.onChange) {
-      notifyService(owner, latest.current.onChange, cloneDeep(next), context().changes[0]);
+    if (latest.current.onChange) {
+      if (changes.length === 1) {
+        notifyService(owner, latest.current.onChange, cloneDeep(next), context().changes[0]);
+      } else {
+        notifyService(owner, latest.current.onChange, cloneDeep(next));
+      }
     }
     if (latest.current.onTransaction) notifyService(owner, latest.current.onTransaction, cloneDeep(next), context());
     return true;
@@ -449,7 +452,7 @@ const SchedulerControl = forwardRef<SchedulerInstance, SchedulerProps>(function 
       <strong className="c-scheduler__range-title">{rangeTitle}</strong></div>
       <div className="c-scheduler__navigation"><Select className="c-scheduler__mode-select" aria-label={messages.title} value={view} disabled={disabled}
         options={modes.map(value => ({value, label: messages.modes[value]}))}
-        onValueChange={value => {
+        onChange={value => {
           const next = modes.find(item => item === value);
           if (!next || view === next) return;
           if (mode === undefined) setLocalMode(next);
@@ -458,7 +461,7 @@ const SchedulerControl = forwardRef<SchedulerInstance, SchedulerProps>(function 
       {view === "resource-timeline" && <>
         <Select className="c-scheduler__mode-select" aria-label={messages.scale} value={unit} disabled={disabled}
           options={[{value: "hour", label: messages.hourScale}, {value: "day", label: messages.dayScale}]}
-          onValueChange={next => {
+          onChange={next => {
             if (next !== "hour" && next !== "day") return;
             if (scale === undefined) setLocalScale(next);
             onScaleChange?.(next);
@@ -470,7 +473,7 @@ const SchedulerControl = forwardRef<SchedulerInstance, SchedulerProps>(function 
       {!!resourceDimensions.length && !crossGrouping && view.startsWith("resource-") &&
         <Select className="c-scheduler__mode-select" aria-label={messages.resourceDimension} value={axis} disabled={disabled}
           options={[{value: "", label: messages.allResources}, ...resourceDimensions.map(({id, label}) => ({value: id, label}))]}
-          onValueChange={next => {
+          onChange={next => {
             if (typeof next !== "string") return;
             if (resourceDimension === undefined) setLocalAxis(next);
             onResourceDimensionChange?.(next);
@@ -479,7 +482,7 @@ const SchedulerControl = forwardRef<SchedulerInstance, SchedulerProps>(function 
       {!readOnly && <Button status="primary" disabled={locked} onClick={createFromToolbar}>{messages.create}</Button>}</div></>}
     </header>
     {(selectable || history) && <div className="c-scheduler__batch-toolbar">
-      {selectable && <Checkbox checked={selecting} disabled={disabled || pending} onValueChange={value => setSelecting(value === true)}>{messages.selectMode}</Checkbox>}
+      {selectable && <Checkbox checked={selecting} disabled={disabled || pending} onChange={value => setSelecting(value === true)}>{messages.selectMode}</Checkbox>}
       {selectionMode && <>
         <span>{messages.selected} {selectedEvents.length}</span>
         <Button disabled={disabled || pending || !selectedEvents.length} onClick={() => setSelected([])}>{messages.clearSelection}</Button>
@@ -490,7 +493,7 @@ const SchedulerControl = forwardRef<SchedulerInstance, SchedulerProps>(function 
         {!!resources.length && <>
           <Select aria-label={messages.resources} className="c-scheduler__mode-select" disabled={locked} value={batchResource || undefined}
             options={resources.map(item => ({ value: item.id, label: item.label, disabled: item.disabled }))}
-            onValueChange={value => setBatchResource(typeof value === "string" ? value : "")} />
+            onChange={value => setBatchResource(typeof value === "string" ? value : "")} />
           <Button disabled={locked || !selectedEvents.length || !resources.some(item => item.id === batchResource && !item.disabled)}
             onClick={() => void transaction(selectedEvents.map(event => ({ type: "update", event: { ...event, resourceIds: [...new Set([...(event.resourceIds ?? []), batchResource])] } })))}>
             {messages.addResource}</Button>

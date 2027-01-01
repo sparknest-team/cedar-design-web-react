@@ -1,4 +1,4 @@
-Toggle immediately between two mutually exclusive states, supporting controlled `value` / `onValueChange`, uncontrolled `defaultValue`, and asynchronous toggle interception.
+Toggle immediately between two mutually exclusive states, supporting controlled `value` / `onChange`, uncontrolled `defaultValue`, and asynchronous toggle interception.
 
 ## Basic examples
 

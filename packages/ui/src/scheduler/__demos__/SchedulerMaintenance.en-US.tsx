@@ -38,13 +38,13 @@ export default function SchedulerMaintenance() {
         </CAlert>
         <CCheckbox
           checked={maintenance}
-          onValueChange={(v) => setMaintenance(v === true)}
+          onChange={(v) => setMaintenance(v === true)}
         >
           Enable equipment A Maintenance window
         </CCheckbox>
         <CScheduler
           value={events}
-          onValueChange={setEvents}
+          onChange={setEvents}
           defaultDate="2026-09-09"
           defaultMode="resource-timeline"
           defaultScale="hour"

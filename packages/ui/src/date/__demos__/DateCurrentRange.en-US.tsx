@@ -15,8 +15,8 @@ export default function DateCurrentRange() {
   return (
     <div>
       <p>Use the controls to highlight today or show the Now button.</p>
-      <CCheckbox checked={showCurrent} onValueChange={(next) => setShowCurrent(next === true)}> Highlight today</CCheckbox>
-      <CCheckbox checked={showNowButton} onValueChange={(next) => setShowNowButton(next === true)}> Show Now button</CCheckbox>
+      <CCheckbox checked={showCurrent} onChange={(next) => setShowCurrent(next === true)}> Highlight today</CCheckbox>
+      <CCheckbox checked={showNowButton} onChange={(next) => setShowNowButton(next === true)}> Show Now button</CCheckbox>
       <CDatePicker
         value={selected}
         valueFormat="Date"
@@ -24,12 +24,12 @@ export default function DateCurrentRange() {
         showCurrent={showCurrent}
         showNowButton={showNowButton}
         disableConfirm={false}
-        onValueChange={(value) => {
+        onChange={(value) => {
           if (value instanceof globalThis.Date) setSelected(value);
         }}
       />
       <p>Saved date: {String(selected)}</p>
-      <CCheckbox checked={exchangeTime} onValueChange={(next) => setExchangeTime(next === true)}>
+      <CCheckbox checked={exchangeTime} onChange={(next) => setExchangeTime(next === true)}>
         {" "}Swap times when dates are picked in reverse
       </CCheckbox>
       <p>Pick the later date first, then the earlier date and compare the endpoint times.</p>
@@ -40,7 +40,7 @@ export default function DateCurrentRange() {
         valueFormat="YYYY-MM-DD HH:mm"
         exchangeTime={exchangeTime}
         disableConfirm={false}
-        onValueChange={(value) => {
+        onChange={(value) => {
           if (Array.isArray(value) && value.every((part): part is string => typeof part === "string")) setRange(value);
         }}
       />

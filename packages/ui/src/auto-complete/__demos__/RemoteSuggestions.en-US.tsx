@@ -22,7 +22,7 @@ export default function RemoteSuggestions() {
   return (
     <CAutoComplete
       value={value}
-      onValueChange={setValue}
+      onChange={setValue}
       options={options}
       filterOption={false}
       placeholder="Type to request suggestions"

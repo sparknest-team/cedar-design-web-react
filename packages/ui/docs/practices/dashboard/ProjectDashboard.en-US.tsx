@@ -67,7 +67,7 @@ export default function ProjectDashboard({ detailHref }: { detailHref?: (id: str
             variant="enclosed"
             value={region}
             options={regions}
-            onValueChange={(val) => setRegion(val as RegionKey)}
+            onChange={(val) => setRegion(val as RegionKey)}
           />
         }
       />

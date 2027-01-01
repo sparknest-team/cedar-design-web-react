@@ -51,7 +51,7 @@ export default function FormPlatformPresentation() {
             value={model.title}
             editMode="direct"
             placeholder="输入任务名称"
-            onValueChange={title => setModel(previous => ({ ...previous, title: title ?? "" }))}
+            onChange={title => setModel(previous => ({ ...previous, title: title ?? "" }))}
           />
         </CFormItem>
         <CFormItem label="负责部门" field="department">
@@ -60,7 +60,7 @@ export default function FormPlatformPresentation() {
             options={departments}
             editMode="direct"
             placeholder="选择部门"
-            onValueChange={department =>
+            onChange={department =>
               setModel(previous => ({ ...previous, department: typeof department === "string" ? department : "" }))
             }
           />
@@ -70,7 +70,7 @@ export default function FormPlatformPresentation() {
             value={model.date}
             editMode="direct"
             placeholder="选择日期"
-            onValueChange={date => setModel(previous => ({ ...previous, date }))}
+            onChange={date => setModel(previous => ({ ...previous, date }))}
           />
         </CFormItem>
         <CFormItem label="执行时间" field="time">
@@ -78,7 +78,7 @@ export default function FormPlatformPresentation() {
             value={model.time}
             editMode="direct"
             placeholder="选择时间"
-            onValueChange={time => setModel(previous => ({ ...previous, time }))}
+            onChange={time => setModel(previous => ({ ...previous, time }))}
           />
         </CFormItem>
       </CForm>

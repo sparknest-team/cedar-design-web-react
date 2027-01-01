@@ -12,11 +12,11 @@ export type TimeRangeActionsSlotProps = Parameters<NonNullable<TimeRangeProps["r
 export type { TimeInstance as TimeRangeExpose } from "../time/TimeField";
 
 export type TimeRangeEmits = Pick<TimeRangeProps,
-  "onValueChange" | "onChange" | "onSelect" | "onClear" | "onClick" | "onFocus" | "onBlur" | "onOpenChange"
+  "onChange" | "onSelect" | "onClear" | "onClick" | "onFocus" | "onBlur" | "onOpenChange"
 >;
 export type TimeRangeSlots = Pick<TimeRangeProps,
   "prefix" | "suffix" | "renderSelected" | "renderSuffixIcon" | "renderClearIcon" |
   "renderRead" | "renderExtra" | "renderActions" | "renderSeparator" | "children"
 >;
-export type TimeRangePickerEmits = Pick<TimeRangePickerProps, "onSelect" | "onValueChange" | "onChange" | "onConfirm">;
+export type TimeRangePickerEmits = Pick<TimeRangePickerProps, "onSelect" | "onChange" | "onConfirm">;
 export type TimeRangePickerSlots = Pick<TimeRangePickerProps, "renderActions" | "renderExtra">;

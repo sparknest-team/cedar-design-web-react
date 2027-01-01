@@ -40,13 +40,13 @@ export default function SchedulerHiddenDays() {
         <CSpace wrap>
           <CCheckbox
             checked={weekends}
-            onValueChange={(v) => setWeekends(v === true)}
+            onChange={(v) => setWeekends(v === true)}
           >
             Hide weekends
           </CCheckbox>
           <CCheckbox
             checked={wednesday}
-            onValueChange={(v) => setWednesday(v === true)}
+            onChange={(v) => setWednesday(v === true)}
           >
             Hide Wednesday
           </CCheckbox>
@@ -54,7 +54,7 @@ export default function SchedulerHiddenDays() {
         </CSpace>
         <CScheduler
           value={events}
-          onValueChange={setEvents}
+          onChange={setEvents}
           defaultDate="2026-09-18"
           defaultMode="month"
           modes={["week", "month", "agenda"]}

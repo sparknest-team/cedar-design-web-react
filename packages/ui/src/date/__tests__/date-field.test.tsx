@@ -96,7 +96,7 @@ it("keeps a cleared timestamp sentinel out of the direct field and calendar sele
   const change = vi.fn();
   const view = render(<DateInput editMode="direct" valueFormat="timestamp"
     emptyValue={0} emptyValues={[0]} defaultValue={new Date(2026, 8, 15).getTime()}
-    clearable onValueChange={change} />);
+    clearable onChange={(val) => change(val)} />);
   const field = screen.getByRole<HTMLInputElement>("combobox");
   fireEvent.click(screen.getByRole("button", { name: "清空" }));
   expect(change).toHaveBeenCalledExactlyOnceWith(0);
@@ -131,8 +131,7 @@ it("keeps the date panel open during IME Escape and reads the final composed tex
 });
 it("restores rejected controlled text, emits model and display payloads only once, and ignores IME Enter", () => {
   const onChange = vi.fn();
-  const onValueChange = vi.fn();
-  const props = { value: "2025-01-15", format: "DD/MM/YYYY", onChange, onValueChange };
+  const props = { value: "2025-01-15", format: "DD/MM/YYYY", onChange };
   const { rerender } = render(<DateInput {...props} aria-label="Visit" />);
   const input = screen.getByRole<HTMLInputElement>("combobox", {
     name: "Visit",
@@ -146,8 +145,6 @@ it("restores rejected controlled text, emits model and display payloads only onc
   expect(onChange.mock.calls).toEqual([
     ["2025-01-18", new Date(2025, 0, 18), "18/01/2025"],
   ]);
-  expect(onValueChange).toHaveBeenCalledExactlyOnceWith("2025-01-18");
-  expect(onValueChange).toHaveBeenCalledBefore(onChange);
   expect(input.value).toBe("15/01/2025");
   fireEvent.blur(input);
   expect(onChange).toHaveBeenCalledTimes(1);
@@ -376,8 +373,7 @@ it("renders both months for the endpoint being edited and keeps its clock after 
 
 it("confirms nullable endpoints together through the public range picker", () => {
   const change = vi.fn();
-  const update = vi.fn();
-  const view = render(<DateRangePicker rangeGrouping="endpoint" onValueChange={update} value={[null, null]}
+  const view = render(<DateRangePicker rangeGrouping="endpoint" value={[null, null]}
     defaultPickerValue="2026-12-01" disableConfirm={false} onChange={change}/>);
   fireEvent.click(view.getByRole("button", { name: "2026-12-02" }));
   const confirm = view.getByRole("button", { name: "确定" }) as HTMLButtonElement;
@@ -387,28 +383,25 @@ it("confirms nullable endpoints together through the public range picker", () =>
   fireEvent.click(view.getByRole("button", { name: "2026-12-03" }));
   expect(confirm.disabled).toBe(false);
   fireEvent.click(confirm);
-  expect(update).toHaveBeenCalledExactlyOnceWith(["2026-12-02", "2026-12-03"]);
-  expect(update).toHaveBeenCalledBefore(change);
   expect(change.mock.calls.map(([value]) => value)).toEqual([["2026-12-02", "2026-12-03"]]);
 });
 
 it("keeps a nested calendar viewport independent of the field model when choosing a shortcut", () => {
-  const onValueChange = vi.fn();
-  const onPickerValueUpdate = vi.fn(), onPickerValueChange = vi.fn();
+  const onChange = vi.fn();
+  const onPickerValueChange = vi.fn();
   const onSelectShortcut = vi.fn();
   const shortcut = { label: "Delivery day", value: "2025-03-18" };
   render(<DateInput defaultOpen editMode="direct" value="2025-01-15" disableConfirm={false}
     datePickerProps={{ pickerValue: "2025-03-01", shortcuts: [shortcut] }}
-    onPickerValueUpdate={onPickerValueUpdate} onPickerValueChange={onPickerValueChange} onSelectShortcut={onSelectShortcut} onValueChange={onValueChange} />);
+    onPickerValueChange={onPickerValueChange} onSelectShortcut={onSelectShortcut} onChange={onChange} />);
   fireEvent.click(screen.getByRole("button", { name: "下一月" }));
   expect(onPickerValueChange.mock.lastCall?.[0]).toMatch(/^2025-04-/);
-  expect(onPickerValueUpdate).toHaveBeenCalledExactlyOnceWith(onPickerValueChange.mock.lastCall?.[0]);
-  expect(onPickerValueUpdate).toHaveBeenCalledBefore(onPickerValueChange);
+  expect(onPickerValueChange).toHaveBeenCalledTimes(1);
   fireEvent.click(screen.getByRole("button", { name: "Delivery day" }));
   expect(onSelectShortcut).toHaveBeenCalledExactlyOnceWith(shortcut);
-  expect(onValueChange).not.toHaveBeenCalled();
+  expect(onChange).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("button", { name: "确定" }));
-  expect(onValueChange).toHaveBeenCalledExactlyOnceWith("2025-03-18");
+  expect(onChange.mock.calls.map(([v]) => v)).toEqual(["2025-03-18"]);
 });
 
 it("sizes an open field panel for its current calendar and grouping", () => {
@@ -432,8 +425,11 @@ it.each([
   const change = vi.fn(), close = vi.fn();
   function Field() {
     const [value, setValue] = useState("2026-07-02");
-    return <DateInput value={value} onValueChange={next => { if (echo && typeof next === "string") setValue(next); }}
-      onChange={change} open onOpenChange={next => { if (!next) close(); }}
+    return <DateInput value={value} onChange={(next, dates, texts) => {
+        if (echo && typeof next === "string") setValue(next);
+        change(next, dates, texts);
+      }}
+      open onOpenChange={next => { if (!next) close(); }}
       editMode={editMode} disableConfirm={false} />;
   }
   render(<Field />);
@@ -452,18 +448,17 @@ it.each([
 });
 
 it.each(["direct", "click"] as const)("keeps a %s range draft through parent renders and resets after reopening", async editMode => {
-  const update = vi.fn(), change = vi.fn(), close = vi.fn();
+  const change = vi.fn(), close = vi.fn();
   function Field({ open }: { open: boolean }) {
     const [range, setRange] = useState(["2026-07-02", "2026-07-06"]);
     const [, setSelections] = useState(0);
     return <DateRange open={open} editMode={editMode} rangeGrouping="part" disableConfirm={false}
       value={[...range]}
       onSelect={() => setSelections(count => count + 1)}
-      onValueChange={value => {
-        update(value);
+      onChange={(value, dates, texts) => {
         if (Array.isArray(value) && value.every((part): part is string => typeof part === "string")) setRange(value);
+        change(value, dates, texts);
       }}
-      onChange={change}
       onOpenChange={visible => { if (!visible) close(); }} />;
   }
   const view = render(<Field open />);
@@ -472,10 +467,8 @@ it.each(["direct", "click"] as const)("keeps a %s range draft through parent ren
   const first = ["2026-07-14", "2026-07-16"];
   press(first[0]);
   press(first[1]);
-  expect(update).not.toHaveBeenCalled();
+  expect(change).not.toHaveBeenCalled();
   await act(async () => { press("确定"); });
-  expect(update).toHaveBeenCalledExactlyOnceWith(first);
-  expect(update).toHaveBeenCalledBefore(change);
   expect(change.mock.calls.map(([value]) => value)).toEqual([first]);
   expect(close).toHaveBeenCalledTimes(1);
   await act(async () => { press("确定"); });
@@ -489,7 +482,6 @@ it.each(["direct", "click"] as const)("keeps a %s range draft through parent ren
   press(second[0]);
   press(second[1]);
   await act(async () => { press("确定"); });
-  expect(update.mock.calls.map(([value]) => value)).toEqual([first, second]);
   expect(change.mock.calls.map(([value]) => value)).toEqual([first, second]);
   expect(close).toHaveBeenCalledTimes(2);
 });
@@ -501,7 +493,6 @@ it.each([DateInput, DateRange])("passes focus and open state to the date icon an
     openTriggerTarget="icon" clearable emptyValue={null}
     renderSuffixIcon={({focus, popupOpen}) => <span>{String(focus)}:{String(popupOpen)}</span>}
     renderClearIcon={({buttonProps}) => <button {...buttonProps} aria-label="Erase dates">Erase</button>}
-    onValueChange={value => events.push(["value", value])}
     onChange={value => events.push(["change", value])}
     onClear={() => events.push(["clear"])} />);
   const trigger = container.querySelector(".c-picker-field__open-trigger") as HTMLButtonElement;
@@ -515,7 +506,7 @@ it.each([DateInput, DateRange])("passes focus and open state to the date icon an
   expect(screen.getByRole("dialog")).toBeTruthy();
 
   fireEvent.click(screen.getByRole("button", {name:"Erase dates"}));
-  expect(events).toEqual([["value", null], ["change", null], ["clear"]]);
+  expect(events).toEqual([["change", null], ["clear"]]);
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(screen.queryByRole("button", {name:"Erase dates"})).toBeNull();
 });
@@ -528,7 +519,7 @@ it.each([[false, "2026-11-20"], [true, "2026-09-12"]] as const)(
     const note = vi.fn(), change = vi.fn();
     render(<DateRange ref={ref} id="delivery" aria-label="Delivery dates"
       editMode="direct" rangeGrouping="endpoint" openTriggerTarget="icon" popupContainer={false}
-      disabled={lockEnd ? [false, true] : false} value={["2026-09-12", "2026-11-20"]} onValueChange={change}
+      disabled={lockEnd ? [false, true] : false} value={["2026-09-12", "2026-11-20"]} onChange={(val) => change(val)}
       renderSelected={() => <><strong>Delivery window</strong><button type="button" onClick={note}>Note</button></>} />);
     expect(screen.queryByRole("combobox")).toBeNull();
     fireEvent.click(screen.getByRole("button", {name:"Note"}));
@@ -554,7 +545,7 @@ it("uses the custom date trigger's button, event and focus contract", () => {
   const properties = {
     ref, editMode: "direct" as const, value: "2026-12-10", id: "arrival",
     "aria-label": "Arrival", "aria-describedby": "arrival-hint", popupContainer: false as const,
-    onOpenChange: toggled, onValueChange: changed,
+    onOpenChange: toggled, onChange: (val: unknown) => changed(val),
   };
   const view = render(<DateInput {...properties} renderTrigger={({text, buttonProps}) =>
     <button {...buttonProps}><strong>{text}</strong></button>} />);
@@ -643,58 +634,55 @@ it("does not evaluate or report a queued shortcut after cancelling date editing"
 });
 
 it("abandons a typed range when onSelect synchronously replaces its controlled value", () => {
-  const select = vi.fn(), change = vi.fn(), update = vi.fn();
+  const select = vi.fn(), change = vi.fn();
   function Owner() {
     const [value, setValue] = useState(["2026-12-02", "2026-12-09"]);
     return <DateRange value={value} editMode="direct" inputEditable
       onSelect={next => {
         select(next);
         flushSync(() => setValue(["2026-12-03", "2026-12-12"]));
-      }} onValueChange={update} onChange={change} />;
+      }} onChange={change} />;
   }
   render(<Owner />);
   const [start, end] = screen.getAllByRole<HTMLInputElement>("combobox");
   fireEvent.change(end!, { target: { value: "2026-12-10" } });
   fireEvent.keyDown(end!, { key: "Enter" });
   expect(select).toHaveBeenCalledExactlyOnceWith(["2026-12-02", "2026-12-10"]);
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect([start!.value, end!.value]).toEqual(["2026-12-03", "2026-12-12"]);
 });
 
 it("does not let an onSelect handler mutate a typed range before it commits", () => {
-  const update = vi.fn(), change = vi.fn();
+  const change = vi.fn();
   render(<DateRange defaultValue={["2026-12-02", "2026-12-09"]} editMode="direct" inputEditable
     onSelect={next => { if (Array.isArray(next)) next[1] = "2026-12-01"; }}
-    onValueChange={update} onChange={change} />);
+    onChange={change} />);
   const end = screen.getAllByRole<HTMLInputElement>("combobox")[1]!;
   fireEvent.change(end, { target: { value: "2026-12-10" } });
   fireEvent.keyDown(end, { key: "Enter" });
-  expect(update).toHaveBeenCalledExactlyOnceWith(["2026-12-02", "2026-12-10"]);
   expect(change.mock.calls[0]?.[0]).toEqual(["2026-12-02", "2026-12-10"]);
   expect(end.value).toBe("2026-12-10");
 });
 
 it("ends a typed range edit when onSelect unmounts the field", () => {
-  const onChange = vi.fn(), onValueChange = vi.fn();
+  const onChange = vi.fn();
   function Owner() {
     const [visible, setVisible] = useState(true);
     return visible ? <DateRange editMode="direct" inputEditable
       defaultValue={["2026-12-02", "2026-12-09"]}
       onSelect={() => flushSync(() => setVisible(false))}
-      onValueChange={onValueChange} onChange={onChange} /> : <p>Field removed</p>;
+      onChange={onChange} /> : <p>Field removed</p>;
   }
   render(<Owner />);
   const end = screen.getAllByRole<HTMLInputElement>("combobox")[1]!;
   fireEvent.change(end, { target: { value: "2026-12-10" } });
   fireEvent.keyDown(end, { key: "Enter" });
   expect(screen.getByText("Field removed")).toBeTruthy();
-  expect(onValueChange).not.toHaveBeenCalled();
   expect(onChange).not.toHaveBeenCalled();
 });
 
 it.each(["replace", "lock", "unmount"] as const)("cancels direct range clearing when its empty factory asks to %s", kind => {
-  const onChange = vi.fn(), onValueChange = vi.fn(), onClear = vi.fn();
+  const onChange = vi.fn(), onClear = vi.fn();
   const evaluate = vi.fn(() => null);
   function Owner() {
     const [value, setValue] = useState(["2026-12-02", "2026-12-09"]);
@@ -708,12 +696,11 @@ it.each(["replace", "lock", "unmount"] as const)("cancels direct range clearing 
           if (kind === "unmount") setVisible(false);
         });
         return evaluate();
-      }} onValueChange={onValueChange} onChange={onChange} onClear={onClear} /> : <p>Field removed</p>;
+      }} onChange={onChange} onClear={onClear} /> : <p>Field removed</p>;
   }
   render(<Owner />);
   fireEvent.click(screen.getByRole("button", { name: /清空|清除|Clear/i }));
   expect(evaluate).toHaveBeenCalledTimes(1);
-  expect(onValueChange).not.toHaveBeenCalled();
   expect(onChange).not.toHaveBeenCalled();
   expect(onClear).not.toHaveBeenCalled();
   const expectedValues = { replace: ["2026-12-03", "2026-12-12"], lock: ["2026-12-02", "2026-12-09"], unmount: [] };

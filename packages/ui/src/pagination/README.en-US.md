@@ -18,7 +18,7 @@ export default function OrderPages() {
         <ol start={start + 1}>
           {orders.slice(start, start + size).map(order => <li key={order}>{order}</li>)}
         </ol>
-        <CPagination total={orders.length} modelValue={page} pageSize={size}
+        <CPagination total={orders.length} value={page} pageSize={size}
           pageSizeOptions={[5, 10]} onChange={setPage} onPageSizeChange={setSize}
           showPageSize showJumper showTotal />
       </section>

@@ -5,7 +5,8 @@ import { forwardRef, useImperativeHandle, useRef, useState, type MouseEventHandl
 import { Button, ButtonGroup, buttonGroupProps, type ButtonProps, type ButtonGroupProps, type ButtonInstance } from "../button";
 import { Menu, menuProps, type MenuInstance, type MenuProps } from "../menu";
 import { useConfig } from "../config-provider/context";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { splitButtonDefault } from "../locale/defaults/split-button";
 
 export type SplitButtonActionProps = ButtonProps;
 type MenuOptions = Pick<MenuProps, "open" | "defaultOpen" | "onOpenChange" | "trigger" | "placement" |
@@ -33,7 +34,7 @@ const SplitButtonControl = forwardRef<SplitButtonInstance, SplitButtonProps>(fun
   children, disabled, className, ...group
 }, ref) {
   const prefix = useConfig().prefixCls ?? "c";
-  const { i18nMessage } = useI18n();
+  const { i18nMessage } = useI18n(splitButtonDefault);
   const menu = useRef<MenuInstance>(null);
   const [localOpen, setLocalOpen] = useState(defaultOpen);
   const expanded = open ?? localOpen;

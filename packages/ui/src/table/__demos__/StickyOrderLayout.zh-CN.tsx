@@ -24,19 +24,19 @@ export default function StickyOrderLayout() {
       <CSpace>
         <CCheckbox
           checked={pageScroll}
-          onValueChange={(v) => setPageScroll(v === true)}
+          onChange={(v) => setPageScroll(v === true)}
         >
           整页滚动
         </CCheckbox>
         <CCheckbox
           checked={custom}
-          onValueChange={(v) => setCustom(v === true)}
+          onChange={(v) => setCustom(v === true)}
         >
           自定义分页
         </CCheckbox>
         <CCheckbox
           checked={external}
-          onValueChange={(v) => setExternal(v === true)}
+          onChange={(v) => setExternal(v === true)}
         >
           将底部区域移到 Table 外部
         </CCheckbox>
@@ -59,7 +59,7 @@ export default function StickyOrderLayout() {
           stickyHeader={0}
           stickyPagination={0}
           pagination={{
-            modelValue: page,
+            value: page,
             pageSize: 40,
             container: external ? (host ?? undefined) : undefined,
           }}

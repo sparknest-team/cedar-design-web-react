@@ -69,7 +69,7 @@ export default function AsyncSelection() {
 
   return <CSpace className="checkbox-async-demo" direction="column">
     <p>业务值独立于当前选项，加载或移除选项不会清空已选值：{JSON.stringify(value)}</p>
-    <CCheckbox editMode="direct" checked={manual} onValueChange={next => {
+    <CCheckbox editMode="direct" checked={manual} onChange={next => {
       setManual(next === true);
       remove();
     }}>手动返回</CCheckbox>
@@ -80,8 +80,11 @@ export default function AsyncSelection() {
       <CButton size="sm" disabled={!pending} onClick={() => settle(true)}>返回最新加载</CButton>
     </CSpace>
     <p aria-live="polite">{loading ? "加载中，可在完成前移除选项以取消本次加载。" : "加载完成后保留当前选值和键盘焦点。"}</p>
-    <CCheckbox.Group editMode="direct" value={value} onValueChange={setValue} options={options} max={2}
-      onChange={() => setChanges(count => count + 1)} />
+    <CCheckbox.Group editMode="direct" value={value} options={options} max={2}
+      onChange={(next) => {
+          setValue(next);
+          setChanges(count => count + 1);
+        }} />
     <p>用户变更次数：{changes}</p>
     <p role="status">Applied: {applied} · Ignored: {ignored} · Pending: {pending}</p>
   </CSpace>;

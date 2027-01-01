@@ -12,12 +12,12 @@ export default function SelectLinkedFields() {
   return (
     <CSpace>
       <CSelect aria-label="Province" style={{ width: 200 }} value={province} options={Object.keys(citiesByProvince)}
-        onValueChange={next => {
+        onChange={next => {
           setProvince(typeof next === "string" ? next : "");
           setCity("");
         }} />
       <CSelect aria-label="City" style={{ width: 200 }} value={city} options={citiesByProvince[province] ?? []}
-        onValueChange={next => setCity(typeof next === "string" ? next : "")} />
+        onChange={next => setCity(typeof next === "string" ? next : "")} />
     </CSpace>
   );
 }

@@ -219,7 +219,7 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
           fields={fields}
           collapsible={false}
           changeDebounce={0}
-          onValueChange={(next) => setFilter(next as FilterState)}
+          onChange={(next) => setFilter(next as FilterState)}
           actions={
             <>
               <CButton variant="outline" onClick={reset}>
@@ -244,10 +244,10 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
         <CCard
           footer={
             <CPagination
-              modelValue={page}
+              value={page}
               total={filtered.length}
               pageSize={4}
-              onModelValueChange={setPage}
+              onChange={setPage}
             />
           }
         >
@@ -273,7 +273,7 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
         <CCheckboxGroup
           aria-label="自定义显示列"
           value={visibleKeys}
-          onValueChange={(vals) => setVisibleKeys((vals ?? []).map(String))}
+          onChange={(vals) => setVisibleKeys((vals ?? []).map(String))}
           options={[
             { label: "编号", value: "key", disabled: true },
             { label: "场站名称", value: "name", disabled: true },
@@ -300,7 +300,7 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
               aria-label="场站名称"
               value={draft.name}
               placeholder="请输入场站名称"
-              onValueChange={(val) => setDraft({ ...draft, name: val ?? "" })}
+              onChange={(val) => setDraft({ ...draft, name: val ?? "" })}
             />
           </CFormItem>
           <CFormItem label="所属区域">
@@ -311,14 +311,14 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
                 { label: "华东", value: "华东" },
                 { label: "华南", value: "华南" },
               ]}
-              onValueChange={(val) => setDraft({ ...draft, region: String(val ?? "华东") })}
+              onChange={(val) => setDraft({ ...draft, region: String(val ?? "华东") })}
             />
           </CFormItem>
           <CFormItem label="负责人">
             <CInput
               aria-label="负责人"
               value={draft.owner}
-              onValueChange={(val) => setDraft({ ...draft, owner: val ?? "" })}
+              onChange={(val) => setDraft({ ...draft, owner: val ?? "" })}
             />
           </CFormItem>
           <CFormItem label="终端数量">
@@ -327,7 +327,7 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
               value={draft.bays}
               min={1}
               max={60}
-              onValueChange={(val) => setDraft({ ...draft, bays: Number(val ?? 16) })}
+              onChange={(val) => setDraft({ ...draft, bays: Number(val ?? 16) })}
             />
           </CFormItem>
         </CForm>

@@ -61,26 +61,25 @@ it("honors a canceled range selection and permits the next uncanceled key", () =
 it.each(["readonly", "model", "confirmation"] as const)("uses the current %s after a synchronous selection callback", changed => {
   const initial = ["09:00", "18:00"];
   const replacement = ["07:00", "17:00"];
-  const update = vi.fn(), change = vi.fn(), confirm = vi.fn();
+  const change = vi.fn(), confirm = vi.fn();
   const select = vi.fn(() => flushSync(() => view.rerender(panel(true))));
   function panel(afterSelection = false) {
     return <TimeRangePicker format="HH:mm" step={{ minute: 15 }} 
       value={afterSelection && changed === "model" ? replacement : initial}
       readOnly={afterSelection && changed === "readonly"}
       disableConfirm={!(afterSelection && changed === "confirmation")}
-      onSelect={select} onValueChange={update} onChange={change} onConfirm={confirm} />;
+      onSelect={select} onChange={change} onConfirm={confirm} />;
   }
   const view = render(panel());
   const option = within(view.getAllByRole("listbox", { name: "Minutes" })[1]).getByRole("option", { name: "15" });
   fireEvent.click(option);
   expect(select.mock.calls).toHaveLength(1);
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect(confirm).not.toHaveBeenCalled();
 });
 
 it("commits only the newer selection when the callback selects another time", () => {
-  const update = vi.fn(), change = vi.fn();
+  const change = vi.fn();
   const selections: Array<(string | undefined)[]> = [];
   const view = render(<TimeRangePicker value={["09:00", "18:00"]} format="HH:mm"
     step={{ minute: 15 }} disableConfirm
@@ -88,35 +87,36 @@ it("commits only the newer selection when the callback selects another time", ()
       selections.push(next);
       if (next[1] === "18:15") pickMinute("45");
     }}
-    onValueChange={update} onChange={change} />);
+    onChange={change} />);
   function pickMinute(minute: string) {
     const minutes = within(view.getAllByRole("listbox", { name: "Minutes" })[1]);
     fireEvent.click(minutes.getByRole("option", { name: minute }));
   }
   pickMinute("15");
   expect(selections).toEqual([["09:00", "18:15"], ["09:00", "18:45"]]);
-  expect(update).toHaveBeenCalledExactlyOnceWith(["09:00", "18:45"]);
-  expect(change).toHaveBeenCalledTimes(1);
+  expect(change.mock.calls.map(([v]) => v)).toEqual([["09:00", "18:45"]]);
 });
 it("stages a desktop selection and confirms once per request, including unchanged confirmations",()=>{
   const select=vi.fn(),change=vi.fn(),confirm=vi.fn();
-  const update = vi.fn();
   const view=render(<TimePicker format="HH:mm" defaultValue="09:15" step={{minute:15}}
-    onSelect={select} onValueChange={update} onChange={change} onConfirm={confirm}
+    onSelect={select} onChange={change} onConfirm={confirm}
     renderActions={scope=><button disabled={!scope.canConfirm} onClick={scope.confirm}>Save</button>}/>);
   fireEvent.click(within(view.getByRole("listbox",{name:"Minutes"})).getByRole("option",{name:"30"}));
   expect(select.mock.calls).toEqual([["09:30",expect.any(Date)]]);
   expect(change).not.toHaveBeenCalled();
   fireEvent.click(view.getByText("Save"));fireEvent.click(view.getByText("Save"));
   expect(confirm).toHaveBeenCalledTimes(2);
-  expect(update).toHaveBeenCalledExactlyOnceWith("09:30");
-  expect(update).toHaveBeenCalledBefore(change);
-  expect(change).toHaveBeenCalledTimes(1);
+  expect(change.mock.calls.map(([v]) => v)).toEqual(["09:30"]);
 });
 it("keeps a partial range draft and waits until the next-day rule permits a reversed pair",()=>{
-  const select=vi.fn(),change=vi.fn();
-  const update = vi.fn((pair: string[]) => { pair.reverse(); });
-  const props={format:"HH:mm",onSelect:select,onChange:change,onValueChange:update};
+  const select=vi.fn();
+  const snapshots: string[][] = [];
+  const change = vi.fn((pair: string[], dates: unknown) => {
+    snapshots.push([...pair]);
+    pair.reverse();
+    return dates;
+  });
+  const props={format:"HH:mm",onSelect:select,onChange:change};
   const view=render(<TimeRangePicker {...props}/>);
   const endHours=view.getAllByRole("listbox",{name:"Hours"})[1];
   fireEvent.click(within(endHours).getByRole("option",{name:"02"}));
@@ -125,9 +125,8 @@ it("keeps a partial range draft and waits until the next-day rule permits a reve
   expect((view.getByRole("button",{name:"确定"}) as HTMLButtonElement).disabled).toBe(true);
   view.rerender(<TimeRangePicker {...props} showNextDay/>);
   fireEvent.click(view.getByRole("button",{name:"确定"}));
-  expect(update).toHaveBeenCalledOnce();
-  expect(update).toHaveBeenCalledBefore(change);
-  expect(change.mock.calls).toEqual([[["22:00","02:00"],[expect.any(Date),expect.any(Date)]]]);
+  expect(snapshots).toEqual([["22:00","02:00"]]);
+  expect(change.mock.calls[0][1]).toEqual([expect.any(Date),expect.any(Date)]);
 });
 it("blocks readonly selection and respects immediate controlled proposals",()=>{
   const change=vi.fn();
@@ -257,7 +256,7 @@ it("revalidates a pending time against changed step and disabled-hour rules", ()
   const update = vi.fn(), confirm = vi.fn(), select = vi.fn();
   const picker = (coarse: boolean, blocked: boolean) => <TimePicker format="HH:mm" value="09:30"
     step={{ minute: coarse ? 30 : 15 }} disabledHours={() => blocked ? [9] : []}
-    onValueChange={update} onSelect={select} onConfirm={confirm}
+    onChange={(val) => update(val)} onSelect={select} onConfirm={confirm}
     renderActions={scope => <button disabled={!scope.canConfirm} onClick={scope.confirm}>Save</button>} />;
   const view = render(picker(false, false));
   const minute = within(view.getAllByRole("listbox")[1]).getByRole("option", { name: "15" });
@@ -286,7 +285,7 @@ it.each([
   const props = {
     format: "HH:mm", step: { minute: 15 },
     disabledMinutes: (hour?: number) => minuteBlocked && hour === 19 ? [30] : [],
-    onSelect: select, onValueChange: update, onConfirm: confirm,
+    onSelect: select, onChange: (val: unknown) => update(val), onConfirm: confirm,
     renderActions: (actions: { confirm(): boolean }) => (
       <button onClick={actions.confirm}>Save time</button>
     ),

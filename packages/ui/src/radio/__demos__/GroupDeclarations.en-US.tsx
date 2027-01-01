@@ -27,9 +27,9 @@ export default function GroupDeclarations() {
     <section style={sectionStyle} data-comparison-scene="group-options">
       <h4 style={headingStyle}>group options</h4>
       <CSpace direction="column" size="lg">
-        <CRadio.Group value={plain} onValueChange={setPlain} options={plainOptions} />
-        <CRadio.Group value={selected} onValueChange={setSelected} options={options} />
-        <CRadio.Group value={selected} onValueChange={setSelected} options={options}
+        <CRadio.Group value={plain} onChange={setPlain} options={plainOptions} />
+        <CRadio.Group value={selected} onChange={setSelected} options={options} />
+        <CRadio.Group value={selected} onChange={setSelected} options={options}
           renderLabel={({ data }) => <CTag>{String(data.label)}</CTag>} />
       </CSpace>
     </section>

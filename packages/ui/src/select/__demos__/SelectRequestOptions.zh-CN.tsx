@@ -33,7 +33,7 @@ export default function SelectRequestOptions() {
     <CSpace direction="column">
       <CSelect
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         options={request}
         filterable
         onLoadError={() => setError("加载失败")}

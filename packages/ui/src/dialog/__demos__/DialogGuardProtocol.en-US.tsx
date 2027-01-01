@@ -30,7 +30,7 @@ export default function DialogGuardProtocol() {
       <CSwitch
         aria-label="Allow closing"
         value={allowed}
-        onValueChange={value => {
+        onChange={value => {
           allowedRef.current = value === true;
           setAllowed(allowedRef.current);
         }}
@@ -38,7 +38,7 @@ export default function DialogGuardProtocol() {
       <CFormItem layout="vertical" size="sm" label="mode">
         <CRadioGroup
           value={mode}
-          onValueChange={value => setMode(String(value))}
+          onChange={value => setMode(String(value))}
           aria-label="mode"
           options={[{ value: "promise", label: "Promise" }, { value: "done", label: "done callback" }]}
           variant="enclosed"

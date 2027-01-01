@@ -36,7 +36,7 @@ it('keeps portaled content outside pointer capture and post-drag click suppressi
 
   expect(send(viewport, 'pointermove', 30).defaultPrevented).toBe(true)
   send(viewport, 'pointerup', 30)
-  expect(change).toHaveBeenCalledExactlyOnceWith(2, 1, true)
+  expect(change).toHaveBeenCalledExactlyOnceWith(1, 0, true)
 
   fireEvent.click(floating)
   expect(outsideClick).toHaveBeenCalledOnce()
@@ -77,7 +77,7 @@ it('leaves controls and small wheel deltas alone and throttles wheel navigation'
   expect(fireEvent.wheel(viewport, { deltaY: 5 })).toBe(true)
   expect(fireEvent.wheel(viewport, { deltaY: 50 })).toBe(false)
   fireEvent.wheel(viewport, { deltaY: 50 })
-  expect(changed.mock.calls).toEqual([[2,1,true]])
+  expect(changed.mock.calls).toEqual([[1,0,true]])
 })
 
 it('cancels a drag when the slide layout changes and accepts a fresh drag', () => {
@@ -108,5 +108,5 @@ it('cancels a drag when the slide layout changes and accepts a fresh drag', () =
   send('pointerdown', 120)
   send('pointermove', 30)
   send('pointerup', 30)
-  expect(change).toHaveBeenCalledExactlyOnceWith(2, 1, true)
+  expect(change).toHaveBeenCalledExactlyOnceWith(1, 0, true)
 })

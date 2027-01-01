@@ -3,7 +3,8 @@ import { useRef, useState } from "react";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc.js";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { datePickerDefault } from "../locale/defaults/date-picker";
 import { Scrollbar } from "../scrollbar";
 import { alignTimeOption, scrollTimeOption } from "../time/scroll-column";
 import { timeColumnKeyboard } from "./DateTimeColumns";
@@ -126,7 +127,7 @@ export function DatePeriodColumns({
   select,
   navigate,
 }: PeriodColumnsProps) {
-  const { t } = useI18n();
+  const { t } = useI18n(datePickerDefault);
   const selectedPoint = parseDateValue(value, options);
   const pickerYear = pickerPoint.year();
   const selectedYear = selectedPoint?.year();

@@ -37,7 +37,7 @@ export default function OrderScroll() {
         <CSwitch
           aria-label="Virtual scrollbar"
           value={scrollbar}
-          onValueChange={(value) => setScrollbar(value === true)}
+          onChange={(value) => setScrollbar(value === true)}
         />{" "}
         Virtual Scrollbar
       </div>

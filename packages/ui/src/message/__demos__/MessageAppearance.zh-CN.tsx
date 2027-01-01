@@ -24,16 +24,16 @@ export default function MessageAppearance() {
 
   return <CSpace direction="column">
     <CRadioGroup aria-label="消息变体" value={variant} options={messageVariants.map(value => ({ label: value, value }))}
-      onValueChange={next => setVariant(next as MessageVariant)} />
+      onChange={next => setVariant(next as MessageVariant)} />
     <CRadioGroup aria-label="消息状态" value={status} options={messageStatuses.map(value => ({ label: value, value }))}
-      onValueChange={next => setStatus(next as MessageStatus)} />
-    <CCheckbox checked={loading} onValueChange={next => setLoading(next === true)}>显示加载图标</CCheckbox>
+      onChange={next => setStatus(next as MessageStatus)} />
+    <CCheckbox checked={loading} onChange={next => setLoading(next === true)}>显示加载图标</CCheckbox>
     {loading && <CFormItem label="加载提示时长（秒，0 表示常驻）">
-      <CInputNumber aria-label="加载提示时长（秒，0 表示常驻）" min={0} step={0.5} value={seconds} onValueChange={setSeconds} />
+      <CInputNumber aria-label="加载提示时长（秒，0 表示常驻）" min={0} step={0.5} value={seconds} onChange={setSeconds} />
     </CFormItem>}
-    <CCheckbox checked={overlay} onValueChange={next => setOverlay(next === true)}>显示遮罩</CCheckbox>
+    <CCheckbox checked={overlay} onChange={next => setOverlay(next === true)}>显示遮罩</CCheckbox>
     {overlay && <CFormItem label="遮罩不透明度">
-      <CInputNumber aria-label="遮罩不透明度" min={0} max={1} step={0.1} value={opacity} onValueChange={setOpacity} />
+      <CInputNumber aria-label="遮罩不透明度" min={0} max={1} step={0.1} value={opacity} onChange={setOpacity} />
     </CFormItem>}
     <CButton onClick={showMessage}>显示消息</CButton>
   </CSpace>;

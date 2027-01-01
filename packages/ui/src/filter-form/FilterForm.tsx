@@ -1,14 +1,17 @@
 "use client";
+import { IconDownCircle, IconUpCircle } from "@cedar-design/icons-react";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import {forwardRef,useRef,useState,useImperativeHandle,type ComponentType,type ReactNode,type Ref} from "react";
 import {cloneDeep,isEqual} from "lodash-es";
 import {Form,FormItem,type FormInstance,type FormItemProps,type FormProps} from "../form";
+import { Link } from "../link";
 import {fieldValue,withClonedFieldValue} from "../form/field-path";
 import {Grid,GridItem,type GridItemProps,type GridProps} from "../grid";
 import {resolveGridValue,resolveGridCols} from "../grid/validation";
 import {useViewportWidth} from "../row/viewport";
-import {useI18n} from "../locale";
+import { useI18n } from "../locale/runtime";
+import { filterFormDefault } from "../locale/defaults/filter-form";
 
 type Model=Record<string,unknown>;
 type Control=ComponentType<any>;
@@ -31,7 +34,6 @@ export interface FilterFormProps extends Omit<FormProps,"onChange"|"defaultValue
   defaultValue?:Model;
   fields?:FilterFormField[];
   fieldMap?:FilterFormFieldMap;
-  onValueChange?:(model:Model)=>void;
   onChange?:(model:Model,field:string)=>void;
   collapsed?:boolean;
   defaultCollapsed?:boolean;
@@ -50,9 +52,9 @@ export const filterFormProps={value:Object,defaultValue:{type:Object,default:()=
 const clone=(value:Model):Model=>cloneDeep(value);
 type Pending={value:Model;field:string;timer?:ReturnType<typeof setTimeout>};
 
-const FilterFormControl = forwardRef<FilterFormInstance, FilterFormProps>(function FilterForm({value,defaultValue={},fields=[],fieldMap={},onValueChange,onChange,collapsed,defaultCollapsed=true,
+const FilterFormControl = forwardRef<FilterFormInstance, FilterFormProps>(function FilterForm({value,defaultValue={},fields=[],fieldMap={},onChange,collapsed,defaultCollapsed=true,
   onCollapsedChange,collapsible=true,cols=columns,gridProps,changeDebounce=500,actions,className,...formProps}, ref){
-  const {t}=useI18n();
+  const {t}=useI18n(filterFormDefault);
   const form=useRef<FormInstance>(null),actionNode=useRef<HTMLDivElement>(null);
   useImperativeHandle(ref,()=>({get formRef(){return form.current;}}),[]);
   const [external,setExternal]=useState(() => ({source:value, snapshot:value === undefined ? undefined : clone(value)}));
@@ -131,8 +133,6 @@ const FilterFormControl = forwardRef<FilterFormInstance, FilterFormProps>(functi
     if (!active.current) return;
     const updated=withClonedFieldValue(model.current,field.field,next);
     model.current=updated;setLocal(updated);
-    const external=clone(updated);
-    onValueChange?.(external);
     if(!active.current || !isEqual(model.current,updated))return;
     if(field.autoEmitChange!==false)schedule({field:field.field,value:clone(updated)},changeDebounce);
     else cancel();
@@ -159,9 +159,18 @@ const FilterFormControl = forwardRef<FilterFormInstance, FilterFormProps>(functi
       })}
       {(collapsible || actions!=null) && <GridItem suffix span={count<=2 ? 2 : span}>{({overflow})=>
         <FormItem hideLabel className="c-filter-form__action-item"><div className="c-filter-form__actions" ref={actionNode}>
-          {collapsible && (overflow || !folded) && <button type="button" className="c-filter-form__collapse" aria-expanded={!folded}
-            onClick={toggleCollapsed}>
-            {t(folded ? "filterForm.expandMore" : "filterForm.collapseMore")}</button>}
+          {collapsible && (overflow || !folded) && <Link role="button" tabIndex={0} size="sm"
+            className="c-filter-form__collapse" aria-expanded={!folded}
+            icon={folded ? <IconDownCircle /> : <IconUpCircle />}
+            onClick={toggleCollapsed}
+            onKeyDown={event => {
+              if (event.key === "Enter") { event.preventDefault(); toggleCollapsed(); }
+              else if (event.key === " ") { event.preventDefault(); }
+            }}
+            onKeyUp={event => {
+              if (event.key === " ") { event.preventDefault(); toggleCollapsed(); }
+            }}>
+            {t(folded ? "filterForm.expandMore" : "filterForm.collapseMore")}</Link>}
           {actions!=null && <div className="c-filter-form__action-slot">{actions}</div>}</div></FormItem>}</GridItem>}
     </Grid></Form>;
 });

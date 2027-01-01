@@ -28,8 +28,8 @@
 | `confirmButtonLoading` | 确认按钮的手动加载状态。 | `boolean` | `false` |
 | `confirmButtonProps` | 透传给确认按钮的属性配置。 | `ButtonProps` | `-` |
 | `cancelButtonProps` | 透传给取消按钮的属性配置。 | `ButtonProps` | `-` |
-| `beforeConfirm` | 确认前的拦截守卫；可返回布尔值、Promise 或调用 `done`，拒绝时保留弹层打开。 | `(payload: { action: 'confirm' }, done: BeforeHookDone, context: ActionGuardContext) => BeforeHookResult` | `-` |
-| `beforeCancel` | 取消前的拦截守卫；可返回布尔值、Promise 或调用 `done`，拒绝时保留弹层打开。 | `(payload: { action: 'cancel' }, done: BeforeHookDone, context: ActionGuardContext) => BeforeHookResult` | `-` |
+| `beforeConfirm` | 确认前的拦截守卫；可返回布尔值、Promise 或调用 `done`，拒绝时保留弹层打开。 | `(payload: { action: 'confirm' }, done: (allowed?: boolean) => void, context: ActionGuardContext) => BeforeHookResult` | `-` |
+| `beforeCancel` | 取消前的拦截守卫；可返回布尔值、Promise 或调用 `done`，拒绝时保留弹层打开。 | `(payload: { action: 'cancel' }, done: (allowed?: boolean) => void, context: ActionGuardContext) => BeforeHookResult` | `-` |
 
 ### Popconfirm Slots
 
@@ -72,8 +72,6 @@
 ```ts
 import {
   Popconfirm,
-  type PopconfirmBeforeCancel,
-  type PopconfirmBeforeConfirm,
   type PopconfirmInstance,
   type PopconfirmProps,
   type PopconfirmStatus,
@@ -81,8 +79,6 @@ import {
 ```
 
 ```ts
-export type PopconfirmBeforeConfirm = Guard<"confirm">
-export type PopconfirmBeforeCancel = Guard<"cancel">
 export type PopconfirmStatus = (typeof popconfirmStatuses)[number]
 ```
 

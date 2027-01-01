@@ -24,7 +24,7 @@ export default function RetainInputValue() {
       <CTreeSelect
         aria-label="选择后清空搜索词"
         value={cleared}
-        onValueChange={(next) => setCleared(toStringList(next))}
+        onChange={(next) => setCleared(toStringList(next))}
         inputValue={clearQuery}
         onInputValueChange={setClearQuery}
         data={data}
@@ -38,7 +38,7 @@ export default function RetainInputValue() {
       <CTreeSelect
         aria-label="选择后保留搜索词"
         value={retained}
-        onValueChange={(next) => setRetained(toStringList(next))}
+        onChange={(next) => setRetained(toStringList(next))}
         inputValue={retainedQuery}
         onInputValueChange={setRetainedQuery}
         data={data}

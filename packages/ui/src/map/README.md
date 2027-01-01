@@ -1,18 +1,45 @@
-# MapSelect
+# Map 地图
 
-通过 value 和 onValueChange 保存包含经纬度与地址的选择结果。示例从已保存的地址开始，可以清空或用外部按钮恢复。
+基于 `@sparknest/map-core` 多厂商适配内核构建的地图选点组件，统一支持 AMap（高德）、QQMap（腾讯 2D）、QQMap GL（腾讯 WebGL `TMap`）、Google Maps 与 Baidu MapGL。组件内零内置密钥、零硬编码网关地址；厂商密钥、搜索与逆地理服务全部由应用通过 `setPropsDefaults` 或实例属性显式注入。
+
+## 全局默认属性与局部覆盖
 
 ```tsx
-import { useState } from "react";
+import { Map, MapSelect, type MapProps, type MapSelectProps } from "@cedar-design/ui-react";
 
-const delivery = { longitude: 121.55, latitude: 31.22, address: "上海市浦东新区" };
+const mapDefaults = {
+  vendor: "amap",
+  apiKey: import.meta.env.VITE_AMAP_KEY,
+  securityJsCode: import.meta.env.VITE_AMAP_SECURITY_CODE,
+  search: (query, { signal, center }) => gisService.searchPlaces(query, { signal, center }),
+  geocoder: (lng, lat, { signal }) => gisService.reverseGeocode(lng, lat, { signal }),
+} satisfies MapProps;
 
-export default function DeliveryAddress() {
-  const [place, setPlace] = useState<Record<string, unknown>>(delivery);
-  return <section>
-    <CMapSelect aria-label="交付地址" value={place} onValueChange={setPlace} showEditAddressButton clearable />
-    <output>{String(place.address || "尚未选择地址")}</output>
-    <CButton size="sm" onClick={() => setPlace(delivery)}>恢复交付地址</CButton>
-  </section>;
+Map.setPropsDefaults(mapDefaults);
+MapSelect.setPropsDefaults({
+  ...mapDefaults,
+  showName: true,
+} satisfies MapSelectProps);
+```
+
+```tsx
+export function LocationFields({ location, onChange, googleKey, searchOverseasPlaces }: any) {
+  return (
+    <CSpace direction="column">
+      <CMapSelect value={location} onChange={onChange} />
+      <CMapSelect
+        value={location}
+        onChange={onChange}
+        vendor="google"
+        apiKey={googleKey}
+        search={searchOverseasPlaces}
+      />
+    </CSpace>
+  );
 }
 ```
+
+局部属性优先于 `setPropsDefaults` 全局默认。未配置 `apiKey` 时组件运行在本地选点模式，不发起外部 SDK 脚本加载或浏览器定位请求；提供自定义 `search` / `geocoder` 函数时仍可在无底图环境下完成检索、选点与表单回填。
+
+- [交互示例](./EXAMPLES.zh-CN.md)
+- [API 参考](./API.zh-CN.md)

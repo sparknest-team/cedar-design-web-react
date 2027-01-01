@@ -1,13 +1,13 @@
 import {act,cleanup,fireEvent,render,within} from "@testing-library/react";
 import {afterEach,expect,it,vi} from "vitest";
 import {TimeGrid} from "../TimeGrid";
-import {schedulerMessages} from "../locale";
+import {cedarEnUS} from "../../locale";
 import {schedulerDate} from "../core";
 afterEach(cleanup);
 const date=schedulerDate("2026-09-09"),column={date,key:"ward",label:"Ward",resource:{id:"a",label:"Ward"}};
 const shift={id:"night",title:"Night",start:"2026-09-08T23:00",end:"2026-09-09T09:00",resourceIds:["a"]};
 const second={...shift,id:"handoff",title:"Handoff",start:"2026-09-09T08:30",end:"2026-09-09T09:30"};
-const props={columns:[column],events:[shift,second],locale:"en-US",messages:schedulerMessages["en-US"],startHour:8,endHour:10,step:30,onCreate:vi.fn(),onSelect:vi.fn()};
+const props={columns:[column],events:[shift,second],locale:"en-US",messages:cedarEnUS.scheduler!,startHour:8,endHour:10,step:30,onCreate:vi.fn(),onSelect:vi.fn()};
 it("clips overnight shifts, splits overlapping lanes and emits the resource and exact local time",()=>{
   const create=vi.fn(),view=render(<TimeGrid {...props} onCreate={create} now={schedulerDate("2026-09-09T09:00")} today={date}/>);
   const night=view.getByRole("button",{name:/Night/}).closest<HTMLElement>(".c-scheduler__positioned-event")!;

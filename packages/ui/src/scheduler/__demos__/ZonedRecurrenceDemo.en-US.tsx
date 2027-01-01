@@ -38,7 +38,7 @@ export default function ZonedRecurrenceDemo() {
               { label: "New York time", value: "America/New_York" },
               { label: "Shanghai time", value: "Asia/Shanghai" },
             ]}
-            onValueChange={(next) => setZone(String(next))}
+            onChange={(next) => setZone(String(next))}
           />
           <CTag>{zone}</CTag>
         </CSpace>

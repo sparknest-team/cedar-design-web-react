@@ -29,8 +29,7 @@ Import `Calendar`, `CalendarProps`, `CalendarInstance`, `CalendarMode`, and `cal
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(date: Date) => void` | Fires when a date is selected, receiving the selected `Date`. |
-| `onChange` | `(date: Date) => void` | Fires alongside `onValueChange` when the selected date changes. |
+| `onChange` | `(date: Date) => void` | Fires alongside `onChange` when the selected date changes. |
 | `onPanelChange` | `(date: Date) => void` | Fires when panel navigation or date selection changes the displayed panel period. |
 | `onModeChange` | `(mode: CalendarMode) => void` | Fires when switching between `'month'` and `'year'` views. |
 

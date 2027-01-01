@@ -6,7 +6,7 @@ export default function Simple() {
   return (
     <CConfigProvider locale={cedarZhCN}>
       <div style={{ display: "grid", gap: 16, minWidth: 0 }}>
-        <CPagination total={200} modelValue={page} onChange={setPage} simple showTotal showPageSize />
+        <CPagination total={200} value={page} onChange={setPage} simple showTotal showPageSize />
       </div>
     </CConfigProvider>
   );

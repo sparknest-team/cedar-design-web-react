@@ -1,4 +1,4 @@
-当选项数量较多且具有层级归属关系时，采用多级分类列表逐层定位并选择目标项，支持单选、多选与完整路径值模型（`value` / `onValueChange`）。
+当选项数量较多且具有层级归属关系时，采用多级分类列表逐层定位并选择目标项，支持单选、多选与完整路径值模型（`value` / `onChange`）。
 
 直接多选模式下，下拉面板只展示层级候选项，已选标签、单项移除和整体清空由输入框承担；确认式编辑面板保留已选数量汇总与清空入口，移除和清空先更新草稿，关闭取消会恢复原值，确认后才提交。关联多选切换父项时仅影响可选择的后代，已选中的禁用后代保持保留。
 
@@ -98,7 +98,7 @@ import type { CascaderTriggerOptions } from "@cedar-design/ui-react/cascader";
 
 设置 `openTriggerTarget="icon"` 时，输入区可用于编辑搜索词或选中文本复制，仅右侧选择按钮响应点击展开面板。
 
-<demo src="./__demos__/OpenTriggerTarget.zh-CN.tsx"></demo>
+<demo src="./__demos__/TriggerTarget.zh-CN.tsx"></demo>
 
 ## 异步加载与回显
 

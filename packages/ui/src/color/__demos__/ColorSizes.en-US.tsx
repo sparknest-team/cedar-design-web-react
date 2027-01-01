@@ -8,10 +8,10 @@ export default function ColorSizes() {
 
   return (
     <CSpace>
-      <CColor aria-label="Extra-small color field" value={value} onValueChange={update} size="xs" />
-      <CColor aria-label="Small color field" value={value} onValueChange={update} size="sm" />
-      <CColor aria-label="Medium color field" value={value} onValueChange={update} size="md" showText />
-      <CColor aria-label="Large color field" value={value} onValueChange={update} size="lg" showText />
+      <CColor aria-label="Extra-small color field" value={value} onChange={update} size="xs" />
+      <CColor aria-label="Small color field" value={value} onChange={update} size="sm" />
+      <CColor aria-label="Medium color field" value={value} onChange={update} size="md" showText />
+      <CColor aria-label="Large color field" value={value} onChange={update} size="lg" showText />
     </CSpace>
   );
 }

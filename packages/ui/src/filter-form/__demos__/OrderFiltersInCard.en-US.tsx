@@ -42,7 +42,7 @@ export default function OrderFiltersInCard() {
       <CCard title="Order filters" variant="outline">
         <CFilterForm
           value={filter}
-          onValueChange={setFilter}
+          onChange={setFilter}
           fields={fields}
           collapsible={false}
           actions={

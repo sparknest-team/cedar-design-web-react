@@ -1,6 +1,6 @@
 ## API
 
-Import `Switch`, `SwitchProps`, `SwitchValue`, `SwitchSize`, `SwitchVariant`, `SwitchInstance`, and `SwitchBeforeChange` from `@cedar-design/ui-react/switch`. The component stylesheet is `@cedar-design/ui-react/switch/style`.
+Import `Switch`, `SwitchProps`, `SwitchValue`, `SwitchSize`, `SwitchVariant`, `SwitchInstance` from `@cedar-design/ui-react/switch`. The component stylesheet is `@cedar-design/ui-react/switch/style`.
 
 Calling `event.preventDefault()` in `onClick` cancels the toggle for pointer, `Enter`, and `Space` activation; a cancelled activation does not run `beforeChange`. Content rendered through a Portal outside the switch button DOM receives independent click, keyboard, and focus events.
 
@@ -25,7 +25,7 @@ Calling `event.preventDefault()` in `onClick` cancels the toggle for pointer, `E
 | `readOnly` | Prevents state toggling while still allowing focus and `onClick` notifications. | `boolean` | `false` |
 | `loading` | Marks the switch as loading, blocking activation and replacing the handle icon with a spinner. | `boolean` | `false` |
 | `aria-label` | Accessible name for an icon-only switch when no visible label is associated. | `string` | `-` |
-| `beforeChange` | Pre-toggle guard with signature `(payload: { value: SwitchValue; previousValue: SwitchValue \| null }, done: (allowed?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => boolean \| void \| Promise<boolean \| void>`. Return a boolean or Promise, or call `done`; `false` or rejection cancels the attempt, and repeat activation is blocked while pending. | `SwitchBeforeChange` | `-` |
+| `beforeChange` | Pre-toggle guard with signature `(payload: { value: SwitchValue; previousValue: SwitchValue \| null }, done: (allowed?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => boolean \| void \| Promise<boolean \| void>`. Return a boolean or Promise, or call `done`; `false` or rejection cancels the attempt, and repeat activation is blocked while pending. | `(payload: { value: SwitchValue; previousValue: SwitchValue \| null }, done: (allowed?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => boolean \| void \| Promise<boolean \| void>` | `-` |
 | `editMode` | Field editing mode; `click` or `dblclick` enables deferred popup editing. Consecutive interactions in an open editor each update the latest draft; canceling the editor discards queued click and keyboard events. | `'direct' \| 'click' \| 'dblclick'` | `'direct'` |
 | `open` | Controlled visibility of the deferred editor popup. | `boolean` | `-` |
 | `defaultOpen` | Initial visibility of the deferred editor popup in uncontrolled mode. | `boolean` | `false` |
@@ -52,8 +52,7 @@ Calling `event.preventDefault()` in `onClick` cancels the toggle for pointer, `E
 | Callback | Parameters | Description |
 | --- | --- | --- |
 | `onClick` | `(event: MouseEvent<HTMLButtonElement> \| KeyboardEvent<HTMLButtonElement>) => void` | Notified first on allowed pointer or keyboard (`Enter` / `Space`) activation. While an IME is composing text, `Enter` and `Space` are handled by the IME instead. |
-| `onValueChange` | `(value: SwitchValue \| null) => void` | Called with the accepted value before `onChange`. |
-| `onChange` | `(value: SwitchValue \| null, event: Event) => void` | Called after `onValueChange` with the accepted value and originating native event. |
+| `onChange` | `(value: SwitchValue \| null, event: Event) => void` | Called with the accepted value and originating native event. |
 | `onOpenChange` | `(open: boolean) => void` | Called when the deferred editor popup requests to open or close. |
 | `onFocus` | `(event: FocusEvent<HTMLButtonElement>) => void` | Called when the switch button receives focus (ignoring portalled descendants outside the button). |
 | `onBlur` | `(event: FocusEvent<HTMLButtonElement>) => void` | Called when the switch button loses focus (ignoring portalled descendants outside the button). |
@@ -67,7 +66,6 @@ Calling `event.preventDefault()` in `onClick` cancels the toggle for pointer, `E
 ```ts
 import {
   Switch,
-  type SwitchBeforeChange,
   type SwitchInstance,
   type SwitchProps,
   type SwitchShape,
@@ -80,7 +78,7 @@ import {
 ```ts
 export type SwitchValue = string | number | boolean
 export type SwitchSize = "sm" | "md" | "lg"
-export type SwitchShape = ControlShape
+export type SwitchShape = "square" | "round"
 export type SwitchVariant = (typeof switchVariants)[number]
 export type SwitchInstance = HTMLButtonElement
 ```

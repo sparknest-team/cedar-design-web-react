@@ -99,7 +99,7 @@ export default function SchedulerResourceDimensions() {
               { label: "按站展示", value: "station" },
               { label: "按人展示", value: "person" },
             ]}
-            onValueChange={(next) => setAxis(String(next))}
+            onChange={(next) => setAxis(String(next))}
           />
           <CTag>
             匹配 {matching.length} / {events.length} 条任务
@@ -107,7 +107,7 @@ export default function SchedulerResourceDimensions() {
         </CSpace>
         <CScheduler
           value={events}
-          onValueChange={setEvents}
+          onChange={setEvents}
           resourceFilters={filters}
           onResourceFiltersChange={setFilters}
           resourceDimension={axis}

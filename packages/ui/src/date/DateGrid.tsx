@@ -11,7 +11,8 @@ import { anchorDirection } from "../trigger/anchor-direction";
 import { DatePeriodColumns, MONTH_KEYS, ScrollSelectColumn, type ScrollOptionItem } from "./DatePeriodColumns";
 import { DateTimeBar } from "./DateTimeBar";
 import { resolveDefaultDateClock, timeColumnKeyboard } from "./DateTimeColumns";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { datePickerDefault } from "../locale/defaults/date-picker";
 import { isCalendarDateDisabled } from "./date-rules";
 import { outputDateValue, parseDateValue } from "./date-value";
 import type { DatePanelOptions } from "./use-date-panel";
@@ -153,7 +154,7 @@ function CalendarGrid({
   select,
   navigate,
 }: GridProps) {
-  const { t } = useI18n();
+  const { t } = useI18n(datePickerDefault);
   const picker = parseDateValue(
     Array.isArray(pickerValue) ? pickerValue[0] : pickerValue,
     options,

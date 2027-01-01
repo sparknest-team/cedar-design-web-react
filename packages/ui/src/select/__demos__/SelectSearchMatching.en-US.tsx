@@ -18,7 +18,7 @@ export default function SelectSearchMatching() {
       <CFormItem layout="vertical" size="sm" label="Match field">
         <CRadioGroup
           value={mode}
-          onValueChange={(next) => setMode(String(next))}
+          onChange={(next) => setMode(String(next))}
           aria-label="Match field"
           options={modes}
           variant="enclosed"
@@ -28,14 +28,14 @@ export default function SelectSearchMatching() {
       <CSpace>
         <CSwitch
           value={caseSensitive}
-          onValueChange={(next) => setCaseSensitive(next === true)}
+          onChange={(next) => setCaseSensitive(next === true)}
           aria-label="Match case"
         />
         <span>Match case</span>
       </CSpace>
       <CSelect
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         options={options}
         caseSensitive={caseSensitive}
         searchFields={mode === "both" ? ["value", "label"] : ["label"]}

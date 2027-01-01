@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { PeopleSelectOption, PeopleSelectOptionsLoader } from "@cedar-design/ui-react/people-select";
+import type { PeopleSelectOption, PeopleSelectProps } from "@cedar-design/ui-react/people-select";
 
 const people: readonly PeopleSelectOption[] = [
   { value: "alice", label: "Alice" },
@@ -8,7 +8,7 @@ const people: readonly PeopleSelectOption[] = [
   { value: "david", label: "David", disabled: true },
 ];
 
-const loadPeople: PeopleSelectOptionsLoader = async (query, { signal }) => {
+const loadPeople: Extract<PeopleSelectProps["options"], (...args: never[]) => unknown> = async (query, { signal }) => {
   await new Promise<void>((resolve) => setTimeout(resolve, 200));
   if (signal.aborted) {
     return [];
@@ -26,7 +26,7 @@ export default function ChooseReviewers() {
       <CPeopleSelect
         aria-label="单选人员"
         value={personId}
-        onValueChange={(next) => setPersonId(typeof next === "string" ? next : null)}
+        onChange={(next) => setPersonId(typeof next === "string" ? next : null)}
         options={people}
         clearable
         emptyValue={null}
@@ -35,7 +35,7 @@ export default function ChooseReviewers() {
       <CPeopleSelect
         aria-label="多选人员"
         value={personIds}
-        onValueChange={(next) => setPersonIds(Array.isArray(next) ? next : [])}
+        onChange={(next) => setPersonIds(Array.isArray(next) ? next : [])}
         options={loadPeople}
         multiple
         clearable

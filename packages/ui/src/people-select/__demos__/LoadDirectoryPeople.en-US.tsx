@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import type { PeopleSelectOption, PeopleSelectOptionsLoader } from "@cedar-design/ui-react/people-select";
+import type { PeopleSelectOption, PeopleSelectProps } from "@cedar-design/ui-react/people-select";
 
 const people: readonly PeopleSelectOption[] = [
   { value: "alice", label: "Alice", mobile: "13800000000" },
@@ -12,7 +12,7 @@ export default function LoadDirectoryPeople() {
   const [errorText, setErrorText] = useState("");
 
   // Simulate a request; pass signal to fetch in a real service.
-  const loadPeople = useCallback<PeopleSelectOptionsLoader>(async (query, { signal }) => {
+  const loadPeople = useCallback<Extract<PeopleSelectProps["options"], (...args: never[]) => unknown>>(async (query, { signal }) => {
     setErrorText("");
     await new Promise<void>((resolve) => setTimeout(resolve, 400));
     if (signal.aborted) return [];
@@ -28,7 +28,7 @@ export default function LoadDirectoryPeople() {
       <CPeopleSelect
         aria-label="Search people"
         value={personId}
-        onValueChange={(next) => setPersonId(typeof next === "string" ? next : null)}
+        onChange={(next) => setPersonId(typeof next === "string" ? next : null)}
         options={loadPeople}
         searchDelay={300}
         placeholder="Alice / Bob"

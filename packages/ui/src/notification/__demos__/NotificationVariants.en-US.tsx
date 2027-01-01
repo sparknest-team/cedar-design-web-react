@@ -33,7 +33,7 @@ export default function NotificationVariants() {
           aria-label="Status"
           value={status}
           options={notificationStatuses.map((value) => ({ label: value, value }))}
-          onValueChange={(next) => setStatus(next as NotificationStatus)}
+          onChange={(next) => setStatus(next as NotificationStatus)}
         />
       </CFormItem>
       <CFormItem label="Variant">
@@ -41,7 +41,7 @@ export default function NotificationVariants() {
           aria-label="Variant"
           value={variant}
           options={variants.map((value) => ({ label: value, value }))}
-          onValueChange={(next) => setVariant(next as NotificationVariant)}
+          onChange={(next) => setVariant(next as NotificationVariant)}
         />
       </CFormItem>
       <CButton onClick={showNotification}>Show notification</CButton>

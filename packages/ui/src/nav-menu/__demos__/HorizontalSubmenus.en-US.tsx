@@ -35,7 +35,7 @@ export default function HorizontalSubmenus() {
         mode="horizontal"
         options={options}
         value={selected}
-        onValueChange={setSelected}
+        onChange={setSelected}
       />
       <p>Current page: {String(selected)}</p>
     </div>

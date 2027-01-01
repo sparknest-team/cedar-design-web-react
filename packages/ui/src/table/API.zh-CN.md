@@ -72,11 +72,11 @@
 | `renderExpandRow` | `(record: TableData) => ReactNode` | 可展开行的详情面板渲染函数。 |
 | `renderExpandIcon` | `(expanded: boolean, record: TableData) => ReactNode` | 自定义展开与收起按钮图标渲染函数。 |
 | `renderPagination` | `(scope: TablePaginationSlotProps) => ReactNode` | 仅替换表格管理的分页栏分页器内容，`scope` 提供 `{ page, pageSize, total, onChange, onPageSizeChange }`。 |
-| `renderHead` | `TableHeadRenderer` | 用回调提供的属性替换原生 `<thead>` 元素，自定义结构需保留表头语义。 |
-| `renderHeaderCellElement` | `TableHeaderCellElementRenderer` | 用回调提供的 `{ column, props, surface }` 替换原生 `<th>` 元素，自定义结构需保留表头关联属性。 |
-| `renderBody` | `TableBodyRenderer` | 用回调提供的属性替换原生 `<tbody>` 元素。 |
-| `renderRow` | `TableRowRenderer` | 用回调提供的 `{ record, rowIndex, props }` 替换原生 `<tr>` 元素，需保留行语义。 |
-| `renderCellElement` | `TableCellElementRenderer` | 用回调提供的 `{ record, column, rowIndex, props }` 替换原生 `<td>` 元素，需保留表头关联属性。 |
+| `renderHead` | `(props: HTMLAttributes<HTMLTableSectionElement>) => ReactElement` | 用回调提供的属性替换原生 `<thead>` 元素，自定义结构需保留表头语义。 |
+| `renderHeaderCellElement` | `(scope: TableHeaderCellElementProps) => ReactNode` | 用回调提供的 `{ column, props, surface }` 替换原生 `<th>` 元素，自定义结构需保留表头关联属性。 |
+| `renderBody` | `(props: HTMLAttributes<HTMLTableSectionElement>) => ReactElement` | 用回调提供的属性替换原生 `<tbody>` 元素。 |
+| `renderRow` | `(scope: { record: TableData; rowIndex: number; props: HTMLAttributes<HTMLTableRowElement> }) => ReactElement` | 用回调提供的 `{ record, rowIndex, props }` 替换原生 `<tr>` 元素，需保留行语义。 |
+| `renderCellElement` | `(scope: { record: TableData; column: TableColumnData; rowIndex: number; props: TdHTMLAttributes<HTMLTableCellElement> }) => ReactElement` | 用回调提供的 `{ record, column, rowIndex, props }` 替换原生 `<td>` 元素，需保留表头关联属性。 |
 | `headerSlots` | `Record<string, (scope: { column: TableColumnData }) => ReactNode>` | 按列 `titleSlotName` 映射的表头插槽渲染表。 |
 | `cellSlots` | `Record<string, (scope: { record: TableData; column: TableColumnData; rowIndex: number }) => ReactNode>` | 按列 `slotName` 映射的数据单元格插槽渲染表。 |
 | `filterSlots` | `Record<string, NonNullable<TableFilterable['renderContent']>>` | 按列 `filterable.slotName` 映射的自定义筛选面板渲染表。 |
@@ -218,9 +218,7 @@ import {
   Tr,
   Th,
   Td,
-  type TableBodyRenderer,
   type TableBorder,
-  type TableCellElementRenderer,
   type TableChangeExtra,
   type TableColumnData,
   type TableColumnInstance,
@@ -234,14 +232,11 @@ import {
   type TableFilterable,
   type TableFilterData,
   type TableHeaderCellElementProps,
-  type TableHeaderCellElementRenderer,
-  type TableHeadRenderer,
   type TableInstance,
   type TableOperationColumn,
   type TablePaginationConfig,
   type TablePaginationSlotProps,
   type TableProps,
-  type TableRowRenderer,
   type TableRowSelection,
   type TableSortable,
   type TbodyInstance,

@@ -1,4 +1,5 @@
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { imageDefault } from "../locale/defaults/image";
 export function ErrorIcon() {
   return (
     <svg
@@ -29,7 +30,7 @@ export function ErrorIcon() {
   );
 }
 export function DefaultLoader() {
-  const { t } = useI18n();
+  const { t } = useI18n(imageDefault);
   return (
     <div className="c-image__loader">
       <div className="c-image__loader-spin">

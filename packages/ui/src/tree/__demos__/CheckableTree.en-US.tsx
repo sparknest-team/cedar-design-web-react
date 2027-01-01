@@ -43,7 +43,7 @@ export default function CheckableTree() {
     <div style={{ display: "grid", gap: 16 }}>
       <CCheckbox
         checked={checkStrictly}
-        onValueChange={(next) => {
+        onChange={(next) => {
           setCheckStrictly(Boolean(next));
           setCheckedValues([]);
         }}

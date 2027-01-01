@@ -36,7 +36,7 @@ export default function ReleaseChecklist() {
   const [checkable, setCheckable] = useState(false);
   return <>
     <CCheckbox editMode="direct" checked={checkable}
-      onValueChange={value => setCheckable(value === true)}>显示复选框</CCheckbox>
+      onChange={value => setCheckable(value === true)}>显示复选框</CCheckbox>
     <CTree aria-label="发布清单" data={items} draggable blockNode checkable={checkable}
       onDrop={({ dragNode, dropNode, dropPosition }) => {
         setItems(previous => {

@@ -90,7 +90,7 @@
 
 ### 选择与提交
 
-`onSelect(value, dates)` 记录草稿选择，`onValueChange` / `onChange(value, dates)` 记录确认提交；清空默认提交 `undefined` 并触发 `onClear`。外部直接替换 `value` 会重置草稿，不触发 `onSelect` 或 `onChange`。
+`onSelect(value, dates)` 记录草稿选择，`onChange` / `onChange(value, dates)` 记录确认提交；清空默认提交 `undefined` 并触发 `onClear`。外部直接替换 `value` 会重置草稿，不触发 `onSelect` 或 `onChange`。
 
 <demo src="./__demos__/SelectionEvents.zh-CN.tsx"></demo>
 
@@ -98,7 +98,7 @@
 
 `openTriggerTarget="icon"` 时，输入区可用于编辑或复制文本，只有右侧触发图标响应点击展开面板；关闭 `inputEditable` 后已有文本仍可复制。
 
-<demo src="./__demos__/OpenTriggerTarget.zh-CN.tsx"></demo>
+<demo src="./__demos__/TriggerTarget.zh-CN.tsx"></demo>
 
 ## TimeRangePicker {#time-range-picker}
 
@@ -146,6 +146,6 @@
 
 #### 纯面板确认与禁用选项
 
-纯面板默认确认后提交：选择时仅触发 `onSelect`，确认后才通过 `onValueChange` / `onChange` 更新值并触发 `onConfirm`；开启 `disableConfirm` 后有效选择立即提交。开启 `hideDisabledOptions` 可隐藏禁用时间项。
+纯面板默认确认后提交：选择时仅触发 `onSelect`，确认后才通过 `onChange` 更新值并触发 `onConfirm`；开启 `disableConfirm` 后有效选择立即提交。开启 `hideDisabledOptions` 可隐藏禁用时间项。
 
 <demo src="./__demos__/TimeRangePanelBehavior.zh-CN.tsx"></demo>

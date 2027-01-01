@@ -3,7 +3,8 @@ import { IconEdit } from "@cedar-design/icons-react/icon-edit";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { useRef, useState, type RefObject } from "react";
 import { Input } from "../input";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { typographyDefault } from "../locale/defaults/typography";
 import { Tooltip, type TooltipProps } from "../tooltip";
 
 export interface EditProps {
@@ -29,7 +30,7 @@ interface OperationProps extends EditProps {
 }
 export function EditOperation({source,active,disabled,editText,editTooltipProps,label,labelledBy,describedBy,
   request,onEditStart,onEditEnd,onChange,onEditTextChange}:OperationProps) {
-  const {t} = useI18n();
+  const {t} = useI18n(typographyDefault);
   const input = useRef<HTMLInputElement>(null);
   const edit = useRef<HTMLButtonElement>(null);
   const [sourceText,setSourceText] = useState("");

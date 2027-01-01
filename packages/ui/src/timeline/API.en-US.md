@@ -9,9 +9,9 @@ Import `Timeline` and `TimelineItem` (or use `Timeline.Item`) from `@cedar-desig
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
 | `orientation` | Set vertical or horizontal timeline orientation. | `'vertical' \| 'horizontal'` | `'vertical'` |
-| `mode` | Place item content on one side of the axis or alternate sides (`TimelineMode`). | `'left' \| 'right' \| 'top' \| 'bottom' \| 'alternate'` | `'left'` |
+| `mode` | Place item content on one side of the axis or alternate sides. | `'left' \| 'right' \| 'top' \| 'bottom' \| 'alternate'` | `'left'` |
 | `reverse` | Visually reverse the timeline order and update last-item line calculation accordingly. | `boolean` | `false` |
-| `labelPosition` | Choose `'same'` (grouped with content) or `'relative'` (opposite side of the axis, `TimelineLabelPosition`). | `'same' \| 'relative'` | `'same'` |
+| `labelPosition` | Choose `'same'` (grouped with content) or `'relative'` (opposite side of the axis). | `'same' \| 'relative'` | `'same'` |
 | `pending` | Append a trailing pending item with a dashed line; when a string is passed, it is rendered as the default pending text. | `boolean \| string` | `false` |
 
 ### Timeline Slots
@@ -33,9 +33,9 @@ Import `Timeline` and `TimelineItem` (or use `Timeline.Item`) from `@cedar-desig
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
 | `dotColor` | Custom dot color (sets `backgroundColor` when `dotType` is `'solid'` and `borderColor` when `'hollow'`). | `string` | `-` |
-| `dotType` | Dot appearance (`TimelineDotType`). | `'solid' \| 'hollow'` | `'solid'` |
+| `dotType` | Dot appearance. | `'solid' \| 'hollow'` | `'solid'` |
 | `lineColor` | Custom color for the item's connecting line. | `string` | `-` |
-| `lineType` | Connecting line style (`TimelineLineType`). | `'solid' \| 'dashed' \| 'dotted'` | `'solid'` |
+| `lineType` | Connecting line style. | `'solid' \| 'dashed' \| 'dotted'` | `'solid'` |
 | `contentPlacement` | Override the content side of an individual item in `alternate` mode; use `'left'` or `'right'` for vertical timelines, and `'top'` or `'bottom'` for horizontal timelines (`TimelineItemContentPlacement`). | `'left' \| 'right' \| 'top' \| 'bottom'` | `-` |
 
 ### TimelineItem Slots
@@ -56,15 +56,11 @@ Import `Timeline` and `TimelineItem` (or use `Timeline.Item`) from `@cedar-desig
 import {
   TimelineItem,
   Timeline,
-  type TimelineDotType,
   type TimelineInstance,
   type TimelineItemContentPlacement,
   type TimelineItemInstance,
   type TimelineItemProps,
   type TimelineItemSlots,
-  type TimelineLabelPosition,
-  type TimelineLineType,
-  type TimelineMode,
   type TimelineProps,
   type TimelineSlots,
 } from '@cedar-design/ui-react'
@@ -72,10 +68,6 @@ import {
 
 ```ts
 export type TimelineItemContentPlacement = "left" | "right" | "top" | "bottom"
-export type TimelineMode = TimelineItemContentPlacement | "alternate"
-export type TimelineLabelPosition = "relative" | "same"
-export type TimelineDotType = "hollow" | "solid"
-export type TimelineLineType = "solid" | "dashed" | "dotted"
 export type TimelineInstance = HTMLDivElement
 export type TimelineItemInstance = HTMLDivElement
 ```

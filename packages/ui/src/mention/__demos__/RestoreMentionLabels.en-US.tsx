@@ -49,7 +49,7 @@ export default function RestoreMentionLabels() {
       <CMention
         key={generation}
         value={content}
-        onValueChange={setContent}
+        onChange={setContent}
         atomic
         type="textarea"
         options={[]}

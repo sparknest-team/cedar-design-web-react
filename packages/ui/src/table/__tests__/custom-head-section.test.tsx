@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render as renderTable, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import Table, { type TableColumnData, type TableHeadRenderer } from "../index";
+import Table, { type TableColumnData, type TableProps } from "../index";
 
 afterEach(() => {
   cleanup();
@@ -11,11 +11,11 @@ const data = Array.from({ length: 30 }, (_, index) => ({ key: String(index), uni
 const columns: TableColumnData[] = [
   { title: "Inventory", children: [{ title: "Units", dataIndex: "units", sortable: { sortDirections: ["ascend"] } }] },
 ];
-const renderHead: TableHeadRenderer = props => <thead {...props} data-inventory-head="" />;
+const renderHead: NonNullable<TableProps["renderHead"]> = props => <thead {...props} data-inventory-head="" />;
 
 it("customizes only the visible header and keeps sorting and same-table references when toggled", () => {
   const render = vi.fn(renderHead);
-  const draw = (head?: TableHeadRenderer, showHeader = true) => <Table data={data} columns={columns}
+  const draw = (head?: TableProps["renderHead"], showHeader = true) => <Table data={data} columns={columns}
     height={60} stickyHeader pagination={false} showHeader={showHeader}
     virtualListProps={{ height: 60, estimatedSize: 30, fixedSize: true, buffer: 0 }} renderHead={head} />;
   const view = renderTable(draw(render));

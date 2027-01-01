@@ -1,4 +1,4 @@
-Select one or multiple items from an option list with shared field presentation and controlled state via `value` and `onValueChange`.
+Select one or multiple items from an option list with shared field presentation and controlled state via `value` and `onChange`.
 
 In `direct` multi-select mode, the dropdown lists candidate options while the field handles selected tags, single-item removal, and clearing. Confirmation editors retain a selected summary and clear action, keeping changes as a draft until confirmed.
 

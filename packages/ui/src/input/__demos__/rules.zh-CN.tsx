@@ -7,7 +7,7 @@ export default function DemoRules() {
     <CSpace direction="column">
       <CInput
         value={normalValue}
-        onValueChange={(next) => setNormalValue(next ?? "")}
+        onChange={(next) => setNormalValue(next ?? "")}
         maxLength={10}
         clearable
         showWordLimit
@@ -15,7 +15,7 @@ export default function DemoRules() {
       />
       <CInput
         value={errorOnlyValue}
-        onValueChange={(next) => setErrorOnlyValue(next ?? "")}
+        onChange={(next) => setErrorOnlyValue(next ?? "")}
         maxLength={{ length: 6, errorOnly: true }}
         showWordLimit
         placeholder="允许超出，但标记错误"

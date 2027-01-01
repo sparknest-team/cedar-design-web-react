@@ -92,8 +92,8 @@ export default function CalendarIntegration() {
         <CTag>Version {revision}</CTag>
       </CSpace>
       {error && <CAlert status="danger">{error}</CAlert>}
-      <CTextarea value={ical} onValueChange={value => setIcal(value ?? "")} rows={4} placeholder="ICS Item" />
-      <CScheduler value={events} onValueChange={setEvents} defaultDate="2026-09-22"
+      <CTextarea value={ical} onChange={value => setIcal(value ?? "")} rows={4} placeholder="ICS Item" />
+      <CScheduler value={events} onChange={setEvents} defaultDate="2026-09-22"
         defaultMode="week" beforeTransaction={save} history />
     </CSpace>
   </CConfigProvider>;

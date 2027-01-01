@@ -41,24 +41,22 @@ export default function DateRangeFieldTools() {
           { label: "依次选择起止", value: "part" },
           { label: "分别编辑起止", value: "endpoint" },
         ]}
-        onValueChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
+        onChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
       />
       <CDateRange
         aria-label="选择日期时间范围"
         rangeGrouping={grouping}
         showTime
         defaultValue={initial}
-        onValueChange={(value) => setSelected(value)}
+        onChange={(value) => setSelected(value)}
         inputEditable={false}
         format="DD/MM/YYYY HH:mm:ss"
         pickerValue={viewport}
         shortcuts={shortcuts}
-        onPickerValueUpdate={(value) => {
+        onPickerValueChange={(value, _dates, texts) => {
           if (Array.isArray(value) && value.length === 2 && value.every((part): part is string => typeof part === "string")) {
             setViewport(value);
           }
-        }}
-        onPickerValueChange={(_value, _dates, texts) => {
           setNotice(String(texts));
         }}
         onSelectShortcut={(shortcut) => {

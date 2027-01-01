@@ -58,7 +58,7 @@ export default function SchedulerMultiAssignment() {
     <CConfigProvider locale={cedarEnUS}>
       <CScheduler
         value={events}
-        onValueChange={setEvents}
+        onChange={setEvents}
         defaultDate="2026-09-09"
         defaultMode="resource-day"
         startHour={8}

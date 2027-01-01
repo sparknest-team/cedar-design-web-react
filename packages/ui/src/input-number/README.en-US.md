@@ -1,6 +1,6 @@
 # Order quantity
 
-Use `onValueChange(value)` to update a controlled number. With `modelEvent="input"`, valid numeric input can update the value while typing. The default waits for a commit. A popup draft publishes its value after confirmation. The value callback runs before `onChange(value, event)`.
+Use `onChange(value)` to update a controlled number. With `modelEvent="input"`, valid numeric input can update the value while typing. The default waits for a commit. A popup draft publishes its value after confirmation. The value callback runs before `onChange(value, event)`.
 
 The field parses input method text when composition ends. If editing becomes read-only or disabled during composition, it discards the unfinished text and ignores subsequent events from that composition.
 
@@ -21,13 +21,13 @@ export default function OrderQuantity() {
   return (
     <>
     <CInputNumber name="quantity" required inputMode="numeric" aria-label="Order quantity" mode="button" min={0} max={20}
-      value={quantity} onValueChange={setQuantity} clearable emptyValue={null}
+      value={quantity} onChange={setQuantity} clearable emptyValue={null}
       renderClearIcon={({ buttonProps: { type, ...clearProps } }) => (
         <CButton {...clearProps} htmlType={type} size="xs" variant="text" aria-label="Clear quantity"><span aria-hidden="true">×</span></CButton>
       )} />
     <CButton htmlType="button" onClick={() => editor.current?.select()}>Select saved quantity</CButton>
     <CInputNumber name="editedQuantity" inputMode="numeric" instanceRef={editor} aria-label="Edit order quantity" editMode="click" mode="input"
-      min={0} max={20} value={quantity} onValueChange={setQuantity} />
+      min={0} max={20} value={quantity} onChange={setQuantity} />
     <CInputNumber readPretty value={quantity}
       renderRead={(_,text) => <output>Saved quantity: {text || "Empty"}</output>} />
     </>

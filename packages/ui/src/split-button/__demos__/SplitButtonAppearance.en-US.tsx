@@ -41,7 +41,7 @@ export default function SplitButtonAppearance() {
             clearable={false}
             options={statuses.map((item) => ({ label: item, value: item }))}
             aria-label="status"
-            onValueChange={(next) => {
+            onChange={(next) => {
               const selected = statuses.find((item) => item === next);
               if (selected) setStatus(selected);
             }}
@@ -54,7 +54,7 @@ export default function SplitButtonAppearance() {
             options={sizes.map((item) => ({ label: item, value: item }))}
             variant="enclosed"
             size="sm"
-            onValueChange={(next) => {
+            onChange={(next) => {
               const selected = sizes.find((item) => item === next);
               if (selected) setSize(selected);
             }}
@@ -72,7 +72,7 @@ export default function SplitButtonAppearance() {
           { label: "status", value: "status" },
           { label: "size", value: "size" },
         ]}
-        onValueChange={(next) => {
+        onChange={(next) => {
           if (next === "status" || next === "size") setCompareAxis(next);
         }}
       />

@@ -13,7 +13,7 @@ it("closes a portaled tree when the fieldset is disabled and ignores a stale row
   const view = render(<fieldset>
     <legend><TreeSelect aria-label="Legend tree" data={[{value:"c",label:"Central"}]}/></legend>
     <TreeSelect aria-label="Delivery" data={data} defaultOpen popupContainer={document.body}
-      onValueChange={change} onOpenChange={open}/>
+      onChange={change} onOpenChange={open}/>
   </fieldset>);
   const fieldset = view.container.querySelector("fieldset")!;
   const field = view.getByRole("combobox", {name:"Delivery"});
@@ -42,7 +42,7 @@ it("closes a portaled tree when the fieldset is disabled and ignores a stale row
 const data = [{value:0,label:"North"},{value:"s",label:"South"},{value:"x",label:"Locked",disabled:true}];
 it("keeps the popup and selection unchanged when a tree row action is activated", async () => {
   const select = vi.fn(), action = vi.fn();
-  const view = render(<TreeSelect data={data} defaultOpen onValueChange={select}
+  const view = render(<TreeSelect data={data} defaultOpen onChange={select}
     renderTreeExtra={node => node.value === 0 && <button type="button" onClick={action}>Stock details</button>}/>);
   const input = view.getByRole("combobox");
   const details = await view.findByRole("button", {name: "Stock details"});
@@ -64,7 +64,7 @@ it.each([false, true])("reports the final labeled proposal after removing two ta
     { value: "s", label: "Southern depot" },
     { value: "x", label: "Reserved depot" },
   ];
-  const view = render(<TreeSelect data={data} multiple labelInValue editMode="direct" onValueChange={changed}
+  const view = render(<TreeSelect data={data} multiple labelInValue editMode="direct" onChange={changed}
     {...(controlled ? { value: initial } : { defaultValue: initial })} />);
   const north = view.getByRole("button", { name: /Northern depot/ });
   const south = view.getByRole("button", { name: /Southern depot/ });
@@ -85,7 +85,7 @@ it.each([false, true])("reports the final labeled proposal after removing two ta
 it("reports clearing before the deferred value update and drops queued updates on unmount", async () => {
   const calls: unknown[] = [];
   const draw = () => <TreeSelect data={data} multiple defaultValue={[0, "x"]} clearable
-    onClear={() => calls.push("clear")} onValueChange={value => calls.push(value)} />;
+    onClear={() => calls.push("clear")} onChange={value => calls.push(value)} />;
   const view = render(draw());
   fireEvent.click(view.getByRole("button", { name: "清空" }));
   expect(calls).toEqual(["clear"]);
@@ -100,7 +100,7 @@ it("reports an explicit empty value while retaining locked tags", async () => {
   const changed = vi.fn();
   const emptyValue = vi.fn(() => null);
   const view = render(<TreeSelect data={data} multiple defaultValue={[0, "x"]} clearable
-    emptyValue={emptyValue} onValueChange={changed} />);
+    emptyValue={emptyValue} onChange={changed} />);
   fireEvent.click(view.getByRole("button", { name: "清空" }));
   expect(changed).not.toHaveBeenCalled();
   expect(view.queryByText("North")).toBeNull();
@@ -110,16 +110,16 @@ it("reports an explicit empty value while retaining locked tags", async () => {
 });
 
 it.each([{multiple:true},{treeCheckable:true}])("removes the last removable labeled choice with Backspace in %j mode", async mode => {
-  const onValueChange = vi.fn(), onOpenChange = vi.fn(), onClear = vi.fn();
+  const onChange = vi.fn(), onOpenChange = vi.fn(), onClear = vi.fn();
   const view = render(<TreeSelect data={data} {...mode} editMode="direct" labelInValue aria-label="Depot"
-    defaultValue={[0,"s","x"]} onValueChange={onValueChange} onOpenChange={onOpenChange} onClear={onClear}/>);
+    defaultValue={[0,"s","x"]} onChange={onChange} onOpenChange={onOpenChange} onClear={onClear}/>);
   const field = view.getByRole("combobox",{name:"Depot"});
   expect(fireEvent.keyDown(field,{key:"Backspace"})).toBe(false);
-  await waitFor(() => expect(onValueChange).toHaveBeenCalledExactlyOnceWith([{value:0,label:"North"},{value:"x",label:"Locked"}]));
+  await waitFor(() => expect(onChange).toHaveBeenCalledExactlyOnceWith([{value:0,label:"North"},{value:"x",label:"Locked"}]));
   fireEvent.keyDown(field,{key:"Backspace"});
-  await waitFor(() => expect(onValueChange).toHaveBeenLastCalledWith([{value:"x",label:"Locked"}]));
+  await waitFor(() => expect(onChange).toHaveBeenLastCalledWith([{value:"x",label:"Locked"}]));
   expect(fireEvent.keyDown(field,{key:"Backspace"})).toBe(true);
-  await waitFor(() => expect(onValueChange).toHaveBeenCalledTimes(2));
+  await waitFor(() => expect(onChange).toHaveBeenCalledTimes(2));
   expect(onOpenChange).not.toHaveBeenCalled();
   expect(onClear).not.toHaveBeenCalled();
 });
@@ -420,18 +420,18 @@ it("delegates portal navigation to the field and leaves selection unchanged for 
 });
 
 it("clears the old default when a controlled value is released", async () => {
-  const onValueChange = vi.fn();
-  const props = { data, defaultValue: 0, onValueChange, "aria-label": "Depot" };
+  const onChange = vi.fn();
+  const props = { data, defaultValue: 0, onChange, "aria-label": "Depot" };
   const view = render(<TreeSelect {...props} value="s" />);
   const input = view.getByRole("combobox", { name: "Depot" }) as HTMLInputElement;
   expect(input.value).toBe("South");
   view.rerender(<TreeSelect {...props} value={undefined} />);
   expect(input.value).toBe("");
-  expect(onValueChange).not.toHaveBeenCalled();
+  expect(onChange).not.toHaveBeenCalled();
   fireEvent.keyDown(input, { key: "Enter" });
   const tree = await view.findByRole("tree");
   fireEvent.click(tree.querySelector('[data-key="0"]')!);
-  await waitFor(() => expect(onValueChange.mock.calls).toEqual([[0]]));
+  await waitFor(() => expect(onChange.mock.calls).toEqual([[0]]));
   expect(input.value).toBe("North");
 });
 
@@ -455,7 +455,7 @@ it("preserves the menu reopened by the selection's search reset callback", async
     const [open, setOpen] = useState(true);
     const [query, setQuery] = useState("Nor");
     return <TreeSelect editMode="direct" open={open} filterable inputValue={query} data={data}
-      onValueChange={changed}
+      onChange={changed}
       onOpenChange={next => { visibility(next); setOpen(next); }}
       onInputValueChange={next => {
         inputChanged(next);
@@ -485,7 +485,7 @@ it("preserves the menu reopened by the selection's search reset callback", async
 it.each([false, true])("rejects queued node actions after dismissal (controlled open: %s)", async controlled => {
   const changed = vi.fn(), requested = vi.fn();
   const view = render(<TreeSelect editMode="direct" defaultOpen open={controlled ? true : undefined}
-    data={data} onValueChange={changed} onOpenChange={requested} triggerProps={{unmountOnClose:false}}/>);
+    data={data} onChange={changed} onOpenChange={requested} triggerProps={{unmountOnClose:false}}/>);
   const field = view.getByRole("combobox");
   const south = view.getByRole("treeitem", {name:"South"});
 
@@ -530,7 +530,7 @@ it("prevents lazy expansion from retained nodes after dismissal", async () => {
 it("ignores a pending checkbox click and leaves checked values available on reopen", async () => {
   const changed = vi.fn();
   const view = render(<TreeSelect editMode="direct" defaultOpen treeCheckable data={data}
-    onValueChange={changed} triggerProps={{unmountOnClose:false}}/>);
+    onChange={changed} triggerProps={{unmountOnClose:false}}/>);
   const field = view.getByRole("combobox");
   const checkbox = () => view.getByRole("treeitem", {name:"South"}).querySelector('input[type="checkbox"]')!;
   const previous = checkbox();
@@ -562,7 +562,7 @@ it.each([
       : action === "replace" ? [{ ...north, label: "North terminal" }, south]
       : action === "disable" ? [{ ...north, disabled: true }, south] : [south];
     return <TreeSelect editMode={editMode} open={open} onOpenChange={setOpen} data={nodes}
-      labelInValue onValueChange={changed} onKeyDown={event => {
+      labelInValue onChange={changed} onKeyDown={event => {
         if (event.key !== "Enter" || revised) return;
         if (action === "reopen") flushSync(() => setOpen(false));
         flushSync(() => { setOpen(true); setRevised(true); });
@@ -593,7 +593,7 @@ it.each(["replace", "lock", "fieldset", "unmount", "unchanged"] as const)(
     const draw = (revised: boolean) => <fieldset>
       {(!revised || action !== "unmount") && <TreeSelect editMode="direct" data={data} clearable labelInValue
         value={revised && action === "replace" ? { value: "s", label: "South" } : { value: 0, label: "North" }}
-        readOnly={revised && action === "lock"} emptyValue={emptyValue} onValueChange={updated} onClear={cleared} />}
+        readOnly={revised && action === "lock"} emptyValue={emptyValue} onChange={updated} onClear={cleared} />}
     </fieldset>;
     const view = render(draw(false));
     await act(async () => { fireEvent.click(view.getByRole("button", { name: /^(清空|Clear)$/i })); });

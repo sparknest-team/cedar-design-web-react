@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import type {
-  SchedulerBeforeChange,
   SchedulerEvent,
+  SchedulerProps,
 } from "@cedar-design/ui-react/scheduler";
 import { cedarZhCN } from "@cedar-design/ui-react/locale";
 const resources = [
@@ -60,7 +60,7 @@ export default function AsyncChange() {
     pending.current.clear();
   }
   useEffect(() => cancelPending, []);
-  const beforeChange: SchedulerBeforeChange = () =>
+  const beforeChange: NonNullable<SchedulerProps["beforeChange"]> = () =>
     new Promise<boolean>((resolve, rejectRequest) => {
       const timer = setTimeout(() => {
         pending.current.delete(timer);
@@ -86,13 +86,13 @@ export default function AsyncChange() {
           <CSpace>
             <CCheckbox
               checked={reject}
-              onValueChange={(v) => setReject(v === true)}
+              onChange={(v) => setReject(v === true)}
             >
               下一次模拟保存失败
             </CCheckbox>
             <CCheckbox
               checked={accept}
-              onValueChange={(v) => {
+              onChange={(v) => {
                 acceptsUpdates.current = v === true;
                 setAccept(v === true);
               }}
@@ -107,18 +107,16 @@ export default function AsyncChange() {
           </p>
           <CScheduler
             value={events}
-            onValueChange={(next) => {
-              if (acceptsUpdates.current) setEvents(next);
-            }}
             defaultDate="2026-09-09"
             defaultMode="resource-day"
             resources={resources}
             beforeChange={beforeChange}
-            onChange={() =>
-              setOutcome(
+            onChange={(next) => {
+          if (acceptsUpdates.current) setEvents(next);
+          setOutcome(
                 acceptsUpdates.current ? "父组件已接受" : "父组件未接受提案",
-              )
-            }
+              );
+        }}
             onChangeError={() => setOutcome("保存失败，原值不变")}
           />
           <p role="status">

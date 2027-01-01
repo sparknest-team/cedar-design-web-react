@@ -54,7 +54,7 @@
 
 使用 `objectFit` 控制图片在头像区域内的填充方式。
 
-<demo src="./__demos__/AvatarObjectFit.zh-CN.tsx"></demo>
+<demo src="./__demos__/ObjectFit.zh-CN.tsx"></demo>
 
 ### 加载与回退
 

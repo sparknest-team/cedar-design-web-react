@@ -37,8 +37,6 @@ import {
   type DividerProps,
   type DividerSize,
   type DividerSizePreset,
-  type DividerTextAlign,
-  type DividerType,
 } from '@cedar-design/ui-react'
 ```
 

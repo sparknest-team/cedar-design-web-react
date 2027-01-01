@@ -3,7 +3,8 @@ import { IconCheckCircleFill } from "@cedar-design/icons-react/icon-check-circle
 import { IconCopy } from "@cedar-design/icons-react/icon-copy";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { useRef, useState, type ReactNode } from "react";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { typographyDefault } from "../locale/defaults/typography";
 import { Tooltip, type TooltipProps } from "../tooltip";
 
 async function copyText(doc: Document, text: string, current: () => boolean) {
@@ -50,7 +51,7 @@ export interface CopyProps {
 }
 export function CopyOperation({readText,copyDelay=3000,copyTooltipProps,renderCopyIcon,renderCopyTooltip,onCopy,disabled}:
   CopyProps & {readText:()=>string; disabled?:boolean}) {
-  const {t} = useI18n();
+  const {t} = useI18n(typographyDefault);
   const [copied,setCopied] = useState(false);
   const onCopied = useRef(onCopy);
   useLayoutEffect(()=>{onCopied.current = onCopy;},[onCopy]);

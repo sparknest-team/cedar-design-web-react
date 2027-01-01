@@ -8,20 +8,20 @@ export default function TextareaInteractionStates() {
       <CSpace wrap>
         <CCheckbox
           checked={disabled}
-          onValueChange={(next) => setDisabled(next === true)}
+          onChange={(next) => setDisabled(next === true)}
         >
           disabled
         </CCheckbox>
         <CCheckbox
           checked={readOnly}
-          onValueChange={(next) => setReadOnly(next === true)}
+          onChange={(next) => setReadOnly(next === true)}
         >
           readonly
         </CCheckbox>
       </CSpace>
       <CTextarea
         value={value}
-        onValueChange={(next) => setValue(next ?? "")}
+        onChange={(next) => setValue(next ?? "")}
         disabled={disabled}
         readOnly={readOnly}
       />

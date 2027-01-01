@@ -47,7 +47,7 @@ export default function MentionManualLoading() {
       <div>
         <CSwitch
           value={loading}
-          onValueChange={(next) => setLoading(Boolean(next))}
+          onChange={(next) => setLoading(Boolean(next))}
           aria-label="Manual loading"
         />
       </div>

@@ -29,7 +29,7 @@ it("uses the Input empty-value policy before committing a popup draft", async ()
   render(<Form model={{ code: "A01" }} emptyValues={[null]}>
     <Form.Item field="code" label="Code" required>
       <Input value="A01" editMode="click" aria-label="Code" emptyValues={["unassigned"]}
-        onValueChange={publish} beforeCommit={guard} />
+        onChange={(val) => publish(val)} beforeCommit={guard} />
     </Form.Item>
   </Form>);
   fireEvent.click(screen.getByRole("button", { name: "Code" }));

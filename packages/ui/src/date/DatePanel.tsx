@@ -4,7 +4,8 @@ import type { HTMLAttributes, ReactNode, Ref } from "react";
 import { DateRangeGrid } from "./DateRangeGrid";
 import { DateGrid } from "./DateGrid";
 import { scopeDateOptions } from "./date-locale";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { datePickerDefault } from "../locale/defaults/date-picker";
 import { DatePanelActions, type DateActionScope } from "./DatePanelActions";
 import { DateShortcuts } from "./DateShortcuts";
 import { useDatePanel, type DatePanelOptions } from "./use-date-panel";
@@ -37,7 +38,7 @@ interface PanelProps extends DatePanelOptions {
 export function DatePanel(props: PanelProps) {
   const owner = useContext(DatePanelOwner);
   const hosted = owner?.hosted;
-  const { locale, t } = useI18n();
+  const { locale, t } = useI18n(datePickerDefault);
   const rangeGrouping = props.range ? props.rangeGrouping ?? "part" : undefined;
   const options = scopeDateOptions({ ...props, rangeGrouping }, locale, props.dayStartOfWeek ?? 0);
   const { selection, tools, select, showNow, nowDisabled, selectNow, blocked, showConfirm, rangeOrderError, setFieldIndex, fieldIndex } =

@@ -13,7 +13,7 @@ it("retains a resolved remote label without selecting its candidate", async () =
     : [{code:1,name:"Bob",team:"Engineering"}]);
   const change = vi.fn(), select = vi.fn();
   const field = (readPretty:boolean) => <InputTag editMode="direct" aria-label="Members" readPretty={readPretty}
-    value={[0]} options={loader} searchDelay={0} onValueChange={change} onSelect={select}
+    value={[0]} options={loader} searchDelay={0} onChange={(val) => change(val)} onSelect={select}
     fieldNames={{value:"code",label:"name"}} formatLabel={item => item.team ? item.name + " (" + item.team + ")" : String(item.label)}/>;
   const view = render(field(false));
   expect(screen.getByText("0")).toBeTruthy();
@@ -53,7 +53,7 @@ it("keeps the highlighted candidate by value when the visible options reorder", 
   const atlas = {value: "a", label: "Atlas"};
   const baltic = {value: "b", label: "Baltic"};
   const canal = {value: "c", label: "Canal"};
-  const field = (options: InputTagOption[]) => <TagField options={options} onChange={change}/>;
+  const field = (options: InputTagOption[]) => <TagField options={options} onChange={(val) => change(val)}/>;
   const view = render(field([atlas, baltic, canal]));
   const input = screen.getByRole("combobox");
   fireEvent.focus(input);
@@ -69,7 +69,7 @@ it.each([false, true])("honors preventDefault from onPressEnter (candidate: %s)"
   const change = vi.fn(), select = vi.fn();
   const onPressEnter = vi.fn((_value: string, event: KeyboardEvent) => event.preventDefault());
   render(<TagField options={withCandidate ? ["Atlas"] : []}
-    onChange={change} onSelect={select} onPressEnter={onPressEnter}/>);
+    onChange={(val) => change(val)} onSelect={select} onPressEnter={onPressEnter}/>);
   const input = screen.getByRole("combobox") as HTMLInputElement;
   fireEvent.focus(input);
   fireEvent.change(input, {target: {value: "At"}});
@@ -83,7 +83,7 @@ it("aborts obsolete requests and automatically commits only a live enabled candi
   const requests: {signal:AbortSignal;resolve:(opts:InputTagOption[])=>void}[] = [];
   const loader = vi.fn((_query:string,{signal}:{signal:AbortSignal}) => new Promise<InputTagOption[]>(resolve=>requests.push({signal,resolve})));
   const change = vi.fn();
-  render(<TagField options={loader} searchDelay={0} minSearchLength={2} autoCommitSingle onChange={change}/>);
+  render(<TagField options={loader} searchDelay={0} minSearchLength={2} autoCommitSingle onChange={(val) => change(val)}/>);
   const input = screen.getByRole("combobox");
   fireEvent.focus(input);
   fireEvent.change(input,{target:{value:"a"}});
@@ -106,11 +106,11 @@ it.each(["throw", "reject"] as const)("reports an onLoadError %s and accepts a n
     if (failure === "throw") throw observerError;
     return Promise.reject(observerError);
   });
-  const onValueChange = vi.fn();
+  const onChange = vi.fn();
   vi.stubGlobal("reportError", reportError);
   try {
     render(<InputTag options={load} editMode="direct" searchDelay={0}
-      onLoadError={onLoadError} onValueChange={onValueChange}/>);
+      onLoadError={onLoadError} onChange={(val) => onChange(val)}/>);
     const input = screen.getByRole("combobox");
     fireEvent.focus(input);
     fireEvent.change(input,{target:{value:"first"}});
@@ -120,7 +120,7 @@ it.each(["throw", "reject"] as const)("reports an onLoadError %s and accepts a n
     fireEvent.change(input,{target:{value:"second"}});
     await screen.findByRole("option",{name:"Recovered"});
     fireEvent.keyDown(input,{key:"Enter"});
-    expect(onValueChange.mock.calls).toEqual([[["Recovered"]]]);
+    expect(onChange.mock.calls).toEqual([[["Recovered"]]]);
   } finally {
     vi.unstubAllGlobals();
   }
@@ -129,7 +129,7 @@ it.each(["throw", "reject"] as const)("reports an onLoadError %s and accepts a n
 it("keeps failed queries editable and permits free text after a successful empty search", async () => {
   const fail = vi.fn(), change = vi.fn();
   const loader = vi.fn(async(q:string)=>{if (q==="fail") throw new Error(q); return [];});
-  render(<TagField options={loader} searchDelay={0} onLoadError={fail} onChange={change}/>);
+  render(<TagField options={loader} searchDelay={0} onLoadError={fail} onChange={(val) => change(val)}/>);
   const input = screen.getByRole("combobox");
   fireEvent.focus(input);
   fireEvent.change(input,{target:{value:"fail"}});
@@ -300,7 +300,7 @@ it("keeps a dismissed controlled query closed until its accepted value changes",
   const update = vi.fn(), change = vi.fn();
   const loader = vi.fn(async (query: string) => [query + " result"]);
   const draw = (query: string) => <TagField inputValue={query} onInputValueChange={update}
-    options={loader} searchDelay={0} onChange={change}/>;
+    options={loader} searchDelay={0} onChange={(val) => change(val)}/>;
   const view = render(draw("old"));
   const input = screen.getByRole("combobox");
   fireEvent.focus(input);
@@ -325,7 +325,7 @@ it("aborts a hidden field's pending search and waits for renewed focus", async (
     new Promise<InputTagOption[]>(resolve => requests.push({query,signal,resolve}));
   const change = vi.fn();
   const draw = (mode: "visible" | "hidden") => <Activity mode={mode}>
-    <InputTag editMode="direct" options={options} searchDelay={0} autoCommitSingle retainInputValue onValueChange={change} />
+    <InputTag editMode="direct" options={options} searchDelay={0} autoCommitSingle retainInputValue onChange={(val) => change(val)} />
   </Activity>;
   const view = render(draw("visible"));
   const field = screen.getByRole("combobox");
@@ -385,7 +385,7 @@ it.each([
     const revise = () => {
       if (!revised) flushSync(() => setRevised(true));
     };
-    return <InputTag editMode="direct" multiple={false} options={options} onSelect={selected} onValueChange={changed}
+    return <InputTag editMode="direct" multiple={false} options={options} onSelect={selected} onChange={(val) => changed(val)}
       onKeyDown={event => { if (callback === "onKeyDown" && event.key === "Enter") revise(); }}
       onPressEnter={() => { if (callback === "onPressEnter") revise(); }} />;
   }
@@ -447,7 +447,7 @@ it.each(["direct", "click"] as const)("cancels %s InputTag searches when the nat
 it.each(["direct", "click"] as const)("rejects stale %s InputTag candidates before observing fieldset changes", editMode => {
   const selected = vi.fn(), changed = vi.fn();
   const view = render(<fieldset><InputTag editMode={editMode} open={editMode === "direct" ? undefined : true}
-    options={["North depot"]} onSelect={selected} onValueChange={changed} /></fieldset>);
+    options={["North depot"]} onSelect={selected} onChange={(val) => changed(val)} /></fieldset>);
   const input = screen.getByRole("combobox");
   fireEvent.focus(input);
   fireEvent.change(input, {target:{value:"North"}});

@@ -52,7 +52,7 @@ export default function IconCatalog() {
         prefix={<CIconSearch />}
         placeholder="搜索图标名称"
         aria-label="搜索图标名称"
-        onValueChange={value => setQuery(value ?? "")}
+        onChange={value => setQuery(value ?? "")}
       />
       {!buckets.size && <p style={{ margin: "16px 0 0" }}>没有匹配的图标。</p>}
       {groups.map(([group]) => {
