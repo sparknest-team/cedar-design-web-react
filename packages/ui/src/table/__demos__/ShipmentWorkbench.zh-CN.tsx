@@ -102,7 +102,7 @@ export default function ShipmentWorkbench() {
             placeholder="搜索任务或部门"
             clearable
             value={draft.keyword}
-            onValueChange={(value) =>
+            onChange={(value) =>
               setDraft({ ...draft, keyword: String(value ?? "") })
             }
           />
@@ -112,7 +112,7 @@ export default function ShipmentWorkbench() {
             editMode="direct"
             options={options}
             value={draft.status}
-            onValueChange={(value) =>
+            onChange={(value) =>
               setDraft({ ...draft, status: String(value ?? "全部") })
             }
           />

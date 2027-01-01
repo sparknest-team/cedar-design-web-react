@@ -109,14 +109,14 @@ export default function FormAsyncFields() {
           <CInput
             id={`${id}-name`}
             value={model.name}
-            onValueChange={name => setModel(previous => ({ ...previous, name: name ?? "" }))}
+            onChange={name => setModel(previous => ({ ...previous, name: name ?? "" }))}
           />
         </CFormItem>
         <CFormItem field="code" label="Code" htmlFor={`${id}-code`} rules={codeRules} validateTrigger={[]} feedback>
           <CInput
             id={`${id}-code`}
             value={model.code}
-            onValueChange={code => setModel(previous => ({ ...previous, code: code ?? "" }))}
+            onChange={code => setModel(previous => ({ ...previous, code: code ?? "" }))}
           />
         </CFormItem>
         <CButton htmlType="submit">Native async submit</CButton>

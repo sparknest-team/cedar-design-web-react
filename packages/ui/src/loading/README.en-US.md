@@ -2,15 +2,15 @@
 
 ```tsx
 import { useState } from "react";
-import { type LoadingType } from "@cedar-design/ui-react/loading";
+import type { LoadingProps } from "@cedar-design/ui-react/loading";
 
 export default function ListPreview() {
   const [busy, setBusy] = useState(false);
-  const [type, setType] = useState<LoadingType>("wave");
+  const [type, setType] = useState<NonNullable<LoadingProps["type"]>>("wave");
   return (
     <section>
       <CFormItem label="Animation">
-        <CSelect aria-label="Animation" value={type} onValueChange={value => { if (value) setType(value as LoadingType); }}>
+        <CSelect aria-label="Animation" value={type} onChange={value => { if (value) setType(value as NonNullable<LoadingProps["type"]>); }}>
           <COption value="circle" label="Circle" />
           <COption value="wave" label="Wave" />
           <COption value="cube" label="Cube" />

@@ -60,9 +60,9 @@ On the field, supplying the `value` prop opts into controlled mode even when its
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
-| `renderTrigger` | `(scope: DateTriggerScope) => ReactNode` | Replaces the field trigger; receives `{ value, text, open, buttonProps }` so `buttonProps` can be forwarded onto the custom button. |
+| `renderTrigger` | `(scope: DateTriggerSlotProps) => ReactNode` | Replaces the field trigger; receives `{ value, text, open, buttonProps }` so `buttonProps` can be forwarded onto the custom button. |
 | `renderSelected` | `() => ReactNode` | Customizes the selected-value display inside the direct field. |
-| `renderSuffixIcon` | `(scope: DateSuffixIconScope) => ReactNode` | Customizes the trailing trigger icon, receiving `{ focus, popupOpen }`. |
+| `renderSuffixIcon` | `(scope: DateSuffixIconSlotProps) => ReactNode` | Customizes the trailing trigger icon, receiving `{ focus, popupOpen }`. |
 | `renderClearIcon` | `(scope: ClearIconScope) => ReactNode` | Customizes the clear icon button. |
 | `renderRead` | `(scope: { value: DateSelection; text: string }) => ReactNode` | Customizes formatted `readPretty` content. |
 | `prefix` | `ReactNode` | Prefix content rendered inside the direct field. |
@@ -75,13 +75,11 @@ On the field, supplying the `value` prop opts into controlled mode even when its
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: DateSelection) => void` | Updates the controlled value when a selection commits. |
 | `onSelect` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | Fires on draft selection. Cancelling the editor discards queued date selection, shortcut, and calendar navigation events; when committing typed input, synchronously replacing the controlled value or unmounting the field inside `onSelect` cancels that input's pending update. |
 | `onChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | Fires when the committed value changes. |
 | `onOpenChange` | `(open: boolean) => void` | Reports an open or close request for the calendar or deferred editor. |
 | `onClear` | `() => void` | Fires when the clear operation completes. |
-| `onPickerValueUpdate` | `(value: DateSelection) => void` | Fires first during calendar page navigation with the proposed viewport value. |
-| `onPickerValueChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | Fires after `onPickerValueUpdate` with viewport `Date` objects and formatted display text. |
+| `onPickerValueChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | Fires with viewport `Date` objects and formatted display text. |
 | `onSelectShortcut` | `(shortcut: DateShortcut) => void` | Fires after a shortcut is selected. |
 | `onFocus` | `(event: FocusEvent<HTMLElement>) => void` | Fires when the field receives focus. |
 | `onBlur` | `(event: FocusEvent<HTMLElement>) => void` | Fires when the field loses focus. |
@@ -141,11 +139,9 @@ Use `DatePicker` or `Date.Picker` for a standalone calendar panel. The calendar 
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: DateSelection) => void` | Emits committed model updates. |
 | `onSelect` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | Fires on draft selection; unmounting the picker synchronously inside `onSelect` cancels the pending selection. |
 | `onChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | Fires when the committed value changes. |
 | `onConfirm` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | Fires upon successful confirmation. |
-| `onPickerValueUpdate` | `(value: DateSelection) => void` | Reports the proposed viewport value during calendar navigation before `onPickerValueChange`. |
 | `onPickerValueChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | Reports viewport `Date` objects and formatted display text during calendar navigation. |
 | `onSelectShortcut` | `(shortcut: DateShortcut) => void` | Fires when a shortcut is successfully selected. |
 
@@ -182,9 +178,9 @@ import {
   type DateShortcut,
   type DateShortcutsPosition,
   type DateSide,
-  type DateSuffixIconScope,
+  type DateSuffixIconSlotProps,
   type DateTimePickerOptions,
-  type DateTriggerScope,
+  type DateTriggerSlotProps,
   type DateType,
   type DateValue,
   type DateValueOptions,

@@ -27,7 +27,7 @@ export default function DateSelectionLimits() {
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
           value={fieldValue}
-          onValueChange={setFieldValue}
+          onChange={setFieldValue}
           datePickerProps={{ dayStartOfWeek: week }}
           placeholder="Choose a date"
         />
@@ -38,7 +38,7 @@ export default function DateSelectionLimits() {
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
           value={panelValue}
-          onValueChange={setPanelValue}
+          onChange={setPanelValue}
           dayStartOfWeek={week}
           disableConfirm={false}
         />

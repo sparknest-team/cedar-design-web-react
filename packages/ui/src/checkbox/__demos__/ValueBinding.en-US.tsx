@@ -5,7 +5,7 @@ export default function ValueBinding() {
   const [external, setExternal] = useState(false);
   return <>
     <CSpace wrap size="lg">
-      <CCheckbox checked={checked} onValueChange={next => setChecked(next === true)}>Controlled state</CCheckbox>
+      <CCheckbox checked={checked} onChange={next => setChecked(next === true)}>Controlled state</CCheckbox>
       <CCheckbox checked>Fixed checked</CCheckbox>
       <CCheckbox checked={external}>External state</CCheckbox>
       <CCheckbox defaultChecked>Uncontrolled state</CCheckbox>

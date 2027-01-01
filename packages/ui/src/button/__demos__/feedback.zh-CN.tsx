@@ -9,7 +9,7 @@ export default function ButtonFeedback() {
       <CSpace wrap>
         <CCheckbox
           checked={ripple}
-          onValueChange={(next) => setRipple(next === true)}
+          onChange={(next) => setRipple(next === true)}
         >
           水波反馈
         </CCheckbox>
@@ -17,7 +17,7 @@ export default function ButtonFeedback() {
           阴影层级
           <CInputNumber
             value={elevation}
-            onValueChange={(n) => setElevation(typeof n === "number" ? n : 0)}
+            onChange={(n) => setElevation(typeof n === "number" ? n : 0)}
             min={0}
             max={24}
             aria-label="按钮阴影层级"

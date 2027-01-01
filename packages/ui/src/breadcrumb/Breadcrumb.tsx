@@ -7,7 +7,11 @@ import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { Children, Fragment, cloneElement, createContext, createElement, forwardRef, isValidElement, useContext, useEffect, useId, useState,
   type AnchorHTMLAttributes, type HTMLAttributes, type MouseEvent, type PointerEvent, type ReactElement, type ReactNode } from "react";
 import { Menu, type MenuProps } from "../menu";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { breadcrumbDefault } from "../locale/defaults/breadcrumb";
+import { splitButtonDefault } from "../locale/defaults/split-button";
+
+const breadcrumbLocale = { ...breadcrumbDefault, ...splitButtonDefault };
 
 export interface BreadcrumbRoute { label: string; path: string; children?: BreadcrumbRoute[] }
 export interface BreadcrumbMoreIconSlotProps { omittedItems: BreadcrumbRoute[]; count: number; start: number; end: number }
@@ -50,7 +54,7 @@ const BreadcrumbItemControl = forwardRef<BreadcrumbItemInstance,BreadcrumbItemPr
 },ref) {
   const base = (useConfig().prefixCls ?? "c") + "-breadcrumb-item";
   const part = (name:string) => base + "__" + name;
-  const context = useContext(Position), uid = useId(), {t} = useI18n();
+  const context = useContext(Position), uid = useId(), {t} = useI18n(breadcrumbLocale);
   const [open,setOpen] = useState(false), [pressed,setPressed] = useState(false);
   const more = !!context?.more, last = !!context && (index ?? context.index) === context.total-1;
   const dropdown = !more && (!!droplist?.length || dropdownContent != null), split = dropdown && !!href;
@@ -86,7 +90,7 @@ const BreadcrumbRoot = forwardRef<BreadcrumbInstance,BreadcrumbProps>(function B
   maxCount=0,routes,separator="/",itemRender,moreIcon,onSelect,children,className,...attrs
 },ref) {
   const base = (useConfig().prefixCls ?? "c") + "-breadcrumb";
-  const {t} = useI18n();
+  const {t} = useI18n(breadcrumbLocale);
   useEffect(() => {
     if (isDevelopment && !breadcrumbProps.maxCount.validator(maxCount)) console.warn(`[Breadcrumb] Invalid maxCount: ${maxCount}`);
   }, [maxCount]);

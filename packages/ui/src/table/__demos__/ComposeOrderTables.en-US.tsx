@@ -90,7 +90,7 @@ export default function ComposeOrderTables() {
           height={180}
           dir={direction}
           stickyPagination={false}
-          pagination={{ modelValue: page, pageSize: 5, responsive: false }}
+          pagination={{ value: page, pageSize: 5, responsive: false }}
           onPageChange={setPage}
         />
       </section>

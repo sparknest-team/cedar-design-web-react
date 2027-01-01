@@ -30,10 +30,10 @@ const bounds = { minWidth: 0, maxWidth: "100%" };
 const caption = { margin: "0 0 8px" };
 
 export default function IndicatorComparison() {
-  const [current, setCurrent] = useState(1);
+  const [current, setCurrent] = useState(0);
   return (
     <div className="indicator-comparison" style={{ ...bounds, display: "grid", gap: 24 }}>
-      <p style={caption} role="status">Slide: {current}</p>
+      <p style={caption} role="status">Slide: {current + 1}</p>
       {groups.map(group => (
         <section key={group.name} data-comparison-scene={group.name} style={bounds}>
           <h4 style={caption}>{group.title}</h4>
@@ -46,7 +46,7 @@ export default function IndicatorComparison() {
                 <p style={caption}><code>{preset.label}</code></p>
                 <CCarousel
                   value={current}
-                  onValueChange={setCurrent}
+                  onChange={setCurrent}
                   indicatorType={preset.type}
                   indicatorPosition={preset.position}
                   style={{ height: 150 }}

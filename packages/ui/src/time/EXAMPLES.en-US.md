@@ -84,7 +84,7 @@ Toggle `disabled` and `readOnly` on the same field instance to compare editabili
 
 ### Default State
 
-Use `defaultValue` for an uncontrolled initial time, or pass `value` and `open` with `onValueChange` and `onOpenChange` for controlled state.
+Use `defaultValue` for an uncontrolled initial time, or pass `value` and `open` with `onChange` and `onOpenChange` for controlled state.
 
 <demo src="./__demos__/TimeFieldDefaultState.en-US.tsx"></demo>
 
@@ -104,7 +104,7 @@ Opening another field closes the previous popup and discards its unconfirmed dra
 
 With `openTriggerTarget="icon"`, use the input area to edit or copy text and click the suffix icon button to open the panel.
 
-<demo src="./__demos__/OpenTriggerTarget.en-US.tsx"></demo>
+<demo src="./__demos__/TriggerTarget.en-US.tsx"></demo>
 
 ## TimePicker {#time-picker}
 

@@ -33,7 +33,7 @@ export default function GroupDeliveryReports() {
       <div style={{ height: 520 }}>
         <CTransfer
           value={value}
-          onValueChange={setValue}
+          onChange={setValue}
           data={data}
           targetActions={targetActions}
           sourceFilterable

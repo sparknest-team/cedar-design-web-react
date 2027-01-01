@@ -104,7 +104,8 @@ describe('date family value and rules', () => {
   it('blocks nested ownership keys and listeners in both name styles', () => {
     expect(
       datePresentationOptions({
-        modelValue: 'bad',
+        value: 'bad',
+        'default-value': 'bad',
         'value-format': 'bad',
         disabledDate: () => true,
         onChange: vi.fn(),

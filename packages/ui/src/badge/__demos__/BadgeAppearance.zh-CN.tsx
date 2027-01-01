@@ -32,7 +32,7 @@ export default function BadgeAppearance() {
             size="sm"
             options={[...choices.variant]}
             value={variant}
-            onValueChange={(next) => setVariant(next as typeof variant)}
+            onChange={(next) => setVariant(next as typeof variant)}
           />
         </CFormItem>
         <CFormItem layout="vertical" size="sm" label="status">
@@ -41,7 +41,7 @@ export default function BadgeAppearance() {
             clearable={false}
             options={[...choices.status]}
             value={status}
-            onValueChange={(next) => setStatus(next as typeof status)}
+            onChange={(next) => setStatus(next as typeof status)}
           />
         </CFormItem>
         <CFormItem layout="vertical" size="sm" label="size">
@@ -51,7 +51,7 @@ export default function BadgeAppearance() {
             size="sm"
             options={[...choices.size]}
             value={size}
-            onValueChange={(next) => setSize(next as typeof size)}
+            onChange={(next) => setSize(next as typeof size)}
           />
         </CFormItem>
       </CForm>
@@ -62,7 +62,7 @@ export default function BadgeAppearance() {
         aria-label="对比配置"
         value={axis}
         options={Object.keys(choices)}
-        onValueChange={(next) => setAxis(next as keyof typeof choices)}
+        onChange={(next) => setAxis(next as keyof typeof choices)}
       />
       <div
         style={{

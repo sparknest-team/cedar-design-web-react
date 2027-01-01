@@ -67,20 +67,20 @@ export default function SchedulerGroupedLayout() {
         <CSpace>
           <CCheckbox
             checked={grouped}
-            onValueChange={(v) => setGrouped(v === true)}
+            onChange={(v) => setGrouped(v === true)}
           >
             Consecutive events form a layout group.
           </CCheckbox>
           <CCheckbox
             checked={custom}
-            onValueChange={(v) => setCustom(v === true)}
+            onChange={(v) => setCustom(v === true)}
           >
             Custom horizontal spacing
           </CCheckbox>
         </CSpace>
         <CScheduler
           value={displayEvents}
-          onValueChange={setEvents}
+          onChange={setEvents}
           defaultDate={today}
           defaultMode="day"
           eventLayout={custom ? customLayout : "stack"}

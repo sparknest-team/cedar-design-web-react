@@ -73,7 +73,7 @@ export default function ManageOrderColumns() {
             inline
             ref={manager}
             value={items}
-            onValueChange={setItems}
+            onChange={setItems}
             columns={columns}
             options={definitions}
           />

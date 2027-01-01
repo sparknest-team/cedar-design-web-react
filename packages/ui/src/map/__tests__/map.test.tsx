@@ -1,378 +1,1323 @@
-import {createRef} from "react";
-import {act,cleanup,fireEvent,render,waitFor} from "@testing-library/react";
-import {afterEach,expect,it,vi} from "vitest";
-import {FormFieldContext} from "../../form/context";
-import {Map as CedarMap,MapSelect,mapProps,mapSelectProps,type MapInstance,type MapSelectInstance,type MapSdk,type MapSdkLngLat,type MapSdkMapOptions,type MapSdkSearchCompletion} from "..";
+import { useRef, useState } from "react";
+import { act, fireEvent, render, waitFor } from "@testing-library/react";
+import { describe, expect, test, vi } from "vitest";
+import type {
+  CoordinateSystem,
+  LngLat,
+  Locator,
+  MapProvider,
+  PoiItem,
+  VendorId,
+} from "@sparknest/map-core";
+import { Form, FormItem } from "../../form";
+import {
+  Map,
+  MapSelect,
+  createAdcodeResolver,
+  type MapExpose,
+  type MapSelectInstance,
+  type MapValue,
+} from "../index";
 
-afterEach(cleanup);
-function adapter(){
-  let point:MapSdkLngLat,listener=()=>{};
-  const init=vi.fn(),destroy=vi.fn();
-  class Position{
-    constructor(private lng:number,private lat:number){}
-    getLng(){return this.lng;}
-    getLat(){return this.lat;}
-  }
-  const geocode=vi.fn(async(lng:number,lat:number)=>({address:lng+","+lat}));
-  const sdk:MapSdk={LngLat:Position,MapService:{init},
-    Map:class{
-      constructor(options:MapSdkMapOptions){point=options.center;}
-      setCenter(next:MapSdkLngLat){point=next;listener();}
-      getCenter(){return point;}
-      on(_name:string,callback:()=>void){listener=callback;}
-      off(){listener=()=>{};}
-      destroy=destroy;
-    },SearchService:class{geocoder=geocode;search(){}},
-  };
-  return {sdk,init,destroy,geocode,drag(lng:number,lat:number){point=new Position(lng,lat);listener();},center:()=>[point.getLng(),point.getLat()]};
+export interface MockMapProviderOptions {
+  vendor?: VendorId;
+  nativeCrs?: CoordinateSystem;
+  defaultCrs?: CoordinateSystem;
+  onLoad?: (signal?: AbortSignal) => Promise<void> | void;
+  search?: (keyword: string, options: { signal: AbortSignal }) => Promise<{ items: PoiItem[] }>;
+  resolvePoiDetail?: (poi: PoiItem, options: { signal: AbortSignal }) => Promise<PoiItem>;
+  reverseGeocode?: (pos: LngLat, options: { signal: AbortSignal }) => Promise<Record<string, any>>;
 }
-it("initializes with aliased zero coordinates and returns to the controlled center after a rejected drag",async()=>{
-  const a=adapter(),init=vi.fn(),change=vi.fn(),loaded=vi.fn();
-  render(<CedarMap sdk={a.sdk} value={{x:0,y:20,address:"Office",tenant:4}} valueKeyAlias={{longitude:"x",latitude:"y"}}
-    onInit={init} onValueChange={change} onLoadedAddress={loaded}/>);
-  await waitFor(()=>expect(init).toHaveBeenCalledTimes(1));
-  expect(init.mock.calls[0][1].address).toBe("Office");
-  await act(async()=>a.drag(3,40));
-  expect(change).toHaveBeenCalledWith(expect.objectContaining({x:3,y:40,tenant:4,address:"3,40"}));
-  expect(a.center()).toEqual([0,20]);
-  expect(loaded).toHaveBeenCalledTimes(1);
-});
-it("commits geolocation when the SDK sets its center without emitting moveend", async () => {
-  const a = adapter(), changed = vi.fn(), loaded = vi.fn();
-  a.sdk.Map = class extends a.sdk.Map {
-    setCenter(_next: MapSdkLngLat) {}
+
+export function createMockMapProvider(overrides: MockMapProviderOptions = {}) {
+  let callbacks:
+    | {
+        onTilesLoaded: () => void;
+        onClick: (payload: { location: LngLat; pixel?: any; originalEvent?: unknown }) => void;
+        onMoveStart: (center: LngLat) => void;
+        onMoveEnd: (center: LngLat, zoom: number) => void;
+        onZoomEnd: (zoom: number, center: LngLat) => void;
+      }
+    | undefined;
+  let currentCenter: LngLat = { lng: 116.397428, lat: 39.90923 };
+  let currentZoom = 15;
+  let destroyed = false;
+  let lastInteraction: Record<string, any> | undefined;
+  let resizeCount = 0;
+  const markers: any[] = [];
+  const polylines: any[] = [];
+  const polygons: any[] = [];
+  const circles: any[] = [];
+  const infoWindows: any[] = [];
+  const nativeMap = { mock: true };
+
+  const provider: MapProvider = {
+    vendor: overrides.vendor ?? "amap",
+    nativeCrs: overrides.nativeCrs ?? "gcj02",
+    defaultCrs: overrides.defaultCrs ?? "gcj02",
+    capabilities: {
+      pitch: false,
+      rotation: false,
+      nativeAdcode: false,
+      domMarker: true,
+      batchMarkerLayer: false,
+      vectorCircle: true,
+    },
+    async load(signal) {
+      await overrides.onLoad?.(signal);
+    },
+    createMapDriver(_container, init) {
+      currentCenter = { ...init.center };
+      currentZoom = init.zoom;
+      lastInteraction = {
+        dragEnable: init.dragEnable,
+        zoomEnable: init.zoomEnable,
+        scrollWheelZoom: init.scrollWheelZoom,
+        doubleClickZoom: init.doubleClickZoom,
+        keyboardEnable: init.keyboardEnable,
+      };
+      return {
+        bindEvents(cbs) {
+          callbacks = cbs;
+          return () => {
+            if (callbacks === cbs) callbacks = undefined;
+          };
+        },
+        getCamera: () => ({ center: { ...currentCenter }, zoom: currentZoom, pitch: 0, rotation: 0 }),
+        setCamera(opts) {
+          if (opts.center) currentCenter = { ...opts.center };
+          if (opts.zoom !== undefined) currentZoom = opts.zoom;
+          callbacks?.onMoveEnd({ ...currentCenter }, currentZoom);
+        },
+        getBounds: () => ({
+          southWest: { lng: currentCenter.lng - 0.01, lat: currentCenter.lat - 0.01 },
+          northEast: { lng: currentCenter.lng + 0.01, lat: currentCenter.lat + 0.01 },
+        }),
+        fitBounds: () => {},
+        resize: () => {
+          resizeCount++;
+        },
+        project: ll => ({ x: ll.lng, y: ll.lat }),
+        unproject: pt => ({ lng: pt.x, lat: pt.y }),
+        setInteraction: opts => {
+          lastInteraction = { ...lastInteraction, ...opts };
+        },
+        createMarker(markerInit) {
+          const item = { ...markerInit, removed: false };
+          markers.push(item);
+          return {
+            update: patch => Object.assign(item, patch),
+            remove: () => {
+              item.removed = true;
+            },
+            getNativeInstance: () => item,
+          };
+        },
+        createPolyline(lineInit) {
+          const item = { ...lineInit, removed: false };
+          polylines.push(item);
+          return {
+            update: patch => Object.assign(item, patch),
+            onClick: () => () => {},
+            remove: () => {
+              item.removed = true;
+            },
+            getNativeInstance: () => item,
+          };
+        },
+        createPolygon(polyInit) {
+          const item = { ...polyInit, removed: false };
+          polygons.push(item);
+          return {
+            update: patch => Object.assign(item, patch),
+            onClick: () => () => {},
+            remove: () => {
+              item.removed = true;
+            },
+            getNativeInstance: () => item,
+          };
+        },
+        createCircle(circleInit) {
+          const item = { ...circleInit, removed: false };
+          circles.push(item);
+          return {
+            update: patch => Object.assign(item, patch),
+            remove: () => {
+              item.removed = true;
+            },
+            getNativeInstance: () => item,
+          };
+        },
+        createInfoWindow(iwInit) {
+          const item = { ...iwInit, removed: false };
+          infoWindows.push(item);
+          return {
+            open: () => {
+              item.open = true;
+            },
+            close: () => {
+              item.open = false;
+            },
+            update: patch => Object.assign(item, patch),
+            remove: () => {
+              item.removed = true;
+            },
+            getNativeInstance: () => item,
+          };
+        },
+        destroy: () => {
+          destroyed = true;
+        },
+        getNativeInstance: () => nativeMap,
+      };
+    },
+    createServiceDriver: () => ({
+      search: overrides.search
+        ? async (kw, opts) => ({ page: 1, pageSize: 10, ...(await overrides.search!(kw, opts)) })
+        : async kw => ({
+            page: 1,
+            pageSize: 10,
+            items: [
+              {
+                id: `poi-${kw}`,
+                name: `Result:${kw}`,
+                address: `Addr:${kw}`,
+                location: { lng: 121.47, lat: 31.23 },
+              },
+            ],
+          }),
+      resolvePoiDetail: overrides.resolvePoiDetail
+        ? (poi, opts) => overrides.resolvePoiDetail!(poi, opts)
+        : async poi => ({
+            ...poi,
+            location: poi.location ?? { lng: 151.2093, lat: -33.8688 },
+            needsDetail: false,
+          }),
+      reverseGeocode: overrides.reverseGeocode
+        ? (pos, opts) => overrides.reverseGeocode!(pos, opts)
+        : async pos => ({
+            address: `RGeo:${pos.lng},${pos.lat}`,
+            name: "MockPlace",
+            province: "Shanghai",
+          }),
+      destroy: () => {},
+    }),
   };
-  const original = Object.getOwnPropertyDescriptor(navigator, "geolocation");
-  Object.defineProperty(navigator, "geolocation", {configurable:true, value:{
-    getCurrentPosition(success: PositionCallback) {
-      success({coords:{longitude:0, latitude:16}} as GeolocationPosition);
+
+  return {
+    provider,
+    markers,
+    polylines,
+    polygons,
+    circles,
+    infoWindows,
+    isDestroyed: () => destroyed,
+    getResizeCount: () => resizeCount,
+    getLastInteraction: () => lastInteraction,
+    emitMoveEnd: (lng: number, lat: number, zoom = currentZoom) => {
+      currentCenter = { lng, lat };
+      currentZoom = zoom;
+      callbacks?.onMoveEnd({ lng, lat }, zoom);
     },
-  }});
-  try {
-    const view = render(<CedarMap sdk={a.sdk} value={{longitude:2,latitude:3,tenant:4}}
-      showLocateMeButton onValueChange={changed} onLoadedAddress={loaded}/>);
-    const button = view.getByRole("button", {name:"定位到当前位置"}) as HTMLButtonElement;
-    await waitFor(() => expect(button.disabled).toBe(false));
-    await act(async () => fireEvent.click(button));
-    expect(changed).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
-      longitude:0, latitude:16, address:"0,16", tenant:4,
+    emitZoomEnd: (zoom = currentZoom) => {
+      currentZoom = zoom;
+      callbacks?.onZoomEnd(zoom, { ...currentCenter });
+    },
+    emitTilesLoaded: () => {
+      callbacks?.onTilesLoaded();
+    },
+  };
+}
+
+describe("Map & MapSelect with @sparknest/map-core v1.3 (Cedar React)", () => {
+  test("initializes engine, backfills missing fields, exposes v1.3 CoreMapInstance (no getContext) for tuple overlays, and cleans up", async () => {
+    const mock = createMockMapProvider();
+    const geocoder = vi.fn(async (lng: number, lat: number) => ({
+      address: `Resolved ${lng},${lat}`,
+      name: "ResolvedName",
+      province: "Beijing",
     }));
-    expect(loaded).toHaveBeenCalledTimes(1);
-    expect(button.hasAttribute("aria-busy")).toBe(false);
-  } finally {
-    if (original) Object.defineProperty(navigator, "geolocation", original);
-    else Reflect.deleteProperty(navigator, "geolocation");
-  }
-});
+    const onMoveEnd = vi.fn();
+    const onZoomEnd = vi.fn();
+    const onTilesLoaded = vi.fn();
+    let capturedRef: MapExpose | null = null;
+    let marker: { remove: () => void } | null = null;
 
-it.each(["resolve", "reject"] as const)("ignores a late geolocation geocoder %s after the owner changes the location", async outcome => {
-  const a = adapter(), changed = vi.fn(), error = vi.fn(), loaded = vi.fn();
-  a.sdk.Map = class extends a.sdk.Map { setCenter(_next: MapSdkLngLat) {} };
-  let resolve!: (result: {address:string}) => void;
-  let reject!: (error: Error) => void;
-  const pending = new Promise<{address:string}>((accept, fail) => {resolve=accept;reject=fail;});
-  const original = Object.getOwnPropertyDescriptor(navigator, "geolocation");
-  Object.defineProperty(navigator, "geolocation", {configurable:true, value:{
-    getCurrentPosition(success: PositionCallback) {
-      success({coords:{longitude:0, latitude:16}} as GeolocationPosition);
-    },
-  }});
-  const initial = {longitude:2,latitude:3};
-  const next = {longitude:5,latitude:6};
-  const map = (value: typeof initial) => <CedarMap sdk={a.sdk} value={value} showLocateMeButton
-    onValueChange={changed} onError={error} onLoadedAddress={loaded}/>;
-  try {
-    const view = render(map(initial));
-    const button = view.getByRole("button", {name:"定位到当前位置"}) as HTMLButtonElement;
-    await waitFor(() => expect(button.disabled).toBe(false));
-    a.geocode.mockReturnValueOnce(pending);
-    await act(async () => fireEvent.click(button));
-    view.rerender(map(next));
-    await act(async () => {
-      if (outcome === "resolve") resolve({address:"Obsolete"});
-      else reject(new Error("Obsolete error"));
+    function Harness() {
+      const [val, setVal] = useState<MapValue | null>({ longitude: 116.4, latitude: 39.9 });
+      const mapRef = useRef<MapExpose>(null);
+      return (
+        <Map
+          ref={inst => {
+            mapRef.current = inst;
+            capturedRef = inst;
+          }}
+          vendor="amap"
+          provider={mock.provider}
+          value={val}
+          onChange={setVal}
+          geocoder={geocoder}
+          showName
+          onMoveEnd={onMoveEnd}
+          onZoomEnd={onZoomEnd}
+          onTilesLoaded={onTilesLoaded}
+          onStatusChange={status => {
+            if (status.phase !== "ready") return;
+            const map = mapRef.current?.getMap();
+            if (!map) return;
+            marker = map.addMarker({
+              position: [116.4, 39.9],
+              label: "Start",
+            });
+          }}
+        />
+      );
+    }
+
+    const { container, unmount } = render(<Harness />);
+    await waitFor(() => {
+      expect(container.querySelector(".c-map__poi-name")?.textContent).toBe("ResolvedName");
+      expect(mock.markers).toHaveLength(1);
+      expect((capturedRef as any)?.getContext).toBeUndefined();
+      expect(capturedRef?.getMap()).toBeTruthy();
     });
-    expect(changed).not.toHaveBeenCalled();
-    expect(error).not.toHaveBeenCalled();
-    expect(loaded).toHaveBeenCalledTimes(1);
-    expect(button.hasAttribute("aria-busy")).toBe(false);
-  } finally {
-    if (original) Object.defineProperty(navigator, "geolocation", original);
-    else Reflect.deleteProperty(navigator, "geolocation");
-  }
-});
 
-it("retries the current adapter after failed initialization",async()=>{
-  const a=adapter(),onError=vi.fn(),onInit=vi.fn();
-  a.init.mockRejectedValueOnce(Error("offline"));
-  const ref=createRef<MapInstance>();
-  const view=render(<CedarMap ref={ref} sdk={a.sdk} value={{}} onError={onError} onInit={onInit}/>);
-  const wrapper=ref.current;
-  expect(wrapper).toBe(view.container.querySelector(".map-wrapper"));
-  const retry=await view.findByRole("button");
-  expect(onError).toHaveBeenCalledTimes(1);
-  fireEvent.click(retry);
-  await waitFor(()=>expect(onInit).toHaveBeenCalledTimes(1));
-  expect(a.init).toHaveBeenCalledTimes(2);
-  expect(ref.current).toBe(wrapper);
-  view.unmount();
-  expect(ref.current).toBeNull();
-});
-it("enables search when the map resolves its legacy SDK from an iframe",async()=>{
-  const frame=document.body.appendChild(document.createElement("iframe"));
-  const a=adapter(), init=vi.fn();
-  const mount=frame.contentDocument!.body.appendChild(frame.contentDocument!.createElement("div"));
-  Object.assign(frame.contentWindow!, a.sdk);
-  const view=render(<CedarMap value={{longitude:2,latitude:3}} onInit={init}/>, {container:mount});
-  try{
-    await waitFor(()=>expect(init).toHaveBeenCalledTimes(1));
-    expect((view.getByRole("textbox") as HTMLInputElement).disabled).toBe(false);
-    expect(view.queryByText(/Map SDK unavailable/)).toBeNull();
-  }finally{view.unmount();frame.remove();}
-});
-it("keeps fallback geocoding scoped and discards stale address responses",async()=>{
-  let resolveFirst!:(data:{address:string})=>void;
-  const geocoder=vi.fn().mockImplementationOnce(()=>new Promise(done=>{resolveFirst=done;})).mockResolvedValue({address:"New"});
-  const changed=vi.fn();
-  const picker=(lng:number)=><MapSelect value={{longitude:lng,latitude:0,tenant:5}} geocoderHandler={geocoder} onValueChange={changed}/>;
-  const view=render(picker(1));
-  view.rerender(picker(2));
-  await waitFor(()=>expect(changed).toHaveBeenCalledTimes(1));
-  await act(async()=>resolveFirst({address:"Stale"}));
-  expect(changed).toHaveBeenCalledTimes(1);
-  expect(changed.mock.lastCall?.[0]).toMatchObject({longitude:2,latitude:0,address:"New",tenant:5});
-  expect(CedarMap.Select).toBe(MapSelect);
-});
-it("allows retry after location denial, coalesces clicks and ignores positions from a replaced adapter",async()=>{
-  const first=adapter(),second=adapter(),changed=vi.fn(),error=vi.fn(),init=vi.fn();
-  const requests:{success:PositionCallback;failure:PositionErrorCallback}[]=[];
-  const original=Object.getOwnPropertyDescriptor(navigator,"geolocation");
-  Object.defineProperty(navigator,"geolocation",{configurable:true,value:{
-    getCurrentPosition(success:PositionCallback,failure:PositionErrorCallback){requests.push({success,failure});}
-  }});
-  const point={coords:{longitude:0,latitude:16}} as GeolocationPosition;
-  const map=(sdk:MapSdk)=><CedarMap value={{longitude:2,latitude:3}} sdk={sdk} showLocateMeButton onInit={init} onValueChange={changed} onError={error}/>;
-  try{
-    const view=render(map(first.sdk));
-    await waitFor(()=>expect(init).toHaveBeenCalledTimes(1));
-    const button=view.getByRole("button",{name:"定位到当前位置"});
-    fireEvent.click(button);fireEvent.click(button);
-    expect(requests).toHaveLength(1);
-    const denied={code:1,message:"permission denied"} as GeolocationPositionError;
-    await act(async()=>requests[0].failure(denied));
-    expect(error).toHaveBeenCalledWith(denied);
-    fireEvent.click(button);
-    view.rerender(map(second.sdk));
-    await waitFor(()=>expect(init).toHaveBeenCalledTimes(2));
-    fireEvent.click(button);
-    await act(async()=>requests[1].success(point));
-    expect(changed).not.toHaveBeenCalled();
-    expect(button.getAttribute("aria-busy")).toBe("true");
-    await act(async()=>requests[2].success(point));
-    expect(changed).toHaveBeenCalledWith(expect.objectContaining({longitude:0,latitude:16}));
-    expect(button.hasAttribute("aria-busy")).toBe(false);
-    fireEvent.click(button);
+    await act(async () => {
+      mock.emitMoveEnd(121.5, 31.2);
+      mock.emitZoomEnd(16);
+      mock.emitTilesLoaded();
+    });
+
+    expect(onMoveEnd).toHaveBeenCalledTimes(1);
+    expect(onZoomEnd).toHaveBeenCalledTimes(1);
+    expect(onTilesLoaded).toHaveBeenCalledTimes(1);
+
+    (marker as { remove: () => void } | null)?.remove();
+    expect(mock.markers[0].removed).toBe(true);
+    unmount();
+    expect(mock.isDestroyed()).toBe(true);
+  });
+
+  test("ignores programmatic setCamera moveEnd while reacting to user moveEnd", async () => {
+    const mock = createMockMapProvider();
+    const geocoder = vi.fn(async (lng: number, lat: number) => ({
+      address: `Addr ${lng},${lat}`,
+    }));
+    const onChange = vi.fn();
+    let mapRef: MapExpose | null = null;
+
+    const { unmount } = render(
+      <Map
+        ref={inst => {
+          mapRef = inst;
+        }}
+        defaultValue={{ longitude: 116.4, latitude: 39.9, address: "Start" }}
+        provider={mock.provider}
+        geocoder={geocoder}
+        onChange={onChange}
+      />,
+    );
+
+    await waitFor(() => {
+      expect(mapRef?.getMap()).toBeTruthy();
+    });
+    geocoder.mockClear();
+
+    await act(async () => {
+      mapRef?.getMap()?.setCamera({ center: [120.5, 30.5], animate: false });
+    });
+    await new Promise(r => setTimeout(r, 220));
+    expect(geocoder).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
+
+    await act(async () => {
+      mock.emitMoveEnd(121.47, 31.23);
+    });
+    await waitFor(() => {
+      expect(geocoder).toHaveBeenCalledTimes(1);
+      expect(onChange).toHaveBeenCalledTimes(1);
+    });
+    unmount();
+  });
+
+  test("MapSelect supports readPretty, emptyText, popupProps, disabled Form inheritance, clearable emptyValue, geocoding busy lock, and beforeCommit", async () => {
+    const mock = createMockMapProvider();
+    const external = { longitude: 116.4, latitude: 39.9, address: "Initial HQ" };
+    const snapshot = { ...external };
+    let allowCommit = false;
+    const beforeCommit = vi.fn(async () => allowCommit);
+
+    function PickerHarness() {
+      const [val, setVal] = useState<MapValue | null>(external);
+      return (
+        <div>
+          <MapSelect
+            value={val}
+            onChange={setVal}
+            provider={mock.provider}
+            serviceHost="https://proxy.example.com/_AMapService"
+            mapId="MY_MAP_ID"
+            geocoder={async (lng, lat) => ({ address: `Addr ${lng},${lat}` })}
+            beforeCommit={beforeCommit}
+            popupProps={{ width: "960px", open: false }}
+            clearable
+            emptyValue={null}
+            popupContainer={false}
+          />
+          <output data-testid="committed">{val ? val.address : "EMPTY"}</output>
+        </div>
+      );
+    }
+
+    const { container, getByTestId, unmount } = render(<PickerHarness />);
+    expect(external).toEqual(snapshot);
+    expect(container.querySelector(".c-map-select__value")?.textContent).toBe("Initial HQ");
+
+    fireEvent.click(container.querySelector(".c-map-select__trigger")!);
+    await waitFor(() => {
+      const dialog = container.querySelector(".c-map-select__dialog");
+      expect(dialog).not.toBeNull();
+      expect(container.innerHTML).toContain("960px");
+    });
+
+    await act(async () => {
+      mock.emitMoveEnd(120.2, 30.3);
+    });
+    await waitFor(() => {
+      expect(container.querySelector(".c-map__poi-address")?.textContent).toBe("Addr 120.2,30.3");
+    });
+    expect(getByTestId("committed").textContent).toBe("Initial HQ");
+
+    const buttons = Array.from(container.querySelectorAll("button"));
+    const confirmBtn = buttons.find(b =>
+      /确定|确认|Ok|Confirm/i.test(b.textContent || ""),
+    ) as HTMLButtonElement;
+    fireEvent.click(confirmBtn);
+    await waitFor(() => {
+      expect(beforeCommit).toHaveBeenCalledTimes(1);
+      expect(confirmBtn.disabled).toBe(false);
+    });
+    expect(getByTestId("committed").textContent).toBe("Initial HQ");
+
+    allowCommit = true;
+    fireEvent.click(confirmBtn);
+    await waitFor(() => {
+      expect(getByTestId("committed").textContent).toBe("Addr 120.2,30.3");
+    });
+
+    const clearBtn = container.querySelector("[data-field-clear]")!;
+    fireEvent.click(clearBtn);
+    expect(getByTestId("committed").textContent).toBe("EMPTY");
+    expect(external).toEqual(snapshot);
+    unmount();
+
+    const disabledRender = render(
+      <Form disabled>
+        <FormItem field="loc" label="Loc">
+          <MapSelect value={external} />
+        </FormItem>
+      </Form>,
+    );
+    expect(disabledRender.container.querySelector(".c-field-decorator--disabled")).not.toBeNull();
+    disabledRender.unmount();
+
+    const prettyRender = render(
+      <MapSelect
+        value={external}
+        readPretty
+        renderRead={({ text, coordinates }) => `Read:${text}@${coordinates?.join(",")}`}
+      />,
+    );
+    expect(prettyRender.container.textContent).toBe("Read:Initial HQ@116.4,39.9");
+    prettyRender.unmount();
+
+    const emptyPrettyRender = render(
+      <MapSelect value={null} readPretty emptyText="No location selected" />,
+    );
+    expect(emptyPrettyRender.container.textContent).toBe("No location selected");
+    emptyPrettyRender.unmount();
+  });
+
+  test("fills missing adcode via adcodeResolver and updates interaction reactively on disabled/readOnly", async () => {
+    const mock = createMockMapProvider({ vendor: "qqmap", nativeCrs: "bd09" });
+    const adcodeResolver = createAdcodeResolver([
+      {
+        value: "110000",
+        label: "北京市",
+        children: [{ value: "110108", label: "海淀区" }],
+      },
+    ]);
+    const onChange = vi.fn();
+    const onInit = vi.fn();
+
+    const { container, rerender, unmount } = render(
+      <Map
+        vendor="qqmap"
+        apiKey="demo-qq-key"
+        coordinateType="bd09"
+        language="zh-CN"
+        region="CN"
+        adcodeResolver={adcodeResolver}
+        provider={mock.provider}
+        fields={["longitude", "latitude", "address", "adcode"]}
+        fieldNames={{ longitude: "lng", latitude: "lat", address: "addr" }}
+        value={{ lng: 116.307, lat: 39.984 }}
+        onChange={onChange}
+        onInit={onInit}
+        geocoder={async () => ({
+          province: "北京市",
+          city: "北京市",
+          address: "北京市海淀区北四环西路66号",
+        })}
+      />,
+    );
+
+    await waitFor(() => {
+      expect(container.querySelector(".c-map__poi-address")?.textContent).toContain(
+        "北京市海淀区北四环西路66号",
+      );
+      expect(onInit).toHaveBeenCalledWith(
+        expect.objectContaining({ lng: 116.307, lat: 39.984 }),
+        expect.objectContaining({
+          lng: 116.307,
+          lat: 39.984,
+          addr: "北京市海淀区北四环西路66号",
+          adcode: "110108",
+        }),
+      );
+    });
+    expect(onChange).not.toHaveBeenCalled();
+    expect(mock.getLastInteraction()?.dragEnable).toBe(true);
+
+    rerender(
+      <Map
+        vendor="qqmap"
+        apiKey="demo-qq-key"
+        coordinateType="bd09"
+        language="zh-CN"
+        region="CN"
+        disabled
+        adcodeResolver={adcodeResolver}
+        provider={mock.provider}
+        fields={["longitude", "latitude", "address", "adcode"]}
+        fieldNames={{ longitude: "lng", latitude: "lat", address: "addr" }}
+        value={{ lng: 116.307, lat: 39.984 }}
+        onChange={onChange}
+        onInit={onInit}
+        geocoder={async () => ({
+          province: "北京市",
+          city: "北京市",
+          address: "北京市海淀区北四环西路66号",
+        })}
+      />,
+    );
+    expect(mock.getLastInteraction()?.dragEnable).toBe(false);
+    expect(mock.getLastInteraction()?.zoomEnable).toBe(false);
+
+    rerender(
+      <Map
+        vendor="qqmap"
+        apiKey="demo-qq-key"
+        coordinateType="bd09"
+        language="zh-CN"
+        region="CN"
+        adcodeResolver={adcodeResolver}
+        provider={mock.provider}
+        fields={["longitude", "latitude", "address", "adcode"]}
+        fieldNames={{ longitude: "lng", latitude: "lat", address: "addr" }}
+        value={{ lng: 116.307, lat: 39.984 }}
+        onChange={onChange}
+        onInit={onInit}
+        geocoder={async () => ({
+          province: "北京市",
+          city: "北京市",
+          address: "北京市海淀区北四环西路66号",
+        })}
+      />,
+    );
+    expect(mock.getLastInteraction()?.dragEnable).toBe(true);
+
+    await act(async () => {
+      mock.emitMoveEnd(116.31, 39.98);
+    });
+    await waitFor(() => {
+      expect(onChange).toHaveBeenCalledWith(
+        expect.objectContaining({
+          lng: 116.31,
+          lat: 39.98,
+          addr: "北京市海淀区北四环西路66号",
+          adcode: "110108",
+        }),
+        expect.anything(),
+      );
+      expect(onChange).toHaveBeenCalledTimes(1);
+    });
+    unmount();
+  });
+
+  test("handles lng,lat candidate confirm, immutable resolvePoiDetail, inline config stability, silent backfill vs onChange, Map.setPropsDefaults inheritance, and open()/close()", async () => {
+    const resolvePoiDetail = vi.fn(async (poi: PoiItem) => ({
+      ...poi,
+      location: { lng: 151.2093, lat: -33.8688 },
+      needsDetail: false,
+    }));
+    const mock = createMockMapProvider({
+      search: async q => ({
+        items: [
+          {
+            id: "sydney-1",
+            name: `${q} Google Place`,
+            address: `${q} Street`,
+            needsDetail: true,
+          },
+        ],
+      }),
+      resolvePoiDetail,
+    });
+    const loadSpy = vi.spyOn(mock.provider, "load");
+    const onMapChange = vi.fn();
+
+    function MapHarness() {
+      const [val, setVal] = useState<MapValue | null>(null);
+      const [tick, setTick] = useState(0);
+      return (
+        <div>
+          <button type="button" data-testid="rerender" onClick={() => setTick(t => t + 1)}>
+            {tick}
+          </button>
+          <Map
+            value={val}
+            onChange={next => {
+              setVal(next);
+              onMapChange(next);
+            }}
+            provider={mock.provider}
+            plugins={["AMap.Scale"]}
+            loader={{ timeoutMs: 5000 }}
+            searchDelay={0}
+          />
+          <output data-testid="coords">
+            {val ? `${val.longitude},${val.latitude},${val.name ?? ""}` : "NONE"}
+          </output>
+        </div>
+      );
+    }
+
+    const mapRender = render(<MapHarness />);
+    await waitFor(() => {
+      expect(loadSpy).toHaveBeenCalledTimes(1);
+    });
+
+    fireEvent.click(mapRender.getByTestId("rerender"));
+    await waitFor(() => {
+      expect(loadSpy).toHaveBeenCalledTimes(1);
+      expect(mock.isDestroyed()).toBe(false);
+    });
+
+    const input = mapRender.container.querySelector("input")!;
+    fireEvent.change(input, { target: { value: "116.397, 39.908" } });
+    await waitFor(() => {
+      expect(mapRender.container.querySelectorAll(".c-map__search-item")).toHaveLength(1);
+    });
+    expect(mapRender.getByTestId("coords").textContent).toBe("NONE");
+
+    fireEvent.keyDown(mapRender.container.querySelector(".c-map__search")!, { key: "Escape" });
+    expect(mapRender.container.querySelector(".c-map__search-dropdown")).toBeNull();
+
+    fireEvent.change(input, { target: { value: "120.15, 30.28" } });
+    await waitFor(() => {
+      expect(mapRender.container.querySelectorAll(".c-map__search-item")).toHaveLength(1);
+    });
+    fireEvent.keyDown(mapRender.container.querySelector(".c-map__search")!, { key: "Enter" });
+    await waitFor(() => {
+      expect(mapRender.getByTestId("coords").textContent).toContain("120.15,30.28");
+    });
+    expect(onMapChange).toHaveBeenCalledTimes(1);
+
+    fireEvent.change(input, { target: { value: "Sydney" } });
+    await waitFor(() => {
+      expect(mapRender.container.querySelector(".c-map__search-item")).not.toBeNull();
+    });
+    fireEvent.click(mapRender.container.querySelector(".c-map__search-item")!);
+    await waitFor(() => {
+      expect(resolvePoiDetail).toHaveBeenCalledTimes(1);
+      expect(mapRender.getByTestId("coords").textContent).toBe(
+        "151.2093,-33.8688,Sydney Google Place",
+      );
+    });
+    mapRender.unmount();
+
+    const defaultGeocoder = vi.fn(async (lng: number, lat: number) => ({
+      name: `POI ${lng},${lat}`,
+      address: `Road ${lng},${lat}`,
+    }));
+    const onSelectChange = vi.fn();
+    let pickerInst: MapSelectInstance | null = null;
+
+    Map.setPropsDefaults({
+      geocoder: defaultGeocoder,
+      controls: { scale: true, fullscreen: true },
+    });
+
+    try {
+      function SelectDefaultsHarness() {
+        const [val, setVal] = useState<MapValue | null>({ longitude: 116.4, latitude: 39.9 });
+        return (
+          <div>
+            <MapSelect
+              ref={inst => {
+                pickerInst = inst;
+              }}
+              value={val}
+              onChange={scoped => {
+                onSelectChange(scoped);
+                setVal(scoped);
+              }}
+              provider={mock.provider}
+              center={[121.4737, 31.2304]}
+              popupContainer={false}
+            />
+            <output data-testid="raw-has-addr">{val?.address ? "YES" : "NO"}</output>
+          </div>
+        );
+      }
+
+      const selectRender = render(<SelectDefaultsHarness />);
+      await waitFor(() => {
+        expect(selectRender.container.querySelector(".c-map-select__value")?.textContent).toBe(
+          "Road 116.4,39.9",
+        );
+      });
+      expect(defaultGeocoder).toHaveBeenCalledTimes(1);
+      expect(selectRender.getByTestId("raw-has-addr").textContent).toBe("NO");
+      expect(onSelectChange).not.toHaveBeenCalled();
+
+      act(() => {
+        pickerInst?.open();
+      });
+      await waitFor(() => {
+        expect(selectRender.container.querySelector(".c-map-select__dialog")).not.toBeNull();
+        expect(selectRender.container.querySelector(".c-map__poi-name")?.textContent).toBe(
+          "POI 116.4,39.9",
+        );
+      });
+      expect(defaultGeocoder).toHaveBeenCalledTimes(1);
+
+      const confirmBtn = Array.from(selectRender.container.querySelectorAll("button")).find(b =>
+        /确定|确认|Ok|Confirm/i.test(b.textContent || ""),
+      ) as HTMLButtonElement;
+      fireEvent.click(confirmBtn);
+      await waitFor(() => {
+        expect(selectRender.getByTestId("raw-has-addr").textContent).toBe("YES");
+        expect(onSelectChange).toHaveBeenCalledTimes(1);
+      });
+      selectRender.unmount();
+    } finally {
+      Map.setPropsDefaults({
+        geocoder: undefined,
+        controls: undefined,
+      });
+    }
+  });
+
+  test("supports pluggable locator, converts WGS-84 to vendor CRS, and resolves direct lng,lat search via geocoder", async () => {
+    const mock = createMockMapProvider();
+    const customLocator: Locator = vi.fn(async () => ({
+      lng: 116.397428,
+      lat: 39.90923,
+      coordinateType: "wgs84" as const,
+    }));
+    let mapInst: MapExpose | null = null;
+    const onChange = vi.fn();
+    const geocoder = vi.fn(async (lng: number, lat: number) => ({
+      name: `GeoName ${lng.toFixed(2)},${lat.toFixed(2)}`,
+      address: `GeoAddr ${lng.toFixed(2)},${lat.toFixed(2)}`,
+    }));
+
+    const { container, unmount } = render(
+      <Map
+        ref={inst => {
+          mapInst = inst;
+        }}
+        vendor="amap"
+        center={[116.4, 39.9]}
+        provider={mock.provider}
+        locator={customLocator}
+        geocoder={geocoder}
+        searchDelay={0}
+        onChange={onChange}
+      />,
+    );
+
+    await waitFor(() => {
+      expect(mapInst?.getMap()).toBeTruthy();
+    });
+
+    const input = container.querySelector("input")!;
+    fireEvent.change(input, { target: { value: "120.15, 30.28" } });
+    await waitFor(() => {
+      expect(container.querySelectorAll(".c-map__search-item")).toHaveLength(1);
+    });
+    fireEvent.keyDown(container.querySelector(".c-map__search")!, { key: "Enter" });
+    await waitFor(() => {
+      expect(onChange).toHaveBeenCalledWith(
+        expect.objectContaining({
+          longitude: 120.15,
+          latitude: 30.28,
+          name: "GeoName 120.15,30.28",
+          address: "GeoAddr 120.15,30.28",
+        }),
+        expect.any(Object),
+      );
+    });
+
+    await act(async () => {
+      await mapInst?.locate();
+    });
+    expect(customLocator).toHaveBeenCalledTimes(1);
+    const lastCall = onChange.mock.calls.at(-1)?.[0];
+    expect(lastCall.longitude).not.toBeCloseTo(116.397428, 4);
+    expect(Math.abs(lastCall.longitude - 116.4038)).toBeLessThan(0.01);
+
+    unmount();
+  });
+
+  test("keeps search input interactive inside click-mode Form while qqmapgl initializes, replays typed query on ready, and emits search errors once", async () => {
+    let resolveLoad!: () => void;
+    const searchSpy = vi.fn(async (q: string) => {
+      if (q === "fail") {
+        throw new Error("WebServiceAPI denied");
+      }
+      return {
+        items: [
+          {
+            id: `qq-${q}`,
+            name: `QQGL:${q}`,
+            address: `Addr:${q}`,
+            location: { lng: 116.4, lat: 39.9 },
+          },
+        ],
+      };
+    });
+    const mock = createMockMapProvider({
+      vendor: "qqmapgl",
+      onLoad: () =>
+        new Promise<void>(resolve => {
+          resolveLoad = resolve;
+        }),
+      search: searchSpy,
+    });
+
+    const onLoadError = vi.fn();
+    const { container, unmount } = render(
+      <Form editMode="click">
+        <FormItem field="loc" label="Location">
+          <Map
+            vendor="qqmapgl"
+            provider={mock.provider}
+            searchDelay={0}
+            onLoadError={onLoadError}
+          />
+        </FormItem>
+      </Form>,
+    );
+
+    const input = container.querySelector<HTMLInputElement>(".c-map__search input")!;
+    expect(input).toBeTruthy();
+    expect(input.disabled).toBe(false);
+
+    fireEvent.change(input, { target: { value: "故宫" } });
+    await waitFor(() => {
+      expect(typeof resolveLoad).toBe("function");
+    });
+    await act(async () => {
+      resolveLoad();
+    });
+
+    await waitFor(() => {
+      expect(searchSpy).toHaveBeenCalledWith(
+        "故宫",
+        expect.objectContaining({ signal: expect.any(AbortSignal) }),
+      );
+      expect(container.querySelectorAll(".c-map__search-item")).toHaveLength(1);
+    });
+
+    fireEvent.change(input, { target: { value: "fail" } });
+    await waitFor(() => {
+      expect(onLoadError).toHaveBeenCalledTimes(1);
+    });
+
+    unmount();
+  });
+
+  test("reactively updates already-mounted Map instances when Map.setPropsDefaults is called at runtime", async () => {
+    const mock = createMockMapProvider({ vendor: "qqmapgl" });
+    const statuses: string[] = [];
+    const { container, unmount } = render(
+      <Map onStatusChange={s => statuses.push(s.phase)} />,
+    );
+    expect(container.querySelector(".c-map--local")).not.toBeNull();
+
+    try {
+      act(() => {
+        Map.setPropsDefaults({
+          vendor: "qqmapgl",
+          apiKey: "demo-live-key",
+          provider: mock.provider,
+        });
+      });
+
+      await waitFor(() => {
+        expect(container.querySelector(".c-map--local")).toBeNull();
+        expect(statuses).toContain("ready");
+      });
+    } finally {
+      act(() => {
+        Map.setPropsDefaults({
+          vendor: undefined,
+          apiKey: undefined,
+          provider: undefined,
+        });
+      });
+      unmount();
+    }
+  });
+
+  test("shows placeholder and disables confirm when no location is selected in Map and MapSelect", async () => {
+    const mock = createMockMapProvider();
+    const geocoder = vi.fn(async (lng: number, lat: number) => ({
+      address: `Selected ${lng},${lat}`,
+    }));
+
+    function MapEmptyHarness() {
+      const [val, setVal] = useState<MapValue | null>(null);
+      return (
+        <div>
+          <Map
+            value={val}
+            onChange={setVal}
+            provider={mock.provider}
+            geocoder={geocoder}
+            showEditButton
+          />
+          <button type="button" data-testid="reset-map" onClick={() => setVal(null)}>
+            reset
+          </button>
+        </div>
+      );
+    }
+
+    const mapRender = render(<MapEmptyHarness />);
+    await waitFor(() => {
+      expect(mapRender.container.querySelector(".c-map__poi-address")?.textContent).toBe("请选择");
+    });
+    expect(geocoder).not.toHaveBeenCalled();
+    expect(mapRender.container.querySelector(".c-map__poi-edit-button")).toBeNull();
+
+    await act(async () => {
+      mock.emitMoveEnd(120.2, 30.3);
+    });
+    await waitFor(() => {
+      expect(mapRender.container.querySelector(".c-map__poi-address")?.textContent).toBe(
+        "Selected 120.2,30.3",
+      );
+      expect(mapRender.container.querySelector(".c-map__poi-edit-button")).not.toBeNull();
+    });
+
+    fireEvent.click(mapRender.getByTestId("reset-map"));
+    await waitFor(() => {
+      expect(mapRender.container.querySelector(".c-map__poi-address")?.textContent).toBe("请选择");
+      expect(mapRender.container.querySelector(".c-map__poi-edit-button")).toBeNull();
+    });
+    mapRender.unmount();
+
+    const selectGeocoder = vi.fn(async (lng: number, lat: number) => ({
+      address: `Picked ${lng},${lat}`,
+    }));
+    const onSelectChange = vi.fn();
+
+    function SelectEmptyHarness() {
+      const [val, setVal] = useState<MapValue | null>(null);
+      return (
+        <div>
+          <MapSelect
+            value={val}
+            onChange={scoped => {
+              onSelectChange(scoped);
+              setVal(scoped);
+            }}
+            provider={mock.provider}
+            geocoder={selectGeocoder}
+            clearable
+            emptyValue={null}
+            popupContainer={false}
+          />
+          <output data-testid="picked">{val ? val.address : "EMPTY"}</output>
+        </div>
+      );
+    }
+
+    const selectRender = render(<SelectEmptyHarness />);
+    fireEvent.click(selectRender.container.querySelector(".c-map-select__trigger")!);
+    await waitFor(() => {
+      expect(selectRender.container.querySelector(".c-map__poi-address")?.textContent).toBe(
+        "请选择",
+      );
+    });
+    expect(selectGeocoder).not.toHaveBeenCalled();
+
+    const confirmBtn = Array.from(selectRender.container.querySelectorAll("button")).find(b =>
+      /确定|确认|Ok|Confirm/i.test(b.textContent || ""),
+    ) as HTMLButtonElement;
+    expect(confirmBtn.disabled).toBe(true);
+    fireEvent.click(confirmBtn);
+    expect(onSelectChange).not.toHaveBeenCalled();
+    expect(selectRender.getByTestId("picked").textContent).toBe("EMPTY");
+
+    await act(async () => {
+      mock.emitMoveEnd(120.2, 30.3);
+    });
+    await waitFor(() => {
+      expect(selectRender.container.querySelector(".c-map__poi-address")?.textContent).toBe(
+        "Picked 120.2,30.3",
+      );
+      const liveConfirmBtn = Array.from(selectRender.container.querySelectorAll("button")).find(b =>
+        /确定|确认|Ok|Confirm/i.test(b.textContent || ""),
+      ) as HTMLButtonElement;
+      expect(liveConfirmBtn.disabled).toBe(false);
+    });
+
+    const liveConfirmBtn = Array.from(selectRender.container.querySelectorAll("button")).find(b =>
+      /确定|确认|Ok|Confirm/i.test(b.textContent || ""),
+    ) as HTMLButtonElement;
+    fireEvent.click(liveConfirmBtn);
+    await waitFor(() => {
+      expect(selectRender.getByTestId("picked").textContent).toBe("Picked 120.2,30.3");
+      expect(onSelectChange).toHaveBeenCalledTimes(1);
+    });
+
+    fireEvent.click(selectRender.container.querySelector("[data-field-clear]")!);
+    await waitFor(() => {
+      expect(selectRender.getByTestId("picked").textContent).toBe("EMPTY");
+    });
+
+    fireEvent.click(selectRender.container.querySelector(".c-map-select__trigger")!);
+    await waitFor(() => {
+      expect(selectRender.container.querySelector(".c-map__poi-address")?.textContent).toBe(
+        "请选择",
+      );
+      const reopenedConfirmBtn = Array.from(selectRender.container.querySelectorAll("button")).find(
+        b => /确定|确认|Ok|Confirm/i.test(b.textContent || ""),
+      ) as HTMLButtonElement;
+      expect(reopenedConfirmBtn.disabled).toBe(true);
+    });
+    selectRender.unmount();
+  });
+
+  test("renders FieldReference in click/dblclick modes, readPretty class, and avoids focus highlight when readOnly/disabled", async () => {
+    const val = { longitude: 121.47, latitude: 31.23, address: "Shanghai Bund" };
+
+    const clickView = render(<MapSelect value={val} editMode="click" popupContainer={false} />);
+    expect(clickView.container.querySelector(".c-field-decorator")).toBeNull();
+    expect(
+      clickView.container.querySelector(".c-field-presentation__reference-group"),
+    ).not.toBeNull();
+    expect(clickView.container.querySelector(".c-field-presentation__edit")).not.toBeNull();
+    fireEvent.click(clickView.container.querySelector(".c-field-presentation__reference")!);
+    await waitFor(() => {
+      expect(clickView.container.querySelector(".c-map-select__dialog")).not.toBeNull();
+    });
+    clickView.unmount();
+
+    const dblView = render(<MapSelect value={val} editMode="dblclick" popupContainer={false} />);
+    fireEvent.click(dblView.container.querySelector(".c-field-presentation__reference")!);
+    expect(dblView.container.querySelector(".c-map-select__dialog")).toBeNull();
+    fireEvent.doubleClick(dblView.container.querySelector(".c-field-presentation__reference")!);
+    await waitFor(() => {
+      expect(dblView.container.querySelector(".c-map-select__dialog")).not.toBeNull();
+    });
+    dblView.unmount();
+
+    const roView = render(<MapSelect value={val} readOnly />);
+    fireEvent.focus(roView.container.querySelector(".c-map-select__trigger")!);
+    expect(roView.container.querySelector(".c-field-decorator--readonly")).not.toBeNull();
+    expect(roView.container.querySelector(".c-field-decorator--focus")).toBeNull();
+    roView.unmount();
+
+    const prettyView = render(<MapSelect value={val} readPretty size="lg" />);
+    expect(prettyView.container.querySelector(".c-field-presentation__read--size-lg")).not.toBeNull();
+    prettyView.unmount();
+  });
+
+  test("renders empty POI class and dialog footer clear button that resets draft or clears committed value", async () => {
+    const mock = createMockMapProvider();
+    const onClear = vi.fn();
+
+    function DialogClearHarness() {
+      const [current, setCurrent] = useState<MapValue | null>(null);
+      return (
+        <div>
+          <MapSelect
+            value={current}
+            onChange={setCurrent}
+            onClear={onClear}
+            editMode="click"
+            clearable
+            emptyValue={null}
+            provider={mock.provider}
+            geocoder={async (lng, lat) => ({ address: `Draft ${lng},${lat}` })}
+            popupContainer={false}
+          />
+          <output data-testid="dialog-val">{current ? current.address : "EMPTY"}</output>
+        </div>
+      );
+    }
+
+    const view = render(<DialogClearHarness />);
+    fireEvent.click(view.container.querySelector(".c-field-presentation__reference")!);
+    await waitFor(() => {
+      expect(view.container.querySelector(".c-map__poi--empty")).not.toBeNull();
+    });
+    expect(view.container.querySelector(".c-map-select__dialog-clear")).toBeNull();
+
+    await act(async () => {
+      mock.emitMoveEnd(120.2, 30.3);
+    });
+    await waitFor(() => {
+      expect(view.container.querySelector(".c-map__poi--empty")).toBeNull();
+      expect(view.container.querySelector(".c-map-select__dialog-clear")).not.toBeNull();
+    });
+
+    fireEvent.click(view.container.querySelector(".c-map-select__dialog-clear")!);
+    await waitFor(() => {
+      expect(view.container.querySelector(".c-map-select__dialog")).not.toBeNull();
+      expect(view.container.querySelector(".c-map__poi--empty")).not.toBeNull();
+      expect(view.container.querySelector(".c-map__poi-address")?.textContent).toBe("请选择");
+      expect(view.container.querySelector(".c-map-select__dialog-clear")).toBeNull();
+    });
+    expect(onClear).not.toHaveBeenCalled();
+
+    await act(async () => {
+      mock.emitMoveEnd(121.47, 31.23);
+    });
+    await waitFor(() => {
+      expect(view.container.querySelector(".c-map-select__dialog-clear")).not.toBeNull();
+    });
+    const confirmBtn = Array.from(view.container.querySelectorAll("button")).find(b =>
+      /确定|确认|Ok|Confirm/i.test(b.textContent || ""),
+    ) as HTMLButtonElement;
+    fireEvent.click(confirmBtn);
+    await waitFor(() => {
+      expect(view.getByTestId("dialog-val").textContent).toBe("Draft 121.47,31.23");
+    });
+
+    fireEvent.click(view.container.querySelector(".c-field-presentation__reference")!);
+    await waitFor(() => {
+      expect(view.container.querySelector(".c-map-select__dialog-clear")).not.toBeNull();
+    });
+    fireEvent.click(view.container.querySelector(".c-map-select__dialog-clear")!);
+    await waitFor(() => {
+      expect(view.getByTestId("dialog-val").textContent).toBe("EMPTY");
+      expect(onClear).toHaveBeenCalledTimes(1);
+      expect(view.container.querySelector(".c-map-select__dialog")).toBeNull();
+    });
     view.unmount();
-    await act(async()=>requests[3].success(point));
-    expect(changed).toHaveBeenCalledTimes(1);
-  }finally{
-    if(original)Object.defineProperty(navigator,"geolocation",original);
-    else Reflect.deleteProperty(navigator,"geolocation");
-  }
-});
-it("confirms only the edited address and starts a new draft from the controlled value on reopen",()=>{
-  const change=vi.fn();
-  const view=render(<CedarMap value={{street:"Old",tenant:5}} valueKeyScope={["address"]} valueKeyAlias={{address:"street"}}
-    onValueChange={change} showEditAddressButton popupContainer={false}/>);
-  const edit=view.getByRole("button",{name:"编辑地址"});
-  fireEvent.click(edit);
-  const draft=view.getByRole("textbox",{name:"编辑地址"}) as HTMLTextAreaElement;
-  expect(draft.value).toBe("Old");
-  fireEvent.change(draft,{target:{value:"New"}});
-  fireEvent.click(view.getByRole("button",{name:"确定"}));
-  expect(change).toHaveBeenCalledWith({street:"New",tenant:5});
-  expect(view.getByText("Old")).toBeTruthy();
-  fireEvent.click(edit);
-  expect((view.getByRole("textbox",{name:"编辑地址"}) as HTMLTextAreaElement).value).toBe("Old");
-  fireEvent.click(view.getByRole("button",{name:"取消"}));
-  expect(change).toHaveBeenCalledTimes(1);
-});
-it("ignores late GIS suggestions and preserves zero longitude and typed coordinates",async()=>{
-  const a=adapter(),change=vi.fn(),init=vi.fn();
-  let late!:(value:unknown)=>void;
-  const get=vi.fn().mockImplementationOnce(()=>new Promise(resolve=>{late=resolve;}))
-    .mockResolvedValue({data:[{name:"Station",address:"Entrance",lng:0,lat:10}]});
-  const view=render(<CedarMap sdk={a.sdk} fetch={{get,post:vi.fn()}} enableGisSearch basePath="/office" value={{longitude:0,latitude:42}}
-    onValueChange={change} onInit={init}/>);
-  await waitFor(()=>expect(init).toHaveBeenCalledTimes(1));
-  const input=view.getByRole("textbox");
-  fireEvent.change(input,{target:{value:"old"}});
-  fireEvent.change(input,{target:{value:"station"}});
-  const station=await view.findByRole("button",{name:/Station/});
-  expect(get.mock.lastCall).toEqual(["/office/gis/v2/in/map/suggest",{params:{keywords:"station",location:"0.000000,42.000000"}}]);
-  await act(async()=>late({data:[]}));
-  await act(async()=>fireEvent.click(station));
-  expect(change.mock.lastCall?.[0]).toMatchObject({address:"Entrance",longitude:0,latitude:10});
-  await act(async()=>fireEvent.change(input,{target:{value:"-3, 0"}}));
-  expect(change.mock.lastCall?.[0]).toMatchObject({address:"-3,0",longitude:-3,latitude:0});
-  expect(get).toHaveBeenCalledTimes(2);
-  expect(view.getByRole("button",{name:/-3,0/})).toBeTruthy();
-  view.rerender(<CedarMap value={{longitude:0,latitude:42}}/>);
-  expect(view.queryByRole("button",{name:/-3,0/})).toBeNull();
-  expect(view.getByRole("status").textContent).toContain("地图服务未配置");
-  expect((input as HTMLInputElement).value).toBe("");
-});
+  });
 
-it("invalidates results when switching search providers without recreating the map", async () => {
-  const a = adapter();
-  const sdkSearch = vi.fn<(_query: string, complete: MapSdkSearchCompletion) => void>();
-  a.sdk.SearchService = class extends a.sdk.SearchService { search = sdkSearch; };
-  let resolveLate!: (results: unknown) => void;
-  const late = new Promise(resolve => { resolveLate = resolve; });
-  const get = vi.fn()
-    .mockResolvedValueOnce({data:[{name:"Previously shown",lng:0,lat:10}]})
-    .mockReturnValueOnce(late);
-  const fetch = {get, post:vi.fn()};
-  const value = {longitude:0, latitude:42, address:"Original"};
-  const error = vi.fn();
-  const map = (enableGisSearch: boolean) => <CedarMap sdk={a.sdk} value={value}
-    enableGisSearch={enableGisSearch} fetch={fetch} onError={error} />;
-  const view = render(map(true));
-  const input = view.getByRole("textbox") as HTMLInputElement;
-  await waitFor(() => expect(input.disabled).toBe(false));
-  fireEvent.change(input, {target:{value:"shown"}});
-  await view.findByRole("button", {name:"Previously shown"});
+  test("coalesces rapid moveEnd bursts into a single trailing geocode request while emitting all onMoveEnd events", async () => {
+    const mock = createMockMapProvider();
+    const onMoveEnd = vi.fn();
+    const onChange = vi.fn();
+    const geocoder = vi.fn(async (lng: number, lat: number) => ({
+      address: `Addr ${lng},${lat}`,
+    }));
 
-  view.rerender(map(false));
-  expect(view.queryByRole("button", {name:"Previously shown"})).toBeNull();
-  expect(input.value).toBe("shown");
-  fireEvent.change(input, {target:{value:"old sdk"}});
-  expect(sdkSearch).toHaveBeenCalledExactlyOnceWith("old sdk", expect.any(Function));
-  view.rerender(map(true));
-  await act(async () => sdkSearch.mock.calls[0][1]({list:[{name:"Stale SDK"}]}, "success"));
-  expect(view.queryByRole("button", {name:"Stale SDK"})).toBeNull();
+    const onInit = vi.fn();
+    const { unmount } = render(
+      <Map
+        defaultValue={{ longitude: 116.4, latitude: 39.9, address: "Start" }}
+        provider={mock.provider}
+        geocoder={geocoder}
+        onInit={onInit}
+        onMoveEnd={onMoveEnd}
+        onChange={onChange}
+      />,
+    );
 
-  fireEvent.change(input, {target:{value:"old gis"}});
-  view.rerender(map(false));
-  await act(async () => resolveLate({data:[{name:"Stale GIS",lng:0,lat:10}]}));
-  expect(view.queryByRole("button", {name:"Stale GIS"})).toBeNull();
-  expect(error).not.toHaveBeenCalled();
-  fireEvent.change(input, {target:{value:"current sdk"}});
-  await act(async () => sdkSearch.mock.calls[1][1]({list:[{name:"Current SDK"}]}, "success"));
-  expect(view.getByRole("button", {name:"Current SDK"})).toBeTruthy();
-  expect(a.init).toHaveBeenCalledTimes(1);
-  expect(a.destroy).not.toHaveBeenCalled();
-});
+    await waitFor(() => {
+      expect(onInit).toHaveBeenCalled();
+    });
+    geocoder.mockClear();
 
-it("discards unfinished place selection on a provider switch and preserves independent drag geocoding", async () => {
-  const a = adapter();
-  let resolvePlace!: () => void;
-  let resolveDrag!: (result: {address:string}) => void;
-  const placeDetail = new Promise<void>(resolve => { resolvePlace = resolve; });
-  const dragAddress = new Promise<{address:string}>(resolve => { resolveDrag = resolve; });
-  const sdkSearch = vi.fn<(_query: string, complete: MapSdkSearchCompletion) => void>();
-  a.sdk.SearchService = class extends a.sdk.SearchService { search = sdkSearch; };
-  const value = {longitude:1, latitude:2};
-  const change = vi.fn(), error = vi.fn(), loaded = vi.fn();
-  const map = (enableGisSearch: boolean) => <CedarMap sdk={a.sdk} value={value}
-    enableGisSearch={enableGisSearch} onValueChange={change} onError={error} onLoadedAddress={loaded} />;
-  const view = render(map(false));
-  const input = view.getByRole("textbox") as HTMLInputElement;
-  await waitFor(() => expect(input.disabled).toBe(false));
-  fireEvent.change(input, {target:{value:"depot"}});
-  await act(async () => sdkSearch.mock.calls[0][1]({list:[{
-    name:"Depot", longitude:6, latitude:7, updatePlaceDetail:() => placeDetail,
-  }]}, "success"));
-  fireEvent.click(view.getByRole("button", {name:"Depot"}));
-  view.rerender(map(true));
-  await act(async () => resolvePlace());
-  expect(a.geocode.mock.calls).toEqual([[1,2]]);
-  expect(change).not.toHaveBeenCalled();
-  expect(error).not.toHaveBeenCalled();
+    await act(async () => {
+      mock.emitMoveEnd(120.1, 30.1);
+      mock.emitMoveEnd(120.2, 30.2);
+      mock.emitMoveEnd(120.3, 30.3);
+      mock.emitMoveEnd(120.4, 30.4);
+    });
 
-  a.geocode.mockReturnValueOnce(dragAddress);
-  await act(async () => a.drag(5,8));
-  view.rerender(map(false));
-  expect(loaded).not.toHaveBeenCalled();
-  await act(async () => resolveDrag({address:"Dragged center"}));
-  expect(loaded).toHaveBeenCalledTimes(1);
-  expect(change).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({longitude:5, latitude:8, address:"Dragged center"}));
-});
+    expect(onMoveEnd).toHaveBeenCalledTimes(4);
+    expect(geocoder).not.toHaveBeenCalled();
 
-it("keeps property factories independent and applies defaults through both public components",()=>{
-  expect(mapProps.valueKeyScope.default()).not.toBe(mapProps.valueKeyScope.default());
-  expect(mapProps.valueKeyAlias.default()).toEqual(Object.fromEntries(mapProps.valueKeyScope.default().map(key=>[key,key])));
-  expect(mapSelectProps.mapStyle.default()).not.toBe(mapSelectProps.mapStyle.default());
-  CedarMap.setPropsDefaults({showMapTips:false});
-  CedarMap.Select.setPropsDefaults({disabled:true});
-  try {
-    const page=render(<><CedarMap value={{}}/><MapSelect value={{}}/></>);
-    expect(page.container.querySelector(".map-tips")).toBeNull();
-    expect(page.getByRole("button").getAttribute("aria-disabled")).toBe("true");
-    page.rerender(<><CedarMap showMapTips value={{}}/><MapSelect disabled={false} value={{}}/></>);
-    expect(page.container.querySelector(".map-tips")).toBeTruthy();
-    expect(page.getByRole("button").hasAttribute("aria-disabled")).toBe(false);
-  } finally {
-    CedarMap.setPropsDefaults({showMapTips:undefined});
-    MapSelect.setPropsDefaults({disabled:undefined});
-  }
-});
+    await waitFor(() => {
+      expect(geocoder).toHaveBeenCalledTimes(1);
+      expect(geocoder).toHaveBeenCalledWith(
+        120.4,
+        30.4,
+        expect.objectContaining({ signal: expect.any(AbortSignal) }),
+      );
+      expect(onChange).toHaveBeenCalledTimes(1);
+    });
 
-it("passes the selected field scope to the map inside the picker", async () => {
-  const a = adapter(), init = vi.fn(), changed = vi.fn();
-  const value = {x:0,y:20,street:"Original",name:"Order label",tenant:4};
-  const view = render(<MapSelect sdk={a.sdk} value={value} valueKeyScope={["longitude","latitude","address"]}
-    valueKeyAlias={{longitude:"x",latitude:"y",address:"street"}} popupContainer={false}
-    onInit={init} onValueChange={changed}/>);
-  fireEvent.click(view.getByRole("button", {name:"请选择"}));
-  await waitFor(() => expect(init).toHaveBeenCalledTimes(1));
-  expect(init.mock.calls[0][0]).toEqual({x:0,y:20,street:"Original"});
-  await act(async () => a.drag(5,6));
-  fireEvent.click(view.getByRole("button", {name:"确定"}));
-  expect(changed).toHaveBeenCalledExactlyOnceWith({...value,x:5,y:6,street:"5,6"});
-});
+    unmount();
+  });
 
-it("keeps form validation and error descriptions on the address field",()=>{
-  const notify=vi.fn();
-  const field=(invalid:boolean)=><FormFieldContext.Provider value={{status: invalid ? "danger" : undefined,descriptionId:invalid ? "error" : undefined,notify}}>
-    <MapSelect value={{address:"Depot"}} aria-describedby="help" popupContainer={false}/>
-  </FormFieldContext.Provider>;
-  const page=render(field(true)), trigger=page.getByRole("button");
-  expect(trigger.getAttribute("aria-describedby")).toBe("help error");
-  expect(trigger.getAttribute("aria-invalid")).toBe("true");
-  fireEvent.focus(trigger);
-  expect(notify).toHaveBeenCalledWith("focus");
-  fireEvent.keyDown(trigger,{key:"Enter"});
-  const search=page.getByRole("textbox");
-  notify.mockClear();
-  fireEvent.focus(search);
-  expect(notify).not.toHaveBeenCalled();
-  expect(search.getAttribute("aria-describedby")).toBeNull();
-  expect(search.getAttribute("aria-invalid")).toBeNull();
-  page.rerender(field(false));
-  expect(trigger.getAttribute("aria-describedby")).toBe("help");
-});
-it("releases confirmation when the SDK changes during a drag and ignores the obsolete address",async()=>{
-  const first=adapter(),second=adapter(),init=vi.fn(),loaded=vi.fn(),change=vi.fn();
-  const value={longitude:1,latitude:2,address:"Original"};
-  const ref=createRef<MapSelectInstance>();
-  const picker=(sdk:MapSdk)=><MapSelect ref={ref} sdk={sdk} value={value} onInit={init} onLoadedAddress={loaded} onValueChange={change}/>;
-  const view=render(picker(first.sdk));
-  fireEvent.click(view.getByRole("button",{name:"请选择"}));
-  await waitFor(()=>expect(init).toHaveBeenCalledTimes(1));
-  let resolve!:(data:{address:string})=>void;
-  first.geocode.mockImplementationOnce(()=>new Promise(done=>{resolve=done;}));
-  await act(async()=>first.drag(5,6));
-  const confirm=view.getByRole("button",{name:"确定"}) as HTMLButtonElement;
-  expect(confirm.disabled).toBe(true);
-  view.rerender(picker(second.sdk));
-  await waitFor(()=>expect(init).toHaveBeenCalledTimes(2));
-  expect(confirm.disabled).toBe(false);
-  await act(async()=>resolve({address:"Obsolete"}));
-  expect(loaded).toHaveBeenCalledTimes(1);
-  fireEvent.click(confirm);
-  expect(change).toHaveBeenCalledWith(expect.objectContaining(value));
-  expect(ref.current).toBe(view.getByRole("button",{name:"请选择"}));
-  view.unmount();
-  expect(ref.current).toBeNull();
+  test("cancels pending moveEnd geocode when locate fires immediately after user moveEnd", async () => {
+    const mock = createMockMapProvider();
+    const geocoder = vi.fn(async (lng: number, lat: number) => ({
+      address: `Locate ${lng},${lat}`,
+    }));
+    const locator: Locator = async () => ({ lng: 121.47, lat: 31.23, coordinateType: "gcj02" });
+    let mapInst: MapExpose | null = null;
+
+    const onInit = vi.fn();
+    const { unmount } = render(
+      <Map
+        ref={inst => {
+          mapInst = inst;
+        }}
+        defaultValue={{ longitude: 116.4, latitude: 39.9, address: "Start" }}
+        provider={mock.provider}
+        locator={locator}
+        geocoder={geocoder}
+        onInit={onInit}
+      />,
+    );
+
+    await waitFor(() => {
+      expect(onInit).toHaveBeenCalled();
+    });
+    geocoder.mockClear();
+
+    await act(async () => {
+      mock.emitMoveEnd(121.47, 31.23);
+      await mapInst?.locate();
+    });
+    await new Promise(r => setTimeout(r, 160));
+
+    expect(geocoder).toHaveBeenCalledTimes(1);
+    expect(geocoder).toHaveBeenCalledWith(
+      121.47,
+      31.23,
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
+    unmount();
+  });
+
+  test("keeps programmatic guard active after ResizeObserver autoResize so delayed moveEnd does not trigger geocode", async () => {
+    const origRO = globalThis.ResizeObserver;
+    let resizeCallback: ResizeObserverCallback | undefined;
+    globalThis.ResizeObserver = class {
+      constructor(cb: ResizeObserverCallback) {
+        resizeCallback = cb;
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    } as unknown as typeof ResizeObserver;
+
+    try {
+      const mock = createMockMapProvider();
+      const geocoder = vi.fn(async (lng: number, lat: number) => ({
+        address: `Resized ${lng},${lat}`,
+      }));
+      const onInit = vi.fn();
+
+      const { unmount } = render(
+        <Map
+          defaultValue={{ longitude: 116.4, latitude: 39.9, address: "Start" }}
+          provider={mock.provider}
+          geocoder={geocoder}
+          onInit={onInit}
+        />,
+      );
+
+      await waitFor(() => {
+        expect(onInit).toHaveBeenCalled();
+      });
+      geocoder.mockClear();
+
+      await act(async () => {
+        resizeCallback?.(
+          [{ contentRect: { width: 640, height: 320 } } as ResizeObserverEntry],
+          {} as ResizeObserver,
+        );
+      });
+      await new Promise(r => setTimeout(r, 40));
+      await act(async () => {
+        mock.emitMoveEnd(116.42, 39.92);
+      });
+      await new Promise(r => setTimeout(r, 160));
+
+      expect(mock.getResizeCount()).toBeGreaterThanOrEqual(1);
+      expect(geocoder).not.toHaveBeenCalled();
+      unmount();
+    } finally {
+      globalThis.ResizeObserver = origRO;
+    }
+  });
+
+  test("treats value=undefined as uncontrolled, keeps value=null strictly controlled, clears defined->undefined, and warns on missing onChange", async () => {
+    const mock = createMockMapProvider();
+    const { container, unmount } = render(
+      <MapSelect
+        value={undefined}
+        provider={mock.provider}
+        geocoder={async (lng, lat) => ({ address: `Free ${lng},${lat}` })}
+        popupContainer={false}
+      />,
+    );
+    fireEvent.click(container.querySelector(".c-map-select__trigger")!);
+    await waitFor(() => expect(document.querySelector(".c-map")).not.toBeNull());
+    await act(async () => {
+      mock.emitMoveEnd(116.45, 39.92);
+    });
+    await new Promise(r => setTimeout(r, 150));
+    await waitFor(() => {
+      expect(document.querySelector(".c-map__poi-address")?.textContent).toContain("Free 116.45,39.92");
+    });
+    const confirmBtn = Array.from(document.querySelectorAll("button")).find(b =>
+      /确定|Ok|Confirm/i.test(b.textContent ?? ""),
+    );
+    fireEvent.click(confirmBtn!);
+    await waitFor(() => {
+      expect(container.querySelector(".c-map-select__value")?.textContent).toBe("Free 116.45,39.92");
+    });
+    unmount();
+
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const r2 = render(
+        <MapSelect
+          value={{ longitude: 116.4, latitude: 39.9, address: "Pinned" }}
+          clearable
+          emptyValue={null}
+        />,
+      );
+      expect(r2.container.querySelector(".c-map-select__value")?.textContent).toBe("Pinned");
+      expect(warnSpy).toHaveBeenCalledTimes(1);
+      r2.rerender(<MapSelect value={null} clearable emptyValue={null} />);
+      expect(r2.container.querySelector(".c-map-select__value")?.textContent).toBe("请选择");
+      r2.rerender(<MapSelect value={undefined} clearable emptyValue={null} />);
+      expect(r2.container.querySelector(".c-map-select__value")?.textContent).toBe("请选择");
+      r2.unmount();
+
+      warnSpy.mockClear();
+      const r3 = render(<Map value={null} />);
+      expect(warnSpy).toHaveBeenCalledTimes(1);
+      r3.unmount();
+    } finally {
+      warnSpy.mockRestore();
+    }
+  });
 });

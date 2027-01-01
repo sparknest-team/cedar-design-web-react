@@ -19,7 +19,7 @@ export default function ColOrder() {
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
         <CSwitch
           value={reverse}
-          onValueChange={(value) => setReverse(Boolean(value))}
+          onChange={(value) => setReverse(Boolean(value))}
           aria-label="Reverse order"
         />
         <span>Reverse order</span>

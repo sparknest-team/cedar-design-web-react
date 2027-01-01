@@ -10,19 +10,19 @@ export default function ButtonGroupContent() {
       <CSpace wrap>
         <CCheckbox
           checked={stacked}
-          onValueChange={(next) => setStacked(next === true)}
+          onChange={(next) => setStacked(next === true)}
         >
           Stacked labels
         </CCheckbox>
         <CCheckbox
           checked={vertical}
-          onValueChange={(next) => setVertical(next === true)}
+          onChange={(next) => setVertical(next === true)}
         >
           Vertical group
         </CCheckbox>
         <CCheckbox
           checked={loading}
-          onValueChange={(next) => setLoading(next === true)}
+          onChange={(next) => setLoading(next === true)}
         >
           Load first action
         </CCheckbox>

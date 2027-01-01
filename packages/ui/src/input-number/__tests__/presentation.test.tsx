@@ -9,7 +9,7 @@ afterEach(cleanup);
 it("can commit a draft from the input callback before React renders", () => {
   const update = vi.fn(), commit = vi.fn();
   let input: HTMLInputElement;
-  render(<InputNumber defaultValue={3} max={10} onValueChange={update} onCommit={commit}
+  render(<InputNumber defaultValue={3} max={10} onChange={(val) => update(val)} onCommit={commit}
     onInput={() => input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }))} />);
   input = screen.getByRole<HTMLInputElement>("spinbutton");
   fireEvent.change(input, { target: { value: "12" } });
@@ -22,7 +22,7 @@ it.each(["enter", "blur", "popup"])("commits the latest typed number immediately
   const change = vi.fn(), commit = vi.fn();
   const guard = vi.fn(() => true);
   render(<InputNumber defaultValue={3} max={10} editMode={action === "popup" ? "click" : "direct"}
-    defaultOpen={action === "popup"} beforeCommit={guard} onValueChange={change} onCommit={commit} />);
+    defaultOpen={action === "popup"} beforeCommit={guard} onChange={(val) => change(val)} onCommit={commit} />);
   const input = screen.getByRole<HTMLInputElement>("spinbutton");
   await act(async () => {
     fireEvent.change(input, { target: { value: "12" } });
@@ -42,7 +42,7 @@ it.each(["enter", "blur", "popup"])("commits the latest typed number immediately
 it.each([false, true])("steps through the latest candidate within a batch (controlled=%s)", controlled => {
   const changed = vi.fn(), stepped = vi.fn();
   render(<InputNumber defaultValue={3} value={controlled ? 3 : undefined} max={5}
-    onValueChange={changed} onStep={stepped} />);
+    onChange={(val) => changed(val)} onStep={stepped} />);
   const field = screen.getByRole<HTMLInputElement>("spinbutton");
   act(() => {
     fireEvent.keyDown(field, { key: "ArrowUp" });
@@ -58,7 +58,7 @@ it.each([false, true])("steps through the latest candidate within a batch (contr
 
 it("publishes an immediate reversal to the original uncontrolled value", () => {
   const changed = vi.fn();
-  render(<InputNumber defaultValue={3} onValueChange={changed} />);
+  render(<InputNumber defaultValue={3} onChange={(val) => changed(val)} />);
   const field = screen.getByRole<HTMLInputElement>("spinbutton");
   act(() => {
     fireEvent.keyDown(field, { key: "ArrowUp" });
@@ -83,9 +83,9 @@ it("preserves an uncontrolled value when switching into read-only presentation",
 it("cancels typed drafts, validates a clamped candidate, retries and commits it once", async () => {
   let resolve: ((allowed?:boolean)=>void) | undefined;
   const guard = vi.fn((_payload:unknown, done:(allowed?:boolean)=>void) => {resolve=done;});
-  const update = vi.fn(), changed = vi.fn(), committed = vi.fn();
+  const changed = vi.fn(), committed = vi.fn();
   render(<InputNumber editMode="click" defaultOpen defaultValue={2} max={10} mode="input"
-    beforeCommit={guard} onValueChange={update} onChange={changed} onCommit={committed}/>);
+    beforeCommit={guard} onChange={(val) => changed(val)} onCommit={committed}/>);
   let field = await screen.findByRole("spinbutton") as HTMLInputElement;
   fireEvent.change(field,{target:{value:"8"}});
   fireEvent.keyDown(field,{key:"Escape"});
@@ -102,8 +102,6 @@ it("cancels typed drafts, validates a clamped candidate, retries and commits it 
   expect(changed).not.toHaveBeenCalled();
   fireEvent.click(within(screen.getByRole("dialog")).getAllByRole("button").at(-1)!);
   await act(async () => resolve?.());
-  expect(update).toHaveBeenCalledExactlyOnceWith(10);
-  expect(update).toHaveBeenCalledBefore(changed);
   expect(changed.mock.calls.map(c=>c[0])).toEqual([10]);
   expect(committed.mock.calls.map(c=>c[0])).toEqual([10]);
   expect(screen.queryByRole("dialog")).toBeNull();
@@ -111,7 +109,7 @@ it("cancels typed drafts, validates a clamped candidate, retries and commits it 
 it("commits an undefined clear once while leaving the saved value untouched during editing", async () => {
   const changed = vi.fn();
   render(<InputNumber editMode="click" defaultValue={4} defaultOpen mode="input" clearable
-    renderClearIcon={({buttonProps}) => <button {...buttonProps}>Erase draft</button>} onChange={changed}/>);
+    renderClearIcon={({buttonProps}) => <button {...buttonProps}>Erase draft</button>} onChange={(val) => changed(val)}/>);
   fireEvent.click(await screen.findByText("Erase draft"));
   expect((screen.getByRole("spinbutton") as HTMLInputElement).value).toBe("");
   expect(changed).not.toHaveBeenCalled();
@@ -141,7 +139,7 @@ it("passes form and validation attributes to the direct and popup editors", () =
 
 it("leaves shortcuts in a nested dialog to that dialog", () => {
   const changed = vi.fn();
-  render(<InputNumber editMode="click" defaultOpen defaultValue={2} onChange={changed}
+  render(<InputNumber editMode="click" defaultOpen defaultValue={2} onChange={(val) => changed(val)}
     suffix={<div role="dialog" aria-label="Lookup"><input aria-label="Lookup text" /></div>} />);
   const field = screen.getByRole("spinbutton");
   fireEvent.change(field, {target: {value: "7"}});
@@ -185,7 +183,7 @@ it("updates the whole numeric field namespace without replacing the focused draf
 it("proposes numeric input and steps through the public field while the owner controls the value", () => {
   const update = vi.fn(), step = vi.fn();
   render(<InputNumber editMode="direct" value={2} max={10} modelEvent="input"
-    onValueChange={update} onStep={step} plus="Increase quantity"/>);
+    onChange={(val) => update(val)} onStep={step} plus="Increase quantity"/>);
   const field = screen.getByRole<HTMLInputElement>("spinbutton");
   fireEvent.change(field, {target: {value: "-"}});
   expect(update).not.toHaveBeenCalled();
@@ -204,7 +202,7 @@ it("reports direct approval errors and restores the saved number before retrying
   const cause = new Error("Quantity unavailable");
   const guard = vi.fn().mockRejectedValueOnce(cause).mockResolvedValueOnce(true);
   const notify = vi.fn(), update = vi.fn();
-  render(<InputNumber defaultValue={2} beforeCommit={guard} onCommitError={notify} onValueChange={update} />);
+  render(<InputNumber defaultValue={2} beforeCommit={guard} onCommitError={notify} onChange={(val) => update(val)} />);
   const input = screen.getByRole<HTMLInputElement>("spinbutton");
   fireEvent.change(input, {target: {value: "7"}});
   await act(async () => { fireEvent.keyDown(input, {key: "Enter"}); });
@@ -221,7 +219,7 @@ it("shows a deferred approval error in the panel and retries the same draft", as
   const guard = vi.fn().mockRejectedValueOnce(cause).mockResolvedValueOnce(true);
   const notify = vi.fn(), update = vi.fn();
   render(<InputNumber editMode="click" defaultOpen defaultValue={2}
-    beforeCommit={guard} onCommitError={notify} onValueChange={update} />);
+    beforeCommit={guard} onCommitError={notify} onChange={(val) => update(val)} />);
   const input = await screen.findByRole<HTMLInputElement>("spinbutton");
   fireEvent.change(input, {target: {value: "7"}});
   await act(async () => { fireEvent.keyDown(input, {key: "Enter"}); });
@@ -241,7 +239,7 @@ it("clears the deferred draft from the panel footer before confirming", () => {
   const update = vi.fn();
   const empty = vi.fn(() => null);
   render(<InputNumber editMode="click" defaultOpen clearable emptyValue={empty} value={4}
-    renderClearIcon={({buttonProps}) => <button {...buttonProps} aria-label="Erase input">Erase input</button>} onValueChange={update} />);
+    renderClearIcon={({buttonProps}) => <button {...buttonProps} aria-label="Erase input">Erase input</button>} onChange={(val) => update(val)} />);
   const panel = screen.getByRole("dialog");
   const input = within(panel).getByRole<HTMLInputElement>("spinbutton");
   fireEvent.change(input, {target: {value: "12."}});
@@ -256,7 +254,7 @@ it("clears the deferred draft from the panel footer before confirming", () => {
 it("discards uncommitted text when footer clear resolves to the existing default", () => {
   const update = vi.fn();
   render(<InputNumber editMode="click" defaultOpen clearable defaultValue={4}
-    renderClearIcon={({buttonProps}) => <button {...buttonProps} aria-label="Erase input">Erase input</button>} onValueChange={update} />);
+    renderClearIcon={({buttonProps}) => <button {...buttonProps} aria-label="Erase input">Erase input</button>} onChange={(val) => update(val)} />);
   const panel = screen.getByRole("dialog");
   const input = within(panel).getByRole<HTMLInputElement>("spinbutton");
   fireEvent.change(input, {target: {value: "27"}});
@@ -269,7 +267,7 @@ it("discards uncommitted text when footer clear resolves to the existing default
 
 it("does not consume Enter during numeric composition in a deferred editor", () => {
   const update = vi.fn();
-  render(<InputNumber editMode="click" defaultOpen defaultValue={4} mode="input" onValueChange={update} />);
+  render(<InputNumber editMode="click" defaultOpen defaultValue={4} mode="input" onChange={(val) => update(val)} />);
   const input = screen.getByRole<HTMLInputElement>("spinbutton");
   fireEvent.compositionStart(input);
   fireEvent.change(input, {target: {value: "12"}});
@@ -332,7 +330,7 @@ it("confirms the latest numeric steps even before the popup renders them", async
   const values = vi.fn(), commits = vi.fn();
   const guard = vi.fn(() => true);
   render(<InputNumber editMode="click" defaultOpen defaultValue={3} max={5}
-    beforeCommit={guard} onValueChange={values} onCommit={commits} />);
+    beforeCommit={guard} onChange={(val) => values(val)} onCommit={commits} />);
   const input = screen.getByRole("spinbutton");
 
   await act(async () => {
@@ -351,7 +349,7 @@ it("confirms the latest numeric steps even before the popup renders them", async
 
 it("keeps an immediate reversal to the original value in the popup draft", () => {
   const values = vi.fn();
-  render(<InputNumber editMode="click" defaultOpen defaultValue={3} onValueChange={values} />);
+  render(<InputNumber editMode="click" defaultOpen defaultValue={3} onChange={(val) => values(val)} />);
   const input = screen.getByRole<HTMLInputElement>("spinbutton");
 
   act(() => {
@@ -364,7 +362,7 @@ it("keeps an immediate reversal to the original value in the popup draft", () =>
 
 it("keeps a typed reversal when stepping and blurring within one popup batch", async () => {
   const values = vi.fn();
-  render(<InputNumber editMode="click" defaultOpen defaultValue={3} onValueChange={values} />);
+  render(<InputNumber editMode="click" defaultOpen defaultValue={3} onChange={(val) => values(val)} />);
   const input = screen.getByRole<HTMLInputElement>("spinbutton");
 
   act(() => {
@@ -390,7 +388,7 @@ it.each([false, true])("ignores queued edits and stepping after cancellation (co
   const openChanged = vi.fn();
   render(<InputNumber aria-label="Quantity" editMode="click" defaultOpen open={controlled ? true : undefined}
     defaultValue={5} plus="Add" parser={parsed} onKeyDown={keyed} onPaste={pasted}
-    onOpenChange={openChanged} onValueChange={changed} />);
+    onOpenChange={openChanged} onChange={(val) => changed(val)} />);
   const dialog = within(screen.getByRole("dialog"));
   const input = dialog.getByRole<HTMLInputElement>("spinbutton");
   const step = dialog.getByText("Add").closest("button")!;
@@ -423,7 +421,7 @@ it("retires a held step when the owner ignores the cancellation request", async 
   try {
     const changed = vi.fn();
     render(<InputNumber aria-label="Quantity" editMode="click" open defaultValue={5} plus="Add"
-      onValueChange={changed} />);
+      onChange={(val) => changed(val)} />);
     const first = screen.getByRole<HTMLInputElement>("spinbutton");
     const button = screen.getByText("Add").closest("button")!;
     const pointer = new MouseEvent("pointerdown", { button: 0, bubbles: true, cancelable: true });

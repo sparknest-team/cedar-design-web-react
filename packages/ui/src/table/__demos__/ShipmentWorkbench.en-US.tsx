@@ -131,7 +131,7 @@ export default function ShipmentWorkbench() {
             placeholder="Search tasks or departments"
             clearable
             value={draft.keyword}
-            onValueChange={(value) =>
+            onChange={(value) =>
               setDraft({ ...draft, keyword: String(value ?? "") })
             }
           />
@@ -141,7 +141,7 @@ export default function ShipmentWorkbench() {
             editMode="direct"
             options={options}
             value={draft.status}
-            onValueChange={(value) =>
+            onChange={(value) =>
               setDraft({ ...draft, status: String(value ?? "All") })
             }
           />

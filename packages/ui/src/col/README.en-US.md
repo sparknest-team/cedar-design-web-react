@@ -9,7 +9,7 @@ export default function DeliveryDetails() {
   const [plain, setPlain] = useState(false);
   return (
     <section>
-      <CCheckbox checked={plain} onValueChange={checked => setPlain(checked === true)}>
+      <CCheckbox checked={plain} onChange={checked => setPlain(checked === true)}>
         Use plain layout
       </CCheckbox>
       <CRow div={plain} gutter={[{ xs: 8, md: 24 }, 12]}>

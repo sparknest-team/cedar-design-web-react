@@ -15,13 +15,12 @@ export interface CalendarProps extends Omit<HTMLAttributes<HTMLDivElement>, "onC
   dayStartOfWeek?: 0 | 1;
   isWeek?: boolean;
   onChange?: (date: Date) => void;
-  onValueChange?: (date: Date) => void;
   onPanelChange?: (date: Date) => void;
   onModeChange?: (mode: CalendarMode) => void;
   renderCell?: (scope: {year: number; month: number; date: number}) => ReactNode;
   renderHeader?: (scope: {year: number; month: number}) => ReactNode;
 }
-export type CalendarEmits = Pick<CalendarProps, "onChange" | "onValueChange" | "onPanelChange" | "onModeChange">;
+export type CalendarEmits = Pick<CalendarProps, "onChange" | "onPanelChange" | "onModeChange">;
 export type CalendarSlots = Pick<CalendarProps, "renderCell" | "renderHeader">;
 
 export const calendarProps = {

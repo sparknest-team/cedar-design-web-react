@@ -15,14 +15,14 @@ export default function GroupState() {
     </div>
     <div>
       <p>Controlled: parent accepts updates {JSON.stringify(accepted)}</p>
-      <CCheckbox.Group value={accepted} onValueChange={setAccepted} options={options} readOnly={readOnly} />
+      <CCheckbox.Group value={accepted} onChange={setAccepted} options={options} readOnly={readOnly} />
       <CButton size="sm" onClick={() => setReadOnly(previous => !previous)}>
         {readOnly ? "Unlock" : "Read only"}
       </CButton>
     </div>
     <div>
       <p>Parent rejects updates; proposals only {JSON.stringify(proposed)}</p>
-      <CCheckbox.Group value={[]} onValueChange={setProposed} options={options} />
+      <CCheckbox.Group value={[]} onChange={setProposed} options={options} />
     </div>
   </CSpace>;
 }

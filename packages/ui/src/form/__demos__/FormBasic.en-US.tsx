@@ -21,7 +21,7 @@ export default function FormBasic() {
           <CSelect
             placeholder="Select a city"
             value={form.name}
-            onValueChange={value => setForm(previous => ({ ...previous, name: typeof value === "string" ? value : "" }))}
+            onChange={value => setForm(previous => ({ ...previous, name: typeof value === "string" ? value : "" }))}
           >
             <COptgroup label="Group 1">
               <COption value="Beijing">Beijing</COption>

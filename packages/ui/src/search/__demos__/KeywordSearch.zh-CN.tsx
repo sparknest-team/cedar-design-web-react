@@ -11,7 +11,7 @@ export default function KeywordSearch() {
     <>
       <CSearch
         value={keyword}
-        onValueChange={setKeyword}
+        onChange={setKeyword}
         placeholder="输入关键词后按 Enter"
         aria-label="输入关键词后按 Enter"
         onSearch={handleSearch}

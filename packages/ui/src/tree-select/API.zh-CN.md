@@ -1,6 +1,6 @@
 ## API
 
-从 `@cedar-design/ui-react/tree-select` 导入 `TreeSelect`、`TreeSelectProps`、`TreeSelectValue`、`TreeSelectLabelValue`、`TreeSelectInstance`、`TreeSelectTreeOptions`、`TreeSelectTriggerOptions`、`TreeSelectTriggerScope`、`TreeSelectNodeStatus`、`TreeSelectReadSlotProps`。按需样式入口为 `@cedar-design/ui-react/tree-select/style`。
+从 `@cedar-design/ui-react/tree-select` 导入 `TreeSelect`、`TreeSelectProps`、`TreeSelectValue`、`TreeSelectLabelValue`、`TreeSelectInstance`、`TreeSelectTreeOptions`、`TreeSelectTriggerOptions`、`TreeSelectTriggerSlotProps`、`TreeSelectNodeStatus`、`TreeSelectReadSlotProps`。按需样式入口为 `@cedar-design/ui-react/tree-select/style`。
 
 打开虚拟下拉列表、启用虚拟滚动或活动节点的位置变化时，下拉列表会自动滚动到活动节点；节点位置保持不变时，更新会保留手动滚动的位置。活动节点挂载期间，字段暴露对应的活动项引用（`aria-activedescendant`）。
 
@@ -19,7 +19,7 @@
 | `treeCheckable` | 是否启用树节点复选框多选。 | `boolean` | `false` |
 | `treeCheckStrictly` | 复选框模式下是否使父子节点勾选状态相互独立。 | `boolean` | `false` |
 | `treeCheckedStrategy` | 复选框勾选结果回传策略。 | `'all' \| 'parent' \| 'child'` | `'all'` |
-| `selectable` | 控制可选节点范围；传 `'leaf'` 仅允许选择末级叶节点（点击父分支自动切换展开），也可传布尔值或判断函数。 | `TreeSelectableType \| 'leaf'` | `true` |
+| `selectable` | 控制可选节点范围；传 `'leaf'` 仅允许选择末级叶节点（点击父分支自动切换展开），也可传布尔值或判断函数。 | `boolean \| 'leaf' \| ((node: TreeNodeData, info: { level: number; isLeaf: boolean }) => boolean)` | `true` |
 | `labelInValue` | 是否在值与提交回调中使用包含 `{ value, label }` 的对象（`TreeSelectLabelValue`）。 | `boolean` | `false` |
 | `fallbackOption` | 当已选值在当前候选树中缺失时，是否保留回显或通过函数构造回显节点。 | `boolean \| ((key: TreeNodeValue) => TreeNodeData)` | `true` |
 | `treeProps` | 透传给内部 `Tree` 的附加配置（如 `showLine`、展开控制、`virtualListProps` 等）；候选数据、尺寸、选中状态与选中事件由顶层 `TreeSelect` 统一管理。 | `TreeSelectTreeOptions` | `-` |
@@ -75,22 +75,21 @@
 | `footer` | `ReactNode` | 下拉候选面板底部自定义区域。 |
 | `empty` | `ReactNode` | 无匹配候选节点时的自定义空状态内容。 |
 | `renderLoader` | `() => ReactNode` | 下拉面板处于 `loading` 状态时的自定义加载占位渲染函数。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义选择框清空按钮渲染函数。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义选择框清空按钮渲染函数。 |
 | `renderArrowIcon` | `(scope: { focus: boolean; menuOpen: boolean }) => ReactNode` | 自定义右侧下拉箭头图标。 |
 | `renderSearchIcon` | `() => ReactNode` | 可搜索下拉框展开时的自定义搜索状态图标。 |
 | `renderSelected` | `() => ReactNode` | 自定义选择框内整个已选内容的展示节点。 |
 | `renderLabel` | `(item: TreeSelectLabelValue) => ReactNode` | 自定义单个已选项（单选文本或多选 `Tag` 内容）的标签渲染。 |
 | `renderTreeLabel` | `(node: TreeNodeData, status: TreeSelectNodeStatus) => ReactNode` | 自定义下拉树节点的标题渲染（返回 `null` 或 `undefined` 时回退显示节点默认 `label`）。 |
 | `renderTreeExtra` | `(node: TreeNodeData, status: TreeSelectNodeStatus) => ReactNode` | 自定义下拉树节点标签旁的尾部内容；尾部操作可独立点击，不会触发节点选择。 |
-| `renderTrigger` | `(scope: TreeSelectTriggerScope) => ReactElement` | 自定义触发器元素；需将 `scope.triggerProps` 透传给自定义可聚焦触发元素。 |
+| `renderTrigger` | `(scope: TreeSelectTriggerSlotProps) => ReactElement` | 自定义触发器元素；需将 `scope.triggerProps` 透传给自定义可聚焦触发元素。 |
 | `renderRead` | `(scope: { value: TreeSelectValue \| undefined; text: string }) => ReactNode` | 自定义阅读态（`readPretty`）展示内容。 |
 
 ### TreeSelect Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: TreeSelectValue \| undefined) => void` | 模型选中值提交变更时触发。 |
-| `onChange` | `(value: TreeSelectValue \| undefined) => void` | 模型选中值提交变更时触发（紧随 `onValueChange` 调用）。 |
+| `onChange` | `(value: TreeSelectValue \| undefined) => void` | 模型选中值提交变更时触发（紧随 `onChange` 调用）。 |
 | `onInputValueChange` | `(query: string) => void` | 搜索框输入词更新时触发。 |
 | `onSearch` | `(query: string) => void` | 用户输入改变查询词并发起搜索时触发。 |
 | `onOpenChange` | `(open: boolean) => void` | 下拉菜单或编辑弹层展开状态请求变更时触发。 |
@@ -124,7 +123,7 @@ import {
   type TreeSelectSlots,
   type TreeSelectTreeOptions,
   type TreeSelectTriggerOptions,
-  type TreeSelectTriggerScope,
+  type TreeSelectTriggerSlotProps,
   type TreeSelectValue,
   type TreeSelectVariant,
 } from '@cedar-design/ui-react'

@@ -37,7 +37,7 @@ export default function InputTagSearchCreate() {
         aria-label="Search accounts"
         placeholder="Search accounts"
         value={tags}
-        onValueChange={setTags}
+        onChange={setTags}
         options={searchPeople}
         minSearchLength={2}
         searchDelay={250}
@@ -54,7 +54,7 @@ export default function InputTagSearchCreate() {
         placeholder="Single account"
         multiple={false}
         value={singleTag}
-        onValueChange={setSingleTag}
+        onChange={setSingleTag}
         options={searchPeople}
         minSearchLength={2}
         searchDelay={250}

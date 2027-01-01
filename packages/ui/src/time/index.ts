@@ -16,11 +16,11 @@ export type TimeSuffixIconSlotProps = Parameters<NonNullable<TimeProps["renderSu
 export type { TimePanelPresentationProps, TimeWheelPresentationProps, TimePopupPresentationProps } from "./presentation-props";
 
 export type TimeEmits = Pick<TimeProps,
-  "onValueChange" | "onChange" | "onSelect" | "onClear" | "onClick" | "onFocus" | "onBlur" | "onOpenChange"
+  "onChange" | "onSelect" | "onClear" | "onClick" | "onFocus" | "onBlur" | "onOpenChange"
 >;
 export type TimeSlots = Pick<TimeProps,
   "prefix" | "suffix" | "renderSelected" | "renderSuffixIcon" | "renderClearIcon" |
   "renderRead" | "renderExtra" | "renderActions" | "children"
 >;
-export type TimePickerEmits<Mode extends "time" | "time-range" = "time"> = Pick<Extract<TimePickerProps, { type?: Mode }>, "onSelect" | "onValueChange" | "onChange" | "onConfirm">;
+export type TimePickerEmits<Mode extends "time" | "time-range" = "time"> = Pick<Extract<TimePickerProps, { type?: Mode }>, "onSelect" | "onChange" | "onConfirm">;
 export type TimePickerSlots<Mode extends "time" | "time-range" = "time"> = Pick<Extract<TimePickerProps, { type?: Mode }>, "renderActions" | "renderExtra">;

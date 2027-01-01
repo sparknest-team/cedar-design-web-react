@@ -38,7 +38,7 @@
 
 通过 `showPreset` 和 `showHistory` 开启预设颜色和历史颜色区域。历史和预设支持 HEX、带透明度的 HEX 以及 RGB / RGBA；选择时同时更新颜色和透明度，无效条目不会改变当前值。
 
-`defaultValue` 只用于初始化。受控的 `value` 由父级决定；用户选择通过 `onValueChange` 提出更新，父级未接受时恢复当前受控颜色。外部状态同步不会触发 `onChange`。
+`defaultValue` 只用于初始化。受控的 `value` 由父级决定；用户选择通过 `onChange` 提出更新，父级未接受时恢复当前受控颜色。外部状态同步不会触发 `onChange`。
 
 <demo src="./__demos__/ColorPickerHistory.zh-CN.tsx"></demo>
 

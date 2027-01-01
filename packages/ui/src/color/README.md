@@ -14,6 +14,6 @@
 
 直接编辑时可用 `open` 和 `onOpenChange` 控制调色面板，或用 `defaultOpen` 设置初始状态。`popupContainer` 指定面板容器。字段显式配置优先于 `colorPickerProps.triggerProps` 中的对应配置。
 
-使用 `onValueChange` 回填受控值。同时传入两个回调时，先触发 `onValueChange(value)`，再触发 `onChange(value)`。
+使用 `onChange` 回填受控值。同时传入两个回调时，先触发 `onChange(value)`，再触发 `onChange(value)`。
 
 [API 参考](API.zh-CN.md)

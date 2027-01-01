@@ -19,13 +19,12 @@ export interface TreeSelectInstance {
 export interface TreeSelectProps extends Omit<DirectTreeSelectProps,"data"|"fieldRef"|"filterMethod"|"onLoadError"|"inlineEditor"|"editorCanInteract"|"readDraft"|"editorRef"|"onCustomBlur"> {
   ref?: Ref<TreeSelectInstance>;
   data?: readonly TreeNodeData[] | OptionsLoader<TreeNodeData>;
-  onValueChange?: DirectTreeSelectProps["onChange"];
   filterTreeNode?: DirectTreeSelectProps["filterMethod"];
   onLoadError?: (error:unknown, node?:TreeNodeData) => void;
 }
 const noData: readonly TreeNodeData[] = [];
 
-const TreeSelectControl = forwardRef<TreeSelectInstance, TreeSelectProps>(function TreeSelect({ data, filterTreeNode, onLoadError, onSearch, onValueChange, ...props}, ref) {
+const TreeSelectControl = forwardRef<TreeSelectInstance, TreeSelectProps>(function TreeSelect({ data, filterTreeNode, onLoadError, onSearch, ...props}, ref) {
   const field = useRef<HTMLElement>(null);
   const [reference, setReference] = useState<HTMLElement | null>(null);
   const bindField = useCallback((node: HTMLElement | null) => {
@@ -66,7 +65,7 @@ const TreeSelectControl = forwardRef<TreeSelectInstance, TreeSelectProps>(functi
     aria-invalid={props["aria-invalid"]}
     onCustomBlur={() => settings.notify?.("blur")}
     onBlur={event => {props.onBlur?.(event); settings.notify?.("blur");}}
-    onChange={next => { onValueChange?.(next); props.onChange?.(next); settings.notify?.("change"); }}
+    onChange={next => { props.onChange?.(next); settings.notify?.("change"); }}
     loading={props.loading || source.loading} onLoadError={onLoadError} filterMethod={filterTreeNode}
     disableFilter={props.disableFilter || (source.remote && !filterTreeNode)} onSearch={query => {
       if (fieldsetDisablesControl(field.current)) return;

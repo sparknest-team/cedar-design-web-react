@@ -27,7 +27,7 @@ type Slot=ReactNode|((scope:NavMenuItemSlotProps)=>ReactNode);
 function ItemSlot({slot,scope}:{slot:Slot;scope:NavMenuItemSlotProps}) {
   return typeof slot==="function" ? slot(scope) : slot;
 }
-export interface NavMenuItemProps extends Omit<HTMLAttributes<HTMLDivElement>,"children"|"content"|"onSelect"|"defaultValue"> {
+export interface NavMenuItemProps extends Omit<HTMLAttributes<HTMLDivElement>,"children"|"content"|"onSelect"|"onChange"|"defaultValue"> {
   ref?:Ref<NavMenuItemInstance>;
   name?:NavMenuKey;
   label?:NavMenuContent;
@@ -38,7 +38,7 @@ export interface NavMenuItemProps extends Omit<HTMLAttributes<HTMLDivElement>,"c
   optionsMode?:NavMenuProps["mode"];
   value?:NavMenuKey|null;
   defaultValue?:NavMenuKey|null;
-  onValueChange?:(key:NavMenuKey|null)=>void;
+  onChange?:(key:NavMenuKey|null)=>void;
   onSelect?:(key:NavMenuKey|null,option?:NavMenuOption,event?:Event)=>void;
   disabled?:boolean;
   highlight?:boolean;
@@ -59,7 +59,7 @@ export interface NavMenuItemProps extends Omit<HTMLAttributes<HTMLDivElement>,"c
 }
 const empty:NavMenuOption[]=[];
 const ItemControl=forwardRef<NavMenuItemInstance,NavMenuItemProps>(function NavMenuItem({name,label,children,content,options=empty,fieldNames,optionsMode,value,defaultValue=null,
-  onValueChange,onSelect,disabled,highlight,open,defaultOpen=false,onOpenChange,hideOnSelect=true,
+  onChange,onSelect,disabled,highlight,open,defaultOpen=false,onOpenChange,hideOnSelect=true,
   unmountOnClose=false,placement="bottom-start",trigger="click",popupContainer,popupClass,popupStyle,popupLayout="dropdown",
   renderOptionLabel,renderOptionIcon,renderOptionExtra,id,className,onKeyDown,onClick,...attrs},ref) {
   const group=useContext(ItemContext), token=useRef(Symbol()), generated=useId();
@@ -111,7 +111,7 @@ const ItemControl=forwardRef<NavMenuItemInstance,NavMenuItemProps>(function NavM
     if(value===undefined)setLocalValue(key);
     if(name!==undefined)group?.select(name);
     if (!commands.current) return;
-    onValueChange?.(key);
+    onChange?.(key);
     if (!commands.current) return;
     onSelect?.(key,node?.option,event);
     if(hideOnSelect)commands.current?.close(origin);

@@ -8,13 +8,13 @@ Import `Menu`, `MenuOption`, `MenuProps`, and `MenuInstance` from `@cedar-design
 | --- | --- | --- | --- |
 | `options` | Item (`type: 'item'`), group (`'group'`), or divider (`'divider'`) option records. | `MenuOptionData[]` | `[]` |
 | `fieldNames` | Maps `label`, `value`, `children`, and `disabled` to custom application keys. | `MenuFieldNames` (`{ label?, value?, children?, disabled? }`) | - |
-| `modelValue` | Controlled selected option value. | `MenuValue` | - |
+| `value` | Controlled selected option value. | `MenuValue` | - |
 | `defaultValue` | Initial uncontrolled selected option value. | `MenuValue` | - |
 | `submenuTrigger` | Opens nested submenus on click or pointer hover. | `'click' \| 'hover'` | `'hover'` |
 | `hideOnSelect` | Closes the menu automatically when an item is selected. If a selection callback closes and reopens the menu, the new opening remains visible. | `boolean` | `true` |
 | `size` | Menu size token. | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` |
 | `disabled` | Disables menu interaction. | `boolean` | `false` |
-| `reference` | External element or selector used as the trigger anchor. | `Reference` (`HTMLElement \| SVGElement \| string`) | - |
+| `reference` | External element or selector used as the trigger anchor. | `MenuReference` (`HTMLElement \| SVGElement \| string`) | - |
 | `trigger` | Trigger interaction mode such as `'click'`, `'hover'`, or `'contextMenu'`. | `TriggerEvent \| TriggerEvent[]` | `'click'` |
 | `open` | Controlled popup open state. | `boolean` | - |
 | `defaultOpen` | Initial uncontrolled popup open state. | `boolean` | `false` |
@@ -40,9 +40,9 @@ Import `Menu`, `MenuOption`, `MenuProps`, and `MenuInstance` from `@cedar-design
 | --- | --- | --- |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | Child element used as the menu trigger. |
 | `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | Custom reference renderer; preserve the bindings returned by `scope.bindReference(...)`. |
-| `optionLabel` | `(context: MenuRenderContext) => ReactNode` | Customizes item labels from `{ option, active, level }` (original option record, active state, and nesting level). |
-| `optionIcon` | `(context: MenuRenderContext) => ReactNode` | Customizes item leading icons from `{ option, active, level }`. |
-| `optionExtra` | `(context: MenuRenderContext) => ReactNode` | Customizes item trailing extra content from `{ option, active, level }`. |
+| `optionLabel` | `(context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode` | Customizes item labels from `{ option, active, level }` (original option record, active state, and nesting level). |
+| `optionIcon` | `(context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode` | Customizes item leading icons from `{ option, active, level }`. |
+| `optionExtra` | `(context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode` | Customizes item trailing extra content from `{ option, active, level }`. |
 | `content` | `ReactNode` | Custom menu body content (can compose standalone `MenuOption` elements). |
 | `footer` | `ReactNode` | Custom menu footer content. |
 | `empty` | `ReactNode` | Custom empty state displayed when no menu items are rendered. |
@@ -51,8 +51,8 @@ Import `Menu`, `MenuOption`, `MenuProps`, and `MenuInstance` from `@cedar-design
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onModelValueChange` | `(value: MenuValue) => void` | Fires when the selected value updates; a selection emits `onModelValueChange` before `onSelect`. |
-| `onSelect` | `(value: MenuValue, option: MenuOptionData, event: MouseEvent<HTMLElement>) => void` | Fires after `onModelValueChange` when a menu option is selected, receiving the value, original option record, and mouse event. |
+| `onChange` | `(value: MenuValue) => void` | Fires when the selected value updates; a selection emits `onChange` before `onSelect`. |
+| `onSelect` | `(value: MenuValue, option: MenuOptionData, event: MouseEvent<HTMLElement>) => void` | Fires after `onChange` when a menu option is selected, receiving the value, original option record, and mouse event. |
 | `onOpenChange` | `(open: boolean) => void` | Fires when menu visibility requests an update. |
 | `onOpen` | `() => void` | Fires when the popup begins opening. |
 | `onOpened` | `() => void` | Fires after the popup open transition completes. |
@@ -70,7 +70,7 @@ Import `Menu`, `MenuOption`, `MenuProps`, and `MenuInstance` from `@cedar-design
 | `close` | `() => void` | Imperatively closes the menu. |
 | `resize` | `() => void` | Recomputes popup position and constrained panel height. |
 | `focusReference` | `() => void` | Restores focus to the trigger reference element. |
-| `setReference` | `(reference?: Reference) => void` | Imperatively assigns an external reference anchor. |
+| `setReference` | `(reference?: MenuReference) => void` | Imperatively assigns an external reference anchor. |
 
 ### MenuOption Props
 
@@ -88,10 +88,10 @@ Import `Menu`, `MenuOption`, `MenuProps`, and `MenuInstance` from `@cedar-design
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
-| `label` | `ReactNode \| ((context: MenuRenderContext) => ReactNode)` | Fallback label rendered when `children` is omitted. |
-| `children` | `ReactNode \| ((context: MenuRenderContext) => ReactNode)` | Primary option label content (takes precedence over `label`). |
-| `icon` | `ReactNode \| ((context: MenuRenderContext) => ReactNode)` | Leading icon content for the option. |
-| `suffix` | `ReactNode \| ((context: MenuRenderContext) => ReactNode)` | Trailing content rendered at the end of the option row. |
+| `label` | `ReactNode \| ((context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode)` | Fallback label rendered when `children` is omitted. |
+| `children` | `ReactNode \| ((context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode)` | Primary option label content (takes precedence over `label`). |
+| `icon` | `ReactNode \| ((context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode)` | Leading icon content for the option. |
+| `suffix` | `ReactNode \| ((context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode)` | Trailing content rendered at the end of the option row. |
 
 ### MenuOption Events
 
@@ -120,17 +120,14 @@ import {
   type MenuOptionData,
   type MenuOptionInstance,
   type MenuOptionLabel,
-  type MenuOptionLabelRender,
   type MenuOptionProps,
   type MenuOptionSlots,
   type MenuPlacement,
   type MenuProps,
   type MenuReference,
-  type MenuRenderContext,
   type MenuSize,
   type MenuSlots,
   type MenuStrategy,
-  type MenuSubmenuTrigger,
   type MenuValue,
 } from '@cedar-design/ui-react'
 ```
@@ -140,10 +137,8 @@ export type MenuPlacement = TriggerPlacement
 export type MenuReference = TriggerReference
 export type MenuSize = ComponentSize
 export type MenuStrategy = NonNullable<TriggerProps["strategy"]>
-export type MenuSubmenuTrigger = "click" | "hover"
 export type MenuValue = string | number | boolean | object | undefined
-export type MenuOptionLabelRender = (context:MenuRenderContext) => ReactNode
-export type MenuContent = ReactNode | MenuOptionLabelRender
+export type MenuContent = ReactNode | ((context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode)
 export type MenuOptionLabel = MenuContent
 ```
 

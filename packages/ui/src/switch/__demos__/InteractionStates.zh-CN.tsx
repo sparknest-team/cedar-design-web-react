@@ -6,9 +6,9 @@ export default function InteractionStates() {
   const [readOnly, setReadOnly] = useState(false);
   return <CSpace direction="column" size={16}>
     <CSpace wrap>
-      <CCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>disabled</CCheckbox>
-      <CCheckbox checked={readOnly} onValueChange={next => setReadOnly(next === true)}>readonly</CCheckbox>
+      <CCheckbox checked={disabled} onChange={next => setDisabled(next === true)}>disabled</CCheckbox>
+      <CCheckbox checked={readOnly} onChange={next => setReadOnly(next === true)}>readonly</CCheckbox>
     </CSpace>
-    <CSwitch aria-label="交互状态" value={value} onValueChange={next => setValue(next === true)} disabled={disabled} readOnly={readOnly} />
+    <CSwitch aria-label="交互状态" value={value} onChange={next => setValue(next === true)} disabled={disabled} readOnly={readOnly} />
   </CSpace>;
 }

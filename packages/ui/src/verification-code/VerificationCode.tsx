@@ -1,5 +1,6 @@
 "use client";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
+import { useControlledWarning } from "../_utils/use-controlled-warning";
 import { verificationCodeProps } from "./props";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import {
@@ -25,7 +26,6 @@ import { codeCharacters, codeLength } from "./code-buffer";
 type Value = string | null;
 export interface VerificationCodeProps
   extends Omit<DirectCodeProps, "onChange">, EditorOptions<Value> {
-  onValueChange?: (value: Value) => void;
   onChange?: (value: Value) => void;
   clearable?: boolean;
   readPretty?: boolean;
@@ -37,7 +37,6 @@ export interface VerificationCodeProps
 export type VerificationCodeInstance = VerificationCodeExpose;
 export type VerificationCodeEmits = Pick<
   VerificationCodeProps,
-  | "onValueChange"
   | "onChange"
   | "onFinish"
   | "onInput"
@@ -58,7 +57,6 @@ const VerificationCodeComponent = forwardRef<
   {
     value,
     defaultValue = "",
-    onValueChange,
     onChange,
     onFinish,
     editMode,
@@ -91,6 +89,11 @@ const VerificationCodeComponent = forwardRef<
   const disabled = props.disabled ?? form.disabled,
     readOnly = props.readOnly ?? form.readOnly,
     blocked = !!(disabled || readOnly || pretty);
+  useControlledWarning("VerificationCode", value !== undefined, Boolean(onChange), {
+    disabled,
+    readOnly,
+    readPretty: pretty,
+  });
   const generated = useId(),
     id = props.id ?? generated;
   const direct = useRef<VerificationCodeExpose>(null);
@@ -156,7 +159,6 @@ const VerificationCodeComponent = forwardRef<
   }), []);
   function publish(next: Value) {
     if (value === undefined) setLocal(next);
-    onValueChange?.(next);
     onChange?.(next);
   }
   if (!pretty && mode === "direct")

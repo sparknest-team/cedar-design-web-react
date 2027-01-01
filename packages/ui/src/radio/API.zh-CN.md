@@ -8,8 +8,8 @@
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `modelValue` | 独立单选的受控模型值；当模型等于选项自身的 `value` 时显示为选中 | `RadioValue \| null` | `undefined` |
-| `defaultValue` | 独立单选的非受控初始模型值 | `RadioValue \| null` | `null` |
+| `checked` | 独立单选的受控选中状态；当传入布尔值（且 `value` 非布尔）或等于选项自身的 `value` 时显示为选中 | `RadioValue \| null` | `undefined` |
+| `defaultChecked` | 独立单选的非受控初始选中状态 | `RadioValue \| null` | `null` |
 | `value` | 当前选项对应的值（`string \| number \| boolean`） | `RadioValue` | `true` |
 | `variant` | 选择普通单选、胶囊分段（capsule）、围合分段（enclosed）或紧贴线框按钮（outline）外观 | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` |
 | `size` | 分段控件尺寸（`xs`–`xl`）；未设置时继承分组或表单 | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `undefined` |
@@ -31,7 +31,7 @@
 | `popupContainer` | 延迟编辑弹层的挂载容器，`false` 表示原地挂载 | `string \| HTMLElement \| false` | `undefined` |
 | `beforeCommit` | 检查延迟编辑提交的守卫函数，支持返回布尔值、Promise 或调用 `done`，并可通过 `context.signal` 感知取消 | `CommitGuard<RadioValue \| null>` | `-` |
 | `clearable` | 延迟编辑弹层是否提供清除动作 | `boolean` | `false` |
-| `emptyValue` | 字段清除时写入的值，省略时回退为 `defaultValue` | `(RadioValue \| null) \| (() => RadioValue \| null)` | `undefined` |
+| `emptyValue` | 字段清除时写入的值，省略时回退为 `defaultChecked` | `(RadioValue \| null) \| (() => RadioValue \| null)` | `undefined` |
 | `emptyValues` | 字段判空值列表 | `readonly unknown[]` | `[null, undefined, '']` |
 | `readPretty` | 是否以阅读态展示 | `boolean` | `undefined` |
 | `emptyText` | 阅读态下值为空时的展示文案 | `string` | `'-'` |
@@ -50,7 +50,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: RadioValue \| null) => void` | 模型值更新通知，触发顺序先于 `onChange` |
 | `onChange` | `(value: RadioValue \| null, event?: Event) => void` | 选择变更回调；存在原生事件时同时提供该事件 |
 | `onOpenChange` | `(open: boolean) => void` | 延迟编辑弹层打开状态变更回调 |
 
@@ -107,7 +106,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: RadioValue \| null) => void` | 选中值更新通知，触发顺序先于 `onChange` |
 | `onChange` | `(value: RadioValue \| null, event?: Event) => void` | 选中值变更回调；存在原生事件时同时提供该事件 |
 | `onLoadError` | `(reason: unknown) => void` | `options` 加载函数执行失败时的错误回调 |
 | `onOpenChange` | `(open: boolean) => void` | 延迟编辑弹层打开状态变更回调 |

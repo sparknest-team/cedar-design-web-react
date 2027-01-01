@@ -7,7 +7,7 @@ export default function Custom() {
     <>
       <CCheckboxGroup
         value={hidden}
-        onValueChange={value => setHidden(value ?? [])}
+        onChange={value => setHidden(value ?? [])}
         options={["隐藏标题栏", "隐藏底部", "隐藏取消按钮"]}
       />
       <div style={{ marginTop: 20 }}>

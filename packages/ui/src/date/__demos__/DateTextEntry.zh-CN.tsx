@@ -14,18 +14,18 @@ export default function DateTextEntry() {
       <CDate
         aria-label="输入日期"
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         format="DD/MM/YYYY"
         min="2025-01-10"
         max="2025-01-25"
         inputEditable={!panelOnly}
       />
       <p>模型：{String(value ?? "")}</p>
-      <CSwitch aria-label="仅面板选择" value={panelOnly} onValueChange={(next) => setPanelOnly(next === true)} />
+      <CSwitch aria-label="仅面板选择" value={panelOnly} onChange={(next) => setPanelOnly(next === true)} />
       <p>仅面板选择：{String(panelOnly)}</p>
       <CDateRange
         value={range}
-        onValueChange={setRange}
+        onChange={setRange}
         format="DD/MM/YYYY"
         disabled={[true, false]}
         inputEditable={!panelOnly}

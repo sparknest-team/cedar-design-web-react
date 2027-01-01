@@ -1,13 +1,14 @@
 import dayjs from "dayjs";
 import type { ComponentProps } from "react";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { calendarDefault } from "../locale/defaults/calendar";
 import { CalendarMonth } from "./CalendarMonth";
 
 const months = ["January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"];
 
 export function CalendarYear({page, panel, ...props}: Omit<ComponentProps<typeof CalendarMonth>, "yearView">) {
-  const { t } = useI18n();
+  const { t } = useI18n(calendarDefault);
   const columns = panel ? 3 : 4;
   const start = page.startOf("year");
   const today = dayjs();

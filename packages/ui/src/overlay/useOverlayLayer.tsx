@@ -17,7 +17,7 @@ import { PopupParent, notifyPopupLevels, registerScope, ownsEscape } from "../tr
 import { placePopupHost } from "../trigger/popup-host";
 import { CardAncestors, registerVisualSurface, isTopVisualSurface } from "../card/floating";
 import { watchCardOwner } from "../card/owner";
-import { acquireScrollLock } from "./scroll-lock";
+import { acquireScrollLock, resolveScrollLockTarget } from "./scroll-lock";
 import type { OverlayInstance } from "./Overlay";
 
 const noSubscription = () => () => {};
@@ -139,7 +139,7 @@ export function useOverlayLayer({
   const locked = lockScroll && visible;
   useLayoutEffect(() => {
     if (!node || !owner || !locked) return;
-    const target = popupContainer === false ? owner.body : host?.parentElement;
+    const target = resolveScrollLockTarget(popupContainer === false ? owner.body : host?.parentElement);
     if (target) return acquireScrollLock(target, { reserveScrollBar: true });
   }, [host, node, owner, popupContainer, locked]);
   useLayoutEffect(() => {

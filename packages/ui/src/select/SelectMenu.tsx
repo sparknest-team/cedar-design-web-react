@@ -4,7 +4,11 @@ import { useCallback, useRef, type KeyboardEvent, type KeyboardEventHandler, typ
 import { VirtualList, type ListVirtualListProps, type ListExpose } from "../list/VirtualList";
 import { Scrollbar, type ListScrollbarProps, type ScrollbarInstance } from "../scrollbar/Scrollbar";
 import type { OptionEntry } from "./options";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { emptyDefault } from "../locale/defaults/empty";
+import { loadingDefault } from "../locale/defaults/loading";
+
+const selectMenuLocale = { ...emptyDefault, ...loadingDefault };
 import { useOptionRows, type OptionListProps } from "./OptionList";
 
 export interface SelectMenuProps {
@@ -31,7 +35,7 @@ interface MenuProps extends OptionListProps {
 }
 
 export function SelectMenu({presentation, active = true, busy, viewportRef, onInteract, tabIndex, onKeyDown, scrollActive, ...list}: MenuProps) {
-  const {t} = useI18n();
+  const {t} = useI18n(selectMenuLocale);
   const empty = !list.entries.length;
   const virtual = presentation.virtualListProps;
   const controller = useRef<ListExpose>(null);

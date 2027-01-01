@@ -13,7 +13,7 @@ export default function DateShowTime() {
       <CDate
         aria-label="分钟精度日期时间"
         value={minute}
-        onValueChange={setMinute}
+        onChange={setMinute}
         showTime
         format="YYYY-MM-DD HH:mm"
         valueFormat="YYYY-MM-DD HH:mm"
@@ -24,7 +24,7 @@ export default function DateShowTime() {
       <CDate
         aria-label="秒精度日期时间"
         value={second}
-        onValueChange={setSecond}
+        onChange={setSecond}
         showTime
         clearable
       />

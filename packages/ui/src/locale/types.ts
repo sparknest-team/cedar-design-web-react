@@ -109,6 +109,87 @@ export interface ValidateMessage {
   }
 }
 
+export interface CedarSchedulerLang {
+  title: string
+  moreEvents: string
+  zoomIn: string
+  assignmentUnits: string
+  peakLoad: string
+  utilization: string
+  milestone: string
+  assignmentRole: string
+  zoomOut: string
+  scale: string
+  hourScale: string
+  dayScale: string
+  today: string
+  currentTime: string
+  previous: string
+  next: string
+  create: string
+  search: string
+  resources: string
+  resourceDimension: string
+  otherResources: string
+  retryResources: string
+  moreResources: string
+  resolveError: string
+  unscheduled: string
+  allResources: string
+  empty: string
+  noResources: string
+  allDay: string
+  unassigned: string
+  edit: string
+  newEvent: string
+  titleLabel: string
+  untitled: string
+  description: string
+  start: string
+  end: string
+  scheduled: string
+  save: string
+  cancel: string
+  remove: string
+  duplicate: string
+  pending: string
+  saved: string
+  resize: string
+  resizeStart: string
+  add: string
+  noTitle: string
+  modes: {
+    day: string
+    week: string
+    month: string
+    agenda: string
+    'resource-day': string
+    'resource-timeline': string
+  }
+  unavailable: string
+  selectMode: string
+  selected: string
+  clearSelection: string
+  moveDay: string
+  addResource: string
+  removeSelected: string
+  undo: string
+  redo: string
+  errors: {
+    dependency: string
+    'transaction-hook-required': string
+    unavailable: string
+    'invalid-event': string
+    'duplicate-id': string
+    'missing-event': string
+    readonly: string
+    capacity: string
+    conflict: string
+    stale: string
+    rejected: string
+  }
+}
+
 export interface CedarLang {
   layout: { expandSider: string; collapseSider: string }
   resizeBox: { left: string; right: string; top: string; bottom: string; valueText: string }
@@ -118,9 +199,24 @@ export interface CedarLang {
   navMenu?: { more: string }
   breadcrumb?: { label: string; ellipsis: string }
   tabs?: { close: string; add: string; previous: string; next: string }
-  peopleSelect?: {call:string;chat:string}
-  fieldPresentation?: { rangeStart?: string; rangeEnd?: string; clickEdit?: string; doubleClickEdit?: string; edit: string; close: string; search: string; clearSearch?: string; selected: string; limit: string; selectionCount: string; selectionRemove: string; selectionBack: string; selectionEmpty: string }
-
+  peopleSelect?: { call: string; chat: string }
+  fieldPresentation?: {
+    rangeStart?: string
+    rangeEnd?: string
+    clickEdit?: string
+    doubleClickEdit?: string
+    edit: string
+    close: string
+    search: string
+    clearSearch?: string
+    selected: string
+    limit: string
+    selectionCount: string
+    selectionRemove: string
+    selectionBack: string
+    selectionEmpty: string
+  }
+  scheduler?: CedarSchedulerLang
   search: { search: string; cancel: string; history: string }
   locale: string
   common: {
@@ -142,6 +238,8 @@ export interface CedarLang {
   map: {
     editAddress?: string
     locateMe?: string
+    locateFailed?: string
+    noSdkTips?: string
     initError?: string
     retry?: string
     searchPlaceholder: string
@@ -226,8 +324,8 @@ export interface CedarLang {
     goto: string
   }
   upload: {
-    replace: string;
-    duration: string;
+    replace: string
+    duration: string
     download: string
     close: string
     start: string
@@ -239,7 +337,6 @@ export interface CedarLang {
     drag: string
     dragHover: string
     error: string
-    // new
     click: string
   }
   datePicker: {
@@ -303,7 +400,6 @@ export interface CedarLang {
     collapse: string
     edit: string
   }
-
   form?: {
     editing?: string
     validateMessages: ValidateMessage

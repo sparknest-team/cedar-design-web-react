@@ -24,7 +24,7 @@ export default function TimeRangeSaveGuard() {
           setMessage("");
         }
       }}
-      onValueChange={next => {
+      onChange={next => {
         setValue(next);
         setMessage("Delivery window saved.");
       }} />

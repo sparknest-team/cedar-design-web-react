@@ -19,4 +19,4 @@ Add a tab, then press Delete on its label to request closing. Controls portaled 
 
 See the [complete example index](EXAMPLES.en-US.md).
 
-`TabsItems` accepts `onTouchStart`, `onTouchEnd`, and `onTouchCancel`. Call `preventDefault()` from the start or end handler to cancel this panel switch.
+`TabsItems` accepts `onTouchStart`, `onTouchEnd`, and `onTouchCancel`. Call `preventDefault()` from the start or end handler to cancel this panel switch. To guard tab switches with unsaved-draft confirmation or async permission checks, pass `beforeChange(name, previousName)` (sets `aria-busy` and ignores duplicate requests while pending, aborting the switch and skipping `onChange` when returning `false` or rejecting).

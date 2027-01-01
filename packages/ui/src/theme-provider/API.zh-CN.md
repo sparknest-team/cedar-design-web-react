@@ -1,6 +1,6 @@
 ## API
 
-从 `@cedar-design/ui-react/theme-provider` 导入 `ThemeProvider`、`ThemeProviderProps`、`ThemeProviderDefaults`、`ThemeProviderInstance`、`StyleVarName`、`StyleVars`、`ThemeProviderMode`、`ThemeProviderTheme`。
+从 `@cedar-design/ui-react/theme-provider` 导入 `ThemeProvider`、`ThemeProviderProps`、`ThemeProviderDefaults`、`ThemeProviderInstance`、`StyleVarName`、`StyleVars`、`ThemeProviderTheme`。
 
 `ThemeProvider` 为包裹内容设定局部主题，消费主题上下文的 Portal 浮层也会继承这套设置；页面根节点保留自身的主题。变量名支持完整的 `--c-` 前缀写法（`--c-${string}`）或带库前缀的驼峰写法（`c${Capitalize<string>}`），变量值使用 CSS 字符串（需要时带上单位）。向通过 Portal 渲染的浮层传递变量时，请在来源 `ThemeProvider` 的 `styleVars` 上配置。
 
@@ -37,7 +37,6 @@ import {
   type StyleVars,
   type ThemeProviderDefaults,
   type ThemeProviderInstance,
-  type ThemeProviderMode,
   type ThemeProviderProps,
   type ThemeProviderTheme,
 } from '@cedar-design/ui-react'
@@ -46,8 +45,7 @@ import {
 ```ts
 export type StyleVarName = `--c-${string}` | `c${Capitalize<string>}`
 export type StyleVars = Record<StyleVarName, string>
-export type ThemeProviderMode = "light" | "dark"
-export type ThemeProviderTheme = ThemeProviderMode | StyleVars
+export type ThemeProviderTheme = "light" | "dark" | StyleVars
 export type ThemeProviderInstance = HTMLElement
 ```
 

@@ -11,12 +11,12 @@ export default function SelectChildOptions() {
   return (
     <CSpace direction="column">
       <CSpace>
-        <CCheckbox checked={multiple} onValueChange={next => {
+        <CCheckbox checked={multiple} onChange={next => {
           setMultiple(next === true);
           setValue(next === true ? [] : undefined);
         }}>Multiple selection</CCheckbox>
-        <CCheckbox checked={filterable} onValueChange={next => setFilterable(next === true)}>Allow search</CCheckbox>
-        <CCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>Disable engineering option</CCheckbox>
+        <CCheckbox checked={filterable} onChange={next => setFilterable(next === true)}>Allow search</CCheckbox>
+        <CCheckbox checked={disabled} onChange={next => setDisabled(next === true)}>Disable engineering option</CCheckbox>
         <CButton onClick={() => setValue(multiple ? [] : undefined)}>Clear selection</CButton>
       </CSpace>
       <CSelect
@@ -27,7 +27,7 @@ export default function SelectChildOptions() {
         filterable={filterable}
         clearable
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
       >
         <CSelect.OptGroup label="Engineering group" renderLabel={() => <CTag>Engineering group slot</CTag>}>
           <CSelect.Option

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { PeopleSelectOption, PeopleSelectOptionsLoader } from "@cedar-design/ui-react/people-select";
+import type { PeopleSelectOption, PeopleSelectProps } from "@cedar-design/ui-react/people-select";
 
 const people: PeopleSelectOption[] = [
   {
@@ -12,7 +12,7 @@ const people: PeopleSelectOption[] = [
   { value: "bob", label: "Bob", mobile: "13900000000" },
 ];
 
-const loadOptions: PeopleSelectOptionsLoader = async (query, { signal }) => {
+const loadOptions: Extract<PeopleSelectProps["options"], (...args: never[]) => unknown> = async (query, { signal }) => {
   await new Promise<void>((resolve) => setTimeout(resolve, 200));
   if (signal.aborted) return [];
   return people.filter((person) => person.label.toLowerCase().includes(query.toLowerCase()));
@@ -46,7 +46,7 @@ export default function ReviewContactActions() {
       <CPeopleSelect
         aria-label="Choose contact"
         value={personId}
-        onValueChange={(next) => setPersonId(typeof next === "string" ? next : null)}
+        onChange={(next) => setPersonId(typeof next === "string" ? next : null)}
         options={loadOptions}
         fallbackOption={fallbackOption}
         clearable

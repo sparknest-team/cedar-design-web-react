@@ -47,7 +47,7 @@ export default function AdvancedPlanning() {
         </CAlert>
         <CScheduler
           value={events}
-          onValueChange={setEvents}
+          onChange={setEvents}
           defaultDate="2026-09-22"
           defaultMode="resource-timeline"
           defaultScale="hour"

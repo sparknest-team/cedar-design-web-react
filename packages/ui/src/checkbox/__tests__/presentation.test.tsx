@@ -24,7 +24,7 @@ it.each(["button", "shortcut"])("commits the latest draft when %s confirmation f
   const change = vi.fn();
   const guard = vi.fn<NonNullable<CheckboxGroupProps["beforeCommit"]>>(() => true);
   render(<Checkbox.Group ref={group} editMode="click" aria-label="Topics"
-    defaultValue={["a"]} options={["a", "b"]} onValueChange={change} beforeCommit={guard} />);
+    defaultValue={["a"]} options={["a", "b"]} onChange={(val) => change(val)} beforeCommit={guard} />);
   fireEvent.click(screen.getByRole("button", { name: "Topics" }));
   const dialog = screen.getByRole("dialog");
   await act(async () => {
@@ -324,15 +324,15 @@ it.each(["checkbox","checkbox-group","radio","switch","rate"] as const)(
     const guard = vi.fn(() => true);
     const options = { open: true, editMode: "click" as const, "aria-label": "Choice", onOpenChange: requested };
     const callbacks = {onClick: clicked, onKeyDown: keyed};
-    render(kind === "checkbox" ? <Checkbox {...options} {...callbacks} onValueChange={changed}/>
-      : kind === "checkbox-group" ? <Checkbox.Group {...options} onValueChange={changed}>
+    render(kind === "checkbox" ? <Checkbox {...options} {...callbacks} onChange={(val) => changed(val)}/>
+      : kind === "checkbox-group" ? <Checkbox.Group {...options} onChange={(val) => changed(val)}>
         <Checkbox {...callbacks} value="a">A</Checkbox>
       </Checkbox.Group>
-      : kind === "radio" ? <Radio.Group {...options} onValueChange={changed}>
+      : kind === "radio" ? <Radio.Group {...options} onChange={(val) => changed(val)}>
         <Radio {...callbacks} value="a">A</Radio>
       </Radio.Group>
-      : kind === "switch" ? <Switch {...options} {...callbacks} beforeChange={guard} onValueChange={changed}/>
-      : <Rate {...options} {...callbacks} defaultValue={2} onHoverChange={hovered} onValueChange={changed}
+      : kind === "switch" ? <Switch {...options} {...callbacks} beforeChange={guard} onChange={(val) => changed(val)}/>
+      : <Rate {...options} {...callbacks} defaultValue={2} onHoverChange={hovered} onChange={(val) => changed(val)}
         character={({value}) => <span data-testid={`rating-${value}`}>{value}</span>}/>);
     const dialog = within(screen.getByRole("dialog"));
     const role = kind === "checkbox-group" ? "checkbox" : kind === "rate" ? "slider" : kind;
@@ -390,7 +390,7 @@ it.each(["checkbox", "checkbox group", "radio", "radio group"] as const)(
       "checkbox group": <Checkbox.Group {...common} defaultValue={["sms"]}>
         <Checkbox value="sms" aria-describedby={optionHint.id}>Text</Checkbox>
       </Checkbox.Group>,
-      radio: <Radio {...common} value="sms" defaultValue="sms" />,
+      radio: <Radio {...common} value="sms" defaultChecked="sms" />,
       "radio group": <Radio.Group {...common} defaultValue="sms">
         <Radio value="sms" aria-describedby={optionHint.id}>Text</Radio>
       </Radio.Group>,

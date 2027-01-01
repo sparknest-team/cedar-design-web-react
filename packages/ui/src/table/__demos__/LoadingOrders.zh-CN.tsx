@@ -12,7 +12,7 @@ export default function LoadingOrders() {
           editMode="direct"
           aria-labelledby={labelId}
           value={loading}
-          onValueChange={(value) => setLoading(value === true)}
+          onChange={(value) => setLoading(value === true)}
         />
         <span id={labelId}>手动控制两种表格的加载状态</span>
       </CSpace>
@@ -35,7 +35,7 @@ export default function LoadingOrders() {
             <CTd>
               <CInput
                 value={draft}
-                onValueChange={(value) => setDraft(value ?? "")}
+                onChange={(value) => setDraft(value ?? "")}
                 editMode="direct"
                 aria-label="表格草稿"
               />

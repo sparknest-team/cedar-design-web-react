@@ -46,17 +46,17 @@ export default function WarehouseInventory() {
     <CConfigProvider locale={cedarZhCN}>
       <section aria-label="仓库库存">
         <CSpace wrap style={{ marginBottom: 12 }}>
-          <CCheckbox checked={shortList} onValueChange={(v) => setShortList(v === true)}>
+          <CCheckbox checked={shortList} onChange={(v) => setShortList(v === true)}>
             仅显示前两个货位
           </CCheckbox>
-          <CCheckbox checked={customScrollbar} onValueChange={(v) => setCustomScrollbar(v === true)}>
+          <CCheckbox checked={customScrollbar} onChange={(v) => setCustomScrollbar(v === true)}>
             使用自定义滚动条
           </CCheckbox>
-          <CCheckbox checked={stickyPager} onValueChange={(v) => setStickyPager(v === true)}>
+          <CCheckbox checked={stickyPager} onChange={(v) => setStickyPager(v === true)}>
             固定分页栏
           </CCheckbox>
           {stickyPager && (
-            <CCheckbox checked={externalPager} onValueChange={(v) => setExternalPager(v === true)}>
+            <CCheckbox checked={externalPager} onChange={(v) => setExternalPager(v === true)}>
               移动分页栏到表格外
             </CCheckbox>
           )}

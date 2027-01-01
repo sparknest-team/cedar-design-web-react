@@ -26,7 +26,7 @@ export default function RowGutters() {
         <CRadioGroup
           aria-label="间距"
           value={gap}
-          onValueChange={(value) => {
+          onChange={(value) => {
             if (typeof value === "number") setGap(value);
           }}
         >
@@ -38,7 +38,7 @@ export default function RowGutters() {
         </CRadioGroup>
         <CSwitch
           value={vertical}
-          onValueChange={(value) => setVertical(Boolean(value))}
+          onChange={(value) => setVertical(Boolean(value))}
           aria-label="垂直间距"
         />
         <span>垂直间距</span>

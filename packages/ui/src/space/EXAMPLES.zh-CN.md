@@ -28,7 +28,7 @@
 
 切换排列方向和交叉轴对齐方式，比较文字、按钮和卡片的位置。
 
-<demo src="./__demos__/SpaceAlign.zh-CN.tsx"></demo>
+<demo src="./__demos__/SpaceAlignment.zh-CN.tsx"></demo>
 
 ### 环绕
 

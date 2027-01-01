@@ -37,7 +37,7 @@ it("cancels all queued automatic uploads without blocking the next selection", a
   const ref = createRef<UploadInstance>();
   const uploads: string[] = [];
   const view = render(<Upload ref={ref} editMode="direct" multiple resolveType="file"
-    customRequest={({ file }) => { uploads.push(file.name!); }}
+    request={async file => { uploads.push(file.name!); }}
     onRead={file => { if (file.name === "hold.txt") ref.current!.abort(); }} />);
   const input = view.container.querySelector<HTMLInputElement>('input[type="file"]')!;
   await act(async () => {
@@ -54,11 +54,12 @@ it("cancels all queued automatic uploads without blocking the next selection", a
   expect(uploads).toEqual(["next.txt", "hold.txt"]);
 });
 
-it("adds a native selection, releases capacity after removal and invokes the chooser once",async()=>{
-  const ref=createRef<UploadInstance>(),choose=vi.fn();
-  const view=render(<Upload ref={ref} resolveType="file" accept=".pdf" maxFiles={1} requestChoose={choose} aria-label="Receipts"/>);
+it("adds a native selection, releases capacity after removal and invokes the chooser guard once",async()=>{
+  const ref=createRef<UploadInstance>(),choose=vi.fn(()=>true);
+  const view=render(<Upload ref={ref} resolveType="file" accept=".pdf" maxFiles={1} beforeChoose={choose} aria-label="Receipts"/>);
   const input=view.container.querySelector("input")!;
-  fireEvent.click(view.container.querySelector(".c-upload__trigger")!);
+  vi.spyOn(input,"click").mockImplementation(()=>{});
+  await act(async()=>{fireEvent.click(view.container.querySelector(".c-upload__trigger")!);});
   expect(choose).toHaveBeenCalledOnce();
   fireEvent.change(input,{target:{files:[new File(["ok"],"bill.pdf")]}});
   await view.findByText("bill.pdf");

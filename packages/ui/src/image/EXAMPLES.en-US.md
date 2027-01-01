@@ -72,7 +72,7 @@ Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overri
 
 ### Component Preview Group
 
-Preview configuration with controlled `open`, `onOpenChange`, `value`, `onValueChange`, `images`, and `loop={false}`.
+Preview configuration with controlled `open`, `onOpenChange`, `value`, `onChange`, `images`, and `loop={false}`.
 
 <demo src="./__demos__/ImageGalleryDemo.en-US.tsx"></demo>
 
@@ -118,7 +118,7 @@ Mount the preview overlay inside a specific container via `previewProps.popupCon
 
 ### Track Lifecycle
 
-Preview group configuration with `open`, `onOpenChange`, `value`, `onValueChange`, `images`, `loop`, and custom `actions`.
+Preview group configuration with `open`, `onOpenChange`, `value`, `onChange`, `images`, `loop`, and custom `actions`.
 
 <demo src="./__demos__/ImageGroupLifecycle.en-US.tsx"></demo>
 

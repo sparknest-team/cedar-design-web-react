@@ -9,7 +9,7 @@ Import `PeopleSelect`, `PeopleSelectProps`, and `PeopleSelectInstance` from `@ce
 | `value` | Controlled person identifier (string for single selection, string array for multiple selection). In controlled mode, the supplied `value` determines the selection. | `string \| string[] \| null` | `-` |
 | `defaultValue` | Initial uncontrolled selection. Consecutive choices accumulate in uncontrolled mode. | `string \| string[] \| null` | Single `''`; Multiple `[]` |
 | `multiple` | Enables multiple person selection. | `boolean` | `false` |
-| `options` | Array of people records or an async loader receiving `(query, { signal })`. | `readonly PeopleSelectOption[] \| PeopleSelectOptionsLoader` | `-` |
+| `options` | Array of people records or an async loader receiving `(query, { signal })`. | `readonly PeopleSelectOption[] \| ((query: string, context: { signal: AbortSignal }) => readonly PeopleSelectOption[] \| Promise<readonly PeopleSelectOption[]>)` | `-` |
 | `filterable` | Enables search input filtering. | `boolean` | `true` |
 | `filterOption` | Configures local matching; remote loaders filter their own results by default. | `boolean \| ((query: string, option: SelectOptionData) => boolean)` | `-` |
 | `caseSensitive` | Whether built-in local matching is case-sensitive. | `boolean` | `false` |
@@ -17,7 +17,6 @@ Import `PeopleSelect`, `PeopleSelectProps`, and `PeopleSelectInstance` from `@ce
 | `searchDelay` | Debounce delay in milliseconds for search notifications and loader calls (finite nonnegative number). | `number` | `500` |
 | `fallbackOption` | Configures how a selected ID is displayed when missing from the directory; accepts a boolean or a callback returning a fallback `PeopleSelectOption`. | `boolean \| ((value: string) => PeopleSelectOption)` | `true` |
 | `label` | Fallback display label for a single selected ID not yet present in the directory. | `string` | `''` |
-| `defaultText` | Default fallback text when a selected ID is missing from the directory and `fallbackOption` is disabled. | `string` | `'-'` |
 | `clearable` | Whether the selection can be cleared. | `boolean` | `false` |
 | `emptyValue` | Value or factory result emitted when clearing the field. | `PeopleSelectValue \| (() => PeopleSelectValue)` | `-` |
 | `emptyValues` | Values treated as empty/unselected; inherits from form context or defaults to `[undefined, null, '']`. | `readonly unknown[]` | `-` |
@@ -36,8 +35,7 @@ Import `PeopleSelect`, `PeopleSelectProps`, and `PeopleSelectInstance` from `@ce
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `undefined` |
 | `readOnly` | Makes the field read-only. | `boolean` | `-` |
 | `readPretty` | Renders the read-only presentation; inherits from form context when omitted. | `boolean` | `-` |
-| `emptyText` | Placeholder text in read or label mode when empty (falls back to `'-'`). | `string` | `-` |
-| `isLabel` | Uses label-only presentation without rendering the field wrapper. | `boolean` | `false` |
+| `emptyText` | Placeholder text in read mode when empty or when fallback options are disabled (falls back to `'-'`). | `string` | `-` |
 | `showAvatar` | Whether to display person avatars. | `boolean` | `true` |
 | `showPhone` | Whether to show the phone call action button. | `boolean` | `false` |
 | `showChat` | Whether to show the chat action button. | `boolean` | `false` |
@@ -50,7 +48,7 @@ Import `PeopleSelect`, `PeopleSelectProps`, and `PeopleSelectInstance` from `@ce
 | --- | --- | --- |
 | `renderOption` | `(person: PeopleSelectOption) => ReactNode` | Customizes candidate option rows in the dropdown list. |
 | `renderLabel` | `(person: PeopleSelectOption) => ReactNode` | Customizes selected person labels in the field. |
-| `renderRead` | `(scope: PeopleSelectReadSlotProps) => ReactNode` | Customizes content in `readPretty` and `isLabel` modes; receives `{ value, person, people, text }`. |
+| `renderRead` | `(scope: PeopleSelectReadSlotProps) => ReactNode` | Customizes content in `readPretty` mode; receives `{ value, person, people, text }`. |
 | `renderActions` | `(scope: PeopleSelectActionSlotProps) => ReactNode` | Customizes contact actions for a person; receives `{ person, disabled }`. |
 | `children` | `ReactNode` | Optional declarative `Select.Option` elements supplementing the static people catalog. |
 
@@ -58,7 +56,6 @@ Import `PeopleSelect`, `PeopleSelectProps`, and `PeopleSelectInstance` from `@ce
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: PeopleSelectValue) => void` | Receives the updated value when a selection is committed. |
 | `onChange` | `(value: PeopleSelectValue) => void` | Receives the updated value when a selection is committed. |
 | `onOpenChange` | `(open: boolean) => void` | Called when menu or popup editor visibility changes. |
 | `onSearch` | `(query: string) => void` | Called when a directory search is triggered. |
@@ -87,10 +84,8 @@ import {
   type PeopleSelectFallbackOption,
   type PeopleSelectInstance,
   type PeopleSelectOption,
-  type PeopleSelectOptionsLoader,
   type PeopleSelectProps,
   type PeopleSelectReadSlotProps,
-  type PeopleSelectRenderActions,
   type PeopleSelectSlots,
   type PeopleSelectValue,
 } from '@cedar-design/ui-react'
@@ -98,10 +93,8 @@ import {
 
 ```ts
 export type PeopleSelectValue = string | string[] | null
-export type PeopleSelectOptionsLoader = OptionsLoader<PeopleSelectOption>
 export type PeopleSelectAction = (person: PeopleSelectOption) => void | Promise<unknown>
 export type PeopleSelectFallbackOption = boolean | ((value: string) => PeopleSelectOption)
-export type PeopleSelectRenderActions = (scope: PeopleSelectActionSlotProps) => ReactNode
 ```
 
 ## CSS Variables

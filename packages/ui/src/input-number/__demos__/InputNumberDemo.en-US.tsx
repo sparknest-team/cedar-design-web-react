@@ -11,28 +11,28 @@ export default function InputNumberDemo() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
         <CCheckbox
           checked={disabled}
-          onValueChange={(next) => setDisabled(next === true)}
+          onChange={(next) => setDisabled(next === true)}
           editMode="direct"
         >
           Disabled
         </CCheckbox>
         <CCheckbox
           checked={readonly}
-          onValueChange={(next) => setReadonly(next === true)}
+          onChange={(next) => setReadonly(next === true)}
           editMode="direct"
         >
           Read only
         </CCheckbox>
         <CCheckbox
           checked={clearable}
-          onValueChange={(next) => setClearable(next === true)}
+          onChange={(next) => setClearable(next === true)}
           editMode="direct"
         >
           Clearable
         </CCheckbox>
         <CCheckbox
           checked={hint}
-          onValueChange={(next) => setHint(next === true)}
+          onChange={(next) => setHint(next === true)}
           editMode="direct"
         >
           Floating hint
@@ -40,7 +40,7 @@ export default function InputNumberDemo() {
       </div>
       <CInputNumber
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         disabled={disabled}
         readOnly={readonly}
         clearable={clearable}

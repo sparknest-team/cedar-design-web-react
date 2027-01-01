@@ -10,12 +10,13 @@ import {SiderContext} from "../layout/Layout";
 import {Trigger,type TriggerProps} from "../trigger";
 import {ItemContext} from "./ItemContext";
 import {NavMenuItem} from "./NavMenuItem";
-import {useI18n} from "../locale";
+import { useI18n } from "../locale/runtime";
+import { navMenuDefault } from "../locale/defaults/nav-menu";
 import {createNavMenuTree,withNavMenuOverflow} from "./tree";
 import type {NavMenuContent,NavMenuExpose,NavMenuFieldNames,NavMenuKey as Key,NavMenuMode,NavMenuNode,
   NavMenuOption,NavMenuRenderContext} from "./types";
 
-export interface NavMenuProps extends Omit<HTMLAttributes<HTMLElement>,"onSelect"|"defaultValue"|"children"> {
+export interface NavMenuProps extends Omit<HTMLAttributes<HTMLElement>,"onSelect"|"onChange"|"defaultValue"|"children"> {
   ref?:Ref<NavMenuExpose>;
   children?:ReactNode;
   responsive?:boolean;
@@ -43,7 +44,7 @@ export interface NavMenuProps extends Omit<HTMLAttributes<HTMLElement>,"onSelect
   iconSize?:number;
   popupClass?:string;
   popupContainer?:TriggerProps["popupContainer"];
-  onValueChange?:(key:Key)=>void;
+  onChange?:(key:Key)=>void;
   onSelect?:(key:Key,option:NavMenuOption,event:Event)=>void;
   onExpandedKeysChange?:(keys:Key[])=>void;
   onCollapsedChange?:(collapsed:boolean)=>void;
@@ -70,11 +71,11 @@ function move(event:KeyboardEvent<HTMLElement>,items:HTMLElement[],next:string,p
 const NavMenuRoot=forwardRef<NavMenuExpose,NavMenuProps>(function NavMenuRoot({children,responsive=true,overflowLabel,activeItem,defaultActiveItem=null,onActiveItemChange,options=empty,fieldNames,value,defaultValue=null,expandedKeys,defaultExpandedKeys=[],
   defaultExpandAll=false,autoExpandSelected=true,accordion=false,mode="vertical",collapsed,defaultCollapsed=false,
   size="md",disabled=false,indent=24,rootIndent=12,collapsedWidth=56,iconSize=20,popupClass,popupContainer,
-  onValueChange,onSelect,onExpandedKeysChange,onCollapsedChange,nodeProps,renderLabel,renderIcon,renderExtra,
+  onChange,onSelect,onExpandedKeysChange,onCollapsedChange,nodeProps,renderLabel,renderIcon,renderExtra,
   className,style,onKeyDown,dir,...attrs},ref) {
   const source=useMemo(()=>createNavMenuTree(options,fieldNames),[options,fieldNames]);
   const canOverflow=mode==="horizontal" && responsive && children==null;
-  const {i18nMessage}=useI18n();
+  const {i18nMessage}=useI18n(navMenuDefault);
   const moreLabel=overflowLabel ?? i18nMessage.navMenu?.more ?? "更多";
   const [count,setCount]=useState(Infinity);
   const {tree,more}=useMemo(()=>withNavMenuOverflow(source,canOverflow ? count : Infinity,moreLabel),
@@ -279,7 +280,7 @@ const NavMenuRoot=forwardRef<NavMenuExpose,NavMenuProps>(function NavMenuRoot({c
       const ticket=++generation.current;
       if(!activateItem() || ticket!==generation.current)return;
       if(value===undefined)setLocalValue(key);
-      onValueChange?.(key);
+      onChange?.(key);
       if(ticket!==generation.current)return;
       onSelect?.(key,option,event);
       if(!floating || ticket!==generation.current)return;

@@ -8,7 +8,7 @@ export default function InputEmptyValue() {
         <CFormItem field="text" label="关键词">
           <CInput
             value={text}
-            onValueChange={setText}
+            onChange={setText}
             editMode="direct"
             clearable
             emptyValue={null}

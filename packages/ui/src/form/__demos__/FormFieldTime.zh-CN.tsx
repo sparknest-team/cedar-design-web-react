@@ -43,7 +43,7 @@ export default function FormFieldTime() {
           size="sm"
           value={editMode}
           editMode="direct"
-          onValueChange={mode => {
+          onChange={mode => {
             if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
           }}
         />
@@ -53,14 +53,14 @@ export default function FormFieldTime() {
           <CTime
             value={model.time}
             format="HH:mm"
-            onValueChange={time => setModel(previous => ({ ...previous, time }))}
+            onChange={time => setModel(previous => ({ ...previous, time }))}
           />
         </CFormItem>
         <CFormItem field="times" label="时间范围">
           <CTimeRange
             value={model.times}
             format="HH:mm"
-            onValueChange={times => setModel(previous => ({ ...previous, times }))}
+            onChange={times => setModel(previous => ({ ...previous, times }))}
           />
         </CFormItem>
       </CForm>

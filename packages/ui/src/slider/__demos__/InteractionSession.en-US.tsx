@@ -19,7 +19,7 @@ export default function InteractionSession() {
     event.preventDefault();
   }}>
     <p>While dragging, press D, R or M to cancel by changing the configuration.</p>
-    <CSlider editMode="direct" value={value} onValueChange={setValue} disabled={disabled}
+    <CSlider editMode="direct" value={value} onChange={setValue} disabled={disabled}
       readOnly={readOnly} max={max} aria-label="Session end" onStart={() => setStarts(count => count + 1)}
       onEnd={next => setEnds(previous => [...previous, next])} />
     <p role="status">start: {starts}; end: {ends.length}; Last proposal: {JSON.stringify(ends.at(-1)) ?? "—"}</p>

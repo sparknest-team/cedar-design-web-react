@@ -20,7 +20,7 @@ const initialOrders: ApprovalOrder[] = [
     dept: "场站运营组",
     amount: "0.45 → 0.38 元/kWh",
     status: "待审批",
-    step: 2,
+    step: 1,
     remark: "",
   },
   {
@@ -30,7 +30,7 @@ const initialOrders: ApprovalOrder[] = [
     dept: "现场排障组",
     amount: "4 套液冷枪线组件",
     status: "待审批",
-    step: 2,
+    step: 1,
     remark: "",
   },
   {
@@ -40,7 +40,7 @@ const initialOrders: ApprovalOrder[] = [
     dept: "平台架构组",
     amount: "角色：occ:viewer",
     status: "已通过",
-    step: 3,
+    step: 2,
     remark: "符合最小权限原则，予以开通",
   },
 ];
@@ -73,7 +73,7 @@ export default function ProjectApproval() {
         ? {
             ...o,
             status: nextStatus,
-            step: approved ? 3 : 2,
+            step: approved ? 2 : 1,
             remark: comment.trim() || (approved ? "同意按计划执行" : ""),
           }
         : o,
@@ -93,7 +93,7 @@ export default function ProjectApproval() {
         showBack={false}
       />
 
-      <CTabs value={tab} onValueChange={setTab} tabListAriaLabel="审批队列">
+      <CTabs value={tab} onChange={setTab} tabListAriaLabel="审批队列">
         <CTabPane name="pending" title="待我审批" />
         <CTabPane name="done" title="我已处理" />
       </CTabs>
@@ -136,7 +136,7 @@ export default function ProjectApproval() {
               current && (
                 <CSpace direction="column" block size="md" style={{ paddingLeft: 16 }}>
                   <CSteps
-                    modelValue={current.step}
+                    value={current.step}
                     status={current.status === "已通过" ? "finish" : current.status === "已驳回" ? "error" : "process"}
                   >
                     <CStep description="申请人提交">发起申请</CStep>
@@ -160,7 +160,7 @@ export default function ProjectApproval() {
                         aria-label="审批意见"
                         value={comment}
                         placeholder="请输入审批意见（驳回时必填）"
-                        onValueChange={(val) => setComment(val ?? "")}
+                        onChange={(val) => setComment(val ?? "")}
                       />
                       <CSpace>
                         <CButton status="danger" variant="outline" onClick={() => decide(false)}>

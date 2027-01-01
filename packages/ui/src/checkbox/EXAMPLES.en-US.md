@@ -1,4 +1,4 @@
-Toggle a standalone boolean or array membership value with `checked` / `onValueChange`, or select multiple options from a `Checkbox.Group` with `value` / `onValueChange`. `defaultChecked` and `defaultValue` initialize uncontrolled state only without writing back to parent state.
+Toggle a standalone boolean or array membership value with `checked` / `onChange`, or select multiple options from a `Checkbox.Group` with `value` / `onChange`. `defaultChecked` and `defaultValue` initialize uncontrolled state only without writing back to parent state.
 
 Checkbox labels and groups follow source `dir` without reversing value arrays. Space keeps its toggle meaning; `disabled` and `readOnly` behavior remains effective, and changing direction does not select or clear options.
 
@@ -34,7 +34,7 @@ Arrange `Checkbox` items inside `Checkbox.Group` with `Grid` for multi-column la
 
 ### Group State
 
-Compare uncontrolled `defaultValue`, controlled `value` + `onValueChange` with `readOnly`, and controlled mode when the parent rejects proposed updates.
+Compare uncontrolled `defaultValue`, controlled `value` + `onChange` with `readOnly`, and controlled mode when the parent rejects proposed updates.
 
 <demo src="./__demos__/GroupState.en-US.tsx"></demo>
 
@@ -54,7 +54,7 @@ Map custom option fields via `fieldNames` and customize option labels via `rende
 
 ### Controlled Mode
 
-Control the checked state via `checked` and `onValueChange`, or initialize uncontrolled state with `defaultChecked`.
+Control the checked state via `checked` and `onChange`, or initialize uncontrolled state with `defaultChecked`.
 
 <demo src="./__demos__/ValueBinding.en-US.tsx"></demo>
 

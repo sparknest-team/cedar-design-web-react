@@ -1,6 +1,6 @@
 Collect list-page filter criteria in a form. FilterForm does **not** bundle built-in input components—pass controls directly via `fields[].component` (or use the optional `fieldMap` registry) so unused controls stay out of your bundle.
 
-Persistence (remembering filters) is handled by application code: the component only synchronizes values via `value` and `onValueChange` without reading or writing storage.
+Persistence (remembering filters) is handled by application code: the component only synchronizes values via `value` and `onChange` without reading or writing storage.
 
 ## Basic examples
 
@@ -26,7 +26,7 @@ const fields: FilterFormField[] = [
 ];
 ```
 
-Field components synchronize values through `value` and `onValueChange`. Custom controls should follow the same contract (or wrap another prop protocol). Value synchronization is independent of FilterForm's debounced `onChange` callback, so values still update immediately when `autoEmitChange` is `false`.
+Field components synchronize values through `value` and `onChange`. Custom controls should follow the same contract (or wrap another prop protocol). Value synchronization is independent of FilterForm's debounced `onChange` callback, so values still update immediately when `autoEmitChange` is `false`.
 
 ### Above a table
 

@@ -1,25 +1,25 @@
 import { useState } from "react";
 
 export default function Controlled() {
-  const [current, setCurrent] = useState(1);
+  const [current, setCurrent] = useState(0);
   const [accept, setAccept] = useState(true);
-  const [proposal, setProposal] = useState(1);
+  const [proposal, setProposal] = useState(0);
 
-  function update(value: number) {
-    setProposal(value);
-    if (accept) setCurrent(value);
+  function update(index: number) {
+    setProposal(index);
+    if (accept) setCurrent(index);
   }
 
   return (
     <>
-      <CCheckbox checked={accept} onValueChange={v => setAccept(v === true)}>Accept changes</CCheckbox>
+      <CCheckbox checked={accept} onChange={v => setAccept(v === true)}>Accept changes</CCheckbox>
       <p>Current: {current} · Proposal: {proposal}</p>
       <CCarousel
         value={current}
         height="180px"
         keyboard
         draggable
-        onValueChange={update}
+        onChange={update}
       >
         {[1, 2, 3, 4].map(item => (
           <CCarousel.Item key={item}>

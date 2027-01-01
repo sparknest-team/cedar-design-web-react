@@ -2,13 +2,13 @@
 
 从 `@cedar-design/ui-react/upload` 导入 Upload，从 `@cedar-design/ui-react/upload/style` 导入样式。使用 `value` 和 `onChange` 管理受控清单，或使用 `defaultValue` 设置初始文件。
 
-报销附件示例接受 PDF 和图片，最多选择三个文件。`autoUpload={false}` 允许先检查已选文件，再通过实例的 `submit` 提交。设置 `action` 指定上传地址，或使用 `customRequest` 实现传输。通过 `readPretty` 切换为只显示文件名的清单。
+报销附件示例接受 PDF 和图片，最多选择三个文件。`autoUpload={false}` 允许先检查已选文件，再通过实例的 `submit` 提交。传入返回 `Promise` 的 `request(file, { signal, onProgress })` 执行器实现上传传输。通过 `readPretty` 切换为只显示文件名的清单。
 
-异步的 `beforeAdd`、`beforeRead`、`beforeUpload` 和 `beforeRemove` 执行期间，上传区域显示等待提示。若需要用户确认移除，可在 `beforeRemove` 返回 Promise，用户选择保留时让它返回 `false`。
+异步的 `beforeChoose`、`beforeAdd`、`beforeRead`、`beforeUpload` 和 `beforeRemove` 执行期间，上传区域显示等待提示。若需要用户确认移除，可在 `beforeRemove` 返回 Promise，用户选择保留时让它返回 `false`。
 
 设置 `editMode="click"` 或 `editMode="dblclick"` 打开附件编辑器，也可从 Form 继承编辑模式。确认前，新增、移除和清空仅更新草稿。文件准备或校验尚未结束时，确认按钮会禁用；取消会舍弃本次草稿。
 
-图片预览组优先使用清单内每张图片的 `thumbnailUrl`，省略时使用 `url`。当清单中没有可组成预览组的图片时，调用 `preview(file)` 会显示该文件的 `url`。
+列表缩略图优先使用每张图片的 `thumbnailUrl`（缺省回退 `url`），而图片预览组优先展示原图 `url`（缺省回退 `thumbnailUrl`）并透传 `previewProps`。私有存储或无后缀纯 ID 附件可通过 `resolveUrl(file, { action })` 按需换签与 403 单次刷新：`picture` / `picture-card` 下无后缀条目默认按图片探测（失败自动降级占位），`text` 列表或特殊流可通过 `file.isImage` / 组件 `isImage` 显式指定；PDF 等非图片默认在新标签页预览，跨域无 `Content-Disposition: attachment` 下载可在 `beforeDownload` 中拉取 `Blob` 并返回 `false` 接管，配合 `onPreview` / `onDownload` 无损埋点。
 
 编辑器打开时，实例方法 `getFiles()` 读取草稿。编辑器关闭后，该方法读取已保存的附件。使用受控 `value` 时，父组件可以接受变更、调整文件名，也可以保留原清单。
 

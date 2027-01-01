@@ -13,7 +13,6 @@ it("waits for clear approval and publishes clear, input, model and commit in ord
     beforeCommit={(_payload,done) => { approve = done; }}
     renderClearIcon={({buttonProps}) => <button {...buttonProps}>Erase</button>}
     onClear={() => events.push("clear")} onInput={(n,text) => events.push(["input",n,text])}
-    onValueChange={n => events.push(["value",n])}
     onChange={n => events.push(["change",n])} onCommit={n => events.push(["commit",n])}/>);
   const field = screen.getByRole("spinbutton") as HTMLInputElement;
   fireEvent.click(screen.getByText("Erase"));
@@ -26,14 +25,14 @@ it("waits for clear approval and publishes clear, input, model and commit in ord
   fireEvent.click(screen.getByText("Erase"));
   await act(async () => approve?.());
   expect(field.value).toBe("");
-  expect(events).toEqual(["clear",["input",null,""],["value",null],["change",null],["commit",null]]);
+  expect(events).toEqual(["clear",["input",null,""],["change",null],["commit",null]]);
 });
 it.each(["direct", "click"] as const)("keeps the new numeric value when a %s clear factory replaces it", async editMode => {
   const publish = vi.fn(), commit = vi.fn();
   function Host() {
     const [value, setValue] = useState(3);
     return <InputNumber editMode={editMode} open={editMode === "click" ? true : undefined} value={value} clearable
-      emptyValue={() => { flushSync(() => setValue(12)); return null; }} onValueChange={publish} onCommit={commit} />;
+      emptyValue={() => { flushSync(() => setValue(12)); return null; }} onChange={publish} onCommit={commit} />;
   }
   render(<Host />);
   fireEvent.click(screen.getAllByRole("button", { name: /^(clear|清空|清除)$/i }).at(-1)!);

@@ -31,7 +31,7 @@ export default function OrderFiltersAboveTable() {
 
   return (
     <div style={{ display: "grid", gap: "var(--c-sys-space-5)" }}>
-      <CFilterForm value={filter} onValueChange={setFilter} fields={fields} collapsible={false} />
+      <CFilterForm value={filter} onChange={setFilter} fields={fields} collapsible={false} />
       <CTable columns={columns} data={rows} pagination={false} />
     </div>
   );

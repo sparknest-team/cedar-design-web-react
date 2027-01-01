@@ -46,14 +46,13 @@ Import `Textarea`, `TextareaProps`, `TextareaInstance`, `TextareaHandle`, `Texta
 | --- | --- | --- |
 | `prefix` | `ReactNode` | Leading content inside the field decorator. |
 | `suffix` | `ReactNode` | Trailing content inside the field decorator. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom clear control renderer receiving `{ clear, buttonProps }`. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Custom clear control renderer receiving `{ clear, buttonProps }`. |
 | `renderRead` | `(value: string \| null, text: string) => ReactNode` | Custom renderer for the `readPretty` view. |
 
 ### Textarea Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | Receives the updated component value. |
 | `onInput` | `(event: FormEvent<HTMLTextAreaElement>) => void` | React callback for the native textarea `input` event. |
 | `onChange` | `(value: string \| null, event: SyntheticEvent<HTMLElement>) => void` | Receives the updated component value and event. |
 | `onCommit` | `(value: string \| null, event: SyntheticEvent<HTMLElement>) => void` | Receives the committed component value and event on blur or editor confirmation. |

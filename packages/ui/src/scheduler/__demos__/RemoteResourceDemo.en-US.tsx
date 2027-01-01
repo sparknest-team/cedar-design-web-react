@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cedarEnUS } from "@cedar-design/ui-react/locale";
-import type { SchedulerEvent, SchedulerBeforeChange, SchedulerRequestResources, SchedulerResolveResources, SchedulerResourceErrorContext } from "@cedar-design/ui-react/scheduler";
+import type { SchedulerEvent, SchedulerProps, SchedulerRequestResources, SchedulerResourceErrorContext } from "@cedar-design/ui-react/scheduler";
 
 type Kind = "device" | "person";
 const kinds = [{ value: "device", label: "Device API" }, { value: "person", label: "People API" }];
@@ -58,7 +58,7 @@ function ResourceSchedule({ kind, onKindChange }: { kind: Kind; onKindChange: (k
     }
     return { items: matches.slice(offset, offset + 4), nextCursor: offset + 4 < matches.length ? String(offset + 4) : undefined };
   }, [directory]);
-  const resolveResources = useCallback<SchedulerResolveResources>(async (ids, { signal }) => {
+  const resolveResources = useCallback<NonNullable<SchedulerProps["resolveResources"]>>(async (ids, { signal }) => {
     const fail = failResolve.current;
     failResolve.current = false;
     await delay(signal);
@@ -69,7 +69,7 @@ function ResourceSchedule({ kind, onKindChange }: { kind: Kind; onKindChange: (k
     }
     return directory.filter(item => ids.includes(item.id));
   }, [directory]);
-  const beforeChange: SchedulerBeforeChange = async ({ event, type }) => {
+  const beforeChange: NonNullable<SchedulerProps["beforeChange"]> = async ({ event, type }) => {
     if (!lifetime.current) return false;
     await delay(lifetime.current.signal);
     if (type !== "remove" && event.resourceIds?.some(id => !directory.some(item => item.id === id))) throw new Error("Resource not found");
@@ -83,7 +83,7 @@ function ResourceSchedule({ kind, onKindChange }: { kind: Kind; onKindChange: (k
   return <>
     <CSpace direction="column" align="stretch" wrap>
       <CFormItem layout="vertical" hideLabel>
-        <CSelect value={kind} options={kinds} onValueChange={value => { if (value === "device" || value === "person") onKindChange(value); }} />
+        <CSelect value={kind} options={kinds} onChange={value => { if (value === "device" || value === "person") onKindChange(value); }} />
       </CFormItem>
       <CButton onClick={() => { failSearch.current = true; }}>Fail next search</CButton>
       <CButton onClick={() => { failResolve.current = true; setRevision(value => value + 1); }}>Simulate lookup failure and reload</CButton>
@@ -91,7 +91,7 @@ function ResourceSchedule({ kind, onKindChange }: { kind: Kind; onKindChange: (k
     </CSpace>
     <p>Currently provides only {visibleResources.length} visible resources. An existing event links to resource 12 is outside this page and still uses ID displays the name from the API. Open the editor and search“12”or scroll to load more.</p>
     <p role="status">{feedback}</p>
-    <CScheduler key={revision} value={events} onValueChange={setEvents} resources={visibleResources}
+    <CScheduler key={revision} value={events} onChange={setEvents} resources={visibleResources}
       resourceLabel={kind === "device" ? "Device" : "Staff"} requestResources={requestResources}
       resolveResources={resolveResources} beforeChange={beforeChange} onResourceError={resourceError}
       defaultMode="agenda" defaultDate="2026-09-09" />

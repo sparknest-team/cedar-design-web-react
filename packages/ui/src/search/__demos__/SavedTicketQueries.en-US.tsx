@@ -37,7 +37,7 @@ export default function SavedTicketQueries() {
     <CSpace direction="column">
       <CSearch
         value={keyword}
-        onValueChange={setKeyword}
+        onChange={setKeyword}
         style={inputStyle}
         placeholder="Save search history in localStorage"
         aria-label="Save search history in localStorage"

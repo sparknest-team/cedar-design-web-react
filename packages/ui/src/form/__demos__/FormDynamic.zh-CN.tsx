@@ -46,7 +46,7 @@ export default function FormDynamic() {
           <CInput
             value={name}
             placeholder="请输入用户名..."
-            onValueChange={value => setName(value ?? "")}
+            onChange={value => setName(value ?? "")}
           />
         </CFormItem>
         {posts.map((post, index) => (
@@ -54,7 +54,7 @@ export default function FormDynamic() {
             <CInput
               value={post.value}
               placeholder="请输入岗位..."
-              onValueChange={value =>
+              onChange={value =>
                 setPosts(previous =>
                   previous.map(item => (item.id === post.id ? { ...item, value: value ?? "" } : item)),
                 )

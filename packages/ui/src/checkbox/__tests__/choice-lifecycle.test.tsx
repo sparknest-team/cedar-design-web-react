@@ -18,10 +18,10 @@ it.each([
     if (failure === "throw") throw observerError;
     return Promise.reject(observerError);
   });
-  const onValueChange = vi.fn();
+  const onChange = vi.fn();
   const draw = (options: typeof load) => kind === "checkbox"
-    ? <Checkbox.Group options={options} onLoadError={onLoadError} onValueChange={onValueChange}/>
-    : <Radio.Group options={options} onLoadError={onLoadError} onValueChange={onValueChange}/>;
+    ? <Checkbox.Group options={options} onLoadError={onLoadError} onChange={(val) => onChange(val)}/>
+    : <Radio.Group options={options} onLoadError={onLoadError} onChange={(val) => onChange(val)}/>;
   vi.stubGlobal("reportError",reportError);
   try {
     const view = render(draw(load));
@@ -30,7 +30,7 @@ it.each([
     expect(reportError).toHaveBeenCalledExactlyOnceWith(observerError);
     view.rerender(draw(recover));
     fireEvent.click(await screen.findByRole(kind,{name:"Recovered"}));
-    expect(onValueChange.mock.calls).toEqual(kind === "checkbox" ? [[["Recovered"]]] : [["Recovered"]]);
+    expect(onChange.mock.calls).toEqual(kind === "checkbox" ? [[["Recovered"]]] : [["Recovered"]]);
   } finally {
     vi.unstubAllGlobals();
   }
@@ -44,8 +44,8 @@ it.each(["checkbox", "radio"] as const)("pauses a %s group loader in read-only m
 
   function view(readOnly: boolean, value: string) {
     return kind === "checkbox"
-      ? <Checkbox.Group readOnly={readOnly} value={[value]} options={load} onValueChange={changes} />
-      : <Radio.Group readOnly={readOnly} value={value} options={load} onValueChange={changes} />;
+      ? <Checkbox.Group readOnly={readOnly} value={[value]} options={load} onChange={(val) => changes(val)} />
+      : <Radio.Group readOnly={readOnly} value={value} options={load} onChange={(val) => changes(val)} />;
   }
 
   const field = render(view(true, "old"));
@@ -71,8 +71,8 @@ it.each(["checkbox", "radio"] as const)("drops a held Space when an %s resumes f
   const changed = vi.fn();
   function view(mode: "hidden" | "visible") {
     return <Activity mode={mode}>{kind === "checkbox"
-      ? <Checkbox aria-label="Dispatch" onValueChange={changed} />
-      : <Radio aria-label="Dispatch" onValueChange={changed} />}</Activity>;
+      ? <Checkbox aria-label="Dispatch" onChange={(val) => changed(val)} />
+      : <Radio aria-label="Dispatch" onChange={(val) => changed(val)} />}</Activity>;
   }
 
   const field = render(view("visible"));

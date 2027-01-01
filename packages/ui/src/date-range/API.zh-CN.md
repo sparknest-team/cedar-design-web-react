@@ -63,9 +63,9 @@
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
 | `renderSeparator` | `() => ReactNode` | 自定义起止输入端之间的分隔节点，覆盖纯文本 `separator`。 |
-| `renderTrigger` | `(scope: DateTriggerScope) => ReactNode` | 自定义替换触发按钮，接收 `{ value, text, open, buttonProps }` 并透传 `buttonProps`。 |
+| `renderTrigger` | `(scope: DateTriggerSlotProps) => ReactNode` | 自定义替换触发按钮，接收 `{ value, text, open, buttonProps }` 并透传 `buttonProps`。 |
 | `renderSelected` | `() => ReactNode` | 自定义已选范围值展示内容。 |
-| `renderSuffixIcon` | `(scope: DateSuffixIconScope) => ReactNode` | 自定义右侧展开图标，接收 `{ focus, popupOpen }`。 |
+| `renderSuffixIcon` | `(scope: DateSuffixIconSlotProps) => ReactNode` | 自定义右侧展开图标，接收 `{ focus, popupOpen }`。 |
 | `renderClearIcon` | `(scope: ClearIconScope) => ReactNode` | 自定义清空图标按钮。 |
 | `renderRead` | `(scope: { value: DateSelection; text: string }) => ReactNode` | 自定义阅读态（`readPretty`）展示内容。 |
 | `prefix` | `ReactNode` | 直输字段前缀节点。 |
@@ -78,12 +78,10 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: DateSelection) => void` | 已提交的范围值更新时触发，用于回写受控 `value`。 |
 | `onSelect` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | 草稿选择更新时触发。取消弹层编辑后，随后到达的旧日期选择、快捷项和日历翻页事件会被丢弃；提交手输值时若在 `onSelect` 中同步替换受控值或卸载字段，旧草稿不会继续提交。关闭编辑器或禁用原生 `fieldset` 时，也会忽略待处理的端点切换和日期/时间视图切换。 |
 | `onChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | 已提交的范围值实际发生变化时触发。 |
 | `onOpenChange` | `(open: boolean) => void` | 通知展开或关闭编辑层的请求。 |
 | `onClear` | `() => void` | 点击清空按钮完成清除时触发。 |
-| `onPickerValueUpdate` | `(value: DateSelection) => void` | 日历翻页时先报告拟显示的视口日期。 |
 | `onPickerValueChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | 日历翻页时报告视口日期对象与显示文本。 |
 | `onSelectShortcut` | `(shortcut: DateShortcut) => void` | 成功选择某个范围快捷项时触发。 |
 | `onFocus` | `(event: FocusEvent<HTMLElement>) => void` | 字段获得焦点时触发。 |
@@ -144,11 +142,9 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: DateSelection) => void` | 范围提交后的模型更新回调。 |
 | `onSelect` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | 草稿范围选择变化时触发。 |
 | `onChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | 已提交的范围值发生变化时触发。 |
 | `onConfirm` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | 显式确认提交有效范围时触发。 |
-| `onPickerValueUpdate` | `(value: DateSelection) => void` | 翻页导航时先报告拟显示的视口日期。 |
 | `onPickerValueChange` | `(value: DateSelection, dates: DateEventPayload['dates'], texts: DateEventPayload['texts']) => void` | 翻页导航时提供视口日期对象与显示文本。 |
 | `onSelectShortcut` | `(shortcut: DateShortcut) => void` | 成功选择某个范围快捷项时触发。 |
 
@@ -175,9 +171,9 @@ import {
   type DateRangeType,
   type DateRules,
   type DateSide,
-  type DateSuffixIconScope,
+  type DateSuffixIconSlotProps,
   type DateTimePickerOptions,
-  type DateTriggerScope,
+  type DateTriggerSlotProps,
   type DateValue,
   type DateValueOptions,
 } from '@cedar-design/ui-react'

@@ -16,7 +16,8 @@ import { FormFieldContext } from "../form/context";
 import { IconRight } from "@cedar-design/icons-react/icon-right";
 import { IconLoading } from "@cedar-design/icons-react/icon-loading";
 import { IconCheck } from "@cedar-design/icons-react/icon-check";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { fieldPresentationDefault } from "../locale/defaults/field-presentation";
 import type { CascaderOptionInfo } from "./options";
 import { useCascaderPanel, type CascaderPanelStateProps } from "./use-panel";
 
@@ -52,10 +53,10 @@ export function ownsOptionClick(event: MouseEvent, option: HTMLElement) {
 
 const PanelControl = forwardRef<CascaderPanelInstance, CascaderPanelProps>(function CascaderPanel(props, ref) {
   const { options, value, defaultValue, multiple, pathMode, checkStrictly, expandChild, fieldNames, loadMore,
-    onValueChange, onChange, expandTrigger = "click", empty, renderOption: customOption, className, ...attrs } = props;
+    onChange, expandTrigger = "click", empty, renderOption: customOption, className, ...attrs } = props;
   const panel = useCascaderPanel({
     options, defaultValue, multiple, pathMode, checkStrictly, expandChild, fieldNames, loadMore,
-    onValueChange, onChange, ...(Object.hasOwn(props, "value") ? { value } : {}),
+    onChange, value,
   });
   return <PanelColumns rootRef={ref} {...attrs} {...{ panel, multiple, checkStrictly, loadMore, expandTrigger, empty, renderOption: customOption, className }} />;
 });
@@ -71,7 +72,7 @@ type ColumnsProps = Omit<CascaderPanelProps, keyof CascaderPanelStateProps | "re
 
 export function PanelColumns({rootRef, panel, virtualListProps, activateOptionRef, multiple, checkStrictly, loadMore, expandTrigger = "click", empty, renderOption: customOption, className, ...attrs}: ColumnsProps) {
   const base = useId();
-  const { t } = useI18n();
+  const { t } = useI18n(fieldPresentationDefault);
   const [active, setActive] = useState<string>();
   const nodes = useRef(new Map<string, HTMLLIElement>());
   const viewports = useRef(new Map<number, ListExpose>());
@@ -199,7 +200,7 @@ export function PanelColumns({rootRef, panel, virtualListProps, activateOptionRe
         <FormFieldContext.Provider value={{}}>
           <Checkbox editMode="direct" uninjectGroupContext tabIndex={-1} aria-label={node.label}
             checked={checked} indeterminate={indeterminate} disabled={node.disabled || node.selectionDisabled}
-            onValueChange={() => panel.select(node)} />
+            onChange={() => panel.select(node)} />
         </FormFieldContext.Provider>
       </span>}
       <span className="c-cascader-option-label"><span className="c-cascader-option-label-content">{optionContent(node, customOption)}</span>

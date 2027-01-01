@@ -1,8 +1,8 @@
 import { useState } from "react";
-import type { SpaceDirection } from "@cedar-design/ui-react/space";
+import type { SpaceProps } from "@cedar-design/ui-react/space";
 
 export default function SpaceInteractive() {
-  const [direction, setDirection] = useState<SpaceDirection>("row");
+  const [direction, setDirection] = useState<NonNullable<SpaceProps["direction"]>>("row");
   const [gap, setGap] = useState(8);
   const [wrap, setWrap] = useState(false);
   const [count, setCount] = useState(3);

@@ -6,8 +6,8 @@
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `value` | 受控当前页码（从 `1` 开始计数）。 | `number` | - |
-| `defaultValue` | 非受控初始页码（从 `1` 开始计数）。 | `number` | `1` |
+| `value` | 受控当前轮播项索引（从 `0` 开始计数）。 | `number` | - |
+| `defaultValue` | 非受控初始轮播项索引（从 `0` 开始计数）。 | `number` | `0` |
 | `loop` | 是否开启首尾循环切换。 | `boolean` | `true` |
 | `autoPlay` | 自动播放配置，接受布尔值、毫秒间隔，或 `{ interval?: number; hoverToPause?: boolean }`。当包含 Shadow DOM 宿主在内的外层容器或当前文档隐藏时，自动播放会暂停，恢复可见后重新开始新周期计时。 | `boolean \| number \| CarouselAutoPlayConfig` | `false` |
 | `draggable` | 是否支持鼠标拖拽切换。 | `boolean` | `false` |
@@ -39,7 +39,7 @@
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
 | `children` | `ReactNode` | 使用 `Carousel.Item`（`CarouselItem`）包裹的轮播项节点列表。 |
-| `renderPrev` | `(scope: CarouselSlotProps) => ReactNode` | 自定义“上一张”控制控件，`scope` 包含 `next`、`prev`、`to`、`resize`、`slideNumber`、`length` 和 `hovering`。 |
+| `renderPrev` | `(scope: CarouselSlotProps) => ReactNode` | 自定义“上一张”控制控件，`scope` 包含 `next`、`prev`、`to`、`resize`、`index`、`length` 和 `hovering`。 |
 | `renderNext` | `(scope: CarouselSlotProps) => ReactNode` | 自定义“下一张”控制控件，`scope` 参数同 `renderPrev`。 |
 | `renderIndicator` | `(scope: CarouselSlotProps) => ReactNode` | 自定义指示器区域，`scope` 参数同 `renderPrev`。 |
 
@@ -47,18 +47,17 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: number) => void` | 页码变化时触发，接收从 `1` 开始的目标页码。 |
-| `onChange` | `(slideNumber: number, previousSlideNumber: number, isManual: boolean) => void` | 页码切换时触发，依次接收新页码、切换前页码以及是否由用户手动/主动触发。 |
+| `onChange` | `(index: number, previousIndex: number, isManual: boolean) => void` | 轮播项切换时触发，依次接收从 `0` 开始的新索引、切换前索引以及是否由用户手动/主动触发。 |
 
 ### Carousel Methods
 
-通过 `ref`（类型 `CarouselInstance`）调用以下导航与布局方法，页码从 `1` 开始。
+通过 `ref`（类型 `CarouselInstance`）调用以下导航与布局方法，索引从 `0` 开始。
 
 | 方法 | 参数 / 返回值 | 说明 |
 | --- | --- | --- |
 | `next` | `(options?: CarouselToOptions) => void` | 切换到下一页。 |
 | `prev` | `(options?: CarouselToOptions) => void` | 切换到上一页。 |
-| `to` | `(slideNumber: number, options?: CarouselToOptions) => void` | 跳转到从 `1` 开始计数的目标页码。 |
+| `to` | `(index: number, options?: CarouselToOptions) => void` | 跳转到从 `0` 开始计数的目标轮播项索引。 |
 | `resize` | `() => void` | 容器尺寸外部变更后手动重新测量轮播布局。 |
 
 ### CarouselItem Slots
@@ -79,14 +78,11 @@
 import {
   Carousel,
   CarouselItem,
-  type CarouselArrowType,
   type CarouselAutoPlayConfig,
   type CarouselChangeData,
-  type CarouselEffect,
   type CarouselEmits,
   type CarouselExpose,
   type CarouselIndicatorPosition,
-  type CarouselIndicatorType,
   type CarouselInstance,
   type CarouselItemInstance,
   type CarouselItemProps,
@@ -96,7 +92,6 @@ import {
   type CarouselSlotProps,
   type CarouselSlots,
   type CarouselToOptions,
-  type CarouselTriggerEvent,
 } from '@cedar-design/ui-react'
 ```
 

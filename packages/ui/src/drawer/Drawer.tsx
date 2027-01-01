@@ -5,7 +5,8 @@ import { forwardRef, useId, useImperativeHandle, useRef, useState, type CSSPrope
 import { Button } from "../button";
 import type { DialogProps, DialogInstance } from "../dialog/Dialog";
 import { useDialogActions } from "../dialog/useDialogActions";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { drawerDefault } from "../locale/defaults/drawer";
 import { MessageIcon } from "../message/MessageIcon";
 import { useOverlayLayer } from "../overlay/useOverlayLayer";
 import { useOverlayPhase } from "../overlay/phase";
@@ -34,7 +35,7 @@ const DrawerControl = forwardRef<DrawerInstance, DrawerProps>(function Drawer({
 }, ref) {
   const [panel, setPanel] = useState<HTMLDivElement | null>(null);
   const [backdrop, setBackdrop] = useState<HTMLDivElement | null>(null);
-  const { t } = useI18n();
+  const { t } = useI18n(drawerDefault);
   const titleId = useId();
   const { open: shown, isOpen, pending, request, close } = useDialogActions({
     open, defaultOpen, beforeClose, onGuardError, onConfirm, onCancel, confirmDisabled: confirmButtonDisabled, cancelDisabled: cancelButtonDisabled,

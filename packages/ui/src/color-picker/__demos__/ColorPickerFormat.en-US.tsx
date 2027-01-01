@@ -10,7 +10,7 @@ export default function ColorPickerFormat() {
       <CRadioGroup
         aria-label="Color format"
         value={format}
-        onValueChange={(next) => setFormat(next === "rgb" ? "rgb" : "hex")}
+        onChange={(next) => setFormat(next === "rgb" ? "rgb" : "hex")}
       >
         {formatList.map((item) => (
           <CRadio key={item} value={item}>

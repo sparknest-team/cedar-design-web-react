@@ -15,14 +15,14 @@ export default function GroupState() {
     </div>
     <div>
       <p>Controlled: parent accepts updates {accepted}</p>
-      <CRadio.Group value={accepted} onValueChange={setAccepted} options={options} readOnly={readOnly} />
+      <CRadio.Group value={accepted} onChange={setAccepted} options={options} readOnly={readOnly} />
       <CButton size="sm" onClick={() => setReadOnly(previous => !previous)}>
         {readOnly ? "Unlock" : "Read only"}
       </CButton>
     </div>
     <div>
       <p>Parent rejects updates; proposals only {proposed}</p>
-      <CRadio.Group value="" onValueChange={setProposed} options={options} />
+      <CRadio.Group value="" onChange={setProposed} options={options} />
     </div>
   </CSpace>;
 }

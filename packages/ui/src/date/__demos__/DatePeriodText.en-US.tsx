@@ -11,11 +11,11 @@ export default function DatePeriodText() {
   return (
     <div>
       <p>Weeks begin on Monday. Enter a week with an English ordinal to submit its first day.</p>
-      <CDate aria-label="Week entry" type="week" value={week} onValueChange={setWeek} datePickerProps={{ dayStartOfWeek: 1 }} />
+      <CDate aria-label="Week entry" type="week" value={week} onChange={setWeek} datePickerProps={{ dayStartOfWeek: 1 }} />
       <p>Week: {String(week ?? "")}</p>
-      <CDate aria-label="Quarter entry" type="quarter" value={quarter} onValueChange={setQuarter} />
+      <CDate aria-label="Quarter entry" type="quarter" value={quarter} onChange={setQuarter} />
       <p>Enter 2025-Q2 to select the first month of the quarter: {String(quarter ?? "")}</p>
-      <CDateRange type="week" dayStartOfWeek={1} value={range} onValueChange={setRange} />
+      <CDateRange type="week" dayStartOfWeek={1} value={range} onChange={setRange} />
       <p>Week range in the order entered: {JSON.stringify(range)}</p>
     </div>
   );

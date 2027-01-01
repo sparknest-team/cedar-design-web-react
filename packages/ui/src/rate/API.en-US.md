@@ -48,8 +48,7 @@ Consecutive interactions use the latest local score in uncontrolled mode and the
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: number \| null) => void` | Emitted when the score updates, preceding `onChange` |
-| `onChange` | `(value: number \| null) => void` | Emitted after `onValueChange` when the score changes |
+| `onChange` | `(value: number \| null) => void` | Emitted when the score changes |
 | `onHoverChange` | `(value: number \| null) => void` | Reports the pointer preview score (`0` when leaving or locked) |
 | `onOpenChange` | `(open: boolean) => void` | Emitted when the deferred popup editor opens or closes |
 

@@ -104,7 +104,7 @@
 
 设为 `icon` 后可在输入框中选取和复制文字，点图标或使用键盘打开面板。
 
-<demo src="./__demos__/OpenTriggerTarget.zh-CN.tsx"></demo>
+<demo src="./__demos__/TriggerTarget.zh-CN.tsx"></demo>
 
 ## DatePicker {#date-picker}
 

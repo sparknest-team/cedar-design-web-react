@@ -30,13 +30,13 @@ export default function SearchFilter() {
       <CInput
         aria-label="Search nodes by label"
         value={query}
-        onValueChange={(next) => setQuery(next ?? "")}
+        onChange={(next) => setQuery(next ?? "")}
         placeholder="Search nodes"
         clearable
       />
       <CCheckbox
         checked={enabledOnly}
-        onValueChange={(next) => setEnabledOnly(Boolean(next))}
+        onChange={(next) => setEnabledOnly(Boolean(next))}
       >
         Show enabled nodes only (filterTreeNode)
       </CCheckbox>

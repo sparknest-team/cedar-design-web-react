@@ -165,7 +165,7 @@ export default function ProjectWarehouse() {
               aria-label="选择出库备件"
               value={form.sku}
               options={stocks.map((s) => ({ label: `${s.name} (余 ${s.stock})`, value: s.sku }))}
-              onValueChange={(val) => setForm({ ...form, sku: String(val ?? "SP-101") })}
+              onChange={(val) => setForm({ ...form, sku: String(val ?? "SP-101") })}
             />
           </CFormItem>
           <CFormItem label="目标场站" required>
@@ -176,7 +176,7 @@ export default function ProjectWarehouse() {
                 { label: "杭州未来科技城站", value: "杭州未来科技城站" },
                 { label: "苏州工业园站", value: "苏州工业园站" },
               ]}
-              onValueChange={(val) => setForm({ ...form, target: String(val ?? "杭州未来科技城站") })}
+              onChange={(val) => setForm({ ...form, target: String(val ?? "杭州未来科技城站") })}
             />
           </CFormItem>
           <CFormItem label="调拨数量" required>
@@ -185,7 +185,7 @@ export default function ProjectWarehouse() {
               value={form.qty}
               min={1}
               max={50}
-              onValueChange={(val) => setForm({ ...form, qty: Number(val ?? 1) })}
+              onChange={(val) => setForm({ ...form, qty: Number(val ?? 1) })}
             />
           </CFormItem>
           <CFormItem label="出库单 / 装箱附件">

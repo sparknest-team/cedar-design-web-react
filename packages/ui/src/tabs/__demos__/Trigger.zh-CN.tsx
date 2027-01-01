@@ -1,15 +1,15 @@
 import { useState } from "react";
-import type { TabsTrigger } from "@cedar-design/ui-react/tabs";
+import type { TabsProps } from "@cedar-design/ui-react/tabs";
 
 export default function Trigger() {
-  const [trigger, setTrigger] = useState<TabsTrigger>("click");
+  const [trigger, setTrigger] = useState<NonNullable<TabsProps["trigger"]>>("click");
 
   return (
     <>
       <CRadioGroup
         value={trigger}
         aria-label="切换触发方式"
-        onValueChange={(value) => setTrigger(value as TabsTrigger)}
+        onChange={(value) => setTrigger(value as NonNullable<TabsProps["trigger"]>)}
       >
         <CRadio value="click">点击（click）</CRadio>
         <CRadio value="hover">悬浮（hover）</CRadio>

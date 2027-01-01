@@ -17,7 +17,8 @@ import {
 } from "react";
 import { ResizeBox, type ResizeBoxDirection } from "../resize-box";
 import { isResizeBoxSize } from "../resize-box/validation";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { layoutDefault } from "../locale/defaults/layout";
 import { breakpoints, type Breakpoint } from "../row/context";
 export interface LayoutInstance {
   scrollTo(options: ScrollToOptions): void;
@@ -205,7 +206,7 @@ const LayoutSiderBase = forwardRef<LayoutSiderInstance, LayoutSiderProps>(
     const right = placement === "right",
       showTrigger = !!collapsible && !hideTrigger;
     const textWidth = typeof expanded === "number" ? expanded + "px" : expanded;
-    const { t } = useI18n();
+    const { t } = useI18n(layoutDefault);
     function change(next: boolean, cause: "clickTrigger" | "responsive") {
       if (collapsed === undefined) setLocal(next);
       onCollapsedChange?.(next);

@@ -10,13 +10,13 @@ export default function FormInheritance() {
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <CCheckbox
         checked={disabled}
-        onValueChange={(next) => setDisabled(next === true)}
+        onChange={(next) => setDisabled(next === true)}
       >
         表单禁用
       </CCheckbox>
       <CCheckbox
         checked={readonly}
-        onValueChange={(next) => setReadonly(next === true)}
+        onChange={(next) => setReadonly(next === true)}
       >
         表单只读
       </CCheckbox>
@@ -24,14 +24,14 @@ export default function FormInheritance() {
         <CFormItem field="quantity" label="继承状态">
           <CInputNumber
             value={model.quantity}
-            onValueChange={setQuantity}
+            onChange={setQuantity}
             clearable
           />
         </CFormItem>
         <CFormItem field="editable" label="显式覆盖">
           <CInputNumber
             value={model.editable}
-            onValueChange={setEditable}
+            onChange={setEditable}
             disabled={false}
             readOnly={false}
             size="sm"

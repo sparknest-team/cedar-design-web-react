@@ -27,7 +27,7 @@ export default function ColSpan() {
         <CRadioGroup
           aria-label="Span"
           value={span}
-          onValueChange={(value) => {
+          onChange={(value) => {
             if (typeof value === "number") setSpan(value);
           }}
         >
@@ -43,7 +43,7 @@ export default function ColSpan() {
         <CRadioGroup
           aria-label="Offset"
           value={offset}
-          onValueChange={(value) => {
+          onChange={(value) => {
             if (typeof value === "number") setOffset(value);
           }}
         >

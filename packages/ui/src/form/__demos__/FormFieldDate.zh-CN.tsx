@@ -48,7 +48,7 @@ export default function FormFieldDate() {
           size="sm"
           value={editMode}
           editMode="direct"
-          onValueChange={mode => {
+          onChange={mode => {
             if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
           }}
         />
@@ -58,14 +58,14 @@ export default function FormFieldDate() {
           <CDate
             value={model.day}
             valueFormat="YYYY-MM-DD"
-            onValueChange={day => setModel(previous => ({ ...previous, day }))}
+            onChange={day => setModel(previous => ({ ...previous, day }))}
           />
         </CFormItem>
         <CFormItem field="days" label="日期范围">
           <CDateRange
             value={model.days}
             valueFormat="YYYY-MM-DD"
-            onValueChange={days => setModel(previous => ({ ...previous, days }))}
+            onChange={days => setModel(previous => ({ ...previous, days }))}
           />
         </CFormItem>
         <CFormItem field="datetime" label="日期时间">
@@ -73,7 +73,7 @@ export default function FormFieldDate() {
             value={model.datetime}
             showTime
             valueFormat="YYYY-MM-DD HH:mm:ss"
-            onValueChange={datetime => setModel(previous => ({ ...previous, datetime }))}
+            onChange={datetime => setModel(previous => ({ ...previous, datetime }))}
           />
         </CFormItem>
         <CFormItem field="dateTimes" label="日期时间范围">
@@ -81,7 +81,7 @@ export default function FormFieldDate() {
             value={model.dateTimes}
             showTime
             valueFormat="YYYY-MM-DD HH:mm:ss"
-            onValueChange={dateTimes => setModel(previous => ({ ...previous, dateTimes }))}
+            onChange={dateTimes => setModel(previous => ({ ...previous, dateTimes }))}
           />
         </CFormItem>
       </CForm>

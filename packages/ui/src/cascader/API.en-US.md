@@ -17,9 +17,9 @@ Disabling a native `fieldset` closes the direct menu (including a menu mounted o
 | `pathMode` | Saves an array from root to selection in single mode, or an array of paths in multiple mode. | `boolean` | `false` |
 | `multiple` | Enables multiple selection. | `boolean` | `false` |
 | `checkStrictly` | Treats parent branches and their descendants as independent choices. | `boolean` | `false` |
-| `options` | Nested option tree or root loader `(query, { signal })`. Option records support `label`, `value`, `children`, `disabled`, `isLeaf`, `render`, and `tagProps`. | `readonly CascaderOption[] \| CascaderOptionsLoader` | - |
+| `options` | Nested option tree or root loader `(query, { signal })`. Option records support `label`, `value`, `children`, `disabled`, `isLeaf`, `render`, and `tagProps`. | `readonly CascaderOption[] \| ((query: string, context: { signal: AbortSignal }) => readonly CascaderOption[] \| Promise<readonly CascaderOption[]>)` | - |
 | `fieldNames` | Maps custom property keys for `label`, `value`, `children`, `disabled`, `isLeaf`, `render`, and `tagProps`. | `CascaderFieldNames` | - |
-| `loadMore` | Loads child options on demand: pass children to `done(children)` on success, or call `done()` to finish without caching and allow retry. If a forward arrow key starts a load, focus moves to the first enabled child once it arrives if the branch still has focus (pressing `Enter` or `Space` on that branch preserves this move). A synchronous loader exception is reported via the option's browser window, ending the wait so it can be retried if no children were accepted, while children passed to `done` beforehand remain available. Replacing a node in a reused `options` array and rerendering discards results from the old node. | `CascaderLoader` (`(option: CascaderOption, done: (children?: readonly CascaderOption[]) => void) => void`) | - |
+| `loadMore` | Loads child options on demand: pass children to `done(children)` on success, or call `done()` to finish without caching and allow retry. If a forward arrow key starts a load, focus moves to the first enabled child once it arrives if the branch still has focus (pressing `Enter` or `Space` on that branch preserves this move). A synchronous loader exception is reported via the option's browser window, ending the wait so it can be retried if no children were accepted, while children passed to `done` beforehand remain available. Replacing a node in a reused `options` array and rerendering discards results from the old node. | `(option: CascaderOption, done: (children?: readonly CascaderOption[]) => void) => void` | - |
 | `loading` | Displays manual loading state on the field. | `boolean` | `false` |
 | `loadingMode` | Loading indicator style (inline spinner or bottom progress line). | `'default' \| 'line'` | `'default'` |
 | `expandTrigger` | Expands branches on click or hover; hover applies to content rendered within the option. | `'click' \| 'hover'` | `'click'` |
@@ -83,8 +83,7 @@ Disabling a native `fieldset` closes the direct menu (including a menu mounted o
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: CascaderModel \| null \| undefined) => void` | Observes committed model updates. In direct mode, if a selection callback closes and reopens the list, the new list stays open with its own search query. |
-| `onChange` | `(value: CascaderModel \| null \| undefined) => void` | Fires alongside `onValueChange` when the committed selection changes. |
+| `onChange` | `(value: CascaderModel \| null \| undefined) => void` | Fires alongside `onChange` when the committed selection changes. |
 | `onOpenChange` | `(open: boolean) => void` | Fires when the hierarchy popup or delayed editor visibility changes. |
 | `onInputValueChange` | `(value: string) => void` | Fires when the search input text changes. |
 | `onSearch` | `(value: string) => void` | Fires when a search query is submitted. |
@@ -119,7 +118,7 @@ Use the named `CascaderPanel` or `Cascader.CascaderPanel` for standalone inline 
 | `expandTrigger` | Expands branches on click or hover. | `'click' \| 'hover'` | `'click'` |
 | `expandChild` | Automatically expands available child branches. | `boolean` | `false` |
 | `fieldNames` | Custom property mapping for option records. | `CascaderFieldNames` | - |
-| `loadMore` | Lazily loads child options for a branch. | `CascaderLoader` | - |
+| `loadMore` | Lazily loads child options for a branch. | `(option: CascaderOption, done: (children?: readonly CascaderOption[]) => void) => void` | - |
 | `virtualListProps` | Virtual list settings for long columns. | `ListVirtualListProps<CascaderOptionInfo> & { tabIndex?: number }` | - |
 
 ### CascaderPanel Slots
@@ -133,7 +132,6 @@ Use the named `CascaderPanel` or `Cascader.CascaderPanel` for standalone inline 
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: CascaderModel) => void` | Emits updated selection values directly from the panel. |
 | `onChange` | `(value: CascaderModel) => void` | Emits updated selection values directly from the panel. |
 
 ### CascaderPanel Methods
@@ -152,11 +150,9 @@ import {
   type CascaderExpose,
   type CascaderFieldNames,
   type CascaderInstance,
-  type CascaderLoader,
   type CascaderModel,
   type CascaderOption,
   type CascaderOptionInfo,
-  type CascaderOptionsLoader,
   type CascaderPanelInstance,
   type CascaderPanelProps,
   type CascaderProps,
@@ -173,8 +169,6 @@ export type CascaderPanelInstance = HTMLDivElement
 export type CascaderValue = string | number | Record<string, unknown>
 export type CascaderFieldNames = Partial<Record<"label"|"value"|"disabled"|"isLeaf"|"children"|"render"|"tagProps",string>>
 export type CascaderEditMode = NonNullable<CascaderProps["editMode"]>
-export type CascaderLoader = (option: CascaderOption, done: Done) => void
-export type CascaderOptionsLoader = OptionsLoader<CascaderOption>
 export type CascaderModel = CascaderValue | Choice[]
 ```
 

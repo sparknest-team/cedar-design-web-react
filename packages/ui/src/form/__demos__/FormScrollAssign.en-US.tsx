@@ -34,7 +34,7 @@ export default function FormScrollAssign() {
           >
             <CInput
               value={form[fieldName]}
-              onValueChange={value => setForm(previous => ({ ...previous, [fieldName]: value ?? "" }))}
+              onChange={value => setForm(previous => ({ ...previous, [fieldName]: value ?? "" }))}
             />
           </CFormItem>
         ))}

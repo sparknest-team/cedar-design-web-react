@@ -352,3 +352,22 @@ it("applies the same maximum height to a nested menu", async () => {
   expect(child.closest<HTMLElement>('[data-menu-panel]')?.style.maxHeight).toBe("112px");
   expect(screen.getAllByRole("menu")).toHaveLength(2);
 });
+
+it("supports controlled value and emits onChange before onSelect", async () => {
+  const events: Array<[string, unknown]> = [];
+  const view = render(<Menu defaultOpen hideOnSelect={false} value="pdf"
+    options={[{ label: "PDF", value: "pdf" }, { label: "CSV", value: "csv" }]}
+    onChange={val => events.push(["change", val])}
+    onSelect={val => events.push(["select", val])}>
+    <button>Export</button>
+  </Menu>);
+  const csv = await screen.findByRole("menuitem", { name: "CSV" });
+  fireEvent.click(csv);
+  expect(events).toEqual([["change", "csv"], ["select", "csv"]]);
+  expect(screen.getByRole("menuitem", { name: "PDF" }).className).toContain("-selected");
+  view.rerender(<Menu defaultOpen hideOnSelect={false} value="csv"
+    options={[{ label: "PDF", value: "pdf" }, { label: "CSV", value: "csv" }]}>
+    <button>Export</button>
+  </Menu>);
+  expect(screen.getByRole("menuitem", { name: "CSV" }).className).toContain("-selected");
+});

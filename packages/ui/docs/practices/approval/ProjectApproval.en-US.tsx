@@ -20,7 +20,7 @@ const initialOrders: ApprovalOrder[] = [
     dept: "Station Operations",
     summary: "0.45 -> 0.38 USD/kWh",
     status: "Pending",
-    step: 2,
+    step: 1,
     remark: "",
   },
   {
@@ -30,7 +30,7 @@ const initialOrders: ApprovalOrder[] = [
     dept: "Field Service",
     summary: "4 units to Suzhou Hub",
     status: "Pending",
-    step: 2,
+    step: 1,
     remark: "",
   },
   {
@@ -40,7 +40,7 @@ const initialOrders: ApprovalOrder[] = [
     dept: "Platform Architecture",
     summary: "Role: occ:viewer",
     status: "Approved",
-    step: 3,
+    step: 2,
     remark: "Approved under least-privilege policy",
   },
 ];
@@ -73,7 +73,7 @@ export default function ProjectApproval() {
         ? {
             ...o,
             status: nextStatus,
-            step: approved ? 3 : 2,
+            step: approved ? 2 : 1,
             remark: comment.trim() || "Approved as submitted",
           }
         : o,
@@ -93,7 +93,7 @@ export default function ProjectApproval() {
         showBack={false}
       />
 
-      <CTabs value={tab} onValueChange={setTab} tabListAriaLabel="Approval queues">
+      <CTabs value={tab} onChange={setTab} tabListAriaLabel="Approval queues">
         <CTabPane name="pending" title="Pending Review" />
         <CTabPane name="done" title="Processed" />
       </CTabs>
@@ -136,7 +136,7 @@ export default function ProjectApproval() {
               current && (
                 <CSpace direction="column" block size="md" style={{ paddingLeft: 16 }}>
                   <CSteps
-                    modelValue={current.step}
+                    value={current.step}
                     status={current.status === "Approved" ? "finish" : current.status === "Rejected" ? "error" : "process"}
                   >
                     <CStep description="Submitted">Drafted</CStep>
@@ -160,7 +160,7 @@ export default function ProjectApproval() {
                         aria-label="Review comment"
                         value={comment}
                         placeholder="Review comment (required when rejecting)"
-                        onValueChange={(val) => setComment(val ?? "")}
+                        onChange={(val) => setComment(val ?? "")}
                       />
                       <CSpace>
                         <CButton status="danger" variant="outline" onClick={() => decide(false)}>

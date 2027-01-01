@@ -1,6 +1,6 @@
 ## API
 
-从 `@cedar-design/ui-react/transfer` 导入 `Transfer` 及公开类型（`TransferProps`、`TransferInstance`、`TransferItem`、`TransferTargetItem`、`TransferValue`、`TransferFixed`、`TransferFilter`、`TransferTargetAction`、`TransferTargetOperation`）。按需加载样式时导入 `@cedar-design/ui-react/transfer/style`。
+从 `@cedar-design/ui-react/transfer` 导入 `Transfer` 及公开类型（`TransferProps`、`TransferInstance`、`TransferItem`、`TransferTargetItem`、`TransferValue`、`TransferTargetAction`）。按需加载样式时导入 `@cedar-design/ui-react/transfer/style`。
 
 根元素支持透传原生 `HTMLAttributes<HTMLDivElement>` 属性（不含 `onChange`、`defaultValue`、`title`、`children`）。
 
@@ -23,14 +23,14 @@
 | `showSearch` | 是否同时开启源面板与目标面板的搜索框。 | `boolean` | `false` |
 | `sourceFilterable` | 是否单独开启源面板搜索。 | `boolean` | `false` |
 | `targetFilterable` | 是否单独开启目标面板搜索。 | `boolean` | `false` |
-| `filter` | 自定义项目搜索匹配函数 `(search: string, item: TransferItem, type: 'source' \| 'target') => boolean`。 | `TransferFilter` | `-` |
+| `filter` | 自定义项目搜索匹配函数 `(search: string, item: TransferItem, type: 'source' \| 'target') => boolean`。 | `(search: string, item: TransferItem, type: 'source' \| 'target') => boolean` | `-` |
 | `sourceFilterPlaceholder` | 源面板搜索输入框的占位提示。 | `string` | `-` |
 | `targetFilterPlaceholder` | 目标面板搜索输入框的占位提示。 | `string` | `-` |
 | `sourceSearchProps` | 向源面板搜索输入框透传原生属性。 | `InputHTMLAttributes<HTMLInputElement>` | `-` |
 | `targetSearchProps` | 向目标面板搜索输入框透传原生属性。 | `InputHTMLAttributes<HTMLInputElement>` | `-` |
 | `virtualScroll` | 是否开启面板虚拟滚动（目标面板启用 `targetDraggable` 时保持拖拽列表渲染）。 | `boolean` | `false` |
 | `targetDraggable` | 是否启用目标列表拖拽排序（同时保留当前筛选条件外项目的相对位置）。 | `boolean` | `false` |
-| `targetOperation` | 目标项操作形式：`'remove'` 显示移除按钮；`'menu'` 显示更多菜单（支持重命名、冻结到左侧/右侧、取消冻结、自定义动作与删除，`TransferTargetOperation`）。 | `'remove' \| 'menu'` | `'remove'` |
+| `targetOperation` | 目标项操作形式：`'remove'` 显示移除按钮；`'menu'` 显示更多菜单（支持重命名、冻结到左侧/右侧、取消冻结、自定义动作与删除）。 | `'remove' \| 'menu'` | `'remove'` |
 | `targetActions` | `targetOperation="menu"` 时附加在目标项菜单中的自定义操作项列表。 | `readonly TransferTargetAction[]` | `[]` |
 | `editMode` | 字段编辑模式；弹层模式（`'click'` 或 `'dblclick'`）下弹层内的源列表和目标列表操作共同更新同一份草稿，确认前草稿留在弹层内。 | `'direct' \| 'click' \| 'dblclick'` | `'direct'` |
 | `open` | 弹层编辑模式下的受控弹层显示状态。 | `boolean` | `-` |
@@ -59,8 +59,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: TransferTargetItem[] \| null) => void` | 直接编辑或确认弹窗时先报告目标值；弹窗草稿在确认前留在弹窗内。若 `onValueChange` 同步发起新的选择，同轮旧的 `onChange` 会跳过并由新选择报告最新目标值。 |
-| `onChange` | `(value: TransferTargetItem[] \| null) => void` | 在 `onValueChange` 之后依次报告目标值。 |
+| `onChange` | `(value: TransferTargetItem[] \| null) => void` | 依次报告目标值。 |
 | `onSearch` | `(query: string, side: 'source' \| 'target') => void` | 任一面板搜索词变更时报告查询词及面板侧（`'source'` 或 `'target'`）。 |
 | `onLoadError` | `(error: unknown) => void` | 异步候选加载器报错时报告错误对象。 |
 | `onTargetAction` | `(key: string, item: TransferItem) => void` | 点击目标项菜单中的自定义动作（`targetActions`）时触发。 |
@@ -81,7 +80,7 @@
 | --- | --- | --- | --- |
 | `value` | 项目唯一值（`TransferValue`）。 | `string \| number` | `-` |
 | `label` | 可选覆盖名称（如重命名后的显示名称）。 | `string` | `-` |
-| `fixed` | 固定位置标记（`TransferFixed`），排序时固定在起始或末尾区段。 | `'left' \| 'right'` | `-` |
+| `fixed` | 固定位置标记，排序时固定在起始或末尾区段。 | `'left' \| 'right'` | `-` |
 
 ### TransferItem Props
 
@@ -109,23 +108,17 @@
 ```ts
 import {
   Transfer,
-  type TransferFilter,
-  type TransferFixed,
   type TransferInstance,
   type TransferItem,
   type TransferProps,
   type TransferTargetAction,
   type TransferTargetItem,
-  type TransferTargetOperation,
   type TransferValue,
 } from '@cedar-design/ui-react'
 ```
 
 ```ts
 export type TransferValue = string | number
-export type TransferFixed = "left" | "right"
-export type TransferTargetOperation = "remove" | "menu"
-export type TransferFilter = (search:string,item:TransferItem,type:TransferSide)=>boolean
 ```
 
 ## 阅读方向与键盘交互

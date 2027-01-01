@@ -41,7 +41,7 @@ Choose a dimension to compare all its values side by side while keeping other se
 
 ### Colors
 
-History and presets accept HEX, HEX with alpha, RGB, and RGBA via `showHistory`, `historyColors`, and `showPreset`. Selecting one updates both color and opacity; invalid entries leave the current color unchanged. `defaultValue` initializes the picker once, while a controlled `value` updates via `onValueChange`.
+History and presets accept HEX, HEX with alpha, RGB, and RGBA via `showHistory`, `historyColors`, and `showPreset`. Selecting one updates both color and opacity; invalid entries leave the current color unchanged. `defaultValue` initializes the picker once, while a controlled `value` updates via `onChange`.
 
 <demo src="./__demos__/ColorPickerHistory.en-US.tsx"></demo>
 

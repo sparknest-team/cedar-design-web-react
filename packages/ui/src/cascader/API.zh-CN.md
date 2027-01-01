@@ -17,9 +17,9 @@
 | `pathMode` | 路径模式：单选保存从根到当前选择的数组，多选保存多条路径组成的二维数组。 | `boolean` | `false` |
 | `multiple` | 是否开启多选模式。 | `boolean` | `false` |
 | `checkStrictly` | 严格选择模式，开启后父分支与子项可作为独立选择项互不联动。 | `boolean` | `false` |
-| `options` | 树形选项数组，或根候选异步加载函数 `(query, { signal })`。选项支持 `label`、`value`、`children`、`disabled`、`isLeaf`、`render`、`tagProps`。 | `readonly CascaderOption[] \| CascaderOptionsLoader` | - |
+| `options` | 树形选项数组，或根候选异步加载函数 `(query, { signal })`。选项支持 `label`、`value`、`children`、`disabled`、`isLeaf`、`render`、`tagProps`。 | `readonly CascaderOption[] \| ((query: string, context: { signal: AbortSignal }) => readonly CascaderOption[] \| Promise<readonly CascaderOption[]>)` | - |
 | `fieldNames` | 映射选项对象中的 `label`、`value`、`children`、`disabled`、`isLeaf`、`render`、`tagProps` 字段名。 | `CascaderFieldNames` | - |
-| `loadMore` | 动态加载下一级分支：成功时将子项交给 `done(children)`，调用无参 `done()` 可结束等待且不缓存结果以允许重试。方向键触发加载且加载完成后焦点仍停在该分支时，焦点会移到首个可用子项（期间在该分支按 `Enter` 或空格会保留这次焦点移动）。分支加载器同步抛错时通过所属窗口报告异常并结束等待，尚未接收子项时可重试，抛错前已通过 `done` 交付的子项仍保留；在复用的 `options` 数组内替换节点并重渲染后，旧节点的加载结果会被丢弃。 | `CascaderLoader`（`(option: CascaderOption, done: (children?: readonly CascaderOption[]) => void) => void`） | - |
+| `loadMore` | 动态加载下一级分支：成功时将子项交给 `done(children)`，调用无参 `done()` 可结束等待且不缓存结果以允许重试。方向键触发加载且加载完成后焦点仍停在该分支时，焦点会移到首个可用子项（期间在该分支按 `Enter` 或空格会保留这次焦点移动）。分支加载器同步抛错时通过所属窗口报告异常并结束等待，尚未接收子项时可重试，抛错前已通过 `done` 交付的子项仍保留；在复用的 `options` 数组内替换节点并重渲染后，旧节点的加载结果会被丢弃。 | `(option: CascaderOption, done: (children?: readonly CascaderOption[]) => void) => void` | - |
 | `loading` | 手动设置字段的加载等待状态。 | `boolean` | `false` |
 | `loadingMode` | 加载指示样式（行内旋转指示器或底部进度线）。 | `'default' \| 'line'` | `'default'` |
 | `expandTrigger` | 分支展开触发方式；`'hover'` 由实际渲染在该选项内的内容触发。 | `'click' \| 'hover'` | `'click'` |
@@ -83,8 +83,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: CascaderModel \| null \| undefined) => void` | 已提交的模型值更新时触发。直接编辑时，若选择回调关闭并重新打开列表，新列表会保持打开并使用本次自身的搜索词。 |
-| `onChange` | `(value: CascaderModel \| null \| undefined) => void` | 已提交的选择值变化时触发，与 `onValueChange` 同步通知。 |
+| `onChange` | `(value: CascaderModel \| null \| undefined) => void` | 已提交的选择值变化时触发，与 `onChange` 同步通知。 |
 | `onOpenChange` | `(open: boolean) => void` | 下拉层级面板或延迟编辑器的展开状态变化时触发。 |
 | `onInputValueChange` | `(value: string) => void` | 搜索输入词变化时触发，用于管理受控 `inputValue`。 |
 | `onSearch` | `(value: string) => void` | 搜索查询触发（含防抖提交）时调用。 |
@@ -119,7 +118,7 @@
 | `expandTrigger` | 分支列展开触发方式。 | `'click' \| 'hover'` | `'click'` |
 | `expandChild` | 展开节点时是否自动展开已存在的首条子分支。 | `boolean` | `false` |
 | `fieldNames` | 选项字段名映射配置。 | `CascaderFieldNames` | - |
-| `loadMore` | 异步按需加载子级分支选项。 | `CascaderLoader` | - |
+| `loadMore` | 异步按需加载子级分支选项。 | `(option: CascaderOption, done: (children?: readonly CascaderOption[]) => void) => void` | - |
 | `virtualListProps` | 列容器虚拟列表配置。 | `ListVirtualListProps<CascaderOptionInfo> & { tabIndex?: number }` | - |
 
 ### CascaderPanel Slots
@@ -133,7 +132,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: CascaderModel) => void` | 面板选择变更时直接触发。 |
 | `onChange` | `(value: CascaderModel) => void` | 面板选择变更时直接触发。 |
 
 ### CascaderPanel Methods
@@ -152,11 +150,9 @@ import {
   type CascaderExpose,
   type CascaderFieldNames,
   type CascaderInstance,
-  type CascaderLoader,
   type CascaderModel,
   type CascaderOption,
   type CascaderOptionInfo,
-  type CascaderOptionsLoader,
   type CascaderPanelInstance,
   type CascaderPanelProps,
   type CascaderProps,
@@ -173,8 +169,6 @@ export type CascaderPanelInstance = HTMLDivElement
 export type CascaderValue = string | number | Record<string, unknown>
 export type CascaderFieldNames = Partial<Record<"label"|"value"|"disabled"|"isLeaf"|"children"|"render"|"tagProps",string>>
 export type CascaderEditMode = NonNullable<CascaderProps["editMode"]>
-export type CascaderLoader = (option: CascaderOption, done: Done) => void
-export type CascaderOptionsLoader = OptionsLoader<CascaderOption>
 export type CascaderModel = CascaderValue | Choice[]
 ```
 

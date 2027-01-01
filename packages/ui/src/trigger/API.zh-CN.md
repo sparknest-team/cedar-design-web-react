@@ -1,6 +1,6 @@
 ## API
 
-从 `@cedar-design/ui-react/trigger` 导入 `Trigger` 及相关类型（`TriggerProps`、`TriggerInstance`、`TriggerEvent`、`TriggerPlacement`、`TriggerStrategy`、`TriggerPopupTranslate`、`TriggerReferenceSlotProps`、`Reference`），从 `@cedar-design/ui-react/trigger/style` 导入样式。
+从 `@cedar-design/ui-react/trigger` 导入 `Trigger` 及相关类型（`TriggerProps`、`TriggerInstance`、`TriggerEvent`、`TriggerPlacement`、`TriggerPopupTranslate`、`TriggerReferenceSlotProps`、`TriggerReference`），从 `@cedar-design/ui-react/trigger/style` 导入样式。
 
 默认采用 `hover` 触发，触发元素与弹层可位于不同容器。跨同源 `iframe` 定位时会自动计入框架的边框、内边距和缩放。
 
@@ -12,7 +12,7 @@
 | `defaultOpen` | 非受控模式下的初始可见状态。 | `boolean` | `false` |
 | `trigger` | 触发方式，可选 `'hover'`、`'click'`、`'focus'`、`'contextMenu'`、`'manual'` 或其数组组合。 | `TriggerEvent \| readonly TriggerEvent[]` | `'hover'` |
 | `disabled` | 是否停止触发交互；切换为禁用时已打开的弹层会关闭。 | `boolean` | `false` |
-| `reference` | 外部触发锚点，可传入已有 HTML/SVG 元素或 CSS 选择器（`Reference`）。 | `HTMLElement \| SVGElement \| string` | `-` |
+| `reference` | 外部触发锚点，可传入已有 HTML/SVG 元素或 CSS 选择器（`TriggerReference`）。 | `HTMLElement \| SVGElement \| string` | `-` |
 | `mouseEnterDelay` | `hover` 触发时鼠标移入打开延迟（毫秒）。 | `number` | `100` |
 | `mouseLeaveDelay` | `hover` 触发时鼠标移出关闭延迟（毫秒）。 | `number` | `100` |
 | `focusDelay` | `focus` 触发时聚焦打开延迟（毫秒）。 | `number` | `0` |
@@ -28,7 +28,7 @@
 | --- | --- | --- | --- |
 | `popupContainer` | 用选择器或元素指定弹层挂载容器（默认挂载至所属文档 `body`）；设为 `false` 时就地挂载。 | `string \| HTMLElement \| false` | `-` |
 | `placement` | 弹层方位，可选 `'top'`、`'top-start'`、`'top-end'`、`'bottom'`、`'bottom-start'`、`'bottom-end'`、`'left'`、`'left-start'`、`'left-end'`、`'right'`、`'right-start'`、`'right-end'`。 | `TriggerPlacement` | `'bottom'` |
-| `strategy` | 弹层 CSS 定位方式（`TriggerStrategy`）。 | `'absolute' \| 'fixed'` | `'absolute'` |
+| `strategy` | 弹层 CSS 定位方式。 | `'absolute' \| 'fixed'` | `'absolute'` |
 | `dir` | 阅读与定位方向；省略时自动跟随触发锚点或 `ConfigProvider` 方向。 | `'ltr' \| 'rtl'` | `-` |
 | `popupOffset` | 弹层与触发元素在主轴方向上的像素间距。 | `number` | `0` |
 | `popupTranslate` | 弹层位移（`TriggerPopupTranslate`），接受 `[x, y]` 坐标对或按方位配置的对象。 | `readonly [number, number] \| Partial<Record<TriggerPlacement, readonly [number, number]>>` | `-` |
@@ -88,7 +88,7 @@
 | `close` | `() => void` | 清除待执行延迟定时器并请求关闭弹层。 |
 | `resize` | `() => void` | 重新测量并定位当前已打开的弹层。 |
 | `focusReference` | `() => void` | 聚焦当前已连接的触发锚点元素（不触发滚动）。调用 `setReference()` 后，可在同一个事件处理函数内调用此方法聚焦新的锚点。 |
-| `setReference` | `(target?: Reference) => void` | 动态设置或覆盖触发锚点（支持元素、选择器或清空覆盖）；在同一个事件处理函数内可立即通过 `getReference()` 或 `focusReference()` 读取并聚焦新锚点。 |
+| `setReference` | `(target?: TriggerReference) => void` | 动态设置或覆盖触发锚点（支持元素、选择器或清空覆盖）；在同一个事件处理函数内可立即通过 `getReference()` 或 `focusReference()` 读取并聚焦新锚点。 |
 | `getReference` | `() => HTMLElement \| SVGElement \| undefined` | 读取当前解析后的触发锚点 DOM 元素。 |
 | `isTopLayer` | `(event?: Event) => boolean` | 判断当前已打开的弹层是否为所属文档中的最顶层活动弹层。 |
 
@@ -106,7 +106,6 @@ import {
   type TriggerReference,
   type TriggerReferenceSlotProps,
   type TriggerSlots,
-  type TriggerStrategy,
 } from '@cedar-design/ui-react'
 ```
 

@@ -6,7 +6,7 @@ export default function SkeletonBasic() {
       <CSwitch
         aria-label="Loading"
         value={loading}
-        onValueChange={(next) => setLoading(Boolean(next))}
+        onChange={(next) => setLoading(Boolean(next))}
       />
       <CSkeleton loading={loading}>Loaded data</CSkeleton>
     </>

@@ -30,7 +30,7 @@ export default function DemoGroupState() {
         <CInputGroupLabel>https://</CInputGroupLabel>
         <CInput
           value={domain}
-          onValueChange={(next) => setDomain(next ?? "")}
+          onChange={(next) => setDomain(next ?? "")}
           placeholder="输入域名"
           clearable
         />
@@ -44,7 +44,7 @@ export default function DemoGroupState() {
       >
         <CInput
           value={first}
-          onValueChange={(next) => setFirst(next ?? "")}
+          onChange={(next) => setFirst(next ?? "")}
           placeholder="继承组合状态"
           clearable
         />
@@ -65,7 +65,7 @@ export default function DemoGroupState() {
         <CInputGroupLabel>密码</CInputGroupLabel>
         <CInputPassword
           value={password}
-          onValueChange={(next) => setPassword(next ?? "")}
+          onChange={(next) => setPassword(next ?? "")}
           placeholder="密码切换继承禁用状态"
           clearable
         />

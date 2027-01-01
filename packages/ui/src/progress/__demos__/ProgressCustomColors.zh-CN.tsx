@@ -7,7 +7,7 @@ export default function ProgressCustomColors() {
     <CSpace direction="column" size="16px">
       <CSwitch
         value={gradient}
-        onValueChange={(next) => setGradient(next === true)}
+        onChange={(next) => setGradient(next === true)}
         aria-label="渐变"
       />
       <CProgress percent={65} color={color} bufferColor="#eee5ff" />

@@ -133,7 +133,7 @@ export default function RecurrenceFollowing() {
       <CAlert>点击会议选择“仅本次”或“本次及以后”。周五预设了一条“客户参会”例外：默认保护它，明确选择清除后才允许拆分。修改日期时需保留原规则的星期。</CAlert>
       <CSpace wrap>
         <CButton onClick={reset}>重置示例</CButton>
-        <CCheckbox checked={reject} onValueChange={value => setReject(value === true)}>模拟保存失败</CCheckbox>
+        <CCheckbox checked={reject} onChange={value => setReject(value === true)}>模拟保存失败</CCheckbox>
         <CTag>{state.series.length} 个系列 · {state.exceptions.length} 条例外</CTag>
       </CSpace>
       <CSpace wrap>{state.series.map(item => <CTag key={item.event.id}>{item.event.title} · {item.rule.count ?? "不限"} 次</CTag>)}</CSpace>
@@ -143,14 +143,14 @@ export default function RecurrenceFollowing() {
       <CDialog open={!!selected} onOpenChange={open => { if (!open) setSelected(undefined); }} title="调整重复安排" footer={false}>
         {draft && <CForm layout="vertical" onSubmit={() => save(false)}>
           <CFormItem label="修改范围"><CSelect aria-label="修改范围" value={scope} options={scopes}
-            onValueChange={value => { if (value === "single" || value === "following") setScope(value); }} /></CFormItem>
+            onChange={value => { if (value === "single" || value === "following") setScope(value); }} /></CFormItem>
           {scope === "following" && <CFormItem label="后续例外"><CSelect aria-label="后续例外处理" value={policy} options={policies}
-            onValueChange={value => { if (value === "discard" || value === "reject") setPolicy(value); }} /></CFormItem>}
-          <CFormItem label="会议标题"><CInput aria-label="会议标题" value={draft.title} onValueChange={value => setDraft({ ...draft, title: value ?? "" })} /></CFormItem>
+            onChange={value => { if (value === "discard" || value === "reject") setPolicy(value); }} /></CFormItem>}
+          <CFormItem label="会议标题"><CInput aria-label="会议标题" value={draft.title} onChange={value => setDraft({ ...draft, title: value ?? "" })} /></CFormItem>
           <CFormItem label="开始时间"><CDate aria-label="会议开始" value={draft.start} showTime valueFormat="Date"
-            onValueChange={value => setDraft({ ...draft, start: value instanceof Date ? value : undefined })} /></CFormItem>
+            onChange={value => setDraft({ ...draft, start: value instanceof Date ? value : undefined })} /></CFormItem>
           <CFormItem label="结束时间"><CDate aria-label="会议结束" value={draft.end} showTime valueFormat="Date"
-            onValueChange={value => setDraft({ ...draft, end: value instanceof Date ? value : undefined })} /></CFormItem>
+            onChange={value => setDraft({ ...draft, end: value instanceof Date ? value : undefined })} /></CFormItem>
           {error && <CAlert status="danger">{error}</CAlert>}
           <CSpace wrap>
             <CButton status="primary" onClick={() => save(false)}>保存修改</CButton>

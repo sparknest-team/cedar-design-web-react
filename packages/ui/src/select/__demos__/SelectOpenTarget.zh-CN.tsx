@@ -8,7 +8,7 @@ export default function SelectOpenTarget() {
     <CSpace direction="column" align="stretch">
       <CRadioGroup
         value={target}
-        onValueChange={(next) => setTarget(next === "field" ? "field" : "icon")}
+        onChange={(next) => setTarget(next === "field" ? "field" : "icon")}
         options={[
           { label: "整个字段", value: "field" },
           { label: "仅右侧图标", value: "icon" },
@@ -17,14 +17,14 @@ export default function SelectOpenTarget() {
       <label>
         <CSwitch
           value={editable}
-          onValueChange={(next) => setEditable(next === true)}
+          onChange={(next) => setEditable(next === true)}
         />{" "}
         允许编辑 / 搜索
       </label>
       <CFormItem layout="vertical" hideLabel>
         <CSelect
           value={value}
-          onValueChange={(next) =>
+          onChange={(next) =>
             setValue(typeof next === "string" ? next : "")
           }
           editMode="direct"

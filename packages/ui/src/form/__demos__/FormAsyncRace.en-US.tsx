@@ -85,19 +85,19 @@ export default function FormAsyncRace() {
               id={demoId}
               value={model.name}
               placeholder="Enter admin"
-              onValueChange={name => setModel({ name: name ?? "" })}
+              onChange={name => setModel({ name: name ?? "" })}
             />
           </CFormItem>
         )}
       </CForm>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBlockEnd: 12 }}>
-        <CCheckbox checked={disabled} onValueChange={checked => setDisabled(checked === true)}>
+        <CCheckbox checked={disabled} onChange={checked => setDisabled(checked === true)}>
           Disable async form
         </CCheckbox>
-        <CCheckbox checked={readOnly} onValueChange={checked => setReadOnly(checked === true)}>
+        <CCheckbox checked={readOnly} onChange={checked => setReadOnly(checked === true)}>
           Readonly async form
         </CCheckbox>
-        <CCheckbox checked={mounted} onValueChange={checked => setMounted(checked === true)}>
+        <CCheckbox checked={mounted} onChange={checked => setMounted(checked === true)}>
           Mount async field
         </CCheckbox>
       </div>

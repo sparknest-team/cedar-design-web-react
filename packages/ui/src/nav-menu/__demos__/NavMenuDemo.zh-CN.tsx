@@ -30,7 +30,7 @@ export default function NavMenuDemo() {
 
   return (
     <div style={{ width: 240, maxWidth: "100%" }}>
-      <CNavMenu aria-label="主导航" options={options} value={selected} onValueChange={setSelected} />
+      <CNavMenu aria-label="主导航" options={options} value={selected} onChange={setSelected} />
       <p>当前页面：{String(selected)}</p>
     </div>
   );

@@ -67,10 +67,10 @@ it("opens the field at the accepted leaf and allows browsing a different branch 
 });
 
 it.each([true, false])("forwards direct field focus and cancellable keys with filterable=%s", filterable => {
-  const onFocus = vi.fn(), onBlur = vi.fn(), onOpenChange = vi.fn(), onValueChange = vi.fn();
+  const onFocus = vi.fn(), onBlur = vi.fn(), onOpenChange = vi.fn(), onChange = vi.fn();
   const onKeyDown = vi.fn((event: React.KeyboardEvent<HTMLElement>) => event.preventDefault());
   const view = render(<Cascader aria-label="Destination" filterable={filterable} options={[{value:"port", label:"Port"}]}
-    onFocus={onFocus} onBlur={onBlur} onOpenChange={onOpenChange} onKeyDown={onKeyDown} onValueChange={onValueChange}/>);
+    onFocus={onFocus} onBlur={onBlur} onOpenChange={onOpenChange} onKeyDown={onKeyDown} onChange={onChange}/>);
   const reference = view.getByRole("combobox", {name:"Destination"});
   fireEvent.focusIn(reference);
   fireEvent.keyDown(reference, {key:"ArrowDown"});
@@ -84,7 +84,7 @@ it.each([true, false])("forwards direct field focus and cancellable keys with fi
   fireEvent.keyDown(option, {key:"Enter"});
   expect(onKeyDown).toHaveBeenCalledTimes(2);
   expect(onKeyDown).toHaveBeenLastCalledWith(expect.objectContaining({key:"Enter", target:option}));
-  expect(onValueChange).not.toHaveBeenCalled();
+  expect(onChange).not.toHaveBeenCalled();
 });
 
 it("forwards popup reference events and lets the editor key handler keep the popup open", () => {
@@ -110,10 +110,10 @@ it("forwards popup reference events and lets the editor key handler keep the pop
 });
 
 it("renders custom labels and selected content while preserving tag and search behavior", () => {
-  const onValueChange = vi.fn();
+  const onChange = vi.fn();
   const renderLabel = vi.fn<NonNullable<CascaderSlots["renderLabel"]>>(item => <strong>{item.label} depot</strong>);
   const field = (slots: CascaderSlots = {}, showTags = true) =>
-    <Cascader multiple aria-label="Destination" defaultValue={["port", "hill"]} onValueChange={onValueChange}
+    <Cascader multiple aria-label="Destination" defaultValue={["port", "hill"]} onChange={onChange}
       options={[{value:"port",label:"Port"},{value:"hill",label:"Hill",disabled:true}]}
       separator=" / " showTags={showTags} renderLabel={renderLabel} {...slots}/>;
   const view = render(field());
@@ -122,7 +122,7 @@ it("renders custom labels and selected content while preserving tag and search b
   expect(renderLabel).toHaveBeenCalledWith(expect.objectContaining({value:"hill",label:"Hill",closable:false}));
   expect(view.getAllByRole("button", {name:/Port|Hill/})).toHaveLength(1);
   fireEvent.click(view.getByRole("button", {name:/Port/}));
-  expect(onValueChange).toHaveBeenCalledExactlyOnceWith(["hill"]);
+  expect(onChange).toHaveBeenCalledExactlyOnceWith(["hill"]);
   view.rerender(field({}, false));
   expect(view.getByText("Hill depot")).toBeTruthy();
   view.rerender(field({renderSelected: () => <strong>Custom destination summary</strong>}));
@@ -133,11 +133,11 @@ it("renders custom labels and selected content while preserving tag and search b
 });
 
 it("renders adornments and exposes clear and trigger behavior to custom icons", () => {
-  const onClear = vi.fn(), onValueChange = vi.fn();
+  const onClear = vi.fn(), onChange = vi.fn();
   const renderArrowIcon = vi.fn<NonNullable<CascaderSlots["renderArrowIcon"]>>(({focus}) =>
     <span>{focus ? "Focused arrow" : "Idle arrow"}</span>);
   const field = (loading: boolean, loadingMode: "line" | "default" = "line") => <Cascader aria-label="Destination" placeholder="Choose a destination" filterable
-    defaultValue="port" options={[{value:"port",label:"Port"}]} clearable onClear={onClear} onValueChange={onValueChange}
+    defaultValue="port" options={[{value:"port",label:"Port"}]} clearable onClear={onClear} onChange={onChange}
     prefix={<span>Origin</span>} suffix={<span>Zone</span>} loading={loading} loadingMode={loadingMode}
     loadingIcon={<span>Loading destinations</span>} renderArrowIcon={renderArrowIcon}
     renderSearchIcon={() => <span>Search icon</span>}
@@ -160,7 +160,7 @@ it("renders adornments and exposes clear and trigger behavior to custom icons", 
   fireEvent.click(reopenedTrigger);
   expect(within(reopenedTrigger).getByText("Search icon")).toBeTruthy();
   fireEvent.click(view.getByText("Clear icon"));
-  expect(onValueChange).toHaveBeenCalledExactlyOnceWith("");
+  expect(onChange).toHaveBeenCalledExactlyOnceWith("");
   expect(onClear).toHaveBeenCalledOnce();
   expect(view.queryByText("Clear icon")).toBeNull();
 });
@@ -170,7 +170,7 @@ it.each(["emptyValue", "onClear"] as const)("keeps the replacement popup draft w
   function Owner() {
     const [value, setValue] = useState(["north"]);
     return <Cascader editMode="click" open multiple clearable needConfirm
-      aria-label="Destination" value={value} onValueChange={updated} onClear={event => {
+      aria-label="Destination" value={value} onChange={updated} onClear={event => {
         cleared(event);
         if (callback === "onClear") flushSync(() => setValue(["south"]));
       }}
@@ -200,7 +200,7 @@ it.each(["direct", "summary"] as const)("retains a selected path disabled during
     const direct = surface === "direct";
     return <Cascader editMode={direct ? "direct" : "click"} open={direct ? undefined : true}
       multiple pathMode needConfirm clearable aria-label="Routes" options={options}
-      defaultValue={[["east", "north"], ["west", "south"]]} onValueChange={updated} onClear={cleared}
+      defaultValue={[["east", "north"], ["west", "south"]]} onChange={updated} onClear={cleared}
       emptyValue={() => { flushSync(() => setDisabled(true)); return []; }} />;
   }
   render(<Owner />);

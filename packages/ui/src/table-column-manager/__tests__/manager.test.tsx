@@ -5,17 +5,15 @@ import {TableColumnManager, type TableColumnManagerInstance} from "../TableColum
 
 afterEach(cleanup);
 it("rebuilds an uncontrolled result from the live transfer selection and column registry", () => {
-  const ref = createRef<TableColumnManagerInstance>(), change = vi.fn();
-  const valueChange = vi.fn(() => ref.current!.getResult());
+  const ref = createRef<TableColumnManagerInstance>();
+  const change = vi.fn(() => ref.current!.getResult());
   const registryColumns = [{dataIndex:"qty",title:"Quantity",width:128}];
   const view = render(<TableColumnManager inline ref={ref} defaultValue={[{dataIndex:"id"}]}
     options={[{dataIndex:"id",title:"ID"},...registryColumns]} registryColumns={registryColumns}
-    onValueChange={valueChange} onChange={change}/>);
+    onChange={change}/>);
   fireEvent.click(view.getByRole("checkbox",{name:"Quantity"}));
-  expect(valueChange).toHaveBeenCalledExactlyOnceWith([{dataIndex:"id"},{dataIndex:"qty"}]);
-  expect(change).toHaveBeenCalledWith([{dataIndex:"id"},{dataIndex:"qty"}]);
-  expect(valueChange.mock.invocationCallOrder[0]).toBeLessThan(change.mock.invocationCallOrder[0]);
-  expect(valueChange.mock.results[0].value?.columns[1]).toMatchObject(registryColumns[0]);
+  expect(change).toHaveBeenCalledExactlyOnceWith([{dataIndex:"id"},{dataIndex:"qty"}]);
+  expect(change.mock.results[0].value?.columns[1]).toMatchObject(registryColumns[0]);
   expect(ref.current!.getResult().columns[1]).toMatchObject(registryColumns[0]);
 });
 
@@ -24,7 +22,7 @@ it("preserves selected widths, reads the controlled result, and keeps the last e
   const report = vi.fn(() => ref.current!.getResult());
   const options = [{dataIndex:"id",title:"ID"}, {dataIndex:"qty",title:"Quantity"}];
   const initial = [{dataIndex:"id",title:"Renamed ID",width:88}];
-  const props = {inline:true,ref,options,onValueChange:report};
+  const props = {inline:true,ref,options,onChange:report};
   const view = render(<TableColumnManager {...props} value={initial}/>);
   fireEvent.click(view.getByRole("checkbox",{name:"Quantity"}));
   expect(report).toHaveBeenCalledExactlyOnceWith([...initial,{dataIndex:"qty"}]);

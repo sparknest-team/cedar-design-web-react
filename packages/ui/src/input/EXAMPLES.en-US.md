@@ -70,7 +70,7 @@ Compose inputs and outer addons with `InputGroup` and `InputGroupLabel`. Associa
 
 ### Default Value
 
-`value` controls the input alongside `onValueChange`, with parent values (including `""`) taking precedence. `defaultValue` initializes an uncontrolled input only on initial mount; changing `defaultValue` later does not overwrite user edits unless the component remounts. Pass `modelModifiers={{ trim: true }}` to trim surrounding whitespace when proposing model updates.
+`value` controls the input alongside `onChange`, with parent values (including `""`) taking precedence. `defaultValue` initializes an uncontrolled input only on initial mount; changing `defaultValue` later does not overwrite user edits unless the component remounts. Pass `modelModifiers={{ trim: true }}` to trim surrounding whitespace when proposing model updates.
 
 <demo src="./__demos__/default-value.en-US.tsx"></demo>
 
@@ -88,7 +88,7 @@ Toggle disabled, read-only, and error states on the same input instance while pr
 
 ### Event Pipeline
 
-Typing notifies `onInput → onValueChange`; clearing notifies `onClear → onInput → onValueChange → onChange` once each, while blurring or pressing Enter commits via `onChange`. Clearing is disabled while read-only, disabled, or composing IME text, and rejected controlled proposals restore the displayed value.
+Typing notifies `onInput → onChange`; clearing notifies `onClear → onInput → onChange → onChange` once each, while blurring or pressing Enter commits via `onChange`. Clearing is disabled while read-only, disabled, or composing IME text, and rejected controlled proposals restore the displayed value.
 
 <demo src="./__demos__/events.en-US.tsx"></demo>
 

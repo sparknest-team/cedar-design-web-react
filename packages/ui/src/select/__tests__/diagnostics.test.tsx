@@ -30,7 +30,7 @@ it.each([
   const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
   const publish = vi.fn();
   render(<Select editMode="direct" multiple clearable emptyValues={[0]} emptyValue={emptyValue}
-    defaultValue={["a"]} options={["a"]} onValueChange={publish} />);
+    defaultValue={["a"]} options={["a"]} onChange={(val) => publish(val)} />);
   fireEvent.click(screen.getByRole("button", { name: /^(清空|Clear)$/i }));
   expect(publish).toHaveBeenCalledExactlyOnceWith(expected);
   expect(warn.mock.calls).toHaveLength(warning ? 1 : 0);

@@ -15,7 +15,11 @@ import {
   type HTMLAttributes,
   type TdHTMLAttributes,
 } from "react";
-import { useI18n } from "../../locale";
+import { useI18n } from "../../locale/runtime";
+import { filterFormDefault } from "../../locale/defaults/filter-form";
+import { tableDefault } from "../../locale/defaults/table";
+
+const tableBodyLocale = { ...tableDefault, ...filterFormDefault };
 import { Empty } from "../../empty";
 import { useConfig } from "../../config-provider/context";
 import { SelectionCell } from "../features/selection/SelectionCells";
@@ -166,7 +170,7 @@ function BodyRow({
 }: RowProps) {
   const { layout, expansion, selection, positions } = body;
   const { columns, operations, prefix } = layout;
-  const { i18nMessage } = useI18n();
+  const { i18nMessage } = useI18n(tableBodyLocale);
   const pending = useCellLoad(
     record.raw,
     record.key,

@@ -52,7 +52,7 @@ export default function IconCatalog() {
         prefix={<CIconSearch />}
         placeholder="Search icons"
         aria-label="Search icons"
-        onValueChange={value => setQuery(value ?? "")}
+        onChange={value => setQuery(value ?? "")}
       />
       {!buckets.size && <p style={{ margin: "16px 0 0" }}>No matching icons.</p>}
       {groups.map(([group]) => {

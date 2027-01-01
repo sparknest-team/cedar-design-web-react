@@ -6,8 +6,8 @@ Import `Carousel`, `CarouselItem`, and their types from `@cedar-design/ui-react/
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `value` | Controlled 1-based active slide number. | `number` | - |
-| `defaultValue` | Initial uncontrolled 1-based slide number. | `number` | `1` |
+| `value` | Controlled 0-based active slide index. | `number` | - |
+| `defaultValue` | Initial uncontrolled 0-based active slide index. | `number` | `0` |
 | `loop` | Enables wraparound looping between the first and last slides. | `boolean` | `true` |
 | `autoPlay` | Configures automatic slide advancement using a boolean, interval in milliseconds, or `{ interval?: number; hoverToPause?: boolean }`. Autoplay pauses when the document or an enclosing element (including a shadow host) is hidden, and starts a fresh interval when visible again. | `boolean \| number \| CarouselAutoPlayConfig` | `false` |
 | `draggable` | Enables mouse drag navigation. | `boolean` | `false` |
@@ -39,7 +39,7 @@ Import `Carousel`, `CarouselItem`, and their types from `@cedar-design/ui-react/
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `children` | `ReactNode` | Slide elements wrapped with `Carousel.Item` (`CarouselItem`). |
-| `renderPrev` | `(scope: CarouselSlotProps) => ReactNode` | Custom renderer for the previous control; `scope` provides `next`, `prev`, `to`, `resize`, `slideNumber`, `length`, and `hovering`. |
+| `renderPrev` | `(scope: CarouselSlotProps) => ReactNode` | Custom renderer for the previous control; `scope` provides `next`, `prev`, `to`, `resize`, `index`, `length`, and `hovering`. |
 | `renderNext` | `(scope: CarouselSlotProps) => ReactNode` | Custom renderer for the next control; receives the same `CarouselSlotProps`. |
 | `renderIndicator` | `(scope: CarouselSlotProps) => ReactNode` | Custom renderer for the indicators; receives the same `CarouselSlotProps`. |
 
@@ -47,18 +47,17 @@ Import `Carousel`, `CarouselItem`, and their types from `@cedar-design/ui-react/
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: number) => void` | Fires with the next 1-based slide number when navigation occurs. |
-| `onChange` | `(slideNumber: number, previousSlideNumber: number, isManual: boolean) => void` | Fires on slide changes, receiving the 1-based next page, previous page, and whether the change was manual. |
+| `onChange` | `(index: number, previousIndex: number, isManual: boolean) => void` | Fires on slide changes, receiving the 0-based next index, previous index, and whether the change was manual. |
 
 ### Carousel Methods
 
-Access navigation and layout methods via `ref` (`CarouselInstance`). Numbered navigation uses 1-based slide numbers.
+Access navigation and layout methods via `ref` (`CarouselInstance`). Indexed navigation uses 0-based slide indices.
 
 | Method | Signature | Description |
 | --- | --- | --- |
 | `next` | `(options?: CarouselToOptions) => void` | Advances to the next slide. |
 | `prev` | `(options?: CarouselToOptions) => void` | Moves to the previous slide. |
-| `to` | `(slideNumber: number, options?: CarouselToOptions) => void` | Jumps to the specified 1-based slide number. |
+| `to` | `(index: number, options?: CarouselToOptions) => void` | Jumps to the specified 0-based slide index. |
 | `resize` | `() => void` | Re-measures carousel layout after external container size changes. |
 
 ### CarouselItem Slots
@@ -79,14 +78,11 @@ Use `Carousel.Item` or `CarouselItem` for each slide alongside standard `div` at
 import {
   Carousel,
   CarouselItem,
-  type CarouselArrowType,
   type CarouselAutoPlayConfig,
   type CarouselChangeData,
-  type CarouselEffect,
   type CarouselEmits,
   type CarouselExpose,
   type CarouselIndicatorPosition,
-  type CarouselIndicatorType,
   type CarouselInstance,
   type CarouselItemInstance,
   type CarouselItemProps,
@@ -96,7 +92,6 @@ import {
   type CarouselSlotProps,
   type CarouselSlots,
   type CarouselToOptions,
-  type CarouselTriggerEvent,
 } from '@cedar-design/ui-react'
 ```
 

@@ -162,7 +162,7 @@ it.each(["replace", "lock", "fieldset", "unmount", "unchanged"] as const)(
       <fieldset data-testid="field-group">
         {(!revised || action !== "unmount") && <InputTag editMode="direct" clearable aria-label="Destinations"
           value={[revised && action === "replace" ? { value: "south", label: "South" } : { value: "north", label: "North" }]}
-          readOnly={revised && action === "lock"} onValueChange={changed} onClear={cleared} emptyValue={emptyValue} />}
+          readOnly={revised && action === "lock"} onChange={(val) => changed(val)} onClear={cleared} emptyValue={emptyValue} />}
       </fieldset>
     );
     const view = render(draw(false));
@@ -180,7 +180,7 @@ it("keeps the replacement popup draft when an InputTag clear factory updates the
     return [];
   });
   const draw = (value: string[]) => <InputTag editMode="click" open clearable value={value}
-    aria-label="Destinations" onValueChange={changed} onClear={cleared} emptyValue={emptyValue} />;
+    aria-label="Destinations" onChange={(val) => changed(val)} onClear={cleared} emptyValue={emptyValue} />;
   const view = render(draw(["North"]));
   fireEvent.click(view.getByRole("button", { name: /^(清空|Clear)$/i }));
   expect(emptyValue).toHaveBeenCalledOnce();

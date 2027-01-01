@@ -29,7 +29,7 @@ export default function ExternalTrigger() {
         <CFormItem label="Button position">
           <CRadioGroup
             value={position}
-            onValueChange={(next) => setPosition(String(next))}
+            onChange={(next) => setPosition(String(next))}
             aria-label="Button position"
           >
             <CRadio value="before">Before the list</CRadio>
@@ -42,7 +42,7 @@ export default function ExternalTrigger() {
         ref={uploader}
         key="files"
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         listType="picture"
         multiple
         showUploadButton={false}

@@ -1,8 +1,7 @@
 export { tableProps } from "./props";
 export { Table, Table as default, Table as _TableComponent } from "./Table";
 export type { TableProps, TableInstance } from "./Table";
-export type { TableBodyRenderer, TableCellElementRenderer, TableRowRenderer } from "./types";
-export type { TableHeadRenderer, TableHeaderCellElementProps, TableHeaderCellElementRenderer } from "./types";
+export type { TableHeaderCellElementProps } from "./types";
 export type {
   TableBorder,
   TableComponents,

@@ -1,6 +1,10 @@
 "use client";
 import type { MouseEvent, ReactNode } from "react";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { commonDefault } from "../locale/defaults/common";
+import { fieldPresentationDefault } from "../locale/defaults/field-presentation";
+
+const selectedOptionsLocale = { ...commonDefault, ...fieldPresentationDefault };
 
 interface SelectedOption {
   key: string;
@@ -19,7 +23,7 @@ interface SelectedOptionsProps<Item extends SelectedOption> {
 }
 
 export function SelectedOptions<Item extends SelectedOption>({ items, disabled, limit, renderLabel, onRemove, onClear, children }: SelectedOptionsProps<Item>) {
-  const { t, i18nMessage } = useI18n();
+  const { t, i18nMessage } = useI18n(selectedOptionsLocale);
   const count = (i18nMessage.fieldPresentation?.selectionCount ?? "{count}").replace("{count}", String(items.length)) +
     (limit ? ` / ${limit}` : "");
   const remove = t("fieldPresentation.selectionRemove");

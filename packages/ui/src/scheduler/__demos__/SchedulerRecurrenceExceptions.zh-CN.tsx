@@ -83,7 +83,7 @@ export default function RecurrenceExceptions() {
             aria-label="重复频率"
             options={frequencies}
             value={frequency}
-            onValueChange={(v) => {
+            onChange={(v) => {
               setFrequency(v === "daily" ? "daily" : "weekly");
               setExceptions([]);
             }}
@@ -93,7 +93,7 @@ export default function RecurrenceExceptions() {
             min={1}
             max={12}
             value={interval}
-            onValueChange={(v) => {
+            onChange={(v) => {
               setInterval(Number(v) || 1);
               setExceptions([]);
             }}
@@ -106,7 +106,7 @@ export default function RecurrenceExceptions() {
             min={1}
             max={60}
             value={count}
-            onValueChange={(v) => {
+            onChange={(v) => {
               setCount(Number(v) || 1);
               setExceptions([]);
             }}
@@ -124,7 +124,7 @@ export default function RecurrenceExceptions() {
         </CTag>
         <CScheduler
           value={events}
-          onValueChange={save}
+          onChange={save}
           resources={resources}
           defaultDate="2026-09-09"
           defaultMode="week"

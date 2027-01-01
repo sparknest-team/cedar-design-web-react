@@ -148,9 +148,9 @@ it("clears a multi-select popup query after choosing without committing its draf
 });
 
 it("discards the draft on Escape and changes the form only on confirmation", async () => {
-  const update = vi.fn(), change = vi.fn(), notify = vi.fn();
+  const change = vi.fn(), notify = vi.fn();
   const view = render(<FormFieldContext.Provider value={{editMode:"dblclick",notify}}>
-    <TreeSelect data={data} defaultValue={1} onValueChange={update} onChange={change} aria-label="Depot" needConfirm/>
+    <TreeSelect data={data} defaultValue={1} onChange={change} aria-label="Depot" needConfirm/>
   </FormFieldContext.Provider>);
   const trigger = view.getByRole("button",{name:"Depot"});
   fireEvent.click(trigger);
@@ -161,13 +161,11 @@ it("discards the draft on Escape and changes the form only on confirmation", asy
   fireEvent.keyDown(view.getByRole("combobox"),{key:"Escape"});
   expect(view.queryByRole("dialog")).toBeNull();
   expect(trigger.textContent).toBe("North");
-  expect(update).not.toHaveBeenCalled();
+  expect(change).not.toHaveBeenCalled();
   fireEvent.doubleClick(trigger);
   fireEvent.click(await view.findByText("South"));
   fireEvent.click(within(view.getByRole("dialog")).getByRole("button",{name:"确定"}));
   await waitFor(() => expect(trigger.textContent).toBe("South"));
-  expect(update).toHaveBeenCalledExactlyOnceWith(2);
-  expect(update).toHaveBeenCalledBefore(change);
   expect(change).toHaveBeenCalledExactlyOnceWith(2);
   expect(notify.mock.calls.filter(([kind]) => kind === "change")).toHaveLength(1);
 });
@@ -243,11 +241,10 @@ it("renders the configured empty state for this editor and gives local content p
 const draftNodes = [...data, { value: 3, label: "West" }, { value: 4, label: "Locked", disabled: true }];
 
 it.each([{ multiple: true }, { treeCheckable: true }])("combines tag removals and tree changes in one %j draft", async mode => {
-  const onValueChange = vi.fn();
   const onChange = vi.fn();
   const view = render(<TreeSelect {...mode} data={draftNodes} editMode="click" defaultOpen needConfirm
     defaultValue={[1, 2, 4]} labelInValue aria-label="Depot"
-    onValueChange={onValueChange} onChange={onChange} />);
+    onChange={onChange} />);
   const popup = within(view.getByRole("dialog"));
   const north = popup.getByRole("button", { name: "移除 North" });
   const south = popup.getByRole("button", { name: "移除 South" });
@@ -258,14 +255,11 @@ it.each([{ multiple: true }, { treeCheckable: true }])("combines tag removals an
     fireEvent.click(north);
     fireEvent.click(south);
     fireEvent.click(west);
-    expect(onValueChange).not.toHaveBeenCalled();
     expect(onChange).not.toHaveBeenCalled();
     fireEvent.click(confirm);
   });
   const expected = [{ value: 4, label: "Locked" }, { value: 3, label: "West" }];
-  expect(onValueChange).toHaveBeenCalledExactlyOnceWith(expected);
   expect(onChange).toHaveBeenCalledExactlyOnceWith(expected);
-  expect(onValueChange).toHaveBeenCalledBefore(onChange);
 });
 
 it("removes the latest remaining tag on each Backspace before confirming", async () => {

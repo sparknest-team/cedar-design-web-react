@@ -2,7 +2,7 @@ import {useId} from "react";
 import {Checkbox, CheckboxGroup} from "../checkbox";
 import Input from "../input";
 import Dialog from "../dialog";
-import {useI18n} from "../locale";
+import {useI18n} from "../locale/runtime";
 import type {ColumnEditInput} from "./utils";
 
 export interface ColumnActionDialogsProps {

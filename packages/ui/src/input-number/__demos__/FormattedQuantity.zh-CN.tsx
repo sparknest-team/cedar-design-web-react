@@ -8,7 +8,7 @@ export default function FormattedQuantity() {
   return (
     <CInputNumber
       value={value}
-      onValueChange={setValue}
+      onChange={setValue}
       formatter={formatter}
       parser={parser}
       clearable

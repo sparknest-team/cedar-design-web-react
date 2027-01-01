@@ -9,16 +9,16 @@ export default function CalendarWeekOptions() {
   return (
     <CConfigProvider locale={cedarEnUS}>
       <CSpace wrap>
-        <CCheckbox checked={mondayFirst} onValueChange={(checked) => setMondayFirst(checked === true)}>
+        <CCheckbox checked={mondayFirst} onChange={(checked) => setMondayFirst(checked === true)}>
           Start weeks on Monday
         </CCheckbox>
-        <CCheckbox checked={showWeek} onValueChange={(checked) => setShowWeek(checked === true)}>
+        <CCheckbox checked={showWeek} onChange={(checked) => setShowWeek(checked === true)}>
           Show week numbers
         </CCheckbox>
       </CSpace>
       <CCalendar
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         dayStartOfWeek={mondayFirst ? 1 : 0}
         isWeek={showWeek}
         style={{ marginTop: 12 }}

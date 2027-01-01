@@ -12,11 +12,11 @@ export default function DateTypes() {
 
   return (
     <CSpace direction="column" style={{ width: "100%" }}>
-      <CDate aria-label="选择日期" value={date} onValueChange={setDate} style={{ width: 200 }} clearable />
-      <CDate aria-label="选择周" type="week" value={week} onValueChange={setWeek} style={{ width: 200 }} clearable />
-      <CDate aria-label="选择月份" type="month" value={month} onValueChange={setMonth} style={{ width: 200 }} clearable />
-      <CDate aria-label="选择年份" type="year" value={year} onValueChange={setYear} style={{ width: 200 }} clearable />
-      <CDate aria-label="选择季度" type="quarter" value={quarter} onValueChange={setQuarter} style={{ width: 200 }} clearable />
+      <CDate aria-label="选择日期" value={date} onChange={setDate} style={{ width: 200 }} clearable />
+      <CDate aria-label="选择周" type="week" value={week} onChange={setWeek} style={{ width: 200 }} clearable />
+      <CDate aria-label="选择月份" type="month" value={month} onChange={setMonth} style={{ width: 200 }} clearable />
+      <CDate aria-label="选择年份" type="year" value={year} onChange={setYear} style={{ width: 200 }} clearable />
+      <CDate aria-label="选择季度" type="quarter" value={quarter} onChange={setQuarter} style={{ width: 200 }} clearable />
     </CSpace>
   );
 }

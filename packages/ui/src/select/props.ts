@@ -6,7 +6,7 @@ import type { SelectProps } from "./Select";
 import { fieldDecoratorProps, fieldLoadingProps, fieldVariantProp } from "../field-decorator/props";
 
 export type SelectEditMode = NonNullable<SelectProps["editMode"]>;
-export type SelectEmits = Pick<SelectProps,"onChange"|"onValueChange"|"onOpenChange"|"onInputValueChange"|
+export type SelectEmits = Pick<SelectProps,"onChange"|"onOpenChange"|"onInputValueChange"|
   "onSearch"|"onLoadError"|"onClear"|"onRemove"|"onExceedLimit"|"onFocus"|"onBlur"|"onKeyDown"|
   "onDropdownScroll"|"onDropdownReachBottom">;
 export type SelectSlots = Pick<SelectProps,"children"|"renderOption"|"renderLabel"|"renderRead"|"prefix"|"suffix"|

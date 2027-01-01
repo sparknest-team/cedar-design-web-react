@@ -5,10 +5,10 @@ export type { TreeSelectTreeOptions } from "./TreeSelectPanel";
 export type { TreeNodeStatus as TreeSelectNodeStatus } from "../tree/model";
 export type TreeSelectReadSlotProps = Parameters<NonNullable<import("./TreeSelect").TreeSelectProps["renderRead"]>>[0];
 export { treeSelectProps, treeSelectVariants, type TreeSelectVariant } from "./props";
-export type { TreeSelectTriggerOptions, TreeSelectTriggerScope } from "./DirectTreeSelect";
+export type { TreeSelectTriggerOptions, TreeSelectTriggerSlotProps } from "./DirectTreeSelect";
 
 export type TreeSelectEmits = Pick<import("./TreeSelect").TreeSelectProps,
-  "onValueChange" | "onChange" | "onKeyDown" | "onInputValueChange" | "onOpenChange" |
+  "onChange" | "onKeyDown" | "onInputValueChange" | "onOpenChange" |
   "onBlur" | "onLoadError" | "onSearch" | "onClear">;
 export type TreeSelectSlots = Pick<import("./TreeSelect").TreeSelectProps,
   "renderRead" | "renderTrigger" | "renderLoader" | "empty" | "header" | "footer" |

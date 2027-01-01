@@ -14,11 +14,11 @@ export default function DataChanges() {
       <div style={{ display: "grid", gap: 16, minWidth: 0 }}>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
           <CSwitch aria-label="自动调整" editMode="direct" value={autoAdjust}
-            onValueChange={value => setAutoAdjust(value === true)} /> 自动调整
+            onChange={value => setAutoAdjust(value === true)} /> 自动调整
           <CButton onClick={() => setTotal(25)}>减少总数</CButton>
           <CButton onClick={reset}>重置</CButton>
         </div>
-        <CPagination modelValue={page} onChange={setPage} total={total} autoAdjust={autoAdjust} showTotal showPageSize />
+        <CPagination value={page} onChange={setPage} total={total} autoAdjust={autoAdjust} showTotal showPageSize />
         <span>当前页：{page} · 总数：{total}</span>
       </div>
     </CConfigProvider>

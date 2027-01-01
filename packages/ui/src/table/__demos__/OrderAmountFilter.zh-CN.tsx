@@ -63,7 +63,7 @@ const columns: TableColumnData[] = [
             <CInput
               aria-label="按姓名筛选"
               value={filterValue[0] ?? ""}
-              onValueChange={(value) => setFilterValue([value ?? ""])}
+              onChange={(value) => setFilterValue([value ?? ""])}
             />
             <div style={{ display: "flex", justifyContent: "space-between" }}>
               <CButton onClick={handleFilterConfirm}>确定</CButton>

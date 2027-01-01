@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { UploadFileItem, UploadListType, UploadTriggerPosition } from "@cedar-design/ui-react/upload";
+import type { UploadFileItem, UploadProps } from "@cedar-design/ui-react/upload";
 
 const sampleUrl =
   "data:image/svg+xml," +
@@ -20,8 +20,8 @@ const initialFiles: UploadFileItem[] = [
 
 export default function TriggerPosition() {
   const [files, setFiles] = useState<UploadFileItem[]>(initialFiles);
-  const [listType, setListType] = useState<UploadListType>("picture");
-  const [triggerPosition, setTriggerPosition] = useState<UploadTriggerPosition>("after");
+  const [listType, setListType] = useState<NonNullable<UploadProps["listType"]>>("picture");
+  const [triggerPosition, setTriggerPosition] = useState<NonNullable<UploadProps["triggerPosition"]>>("after");
 
   return (
     <CSpace className="upload-trigger-position-demo" direction="column">
@@ -29,7 +29,7 @@ export default function TriggerPosition() {
         <CFormItem label="入口位置">
           <CRadioGroup
             value={triggerPosition}
-            onValueChange={(next) => setTriggerPosition(next as UploadTriggerPosition)}
+            onChange={(next) => setTriggerPosition(next as NonNullable<UploadProps["triggerPosition"]>)}
             aria-label="入口位置"
           >
             <CRadio value="before">文件列表之前</CRadio>
@@ -39,7 +39,7 @@ export default function TriggerPosition() {
         <CFormItem label="列表类型">
           <CRadioGroup
             value={listType}
-            onValueChange={(next) => setListType(next as UploadListType)}
+            onChange={(next) => setListType(next as NonNullable<UploadProps["listType"]>)}
             aria-label="列表类型"
           >
             <CRadio value="text">text</CRadio>
@@ -50,7 +50,7 @@ export default function TriggerPosition() {
       </CForm>
       <CUpload
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         triggerPosition={triggerPosition}
         listType={listType}
         accept="image/*"

@@ -7,14 +7,14 @@ export default function NativeControls() {
 
   return <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12 }}>
     <p style={{ margin: 0 }}>按 Tab 聚焦，按空格或 Enter 切换。禁用项跳过，只读项可聚焦。</p>
-    <CCheckbox name="agreement" checked={value} onValueChange={next => setValue(next === true)}>
+    <CCheckbox name="agreement" checked={value} onChange={next => setValue(next === true)}>
       接受协议：{value ? "已接受" : "未接受"}
     </CCheckbox>
     <CCheckbox indeterminate aria-label="部分选中" />
     <CCheckbox defaultChecked readOnly>只读已选</CCheckbox>
     <CCheckbox disabled>禁用</CCheckbox>
     <CCheckbox status="danger">错误状态</CCheckbox>
-    <CCheckbox.Group name="permissions" aria-label="权限" max={2} value={choices} onValueChange={setChoices}
+    <CCheckbox.Group name="permissions" aria-label="权限" max={2} value={choices} onChange={setChoices}
       options={[
         { label: "读取", value: "read" },
         { label: "编辑", value: "edit" },

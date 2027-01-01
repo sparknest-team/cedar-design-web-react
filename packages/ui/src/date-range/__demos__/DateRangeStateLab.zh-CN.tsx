@@ -10,14 +10,14 @@ export default function DateRangeStateLab() {
   return (
     <CSpace direction="column" size={16}>
       <CSpace wrap>
-        <CCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>
+        <CCheckbox checked={readOnly} onChange={(next) => setReadOnly(next === true)}>
           readonly
         </CCheckbox>
       </CSpace>
       <CDateRange
         aria-label="选择日期范围"
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         valueFormat="YYYY-MM-DD"
         readOnly={readOnly}
       />

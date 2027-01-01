@@ -123,9 +123,9 @@ export default function GroupContent() {
   return (
     <CSpace direction="column" size={16}>
       <CSpace wrap>
-        <CCheckbox checked={stacked} onValueChange={next => setStacked(next === true)}>图标与文字上下排列</CCheckbox>
-        <CCheckbox checked={vertical} onValueChange={next => setVertical(next === true)}>纵向按钮组</CCheckbox>
-        <CCheckbox checked={loading} onValueChange={next => setLoading(next === true)}>保存按钮加载中</CCheckbox>
+        <CCheckbox checked={stacked} onChange={next => setStacked(next === true)}>图标与文字上下排列</CCheckbox>
+        <CCheckbox checked={vertical} onChange={next => setVertical(next === true)}>纵向按钮组</CCheckbox>
+        <CCheckbox checked={loading} onChange={next => setLoading(next === true)}>保存按钮加载中</CCheckbox>
       </CSpace>
       <CButton.Group aria-label="保存或取消" status="primary" stacked={stacked} vertical={vertical}>
         <CButton icon={<CIconCheck />} loading={loading}>保存</CButton>
@@ -148,14 +148,14 @@ export default function ButtonFeedback() {
   return (
     <CSpace direction="column" size={16}>
       <CSpace wrap align="center">
-        <CCheckbox checked={ripple} onValueChange={next => setRipple(next === true)}>水波反馈</CCheckbox>
+        <CCheckbox checked={ripple} onChange={next => setRipple(next === true)}>水波反馈</CCheckbox>
         <label>
           阴影层级
           <CInputNumber
             min={0}
             max={24}
             value={elevation}
-            onValueChange={next => setElevation(typeof next === "number" ? next : 0)}
+            onChange={next => setElevation(typeof next === "number" ? next : 0)}
             aria-label="按钮阴影层级"
           />
         </label>

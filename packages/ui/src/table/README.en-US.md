@@ -46,17 +46,17 @@ export default function WarehouseInventory() {
     <CConfigProvider locale={cedarEnUS}>
       <section aria-label="Warehouse inventory">
         <CSpace wrap style={{ marginBottom: 12 }}>
-          <CCheckbox checked={shortList} onValueChange={(v) => setShortList(v === true)}>
+          <CCheckbox checked={shortList} onChange={(v) => setShortList(v === true)}>
             Show only the first two bins
           </CCheckbox>
-          <CCheckbox checked={customScrollbar} onValueChange={(v) => setCustomScrollbar(v === true)}>
+          <CCheckbox checked={customScrollbar} onChange={(v) => setCustomScrollbar(v === true)}>
             Use custom scrollbar
           </CCheckbox>
-          <CCheckbox checked={stickyPager} onValueChange={(v) => setStickyPager(v === true)}>
+          <CCheckbox checked={stickyPager} onChange={(v) => setStickyPager(v === true)}>
             Pin pagination
           </CCheckbox>
           {stickyPager && (
-            <CCheckbox checked={externalPager} onValueChange={(v) => setExternalPager(v === true)}>
+            <CCheckbox checked={externalPager} onChange={(v) => setExternalPager(v === true)}>
               Move pagination outside the table
             </CCheckbox>
           )}

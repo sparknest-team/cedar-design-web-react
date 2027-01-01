@@ -26,7 +26,7 @@ export default function AsyncDevices() {
     <CSpace direction="column" size={16}>
       <CButton onClick={load}>加载设备树</CButton>
       <CCascader pathMode filterable clearable fieldNames={fieldNames}
-        value={value} onValueChange={setValue} options={options} loading={loading} placeholder="选择设备路径" />
+        value={value} onChange={setValue} options={options} loading={loading} placeholder="选择设备路径" />
       <p>已提交路径：{typeof value === "string" ? value : JSON.stringify(value, null, 2)}。标签与 ID 分离，异步加载后自动回显。</p>
     </CSpace>
   );

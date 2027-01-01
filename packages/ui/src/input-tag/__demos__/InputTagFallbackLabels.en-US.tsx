@@ -19,7 +19,7 @@ export default function InputTagFallbackLabels() {
       <CInputTag
         aria-label="URLs with fallback titles"
         value={urls}
-        onValueChange={setUrls}
+        onChange={setUrls}
         fallbackOption={(value) => ({
           value,
           label: titles[String(value)] ?? String(value),

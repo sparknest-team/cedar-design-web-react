@@ -5,7 +5,8 @@ import { useTextWordCount } from "../_utils/use-text-word-count";
 import { Loading } from "../loading/Loading";
 import { InputFeedback } from "../input/InputFeedback";
 import { listenForNativeFieldReset } from "../_utils/native-field-reset";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { commonDefault } from "../locale/defaults/common";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import {
   forwardRef,
@@ -75,7 +76,6 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
       emptyValue,
       emptyValues = [null, undefined, ""],
       textareaAttrs: _removedTextareaAttrs,
-      onValueChange,
       onChange,
       onCommit,
       onClear,
@@ -92,7 +92,7 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
       onClickCapture,
       ...native
     } = props as typeof props & { textareaAttrs?: unknown };
-    const { t } = useI18n();
+    const { t } = useI18n(commonDefault);
     const config = useConfig();
     const { prefixCls } = config;
     const { n } = createNamespace("textarea", prefixCls);
@@ -218,7 +218,6 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
       const next = modelValue(text);
       requested.current = next;
       if (value === undefined) setLocal(text);
-      onValueChange?.(next);
       onChange?.(next, event);
     }
     function discardDisabledTextarea(field: HTMLTextAreaElement) {
@@ -327,7 +326,7 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
               <TextEditorContext.Provider value={{ input: attachInput, canEdit: () => canInteract(true) }}>
                 <Textarea {...props} instanceRef={undefined} aria-labelledby={labelledBy} className={undefined}
                   style={undefined} editMode="direct" id={id} ref={attachInput} value={draftValue}
-                  loading={pending || loading} onValueChange={undefined} onChange={value => update(value)}
+                  loading={pending || loading} onChange={value => update(value)}
                   onCommit={undefined} disabled={pending || merged.disabled}/>
               </TextEditorContext.Provider>
             </FormFieldContext.Provider>}

@@ -4,7 +4,7 @@ export default function DemoTextareaSlots() {
   return (
     <CTextarea
       value={value}
-      onValueChange={(next) => setValue(next ?? "")}
+      onChange={(next) => setValue(next ?? "")}
       clearable
       placeholder="Prefix, suffix and custom clear button"
       prefix="Description"

@@ -14,13 +14,13 @@
 
 [字段示例](__demos__/DateExample.zh-CN.tsx)
 
-受控字段和独立面板可用 `onValueChange(value)` 更新选值；需要解析后的日期和显示文本时使用 `onChange(value, dates, texts)`。同时提供两个回调时，选值更新先触发。
+受控字段和独立面板可用 `onChange(value)` 更新选值；需要解析后的日期和显示文本时使用 `onChange(value, dates, texts)`。同时提供两个回调时，选值更新先触发。
 
 从 `@cedar-design/ui-react/date` 导入 `Date`、`DatePicker`、`dateProps` 和 `datePickerProps`。独立使用日期控件时导入 `@cedar-design/ui-react/date/style`。
 
 单日期面板默认点击「此刻」即提交当天日期。设置 `disableConfirm={false}` 后，「此刻」只更新草稿，点击「确定」才提交。多选模式会隐藏「此刻」，单选模式可通过 `showNowButton={false}` 隐藏。
 
-在直接编辑模式下，`openTriggerTarget="icon"` 将鼠标打开面板的区域限定为触发图标。键盘用户仍可在输入框中按向下方向键打开面板。默认的 `"field"` 模式也支持选中文字进行复制。 [完整打开区域示例](__demos__/OpenTriggerTarget.zh-CN.tsx)
+在直接编辑模式下，`openTriggerTarget="icon"` 将鼠标打开面板的区域限定为触发图标。键盘用户仍可在输入框中按向下方向键打开面板。默认的 `"field"` 模式也支持选中文字进行复制。 [完整打开区域示例](__demos__/TriggerTarget.zh-CN.tsx)
 
 [受控弹层位置](__demos__/PopupPlacement.zh-CN.tsx)
 

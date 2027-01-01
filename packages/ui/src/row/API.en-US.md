@@ -1,6 +1,6 @@
 ## API
 
-Import `Row`, `RowProps`, `RowGutter`, `RowAlign`, `RowJustify`, and `RowInstance` from `@cedar-design/ui-react/row` and its stylesheet from `@cedar-design/ui-react/row/style`.
+Import `Row`, `RowProps`, `RowGutter`, and `RowInstance` from `@cedar-design/ui-react/row` and its stylesheet from `@cedar-design/ui-react/row/style`.
 
 ### Row Props
 
@@ -29,10 +29,8 @@ Responsive gutter breakpoint keys (`Breakpoint`) apply at `xs` (`0px`), `sm` (`5
 ```ts
 import {
   Row,
-  type RowAlign,
   type RowGutter,
   type RowInstance,
-  type RowJustify,
   type RowProps,
 } from '@cedar-design/ui-react'
 ```

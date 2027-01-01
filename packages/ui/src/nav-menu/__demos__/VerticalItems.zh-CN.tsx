@@ -28,7 +28,7 @@ export default function VerticalItems() {
         <CNavMenuItem label="我的任务" name="tasks" />
         <CNavMenuItem
           value={project}
-          onValueChange={setProject}
+          onChange={setProject}
           label="选择项目"
           options={projects}
           optionsMode="vertical"
@@ -46,7 +46,7 @@ export default function VerticalItems() {
               <p>应用后高亮入口，保留“高级筛选”标题。</p>
               <CInput
                 value={keyword}
-                onValueChange={(next) => setKeyword(next ?? "")}
+                onChange={(next) => setKeyword(next ?? "")}
                 placeholder="输入任务关键词"
                 aria-label="任务关键词"
               />

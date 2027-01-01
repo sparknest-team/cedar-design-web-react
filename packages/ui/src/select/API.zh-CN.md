@@ -6,7 +6,7 @@
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `value` | 受控选值，配合 `onValueChange` 管理。数字与字符串保留各自的独立标识；对象值可通过 `fieldNames.value` 指定的键匹配。 | `SelectValue` | - |
+| `value` | 受控选值，配合 `onChange` 管理。数字与字符串保留各自的独立标识；对象值可通过 `fieldNames.value` 指定的键匹配。 | `SelectValue` | - |
 | `defaultValue` | 非受控模式的初始选值。单选初值为空字符串 `''`，多选使用数组且初值为空数组 `[]`。 | `SelectValue` | 单选 `''`；多选 `[]` |
 | `multiple` | 是否开启多选模式。 | `boolean` | `false` |
 | `editMode` | 编辑方式。默认为打开锚定列表的 `'direct'`；设置 `'click'` 或 `'dblclick'` 启用弹层延迟编辑。 | `'direct' \| 'click' \| 'dblclick'` | `'direct'` |
@@ -82,7 +82,7 @@
 | `renderLabel` | `(data: SelectOptionData) => ReactNode` | 自定义已选项标签或字段回显节点内容。 |
 | `renderTrigger` | `(scope: { value: SelectValue; text: string; open: boolean; buttonProps: ButtonHTMLAttributes<HTMLButtonElement> & { ref: Ref<HTMLButtonElement> } }) => ReactNode` | 自定义直排触发器按钮，需将回调提供的 `buttonProps` 展开绑定到自定义触发按钮上。 |
 | `renderSelected` | `() => ReactNode` | 自定义字段内已选值区域的整体展示内容。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清除按钮内容，需将回调提供的 `buttonProps` 展开绑定到自定义清除按钮上。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清除按钮内容，需将回调提供的 `buttonProps` 展开绑定到自定义清除按钮上。 |
 | `renderArrowIcon` | `(scope: { focus: boolean; menuOpen: boolean }) => ReactNode` | 自定义下拉箭头图标，接收字段聚焦与菜单打开状态。 |
 | `renderSearchIcon` | `() => ReactNode` | 自定义可搜索状态下的搜索图标。 |
 | `renderEmpty` | `() => ReactNode` | 自定义无匹配结果时的空状态内容。 |
@@ -92,8 +92,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: SelectValue) => void` | 选择值正式提交时触发。直接编辑模式下，若选择回调关闭并重新打开列表，新列表会保持打开并使用本次的搜索词。 |
-| `onChange` | `(value: SelectValue, event: Event) => void` | 选择值正式提交时在 `onValueChange` 之后触发，并同时传入触发本次提交的原生事件。直接编辑模式下若回调关闭并重开列表，新列表保持打开并使用本次的搜索词。 |
+| `onChange` | `(value: SelectValue, event: Event) => void` | 选择值正式提交时并同时传入触发本次提交的原生事件。直接编辑模式下若回调关闭并重开列表，新列表保持打开并使用本次的搜索词。 |
 | `onOpenChange` | `(value: boolean) => void` | 下拉菜单或延迟编辑器展开状态变化时触发。 |
 | `onInputValueChange` | `(value: string) => void` | 搜索框输入词实时变化时触发。 |
 | `onSearch` | `(query: string) => void` | 防抖延迟后执行搜索时触发。 |
@@ -210,7 +209,7 @@ export type SelectOptionsLoader = OptionsLoader<SelectOption>
 `filterable` 控制是否允许用户输入搜索词；`filterOption` 仅控制本地候选匹配，从不发起远程请求。传入 `options` 加载函数时默认不再对远程结果做本地二次过滤；传入静态数组时默认启用本地匹配，大多数场景无需手动配置 `filterOption`。
 
 ```tsx
-<Select value={value} onValueChange={setValue} options={loadOptions} filterable />
+<Select value={value} onChange={setValue} options={loadOptions} filterable />
 ```
 
 单选模式下，`emptyValue` 可显式设为 `null`（或 `() => null`），清空时原样产出 `null`；省略时保留默认空值。界面将 `null` 显示为空状态，且不会把普通搜索输入的空字符串转为 `null`。在需要确认的延迟编辑弹层（`needConfirm`）中，清空会先更新草稿并在点击确认后提交；无需确认时清空直接提交。

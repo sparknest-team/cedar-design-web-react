@@ -6,12 +6,12 @@ Textarea 是用于多行纯文本编辑的基础表单控件，适合评论、�
 
 ### 基础用法与值模型
 
-`value` 与 `onValueChange` 用于受控值；`defaultValue` 只提供非受控初始值。
+`value` 与 `onChange` 用于受控值；`defaultValue` 只提供非受控初始值。
 
-`modelModifiers={{ trim: true }}` 在输入更新时通过 `onValueChange` 提供去除首尾空白后的文本，`onInput` 仍可读取经过长度归一化的原始输入。非受控输入可在编辑时保留空白，提交时归一化本地显示；受控显示始终由父组件传入的最终值决定，`onCommit` 表示失焦或清空时的提交。
+`modelModifiers={{ trim: true }}` 在输入更新时通过 `onChange` 提供去除首尾空白后的文本，`onInput` 仍可读取经过长度归一化的原始输入。非受控输入可在编辑时保留空白，提交时归一化本地显示；受控显示始终由父组件传入的最终值决定，`onCommit` 表示失焦或清空时的提交。
 
 - 默认使用 `outline` 外观，`clearable` 默认关闭。
-- `onInput` 与 `onValueChange` 表示实时编辑，`onCommit` 在失焦值变化或清空时提交；Enter 保持换行语义。
+- `onInput` 与 `onChange` 表示实时编辑，`onCommit` 在失焦值变化或清空时提交；Enter 保持换行语义。
 - `autoSize` 开启后由内容决定高度，并覆盖 `rows` 与手动 `resize` 的视觉结果。
 - Form/FormItem 负责业务校验规则和消息，Textarea 只提供事件信号和错误视觉状态。
 
@@ -89,13 +89,13 @@ FormItem 先校验候选值，失败时保持编辑；通过后再执行 `before
 
 ### 事件语义
 
-实时输入会触发 `onInput`、`onValueChange` 与 `onChange`；IME 组合完成后处理一次；失焦或确认保存时触发 `onCommit`。清空会依次触发 `onClear`、输入与值更新以及 `onCommit`，后续失焦不重复提交。
+实时输入会触发 `onInput`、`onChange`；IME 组合完成后处理一次；失焦或确认保存时触发 `onCommit`。清空会依次触发 `onClear`、输入与值更新以及 `onCommit`，后续失焦不重复提交。
 
 <demo src="./__demos__/HandoverNotesDemo.zh-CN.tsx"></demo>
 
 ### 主体与事件契约
 
-输入时依次触发 `onInput` 与 `onValueChange`；清空时依次触发 `onClear`、`onInput`、`onValueChange` 与 `onCommit`，各通知一次。只读、禁用和组合输入期间禁止清空。受控更新未采纳提议值时会自动恢复原生内容与光标位置。
+输入时依次触发 `onInput` 与 `onChange`；清空时依次触发 `onClear`、`onInput`、`onChange` 与 `onCommit`，各通知一次。只读、禁用和组合输入期间禁止清空。受控更新未采纳提议值时会自动恢复原生内容与光标位置。
 
 <demo src="./__demos__/TextareaEventLog.zh-CN.tsx"></demo>
 

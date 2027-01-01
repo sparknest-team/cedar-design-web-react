@@ -47,7 +47,7 @@ Disabling an enclosing native `fieldset` dismisses suggestions and cancels queue
 | `renderRead` | `(scope: { value: string \| null; text: string }) => ReactNode` | Custom `readPretty` renderer receiving `{ value, text }`. |
 | `leading` | `ReactNode` | Leading adornment node inside the field. |
 | `suffix` | `ReactNode` | Trailing adornment node inside the field. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom clear button renderer. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Custom clear button renderer. |
 
 ### Mention Events
 
@@ -55,8 +55,7 @@ Disabling an enclosing native `fieldset` dismisses suggestions and cancels queue
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | Receives the updated mention text string or cleared value. |
-| `onChange` | `(value: string \| null) => void` | Receives the updated mention text string or cleared value alongside `onValueChange`. |
+| `onChange` | `(value: string \| null) => void` | Receives the updated mention text string or cleared value alongside `onChange`. |
 | `onSearch` | `(text: string, prefix: string) => void` | Fires when a mention query triggers, receiving the query string and matched prefix. |
 | `onSelect` | `(value: OptionInfo['value']) => void` | Fires after a candidate is inserted, receiving the selected option value. |
 | `onKeyDown` | `(event: KeyboardEvent<HTMLInputElement \| HTMLTextAreaElement>) => void` | Fires on keydown. When `Enter` updates suggestions synchronously, it uses the latest record for the original candidate; if that candidate is removed or the update would select a different candidate, press `Enter` again to select from the updated list. During IME composition, `Enter` keeps its native composition behavior. |

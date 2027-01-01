@@ -16,13 +16,13 @@
 
 字段和独立面板共用当前选择。切换「包含时间」后，纯日期和日期时间分别保留各自的值。[完整分组示例](__demos__/DateRangeGrouping.zh-CN.tsx)
 
-受控字段和独立面板可用 `onValueChange(value)` 更新选值；需要解析后的日期和显示文本时使用 `onChange(value, dates, texts)`。同时提供两个回调时，选值更新先触发。
+受控字段和独立面板可用 `onChange(value)` 更新选值；需要解析后的日期和显示文本时使用 `onChange(value, dates, texts)`。同时提供两个回调时，选值更新先触发。
 
 按端点编辑时，受控值可以用 `[null, null]` 表示两个空日期。开启确认后，只选一端会保留草稿，选齐并确认后才会触发 `onChange`。
 
 从 `@cedar-design/ui-react/date-range` 导入 `DateRange` 或 `DateRangePicker`，并导入 `@cedar-design/ui-react/date-range/style` 加载样式。
 
-在直接编辑模式下，`openTriggerTarget="icon"` 将鼠标打开面板的区域限定为触发图标。键盘用户仍可在输入框中按向下方向键打开面板。默认的 `"field"` 模式也支持选中文字进行复制。 [完整打开区域示例](__demos__/OpenTriggerTarget.zh-CN.tsx)
+在直接编辑模式下，`openTriggerTarget="icon"` 将鼠标打开面板的区域限定为触发图标。键盘用户仍可在输入框中按向下方向键打开面板。默认的 `"field"` 模式也支持选中文字进行复制。 [完整打开区域示例](__demos__/TriggerTarget.zh-CN.tsx)
 
 [受控弹层位置](__demos__/PopupPlacement.zh-CN.tsx)
 

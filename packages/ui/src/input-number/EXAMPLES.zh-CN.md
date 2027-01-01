@@ -1,8 +1,8 @@
 InputNumber 用于编辑和提交业务数字。
 
-- `value !== undefined` 表示受控，配合 `onValueChange` 更新；`defaultValue` 仅初始化非受控值。编辑草稿允许暂时不同于业务值；提交后若父组件拒绝更新，恢复到父组件值，外部回填不触发用户事件或校验。
+- `value !== undefined` 表示受控，配合 `onChange` 更新；`defaultValue` 仅初始化非受控值。编辑草稿允许暂时不同于业务值；提交后若父组件拒绝更新，恢复到父组件值，外部回填不触发用户事件或校验。
 - 默认在 Enter 或失焦时更新模型；`modelEvent="input"` 在输入完整数字时即时提议更新，但 `onChange` 仍在提交时触发，Enter 后再失焦不会重复提交。
-- 清空获准后按 `onClear → onInput → onValueChange → onChange` 通知；默认清空值为 `undefined`，显式 `emptyValue` 可输出 `null` 或其他受支持数值。
+- 清空获准后按 `onClear → onInput → onChange → onChange` 通知；默认清空值为 `undefined`，显式 `emptyValue` 可输出 `null` 或其他受支持数值。
 - `-`、`.`、`1.` 等输入中间态在编辑期间保留；提交 `1.` 得到数字 `1`，单独符号恢复之前的业务值，非法文本、`NaN`、`Infinity` 不会写入业务值。
 - 范围优先于精度：舍入后仍限制在 `min` / `max` 内，采用独立配置的 Decimal 运算避免浮点误差，模型值仍为 JavaScript `number`。
 - `disabled`、`readOnly`、`size`、`variant` 与 `hint` 可从 `InputGroup`、`FormItem`、`Form` 继承，显式 `false` 可覆盖；外层已有 FormItem 标题时不重复显示浮动标签。

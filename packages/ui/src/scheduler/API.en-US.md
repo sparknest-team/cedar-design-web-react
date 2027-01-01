@@ -39,7 +39,7 @@ An external edit to an event makes an open draft stale. Opening the event again 
 | `resources` | Visible resource rows/columns and local resource directory options | `readonly SchedulerResource[]` | `[]` |
 | `resourceLabel` | Custom display label for the resource field (defaults to the locale's "Resources" label) | `string` | `-` |
 | `requestResources` | On-demand remote resource search and cursor pagination receiving an `AbortSignal` | `SchedulerRequestResources` | `-` |
-| `resolveResources` | Resolves resource records by IDs on demand, receiving `{ signal: AbortSignal }` | `SchedulerResolveResources` | `-` |
+| `resolveResources` | Resolves resource records by IDs on demand, receiving `{ signal: AbortSignal }` | `(ids: string[], context: { signal: AbortSignal }) => SchedulerResource[] \| Promise<SchedulerResource[]>` | `-` |
 | `resourceDimensions` | Filterable resource dimension definitions | `readonly SchedulerResourceDimension[]` | `[]` |
 | `resourceFilters` | Controlled resource dimension filter values | `SchedulerResourceFilters` | `undefined` |
 | `defaultResourceFilters` | Initial uncontrolled resource dimension filter values | `SchedulerResourceFilters` | `{}` |
@@ -66,8 +66,8 @@ An external edit to an event makes an open draft stale. Opening the event again 
 | `dateWorkingHours` | Per-date overrides for weekly working hours; an empty `intervals` array closes that day | `readonly SchedulerDateWorkingHours[]` | `[]` |
 | `disabledRanges` | Half-open unavailable time ranges, optionally scoped to specific resources | `readonly SchedulerDisabledRange[]` | `[]` |
 | `rulePolicy` | Policy for `capacity`, `unavailable`, and `conflict` rules (`'block'` by default, `'allow'` to ignore, `'warn'` to warn and permit) | `SchedulerRulePolicy` | `{}` |
-| `beforeChange` | Validation guard for individual changes; returning `false` cancels and throwing triggers `onChangeError` | `SchedulerBeforeChange \| readonly SchedulerBeforeChange[]` | `undefined` |
-| `beforeTransaction` | Unified transaction guard replacing `beforeChange` and invoked once per batch operation | `SchedulerBeforeTransaction \| readonly SchedulerBeforeTransaction[]` | `undefined` |
+| `beforeChange` | Validation guard for individual changes; returning `false` cancels and throwing triggers `onChangeError` | `((context: SchedulerChangeContext) => boolean \| void \| Promise<boolean \| void>) \| readonly ((context: SchedulerChangeContext) => boolean \| void \| Promise<boolean \| void>)[]` | `undefined` |
+| `beforeTransaction` | Unified transaction guard replacing `beforeChange` and invoked once per batch operation | `((context: SchedulerTransactionContext) => boolean \| void \| Promise<boolean \| void>) \| readonly ((context: SchedulerTransactionContext) => boolean \| void \| Promise<boolean \| void>)[]` | `undefined` |
 
 ### Scheduler Slots
 
@@ -87,7 +87,6 @@ An external edit to an event makes an open draft stale. Opening the event again 
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: SchedulerEvent[]) => void` | Emitted with a snapshot of the resulting event list when events update |
 | `onChange` | `(value: SchedulerEvent[], context: SchedulerChangeContext) => void` | Emitted after an individual change commits with the resulting snapshot and change context |
 | `onChangeError` | `(error: unknown, change: SchedulerChange) => void` | Emitted when an individual change fails validation or throws |
 | `onTransaction` | `(events: SchedulerEvent[], context: SchedulerTransactionContext) => void` | Emitted after a transaction commits with the resulting snapshot and transaction context |
@@ -170,8 +169,6 @@ import {
   type SchedulerAssignmentDetails,
   type SchedulerAvailabilityIssue,
   type SchedulerAvailabilityOptions,
-  type SchedulerBeforeChange,
-  type SchedulerBeforeTransaction,
   type SchedulerBusinessCalendar,
   type SchedulerCalendarOverride,
   type SchedulerCapacityIssue,
@@ -213,7 +210,6 @@ import {
   type SchedulerRecurringEvent,
   type SchedulerRequestEvents,
   type SchedulerRequestResources,
-  type SchedulerResolveResources,
   type SchedulerResource,
   type SchedulerResourceDimension,
   type SchedulerResourceErrorContext,
@@ -245,10 +241,7 @@ export type SchedulerChangeType = "create" | "update" | "remove" | "move" | "res
 export type SchedulerErrorCode = | "dependency" | "invalid-event" | "duplicate-id" | "missing-event" | "readonly" | "transaction-hook-required" | "unavailable" | "capacity" | "conflict" | "stale" | "rejected"
 export type SchedulerEventLayout = | "stack" | "columns" | ((item: Readonly<SchedulerLayoutItem>) => SchedulerEventPosition)
 export type SchedulerRequestResources = (query: SchedulerResourceQuery) => SchedulerResourcePage | Promise<SchedulerResourcePage>
-export type SchedulerResolveResources = (ids: string[], context: { signal: AbortSignal }) => SchedulerResource[] | Promise<SchedulerResource[]>
 export type SchedulerResourceErrorContext = { type: "resolve"
-export type SchedulerBeforeChange = (context: SchedulerChangeContext) => boolean | void | Promise<boolean | void>
-export type SchedulerBeforeTransaction = (context: SchedulerTransactionContext) => boolean | void | Promise<boolean | void>
 export type SchedulerEditorAction = SchedulerEditorRequest["action"]
 export type SchedulerEditorSlotProps = SchedulerEditorControls
 export type SchedulerRequestEvents = (query:SchedulerEventQuery)=>SchedulerEvent[]|Promise<SchedulerEvent[]>

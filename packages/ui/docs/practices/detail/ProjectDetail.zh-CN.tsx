@@ -30,7 +30,7 @@ const initialLogs = [
 ];
 
 export default function ProjectDetail({ listHref }: { listHref?: string } = {}) {
-  const [step, setStep] = useState(2);
+  const [step, setStep] = useState(1);
   const [archived, setArchived] = useState(false);
   const [noteText, setNoteText] = useState("");
   const [checks, setChecks] = useState<CheckItem[]>(initialChecks);
@@ -48,11 +48,11 @@ export default function ProjectDetail({ listHref }: { listHref?: string } = {}) 
       Message.warning("请先完成全部出库核验清单");
       return;
     }
-    if (step < 4) {
+    if (step < 3) {
       const next = step + 1;
       setStep(next);
-      setLogs((prev) => [{ time: "刚刚", text: `流程推进至「${stageNames[next - 1]}」` }, ...prev]);
-      Message.success(`已推进至：${stageNames[next - 1]}`);
+      setLogs((prev) => [{ time: "刚刚", text: `流程推进至「${stageNames[next]}」` }, ...prev]);
+      Message.success(`已推进至：${stageNames[next]}`);
     }
   }
 
@@ -75,10 +75,10 @@ export default function ProjectDetail({ listHref }: { listHref?: string } = {}) 
                 返回列表
               </CLink>
             )}
-            <CTag color={archived ? "gray" : step === 4 ? "green" : "brand"}>
-              {archived ? "已归档" : step === 4 ? "已签收" : stageNames[step - 1]}
+            <CTag color={archived ? "gray" : step === 3 ? "green" : "brand"}>
+              {archived ? "已归档" : step === 3 ? "已签收" : stageNames[step]}
             </CTag>
-            <CButton status="primary" variant="default" disabled={archived || step >= 4} onClick={advanceStep}>
+            <CButton status="primary" variant="default" disabled={archived || step >= 3} onClick={advanceStep}>
               推进下一阶段
             </CButton>
             <CPopconfirm
@@ -97,7 +97,7 @@ export default function ProjectDetail({ listHref }: { listHref?: string } = {}) 
       />
 
       <CCard>
-        <CSteps modelValue={step} status={step === 4 ? "finish" : "process"}>
+        <CSteps value={step} status={step === 3 ? "finish" : "process"}>
           <CStep description="调拨立项">单据创建</CStep>
           <CStep description="安全检测">出库核验</CStep>
           <CStep description="干线物流">在途运输</CStep>
@@ -120,7 +120,7 @@ export default function ProjectDetail({ listHref }: { listHref?: string } = {}) 
                   <CCheckbox
                     checked={item.done}
                     disabled={archived}
-                    onValueChange={(v) => toggleCheck(item, Boolean(v))}
+                    onChange={(v) => toggleCheck(item, Boolean(v))}
                   >
                     {item.label}
                   </CCheckbox>
@@ -137,7 +137,7 @@ export default function ProjectDetail({ listHref }: { listHref?: string } = {}) 
                   placeholder="添加现场跟进备注"
                   style={{ width: 280 }}
                   disabled={archived}
-                  onValueChange={(v) => setNoteText(v ?? "")}
+                  onChange={(v) => setNoteText(v ?? "")}
                 />
                 <CButton variant="outline" disabled={archived} onClick={addNote}>
                   记录备注

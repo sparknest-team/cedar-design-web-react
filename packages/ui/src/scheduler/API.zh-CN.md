@@ -39,7 +39,7 @@
 | `resources` | 当前可见资源行/列及本地资源目录选项 | `readonly SchedulerResource[]` | `[]` |
 | `resourceLabel` | 资源字段显示名（如设备、会议室）；默认使用语言包的“资源” | `string` | `-` |
 | `requestResources` | 按需远程搜索及游标分页加载资源，查询参数包含 `AbortSignal`；不改变当前可见资源行/列 | `SchedulerRequestResources` | `-` |
-| `resolveResources` | 按 ID 批量补齐已选资源信息，异步请求接收 `{ signal: AbortSignal }` | `SchedulerResolveResources` | `-` |
+| `resolveResources` | 按 ID 批量补齐已选资源信息，异步请求接收 `{ signal: AbortSignal }` | `(ids: string[], context: { signal: AbortSignal }) => SchedulerResource[] \| Promise<SchedulerResource[]>` | `-` |
 | `resourceDimensions` | 配置资源筛选维度列表 | `readonly SchedulerResourceDimension[]` | `[]` |
 | `resourceFilters` | 受控资源维度筛选值 | `SchedulerResourceFilters` | `undefined` |
 | `defaultResourceFilters` | 非受控初始资源维度筛选值 | `SchedulerResourceFilters` | `{}` |
@@ -66,8 +66,8 @@
 | `dateWorkingHours` | 指定日期替换周工作时间；空 `intervals` 表示当天关闭 | `readonly SchedulerDateWorkingHours[]` | `[]` |
 | `disabledRanges` | 不可用半开时间区间，可限定资源（如设备维护、会议室停用） | `readonly SchedulerDisabledRange[]` | `[]` |
 | `rulePolicy` | 规则结果处理策略（针对 `capacity`、`unavailable`、`conflict`）；默认 `'block'` 阻止，`'allow'` 忽略，`'warn'` 提醒后允许 | `SchedulerRulePolicy` | `{}` |
-| `beforeChange` | 单次变更提交前校验钩子；返回 `false` 取消，抛出异常触发 `onChangeError` | `SchedulerBeforeChange \| readonly SchedulerBeforeChange[]` | `undefined` |
-| `beforeTransaction` | 统一事务保存钩子；设置后替代 `beforeChange`，批量操作只调用一次 | `SchedulerBeforeTransaction \| readonly SchedulerBeforeTransaction[]` | `undefined` |
+| `beforeChange` | 单次变更提交前校验钩子；返回 `false` 取消，抛出异常触发 `onChangeError` | `((context: SchedulerChangeContext) => boolean \| void \| Promise<boolean \| void>) \| readonly ((context: SchedulerChangeContext) => boolean \| void \| Promise<boolean \| void>)[]` | `undefined` |
+| `beforeTransaction` | 统一事务保存钩子；设置后替代 `beforeChange`，批量操作只调用一次 | `((context: SchedulerTransactionContext) => boolean \| void \| Promise<boolean \| void>) \| readonly ((context: SchedulerTransactionContext) => boolean \| void \| Promise<boolean \| void>)[]` | `undefined` |
 
 ### Scheduler Slots
 
@@ -87,7 +87,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: SchedulerEvent[]) => void` | 日程结果列表变更时触发，接收独立快照 |
 | `onChange` | `(value: SchedulerEvent[], context: SchedulerChangeContext) => void` | 单次日程变更完成时触发，提供结果快照与变更详情 |
 | `onChangeError` | `(error: unknown, change: SchedulerChange) => void` | 单次日程变更校验失败或报错时触发 |
 | `onTransaction` | `(events: SchedulerEvent[], context: SchedulerTransactionContext) => void` | 事务变更完成时触发，提供结果快照与事务详情 |
@@ -170,8 +169,6 @@ import {
   type SchedulerAssignmentDetails,
   type SchedulerAvailabilityIssue,
   type SchedulerAvailabilityOptions,
-  type SchedulerBeforeChange,
-  type SchedulerBeforeTransaction,
   type SchedulerBusinessCalendar,
   type SchedulerCalendarOverride,
   type SchedulerCapacityIssue,
@@ -213,7 +210,6 @@ import {
   type SchedulerRecurringEvent,
   type SchedulerRequestEvents,
   type SchedulerRequestResources,
-  type SchedulerResolveResources,
   type SchedulerResource,
   type SchedulerResourceDimension,
   type SchedulerResourceErrorContext,
@@ -245,10 +241,7 @@ export type SchedulerChangeType = "create" | "update" | "remove" | "move" | "res
 export type SchedulerErrorCode = | "dependency" | "invalid-event" | "duplicate-id" | "missing-event" | "readonly" | "transaction-hook-required" | "unavailable" | "capacity" | "conflict" | "stale" | "rejected"
 export type SchedulerEventLayout = | "stack" | "columns" | ((item: Readonly<SchedulerLayoutItem>) => SchedulerEventPosition)
 export type SchedulerRequestResources = (query: SchedulerResourceQuery) => SchedulerResourcePage | Promise<SchedulerResourcePage>
-export type SchedulerResolveResources = (ids: string[], context: { signal: AbortSignal }) => SchedulerResource[] | Promise<SchedulerResource[]>
 export type SchedulerResourceErrorContext = { type: "resolve"
-export type SchedulerBeforeChange = (context: SchedulerChangeContext) => boolean | void | Promise<boolean | void>
-export type SchedulerBeforeTransaction = (context: SchedulerTransactionContext) => boolean | void | Promise<boolean | void>
 export type SchedulerEditorAction = SchedulerEditorRequest["action"]
 export type SchedulerEditorSlotProps = SchedulerEditorControls
 export type SchedulerRequestEvents = (query:SchedulerEventQuery)=>SchedulerEvent[]|Promise<SchedulerEvent[]>

@@ -34,14 +34,14 @@ export default function FormSectionActions() {
           }
         >
           <CFormItem field="sop" label="现场处置SOP">
-            <CInput value={model.sop} onValueChange={sop => setModel(previous => ({ ...previous, sop: sop ?? "" }))} />
+            <CInput value={model.sop} onChange={sop => setModel(previous => ({ ...previous, sop: sop ?? "" }))} />
           </CFormItem>
           <CFormItem field="safety" label="安全须知">
             <CTextarea
               maxLength={200}
               showWordLimit
               value={model.safety}
-              onValueChange={safety => setModel(previous => ({ ...previous, safety: safety ?? "" }))}
+              onChange={safety => setModel(previous => ({ ...previous, safety: safety ?? "" }))}
             />
           </CFormItem>
           <CFormItem field="points" label="处置要点">
@@ -49,13 +49,13 @@ export default function FormSectionActions() {
               maxLength={200}
               showWordLimit
               value={model.points}
-              onValueChange={points => setModel(previous => ({ ...previous, points: points ?? "" }))}
+              onChange={points => setModel(previous => ({ ...previous, points: points ?? "" }))}
             />
           </CFormItem>
         </CSection>
         <CDivider />
         <CFormItem editMode="click" field="skill" label="技能等级">
-          <CInput value={model.skill} onValueChange={skill => setModel(previous => ({ ...previous, skill: skill ?? "" }))} />
+          <CInput value={model.skill} onChange={skill => setModel(previous => ({ ...previous, skill: skill ?? "" }))} />
         </CFormItem>
       </CForm>
       {feedback && (

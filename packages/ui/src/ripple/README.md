@@ -29,7 +29,7 @@ export default function RippleCounter() {
     <CSpace wrap align="center" size={12}>
       <CCheckbox
         checked={disabled}
-        onValueChange={(checked) => setDisabled(checked === true)}
+        onChange={(checked) => setDisabled(checked === true)}
       >
         关闭此处涟漪
       </CCheckbox>

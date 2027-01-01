@@ -10,7 +10,7 @@ export default function ListSizeDemo() {
         value={size}
         variant="enclosed"
         aria-label="列表尺寸"
-        onValueChange={next => {
+        onChange={next => {
           if (next === "sm" || next === "md" || next === "lg") setSize(next);
         }}
       >

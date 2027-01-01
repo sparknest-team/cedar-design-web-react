@@ -10,7 +10,7 @@ export default function DemoTextareaLengthModes() {
       </p>
       <CTextarea
         value={limited}
-        onValueChange={(next) => setLimited(next ?? "")}
+        onChange={(next) => setLimited(next ?? "")}
         placeholder="超过 10 个字符会截断"
         maxLength={10}
         clearable
@@ -18,7 +18,7 @@ export default function DemoTextareaLengthModes() {
       />
       <CTextarea
         value={errorOnly}
-        onValueChange={(next) => setErrorOnly(next ?? "")}
+        onChange={(next) => setErrorOnly(next ?? "")}
         placeholder="超过 10 个字符后保留内容并显示错误"
         maxLength={{ length: 10, errorOnly: true }}
         clearable

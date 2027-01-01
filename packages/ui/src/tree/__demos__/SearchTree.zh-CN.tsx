@@ -25,7 +25,7 @@ export default function SearchTree() {
       <CInput
         aria-label="搜索节点"
         value={query}
-        onValueChange={(next) => setQuery(next ?? "")}
+        onChange={(next) => setQuery(next ?? "")}
         placeholder="搜索节点"
         clearable
       />

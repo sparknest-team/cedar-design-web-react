@@ -7,10 +7,10 @@ export default function Indeterminate() {
   const mixed = selected.length > 0 && !all;
   return <CSpace direction="column">
     <CCheckbox checked={all} indeterminate={mixed}
-      onValueChange={next => setSelected(next === true ? ["1", "2", "3"] : [])}>
+      onChange={next => setSelected(next === true ? ["1", "2", "3"] : [])}>
       Check All
     </CCheckbox>
-    <CCheckbox.Group value={selected} onValueChange={next => setSelected(next ?? [])}>
+    <CCheckbox.Group value={selected} onChange={next => setSelected(next ?? [])}>
       {["1", "2", "3"].map(value => <CCheckbox key={value} value={value}>Option {value}</CCheckbox>)}
     </CCheckbox.Group>
   </CSpace>;

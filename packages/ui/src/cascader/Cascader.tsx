@@ -34,7 +34,7 @@ export interface CascaderExpose {
   refresh(): Promise<void>;
 }
 export type CascaderAppearance = Pick<FieldDecoratorProps, "size" | "variant" | "status" | "hint" | "loadingMode"> & { textAlign?: "left" | "right" | "center" };
-export interface CascaderProps extends CascaderAppearance, CascaderFieldEvents, CascaderFieldRenderers, Omit<CascaderPanelStateProps, "value" | "defaultValue" | "onChange" | "onValueChange" | "options">, EditorOptions<FieldValue>, CascaderSearchProps {
+export interface CascaderProps extends CascaderAppearance, CascaderFieldEvents, CascaderFieldRenderers, Omit<CascaderPanelStateProps, "value" | "defaultValue" | "onChange" | "options">, EditorOptions<FieldValue>, CascaderSearchProps {
   renderOption?: CascaderPanelProps["renderOption"];
   virtualListProps?: CascaderPanelProps["virtualListProps"];
   triggerProps?: Partial<TriggerProps>;
@@ -53,7 +53,6 @@ export interface CascaderProps extends CascaderAppearance, CascaderFieldEvents, 
   value?: FieldValue;
   defaultValue?: FieldValue;
   onChange?: (value: FieldValue) => void;
-  onValueChange?: (value: FieldValue) => void;
   disabled?: boolean;
   readOnly?: boolean;
   readPretty?: boolean;
@@ -89,7 +88,7 @@ const CascaderField = forwardRef<CascaderExpose, CascaderProps>(function Cascade
   }, [maxTagCount, searchDelay]);
   const group = useDecoratedInputGroup({ ...props, hint: props.hint ?? cascaderProps.hint.default });
   const [local, setLocal] = useState<FieldValue>(() => props.defaultValue !== undefined ? props.defaultValue : defaultCascaderValue(props));
-  const controlled = Object.hasOwn(props, "value");
+  const controlled = props.value !== undefined;
   const value = controlled ? props.value : local;
   const latestValue = useRef(value);
   useLayoutEffect(() => { latestValue.current = value; });
@@ -183,7 +182,6 @@ const CascaderField = forwardRef<CascaderExpose, CascaderProps>(function Cascade
       latestValue.current = next;
       setLocal(next);
     }
-    props.onValueChange?.(next);
     props.onChange?.(next);
     settings.notify?.("change");
   }
@@ -242,12 +240,12 @@ const CascaderField = forwardRef<CascaderExpose, CascaderProps>(function Cascade
         activateOptionRef={directQuery === undefined ? undefined : activateOption}
         readValue={() => {
           const current = readSelection();
-          return isEmpty(current) ? undefined : current ?? undefined;
+          return isEmpty(current) ? (props.multiple ? [] : "") : current ?? "";
         }} id={id} filterable={props.filterable} inputValue={props.inputValue}
         defaultInputValue={props.defaultInputValue} onInputValueChange={props.onInputValueChange} searchBlocked={pending} syncQuery={source.remote && directQuery === undefined ? source.syncQuery : undefined} remote={source.remote} loading={busy}
         onPendingChange={setSearchPending} cancelSearch={queueSearch} onSearch={handleSearch}
         searchDelay={props.searchDelay} caseSensitive={props.caseSensitive} filterOption={props.filterOption}
-        searchFields={props.searchFields} searchOptionOnlyLabel={props.searchOptionOnlyLabel} formatLabel={props.formatLabel} options={source.options} value={isEmpty(draft) ? undefined : draft ?? undefined} multiple={props.multiple}
+        searchFields={props.searchFields} searchOptionOnlyLabel={props.searchOptionOnlyLabel} formatLabel={props.formatLabel} options={source.options} value={isEmpty(draft) ? (props.multiple ? [] : "") : draft ?? ""} multiple={props.multiple}
         pathMode={props.pathMode} fieldNames={props.fieldNames} loadMore={props.loadMore} expandChild={props.expandChild}
         virtualListProps={props.virtualListProps} checkStrictly={props.checkStrictly} expandTrigger={props.expandTrigger} empty={props.empty} onChange={update} />
     </div>;

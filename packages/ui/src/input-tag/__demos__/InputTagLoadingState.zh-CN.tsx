@@ -6,7 +6,7 @@ export default function InputTagLoadingState() {
     <CSpace direction="column" style={{ width: "100%" }} size={16}>
       <CForm layout="vertical">
         <CFormItem label="加载状态">
-          <CSwitch aria-label="加载状态" value={loading} onValueChange={(next) => setLoading(next === true)} />
+          <CSwitch aria-label="加载状态" value={loading} onChange={(next) => setLoading(next === true)} />
         </CFormItem>
       </CForm>
       <CInputTag aria-label="受控加载标签输入" loading={loading} defaultValue={["示例"]} />

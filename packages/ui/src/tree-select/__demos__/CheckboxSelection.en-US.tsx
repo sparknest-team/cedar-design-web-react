@@ -27,7 +27,7 @@ export default function CheckboxSelection() {
     <CSpace direction="column">
       <CTreeSelect
         value={value}
-        onValueChange={(next) => setValue(Array.isArray(next) ? next.map(String) : [])}
+        onChange={(next) => setValue(Array.isArray(next) ? next.map(String) : [])}
         data={data}
         treeProps={{ defaultExpandAll: true }}
         multiple

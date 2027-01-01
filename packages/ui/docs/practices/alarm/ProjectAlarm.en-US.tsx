@@ -169,7 +169,7 @@ export default function ProjectAlarm() {
               { label: "P1 Warning", value: "P1" },
               { label: "P2 Info", value: "P2" },
             ]}
-            onValueChange={(val) => setLevelFilter(String(val))}
+            onChange={(val) => setLevelFilter(String(val))}
           />
         }
       />
@@ -212,7 +212,7 @@ export default function ProjectAlarm() {
                       aria-label="Assign engineer"
                       value={assignee}
                       options={engineers}
-                      onValueChange={(val) => setAssignee(String(val ?? ""))}
+                      onChange={(val) => setAssignee(String(val ?? ""))}
                     />
                     <CButton variant="outline" onClick={assignOwner}>
                       Assign
@@ -224,7 +224,7 @@ export default function ProjectAlarm() {
                     aria-label="Resolution note"
                     value={note}
                     placeholder="Record root cause and fix"
-                    onValueChange={(val) => setNote(val ?? "")}
+                    onChange={(val) => setNote(val ?? "")}
                   />
                 </CFormItem>
                 <CButton status="primary" variant="default" onClick={resolveTicket}>

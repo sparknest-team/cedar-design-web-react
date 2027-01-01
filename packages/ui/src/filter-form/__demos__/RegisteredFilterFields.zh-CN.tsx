@@ -28,7 +28,7 @@ export default function RegisteredFilterFields() {
     <>
       <CFilterForm
         value={filter}
-        onValueChange={setFilter}
+        onChange={setFilter}
         fields={fields}
         fieldMap={fieldMap}
         collapsible={false}

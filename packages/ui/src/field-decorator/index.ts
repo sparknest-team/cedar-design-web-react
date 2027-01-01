@@ -1,3 +1,15 @@
-export * from "./FieldDecorator";
-export { default } from "./FieldDecorator";
-export { FieldDecorator as _FieldDecoratorComponent } from "./FieldDecorator";
+export {
+  FieldDecorator,
+  FieldDecorator as _FieldDecoratorComponent,
+  default,
+  fieldLoadingModes,
+  fieldLoadingProps,
+  fieldDecoratorProps,
+} from "./FieldDecorator";
+export type {
+  FieldDecoratorVariant,
+  FieldDecoratorSize,
+  FieldDecoratorInstance,
+  FieldDecoratorLoadingProps,
+  FieldDecoratorProps,
+} from "./FieldDecorator";

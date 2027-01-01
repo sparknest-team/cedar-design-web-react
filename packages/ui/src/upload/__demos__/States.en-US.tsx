@@ -26,7 +26,7 @@ export default function States() {
     <CSpace direction="column">
       <CForm>
         <CFormItem label="State">
-          <CRadioGroup value={state} onValueChange={(next) => setState(String(next))} aria-label="State">
+          <CRadioGroup value={state} onChange={(next) => setState(String(next))} aria-label="State">
             <CRadio value="editable">Editable</CRadio>
             <CRadio value="readonly">Readonly</CRadio>
             <CRadio value="disabled">Disabled</CRadio>
@@ -36,7 +36,7 @@ export default function States() {
       </CForm>
       <CUpload
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         listType="picture"
         accept="image/*"
         multiple

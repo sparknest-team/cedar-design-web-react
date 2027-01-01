@@ -2,7 +2,8 @@
 import type { ThHTMLAttributes, TdHTMLAttributes } from "react";
 import { Checkbox } from "../../../checkbox";
 import { Radio } from "../../../radio";
-import { useI18n } from "../../../locale";
+import { useI18n } from "../../../locale/runtime";
+import { tableDefault } from "../../../locale/defaults/table";
 import { useConfig } from "../../../config-provider/context";
 import type { TableDataWithRaw, TableRowSelection } from "../../types";
 import { getLeafKeys, selectionStatus, type useRowSelection } from "./state";
@@ -16,7 +17,7 @@ export function SelectionHeader({
   className,
   ...attrs
 }: CellOptions & ThHTMLAttributes<HTMLTableCellElement>) {
-  const { t } = useI18n(),
+  const { t } = useI18n(tableDefault),
     prefix = (useConfig().prefixCls ?? "c") + "-table";
   const all = !selection.isRadio && config.showCheckedAll;
   const name = selection.isRadio ? "radio" : "checkbox";
@@ -63,7 +64,7 @@ export function SelectionCell({
   ...attrs
 }: CellOptions &
   TdHTMLAttributes<HTMLTableCellElement> & { record: TableDataWithRaw }) {
-  const { t } = useI18n(),
+  const { t } = useI18n(tableDefault),
     prefix = (useConfig().prefixCls ?? "c") + "-table";
   const translated = t("table.selectRow", String(record.key));
   const name = selection.isRadio ? "radio" : "checkbox";
@@ -102,7 +103,7 @@ export function SelectionCell({
         {selection.isRadio ? (
           <Radio
             {...common}
-            modelValue={checked}
+            checked={checked}
             onChange={(value) => selection.handleSelect(Boolean(value), record)}
           />
         ) : (

@@ -14,7 +14,7 @@
 
 `size` 和 `status` 默认继承表单。设置 `border={false}` 使用标准样式；设置 `loading` 和 `loadingMode="line"` 在线条上显示加载状态。
 
-受控用法可通过 `onValueChange` 更新选中值。如果同时提供 `onChange`，两个回调依次收到相同的值。需要确认时，取消草稿不会触发这两个回调。
+受控用法可通过 `onChange` 更新选中值。如果同时提供 `onChange`，两个回调依次收到相同的值。需要确认时，取消草稿不会触发这两个回调。
 
 用 `prefix`、`suffix` 添加字段内容，`renderLabel` 自定义每个已选站点的显示，`renderSelected` 替换整组选中内容。`renderArrowIcon` 接收输入焦点和面板展开状态；可搜索面板展开后显示 `renderSearchIcon`。自定义清空按钮时将 `renderClearIcon` 提供的 `buttonProps` 展开到按钮上。`loadingIcon` 用于字段，`renderLoader` 用于面板。
 

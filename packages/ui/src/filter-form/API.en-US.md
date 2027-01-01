@@ -32,7 +32,6 @@ In addition to the props below, `FilterForm` forwards `FormProps` layout and fie
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(model: Record<string, unknown>) => void` | Receives immediate model edits on every field change. |
 | `onChange` | `(model: Record<string, unknown>, field: string) => void` | Receives debounced field updates (or immediate updates on `Enter`, or blur updates when `autoEmitChange` is `false`) with the updated model and changed field path. |
 | `onCollapsedChange` | `(collapsed: boolean) => void` | Fires immediately when the collapse toggle changes the collapsed state. |
 

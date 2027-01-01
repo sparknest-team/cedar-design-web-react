@@ -14,20 +14,20 @@ export default function SelectPresentationSlots() {
       <CSpace>
         <CCheckbox
           checked={selectedSlot}
-          onValueChange={(next) => setSelectedSlot(next === true)}
+          onChange={(next) => setSelectedSlot(next === true)}
         >
           自定义已选区
         </CCheckbox>
         <CCheckbox
           checked={triggerSlot}
-          onValueChange={(next) => setTriggerSlot(next === true)}
+          onChange={(next) => setTriggerSlot(next === true)}
         >
           自定义触发器
         </CCheckbox>
       </CSpace>
       <CSelect
         value={value}
-        onValueChange={(next) =>
+        onChange={(next) =>
           setValue(Array.isArray(next) ? next.map(String) : [])
         }
         options={options}

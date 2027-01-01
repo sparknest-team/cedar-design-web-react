@@ -197,18 +197,15 @@ it("updates the trigger, portaled controls and format menu with the current clas
   expect(getByLabelText("十六进制颜色").closest(".accent-color-picker-input-hex")).toBeTruthy();
 });
 
-it("emits a controlled color proposal before change and leaves external synchronization silent", () => {
-  const update = vi.fn(), change = vi.fn();
+it("emits a controlled color change and leaves external synchronization silent", () => {
+  const change = vi.fn();
   const draw = (value: string) => <ColorPicker value={value} showPreset presetColors={["#00FF00"]}
-    onValueChange={update} onChange={change}/>;
+    onChange={change}/>;
   const view = render(draw("#123456"));
   fireEvent.click(view.getByRole("button", {name:"Select color #00FF00"}));
-  expect(update.mock.calls).toEqual([["#00FF00"]]);
   expect(change.mock.calls).toEqual([["#00FF00"]]);
-  expect(update).toHaveBeenCalledBefore(change);
   expect((view.getByLabelText("十六进制颜色") as HTMLInputElement).value).toBe("123456");
   view.rerender(draw("#00FF00"));
   fireEvent.click(view.getByRole("button", {name:"Select color #00FF00"}));
-  expect(update).toHaveBeenCalledTimes(1);
   expect(change).toHaveBeenCalledTimes(1);
 });

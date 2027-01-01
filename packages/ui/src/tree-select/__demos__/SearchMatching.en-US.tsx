@@ -25,21 +25,21 @@ export default function SearchMatching() {
           variant="enclosed"
           size="sm"
           value={mode}
-          onValueChange={(next) => setMode(String(next))}
+          onChange={(next) => setMode(String(next))}
         />
       </CFormItem>
       <CSpace>
         <CSwitch
           aria-label="Match case"
           value={caseSensitive}
-          onValueChange={(next) => setCaseSensitive(next === true)}
+          onChange={(next) => setCaseSensitive(next === true)}
         />
         <span>Match case</span>
       </CSpace>
       <CTreeSelect
         aria-label="Search matching example"
         value={value}
-        onValueChange={(next) => setValue(typeof next === "string" ? next : "")}
+        onChange={(next) => setValue(typeof next === "string" ? next : "")}
         data={options}
         caseSensitive={caseSensitive}
         searchFields={searchFields}

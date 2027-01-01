@@ -43,8 +43,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null \| undefined) => void` | 颜色更新或延迟草稿确认后触发，接收最新发布值。 |
-| `onChange` | `(value: string \| null \| undefined) => void` | 与 `onValueChange` 同步触发，接收最新发布值。 |
+| `onChange` | `(value: string \| null \| undefined) => void` | 与 `onChange` 同步触发，接收最新发布值。 |
 | `onOpenChange` | `(open: boolean) => void` | 取色浮层或延迟编辑器展开状态变化时触发。 |
 
 ### Color Methods

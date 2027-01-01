@@ -7,14 +7,14 @@ export default function NativeControls() {
 
   return <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12 }}>
     <p style={{ margin: 0 }}>Press Tab focus, then press Space or Enter to toggle. Disabled items are skipped and read-only items can receive focus.</p>
-    <CCheckbox name="agreement" checked={value} onValueChange={next => setValue(next === true)}>
+    <CCheckbox name="agreement" checked={value} onChange={next => setValue(next === true)}>
       Accept agreement: {value ? "Accepted" : "Not accepted"}
     </CCheckbox>
     <CCheckbox indeterminate aria-label="Partially selected" />
     <CCheckbox defaultChecked readOnly>Readonly checked</CCheckbox>
     <CCheckbox disabled>Disabled</CCheckbox>
     <CCheckbox status="danger">Error state</CCheckbox>
-    <CCheckbox.Group name="permissions" aria-label="Permissions" max={2} value={choices} onValueChange={setChoices}
+    <CCheckbox.Group name="permissions" aria-label="Permissions" max={2} value={choices} onChange={setChoices}
       options={[
         { label: "Read", value: "read" },
         { label: "Edit", value: "edit" },

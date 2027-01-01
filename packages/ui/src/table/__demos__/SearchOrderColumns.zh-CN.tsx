@@ -69,7 +69,7 @@ export default function SearchOrderColumns() {
             inline
             ref={manager}
             value={items}
-            onValueChange={setItems}
+            onChange={setItems}
             columns={columns}
             loadOptions={loadOptions}
           />

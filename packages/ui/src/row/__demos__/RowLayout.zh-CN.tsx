@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import type { RowAlign, RowJustify } from "@cedar-design/ui-react/row";
+import type { RowProps } from "@cedar-design/ui-react/row";
 
 const cellStyle: CSSProperties = {
   boxSizing: "border-box",
@@ -13,8 +13,8 @@ const cellStyle: CSSProperties = {
 };
 
 export default function RowLayout() {
-  const [align, setAlign] = useState<RowAlign>("start");
-  const [justify, setJustify] = useState<RowJustify>("start");
+  const [align, setAlign] = useState<NonNullable<RowProps["align"]>>("start");
+  const [justify, setJustify] = useState<NonNullable<RowProps["justify"]>>("start");
 
   return (
     <CSpace direction="column" size={16}>
@@ -31,7 +31,7 @@ export default function RowLayout() {
               { label: "end", value: "end" },
               { label: "stretch", value: "stretch" },
             ]}
-            onValueChange={(value) => setAlign(value as RowAlign)}
+            onChange={(value) => setAlign(value as NonNullable<RowProps["align"]>)}
           />
         </CFormItem>
         <CFormItem layout="vertical" size="sm" label="justify">
@@ -47,7 +47,7 @@ export default function RowLayout() {
               { label: "space-around", value: "space-around" },
               { label: "space-between", value: "space-between" },
             ]}
-            onValueChange={(value) => setJustify(value as RowJustify)}
+            onChange={(value) => setJustify(value as NonNullable<RowProps["justify"]>)}
           />
         </CFormItem>
       </CForm>

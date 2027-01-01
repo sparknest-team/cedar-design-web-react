@@ -9,9 +9,9 @@ afterEach(cleanup);
 const data=[{value:"a",label:"Alpha"},{value:"b",label:"Beta"}];
 
 it("keeps drafts local through cancellation and a rejected commit, then notifies the form once",async()=>{
-  const notify=vi.fn(),change=vi.fn(),valueChange=vi.fn(),guard=vi.fn().mockReturnValueOnce(false).mockReturnValueOnce(true);
+  const notify=vi.fn(),change=vi.fn(),guard=vi.fn().mockReturnValueOnce(false).mockReturnValueOnce(true);
   const view=render(<FormFieldContext.Provider value={{editMode:"dblclick",notify}}>
-    <Transfer data={data} aria-label="Edit targets" onValueChange={valueChange} onChange={change} beforeCommit={guard}/>
+    <Transfer data={data} aria-label="Edit targets" onChange={change} beforeCommit={guard}/>
   </FormFieldContext.Provider>);
   const trigger=view.getByRole("button",{name:"Edit targets"});
   fireEvent.click(trigger);
@@ -20,19 +20,16 @@ it("keeps drafts local through cancellation and a rejected commit, then notifies
   fireEvent.click(view.getByRole("checkbox",{name:"Alpha"}));
   fireEvent.keyDown(view.getByRole("dialog"),{key:"Escape"});
   expect(change).not.toHaveBeenCalled();
-  expect(valueChange).not.toHaveBeenCalled();
   fireEvent.doubleClick(trigger);
   expect((view.getByRole("checkbox",{name:"Alpha"}) as HTMLInputElement).checked).toBe(false);
   fireEvent.click(view.getByRole("checkbox",{name:"Beta"}));
   const confirm=within(view.getByRole("dialog")).getByRole("button",{name:"确定"});
   fireEvent.click(confirm);
   await waitFor(()=>expect(guard).toHaveBeenCalledTimes(1));
-  expect(valueChange).not.toHaveBeenCalled();
+  expect(change).not.toHaveBeenCalled();
   expect(notify).not.toHaveBeenCalled();
   fireEvent.click(confirm);
   await waitFor(()=>expect(change).toHaveBeenCalledWith([{value:"b"}]));
-  expect(valueChange).toHaveBeenCalledExactlyOnceWith([{value:"b"}]);
-  expect(valueChange.mock.invocationCallOrder[0]).toBeLessThan(change.mock.invocationCallOrder[0]);
   expect(change.mock.invocationCallOrder[0]).toBeLessThan(notify.mock.invocationCallOrder[0]);
   expect(notify.mock.calls).toEqual([["change"]]);
 });

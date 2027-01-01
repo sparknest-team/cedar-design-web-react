@@ -13,7 +13,7 @@ export default function ProgressDemo() {
       <div style={{ marginTop: 20 }}>
         <CSlider
           value={percent}
-          onValueChange={(value) => {
+          onChange={(value) => {
             if (typeof value === "number") setPercent(value);
           }}
           max={100}

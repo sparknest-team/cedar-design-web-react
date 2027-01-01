@@ -20,7 +20,7 @@ it("isolates sibling calendar week starts and preserves the month model across a
         <DatePicker type="week" value="2021-01-03" pickerValue="2021-01-01" dayStartOfWeek={secondStart} />
       </section>
       <ConfigProvider locale={useEnglish ? cedarEnUS : cedarZhCN}>
-        <Date aria-label="日期模型与本地月份" editMode="direct" inputEditable value={month} onValueChange={setMonth}
+        <Date aria-label="日期模型与本地月份" editMode="direct" inputEditable value={month} onChange={(val) => setMonth(val)}
           format="YYYY MMMM DD" valueFormat="YYYY MMMM DD" />
       </ConfigProvider>
       <output>{String(month ?? "")}</output>

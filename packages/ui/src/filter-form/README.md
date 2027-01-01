@@ -4,7 +4,7 @@
 
 | 属性 | 行为 |
 | --- | --- |
-| `value`、`defaultValue` | 接收外部筛选模型或初始化内部模型。每次字段编辑都通过 `onValueChange(model)` 通知父组件。 |
+| `value`、`defaultValue` | 接收外部筛选模型或初始化内部模型。每次字段编辑都通过 `onChange(model)` 通知父组件。 |
 | `onChange(model, field)` | 默认在最后一次编辑后 500 毫秒通知。Enter 立即通知并取消待发通知。 |
 | `changeDebounce` | 指定延迟毫秒数，设为 0 可立即通知。 |
 | `fields[].autoEmitChange` | 设为 false 时，失焦后按指定延迟通知，Enter 仍立即通知。 |

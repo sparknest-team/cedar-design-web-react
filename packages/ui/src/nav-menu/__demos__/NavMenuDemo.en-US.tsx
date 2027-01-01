@@ -30,7 +30,7 @@ export default function NavMenuDemo() {
 
   return (
     <div style={{ width: 240, maxWidth: "100%" }}>
-      <CNavMenu aria-label="Main navigation" options={options} value={selected} onValueChange={setSelected} />
+      <CNavMenu aria-label="Main navigation" options={options} value={selected} onChange={setSelected} />
       <p>Current page: {String(selected)}</p>
     </div>
   );

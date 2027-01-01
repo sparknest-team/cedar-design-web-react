@@ -1,6 +1,6 @@
 ## API
 
-Import `TreeSelect`, `TreeSelectProps`, `TreeSelectValue`, `TreeSelectLabelValue`, `TreeSelectInstance`, `TreeSelectTreeOptions`, `TreeSelectTriggerOptions`, `TreeSelectTriggerScope`, `TreeSelectNodeStatus`, and `TreeSelectReadSlotProps` from `@cedar-design/ui-react/tree-select`. The component stylesheet is `@cedar-design/ui-react/tree-select/style`.
+Import `TreeSelect`, `TreeSelectProps`, `TreeSelectValue`, `TreeSelectLabelValue`, `TreeSelectInstance`, `TreeSelectTreeOptions`, `TreeSelectTriggerOptions`, `TreeSelectTriggerSlotProps`, `TreeSelectNodeStatus`, and `TreeSelectReadSlotProps` from `@cedar-design/ui-react/tree-select`. The component stylesheet is `@cedar-design/ui-react/tree-select/style`.
 
 The virtual dropdown reveals the active row when opened, when virtualization is enabled, or when that row moves in the options. An update that preserves its position respects manual scrolling. The field exposes the active descendant (`aria-activedescendant`) while its row is mounted.
 
@@ -19,7 +19,7 @@ Disabling an enclosing native `fieldset` closes the direct menu, including a men
 | `treeCheckable` | Enable multiple selection with tree checkboxes. | `boolean` | `false` |
 | `treeCheckStrictly` | Treat parent and child checkboxes independently without cascade propagation. | `boolean` | `false` |
 | `treeCheckedStrategy` | Strategy for reporting checked keys. | `'all' \| 'parent' \| 'child'` | `'all'` |
-| `selectable` | Restrict selectable nodes; pass `'leaf'` to select leaves only (clicking parent branches toggles expansion), or supply a boolean or predicate. | `TreeSelectableType \| 'leaf'` | `true` |
+| `selectable` | Restrict selectable nodes; pass `'leaf'` to select leaves only (clicking parent branches toggles expansion), or supply a boolean or predicate. | `boolean \| 'leaf' \| ((node: TreeNodeData, info: { level: number; isLeaf: boolean }) => boolean)` | `true` |
 | `labelInValue` | Represent selected items as `{ value, label }` objects (`TreeSelectLabelValue`). | `boolean` | `false` |
 | `fallbackOption` | Display a fallback label or synthesized `TreeNodeData` when a selected value is missing from the candidate tree. | `boolean \| ((key: TreeNodeValue) => TreeNodeData)` | `true` |
 | `treeProps` | Optional nested `Tree` settings such as `showLine`, expansion, and `virtualListProps`; the top-level `TreeSelect` owns candidates, size, selection, and selection events. | `TreeSelectTreeOptions` | `-` |
@@ -75,22 +75,21 @@ Disabling an enclosing native `fieldset` closes the direct menu, including a men
 | `footer` | `ReactNode` | Footer content rendered below the dropdown tree. |
 | `empty` | `ReactNode` | Custom empty state content when no tree nodes match. |
 | `renderLoader` | `() => ReactNode` | Custom loader content rendered inside the dropdown while `loading` is active. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom renderer for the field clear button. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Custom renderer for the field clear button. |
 | `renderArrowIcon` | `(scope: { focus: boolean; menuOpen: boolean }) => ReactNode` | Custom dropdown arrow indicator. |
 | `renderSearchIcon` | `() => ReactNode` | Custom search icon shown when a filterable dropdown is open. |
 | `renderSelected` | `() => ReactNode` | Custom renderer replacing the entire selected value display inside the control. |
 | `renderLabel` | `(item: TreeSelectLabelValue) => ReactNode` | Custom label renderer for an individual selected item or tag. |
 | `renderTreeLabel` | `(node: TreeNodeData, status: TreeSelectNodeStatus) => ReactNode` | Custom tree row label renderer (falls back to the node's default `label` when returning `null` or `undefined`). |
 | `renderTreeExtra` | `(node: TreeNodeData, status: TreeSelectNodeStatus) => ReactNode` | Trailing content rendered next to a tree node label; actions next to the label can be clicked independently of node selection. |
-| `renderTrigger` | `(scope: TreeSelectTriggerScope) => ReactElement` | Custom trigger element renderer; spread the supplied `scope.triggerProps` onto the focusable trigger element. |
+| `renderTrigger` | `(scope: TreeSelectTriggerSlotProps) => ReactElement` | Custom trigger element renderer; spread the supplied `scope.triggerProps` onto the focusable trigger element. |
 | `renderRead` | `(scope: { value: TreeSelectValue \| undefined; text: string }) => ReactNode` | Custom renderer for the `readPretty` view. |
 
 ### TreeSelect Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: TreeSelectValue \| undefined) => void` | Fired when a selection value is committed. |
-| `onChange` | `(value: TreeSelectValue \| undefined) => void` | Fired when a selection value is committed (called right after `onValueChange`). |
+| `onChange` | `(value: TreeSelectValue \| undefined) => void` | Fired when a selection value is committed (called right). |
 | `onInputValueChange` | `(query: string) => void` | Fired whenever the search query string updates. |
 | `onSearch` | `(query: string) => void` | Fired when user input initiates a search query. |
 | `onOpenChange` | `(open: boolean) => void` | Fired when dropdown or popup editor visibility changes are requested. |
@@ -124,7 +123,7 @@ import {
   type TreeSelectSlots,
   type TreeSelectTreeOptions,
   type TreeSelectTriggerOptions,
-  type TreeSelectTriggerScope,
+  type TreeSelectTriggerSlotProps,
   type TreeSelectValue,
   type TreeSelectVariant,
 } from '@cedar-design/ui-react'

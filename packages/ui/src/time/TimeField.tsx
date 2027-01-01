@@ -16,7 +16,12 @@ import { cloneEditorValue } from "../_components/clone-editor-value";
 import { FieldDecorator } from "../_components/FieldDecorator";
 import { FieldClearButton } from "../_components/FieldClearButton";
 import { useRangeFieldLabel, useFieldEmptyValues, useFormField, mergeDescription } from "../form/context";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { commonDefault } from "../locale/defaults/common";
+import { datePickerDefault } from "../locale/defaults/date-picker";
+import { fieldPresentationDefault } from "../locale/defaults/field-presentation";
+
+const timeFieldLocale = { ...commonDefault, ...datePickerDefault, ...fieldPresentationDefault };
 import type { TriggerProps } from "../trigger";
 import { InternalTrigger } from "../trigger/Trigger";
 import type { InputProps } from "../input/props";
@@ -55,7 +60,6 @@ export interface TimeProps extends Common {
   renderActions?:(scope:{value?:TimeValue;canConfirm:boolean;confirm():boolean})=>ReactNode;
   beforeCommit?:CommitGuard<TimeModelValue>;
   value?:TimeModelValue; defaultValue?:TimeValue; emptyValue?:EmptyValue<TimeModelValue>; placeholder?:string;
-  onValueChange?: (value: TimeModelValue) => void;
   onChange?:(value:TimeModelValue,date:Date|undefined)=>void; onSelect?:(value:string,date:Date)=>void;
   renderRead?:(scope:{value:TimeModelValue;text:string})=>ReactNode;
 }
@@ -67,7 +71,6 @@ export interface TimeRangeProps extends Common {
   beforeCommit?:CommitGuard<TimeRangeModelValue>;
   value?:TimeRangeModelValue; defaultValue?:(TimeValue|undefined)[]; emptyValue?:EmptyValue<TimeRangeModelValue>;
   placeholder?:string|readonly string[]; separator?:string;
-  onValueChange?: (value: TimeRangeModelValue) => void;
   onChange?:(value:TimeRangeModelValue,dates:(Date|undefined)[]|undefined)=>void;
   onSelect?:(value:(string|undefined)[],dates:(Date|undefined)[])=>void;
   renderRead?:(scope:{value:TimeRangeModelValue;text:string})=>ReactNode;
@@ -77,7 +80,7 @@ function Field(props:Props & {instanceRef:Ref<TimeInstance>}) {
   const {range,instanceRef,children,renderSelected,editMode,beforeCommit:_guard,value:supplied,defaultValue,emptyValue,open:suppliedOpen,defaultOpen,onOpenChange,clearable=true,
     onClear,readOnly,disabled,inputEditable=true,hideDisabledOptions,disableConfirm,popupProps,popupContainer,
     openTriggerTarget="field",placeholder,readPretty,emptyValues,emptyText,renderExtra,renderSuffixIcon,renderActions:_actions,format,defaultFormat,
-    use12Hours,step,min,max,disabledHours,disabledMinutes,disabledSeconds,showNextDay,renderRead:_read,onValueChange:_update,onChange:_change,onSelect:_select,
+    use12Hours,step,min,max,disabledHours,disabledMinutes,disabledSeconds,showNextDay,renderRead:_read,onChange:_change,onSelect:_select,
     size,variant,status,hint,loading,loadingMode,prefix,suffix,
     renderClearIcon,id,className,style,"aria-label":label,"aria-describedby":describedBy,"aria-labelledby":labelledBy,...rest}=props;
   const {separator=" ~ ",renderSeparator,timePickerProps,timeRangePickerProps,rangeGrouping,...fieldAttrs}=rest as typeof rest &
@@ -97,9 +100,9 @@ function Field(props:Props & {instanceRef:Ref<TimeInstance>}) {
   const rangeLabel = useRangeFieldLabel(controlId);
   const groupLabel = range && !renderSelected ? rangeLabel : undefined;
   const labelEndpoints = groupLabel && settings.labelTarget && label == null && labelledBy == null;
-  const {t}=useI18n();
+  const {t}=useI18n(timeFieldLocale);
   const [local,setLocal]=useState<TimeModelValue|TimeRangeModelValue>(defaultValue);
-  const controlled=Object.hasOwn(props,"value");
+  const controlled=props.value!==undefined;
   const model=controlled?supplied:local;
   const empty=(emptyValues ?? settings.emptyValues ?? [null,undefined,""]).includes(model) || (Array.isArray(model) && !model.length);
   const values=empty?[]:Array.isArray(model)?model:[model];
@@ -165,11 +168,9 @@ function Field(props:Props & {instanceRef:Ref<TimeInstance>}) {
   function publish(next:typeof model) {
     if(!controlled)setLocal(next);
     if(props.range && (next==null || Array.isArray(next))) {
-      props.onValueChange?.(cloneEditorValue(next));
       props.onChange?.(next,next?.map(v=>parseTimeValue(v,rules)?.toDate()));
     }
     if(!props.range && !Array.isArray(next)) {
-      props.onValueChange?.(cloneEditorValue(next));
       props.onChange?.(next,parseTimeValue(next,rules)?.toDate());
     }
     settings.notify?.("change");

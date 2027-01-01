@@ -159,9 +159,9 @@ it("keeps the active lazy branch closed until its loader settles, even after chi
   const task = pending();
   const branch: TreeNodeData = {value:"route", label:"Route", isLeaf:false};
   const loadMore = vi.fn(async () => { await task.promise; });
-  const onExpand = vi.fn(), onValueChange = vi.fn();
+  const onExpand = vi.fn(), onChange = vi.fn();
   const props = {
-    defaultOpen:true, loadMore, selectable:"leaf" as const, onValueChange,
+    defaultOpen:true, loadMore, selectable:"leaf" as const, onChange,
     popupContainer:false as const, treeProps:{defaultExpandAll:false, onExpand},
   };
   const view = render(<TreeSelect {...props} data={[branch]} />);
@@ -183,7 +183,7 @@ it("keeps the active lazy branch closed until its loader settles, even after chi
   expect(field.getAttribute("aria-activedescendant")).toBe(row.id);
   expect(document.activeElement).toBe(field);
   expect(onExpand).not.toHaveBeenCalled();
-  expect(onValueChange).not.toHaveBeenCalled();
+  expect(onChange).not.toHaveBeenCalled();
 
   await act(async () => task.resolve([]));
   expect(row.hasAttribute("aria-busy")).toBe(false);
@@ -193,7 +193,7 @@ it("keeps the active lazy branch closed until its loader settles, even after chi
   expect(field.getAttribute("aria-activedescendant")).toBe(child.id);
   expect(document.activeElement).toBe(field);
   fireEvent.keyDown(field, {key:"Enter"});
-  await waitFor(() => expect(onValueChange).toHaveBeenCalledExactlyOnceWith("dock"));
+  await waitFor(() => expect(onChange).toHaveBeenCalledExactlyOnceWith("dock"));
 });
 
 
@@ -204,9 +204,9 @@ it.each(["new query", "same query"] as const)("finds a loaded child with the %s 
   const loadMore = vi.fn(async (node: TreeNodeData) => {
     node.children = await task.promise;
   });
-  const onValueChange = vi.fn();
+  const onChange = vi.fn();
   const view = render(<TreeSelect filterable defaultOpen data={data} loadMore={loadMore}
-    selectable="leaf" popupContainer={false} onValueChange={onValueChange}/>);
+    selectable="leaf" popupContainer={false} onChange={onChange}/>);
   const field = view.getByRole("combobox");
   if (timing === "same query") fireEvent.change(field, {target:{value:"Route"}});
   const row = await view.findByRole("treeitem", {name:"Route directory"});
@@ -217,7 +217,7 @@ it.each(["new query", "same query"] as const)("finds a loaded child with the %s 
 
   const child = await view.findByRole("treeitem", {name:"Route dock"});
   fireEvent.click(child);
-  await waitFor(() => expect(onValueChange).toHaveBeenCalledExactlyOnceWith("dock"));
+  await waitFor(() => expect(onChange).toHaveBeenCalledExactlyOnceWith("dock"));
   expect(field.getAttribute("aria-expanded")).toBe("false");
 });
 
@@ -225,7 +225,7 @@ it.each(["direct", "click"] as const)("only searches the completed IME query in 
   const load = vi.fn(async (query: string) => query === "上海" ? [{value: "harbor", label: "Dispatch terminal"}] : []);
   const search = vi.fn(), change = vi.fn(), inputChange = vi.fn();
   const view = render(<TreeSelect editMode={editMode} filterable data={load} onSearch={search}
-    onInputValueChange={inputChange} onValueChange={change} aria-label="Dispatch terminal"/>);
+    onInputValueChange={inputChange} onChange={change} aria-label="Dispatch terminal"/>);
   await waitFor(() => expect(load).toHaveBeenCalledTimes(1));
   if (editMode === "click") fireEvent.click(view.getByRole("button", {name: "Dispatch terminal"}));
   const field = await view.findByRole("combobox") as HTMLInputElement;

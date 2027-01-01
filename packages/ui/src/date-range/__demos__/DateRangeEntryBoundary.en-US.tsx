@@ -24,20 +24,20 @@ export default function DateRangeEntryBoundary() {
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
           value={fieldValue}
-          onValueChange={setFieldValue}
+          onChange={setFieldValue}
           dayStartOfWeek={1}
         />
       </div>
       <div>
         <p>The calendar starts on Monday. Confirm to apply the draft.</p>
-        <CCheckbox checked={blockEnd20} onValueChange={(next) => setBlockEnd20(next === true)}>
+        <CCheckbox checked={blockEnd20} onChange={(next) => setBlockEnd20(next === true)}>
           Disable the 20th as an end date
         </CCheckbox>
         <CDateRangePicker
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
           value={panelValue}
-          onValueChange={setPanelValue}
+          onChange={setPanelValue}
           dayStartOfWeek={1}
           disableConfirm={false}
           disabledDate={(date, side) => side === "end" && blockEnd20 && date.getDate() === 20}

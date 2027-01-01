@@ -17,7 +17,7 @@ export default function PanelContentLifetime() {
         <CSwitch
           aria-label="Unmount on close"
           value={unmountOnClose}
-          onValueChange={(next) => setUnmountOnClose(Boolean(next))}
+          onChange={(next) => setUnmountOnClose(Boolean(next))}
         />
         <CButton onClick={() => menu.current?.close()}>Close current panel</CButton>
       </CSpace>

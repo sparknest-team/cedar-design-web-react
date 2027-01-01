@@ -24,7 +24,7 @@ export default function Appearance() {
             clearable={false}
             options={variants.map((value) => ({ label: value, value }))}
             aria-label="variant"
-            onValueChange={(value) => setVariant(value as TabsVariant)}
+            onChange={(value) => setVariant(value as TabsVariant)}
           />
         </CFormItem>
         <CFormItem layout="vertical" size="sm" label="size">
@@ -34,7 +34,7 @@ export default function Appearance() {
             options={sizes.map((value) => ({ label: value, value }))}
             variant="enclosed"
             size="sm"
-            onValueChange={(value) => setSize(value as TabsSize)}
+            onChange={(value) => setSize(value as TabsSize)}
           />
         </CFormItem>
       </CForm>
@@ -49,7 +49,7 @@ export default function Appearance() {
           { label: "variant", value: "variant" },
           { label: "size", value: "size" },
         ]}
-        onValueChange={(value) => setAxis(value as "variant" | "size")}
+        onChange={(value) => setAxis(value as "variant" | "size")}
       />
       <div
         style={{

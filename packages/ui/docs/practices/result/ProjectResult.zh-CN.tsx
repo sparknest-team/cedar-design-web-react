@@ -78,7 +78,7 @@ export default function ProjectResult({
               { label: "404 丢失", value: "notfound" },
               { label: "筛选空态", value: "empty" },
             ]}
-            onValueChange={(val) => setScene(val as SceneKey)}
+            onChange={(val) => setScene(val as SceneKey)}
           />
         }
       />

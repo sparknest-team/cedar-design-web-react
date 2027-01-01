@@ -48,7 +48,7 @@
 
 ### 透传配置边界与优先级
 
-建议使用 `TreeSelectTriggerOptions`、`TreeSelectTreeOptions`。Trigger 的 `open` / `defaultOpen`、`disabled`、`popupContainer`、`closeOnClickReference`、`autoFitTransformOrigin` 由 TreeSelect 提供；这里 `popupContainer` 只使用顶层值，没有嵌套容器回退。树的 `data`、选择/勾选集合、选择模式、`fieldNames`、加载、搜索、`size`、`checkable` / `selectable` 归顶层管理。`treeProps` 普通配置覆盖默认展示配置，但随后会被顶层的托管字段覆盖。`showLine`、展开配置等未托管能力继续有效。选择状态请使用顶层 `value` 与 `onValueChange` 协议。
+建议使用 `TreeSelectTriggerOptions`、`TreeSelectTreeOptions`。Trigger 的 `open` / `defaultOpen`、`disabled`、`popupContainer`、`closeOnClickReference`、`autoFitTransformOrigin` 由 TreeSelect 提供；这里 `popupContainer` 只使用顶层值，没有嵌套容器回退。树的 `data`、选择/勾选集合、选择模式、`fieldNames`、加载、搜索、`size`、`checkable` / `selectable` 归顶层管理。`treeProps` 普通配置覆盖默认展示配置，但随后会被顶层的托管字段覆盖。`showLine`、展开配置等未托管能力继续有效。选择状态请使用顶层 `value` 与 `onChange` 协议。
 
 ```ts
 import type {
@@ -65,4 +65,4 @@ import type {
 
 继承来源 `dir`；左右键按阅读方向展开、进入子级、返回或折叠，上下键及 Home/End 保持逻辑顺序。搜索使用实际匹配活动项，业务值和多选数组不随 RTL 反转。弹层在自定义挂载容器内也保留来源方向。
 
-<demo src="./__demos__/OpenTriggerTarget.zh-CN.tsx"></demo>
+<demo src="./__demos__/TriggerTarget.zh-CN.tsx"></demo>

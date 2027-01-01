@@ -10,7 +10,7 @@ export default function CaseSensitive() {
     <CSpace direction="column" size="md">
       <CAutoComplete
         value={looseValue}
-        onValueChange={setLooseValue}
+        onChange={setLooseValue}
         options={options}
         placeholder="Default: type ar"
         style={{ width: "100%", maxWidth: "320px" }}
@@ -18,7 +18,7 @@ export default function CaseSensitive() {
       />
       <CAutoComplete
         value={caseSensitiveValue}
-        onValueChange={setCaseSensitiveValue}
+        onChange={setCaseSensitiveValue}
         options={options}
         caseSensitive
         placeholder="Case-sensitive: type Ar"

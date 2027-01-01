@@ -20,12 +20,16 @@ it("merges synchronous controlled mutations, then respects the owner's replaceme
 });
 
 it("suppresses obsolete change notifications after a reentrant reset and keeps the default immutable",()=>{
-  const original=[make("a")],change=vi.fn();
-  const {result}=renderHook(()=>useUploadQueue({defaultValue:original,onChange:change,onValueChange:items=>{
+  const original=[make("a")];
+  const change=vi.fn((items:UploadFileItem[])=>{
     if(items.length)result.current.reset();
-  }}));
+  });
+  const {result}=renderHook(()=>useUploadQueue({defaultValue:original,onChange:change}));
   act(()=>result.current.patch("a",{status:"success",percent:100}));
-  expect(change.mock.calls).toEqual([[[],undefined]]);
+  expect(change.mock.calls).toEqual([
+    [[{...make("a"),status:"success",percent:100}],{...make("a"),status:"success",percent:100}],
+    [[],undefined],
+  ]);
   expect(result.current.getFiles()).toEqual([]);
   expect(original).toEqual([make("a")]);
 });

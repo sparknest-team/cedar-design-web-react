@@ -68,7 +68,7 @@ export default function SchedulerHours() {
             </CAlert>
             <CScheduler
               value={roomEvents}
-              onValueChange={setRoomEvents}
+              onChange={setRoomEvents}
               defaultDate="2026-09-09"
               defaultMode="resource-day"
               resourceLabel="会议室"
@@ -90,13 +90,13 @@ export default function SchedulerHours() {
             </CAlert>
             <CCheckbox
               checked={enabled}
-              onValueChange={(v) => setEnabled(v === true)}
+              onChange={(v) => setEnabled(v === true)}
             >
               启用指定日期时段
             </CCheckbox>
             <CScheduler
               value={teamEvents}
-              onValueChange={setTeamEvents}
+              onChange={setTeamEvents}
               defaultDate="2026-09-12"
               defaultMode="resource-day"
               resources={resources}

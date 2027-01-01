@@ -53,7 +53,6 @@ export interface TransferControlProps extends Omit<HTMLAttributes<HTMLDivElement
 
 type TransferModel = TransferTargetItem[] | null;
 export interface TransferProps extends TransferControlProps, EditorOptions<TransferModel> {
-  onValueChange?: (value: TransferModel) => void;
   readPretty?: boolean;
   renderRead?: (value: TransferModel, text: string) => ReactNode;
   emptyValues?: readonly unknown[];
@@ -79,7 +78,7 @@ export interface TransferInstance {
 }
 
 const TransferControl = forwardRef<TransferInstance, TransferProps>(function TransferControl(props, ref) {
-  const { value, defaultValue, onChange, onValueChange, readPretty, renderRead, emptyValues, emptyText,
+  const { value, defaultValue, onChange, readPretty, renderRead, emptyValues, emptyText,
     clearable, emptyValue, editMode, open, defaultOpen, onOpenChange, popupContainer,
     beforeCommit, placeholder, openTriggerTarget, data, onLoadError, ...control } = props;
   const popupClass = "c-transfer-editor-" + useId();
@@ -89,7 +88,7 @@ const TransferControl = forwardRef<TransferInstance, TransferProps>(function Tra
   const [local, setLocal] = useState<TransferModel>(() => copy(defaultValue ?? []));
   const localTarget = useRef(local);
   const targetRevision = useRef(0);
-  const controlled = Object.hasOwn(props, "value");
+  const controlled = props.value !== undefined;
   const current = controlled ? value ?? null : local;
   const readTarget = () => controlled ? value ?? null : localTarget.current;
   const mode = editMode ?? settings.editMode ?? "direct";
@@ -110,8 +109,6 @@ const TransferControl = forwardRef<TransferInstance, TransferProps>(function Tra
       localTarget.current = accepted;
       setLocal(accepted);
     }
-    onValueChange?.(next);
-    if (revision !== targetRevision.current) return;
     onChange?.(next);
     if (revision === targetRevision.current) settings.notify?.("change");
   }

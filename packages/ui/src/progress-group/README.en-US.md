@@ -12,8 +12,8 @@ export default function StorageUsage() {
     ...(includeBackup ? [{label: "Backup", value: 45, color: "#ad7545"}] : []),
   ];
   return <section>
-    <CCheckbox checked={circle} onValueChange={value => setCircle(value === true)}>Circular view</CCheckbox>
-    <CCheckbox checked={includeBackup} onValueChange={value => setIncludeBackup(value === true)}>Include backup</CCheckbox>
+    <CCheckbox checked={circle} onChange={value => setCircle(value === true)}>Circular view</CCheckbox>
+    <CCheckbox checked={includeBackup} onChange={value => setIncludeBackup(value === true)}>Include backup</CCheckbox>
     <CProgressGroup aria-label="Storage usage" items={items} mode={circle ? "circle" : "line"} showText
       renderTooltip={({item}) => item.label + " · " + item.percent + "% requested, " + item.displayPercent + "% shown"}/>
   </section>;

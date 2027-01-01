@@ -14,7 +14,7 @@
 | `virtualListProps` | 为每一列单独设置虚拟视口。例如 `{ height: 144, estimatedSize: 36, buffer: 1 }`。使用方向键跨越视口时，目标项会滚入视野并获得焦点。 |
 | `options`、`fieldNames`、`loadMore` | 传入嵌套选项与字段映射。loadMore 接收要展开的原始选项和子项回调。字段组件的 options 还支持接收查询和 AbortSignal 上下文的加载函数。 |
 | `filterable`、`inputValue`、`searchDelay` | 多选默认开启搜索。用 inputValue 控制查询，用 onInputValueChange 观察输入。搜索延迟默认为 500 毫秒。 |
-| `onValueChange`、`onChange` | 接收完整的新值。直接编辑时选择即提交，单选完成后收起菜单。 |
+| `onChange` | 接收完整的新值。直接编辑时选择即提交，单选完成后收起菜单。 |
 | `editMode`、`needConfirm`、`beforeCommit` | 默认直接编辑，也可以单击或双击进入编辑器。弹层多选默认需要确认，提交守卫可以拒绝提交。 |
 | `size`、`variant`、`hint` | 设置直接编辑字段的尺寸、变体和浮动提示。字段继承输入组的变体和尺寸。浮动提示需显式开启，已有表单标签时使用外部标签。 |
 | `status`、`loadingMode`、`textAlign` | 语义状态默认继承表单校验结果。可用线形加载指示和文本对齐，也可通过 textColor、focusColor、blurColor 配置颜色。 |

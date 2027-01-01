@@ -14,7 +14,7 @@ export default function OverflowListBasic() {
             min={0}
             max={20}
             style={{ width: 200 }}
-            onValueChange={(next) => setNumber(typeof next === "number" ? next : 0)}
+            onChange={(next) => setNumber(typeof next === "number" ? next : 0)}
           />
         </CFormItem>
         <CFormItem label="List Width">
@@ -22,7 +22,7 @@ export default function OverflowListBasic() {
             value={width}
             min={0}
             max={800}
-            onValueChange={(next) => {
+            onChange={(next) => {
               if (typeof next === "number") setWidth(next);
             }}
           />

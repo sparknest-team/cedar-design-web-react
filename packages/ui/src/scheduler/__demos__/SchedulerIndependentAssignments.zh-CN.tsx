@@ -48,7 +48,7 @@ export default function SchedulerIndependentAssignments() {
         </CAlert>
         <CScheduler
           value={events}
-          onValueChange={setEvents}
+          onChange={setEvents}
           resources={resources}
           resourceDimensions={dimensions}
           resourceGroupDimensions={["station", "person"]}

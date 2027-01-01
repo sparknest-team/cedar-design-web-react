@@ -18,14 +18,14 @@ export default function QuarterRange() {
           { label: "按起止", value: "endpoint" },
           { label: "依次选起止", value: "part" },
         ]}
-        onValueChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
+        onChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
       />
       <CDateRange
         aria-label="季度范围"
         type="quarter"
         rangeGrouping={grouping}
         value={quarters}
-        onValueChange={setQuarters}
+        onChange={setQuarters}
       />
     </div>
   );

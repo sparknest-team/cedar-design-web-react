@@ -29,7 +29,7 @@
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `heading` | 标题级别，对应渲染 `<h1>` 至 `<h6>`（`TypographyHeadingLevel`）。 | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` |
+| `heading` | 标题级别，对应渲染 `<h1>` 至 `<h6>`。 | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` |
 
 ### TypographyTitle Methods
 
@@ -42,7 +42,7 @@
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | `blockquote` | 是否使用 `<blockquote>` 元素渲染引用段落。 | `boolean` | `false` |
-| `spacing` | 段落间距模式（`TypographyParagraphSpacing`）。 | `'default' \| 'close'` | `'default'` |
+| `spacing` | 段落间距模式。 | `'default' \| 'close'` | `'default'` |
 
 ### TypographyParagraph Methods
 
@@ -111,15 +111,12 @@ import {
   TypographyParagraph,
   Typography,
   typographyEmits,
-  type TypographyBaseProps,
   type TypographyContentSlots,
   type TypographyEllipsisConfig,
   type TypographyEmits,
-  type TypographyHeadingLevel,
   type TypographyInstance,
   type TypographyParagraphInstance,
   type TypographyParagraphProps,
-  type TypographyParagraphSpacing,
   type TypographyProps,
   type TypographySlots,
   type TypographyTextInstance,
@@ -130,9 +127,6 @@ import {
 ```
 
 ```ts
-export type TypographyHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
-export type TypographyParagraphSpacing = "default" | "close"
-export type TypographyTextProps = TypographyBaseProps
 export type TypographyInstance = HTMLElement
 export type TypographyTextInstance = HTMLSpanElement | HTMLDivElement
 export type TypographyTitleInstance = HTMLHeadingElement

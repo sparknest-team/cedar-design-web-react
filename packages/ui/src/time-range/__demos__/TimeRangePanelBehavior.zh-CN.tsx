@@ -11,13 +11,13 @@ export default function TimeRangePanelBehavior() {
 
   return (
     <CSpace direction="column" size={12} style={{ width: "100%" }}>
-      <CCheckbox checked={immediate} onValueChange={(next) => setImmediate(next === true)}>跳过确认，选择即提交</CCheckbox>
-      <CCheckbox checked={hideDisabled} onValueChange={(next) => setHideDisabled(next === true)}>隐藏禁用小时（00–07）</CCheckbox>
-      <CCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>只读（草稿不可提交）</CCheckbox>
+      <CCheckbox checked={immediate} onChange={(next) => setImmediate(next === true)}>跳过确认，选择即提交</CCheckbox>
+      <CCheckbox checked={hideDisabled} onChange={(next) => setHideDisabled(next === true)}>隐藏禁用小时（00–07）</CCheckbox>
+      <CCheckbox checked={readOnly} onChange={(next) => setReadOnly(next === true)}>只读（草稿不可提交）</CCheckbox>
       <CButton variant="outline" onClick={() => setValue(["11:00", "20:00"])}>外部替换模型</CButton>
       <CTimeRangePicker
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         format="HH:mm"
         disableConfirm={immediate}
         readOnly={readOnly}

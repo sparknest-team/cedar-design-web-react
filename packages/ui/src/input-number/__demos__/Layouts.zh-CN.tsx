@@ -8,15 +8,15 @@ export default function Layouts() {
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <label style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         内嵌步进
-        <CInputNumber value={embed} onValueChange={setEmbed} mode="embed" />
+        <CInputNumber value={embed} onChange={setEmbed} mode="embed" />
       </label>
       <label style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         左右按钮（便于触控）
-        <CInputNumber value={button} onValueChange={setButton} mode="button" />
+        <CInputNumber value={button} onChange={setButton} mode="button" />
       </label>
       <label style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         纯输入
-        <CInputNumber value={input} onValueChange={setInput} mode="input" />
+        <CInputNumber value={input} onChange={setInput} mode="input" />
       </label>
       <p>按钮可长按；输入框内使用 ↑ / ↓ 步进，Enter 或失焦提交。</p>
     </div>

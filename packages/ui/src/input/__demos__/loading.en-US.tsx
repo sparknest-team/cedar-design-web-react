@@ -8,13 +8,13 @@ export default function DemoLoading() {
         <CFormItem label="Loading">
           <CSwitch
             value={busy}
-            onValueChange={(next) => setBusy(next === true)}
+            onChange={(next) => setBusy(next === true)}
           />
         </CFormItem>
         <CFormItem label="Default">
           <CInput
             value={value}
-            onValueChange={(next) => setValue(next ?? "")}
+            onChange={(next) => setValue(next ?? "")}
             loading={busy}
             placeholder="Editable while loading"
             loadingMode="default"
@@ -23,7 +23,7 @@ export default function DemoLoading() {
         <CFormItem label="Line">
           <CInput
             value={value}
-            onValueChange={(next) => setValue(next ?? "")}
+            onChange={(next) => setValue(next ?? "")}
             loading={busy}
             placeholder="Editable while loading"
             loadingMode="line"

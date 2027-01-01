@@ -1,23 +1,23 @@
 import { useState } from "react";
 
 export default function MultiSlides() {
-  const [current, setCurrent] = useState(1);
-  const [proposal, setProposal] = useState(1);
+  const [current, setCurrent] = useState(0);
+  const [proposal, setProposal] = useState(0);
   const [changes, setChanges] = useState(0);
   const [accept, setAccept] = useState(true);
   const [loop, setLoop] = useState(true);
 
-  function update(value: number) {
-    setProposal(value);
-    if (accept) setCurrent(value);
+  function update(index: number) {
+    setProposal(index);
+    if (accept) setCurrent(index);
   }
 
   return (
     <section className="multi-slides-demo">
-      <CCheckbox checked={accept} onValueChange={v => setAccept(v === true)}>接受切换</CCheckbox>
-      <CCheckbox checked={loop} onValueChange={v => setLoop(v === true)}>循环</CCheckbox>
+      <CCheckbox checked={accept} onChange={v => setAccept(v === true)}>接受切换</CCheckbox>
+      <CCheckbox checked={loop} onChange={v => setLoop(v === true)}>循环</CCheckbox>
       <p role="status">
-        当前页：{current} · 请求页：{proposal} · 切换次数：{changes}
+        当前索引：{current} · 请求索引：{proposal} · 切换次数：{changes}
       </p>
       <CCarousel
         slidesPerView={2.5}
@@ -27,8 +27,10 @@ export default function MultiSlides() {
         loop={loop}
         draggable
         keyboard
-        onValueChange={update}
-        onChange={() => setChanges(count => count + 1)}
+        onChange={(next) => {
+          update(next);
+          setChanges(count => count + 1);
+        }}
       >
         {[1, 2, 3, 4, 5, 6].map(i => (
           <CCarousel.Item key={i}>

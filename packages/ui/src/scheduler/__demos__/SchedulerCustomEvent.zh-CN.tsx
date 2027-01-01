@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { cedarZhCN } from "@cedar-design/ui-react/locale";
 import { cloneSchedulerEvent, schedulerDate, type SchedulerResource, type SchedulerEvent, type SchedulerEventBackgroundPattern } from "@cedar-design/ui-react/scheduler/core";
-import type { SchedulerBeforeChange, SchedulerEditorControls } from "@cedar-design/ui-react/scheduler";
+import type { SchedulerEditorControls, SchedulerProps } from "@cedar-design/ui-react/scheduler";
 
 const resources: SchedulerResource[] = [
   { id: "design", label: "林夏 · 设计" },
@@ -152,18 +152,18 @@ function EventForm({ action, event, readonly, pending, errorMessage, save, remov
       <CFormItem label="日程类型">
         <CSelect value={type.id} disabled={disabled}
           options={eventTypes.map(t => ({ value: t.id, label: t.label + " · " + (t.readonly ? "默认只读" : "默认可编辑") }))}
-          onValueChange={value => { const next = cloneSchedulerEvent(draft); applyType(next, value); setDraft(next); }} />
+          onChange={value => { const next = cloneSchedulerEvent(draft); applyType(next, value); setDraft(next); }} />
       </CFormItem>
       <div style={{ display: "grid", gap: 4, marginBottom: 16, padding: "12px 14px", border: "1px solid", borderRadius: 8, ...previewStyle(draft) }}>
         <strong>{type.label}</strong><span style={{ fontSize: 12, opacity: 0.75 }}>{type.description}</span>
       </div>
       <CFormItem label="标题"><CInput value={draft.title} placeholder="请输入日程标题" disabled={disabled}
-        onValueChange={title => setDraft({ ...draft, title: title ?? "" })} /></CFormItem>
+        onChange={title => setDraft({ ...draft, title: title ?? "" })} /></CFormItem>
       <CFormItem label="开始时间"><CDate style={{ width: "100%" }} value={draft.start == null ? undefined : schedulerDate(draft.start)}
-        showTime valueFormat="Date" disabled={disabled} onValueChange={start => setDraft({ ...draft, start: start instanceof Date ? start : undefined })} /></CFormItem>
+        showTime valueFormat="Date" disabled={disabled} onChange={start => setDraft({ ...draft, start: start instanceof Date ? start : undefined })} /></CFormItem>
       <CFormItem label="结束时间"><CDate style={{ width: "100%" }} value={draft.end == null ? undefined : schedulerDate(draft.end)}
-        showTime valueFormat="Date" disabled={disabled} onValueChange={end => setDraft({ ...draft, end: end instanceof Date ? end : undefined })} /></CFormItem>
-      <CFormItem><CCheckbox checked={!draft.readonly} disabled={disabled} onValueChange={checked => setDraft({ ...draft, readonly: checked !== true })}>创建后允许修改和拖拽</CCheckbox></CFormItem>
+        showTime valueFormat="Date" disabled={disabled} onChange={end => setDraft({ ...draft, end: end instanceof Date ? end : undefined })} /></CFormItem>
+      <CFormItem><CCheckbox checked={!draft.readonly} disabled={disabled} onChange={checked => setDraft({ ...draft, readonly: checked !== true })}>创建后允许修改和拖拽</CCheckbox></CFormItem>
       <CSpace>
         <CButton disabled={pending} onClick={close}>取消</CButton>
         {action === "edit" && !readonly && <CButton status="danger" disabled={pending} onClick={remove}>删除</CButton>}
@@ -190,7 +190,7 @@ export default function SchedulerCustomEvent() {
     }, 300);
     return () => clearTimeout(timer);
   }, []);
-  const saveToMockServer: SchedulerBeforeChange = async context => {
+  const saveToMockServer: NonNullable<SchedulerProps["beforeChange"]> = async context => {
     setLastRequest(JSON.stringify({ method: "PUT", url: "/api/scheduler/events", change: context.type, event: context.event, events: context.value }, null, 2));
     setStatus("正在提交 metadata 和日程数据…");
     await new Promise(resolve => setTimeout(resolve, 500));
@@ -204,9 +204,9 @@ export default function SchedulerCustomEvent() {
   };
   return <CConfigProvider locale={cedarZhCN}>
     <CAlert>这里的工作、会议、休息和不可用时段都是 Demo 自己定义的业务类型，并非 Scheduler 内置枚举。新增时可选择类型，由业务配置映射标题建议、外观和默认权限。</CAlert>
-    <CSpace><CCheckbox checked={reject} onValueChange={value => { failSave.current = value === true; setReject(failSave.current); }}>模拟后端保存失败</CCheckbox><span>{status}</span></CSpace>
+    <CSpace><CCheckbox checked={reject} onChange={value => { failSave.current = value === true; setReject(failSave.current); }}>模拟后端保存失败</CCheckbox><span>{status}</span></CSpace>
     <CLoading loading={loading} style={{ display: "block" }}>
-      <CScheduler value={events} onValueChange={setEvents} readOnly={loading} defaultDate="2026-09-09" defaultMode="week"
+      <CScheduler value={events} onChange={setEvents} readOnly={loading} defaultDate="2026-09-09" defaultMode="week"
         resources={resources} beforeChange={saveToMockServer}
         renderEvent={event => <><span>{event.title}</span><CTag size="sm" status={event.readonly ? "default" : "info"}>{typeOf(event).label} · {event.readonly ? "只读" : "可编辑"}</CTag></>}
         renderEditor={controls => <EventForm key={controls.event.id} {...controls} />} />

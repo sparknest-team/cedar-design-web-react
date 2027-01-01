@@ -15,7 +15,7 @@ export default function WatermarkFallback() {
     <section>
       <CCheckbox
         checked={failed}
-        onValueChange={(next) => setFailed(next === true)}
+        onChange={(next) => setFailed(next === true)}
       >
         {" "}
         Fail local image

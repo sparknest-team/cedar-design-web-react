@@ -100,7 +100,7 @@ export default function FormFieldTree() {
           size="sm"
           value={editMode}
           editMode="direct"
-          onValueChange={mode => {
+          onChange={mode => {
             if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
           }}
         />
@@ -111,7 +111,7 @@ export default function FormFieldTree() {
             options={regions}
             filterable
             value={model.region}
-            onValueChange={region => setModel(previous => ({ ...previous, region }))}
+            onChange={region => setModel(previous => ({ ...previous, region }))}
           />
         </CFormItem>
         <CFormItem field="regions" label="Select multiple regions">
@@ -121,7 +121,7 @@ export default function FormFieldTree() {
             filterable
             formatLabel={path => path.map(item => String(item.label ?? "")).join(" / ")}
             value={model.regions}
-            onValueChange={nextRegions => setModel(previous => ({ ...previous, regions: nextRegions }))}
+            onChange={nextRegions => setModel(previous => ({ ...previous, regions: nextRegions }))}
           />
         </CFormItem>
         <CFormItem field="tree" label="Tree select">
@@ -130,7 +130,7 @@ export default function FormFieldTree() {
             filterable
             filterTreeNode={(query, node) => String(node.label).toLowerCase().includes(query.toLowerCase())}
             value={model.tree}
-            onValueChange={tree => setModel(previous => ({ ...previous, tree: tree ?? null }))}
+            onChange={tree => setModel(previous => ({ ...previous, tree: tree ?? null }))}
           />
         </CFormItem>
         <CFormItem field="trees" label="Select multiple tree nodes">
@@ -141,7 +141,7 @@ export default function FormFieldTree() {
             filterable
             filterTreeNode={(query, node) => String(node.label).toLowerCase().includes(query.toLowerCase())}
             value={model.trees}
-            onValueChange={trees => setModel(previous => ({ ...previous, trees: trees ?? [] }))}
+            onChange={trees => setModel(previous => ({ ...previous, trees: trees ?? [] }))}
           />
         </CFormItem>
       </CForm>

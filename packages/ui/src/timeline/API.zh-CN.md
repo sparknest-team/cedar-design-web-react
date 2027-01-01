@@ -9,9 +9,9 @@
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | `orientation` | 设置时间线为纵向或横向排列。 | `'vertical' \| 'horizontal'` | `'vertical'` |
-| `mode` | 设置内容在轴线一侧或两侧交替显示（`TimelineMode`）。 | `'left' \| 'right' \| 'top' \| 'bottom' \| 'alternate'` | `'left'` |
+| `mode` | 设置内容在轴线一侧或两侧交替显示。 | `'left' \| 'right' \| 'top' \| 'bottom' \| 'alternate'` | `'left'` |
 | `reverse` | 是否反转时间线的视觉顺序（影响末尾节点连接线隐藏计算）。 | `boolean` | `false` |
-| `labelPosition` | 标签位置，可选与内容同侧（`'same'`）或位于轴线相对侧（`'relative'`，`TimelineLabelPosition`）。 | `'same' \| 'relative'` | `'same'` |
+| `labelPosition` | 标签位置，可选与内容同侧（`'same'`）或位于轴线相对侧（`'relative'`）。 | `'same' \| 'relative'` | `'same'` |
 | `pending` | 是否在末尾追加虚线连接的待处理节点；传入字符串时作为该节点的默认显示文本。 | `boolean \| string` | `false` |
 
 ### Timeline Slots
@@ -33,9 +33,9 @@
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | `dotColor` | 自定义节点圆点颜色（`dotType` 为 `'solid'` 时作用于背景色，为 `'hollow'` 时作用于边框色）。 | `string` | `-` |
-| `dotType` | 节点圆点形状，可选实心或空心（`TimelineDotType`）。 | `'solid' \| 'hollow'` | `'solid'` |
+| `dotType` | 节点圆点形状，可选实心或空心。 | `'solid' \| 'hollow'` | `'solid'` |
 | `lineColor` | 自定义当前节点连接线颜色。 | `string` | `-` |
-| `lineType` | 当前节点连接线线型（`TimelineLineType`）。 | `'solid' \| 'dashed' \| 'dotted'` | `'solid'` |
+| `lineType` | 当前节点连接线线型。 | `'solid' \| 'dashed' \| 'dotted'` | `'solid'` |
 | `contentPlacement` | 在 `mode="alternate"` 交替模式下覆盖当前节点内容所在方向；纵向时间线可选 `'left'` 或 `'right'`，横向时间线可选 `'top'` 或 `'bottom'`（`TimelineItemContentPlacement`）。 | `'left' \| 'right' \| 'top' \| 'bottom'` | `-` |
 
 ### TimelineItem Slots
@@ -56,15 +56,11 @@
 import {
   TimelineItem,
   Timeline,
-  type TimelineDotType,
   type TimelineInstance,
   type TimelineItemContentPlacement,
   type TimelineItemInstance,
   type TimelineItemProps,
   type TimelineItemSlots,
-  type TimelineLabelPosition,
-  type TimelineLineType,
-  type TimelineMode,
   type TimelineProps,
   type TimelineSlots,
 } from '@cedar-design/ui-react'
@@ -72,10 +68,6 @@ import {
 
 ```ts
 export type TimelineItemContentPlacement = "left" | "right" | "top" | "bottom"
-export type TimelineMode = TimelineItemContentPlacement | "alternate"
-export type TimelineLabelPosition = "relative" | "same"
-export type TimelineDotType = "hollow" | "solid"
-export type TimelineLineType = "solid" | "dashed" | "dotted"
 export type TimelineInstance = HTMLDivElement
 export type TimelineItemInstance = HTMLDivElement
 ```

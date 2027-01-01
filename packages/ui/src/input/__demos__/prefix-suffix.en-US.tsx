@@ -15,7 +15,7 @@ export default function DemoPrefixSuffix() {
       />
       <CInput
         value={clearableValue}
-        onValueChange={(next) => setClearableValue(next ?? "")}
+        onChange={(next) => setClearableValue(next ?? "")}
         style={{ width: "320px" }}
         clearable
         placeholder="Custom clear icon"

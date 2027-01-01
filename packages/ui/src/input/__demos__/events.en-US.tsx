@@ -9,9 +9,9 @@ export default function InputEvents() {
       <CInput
         value={value}
         onInput={() => record("input")}
-        onValueChange={(next) => {
+        onChange={(next) => {
           setValue(next);
-          record("onValueChange");
+          record("onChange");
         }}
         onClear={() => record("clear")}
         onCommit={() => record("onCommit")}
@@ -19,7 +19,7 @@ export default function InputEvents() {
         placeholder="Type and clear"
       />
       <p style={{ margin: 0 }}>
-        Input: input → onValueChange; Clear: clear → input → onValueChange → onCommit.
+        Input: input → onChange; Clear: clear → input → onChange → onCommit.
       </p>
       <output>{events.join(" → ") || "Waiting for interaction"}</output>
     </div>

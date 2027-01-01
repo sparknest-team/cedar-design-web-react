@@ -6,7 +6,7 @@ export default function SkeletonAnimation() {
       <CSwitch
         aria-label="Animation"
         value={animation}
-        onValueChange={(next) => setAnimation(Boolean(next))}
+        onChange={(next) => setAnimation(Boolean(next))}
       />
       <CSkeleton title avatar animation={animation}>
         Loaded data

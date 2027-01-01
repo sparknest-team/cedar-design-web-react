@@ -58,7 +58,7 @@ Supplying the `value` prop on the field opts into controlled mode, even when its
 | `renderSeparator` | `() => ReactNode` | Custom renderer for the separator between start and end values (overrides `separator`). |
 | `renderSelected` | `() => ReactNode` | Custom renderer for the selected range display. |
 | `renderSuffixIcon` | `(scope: { focus: boolean; popupOpen: boolean }) => ReactNode` | Custom renderer for the suffix trigger icon. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom renderer for the clear icon. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Custom renderer for the clear icon. |
 | `renderRead` | `(scope: { value: TimeRangeModelValue; text: string }) => ReactNode` | Custom renderer for formatted `readPretty` content. |
 | `renderExtra` | `() => ReactNode` | Custom extra footer content inside the range panel. |
 | `renderActions` | `(scope: { value?: (TimeValue \| undefined)[]; canConfirm: boolean; confirm(): boolean }) => ReactNode` | Custom footer actions inside the range panel; use `canConfirm` to disable unavailable confirmation. |
@@ -67,8 +67,7 @@ Supplying the `value` prop on the field opts into controlled mode, even when its
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: TimeRangeModelValue) => void` | Called with a cloned array when a committed range updates the controlled model. |
-| `onChange` | `(value: TimeRangeModelValue, dates: (Date \| undefined)[] \| undefined) => void` | Called after `onValueChange` when the committed range changes, passing parsed `Date` endpoints. |
+| `onChange` | `(value: TimeRangeModelValue, dates: (Date \| undefined)[] \| undefined) => void` | Called when the committed range changes, passing parsed `Date` endpoints. |
 | `onSelect` | `(value: (string \| undefined)[], dates: (Date \| undefined)[]) => void` | Called on draft wheel selections; cancelling the editor discards queued wheel selections. |
 | `onOpenChange` | `(open: boolean) => void` | Reports open or close requests for the popup or editor. |
 | `onClear` | `() => void` | Called when the field is cleared. In direct editing, synchronously replacing the value, disabling the field, or removing it cancels that clear. |
@@ -121,8 +120,7 @@ A `TimeRangeInstance` `ref` on `TimeRange` exposes:
 | Callback | Parameters | Description |
 | --- | --- | --- |
 | `onSelect` | `(value: (string \| undefined)[], dates: (Date \| undefined)[]) => void` | Reports draft wheel selections. Each wheel edit uses the latest draft, including when multiple edits occur before a render. |
-| `onValueChange` | `(value: string[]) => void` | Reports committed range model updates when the value changes. |
-| `onChange` | `(value: string[], dates: Date[]) => void` | Reports changed committed range values and parsed `Date` objects after `onValueChange`. |
+| `onChange` | `(value: string[], dates: Date[]) => void` | Reports changed committed range values and parsed `Date` objects. |
 | `onConfirm` | `(value: string[], dates: Date[]) => void` | Reports successful confirmation. |
 
 ### TimeRangePicker Methods

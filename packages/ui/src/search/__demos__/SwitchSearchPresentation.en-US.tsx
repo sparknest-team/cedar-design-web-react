@@ -20,13 +20,13 @@ export default function SwitchSearchPresentation() {
     <div style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: "100%" }}>
       <CCheckbox
         checked={clickToEdit}
-        onValueChange={(checked) => setClickToEdit(checked === true)}
+        onChange={(checked) => setClickToEdit(checked === true)}
       >
         Click to edit the keyword
       </CCheckbox>
       <CSearch
         value={keyword}
-        onValueChange={setKeyword}
+        onChange={setKeyword}
         editMode={clickToEdit ? "click" : "direct"}
         recentSearches={history}
         label="Resource"
@@ -39,7 +39,7 @@ export default function SwitchSearchPresentation() {
       />
       <CSearch
         value={keyword}
-        onValueChange={setKeyword}
+        onChange={setKeyword}
         searchButton
         buttonProps={{ variant: "outline" }}
         placeholder="Custom button slots"

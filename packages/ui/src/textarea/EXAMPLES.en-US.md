@@ -6,12 +6,12 @@ By default, length is counted in UTF-16 code units (emoji typically count as 2),
 
 ### Basic usage
 
-Use `value` and `onValueChange` for controlled values; `defaultValue` provides an uncontrolled initial value only.
+Use `value` and `onChange` for controlled values; `defaultValue` provides an uncontrolled initial value only.
 
-With `modelModifiers={{ trim: true }}`, `onValueChange` receives trimmed text while `onInput` still exposes the length-normalized input event. An uncontrolled editor retains surrounding whitespace while editing and normalizes its local display on commit. Controlled display always follows the parent value, and `onCommit` denotes a commit on blur or clear.
+With `modelModifiers={{ trim: true }}`, `onChange` receives trimmed text while `onInput` still exposes the length-normalized input event. An uncontrolled editor retains surrounding whitespace while editing and normalizes its local display on commit. Controlled display always follows the parent value, and `onCommit` denotes a commit on blur or clear.
 
 - Defaults to the `outline` variant with `clearable` disabled.
-- `onInput` and `onValueChange` reflect live editing; `onCommit` commits on changed blur or clear. Enter remains a newline.
+- `onInput` and `onChange` reflect live editing; `onCommit` commits on changed blur or clear. Enter remains a newline.
 - `autoSize` lets content determine height, overriding visual effects of `rows` and manual `resize`.
 - Form/FormItem own business validation and messages; Textarea supplies event signals and error appearance only.
 
@@ -89,13 +89,13 @@ Auto sizing converts the measured box to the actual CSS box model, counting padd
 
 ### Interaction
 
-Live typing triggers `onInput`, `onValueChange`, and `onChange`; IME composition emits once upon completion; blurring after edits or confirming a draft triggers `onCommit`. Clearing triggers `onClear`, value updates, and `onCommit` once without repeating on a subsequent blur.
+Live typing triggers `onInput`, `onChange`, and `onChange`; IME composition emits once upon completion; blurring after edits or confirming a draft triggers `onCommit`. Clearing triggers `onClear`, value updates, and `onCommit` once without repeating on a subsequent blur.
 
 <demo src="./__demos__/HandoverNotesDemo.en-US.tsx"></demo>
 
 ### Body Contract
 
-Typing notifies `onInput` followed by `onValueChange`; clearing notifies `onClear`, `onInput`, `onValueChange`, and `onCommit` once each. Clearing is blocked while read-only, disabled, or composing. If a controlled owner rejects a proposed edit, native text and caret position are restored.
+Typing notifies `onInput` followed by `onChange`; clearing notifies `onClear`, `onInput`, `onChange`, and `onCommit` once each. Clearing is blocked while read-only, disabled, or composing. If a controlled owner rejects a proposed edit, native text and caret position are restored.
 
 <demo src="./__demos__/TextareaEventLog.en-US.tsx"></demo>
 

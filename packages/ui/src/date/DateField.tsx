@@ -40,7 +40,12 @@ import type { InputProps } from "../input/props";
 import { InputFeedback } from "../input/InputFeedback";
 import { InputGroupContext } from "../input/context";
 import { useRangeFieldLabel, useFieldEmptyValues, useFormField, mergeDescription } from "../form/context";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { commonDefault } from "../locale/defaults/common";
+import { datePickerDefault } from "../locale/defaults/date-picker";
+import { fieldPresentationDefault } from "../locale/defaults/field-presentation";
+
+const dateFieldLocale = { ...commonDefault, ...datePickerDefault, ...fieldPresentationDefault };
 import {
   DatePicker,
   DateRangePicker,
@@ -76,13 +81,13 @@ export interface DateInstance {
   blur(): void;
 }
 export type DateRangeInstance = DateInstance;
-export interface DateTriggerScope {
+export interface DateTriggerSlotProps {
   value: DateSelection;
   text: string;
   open: boolean;
   buttonProps: ComponentPropsWithRef<"button">;
 }
-export interface DateSuffixIconScope {
+export interface DateSuffixIconSlotProps {
   focus: boolean;
   popupOpen: boolean;
 }
@@ -105,10 +110,10 @@ export interface DateProps
   inputEditable?: boolean;
   clearable?: boolean;
   onClear?: () => void;
-  renderTrigger?: (scope: DateTriggerScope) => ReactNode;
+  renderTrigger?: (scope: DateTriggerSlotProps) => ReactNode;
   renderSelected?: () => ReactNode;
   renderClearIcon?: InputProps["renderClearIcon"];
-  renderSuffixIcon?: (scope: DateSuffixIconScope) => ReactNode;
+  renderSuffixIcon?: (scope: DateSuffixIconSlotProps) => ReactNode;
   placeholder?: string;
   separator?: string;
   openTriggerTarget?: "field" | "icon";
@@ -143,7 +148,6 @@ function Field({
     open: controlledOpen,
     defaultOpen,
     onOpenChange,
-    onValueChange,
     popupProps,
     popupContainer,
     inputEditable = true,
@@ -188,14 +192,14 @@ function Field({
   const resolvedSize = size ?? group?.size ?? settings.size ?? "md";
   const rangeLabel = useRangeFieldLabel(controlId);
   const groupLabel = range && !renderSelected ? rangeLabel : undefined;
-  const { locale, t, i18nMessage } = useI18n();
+  const { locale, t, i18nMessage } = useI18n(dateFieldLocale);
   const options = scopeDateOptions(
     { ...panelProps, dayStartOfWeek },
     locale,
     dayStartOfWeek ?? 0,
   );
   const [local, setLocal] = useState<DateSelection>(props.defaultValue);
-  const controlled = Object.hasOwn(props, "value"),
+  const controlled = props.value !== undefined,
     value = controlled ? props.value : local;
   const readonly = readOnly ?? props.readonly ?? group?.readOnly ?? settings.readOnly ?? false;
   const disabled = props.disabled ?? group?.disabled ?? settings.disabled ?? false;
@@ -292,7 +296,6 @@ function Field({
     if ((mode === "direct" && !canInteractDirect()) || sameDateSelection(next, value, options)) return;
     if (!controlled) setLocal(next);
     const { dates, texts } = dateEventPayload(next, options);
-    onValueChange?.(cloneEditorValue(next));
     props.onChange?.(next, dates, texts);
     settings.notify?.("change");
   }
@@ -447,7 +450,7 @@ function Field({
                 <Picker
                   {...datePresentationOptions(panelOptions, range)}
                   {...panelProps}
-                  value={isEmpty(draft) ? undefined : draft}
+                  value={isEmpty(draft) ? (range || options.multiple ? [] : null) : draft}
                   disabled={pending || disabled}
                   readonly={readonly}
                   disableConfirm
@@ -489,7 +492,7 @@ function Field({
             <Picker
               {...datePresentationOptions(panelOptions, range)}
               {...panelProps}
-              value={empty ? undefined : value}
+              value={empty ? (range || options.multiple ? [] : null) : value}
               disabled={disabled}
               readonly={readonly}
               disableConfirm={props.disableConfirm ?? false}

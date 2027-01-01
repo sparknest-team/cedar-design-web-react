@@ -3,6 +3,7 @@ import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { useRef, useState } from "react";
 import { ResourceSelect, type RemoteResourceOptions } from "./ResourceSelect";
 import { Alert } from "../alert";
+import { Button } from "../button";
 import { Drawer } from "../drawer";
 import { SchedulerError, cloneSchedulerEvent, schedulerDate, schedulerDateKey, validateSchedulerEvent, setSchedulerResourceDimension, type SchedulerResourceDimension, type SchedulerDate, type SchedulerEvent, type SchedulerResource } from "./core";
 import type { SchedulerMessages } from "./locale";
@@ -156,11 +157,11 @@ export function SchedulerEditor({ renderEditor, request, remote, resources, reso
       {invalid && <Alert className="c-scheduler__editor-error" role="alert" status="danger">{messages.noTitle}</Alert>}
       <div className="c-scheduler__editor-actions">
         {!readOnly && request.action === "edit" && <>
-          <button type="button" disabled={pending} onClick={onDuplicate}>{messages.duplicate}</button>
-          <button type="button" disabled={pending} onClick={() => onCommit(request.event, true)}>{messages.remove}</button>
+          <Button disabled={pending} onClick={onDuplicate}>{messages.duplicate}</Button>
+          <Button status="danger" variant="text" disabled={pending} onClick={() => onCommit(request.event, true)}>{messages.remove}</Button>
         </>}
-        <button type="button" disabled={pending} onClick={onClose}>{messages.cancel}</button>
-        {!readOnly && <button type="submit" disabled={pending}>{pending ? messages.pending : messages.save}</button>}
+        <Button disabled={pending} onClick={onClose}>{messages.cancel}</Button>
+        {!readOnly && <Button status="primary" htmlType="submit" loading={pending} disabled={pending}>{pending ? messages.pending : messages.save}</Button>}
       </div>
     </form>}
   </Drawer>;

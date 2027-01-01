@@ -30,8 +30,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(items: ColumnManagerItem[]) => void` | 穿梭器编辑列顺序或显隐后首先触发，报告新的列条目列表。 |
-| `onChange` | `(items: ColumnManagerItem[]) => void` | 在 `onValueChange` 之后触发，报告新的列条目列表。 |
+| `onChange` | `(items: ColumnManagerItem[]) => void` | 报告新的列条目列表。 |
 | `onOpenChange` | `(open: boolean) => void` | 抽屉请求打开或关闭时触发。 |
 | `onConfirm` | `(result: ColumnManagerResult) => void` | 点击抽屉确认按钮时触发，报告包含持久化状态与重建后表格列的 `ColumnManagerResult`。 |
 | `onLoadError` | `(cause: unknown, source: 'catalog' \| 'search') => void` | `loadOptions` 加载候选目录或 `remoteSearch` 远程搜索抛出错误时触发。 |

@@ -29,7 +29,7 @@ export default function SelectAsyncDevices() {
       <CButton onClick={load}>加载设备列表</CButton>
       <CSelect
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         options={options}
         loading={loading}
         fieldNames={{ label: "name", value: "id" }}

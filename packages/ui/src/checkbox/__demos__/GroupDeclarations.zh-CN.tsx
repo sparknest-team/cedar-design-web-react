@@ -24,9 +24,9 @@ export default function GroupDeclarations() {
     <section style={sectionStyle} data-comparison-scene="checkbox-group-options">
       <h4 style={headingStyle}>复选框组选项</h4>
       <CSpace direction="column" size="lg">
-        <CCheckbox.Group value={plain} onValueChange={setPlain} options={plainOptions} />
-        <CCheckbox.Group value={selected} onValueChange={setSelected} options={options} />
-        <CCheckbox.Group value={selected} onValueChange={setSelected} options={options}
+        <CCheckbox.Group value={plain} onChange={setPlain} options={plainOptions} />
+        <CCheckbox.Group value={selected} onChange={setSelected} options={options} />
+        <CCheckbox.Group value={selected} onChange={setSelected} options={options}
           renderLabel={({ data }) => <CTag>{String(data.label)}</CTag>} />
       </CSpace>
     </section>

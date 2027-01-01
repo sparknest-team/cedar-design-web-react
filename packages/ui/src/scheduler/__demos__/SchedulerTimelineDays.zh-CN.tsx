@@ -52,7 +52,7 @@ export default function SchedulerTimelineDays() {
     <CConfigProvider locale={cedarZhCN}>
       <CScheduler
         value={events}
-        onValueChange={setEvents}
+        onChange={setEvents}
         defaultDate="2026-09-09"
         resources={resources}
         defaultMode="resource-timeline"

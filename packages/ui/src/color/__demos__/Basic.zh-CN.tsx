@@ -6,7 +6,7 @@ export default function Basic() {
     <CColor
       aria-label="选择颜色"
       value={value}
-      onValueChange={(next) => setValue(typeof next === "string" ? next : "#00BEBE")}
+      onChange={(next) => setValue(typeof next === "string" ? next : "#00BEBE")}
       showText
     />
   );

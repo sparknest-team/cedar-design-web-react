@@ -101,19 +101,19 @@ it("keeps search blocked during loading and clears the keyword on cancel", () =>
 
 it("submits the accepted controlled value after choosing a history entry", async () => {
   const propose=vi.fn(), search=vi.fn();
-  render(<Search value="accepted" recentSearches={["candidate"]} onValueChange={propose} onSearch={search}/>);
+  render(<Search value="accepted" recentSearches={["candidate"]} onChange={propose} onSearch={search}/>);
   fireEvent.focus(screen.getByRole("textbox"));
   fireEvent.click(await screen.findByText("candidate"));
-  expect(propose).toHaveBeenCalledWith("candidate");
+  expect(propose).toHaveBeenCalledWith("candidate", expect.any(Event));
   await waitFor(() => expect(search.mock.calls[0][0]).toMatchObject({modelValue:"accepted",recentSearches:["accepted","candidate"]}));
   expect(search.mock.calls[0][1].type).toBe("click");
 });
 
 it("consumes the pending edit on cancel without publishing a stale trimmed value or validating twice", () => {
-  const raw=vi.fn(), change=vi.fn(), notify=vi.fn(), value=vi.fn(), blur=vi.fn();
+  const raw=vi.fn(), commit=vi.fn(), notify=vi.fn(), value=vi.fn(), blur=vi.fn();
   render(<FormFieldContext.Provider value={{notify}}>
     <Search showAction actionText="Cancel" defaultValue="before" modelModifiers={{trim:true}}
-      onInput={raw} onValueChange={value} onChange={change} onBlur={blur}/>
+      onInput={raw} onChange={value} onCommit={commit} onBlur={blur}/>
   </FormFieldContext.Provider>);
   const input=screen.getByRole("textbox") as HTMLInputElement;
   act(()=>input.focus());
@@ -125,16 +125,16 @@ it("consumes the pending edit on cancel without publishing a stale trimmed value
   fireEvent.click(cancel);
   expect(input.value).toBe("");
   expect(value.mock.calls.map(([next])=>next)).toEqual(["draft",""]);
-  expect(change.mock.calls.map(([next])=>next)).toEqual([""]);
+  expect(commit).not.toHaveBeenCalled();
   expect(notify.mock.calls.map(([name])=>name)).toEqual(["focus","input","change","blur"]);
   expect(blur).toHaveBeenCalledTimes(1);
 });
 
 it("notifies one form change for a committed input, criterion change and history selection", async () => {
-  const notify=vi.fn(), change=vi.fn();
+  const notify=vi.fn(), change=vi.fn(), commit=vi.fn();
   render(<FormFieldContext.Provider value={{notify}}>
     <Search fields={[{value:"name",label:"Name"},{value:"city",label:"City"}]} recentSearches={["London"]}
-      onChange={change}/>
+      onChange={change} onCommit={commit}/>
   </FormFieldContext.Provider>);
   const input=screen.getByRole("textbox");
   act(()=>input.focus());
@@ -145,6 +145,7 @@ it("notifies one form change for a committed input, criterion change and history
   expect(document.activeElement).toBe(input);
   fireEvent.click(await screen.findByText("London"));
   expect(change.mock.calls.map(([next])=>next)).toEqual(["Ada","","London"]);
+  expect(commit.mock.calls.map(([next])=>next)).toEqual(["Ada"]);
   expect(notify.mock.calls.filter(([name])=>name==="change")).toHaveLength(3);
 });
 
@@ -176,7 +177,7 @@ it("forwards native input attributes and inherits the form reading presentation"
 it.each(["click","dblclick"] as const)("inherits %s editing, discards cancelled drafts and submits only the confirmed text", async editMode => {
   const update=vi.fn(), search=vi.fn();
   render(<FormFieldContext.Provider value={{editMode}}>
-    <Search label="Tickets" defaultValue="Old" recentSearches={["Recent"]} onValueChange={update}
+    <Search label="Tickets" defaultValue="Old" recentSearches={["Recent"]} onChange={update}
       onSearch={search} modelModifiers={{trim:true}} buttonText="Find"/>
   </FormFieldContext.Provider>);
   const field=screen.getByRole("button",{name:"Tickets"});
@@ -195,7 +196,7 @@ it.each(["click","dblclick"] as const)("inherits %s editing, discards cancelled 
   fireEvent.change(next,{target:{value:"  New  "}});
   fireEvent.keyDown(next,{key:"Enter"});
   await waitFor(()=>expect(screen.queryByRole("dialog")).toBeNull());
-  expect(update.mock.calls).toEqual([["New"]]);
+  expect(update.mock.calls.map(([v])=>v)).toEqual(["New"]);
   expect(search).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("button",{name:"Find"}));
   await waitFor(() => expect(search.mock.calls[0][0].modelValue).toBe("New"));
@@ -207,14 +208,14 @@ it("emits normalized input before the model proposal and clears with the actual 
   render(<Search defaultValue="1" clearable type="number" emptyValue={empty}
     onClear={event=>{order.push("clear");events.push(event);}}
     onInput={(text,event)=>{order.push("input="+text);events.push(event);}}
-    onValueChange={next=>order.push("update="+String(next))} onChange={next=>order.push("change="+String(next))}/>);
+    onChange={next=>order.push("change="+String(next))} onCommit={next=>order.push("commit="+String(next))}/>);
   const input=screen.getByRole("textbox");
   act(()=>input.focus());
   fireEvent.input(input,{target:{value:"2x3"}});
-  expect(order).toEqual(["input=23","update=23"]);
+  expect(order).toEqual(["input=23","change=23"]);
   order.length=0;
   fireEvent.click(screen.getByRole("button",{name:/清空|清除|Clear/i}));
-  expect(order).toEqual(["clear","input=","update=null","change=null"]);
+  expect(order).toEqual(["clear","input=","change=null","commit=null"]);
   expect(events[1]).toBe(events[2]);
   expect(empty).toHaveBeenCalledTimes(1);
 });
@@ -306,18 +307,18 @@ it.each(["default", "line"] as const)("keeps keyword edits and clear while %s lo
   const propose = vi.fn(), submit = vi.fn();
   const field = (loading: boolean) => <Search loading={loading} loadingMode={loadingMode} clearable
     defaultValue="Pier" emptyValue={null} recentSearches={["Saved"]}
-    onValueChange={propose} onSearch={submit}/>;
+    onChange={propose} onSearch={submit}/>;
   const view = render(field(true));
   const input = screen.getByRole<HTMLInputElement>("textbox");
   fireEvent.focus(input);
   fireEvent.change(input, {target:{value:"Harbor"}});
-  expect(propose.mock.calls).toEqual([["Harbor"]]);
+  expect(propose.mock.calls.map(([v]) => v)).toEqual(["Harbor"]);
   expect(input.value).toBe("Harbor");
   fireEvent.keyDown(input, {key:"Enter"});
   expect(submit).not.toHaveBeenCalled();
   expect(screen.queryByText("Saved")).toBeNull();
   fireEvent.click(screen.getByRole("button", {name:/清空|清除|Clear/i}));
-  expect(propose.mock.calls).toEqual([["Harbor"], [null]]);
+  expect(propose.mock.calls.map(([v]) => v)).toEqual(["Harbor", null]);
   expect(input.value).toBe("");
   view.rerender(field(false));
   fireEvent.keyDown(input, {key:"Enter"});
@@ -410,10 +411,10 @@ it("submits an associated external form with the search button as the native sub
 
 it("cancels a queued search and ignores an obsolete history item", async () => {
   const onSearch = vi.fn();
-  const onValueChange = vi.fn();
+  const onChange = vi.fn();
   const onCancel = vi.fn();
   render(<Search label="Keyword" defaultValue="Dock" recentSearches={["Saved"]} showAction
-    onSearch={onSearch} onValueChange={onValueChange} onCancel={onCancel} />);
+    onSearch={onSearch} onChange={onChange} onCancel={onCancel} />);
   const input = screen.getByRole("textbox", { name: "Keyword" });
   fireEvent.focus(input);
   const stale = await screen.findByText("Saved");
@@ -423,7 +424,7 @@ it("cancels a queued search and ignores an obsolete history item", async () => {
     fireEvent.click(cancel);
     fireEvent.click(stale);
   });
-  expect(onValueChange.mock.calls).toEqual([[""]]);
+  expect(onChange.mock.calls.map(([v]) => v)).toEqual([""]);
   expect(onCancel).toHaveBeenCalledOnce();
   expect(onSearch).not.toHaveBeenCalled();
   fireEvent.focus(input);

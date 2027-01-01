@@ -1,6 +1,6 @@
 # 订购数量
 
-受控用法可通过 `onValueChange(value)` 接收数值。直接编辑默认在提交时更新，设置 `modelEvent="input"` 后，有效数字可在输入时更新。弹层草稿在确认后更新。若同时提供 `onChange(value, event)`，值回调先触发。
+受控用法可通过 `onChange(value)` 接收数值。直接编辑默认在提交时更新，设置 `modelEvent="input"` 后，有效数字可在输入时更新。弹层草稿在确认后更新。若同时提供 `onChange(value, event)`，值回调先触发。
 
 输入法组合期间保留原生输入文本，组合结束后才解析。若编辑在组合期间变为只读或禁用，未完成的文本会被丢弃，迟到的组合事件不会更新数值。
 
@@ -21,13 +21,13 @@ export default function OrderQuantity() {
   return (
     <>
     <CInputNumber name="quantity" required inputMode="numeric" aria-label="订购数量" mode="button" min={0} max={20}
-      value={quantity} onValueChange={setQuantity} clearable emptyValue={null}
+      value={quantity} onChange={setQuantity} clearable emptyValue={null}
       renderClearIcon={({ buttonProps: { type, ...clearProps } }) => (
         <CButton {...clearProps} htmlType={type} size="xs" variant="text" aria-label="清空数量"><span aria-hidden="true">×</span></CButton>
       )} />
     <CButton htmlType="button" onClick={() => editor.current?.select()}>选中已保存数量</CButton>
     <CInputNumber name="editedQuantity" inputMode="numeric" instanceRef={editor} aria-label="编辑订购数量" editMode="click" mode="input"
-      min={0} max={20} value={quantity} onValueChange={setQuantity} />
+      min={0} max={20} value={quantity} onChange={setQuantity} />
     <CInputNumber readPretty value={quantity}
       renderRead={(_,text) => <output>已保存数量：{text || "未填写"}</output>} />
     </>

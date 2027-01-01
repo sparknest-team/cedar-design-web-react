@@ -17,7 +17,7 @@ export default function ShippingSection() {
           { label: "描边", value: "outline" },
           { label: "浅色", value: "tonal" },
         ]}
-        onValueChange={next => setVariant(next === "tonal" ? "tonal" : "outline")}
+        onChange={next => setVariant(next === "tonal" ? "tonal" : "outline")}
       />
     }>
     北门前台

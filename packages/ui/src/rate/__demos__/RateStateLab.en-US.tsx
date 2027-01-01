@@ -8,20 +8,20 @@ export default function RateStateLab() {
       <CSpace wrap>
         <CCheckbox
           checked={disabled}
-          onValueChange={(next) => setDisabled(next === true)}
+          onChange={(next) => setDisabled(next === true)}
         >
           disabled
         </CCheckbox>
         <CCheckbox
           checked={readOnly}
-          onValueChange={(next) => setReadOnly(next === true)}
+          onChange={(next) => setReadOnly(next === true)}
         >
           readonly
         </CCheckbox>
       </CSpace>
       <CRate
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         disabled={disabled}
         readOnly={readOnly}
       />

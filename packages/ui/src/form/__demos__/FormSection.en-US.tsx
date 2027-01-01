@@ -89,7 +89,7 @@ export default function FormSection() {
             aria-label="Form size"
             options={sizeOptions}
             value={size}
-            onValueChange={next => {
+            onChange={next => {
               if (next === "xs" || next === "sm" || next === "md" || next === "lg" || next === "xl") setSize(next);
             }}
           />
@@ -99,7 +99,7 @@ export default function FormSection() {
             aria-label="Edit mode"
             options={editModeOptions}
             value={editMode}
-            onValueChange={next => {
+            onChange={next => {
               if (next === "direct" || next === "click" || next === "dblclick") setEditMode(next);
             }}
           />
@@ -109,20 +109,20 @@ export default function FormSection() {
             aria-label="Section style"
             options={variantOptions}
             value={variant}
-            onValueChange={next => {
+            onChange={next => {
               if (next === "heading-line" || next === "plain" || next === "outline") setVariant(next);
             }}
           />
         </CFormItem>
         <CFormItem label="Display options">
           <CSpace wrap>
-            <CCheckbox checked={itemDivider} onValueChange={next => setItemDivider(next === true)}>
+            <CCheckbox checked={itemDivider} onChange={next => setItemDivider(next === true)}>
               Item dividers
             </CCheckbox>
-            <CCheckbox checked={showDetails} onValueChange={next => setShowDetails(next === true)}>
+            <CCheckbox checked={showDetails} onChange={next => setShowDetails(next === true)}>
               Show key points
             </CCheckbox>
-            <CCheckbox checked={showMarker} onValueChange={next => setShowMarker(next === true)}>
+            <CCheckbox checked={showMarker} onChange={next => setShowMarker(next === true)}>
               Title marker
             </CCheckbox>
           </CSpace>
@@ -143,14 +143,14 @@ export default function FormSection() {
             clearable
             options={eventOptions}
             value={model.event}
-            onValueChange={event => setModel(previous => ({ ...previous, event: typeof event === "string" ? event : "" }))}
+            onChange={event => setModel(previous => ({ ...previous, event: typeof event === "string" ? event : "" }))}
           />
         </CFormItem>
         <CFormItem field="level" rules={[{ required: true, message: "Select an event level" }]} label="Event level" required>
           <CSelect
             options={levelOptions}
             value={model.level}
-            onValueChange={level => setModel(previous => ({ ...previous, level: typeof level === "string" ? level : "" }))}
+            onChange={level => setModel(previous => ({ ...previous, level: typeof level === "string" ? level : "" }))}
           />
         </CFormItem>
         <CFormItem field="tags" label="Tags">
@@ -158,7 +158,7 @@ export default function FormSection() {
             multiple
             options={tagsOptions}
             value={model.tags}
-            onValueChange={tags => setModel(previous => ({ ...previous, tags: toStringList(tags) }))}
+            onChange={tags => setModel(previous => ({ ...previous, tags: toStringList(tags) }))}
           />
         </CFormItem>
         <CFormItem field="remote" label="Remote SOP">
@@ -166,7 +166,7 @@ export default function FormSection() {
             multiple
             options={remoteOptions}
             value={model.remote}
-            onValueChange={remote => setModel(previous => ({ ...previous, remote: toStringList(remote) }))}
+            onChange={remote => setModel(previous => ({ ...previous, remote: toStringList(remote) }))}
           />
         </CFormItem>
 
@@ -176,7 +176,7 @@ export default function FormSection() {
               multiple
               options={onsiteOptions}
               value={model.onsite}
-              onValueChange={onsite => setModel(previous => ({ ...previous, onsite: toStringList(onsite) }))}
+              onChange={onsite => setModel(previous => ({ ...previous, onsite: toStringList(onsite) }))}
             />
           </CFormItem>
           <CFormItem field="safety" required rules={[{ required: true, message: "Enter the safety notice" }]} label="Safety notice">
@@ -184,7 +184,7 @@ export default function FormSection() {
               maxLength={200}
               showWordLimit
               value={model.safety}
-              onValueChange={safety => setModel(previous => ({ ...previous, safety: safety ?? "" }))}
+              onChange={safety => setModel(previous => ({ ...previous, safety: safety ?? "" }))}
             />
           </CFormItem>
           {showDetails && (
@@ -193,7 +193,7 @@ export default function FormSection() {
                 maxLength={200}
                 showWordLimit
                 value={model.points}
-                onValueChange={points => setModel(previous => ({ ...previous, points: points ?? "" }))}
+                onChange={points => setModel(previous => ({ ...previous, points: points ?? "" }))}
               />
             </CFormItem>
           )}
@@ -204,7 +204,7 @@ export default function FormSection() {
           <CSelect
             options={skillOptions}
             value={model.skill}
-            onValueChange={skill => setModel(previous => ({ ...previous, skill: typeof skill === "string" ? skill : "" }))}
+            onChange={skill => setModel(previous => ({ ...previous, skill: typeof skill === "string" ? skill : "" }))}
           />
         </CFormItem>
         <CFormItem field="certificates" label="Certificates">
@@ -212,7 +212,7 @@ export default function FormSection() {
             multiple
             options={certificateOptions}
             value={model.certificates}
-            onValueChange={certificates => setModel(previous => ({ ...previous, certificates: toStringList(certificates) }))}
+            onChange={certificates => setModel(previous => ({ ...previous, certificates: toStringList(certificates) }))}
           />
         </CFormItem>
         <CButton htmlType="submit" status="primary">Submit</CButton>

@@ -1,8 +1,8 @@
 import { useState } from "react";
-import type { TabsIndicatorPosition } from "@cedar-design/ui-react/tabs";
+import type { TabsProps } from "@cedar-design/ui-react/tabs";
 
 export default function Position() {
-  const [indicatorPosition, setIndicatorPosition] = useState<TabsIndicatorPosition>("normal");
+  const [indicatorPosition, setIndicatorPosition] = useState<NonNullable<TabsProps["indicatorPosition"]>>("normal");
   const [orientation, setOrientation] = useState<"horizontal" | "vertical">("horizontal");
   const [componentOrder, setComponentOrder] = useState<"nav-first" | "items-first">("nav-first");
 
@@ -27,7 +27,7 @@ export default function Position() {
       <CRadioGroup
         value={indicatorPosition}
         aria-label="Indicator position"
-        onValueChange={(value) => setIndicatorPosition(value as TabsIndicatorPosition)}
+        onChange={(value) => setIndicatorPosition(value as NonNullable<TabsProps["indicatorPosition"]>)}
       >
         <CRadio value="normal">Normal (bottom/right)</CRadio>
         <CRadio value="reverse">Reverse (top/left)</CRadio>
@@ -35,7 +35,7 @@ export default function Position() {
       <CRadioGroup
         value={orientation}
         aria-label="Orientation"
-        onValueChange={(value) => setOrientation(value as "horizontal" | "vertical")}
+        onChange={(value) => setOrientation(value as "horizontal" | "vertical")}
       >
         <CRadio value="horizontal">Horizontal</CRadio>
         <CRadio value="vertical">Vertical</CRadio>
@@ -43,7 +43,7 @@ export default function Position() {
       <CRadioGroup
         value={componentOrder}
         aria-label="Component order"
-        onValueChange={(value) => setComponentOrder(value as "nav-first" | "items-first")}
+        onChange={(value) => setComponentOrder(value as "nav-first" | "items-first")}
       >
         <CRadio value="nav-first">TabsNavs → TabsItems</CRadio>
         <CRadio value="items-first">TabsItems → TabsNavs</CRadio>

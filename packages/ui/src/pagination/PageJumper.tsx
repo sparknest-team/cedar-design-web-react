@@ -1,15 +1,16 @@
 "use client";
 import { useConfig } from "../config-provider/context";
-import { useRef, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { createNamespace, type ComponentSize } from "../_utils/constant";
 import { Input } from "../input/Input";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { paginationDefault } from "../locale/defaults/pagination";
 
 interface PageJumperProps {
   current: number;
-  draft: string | undefined;
-  onDraftChange: (value: string | undefined) => void;
+  getInitialDraft: () => string | undefined;
+  onDraftChange: (text: string | undefined) => void;
   pages: number;
   size?: ComponentSize;
   disabled?: boolean;
@@ -21,7 +22,7 @@ interface PageJumperProps {
 
 export function PageJumper({
   current,
-  draft,
+  getInitialDraft,
   onDraftChange,
   pages,
   size,
@@ -33,14 +34,23 @@ export function PageJumper({
 }: PageJumperProps) {
   const { prefixCls } = useConfig();
   const { n } = createNamespace("pagination", prefixCls);
-  const { t } = useI18n();
+  const { t } = useI18n(paginationDefault);
+  const [draft, setDraft] = useState<string | undefined>(getInitialDraft);
+  const [draftPage, setDraftPage] = useState(current);
+  if (draftPage !== current) {
+    setDraftPage(current);
+    setDraft(undefined);
+  }
   const pendingDraft = useRef(draft);
-  useLayoutEffect(() => { pendingDraft.current = draft; }, [draft]);
+  useLayoutEffect(() => {
+    pendingDraft.current = draft;
+  }, [draft]);
   function commit() {
     const value = pendingDraft.current;
     if (disabled || !pages || value === undefined) return;
     pendingDraft.current = undefined;
     onDraftChange(undefined);
+    setDraft(undefined);
     const raw = value.trim();
     if (!/^\d+$/.test(raw) || !Number.isFinite(Number(raw))) return;
     onChange(Number(raw));
@@ -71,6 +81,7 @@ export function PageJumper({
           const next = value ?? "";
           pendingDraft.current = next;
           onDraftChange(next);
+          setDraft(next);
         }}
         onPressEnter={(event) => {
           event.preventDefault();

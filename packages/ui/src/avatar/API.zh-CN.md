@@ -6,7 +6,8 @@
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `imageUrl` | 主头像图片地址。切换地址后会重新计算图片加载状态。 | `string` | - |
+| `imageUrl` | 主头像图片地址（保持纯字符串；切换地址后会重新计算图片加载状态，若使用 `resolveUrl` 可省略初始 `imageUrl` 由其按需获取）。 | `string` | - |
+| `resolveUrl` | 私有对象存储（OSS / S3 / MinIO 临时签名或仅存 `fileKey`）动态解析与 403 单次刷新地址的纯函数属性，接收 `{ src }`：无初始 `imageUrl` 时在挂载（开启 `lazy` 时在进入视口后通过 `IntersectionObserver`）按需解析并保持加载占位；已有短期 `imageUrl` 时首屏直出，仅在 `<img>` 加载失败时单次重签恢复，仍失败才进入错误态并触发 `onError`。 | `(context: { src?: string }) => string \| undefined \| Promise<string \| undefined>` | - |
 | `alt` | 图片替代文本。 | `string` | `""` |
 | `objectFit` | 图片填充方式。 | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `'cover'` |
 | `lazy` | 是否启用视口外图片的延迟加载。 | `boolean` | `false` |
@@ -36,7 +37,7 @@
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
 | `onLoad` | `() => void` | 主图片加载成功时触发。React 水合前已加载完成的图片也会报告一次成功。 |
-| `onError` | `() => void` | 主图片加载失败时触发。 |
+| `onError` | `() => void` | 主图片加载失败（含 `resolveUrl` 单次刷新后仍无法恢复）时触发。 |
 | `onClick` | `(event: MouseEvent<HTMLDivElement>) => void` | 处理头像及其实际 DOM 子树中的点击事件；通过 Portal 渲染到外部容器的操作可独立处理自身事件。 |
 | `onKeyDown` | `(event: KeyboardEvent<HTMLDivElement>) => void` | 处理头像及其实际 DOM 子树中的键盘按键事件；装饰性交互入口支持 `Enter` 和空格键触发点击。 |
 
@@ -80,10 +81,8 @@ import {
   type AvatarGroupInstance,
   type AvatarGroupProps,
   type AvatarInstance,
-  type AvatarObjectFit,
   type AvatarProps,
   type AvatarShape,
-  type AvatarTriggerType,
 } from '@cedar-design/ui-react'
 ```
 

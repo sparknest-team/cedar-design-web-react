@@ -14,7 +14,7 @@ Control navigation with `date`, `mode`, `onDateChange` and `onModeChange`, or in
 
 Supply resources through `resources` and associate events using `resourceIds`. The resource timeline supports day and hour scales. The resource day view shows one time column per resource.
 
-Use `value` with `onValueChange` for controlled editing, or use `defaultValue` to keep edits locally. Use the editor to change times, all-day events, milestones and resource assignments. You can also unschedule, duplicate or delete an event. Set `editable={false}` and handle `onEditorRequest` for a custom editor. Read-only calendars still allow viewing event details.
+Use `value` with `onChange` for controlled editing, or use `defaultValue` to keep edits locally. Use the editor to change times, all-day events, milestones and resource assignments. You can also unschedule, duplicate or delete an event. Set `editable={false}` and handle `onEditorRequest` for a custom editor. Read-only calendars still allow viewing event details.
 
 Use `renderToolbarExtra` to add content before the create button. To replace the entire toolbar, use `renderToolbar`. It receives the current date and mode, `navigate(direction)` to move by view, and `create()` to start an event.
 
@@ -63,7 +63,7 @@ export default function ShiftEditor() {
   const [notice, setNotice] = useState("");
   return <>
     <CScheduler defaultDate="2026-06-09" defaultMode="agenda" value={events}
-    resources={resources} rulePolicy={{ capacity: "warn" }} showAssignmentDetails onValueChange={setEvents}
+    resources={resources} rulePolicy={{ capacity: "warn" }} showAssignmentDetails onChange={setEvents}
       beforeChange={({ event, type }) => {
         if (type !== "remove" && !event.resourceIds?.length) {
           setNotice("Assign a resource before saving the event.");
@@ -158,8 +158,8 @@ export default function ResourceSchedule() {
   const [crossGroup, setCrossGroup] = useState(true);
   const [showProposal, setShowProposal] = useState(false);
   return <>
-    <CCheckbox checked={crossGroup} onValueChange={value => setCrossGroup(value === true)}>Group by location and crew</CCheckbox>
-    <CCheckbox checked={showProposal} onValueChange={value => setShowProposal(value === true)}>Preview office shift</CCheckbox>
+    <CCheckbox checked={crossGroup} onChange={value => setCrossGroup(value === true)}>Group by location and crew</CCheckbox>
+    <CCheckbox checked={showProposal} onChange={value => setShowProposal(value === true)}>Preview office shift</CCheckbox>
     <CScheduler previewEvent={showProposal ? proposal : undefined} defaultDate="2026-06-09" defaultMode="resource-timeline" defaultValue={shifts}
       renderSidebarExtra={({ startDrag, cancelDrag, disabled }) => <CButton draggable={!disabled}
         disabled={disabled} onDragEnd={cancelDrag} onDragStart={event => startDrag({
@@ -176,7 +176,7 @@ export default function ResourceSchedule() {
 Open the sidebar resource picker to search by name or load the next page. The shift resolves West depot by ID and displays its name before you reach its page.
 
 ```tsx
-import type { SchedulerRequestResources, SchedulerResolveResources } from "@cedar-design/ui-react/scheduler";
+import type { SchedulerProps, SchedulerRequestResources } from "@cedar-design/ui-react/scheduler";
 
 const directory = [
   { id: "north", label: "North depot" },
@@ -185,7 +185,7 @@ const directory = [
 ];
 const shifts = [{ id: "delivery", title: "Inbound shift", start: "2026-06-09T09:00", end: "2026-06-09T10:00", resourceIds: ["west"] }];
 
-const resolveResources: SchedulerResolveResources = async (ids, { signal }) => {
+const resolveResources: NonNullable<SchedulerProps["resolveResources"]> = async (ids, { signal }) => {
   signal.throwIfAborted();
   return directory.filter(resource => ids.includes(resource.id));
 };
@@ -224,7 +224,7 @@ const dependencies = [{ id: "handover-after-audit", fromId: "audit", toId: "hand
 export default function RoomTimeline() {
   const [rtl, setRtl] = useState(false);
   return <>
-    <CCheckbox checked={rtl} onValueChange={value => setRtl(value === true)}>Right-to-left layout</CCheckbox>
+    <CCheckbox checked={rtl} onChange={value => setRtl(value === true)}>Right-to-left layout</CCheckbox>
     <CScheduler dir={rtl ? "rtl" : "ltr"} defaultDate="2026-06-09" defaultMode="resource-timeline" defaultScale="hour"
     resources={resources} dependencies={dependencies} defaultValue={shifts} virtualListProps={{ height: 240, estimatedSize: 64, buffer: 3 }} showSidebar={false} />
   </>;
@@ -245,7 +245,7 @@ function ShiftForm({ event, errorMessage, pending, readonly, save, close }: Sche
   const [title, setTitle] = useState(event.title);
   return <CForm layout="vertical" onSubmit={() => save({ ...event, title })}>
     <CFormItem label="Shift name">
-      <CInput value={title} disabled={pending || readonly} onValueChange={value => setTitle(value ?? "")} />
+      <CInput value={title} disabled={pending || readonly} onChange={value => setTitle(value ?? "")} />
     </CFormItem>
     {errorMessage && <CAlert status="danger">{errorMessage}</CAlert>}
     <CSpace>

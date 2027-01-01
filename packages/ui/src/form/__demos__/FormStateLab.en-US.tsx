@@ -7,10 +7,10 @@ export default function FormStateLab() {
   return (
     <CSpace direction="column" size={16}>
       <CSpace wrap>
-        <CCheckbox checked={disabled} onValueChange={checked => setDisabled(checked === true)}>
+        <CCheckbox checked={disabled} onChange={checked => setDisabled(checked === true)}>
           disabled
         </CCheckbox>
-        <CCheckbox checked={readOnly} onValueChange={checked => setReadOnly(checked === true)}>
+        <CCheckbox checked={readOnly} onChange={checked => setReadOnly(checked === true)}>
           readonly
         </CCheckbox>
       </CSpace>

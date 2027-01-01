@@ -40,15 +40,14 @@ export interface SearchProps extends Omit<InputProps,"onSearch"|"onInput"|"onCha
   renderRead?:(scope:{value:string|null;text:string})=>ReactNode;
   onModelFieldChange?:(field:string)=>void;
   onModelChange?:(model:Record<string,unknown>)=>void;
-  onValueChange?:(value:string|null)=>void;
   onInput?:(value:string,event:Event)=>void;
-  onChange?:(value:string|null,event:Event)=>void;
+  onChange?:(value:string|null,event?:Event)=>void;
   onClear?:(event:Event)=>void;
   onCancel?:(event:Event)=>void;
   onSearch?:(result:SearchResult,event:Event)=>void;
 }
 
-export type SearchEmits = Pick<SearchProps,"onModelFieldChange"|"onModelChange"|"onValueChange"|"onInput"|"onChange"|
+export type SearchEmits = Pick<SearchProps,"onModelFieldChange"|"onModelChange"|"onInput"|"onChange"|"onCommit"|
   "onClear"|"onCancel"|"onSearch"|"onFocus"|"onBlur">;
 export type SearchSlots = Pick<SearchProps,"prefix"|"suffix"|"renderClearIcon"|"renderRead"|"renderLabel"|
   "renderAction"|"renderButtonContent"|"renderButtonIcon">;

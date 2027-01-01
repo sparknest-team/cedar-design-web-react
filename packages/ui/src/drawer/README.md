@@ -31,7 +31,7 @@ export default function DeliveryFilters() {
       >
         <CCheckbox
           checked={draft}
-          onValueChange={(value) => setDraft(value === true)}
+          onChange={(value) => setDraft(value === true)}
         >
           仅显示次日达
         </CCheckbox>

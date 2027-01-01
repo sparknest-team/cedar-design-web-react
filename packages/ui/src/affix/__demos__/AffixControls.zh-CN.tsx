@@ -19,8 +19,8 @@ export default function AffixControls() {
   return (
     <>
       <CSpace wrap size="12px" style={{ marginBottom: 12 }}>
-        <CCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>禁用</CCheckbox>
-        <CCheckbox checked={cssMode} onValueChange={next => setCssMode(next === true)}>CSS 粘性定位</CCheckbox>
+        <CCheckbox checked={disabled} onChange={next => setDisabled(next === true)}>禁用</CCheckbox>
+        <CCheckbox checked={cssMode} onChange={next => setCssMode(next === true)}>CSS 粘性定位</CCheckbox>
         <CButton onClick={changeLayout}>改变布局并更新位置</CButton>
       </CSpace>
       <p aria-live="polite">位置更新次数：{updates}</p>

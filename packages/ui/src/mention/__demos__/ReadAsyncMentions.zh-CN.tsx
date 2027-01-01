@@ -39,7 +39,7 @@ export default function ReadAsyncMentions() {
       <p>输入 @xiaoming 并选择小明，再输入 @lisi 搜索其他人员，然后切换阅读态查看反显。</p>
       <CMention
         value={content}
-        onValueChange={setContent}
+        onChange={setContent}
         atomic
         type="textarea"
         options={searchPeople}

@@ -12,7 +12,7 @@ it.each([
   const change = vi.fn();
   const view = render(<TimeRange editMode="direct" inputEditable format="hh:mm A" showNextDay={showNextDay}
     defaultValue={[new Date(2026, 8, 23, 23, 30), new Date(2026, 8, 24, 0, 30).getTime()]}
-    onValueChange={change} />);
+    onChange={(val) => change(val)} />);
   const [start, end] = view.getAllByRole("combobox") as HTMLInputElement[];
   expect([start.value, end.value]).toEqual(["11:30 PM", "12:30 AM"]);
   fireEvent.change(end, {target: {value: "12:45 AM"}});
@@ -24,7 +24,7 @@ it.each([
 it("preserves a localized literal and rejects text without the literal", () => {
   const change = vi.fn();
   const view = render(<Time editMode="direct" inputEditable format="[时间] HH:mm"
-    defaultValue="时间 09:30" onValueChange={change} />);
+    defaultValue="时间 09:30" onChange={(val) => change(val)} />);
   const input = view.getByRole("combobox") as HTMLInputElement;
   fireEvent.change(input, {target: {value: "10:15"}});
   fireEvent.keyDown(input, {key: "Enter"});
@@ -37,8 +37,7 @@ it("preserves a localized literal and rejects text without the literal", () => {
 
 it.each(["single", "range"] as const)("leaves the %s panel and draft intact during IME key events", kind => {
   const change = vi.fn();
-  const update = vi.fn();
-  const props = {onValueChange: update, editMode: "direct" as const, format: "HH:mm", inputEditable: true, defaultOpen: true,
+  const props = {editMode: "direct" as const, format: "HH:mm", inputEditable: true, defaultOpen: true,
     onChange: change};
   const view = render(kind === "single" ? <Time {...props} defaultValue="08:30"/> :
     <TimeRange {...props} defaultValue={["08:00","17:00"]}/>);
@@ -55,8 +54,6 @@ it.each(["single", "range"] as const)("leaves the %s panel and draft intact duri
   expect(view.getByRole("dialog")).toBeTruthy();
   expect(change).not.toHaveBeenCalled();
   fireEvent.keyDown(input, {key:"Enter"});
-  expect(update).toHaveBeenCalledExactlyOnceWith(kind === "single" ? "18:30" : ["08:00","18:30"]);
-  expect(update).toHaveBeenCalledBefore(change);
   expect(change.mock.lastCall?.[0]).toEqual(kind === "single" ? "18:30" : ["08:00","18:30"]);
   expect(view.queryByRole("dialog")).toBeNull();
 });

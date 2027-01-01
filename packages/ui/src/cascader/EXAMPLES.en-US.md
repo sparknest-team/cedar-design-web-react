@@ -1,4 +1,4 @@
-Hierarchical option selection across multiple columns, supporting single-value, multi-value, and full-path models via `value` and `onValueChange`.
+Hierarchical option selection across multiple columns, supporting single-value, multi-value, and full-path models via `value` and `onChange`.
 
 In direct multi-select mode, the dropdown displays candidate columns while the field manages selected tags, single-item removal, and clearing; confirmation editors maintain a draft with a selected-count summary and clear action, committing only on confirm. When cascading multi-select toggles a parent option, only selectable descendants update and already selected disabled descendants are retained.
 
@@ -98,7 +98,7 @@ import type { CascaderTriggerOptions } from "@cedar-design/ui-react/cascader";
 
 With `openTriggerTarget="icon"`, use the input area to edit or copy text and the suffix button to open the popup.
 
-<demo src="./__demos__/OpenTriggerTarget.en-US.tsx"></demo>
+<demo src="./__demos__/TriggerTarget.en-US.tsx"></demo>
 
 ## Async loading and value resolution
 

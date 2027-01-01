@@ -5,8 +5,10 @@ import { useTextWordCount } from "../_utils/use-text-word-count";
 import { Loading } from "../loading/Loading";
 import { InputFeedback } from "../input/InputFeedback";
 import { listenForNativeFieldReset } from "../_utils/native-field-reset";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { commonDefault } from "../locale/defaults/common";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
+import { useControlledWarning } from "../_utils/use-controlled-warning";
 import {
   forwardRef,
   useContext,
@@ -75,7 +77,6 @@ export const Input = forwardRef<InputInstance, InputProps>(
       emptyValue = "",
       emptyValues = [null, undefined, ""],
       inputAttrs: _removedInputAttrs,
-      onValueChange,
       onChange,
       onCommit,
       onClear,
@@ -92,12 +93,17 @@ export const Input = forwardRef<InputInstance, InputProps>(
       id: _providedId,
       ...native
     } = props as typeof props & { inputAttrs?: unknown };
-    const { t } = useI18n();
+    const { t } = useI18n(commonDefault);
     const config = useConfig();
     const { prefixCls } = config;
     const { n } = createNamespace("input", prefixCls);
     const merged = useDecoratedInputGroup(props);
     const blocked = merged.disabled || merged.readOnly;
+    useControlledWarning("Input", value !== undefined, Boolean(onChange), {
+      disabled: merged.disabled,
+      readOnly: merged.readOnly,
+      readPretty,
+    });
     const initial = useRef(defaultValue);
     const [local, setLocal] = useState<string | null>(value === undefined ? defaultValue : "");
     // Taking control discards the old draft so releasing control starts empty.
@@ -231,7 +237,6 @@ export const Input = forwardRef<InputInstance, InputProps>(
       const next = modelValue(text);
       requested.current = next;
       if (value === undefined) setLocal(text);
-      onValueChange?.(next);
       onChange?.(next, event);
     }
     function discardDisabledInput(input: HTMLInputElement) {
@@ -519,7 +524,7 @@ function EditorField({ options, id, inputRef, draft, update, pending, confirm, c
     <TextEditorContext.Provider value={{ input: inputRef, canEdit }}>
       <Input {...options} instanceRef={undefined} editMode="direct" className={undefined} style={undefined}
         id={id} ref={inputRef} value={draft} loading={pending || options.loading} disabled={pending || options.disabled}
-        onValueChange={undefined} onChange={update} onCommit={undefined}
+        onChange={update} onCommit={undefined}
         onPressEnter={event => {
           options.onPressEnter?.(event);
           if (!event.defaultPrevented) { event.preventDefault(); confirm(event); }

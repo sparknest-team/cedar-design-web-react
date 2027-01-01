@@ -1,0 +1,99 @@
+import { useMemo, useState } from "react";
+import { Themes, type ThemeRadiusPreset } from "@cedar-design/ui-react/themes";
+
+const seeds = {
+  indigo: { primary: "#6366f1", accent: undefined },
+  rose: { primary: "#e11d48", accent: undefined },
+  dual: { primary: "#eaff68", accent: "#7c3aed" },
+} as const;
+
+type SeedKey = keyof typeof seeds;
+
+export default function SeedThemeDemo() {
+  const [presetKey, setPresetKey] = useState<SeedKey>("indigo");
+  const [radius, setRadius] = useState<ThemeRadiusPreset>("lg");
+  const [dark, setDark] = useState(false);
+  const [checked, setChecked] = useState(true);
+  const [enabled, setEnabled] = useState(true);
+
+  const seedTheme = useMemo(() => {
+    const current = seeds[presetKey];
+    return Themes.fromSeed({
+      primary: current.primary,
+      accent: current.accent,
+      mode: dark ? "dark" : "light",
+      radius,
+    });
+  }, [presetKey, radius, dark]);
+
+  return (
+    <CSpace direction="column" block size={12}>
+      <CSpace wrap align="center" size={12}>
+        <CRadioGroup
+          aria-label="种子配色"
+          variant="enclosed"
+          size="sm"
+          value={presetKey}
+          options={[
+            { label: "靛蓝 #6366f1", value: "indigo" },
+            { label: "玫红 #e11d48", value: "rose" },
+            { label: "亮黄双色", value: "dual" },
+          ]}
+          onChange={next => {
+            if (next === "indigo" || next === "rose" || next === "dual") setPresetKey(next);
+          }}
+        />
+        <CRadioGroup
+          aria-label="圆角档位"
+          variant="enclosed"
+          size="sm"
+          value={radius}
+          options={[
+            { label: "sm", value: "sm" },
+            { label: "md", value: "md" },
+            { label: "lg", value: "lg" },
+            { label: "pill", value: "pill" },
+          ]}
+          onChange={next => {
+            if (next === "sm" || next === "md" || next === "lg" || next === "pill") setRadius(next);
+          }}
+        />
+        <CCheckbox checked={dark} onChange={next => setDark(next === true)}>
+          暗色模式
+        </CCheckbox>
+      </CSpace>
+
+      <CThemeProvider
+        theme={seedTheme}
+        tag="section"
+        style={{
+          padding: 16,
+          borderRadius: "var(--c-sys-radius-md)",
+          color: "var(--c-sys-color-content-primary)",
+          background: "var(--c-sys-color-surface-page)",
+          border: "1px solid var(--c-sys-color-border-default)",
+        }}
+      >
+        <div style={{ marginBottom: 6, fontWeight: 600, color: "var(--c-sys-color-content-primary)" }}>
+          Themes.fromSeed 动态种子主题
+        </div>
+        <div style={{ marginBottom: 14, fontSize: 13, color: "var(--c-sys-color-content-secondary)" }}>
+          基于 OKLCH 自动生成 10 阶色板、选中态表面与实心主按钮反差文字色（亮黄色主按钮自动切为深色文字）。
+        </div>
+        <CSpace wrap align="center" size={10}>
+          <CButton status="primary">主按钮自动反差字</CButton>
+          <CButton status="primary" variant="tonal">
+            柔和填充
+          </CButton>
+          <CButton status="primary" variant="outline">
+            描边按钮
+          </CButton>
+          <CCheckbox checked={checked} onChange={next => setChecked(next === true)}>
+            选中强调色
+          </CCheckbox>
+          <CSwitch value={enabled} aria-label="开关预览" onChange={next => setEnabled(next === true)} />
+        </CSpace>
+      </CThemeProvider>
+    </CSpace>
+  );
+}

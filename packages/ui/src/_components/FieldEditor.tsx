@@ -6,7 +6,12 @@ import { useConfig } from "../config-provider/context";
 import { allocateZIndex } from "../context/z-index";
 import { hasSelectedText } from "./picker-field/open-trigger";
 import { IconEdit } from "@cedar-design/icons-react/icon-edit";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { commonDefault } from "../locale/defaults/common";
+import { dialogDefault } from "../locale/defaults/dialog";
+import { fieldPresentationDefault } from "../locale/defaults/field-presentation";
+
+const fieldEditorLocale = { ...commonDefault, ...dialogDefault, ...fieldPresentationDefault };
 import { fieldsetDisablesControl, useFieldsetDisabled } from "../_utils/use-fieldset-disabled";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import {
@@ -112,7 +117,7 @@ export function FieldEditor<V extends EditorValue>({ referenceRef, referenceEven
   id, publish, publishSelection, restoreRejectedSelection, publishCandidate, confirmOnlyWhenChanged, confirmOncePerSelection, publishShortcut, renderField, normalize, copyValue, clear, onStageClear, commitClearOnSelection, equal = sameEditorValue, valid, focusTarget, resetControlOnClose, guardControlEvents }: FieldEditorProps<V>) {
   const [value,setValue] = useState(suppliedValue);
   if (!equal(value,suppliedValue)) setValue(suppliedValue);
-  const { t } = useI18n();
+  const { t } = useI18n(fieldEditorLocale);
   const [localOpen, setLocalOpen] = useState(options.defaultOpen ?? false);
   const [trigger, setTrigger] = useState<HTMLElement | null>(null);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);

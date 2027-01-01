@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import type { StepStatus, StepsSize, StepsType } from "@cedar-design/ui-react/steps";
 
 export default function StepsVertical() {
-  const [current, setCurrent] = useState(2);
+  const [current, setCurrent] = useState(1);
   const [stepType, setStepType] = useState<StepsType>("default");
   const [stepSize, setStepSize] = useState<StepsSize>("md");
   const [status, setStatus] = useState<StepStatus>("process");
@@ -17,7 +17,7 @@ export default function StepsVertical() {
       {
         title: "Automated Policy Check",
         description:
-          status === "error" && current === 2
+          status === "error" && current === 1
             ? "Blocked: Overlapping time window detected on 2 stations"
             : "10:16 · Rule engine verified power caps and billing intervals",
         detail: "Validates kW thresholds, billing precision and contiguous time windows automatically.",
@@ -36,7 +36,7 @@ export default function StepsVertical() {
     [current, status],
   );
 
-  const activeItem = items[current - 1] ?? items[0];
+  const activeItem = items[current] ?? items[0];
 
   return (
     <CSpace direction="column" block size="md">
@@ -50,7 +50,7 @@ export default function StepsVertical() {
             { label: "Numbered (default)", value: "default" },
             { label: "Timeline (dot)", value: "dot" },
           ]}
-          onValueChange={(val) => setStepType(val as StepsType)}
+          onChange={(val) => setStepType(val as StepsType)}
         />
         <CRadioGroup
           aria-label="Step size"
@@ -61,7 +61,7 @@ export default function StepsVertical() {
             { label: "Medium (md)", value: "md" },
             { label: "Small (sm)", value: "sm" },
           ]}
-          onValueChange={(val) => setStepSize(val as StepsSize)}
+          onChange={(val) => setStepSize(val as StepsSize)}
         />
         <CRadioGroup
           aria-label="Current step status"
@@ -73,7 +73,7 @@ export default function StepsVertical() {
             { label: "Error", value: "error" },
             { label: "Finish", value: "finish" },
           ]}
-          onValueChange={(val) => setStatus(val as StepStatus)}
+          onChange={(val) => setStatus(val as StepStatus)}
         />
       </CSpace>
 
@@ -81,13 +81,13 @@ export default function StepsVertical() {
         <CGridItem span={{ xs: 1, md: 6 }}>
           <CCard>
             <CSteps
-              modelValue={current}
+              value={current}
               orientation="vertical"
               changeable
               type={stepType}
               size={stepSize}
               status={status}
-              onValueChange={setCurrent}
+              onChange={setCurrent}
             >
               {items.map((item) => (
                 <CSteps.Step key={item.title} title={item.title} description={item.description} />
@@ -98,7 +98,7 @@ export default function StepsVertical() {
 
         <CGridItem span={{ xs: 1, md: 6 }}>
           <CCard
-            title={`Stage ${current} / ${items.length} · ${activeItem.title}`}
+            title={`Stage ${current + 1} / ${items.length} · ${activeItem.title}`}
             titleAction={
               <CTag color={status === "error" ? "red" : status === "finish" ? "green" : "brand"}>
                 {status}
@@ -108,16 +108,16 @@ export default function StepsVertical() {
               <CSpace>
                 <CButton
                   variant="outline"
-                  disabled={current <= 1}
-                  onClick={() => setCurrent((v) => Math.max(1, v - 1))}
+                  disabled={current <= 0}
+                  onClick={() => setCurrent((v) => Math.max(0, v - 1))}
                 >
                   Previous
                 </CButton>
                 <CButton
                   status="primary"
                   variant="default"
-                  disabled={current >= items.length}
-                  onClick={() => setCurrent((v) => Math.min(items.length, v + 1))}
+                  disabled={current >= items.length - 1}
+                  onClick={() => setCurrent((v) => Math.min(items.length - 1, v + 1))}
                 >
                   Next
                 </CButton>

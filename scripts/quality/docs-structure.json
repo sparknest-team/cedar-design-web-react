@@ -1,6 +1,6 @@
 {
   "sourceRepository": "sparknest-team/cedar-design-web",
-  "sourceCommit": "82f48c68c227c4599208877b216a06f5ee4180f9",
+  "sourceCommit": "4f8236c78dcd073953c1c388e72a5a0ca4173fc7",
   "note": "Offline mirror of component example chapter/demo outline structure from cedar-design-web. Build and check:docs-structure read this React repository exclusively; sync via pnpm sync:docs-manifest.",
   "pendingParity": [],
   "components": {
@@ -6326,14 +6326,22 @@
     },
     "map": {
       "zh": {
-        "hasIntro": false,
+        "hasIntro": true,
         "chapters": [
           {
             "title": "基础示例",
             "directDemoCount": 0,
             "entries": [
               {
+                "title": "本地调试密钥配置",
+                "demoCount": 1
+              },
+              {
                 "title": "基础用法",
+                "demoCount": 1
+              },
+              {
+                "title": "弹窗选点与异步检索",
                 "demoCount": 1
               }
             ]
@@ -6343,7 +6351,7 @@
             "directDemoCount": 0,
             "entries": [
               {
-                "title": "接入地图 SDK",
+                "title": "原生 SDK 覆盖物扩展",
                 "demoCount": 1
               }
             ]
@@ -6353,7 +6361,21 @@
             "directDemoCount": 0,
             "entries": [
               {
-                "title": "国际地图配置",
+                "title": "字段别名与范围映射",
+                "demoCount": 1
+              }
+            ]
+          },
+          {
+            "title": "外观与状态",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "表单状态与阅读态",
+                "demoCount": 1
+              },
+              {
+                "title": "编辑模式切换",
                 "demoCount": 1
               }
             ]
@@ -6364,32 +6386,54 @@
         "hasIntro": true,
         "chapters": [
           {
-            "title": "Basic examples",
+            "title": "Basic Examples",
             "directDemoCount": 0,
             "entries": [
               {
-                "title": "Basic usage",
+                "title": "Local Debug SDK Key Configuration",
+                "demoCount": 1
+              },
+              {
+                "title": "Basic Usage",
+                "demoCount": 1
+              },
+              {
+                "title": "Dialog Picker & Async Search",
                 "demoCount": 1
               }
             ]
           },
           {
-            "title": "Content and presentation",
+            "title": "Content & Presentation",
             "directDemoCount": 0,
             "entries": [
               {
-                "title": "Connect a map SDK",
+                "title": "Native SDK Overlays",
                 "demoCount": 1
               }
             ]
           },
           {
-            "title": "Data and options",
+            "title": "Data & Options",
             "directDemoCount": 0,
             "entries": [
               {
-                "title": "Google",
-                "demoCount": 2
+                "title": "Field Names & Scope Mapping",
+                "demoCount": 1
+              }
+            ]
+          },
+          {
+            "title": "Appearance & States",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "Form States & Read Mode",
+                "demoCount": 1
+              },
+              {
+                "title": "Edit Mode Switching",
+                "demoCount": 1
               }
             ]
           }
@@ -6914,6 +6958,118 @@
               {
                 "title": "Loading",
                 "demoCount": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "nav-menu": {
+      "zh": {
+        "hasIntro": true,
+        "chapters": [
+          {
+            "title": "基础示例",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "基础导航",
+                "demoCount": 2
+              }
+            ]
+          },
+          {
+            "title": "外观与布局",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "外观",
+                "demoCount": 1
+              }
+            ]
+          },
+          {
+            "title": "层级与响应式",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "层级与响应式",
+                "demoCount": 3
+              }
+            ]
+          },
+          {
+            "title": "导航入口与业务面板",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "独立入口与业务面板",
+                "demoCount": 5
+              }
+            ]
+          },
+          {
+            "title": "数据与状态控制",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "数据与状态控制",
+                "demoCount": 5
+              }
+            ]
+          }
+        ]
+      },
+      "en": {
+        "hasIntro": true,
+        "chapters": [
+          {
+            "title": "Basic examples",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "Basic usage",
+                "demoCount": 2
+              }
+            ]
+          },
+          {
+            "title": "Appearance and layout",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "Size",
+                "demoCount": 1
+              }
+            ]
+          },
+          {
+            "title": "Hierarchy and responsive layout",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "Sub Menu",
+                "demoCount": 3
+              }
+            ]
+          },
+          {
+            "title": "Entries and panels",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "Items Horizontal",
+                "demoCount": 5
+              }
+            ]
+          },
+          {
+            "title": "Data and state control",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "Controlled",
+                "demoCount": 5
               }
             ]
           }
@@ -11585,6 +11741,10 @@
                 "demoCount": 1
               },
               {
+                "title": "动态种子主题（fromSeed）",
+                "demoCount": 1
+              },
+              {
                 "title": "变量覆盖",
                 "demoCount": 1
               }
@@ -11611,6 +11771,10 @@
             "entries": [
               {
                 "title": "Switching presets",
+                "demoCount": 1
+              },
+              {
+                "title": "Dynamic seed themes (fromSeed)",
                 "demoCount": 1
               },
               {

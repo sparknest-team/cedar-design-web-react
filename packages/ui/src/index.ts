@@ -7,10 +7,9 @@ export type {
   ButtonLoadingMode,
   ButtonGroupProps,
   ButtonGroupInstance,
-  LoadingType,
 } from "./button";
 export { buttonShapes as BUTTON_SHAPES, componentSizes, controlShapes, semanticStatuses } from "./_utils/constant";
-export type { ComponentSize, ControlShape, SemanticStatus } from "./_utils/constant";
+export type { ComponentSize, SemanticStatus } from "./_utils/constant";
 
 export {
   Input,
@@ -30,6 +29,7 @@ export type {
   InputType,
   InputVariant,
   InputMaxLength,
+  InputClearIconSlotProps,
   InputEmits, InputSlots, InputExpose, InputGroupSlots,
   InputPasswordEmits, InputPasswordSlots, InputPasswordExpose,
 } from "./input";

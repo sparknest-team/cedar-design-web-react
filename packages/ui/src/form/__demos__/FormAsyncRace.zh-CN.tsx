@@ -85,19 +85,19 @@ export default function FormAsyncRace() {
               id={demoId}
               value={model.name}
               placeholder="请输入 admin"
-              onValueChange={name => setModel({ name: name ?? "" })}
+              onChange={name => setModel({ name: name ?? "" })}
             />
           </CFormItem>
         )}
       </CForm>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBlockEnd: 12 }}>
-        <CCheckbox checked={disabled} onValueChange={checked => setDisabled(checked === true)}>
+        <CCheckbox checked={disabled} onChange={checked => setDisabled(checked === true)}>
           禁用表单
         </CCheckbox>
-        <CCheckbox checked={readOnly} onValueChange={checked => setReadOnly(checked === true)}>
+        <CCheckbox checked={readOnly} onChange={checked => setReadOnly(checked === true)}>
           只读表单
         </CCheckbox>
-        <CCheckbox checked={mounted} onValueChange={checked => setMounted(checked === true)}>
+        <CCheckbox checked={mounted} onChange={checked => setMounted(checked === true)}>
           挂载异步字段
         </CCheckbox>
       </div>

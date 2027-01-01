@@ -5,7 +5,8 @@ import { Button } from "../../button";
 import { Checkbox } from "../../checkbox";
 import { Radio } from "../../radio";
 import { Trigger } from "../../trigger";
-import { useI18n } from "../../locale";
+import { useI18n } from "../../locale/runtime";
+import { tableDefault } from "../../locale/defaults/table";
 import type { TableColumnData, TableFilterable } from "../types";
 import { classes } from "../render/classes";
 
@@ -50,7 +51,7 @@ export function HeaderFilter({
   const trigger = config.triggerProps;
   const open = trigger?.open ?? localOpen;
   const id = useId();
-  const { t } = useI18n();
+  const { t } = useI18n(tableDefault);
   const title =
     typeof column.title === "string" ? column.title : (column.dataIndex ?? "");
   const label = t("table.filterColumn", title);
@@ -92,7 +93,7 @@ export function HeaderFilter({
                       {label}
                     </Checkbox>
                   ) : (
-                    <Radio name={id} value={option} modelValue={draft[0]} editMode="direct" uninjectGroupContext
+                    <Radio name={id} value={option} checked={draft[0] === option} editMode="direct" uninjectGroupContext
                       onChange={() => edit([option])}>
                       {label}
                     </Radio>

@@ -28,8 +28,8 @@ If a custom button callback synchronously replaces the `beforeConfirm` or `befor
 | `confirmButtonLoading` | Loading state of the confirm button. | `boolean` | `false` |
 | `confirmButtonProps` | Additional `Button` props forwarded to the confirm button. | `ButtonProps` | `-` |
 | `cancelButtonProps` | Additional `Button` props forwarded to the cancel button. | `ButtonProps` | `-` |
-| `beforeConfirm` | Intercepts confirmation. Return a boolean or Promise, or call `done`; a denial leaves the popup open. | `(payload: { action: 'confirm' }, done: BeforeHookDone, context: ActionGuardContext) => BeforeHookResult` | `-` |
-| `beforeCancel` | Intercepts cancellation. Return a boolean or Promise, or call `done`; a denial leaves the popup open. | `(payload: { action: 'cancel' }, done: BeforeHookDone, context: ActionGuardContext) => BeforeHookResult` | `-` |
+| `beforeConfirm` | Intercepts confirmation. Return a boolean or Promise, or call `done`; a denial leaves the popup open. | `(payload: { action: 'confirm' }, done: (allowed?: boolean) => void, context: ActionGuardContext) => BeforeHookResult` | `-` |
+| `beforeCancel` | Intercepts cancellation. Return a boolean or Promise, or call `done`; a denial leaves the popup open. | `(payload: { action: 'cancel' }, done: (allowed?: boolean) => void, context: ActionGuardContext) => BeforeHookResult` | `-` |
 
 ### Popconfirm Slots
 
@@ -72,8 +72,6 @@ Access `PopconfirmInstance` via `ref` to call the following methods:
 ```ts
 import {
   Popconfirm,
-  type PopconfirmBeforeCancel,
-  type PopconfirmBeforeConfirm,
   type PopconfirmInstance,
   type PopconfirmProps,
   type PopconfirmStatus,
@@ -81,8 +79,6 @@ import {
 ```
 
 ```ts
-export type PopconfirmBeforeConfirm = Guard<"confirm">
-export type PopconfirmBeforeCancel = Guard<"cancel">
 export type PopconfirmStatus = (typeof popconfirmStatuses)[number]
 ```
 

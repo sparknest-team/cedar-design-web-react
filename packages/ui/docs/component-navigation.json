@@ -213,6 +213,11 @@
       "name": "PeopleSelect 人员选择"
     },
     {
+      "id": "map",
+      "group": "entry",
+      "name": "Map 地图"
+    },
+    {
       "id": "tree-select",
       "group": "entry",
       "name": "TreeSelect 树选择"
@@ -381,11 +386,6 @@
       "id": "scheduler",
       "group": "display",
       "name": "Scheduler 日程调度"
-    },
-    {
-      "id": "map",
-      "group": "display",
-      "name": "Map 地图"
     },
     {
       "id": "timeline",

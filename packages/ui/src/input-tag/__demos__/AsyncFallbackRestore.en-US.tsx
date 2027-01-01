@@ -42,7 +42,7 @@ export default function AsyncFallbackRestore() {
         editMode="direct"
         aria-label="Team members"
         value={values}
-        onValueChange={setValues}
+        onChange={setValues}
         readPretty={readPretty}
         fallbackOption={(value) => {
           const label = names.get(String(value));

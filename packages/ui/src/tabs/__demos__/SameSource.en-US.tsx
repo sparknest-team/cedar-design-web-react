@@ -11,7 +11,7 @@ export default function SameSource() {
   const [active, setActive] = useState<TabsName>("overview");
 
   return (
-    <CTabs value={active} onValueChange={setActive} swipeable lazyLoad>
+    <CTabs value={active} onChange={setActive} swipeable lazyLoad>
       <CTabsNavs aria-label="Content category">
         {items.map((item) => (
           <CTabNav key={item.key} name={item.key} title={item.title} disabled={item.disabled} />

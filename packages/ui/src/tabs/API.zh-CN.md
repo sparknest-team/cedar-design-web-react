@@ -10,6 +10,7 @@
 | --- | --- | --- | --- |
 | `value` | 受控激活页签标识（`TabsName = string \| number`）。 | `TabsName` | `-` |
 | `defaultValue` | 非受控模式下的初始激活页签标识。 | `TabsName` | `-` |
+| `beforeChange` | 切换页签前的前置异步守卫，接收 `(name, previousName)`；返回 `Promise` 等待期间根节点自动标记 `aria-busy` 并忽略对同一目标页签的重复点击（新目标请求会取代旧待决请求，受控 `value` 或 `beforeChange` 变更及组件卸载时自动取消），返回 `false` 或拒绝 `Promise` 时终止切换且不触发 `onChange`（适用于未保存表单拦截确认或异步权限校验）。 | `(name: TabsName, previousName: TabsName \| undefined) => boolean \| void \| Promise<boolean \| void>` | `-` |
 | `variant` | 页签外观风格。 | `'line' \| 'card' \| 'outline' \| 'plain' \| 'capsule' \| 'enclosed'` | `'line'` |
 | `size` | 页签尺寸；未设置时继承全局配置。 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `-` |
 | `orientation` | 页签栏排列方向（横向或纵向）。 | `'horizontal' \| 'vertical'` | `'horizontal'` |
@@ -46,8 +47,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(name: TabsName) => void` | 请求切换页签时首先触发，报告提议的页签名称。 |
-| `onChange` | `(name: TabsName) => void` | 页签切换时在 `onValueChange` 之后触发，报告目标页签名称。 |
+| `onChange` | `(name: TabsName) => void` | 页签切换通过后的纯通知事件，专供状态同步与无损切换埋点（`beforeChange` 否决时不触发）。 |
 | `onTabClick` | `(name: TabsName, event: Event) => void` | 点击页签时触发，另行报告被点击的页签名称与原生事件。 |
 | `onAdd` | `(event: Event) => void` | 点击添加按钮时触发。 |
 | `onDelete` | `(name: TabsName, event: Event) => void` | 点击或键盘触发页签关闭按钮时触发。 |
@@ -174,9 +174,7 @@ import {
   type TabPaneInstance,
   type TabPaneProps,
   type TabPaneSlots,
-  type TabsActivationMode,
   type TabsEmits,
-  type TabsIndicatorPosition,
   type TabsInstance,
   type TabsItemsInstance,
   type TabsItemsProps,
@@ -187,9 +185,7 @@ import {
   type TabsNavsProps,
   type TabsNavsSlots,
   type TabsProps,
-  type TabsScrollPosition,
   type TabsSlots,
-  type TabsTrigger,
   type TabsVariant,
 } from '@cedar-design/ui-react'
 ```
@@ -197,10 +193,6 @@ import {
 ```ts
 export type TabsName = string | number
 export type TabsVariant = "line" | "card" | "outline" | "plain" | "capsule" | "enclosed"
-export type TabsTrigger = "click" | "hover"
-export type TabsIndicatorPosition = "normal" | "reverse"
-export type TabsScrollPosition = "start" | "end" | "center" | "auto" | number
-export type TabsActivationMode = "manual" | "automatic"
 export type TabPaneSlots = TabNavSlots
 export type TabItemSlots = TabsSlots
 export type TabsItemsSlots = TabsSlots

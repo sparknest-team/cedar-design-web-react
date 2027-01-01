@@ -14,7 +14,7 @@ function Draft({ move }: { move: (next: Target) => void }) {
   return (
     <div>
       <p>Current target: {target}</p>
-      <CInput editMode="direct" aria-label="Service draft" value={text} onValueChange={value => setText(value ?? "")} />
+      <CInput editMode="direct" aria-label="Service draft" value={text} onChange={value => setText(value ?? "")} />
       <p>Moving the same dialog preserves its draft.</p>
       <CButton onClick={() => relocate("A")}>Move to A</CButton>
       <CButton onClick={() => relocate("B")}>Move to B</CButton>

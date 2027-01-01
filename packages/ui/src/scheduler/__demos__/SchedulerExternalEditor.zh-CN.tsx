@@ -87,8 +87,8 @@ export default function SchedulerExternalEditor() {
   return (
     <CConfigProvider locale={cedarZhCN}>
       <p>关闭内置编辑器，统一接收工具栏、日期格、卡片拖入及已有日程请求，使用独立 Dialog。取消不写入，保存失败保留表单。</p>
-      <CCheckbox checked={reject} onValueChange={value => setReject(value === true)}>下一次模拟接口提交失败</CCheckbox>
-      <CScheduler ref={scheduler} value={events} onValueChange={setEvents} editable={false}
+      <CCheckbox checked={reject} onChange={value => setReject(value === true)}>下一次模拟接口提交失败</CCheckbox>
+      <CScheduler ref={scheduler} value={events} onChange={setEvents} editable={false}
         defaultDate="2026-09-09" defaultMode="day" onEditorRequest={activate}
         beforeChange={() => {
           if (reject) {
@@ -122,7 +122,7 @@ export default function SchedulerExternalEditor() {
               <CFormItem label="任务名称">
                 <CInput
                   value={draft.title}
-                  onValueChange={(v) =>
+                  onChange={(v) =>
                     setDraft({ ...draft, title: String(v ?? "") })
                   }
                   disabled={disabled}
@@ -137,7 +137,7 @@ export default function SchedulerExternalEditor() {
                   valueFormat="Date"
                   showTime={!draft.allDay}
                   disabled={disabled}
-                  onValueChange={(v) =>
+                  onChange={(v) =>
                     setDraft({ ...draft, start: v instanceof Date ? v : undefined })
                   }
                 />
@@ -151,7 +151,7 @@ export default function SchedulerExternalEditor() {
                   valueFormat="Date"
                   showTime={!draft.allDay}
                   disabled={disabled}
-                  onValueChange={(v) =>
+                  onChange={(v) =>
                     setDraft({ ...draft, end: v instanceof Date ? v : undefined })
                   }
                 />
@@ -159,7 +159,7 @@ export default function SchedulerExternalEditor() {
               <CFormItem label="工作说明">
                 <CTextarea
                   value={draft.description ?? ""}
-                  onValueChange={(v) =>
+                  onChange={(v) =>
                     setDraft({ ...draft, description: String(v ?? "") })
                   }
                   disabled={disabled}

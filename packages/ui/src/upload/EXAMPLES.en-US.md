@@ -4,7 +4,7 @@ Select files by clicking or dragging, with image lists, previews and controlled 
 
 ### Basic usage
 
-Choose one or more local files and remove them from the list. Without `action` / `customRequest`, files are read locally without requests.
+Choose one or more local files and remove them from the list. Without `request`, files are read locally without network requests.
 
 <demo src="./__demos__/Basic.en-US.tsx"></demo>
 

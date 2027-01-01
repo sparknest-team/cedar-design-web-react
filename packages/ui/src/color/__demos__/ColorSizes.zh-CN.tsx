@@ -8,10 +8,10 @@ export default function ColorSizes() {
 
   return (
     <CSpace>
-      <CColor aria-label="超小尺寸颜色字段" value={value} onValueChange={update} size="xs" />
-      <CColor aria-label="小尺寸颜色字段" value={value} onValueChange={update} size="sm" />
-      <CColor aria-label="中等尺寸颜色字段" value={value} onValueChange={update} size="md" showText />
-      <CColor aria-label="大尺寸颜色字段" value={value} onValueChange={update} size="lg" showText />
+      <CColor aria-label="超小尺寸颜色字段" value={value} onChange={update} size="xs" />
+      <CColor aria-label="小尺寸颜色字段" value={value} onChange={update} size="sm" />
+      <CColor aria-label="中等尺寸颜色字段" value={value} onChange={update} size="md" showText />
+      <CColor aria-label="大尺寸颜色字段" value={value} onChange={update} size="lg" showText />
     </CSpace>
   );
 }

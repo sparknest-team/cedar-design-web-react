@@ -85,7 +85,7 @@ export default function ToggleTableAttributes() {
             <CSwitch
               aria-label={label}
               value={config[field]}
-              onValueChange={(value) =>
+              onChange={(value) =>
                 setConfig((current) => ({
                   ...current,
                   [field]: value === true,

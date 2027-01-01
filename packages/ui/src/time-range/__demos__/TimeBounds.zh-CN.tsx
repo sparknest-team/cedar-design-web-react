@@ -9,19 +9,19 @@ export default function TimeBounds() {
   return (
     <CSpace direction="column" size={12} style={{ width: "100%" }}>
       <p>包含边界：10:30:38–10:31:02。收紧边界不会改写已有模型，但越界值无法确认。</p>
-      <CCheckbox checked={narrow} onValueChange={(next) => setNarrow(next === true)}>
+      <CCheckbox checked={narrow} onChange={(next) => setNarrow(next === true)}>
         将下限调整为 10:30:40
       </CCheckbox>
       <CTimeRange
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         format="HH:mm:ss"
         min={min}
         max="10:31:02"
       />
       <CTimeRangePicker
         value={Array.isArray(value) ? value : undefined}
-        onValueChange={setValue}
+        onChange={setValue}
         format="HH:mm:ss"
         min={min}
         max="10:31:02"

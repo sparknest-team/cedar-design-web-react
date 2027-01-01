@@ -77,7 +77,7 @@ export default function CalendarRecurrence() {
               options={presets}
               variant="enclosed"
               size="sm"
-              onValueChange={(v) => {
+              onChange={(v) => {
                 setPreset(String(v));
                 setDate(v === "leap" ? "2024-02-29" : "2026-01-01");
               }}
@@ -88,7 +88,7 @@ export default function CalendarRecurrence() {
             value={interval}
             min={1}
             max={12}
-            onValueChange={(v) => setInterval(Number(v) || 1)}
+            onChange={(v) => setInterval(Number(v) || 1)}
           />
           <CTag>{preset === "leap" ? "years" : "months"}</CTag>
           <CInputNumber
@@ -96,13 +96,13 @@ export default function CalendarRecurrence() {
             value={count}
             min={1}
             max={10}
-            onValueChange={(v) => setCount(Number(v) || 1)}
+            onChange={(v) => setCount(Number(v) || 1)}
           />
           <CTag>occurrences</CTag>
           {(preset === "day31" || preset === "leap") && (
             <CCheckbox
               checked={lastDay}
-              onValueChange={(v) => setLastDay(v === true)}
+              onChange={(v) => setLastDay(v === true)}
             >
               Use month end when the date is missing
             </CCheckbox>

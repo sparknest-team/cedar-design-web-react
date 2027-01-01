@@ -8,15 +8,15 @@ export default function Layouts() {
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <label style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         Embedded controls
-        <CInputNumber value={embed} onValueChange={setEmbed} mode="embed" />
+        <CInputNumber value={embed} onChange={setEmbed} mode="embed" />
       </label>
       <label style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         Left and right buttons (touch-friendly)
-        <CInputNumber value={button} onValueChange={setButton} mode="button" />
+        <CInputNumber value={button} onChange={setButton} mode="button" />
       </label>
       <label style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         Input only
-        <CInputNumber value={input} onValueChange={setInput} mode="input" />
+        <CInputNumber value={input} onChange={setInput} mode="input" />
       </label>
       <p>
         Long-press the button. Inside the input use ↑ / ↓ Step, Enter or blur to

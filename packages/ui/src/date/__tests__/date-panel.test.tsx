@@ -20,7 +20,7 @@ it("keeps an icon-triggered editor disabled when its action button is removed", 
   const open = vi.fn(), update = vi.fn();
   const view = render(<fieldset disabled>
     <DateField editMode="click" openTriggerTarget="icon" aria-label="Travel date" defaultValue="2026-12-02"
-      onOpenChange={open} onValueChange={update} />
+      onOpenChange={open} onChange={(val) => update(val)} />
   </fieldset>);
   const group = view.container.querySelector("fieldset")!;
   const action = () => screen.getByRole("button", { name: "编辑：Travel date" });
@@ -51,19 +51,18 @@ it("keeps an icon-triggered editor disabled when its action button is removed", 
 });
 
 it("drops the pending commit if the owner removes the picker during onSelect", () => {
-  const model = vi.fn(), change = vi.fn(), confirm = vi.fn();
+  const change = vi.fn(), confirm = vi.fn();
   const select = vi.fn();
   function Owner() {
     const [visible, setVisible] = useState(true);
     return visible ? <DatePicker defaultValue="2026-04-10" defaultPickerValue="2026-04-10"
-      disableConfirm onValueChange={model} onChange={change} onConfirm={confirm}
+      disableConfirm onChange={change} onConfirm={confirm}
       onSelect={value => { select(value); flushSync(() => setVisible(false)); }} /> : <p>Picker removed</p>;
   }
   render(<Owner />);
   fireEvent.click(screen.getByRole("button", { name:"2026-04-11" }));
   expect(select).toHaveBeenCalledExactlyOnceWith("2026-04-11");
   expect(screen.getByText("Picker removed")).toBeTruthy();
-  expect(model).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect(confirm).not.toHaveBeenCalled();
 });
@@ -951,20 +950,19 @@ it("places bottom shortcuts inside the feedback strip and keeps side shortcuts o
 });
 
 it.each(["model", "confirmation"] as const)("honors a synchronous %s change from onSelect before committing", mode => {
-  const update = vi.fn(), change = vi.fn(), confirm = vi.fn();
+  const change = vi.fn(), confirm = vi.fn();
   const initial = "2026-04-10", proposed = "2026-04-11", replacement = "2026-04-12";
   function Owner() {
     const [updated, setUpdated] = useState(false);
     return <DatePicker
       value={updated && mode === "model" ? replacement : initial}
       pickerValue={initial} disableConfirm={!(updated && mode === "confirmation")}
-      onValueChange={update} onChange={change} onConfirm={confirm}
+      onChange={change} onConfirm={confirm}
       onSelect={() => flushSync(() => setUpdated(true))} />;
   }
   render(<Owner />);
   const date = (name: string) => screen.getByRole("button", { name });
   fireEvent.click(date(proposed));
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect(confirm).not.toHaveBeenCalled();
   const active = mode === "model" ? replacement : proposed;
@@ -973,22 +971,20 @@ it.each(["model", "confirmation"] as const)("honors a synchronous %s change from
   expect(Boolean(save)).toBe(mode === "confirmation");
   if (save) fireEvent.click(save);
   const expected = mode === "confirmation" ? [proposed] : [];
-  expect(update.mock.calls.map(([value]) => value)).toEqual(expected);
   expect(change.mock.calls.map(([value]) => value)).toEqual(expected);
   expect(confirm.mock.calls.map(([value]) => value)).toEqual(expected);
 });
 
 it("applies consecutive month and year arrows to the current uncontrolled viewport", () => {
-  const update = vi.fn(), change = vi.fn(), select = vi.fn();
+  const change = vi.fn(), select = vi.fn();
   render(<DatePicker defaultPickerValue="2024-01-15"
-    onPickerValueUpdate={update} onPickerValueChange={change} onSelect={select} />);
+    onPickerValueChange={change} onSelect={select} />);
   const month = screen.getByRole("button", { name: "下一月" });
   const year = screen.getByRole("button", { name: "下一年" });
   act(() => {
     fireEvent.click(month);
     fireEvent.click(year);
   });
-  expect(update.mock.calls.map(([value]) => value)).toEqual(["2024-02-01", "2025-02-01"]);
   expect(change.mock.calls.map(([value]) => value)).toEqual(["2024-02-01", "2025-02-01"]);
   expect(screen.getByRole("button", { name: "2025-02-01" })).toBeTruthy();
   expect(select).not.toHaveBeenCalled();

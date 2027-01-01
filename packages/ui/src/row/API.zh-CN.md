@@ -1,6 +1,6 @@
 ## API
 
-从 `@cedar-design/ui-react/row` 导入 `Row`、`RowProps`、`RowGutter`、`RowAlign`、`RowJustify` 和 `RowInstance`，从 `@cedar-design/ui-react/row/style` 导入样式。
+从 `@cedar-design/ui-react/row` 导入 `Row`、`RowProps`、`RowGutter`、和 `RowInstance`，从 `@cedar-design/ui-react/row/style` 导入样式。
 
 ### Row Props
 
@@ -29,10 +29,8 @@
 ```ts
 import {
   Row,
-  type RowAlign,
   type RowGutter,
   type RowInstance,
-  type RowJustify,
   type RowProps,
 } from '@cedar-design/ui-react'
 ```

@@ -28,7 +28,7 @@ export default function VerticalItems() {
         <CNavMenuItem label="My tasks" name="tasks" />
         <CNavMenuItem
           value={project}
-          onValueChange={setProject}
+          onChange={setProject}
           label="Select project"
           options={projects}
           optionsMode="vertical"
@@ -46,7 +46,7 @@ export default function VerticalItems() {
               <p>Highlight the trigger after applying and keep the Advanced filters title.</p>
               <CInput
                 value={keyword}
-                onValueChange={(next) => setKeyword(next ?? "")}
+                onChange={(next) => setKeyword(next ?? "")}
                 placeholder="Enter task keyword"
                 aria-label="Task keyword"
               />

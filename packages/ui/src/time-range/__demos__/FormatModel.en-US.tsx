@@ -13,14 +13,14 @@ export default function FormatModel() {
       <p>Date and timestamps display in local time. Selecting returns a formatted string.</p>
       <CTimeRange
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         format="hh:mm A"
         style={{ width: "100%", maxWidth: 360 }}
       />
       <span>Current model: {value === undefined ? "undefined" : JSON.stringify(value)}</span>
       <CTimeRange
         value={literal}
-        onValueChange={setLiteral}
+        onChange={setLiteral}
         format="[Time] HH:mm"
         style={{ width: "100%", maxWidth: 360 }}
       />

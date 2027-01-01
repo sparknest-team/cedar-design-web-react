@@ -43,8 +43,7 @@ Import `Color`, `ColorProps`, and `ColorInstance` from `@cedar-design/ui-react/c
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null \| undefined) => void` | Receives the latest published color or empty value. |
-| `onChange` | `(value: string \| null \| undefined) => void` | Receives the latest published color or empty value alongside `onValueChange`. |
+| `onChange` | `(value: string \| null \| undefined) => void` | Receives the latest published color or empty value alongside `onChange`. |
 | `onOpenChange` | `(open: boolean) => void` | Fires when the picker popup or deferred editor visibility changes. |
 
 ### Color Methods

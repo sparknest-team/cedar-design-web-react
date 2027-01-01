@@ -2,13 +2,13 @@
 
 Import Upload from `@cedar-design/ui-react/upload` and its styles from `@cedar-design/ui-react/upload/style`. Use `value` and `onChange` to control the file list, or use `defaultValue` for its initial contents.
 
-The expense attachment example accepts up to three PDFs or images. With `autoUpload={false}`, users can review selected files before the instance's `submit` method starts an upload. Set `action` to the destination URL or provide a `customRequest` transport. Set `readPretty` to display the attached file names.
+The expense attachment example accepts up to three PDFs or images. With `autoUpload={false}`, users can review selected files before the instance's `submit` method starts an upload. Provide a `request(file, { signal, onProgress })` Promise executor for transport. Set `readPretty` to display the attached file names.
 
-The upload area shows a busy indicator while asynchronous `beforeAdd`, `beforeRead`, `beforeUpload`, or `beforeRemove` callbacks are pending. To ask for confirmation before removal, return a promise from `beforeRemove` and resolve it with `false` when the user chooses to keep the attachment.
+The upload area shows a busy indicator while asynchronous `beforeChoose`, `beforeAdd`, `beforeRead`, `beforeUpload`, or `beforeRemove` callbacks are pending. To ask for confirmation before removal, return a promise from `beforeRemove` and resolve it with `false` when the user chooses to keep the attachment.
 
 Set `editMode="click"` or `editMode="dblclick"` to open the attachment editor, or inherit the edit mode from Form. Adding, removing, or clearing files updates the draft until confirmation. Confirm is disabled during file preparation and validation. Cancel discards the draft.
 
-The image gallery uses each listed image’s `thumbnailUrl` when available and falls back to its `url`. When the list has no gallery images, calling `preview(file)` displays that file’s `url`.
+List thumbnails prefer `thumbnailUrl` (falling back to `url`), whereas `ImagePreviewGroup` prefers full `url` first (falling back to `thumbnailUrl`) and forwards `previewProps`. For private storage or extensionless ID-only records, use `resolveUrl(file, { action })` for on-demand signing and single 403 refresh: extensionless items probe as images by default in `picture` / `picture-card` (falling back on error), or set `file.isImage` / component `isImage` explicitly; non-images like PDFs preview in a new tab, cross-origin downloads without `Content-Disposition: attachment` can fetch a `Blob` and return `false` in `beforeDownload`, and `onPreview` / `onDownload` provide lossless analytics.
 
 While the editor is open, the instance method `getFiles()` reads the draft. After it closes, `getFiles()` reads the saved list. With a controlled `value`, the parent can accept the proposed files, rename them, or keep the previous list.
 

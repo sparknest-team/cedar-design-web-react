@@ -1,7 +1,7 @@
 import {cleanup,fireEvent,render,within} from "@testing-library/react";
 import {afterEach,expect,it,vi} from "vitest";
 import {MonthView} from "../MonthView";
-import {schedulerMessages} from "../locale";
+import {cedarEnUS} from "../../locale";
 import {schedulerDate} from "../core";
 afterEach(cleanup);
 it("clips overnight events at the exclusive end and selects original overflow items",()=>{
@@ -9,7 +9,7 @@ it("clips overnight events at the exclusive end and selects original overflow it
   const events=[{id:"a",title:"Night",start:"2026-09-08T23:00:00",end:"2026-09-10T00:00:00"},
     {id:"b",title:"Delivery",start:"2026-09-09",end:"2026-09-11",allDay:true}];
   const create=vi.fn(),select=vi.fn();
-  const view=render(<MonthView days={[first,second]} date={first} weekdayCount={2} messages={schedulerMessages["en-US"]} locale="en-US"
+  const view=render(<MonthView days={[first,second]} date={first} weekdayCount={2} messages={cedarEnUS.scheduler!} locale="en-US"
     events={events} monthLimit={1} onCreate={create} onSelect={select}/>);
   const cells=view.container.querySelectorAll<HTMLElement>("[data-scheduler-date]");
   expect(within(cells[1]).queryByRole("button",{name:/Night/})).toBeNull();

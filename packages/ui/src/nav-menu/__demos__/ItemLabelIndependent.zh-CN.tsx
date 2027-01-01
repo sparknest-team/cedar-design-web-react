@@ -25,13 +25,13 @@ export default function ItemLabelIndependent() {
       <CNavMenu aria-label="独立激活筛选入口" mode="horizontal">
         <CNavMenuItem
           value={category}
-          onValueChange={setCategory}
+          onChange={setCategory}
           label="选择分类"
           options={categories}
         />
         <CNavMenuItem
           value={region}
-          onValueChange={setRegion}
+          onChange={setRegion}
           label="选择地区"
           options={regions}
         />

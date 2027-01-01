@@ -14,6 +14,6 @@ Import `Color` from `@cedar-design/ui-react/color` and its styles from `@cedar-d
 
 In direct mode, use `open` and `onOpenChange` to control the picker, or use `defaultOpen` for its initial state. `popupContainer` selects where it renders. Explicit field settings take precedence over the equivalent values in `colorPickerProps.triggerProps`.
 
-Use `onValueChange` to update the controlled value. If both callbacks are supplied, `onValueChange(value)` runs before `onChange(value)`.
+Use `onChange` to update the controlled value. If both callbacks are supplied, `onChange(value)` runs before `onChange(value)`.
 
 [API reference](API.en-US.md)

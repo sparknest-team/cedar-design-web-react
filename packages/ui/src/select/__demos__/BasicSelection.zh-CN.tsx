@@ -6,7 +6,7 @@ export default function BasicSelection() {
     <CSpace direction="column">
       <CSelect
         value={value}
-        onValueChange={(next) => setValue(typeof next === "string" ? next : "")}
+        onChange={(next) => setValue(typeof next === "string" ? next : "")}
         style={{ width: 240 }}
         placeholder="Please select ..."
         aria-label="基础单选示例"

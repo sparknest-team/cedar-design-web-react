@@ -1,7 +1,7 @@
 import { useState } from "react";
-import type { MenuOptionData, MenuRenderContext, MenuValue } from "@cedar-design/ui-react/menu";
+import type { MenuOptionData, MenuProps, MenuValue } from "@cedar-design/ui-react/menu";
 
-const status = ({ active }: MenuRenderContext) => (active ? "当前项已选中" : "当前项未选中");
+const status = ({ active }: Parameters<NonNullable<MenuProps["optionExtra"]>>[0]) => (active ? "当前项已选中" : "当前项未选中");
 
 const options: MenuOptionData[] = [
   {
@@ -16,7 +16,7 @@ const options: MenuOptionData[] = [
   { label: "帮助", value: "help", extra: status },
 ];
 
-const helpLabel = ({ active }: MenuRenderContext) =>
+const helpLabel = ({ active }: Parameters<NonNullable<MenuProps["optionExtra"]>>[0]) =>
   active ? "帮助（已选中）" : "帮助（未选中，仅视觉强调）";
 
 export default function RenderActiveMenuChoice() {
@@ -29,8 +29,8 @@ export default function RenderActiveMenuChoice() {
       </p>
       <CSpace wrap>
         <CMenu
-          modelValue={selectedValue}
-          onModelValueChange={setSelectedValue}
+          value={selectedValue}
+          onChange={setSelectedValue}
           options={options}
           hideOnSelect={false}
           submenuTrigger="click"
@@ -38,8 +38,8 @@ export default function RenderActiveMenuChoice() {
           <CButton>渲染函数中的 active</CButton>
         </CMenu>
         <CMenu
-          modelValue={selectedValue}
-          onModelValueChange={setSelectedValue}
+          value={selectedValue}
+          onChange={setSelectedValue}
           options={options}
           hideOnSelect={false}
           submenuTrigger="click"
@@ -52,8 +52,8 @@ export default function RenderActiveMenuChoice() {
           <CButton>渲染属性中的 active</CButton>
         </CMenu>
         <CMenu
-          modelValue={selectedValue}
-          onModelValueChange={setSelectedValue}
+          value={selectedValue}
+          onChange={setSelectedValue}
           hideOnSelect={false}
           content={
             <>

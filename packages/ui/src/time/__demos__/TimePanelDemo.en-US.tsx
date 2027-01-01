@@ -11,13 +11,13 @@ export default function TimePanelDemo() {
 
   return (
     <CSpace direction="column" size={12} style={{ width: "100%" }}>
-      <CCheckbox checked={immediate} onValueChange={(v) => setImmediate(v === true)}>
+      <CCheckbox checked={immediate} onChange={(v) => setImmediate(v === true)}>
         Commit without confirmation
       </CCheckbox>
-      <CCheckbox checked={hideDisabled} onValueChange={(v) => setHideDisabled(v === true)}>
+      <CCheckbox checked={hideDisabled} onChange={(v) => setHideDisabled(v === true)}>
         Hide disabled hours (00–07)
       </CCheckbox>
-      <CCheckbox checked={readOnly} onValueChange={(v) => setReadOnly(v === true)}>
+      <CCheckbox checked={readOnly} onChange={(v) => setReadOnly(v === true)}>
         Read only (including confirmation)
       </CCheckbox>
       <CButton variant="outline" onClick={() => setValue("13:45")}>
@@ -25,7 +25,7 @@ export default function TimePanelDemo() {
       </CButton>
       <CTimePicker
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         onConfirm={() => setConfirmations((count) => count + 1)}
         format="HH:mm"
         disableConfirm={immediate}

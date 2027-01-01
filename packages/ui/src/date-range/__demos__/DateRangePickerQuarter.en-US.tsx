@@ -18,12 +18,12 @@ export default function DateRangePickerQuarter() {
           { label: "By endpoint", value: "endpoint" },
           { label: "Select in sequence", value: "part" },
         ]}
-        onValueChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
+        onChange={(next) => setGrouping(next === "endpoint" ? "endpoint" : "part")}
       />
       <CDateRangePicker
         disableConfirm={false}
         value={quarters}
-        onValueChange={setQuarters}
+        onChange={setQuarters}
         type="quarter"
         rangeGrouping={grouping}
         renderExtra={() => <small>Reports use calendar quarters.</small>}

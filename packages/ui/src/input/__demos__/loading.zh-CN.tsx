@@ -8,13 +8,13 @@ export default function DemoLoading() {
         <CFormItem label="加载状态">
           <CSwitch
             value={busy}
-            onValueChange={(next) => setBusy(next === true)}
+            onChange={(next) => setBusy(next === true)}
           />
         </CFormItem>
         <CFormItem label="默认指示器">
           <CInput
             value={value}
-            onValueChange={(next) => setValue(next ?? "")}
+            onChange={(next) => setValue(next ?? "")}
             loading={busy}
             placeholder="加载时仍可编辑"
             loadingMode="default"
@@ -23,7 +23,7 @@ export default function DemoLoading() {
         <CFormItem label="底部加载线">
           <CInput
             value={value}
-            onValueChange={(next) => setValue(next ?? "")}
+            onChange={(next) => setValue(next ?? "")}
             loading={busy}
             placeholder="加载时仍可编辑"
             loadingMode="line"

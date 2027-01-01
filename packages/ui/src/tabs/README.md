@@ -19,4 +19,4 @@ export default function DeliveryTabs() {
 
 查看[完整示例目录](EXAMPLES.zh-CN.md)。
 
-`TabsItems` 接收原生的 `onTouchStart`、`onTouchEnd` 和 `onTouchCancel`。在开始或结束回调里调用 `preventDefault()` 可取消本次面板切换。
+`TabsItems` 接收原生的 `onTouchStart`、`onTouchEnd` 和 `onTouchCancel`。在开始或结束回调里调用 `preventDefault()` 可取消本次面板切换。若需要在切换前做未保存草稿确认或异步鉴权拦截，可传入 `beforeChange(name, previousName)`（`Promise` 等待期间自动设置 `aria-busy` 并防连点，返回 `false` 或拒绝时中止切换且不触发 `onChange`）。

@@ -9,10 +9,9 @@ export const colorVariants = colorPickerVariants;
 export type ColorVariant = ColorPickerVariant;
 export type ColorValue = string | null | undefined;
 type FieldOptions = ChoicePresentationProps<ColorValue>;
-export interface ColorProps extends Omit<ColorPickerProps, keyof FieldOptions | "hideTrigger" | "triggerProps" | "value" | "onValueChange" | "onChange">, FieldOptions {
+export interface ColorProps extends Omit<ColorPickerProps, keyof FieldOptions | "hideTrigger" | "triggerProps" | "value" | "onChange">, FieldOptions {
   value?: ColorValue;
   readOnly?: boolean;
-  onValueChange?: (value: ColorValue) => void;
   onChange?: (value: ColorValue) => void;
   colorPickerProps?: Partial<ColorPickerProps>;
 }

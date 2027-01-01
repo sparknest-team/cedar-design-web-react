@@ -54,7 +54,7 @@ Set an image with `imageUrl` and `alt`, or render a custom image element inside 
 
 Use `objectFit` to control how an image fills the avatar box.
 
-<demo src="./__demos__/AvatarObjectFit.en-US.tsx"></demo>
+<demo src="./__demos__/ObjectFit.en-US.tsx"></demo>
 
 ### Fallback
 

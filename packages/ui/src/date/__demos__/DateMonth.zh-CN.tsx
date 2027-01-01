@@ -6,5 +6,5 @@ type CalendarSelection = CalendarDay | CalendarDay[];
 export default function DateMonth() {
   const [value, setValue] = useState<CalendarSelection>();
 
-  return <CDate aria-label="选择月份" type="month" value={value} onValueChange={setValue} style={{ width: 200 }} clearable />;
+  return <CDate aria-label="选择月份" type="month" value={value} onChange={setValue} style={{ width: 200 }} clearable />;
 }

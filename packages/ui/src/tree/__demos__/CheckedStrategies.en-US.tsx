@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { TreeCheckedStrategy, TreeNodeData, TreeNodeValue } from "@cedar-design/ui-react/tree";
+import type { TreeNodeData, TreeNodeValue, TreeProps } from "@cedar-design/ui-react/tree";
 
 const treeData: TreeNodeData[] = [
   {
@@ -31,14 +31,14 @@ const treeData: TreeNodeData[] = [
   },
 ];
 
-const strategyOptions: Array<{ value: TreeCheckedStrategy; label: string }> = [
+const strategyOptions: Array<{ value: NonNullable<TreeProps["checkedStrategy"]>; label: string }> = [
   { value: "all", label: "show all" },
   { value: "parent", label: "show parent" },
   { value: "child", label: "show child" },
 ];
 
 export default function CheckedStrategies() {
-  const [checkedStrategy, setTreeCheckedStrategy] = useState<TreeCheckedStrategy>("all");
+  const [checkedStrategy, setCheckedStrategy] = useState<NonNullable<TreeProps["checkedStrategy"]>>("all");
   const [checkedValues, setCheckedValues] = useState<TreeNodeValue[]>([]);
 
   return (
@@ -47,9 +47,9 @@ export default function CheckedStrategies() {
         aria-label="Checked strategy"
         variant="enclosed"
         value={checkedStrategy}
-        onValueChange={(next) => {
+        onChange={(next) => {
           if (next === "all" || next === "parent" || next === "child") {
-            setTreeCheckedStrategy(next);
+            setCheckedStrategy(next);
             setCheckedValues([]);
           }
         }}

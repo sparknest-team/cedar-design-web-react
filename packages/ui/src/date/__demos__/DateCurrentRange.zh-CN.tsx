@@ -15,8 +15,8 @@ export default function DateCurrentRange() {
   return (
     <div>
       <p>今日高亮和选择当前是两个独立功能。</p>
-      <CCheckbox checked={showCurrent} onValueChange={(next) => setShowCurrent(next === true)}> 今日高亮</CCheckbox>
-      <CCheckbox checked={showNowButton} onValueChange={(next) => setShowNowButton(next === true)}> 选择当前按钮</CCheckbox>
+      <CCheckbox checked={showCurrent} onChange={(next) => setShowCurrent(next === true)}> 今日高亮</CCheckbox>
+      <CCheckbox checked={showNowButton} onChange={(next) => setShowNowButton(next === true)}> 选择当前按钮</CCheckbox>
       <CDatePicker
         value={selected}
         valueFormat="Date"
@@ -24,12 +24,12 @@ export default function DateCurrentRange() {
         showCurrent={showCurrent}
         showNowButton={showNowButton}
         disableConfirm={false}
-        onValueChange={(value) => {
+        onChange={(value) => {
           if (value instanceof globalThis.Date) setSelected(value);
         }}
       />
       <p>确认后选中：{String(selected)}</p>
-      <CCheckbox checked={exchangeTime} onValueChange={(next) => setExchangeTime(next === true)}>
+      <CCheckbox checked={exchangeTime} onChange={(next) => setExchangeTime(next === true)}>
         {" "}日期反序时连同时间交换
       </CCheckbox>
       <p>先选较晚日期，再选较早日期，对比起止时间。</p>
@@ -40,7 +40,7 @@ export default function DateCurrentRange() {
         valueFormat="YYYY-MM-DD HH:mm"
         exchangeTime={exchangeTime}
         disableConfirm={false}
-        onValueChange={(value) => {
+        onChange={(value) => {
           if (Array.isArray(value) && value.every((part): part is string => typeof part === "string")) setRange(value);
         }}
       />

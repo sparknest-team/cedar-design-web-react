@@ -15,7 +15,7 @@ export default function InputTagAppearanceStates() {
             size="sm"
             options={[...sizes]}
             value={size}
-            onValueChange={(next) => setSize(next as (typeof sizes)[number])}
+            onChange={(next) => setSize(next as (typeof sizes)[number])}
           />
           <CInputTag
             aria-label="可切换尺寸的标签输入"

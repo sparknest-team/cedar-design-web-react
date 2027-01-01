@@ -10,7 +10,7 @@ export default function DateRangeSeparator() {
     <CDateRange
       aria-label="Select date range"
       value={range}
-      onValueChange={setRange}
+      onChange={setRange}
       style={{ width: 300 }}
       separator=" to "
       placeholder={["Start date", "End date"]}

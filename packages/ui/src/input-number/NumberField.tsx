@@ -4,7 +4,8 @@ import { useConfig } from "../config-provider/context";
 import { FormFieldContext, mergeDescription } from "../form/context";
 import { InputFeedback } from "../input/InputFeedback";
 import { forwardRef, useContext, useId, useImperativeHandle, useRef, useState, type ReactNode } from "react";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { commonDefault } from "../locale/defaults/common";
 import { FieldClearButton } from "../_components/FieldClearButton";
 import { FieldDecorator } from "../_components/FieldDecorator";
 import { useDecoratedInputGroup } from "../input/context";
@@ -28,7 +29,7 @@ export interface NumberFieldProps extends Omit<NumberEditorProps, "prefix">,
 export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(function NumberField({ descriptionOrigin, mode = "embed", press = true, renderClearIcon, plus, minus, prefix, suffix, prepend, append,
   variant, status, hint, size, loading, loadingMode, className, style, id, placeholder, onFocus, onBlur, ...props }, ref) {
   const { n } = createNamespace("input-number", useConfig().prefixCls);
-  const { t } = useI18n();
+  const { t } = useI18n(commonDefault);
   const merged = useDecoratedInputGroup({ variant, status, hint, size, disabled:props.disabled, readOnly:props.readOnly });
   const fallbackId = useId(), inputId = id ?? fallbackId;
   const [focused, setFocused] = useState(false);

@@ -5,10 +5,10 @@ export default function ValueBinding() {
   const [external, setExternal] = useState(false);
   return <>
     <CSpace wrap size="lg">
-      <CRadio modelValue={checked} onValueChange={next => setChecked(next === true)}>Controlled state</CRadio>
-      <CRadio modelValue={true}>Fixed "true"</CRadio>
-      <CRadio modelValue={external}>External state</CRadio>
-      <CRadio defaultValue>Uncontrolled state</CRadio>
+      <CRadio checked={checked} onChange={next => setChecked(next === true)}>Controlled state</CRadio>
+      <CRadio checked={true}>Fixed "true"</CRadio>
+      <CRadio checked={external}>External state</CRadio>
+      <CRadio defaultChecked>Uncontrolled state</CRadio>
     </CSpace>
     <div style={{ marginTop: 20 }}>
       <CSpace wrap size="lg">

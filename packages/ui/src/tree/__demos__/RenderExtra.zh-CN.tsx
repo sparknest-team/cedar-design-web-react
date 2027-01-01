@@ -63,17 +63,17 @@ export default function RenderExtra() {
       <CSpace wrap style={{ marginBottom: 12 }}>
         <CCheckbox
           checked={leafChecksOnly}
-          onValueChange={(next) => setLeafChecksOnly(Boolean(next))}
+          onChange={(next) => setLeafChecksOnly(Boolean(next))}
         >
           仅叶节点复选框
         </CCheckbox>
         <CCheckbox
           checked={leafSelectionOnly}
-          onValueChange={(next) => setLeafSelectionOnly(Boolean(next))}
+          onChange={(next) => setLeafSelectionOnly(Boolean(next))}
         >
           仅叶节点可选
         </CCheckbox>
-        <CCheckbox checked={strict} onValueChange={(next) => setStrict(Boolean(next))}>
+        <CCheckbox checked={strict} onChange={(next) => setStrict(Boolean(next))}>
           严格勾选
         </CCheckbox>
         <CTag>已勾选：{checkedValues.join(", ") || "-"}</CTag>

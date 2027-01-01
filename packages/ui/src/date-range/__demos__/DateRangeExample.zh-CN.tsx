@@ -6,5 +6,5 @@ type CalendarSelection = CalendarDay | CalendarDay[];
 export default function DateRangeExample() {
   const [range, setRange] = useState<CalendarSelection>();
 
-  return <CDateRange aria-label="选择日期范围" value={range} onValueChange={setRange} style={{ width: 300 }} clearable />;
+  return <CDateRange aria-label="选择日期范围" value={range} onChange={setRange} style={{ width: 300 }} clearable />;
 }

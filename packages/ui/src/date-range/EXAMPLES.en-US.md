@@ -96,7 +96,7 @@ Panel selections update a draft. When confirmation is required, cancelling keeps
 
 Use `icon` to select and copy text in the input. Open the panel with the icon or keyboard.
 
-<demo src="./__demos__/OpenTriggerTarget.en-US.tsx"></demo>
+<demo src="./__demos__/TriggerTarget.en-US.tsx"></demo>
 
 ## DateRangePicker {#date-range-picker}
 

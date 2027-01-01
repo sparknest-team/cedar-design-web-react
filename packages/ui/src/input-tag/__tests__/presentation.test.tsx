@@ -36,7 +36,7 @@ it("opens by ref and keeps draft edits isolated across cancellation, rejection a
     draft.meta[key][0] = "changed";
     return accept;
   });
-  render(<InputTag ref={ref} editMode="click" defaultValue={[record]} onChange={change} beforeCommit={guard}/>);
+  render(<InputTag ref={ref} editMode="click" defaultValue={[record]} onChange={(val) => change(val)} beforeCommit={guard}/>);
   act(()=>ref.current!.focus());
   expect(document.activeElement).toBe(ref.current!.inputRef);
   await user.type(ref.current!.inputRef!,"Paris{Enter}{Escape}");
@@ -60,7 +60,7 @@ it("opens by ref and keeps draft edits isolated across cancellation, rejection a
 
 it("selects a grouped candidate inside the editor and commits only on confirmation", async () => {
   const user = userEvent.setup(), change = vi.fn();
-  render(<InputTag defaultOpen editMode="click" options={[{isGroup:true,label:"Cities",options:[{value:1,label:"Paris"}]}]} onChange={change}/>);
+  render(<InputTag defaultOpen editMode="click" options={[{isGroup:true,label:"Cities",options:[{value:1,label:"Paris"}]}]} onChange={(val) => change(val)}/>);
   const panel = screen.getByRole("dialog");
   fireEvent.change(within(panel).getByRole("combobox"),{target:{value:"Par"}});
   await user.click(within(panel).getByRole("option",{name:"Paris"}));
@@ -74,7 +74,7 @@ it("ignores queued tag actions after its editor is cancelled", async () => {
   const selected = vi.fn(), removed = vi.fn(), cleared = vi.fn(), pressed = vi.fn(), changed = vi.fn();
   render(<InputTag editMode="click" aria-label="Cities" defaultOpen defaultValue={["Rome"]} options={["Paris"]}
     clearable renderClearIcon={({buttonProps}) => <button {...buttonProps} data-testid="clear-tags">Clear</button>}
-    onSelect={selected} onRemove={removed} onClear={cleared} onPressEnter={pressed} onValueChange={changed}/>);
+    onSelect={selected} onRemove={removed} onClear={cleared} onPressEnter={pressed} onChange={(val) => changed(val)}/>);
   const dialog = screen.getByRole("dialog");
   const input = within(dialog).getByRole("combobox");
   act(() => input.focus());
@@ -140,7 +140,7 @@ it.each([false, true])("ignores queued native tag input after cancellation (cont
 it("keeps the candidate list above confirmation and stages a keyboard selection once", async () => {
   const selected = vi.fn(), changed = vi.fn();
   render(<InputTag editMode="click" aria-label="Cities" defaultOpen defaultValue={["Rome"]}
-    options={["Paris", "Parma"]} onSelect={selected} onValueChange={changed} />);
+    options={["Paris", "Parma"]} onSelect={selected} onChange={(val) => changed(val)} />);
   const dialog = within(screen.getByRole("dialog"));
   const input = dialog.getByRole("combobox");
   act(() => input.focus());

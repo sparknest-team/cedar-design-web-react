@@ -103,21 +103,21 @@ export default function SchedulerEventDialog() {
       </CAlert>
       <CCheckbox
         checked={readOnly}
-        onValueChange={(v) => {
+        onChange={(v) => {
           setReadOnly(v === true);
           dismiss();
         }}
       >
         只读查看
       </CCheckbox>
-      <CCheckbox checked={reject} onValueChange={(v) => setReject(v === true)}>
+      <CCheckbox checked={reject} onChange={(v) => setReject(v === true)}>
         模拟接口保存失败
       </CCheckbox>
       <div>
         <CScheduler
           ref={scheduler}
           value={events}
-          onValueChange={setEvents}
+          onChange={setEvents}
           editable={false}
           readOnly={readOnly}
           defaultDate="2026-09-22"
@@ -159,7 +159,7 @@ export default function SchedulerEventDialog() {
               <CFormItem label="任务名称">
                 <CInput
                   value={draft.title}
-                  onValueChange={(v) =>
+                  onChange={(v) =>
                     setDraft({ ...draft, title: String(v ?? "") })
                   }
                   disabled={disabled}
@@ -173,7 +173,7 @@ export default function SchedulerEventDialog() {
                   valueFormat="Date"
                   showTime={!draft.allDay}
                   disabled={disabled}
-                  onValueChange={(v) =>
+                  onChange={(v) =>
                     setDraft({ ...draft, start: v instanceof Date ? v : undefined })
                   }
                 />
@@ -186,7 +186,7 @@ export default function SchedulerEventDialog() {
                   valueFormat="Date"
                   showTime={!draft.allDay}
                   disabled={disabled}
-                  onValueChange={(v) =>
+                  onChange={(v) =>
                     setDraft({ ...draft, end: v instanceof Date ? v : undefined })
                   }
                 />
@@ -194,7 +194,7 @@ export default function SchedulerEventDialog() {
               <CFormItem label="工作说明">
                 <CTextarea
                   value={draft.description ?? ""}
-                  onValueChange={(v) =>
+                  onChange={(v) =>
                     setDraft({ ...draft, description: String(v ?? "") })
                   }
                   disabled={disabled}

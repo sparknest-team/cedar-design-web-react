@@ -51,18 +51,18 @@ Import `Search`, `SearchProps`, `SearchField`, `SearchResult`, and `SearchInstan
 | `renderAction` | `() => ReactNode` | Customizes the trailing action button (`showAction`) content |
 | `renderButtonContent` | `() => ReactNode` | Customizes the primary search button (`searchButton`) content |
 | `renderButtonIcon` | `() => ReactNode` | Customizes the primary search button (`searchButton`) icon |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Customizes the input clear button |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Customizes the input clear button |
 | `renderRead` | `(scope: { value: string \| null; text: string }) => ReactNode` | Customizes the `readPretty` presentation |
 
 ### Search Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | Receives the proposed query value on update |
+| `onChange` | `(value: string \| null, event?: Event) => void` | Emitted on live query updates (typing, clear, cancel, history selection, or field switch) |
 | `onModelFieldChange` | `(field: string) => void` | Emitted when the active search field changes; clears the query and applies subsequent queries to the selected field |
 | `onModelChange` | `(model: Record<string, unknown>) => void` | Emitted with an updated model copy when `model` and `fields` are configured |
 | `onInput` | `(value: string, event: Event) => void` | Observes processed input events |
-| `onChange` | `(value: string \| null, event: Event) => void` | Observes committed changes (blur/commit, field switch, history selection, or cancel) |
+| `onCommit` | `(value: string \| null, event?: Event) => void` | Observes committed changes on `Enter` or blur |
 | `onSearch` | `(result: SearchResult, event: Event) => void` | Runs after the update commits and receives a `SearchResult` built from the current accepted value along with the originating event. Cancelling, disabling, loading, or unmounting the component discards pending search requests. Closing history or changing search fields also discards interactions with the previous history list |
 | `onCancel` | `(event: Event) => void` | Emitted when the cancel action is clicked, clearing the query and discarding pending search requests |
 | `onClear` | `(event: Event) => void` | Emitted when the input clear button is clicked |
@@ -84,7 +84,6 @@ Import `Search`, `SearchProps`, `SearchField`, `SearchResult`, and `SearchInstan
 ```ts
 import {
   Search,
-  type SearchActionType,
   type SearchEditMode,
   type SearchEmits,
   type SearchExpose,
@@ -100,8 +99,7 @@ import {
 
 ```ts
 export type SearchInstance = SearchExpose
-export type SearchActionType = "search"|"cancel"
-export type SearchShape = ControlShape
+export type SearchShape = "square" | "round"
 export type SearchEditMode = NonNullable<InputProps["editMode"]>
 ```
 
@@ -109,11 +107,11 @@ export type SearchEditMode = NonNullable<InputProps["editMode"]>
 
 Query value precedence is `value` > `model[currentField]` > uncontrolled `defaultValue`. When `model` is supplied with an active field, missing, `null`, or `undefined` entries display as `""`; keep simultaneously bound controlled props consistent in parent state. Active field precedence is `modelField` > `defaultField` > `fields[0]?.value`, and internal state never forcibly overrides controlled props.
 
-`model` is **never mutated in place**. Every logical update emits a shallow-copied object through `onModelChange`, resetting other declared `fields` keys to `undefined` while preserving undeclared properties and writing the query to the active field. Switching fields in the leading selector produces a single `onModelFieldChange(nextField)` → `onValueChange("")` → `onModelChange(nextModel)` → `onChange("", event)` sequence and focuses the input. Parent components may reject controlled proposals: `Enter`, search button clicks, and history selections wait one render commit before reading the actually accepted field, keyword, and `model` to build the `SearchResult` passed to `onSearch`.
+`model` is **never mutated in place**. Every logical update emits a shallow-copied object through `onModelChange`, resetting other declared `fields` keys to `undefined` while preserving undeclared properties and writing the query to the active field. Switching fields in the leading selector produces a single `onModelFieldChange(nextField)` → `onChange("", event)` → `onModelChange(nextModel)` sequence and focuses the input. Parent components may reject controlled proposals: `Enter`, search button clicks, and history selections wait one render commit before reading the actually accepted field, keyword, and `model` to build the `SearchResult` passed to `onSearch`.
 
 `recentSearches` is neither filtered by the current input text nor persisted internally. `SearchResult.recentSearches` emitted to `onSearch` trims whitespace, drops empty strings, deduplicates entries, and caps the list at `maxSearchHistoryCount` (blank queries are not added, and non-finite or negative limits are treated as `0`). Clearing the input does not submit a search; clicking the cancel action (`showAction` with `actionType="cancel"`) proposes `""`, cancels pending search submissions, and fires `onCancel` and `onChange("", event)` without submitting a search.
 
-In direct editing (`editMode="direct"`), typing fires `onInput` before `onValueChange`, while `onChange` fires only when a committed value changes. Activating the clear button emits `onClear` → `onInput` → `onValueChange` (plus `onModelChange` once when `model` and `fields` are active) → `onChange` without triggering `onSearch`. `disabled`, `readOnly`, `readPretty`, and `loading` block search submission, cancel, history selection, and field switching; `disabled` and `readOnly` inherit from `Form`, `FormItem`, and `InputGroup`, and entering a blocked state or unmounting discards pending search submissions.
+In direct editing (`editMode="direct"`), typing fires `onInput` before `onChange`, while `onCommit` fires when a committed value changes on `Enter` or blur. Activating the clear button emits `onClear` → `onInput` → `onChange` (plus `onModelChange` once when `model` and `fields` are active) → `onCommit` without triggering `onSearch`. `disabled`, `readOnly`, `readPretty`, and `loading` block search submission, cancel, history selection, and field switching; `disabled` and `readOnly` inherit from `Form`, `FormItem`, and `InputGroup`, and entering a blocked state or unmounting discards pending search submissions.
 
 ### Appearance and editing modes
 

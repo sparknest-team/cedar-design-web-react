@@ -37,8 +37,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: string) => void` | 选色变更且格式化结果变化时触发，接收格式化后的颜色字符串。 |
-| `onChange` | `(value: string) => void` | 与 `onValueChange` 同步触发，接收格式化后的颜色字符串。 |
+| `onChange` | `(value: string) => void` | 与 `onChange` 同步触发，接收格式化后的颜色字符串。 |
 | `onOpenChange` | `(open: boolean, value: string) => void` | `hideTrigger={false}` 时弹层打开状态变化时触发，接收新的可见状态及当前格式化颜色值。 |
 
 ### ColorPicker Methods
@@ -56,7 +55,6 @@ import {
   type ColorPickerProps,
   type ColorPickerRGB,
   type ColorPickerSlots,
-  type ColorPickerTriggerScope,
   type ColorPickerTriggerSlotProps,
   type ColorPickerVariant,
 } from '@cedar-design/ui-react'
@@ -66,7 +64,6 @@ import {
 export type ColorPickerVariant = (typeof colorPickerVariants)[number]
 export type ColorPickerRGB = ReturnType<typeof import("../_utils/color").hsvToRgb>
 export type ColorPickerHSV = ReturnType<typeof import("../_utils/color").rgbToHsv>
-export type ColorPickerTriggerScope = ColorPickerTriggerSlotProps
 export type ColorPickerInstance = HTMLDivElement | HTMLButtonElement
 ```
 

@@ -53,7 +53,10 @@ const exampleGuides = import.meta.glob<string>("../src/*/EXAMPLES.{zh-CN,en-US}.
 });
 
 const storageKey = "cedar-react-showcase-session-v1";
-const mapleReactBase = "https://maple.show/react";
+const getMapleReactBase = () =>
+  typeof window !== "undefined" && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
+    ? "http://localhost:9994"
+    : "https://maple.show/react";
 
 interface ScenarioTopic {
   id: string;
@@ -465,7 +468,7 @@ function ShowcaseOverviewView({ english }: { english: boolean }) {
               </a>
               <a
                 className="ds-md-link"
-                href={`${mapleReactBase}/${locale}/`}
+                href={`${getMapleReactBase()}/${locale}/`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -508,7 +511,7 @@ function ShowcaseOverviewView({ english }: { english: boolean }) {
               size="sm"
               aria-label={english ? "Walkthrough duration" : "演示时长"}
               options={plans.map(item => ({ label: item.label, value: item.id }))}
-              onValueChange={val => {
+              onChange={val => {
                 if (val === "quick" || val === "standard" || val === "deep") {
                   setPlan(val);
                   persist(val, completed);
@@ -566,7 +569,7 @@ function ShowcaseOverviewView({ english }: { english: boolean }) {
                   value={query}
                   editMode="direct"
                   clearable
-                  onValueChange={val => setQuery(val ?? "")}
+                  onChange={val => setQuery(val ?? "")}
                   placeholder={english ? "e.g. Popup, failure, theme, Table" : "例如：Popup、失败、主题、Table"}
                 />
               </div>
@@ -585,7 +588,7 @@ function ShowcaseOverviewView({ english }: { english: boolean }) {
                       <Checkbox
                         checked={isDone}
                         aria-label={english ? `Completed ${copy.title}` : `已体验${copy.title}`}
-                        onValueChange={checked => toggleCompleted(topic.id, checked === true)}
+                        onChange={checked => toggleCompleted(topic.id, checked === true)}
                       >
                         {english ? "Completed" : "已体验"}
                       </Checkbox>
@@ -646,7 +649,7 @@ function ShowcaseOverviewView({ english }: { english: boolean }) {
 function PlatformComparisonView({ english }: { english: boolean }) {
   const locale = english ? "en-US" : "zh-CN";
   const demoPath = `../src/form/__demos__/FormPlatformPresentation.${locale}.tsx`;
-  const mapleFormUrl = `${mapleReactBase}/${locale}/components/form/`;
+  const mapleFormUrl = `${getMapleReactBase()}/${locale}/components/form/`;
 
   return (
     <>
@@ -760,7 +763,7 @@ function ComponentComparisonView({ english }: { english: boolean }) {
             value={query}
             editMode="direct"
             clearable
-            onValueChange={val => {
+            onChange={val => {
               setQuery(val ?? "");
               setLimit(16);
             }}
@@ -777,7 +780,7 @@ function ComponentComparisonView({ english }: { english: boolean }) {
             value={group}
             editMode="direct"
             options={groupOptions}
-            onValueChange={val => {
+            onChange={val => {
               setGroup(typeof val === "string" && val ? val : "all");
               setLimit(16);
             }}

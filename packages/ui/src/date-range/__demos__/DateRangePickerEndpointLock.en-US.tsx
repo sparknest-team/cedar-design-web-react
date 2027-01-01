@@ -17,10 +17,10 @@ export default function DateRangePickerEndpointLock() {
         the draft.
       </p>
       <CSpace wrap>
-        <CCheckbox checked={lockStart} onValueChange={(next) => setLockStart(next === true)}>
+        <CCheckbox checked={lockStart} onChange={(next) => setLockStart(next === true)}>
           Lock start
         </CCheckbox>
-        <CCheckbox checked={lockEnd} onValueChange={(next) => setLockEnd(next === true)}>
+        <CCheckbox checked={lockEnd} onChange={(next) => setLockEnd(next === true)}>
           Lock end
         </CCheckbox>
       </CSpace>
@@ -29,7 +29,7 @@ export default function DateRangePickerEndpointLock() {
       </CButton>
       <CDateRangePicker
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         disableConfirm={false}
         disabled={[lockStart, lockEnd]}
         onSelect={() => setSelections((count) => count + 1)}

@@ -7,10 +7,10 @@ export default function InteractionStates() {
 
   return <CSpace direction="column" size={16}>
     <CSpace wrap>
-      <CCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>disabled</CCheckbox>
-      <CCheckbox checked={readOnly} onValueChange={next => setReadOnly(next === true)}>readOnly</CCheckbox>
+      <CCheckbox checked={disabled} onChange={next => setDisabled(next === true)}>disabled</CCheckbox>
+      <CCheckbox checked={readOnly} onChange={next => setReadOnly(next === true)}>readOnly</CCheckbox>
     </CSpace>
-    <CRadio modelValue={value} value="design" onValueChange={setValue}
+    <CRadio checked={value} value="design" onChange={setValue}
       disabled={disabled} readOnly={readOnly}>Design</CRadio>
   </CSpace>;
 }

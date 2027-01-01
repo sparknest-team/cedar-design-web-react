@@ -1,7 +1,8 @@
 "use client";
 import { useId, type CSSProperties, type HTMLAttributes, type MouseEvent, type ReactNode, type Ref } from "react";
 import { Button, type ButtonProps } from "../button";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { dialogDefault } from "../locale/defaults/dialog";
 import { MessageIcon } from "../message/MessageIcon";
 import type { DialogAction } from "./useDialogActions";
 
@@ -58,7 +59,7 @@ export function DialogPanel({
   cancelButtonDisabled, confirmButtonLoading, cancelButtonLoading, bodyStyle, bodyClass, footer = true,
   className, ariaLabel, ...attrs
 }: DialogPanelProps & PanelState) {
-  const { t } = useI18n();
+  const { t } = useI18n(dialogDefault);
   const titleId = useId();
   const showFooter = footer && (confirmButton || cancelButton || typeof footer === "function");
   function button(action: "confirm" | "cancel") {

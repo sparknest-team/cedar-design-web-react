@@ -7,13 +7,15 @@ afterEach(cleanup);
 it("keeps a single tab stop and navigates RTL without selecting until activation", () => {
   const change = vi.fn();
   const view = render(
-    <Steps dir="rtl" modelValue={1} changeable onChange={change}>
+    <Steps dir="rtl" value={0} changeable onChange={change}>
       <Step title="First" />
       <Step disabled title="Locked" />
       <Step title="Last" />
     </Steps>,
   );
   const [first, locked, last] = view.getAllByRole("button");
+  expect(first.getAttribute("data-step-index")).toBe("0");
+  expect(first.querySelector(".c-steps-icon")?.textContent).toBe("1");
   first.focus();
   fireEvent.keyDown(first, { key: "ArrowLeft" });
   expect(document.activeElement).toBe(last);
@@ -21,7 +23,7 @@ it("keeps a single tab stop and navigates RTL without selecting until activation
   expect(locked.tabIndex).toBe(-1);
   expect(change).not.toHaveBeenCalled();
   fireEvent.keyDown(last, { key: "Enter" });
-  expect(change.mock.calls[0].slice(0, 2)).toEqual([3, 1]);
+  expect(change.mock.calls[0].slice(0, 2)).toEqual([2, 0]);
   expect(first.getAttribute("aria-current")).toBe("step");
   fireEvent.click(locked);
   expect(change).toHaveBeenCalledTimes(1);
@@ -29,7 +31,7 @@ it("keeps a single tab stop and navigates RTL without selecting until activation
 it("numbers wrapped steps across fragments and decorations and exposes status to renderers", () => {
   const Wrapped = (props: StepProps) => <Step {...props} />;
   const view = render(
-    <Steps defaultValue={2} type="dot" orientation="vertical" errorIcon="!">
+    <Steps defaultValue={1} type="dot" orientation="vertical" errorIcon="!">
       <>
         <Step title="Received" />
         <span>Decoration</span>
@@ -42,14 +44,13 @@ it("numbers wrapped steps across fragments and decorations and exposes status to
   );
   const [first, last] = view.getAllByRole("listitem");
   expect(first.className).toContain("-next-error");
-  expect(last.textContent).toBe("2 error");
+  expect(last.textContent).toBe("1 error");
   expect(last.getAttribute("aria-current")).toBe("step");
   expect(first.querySelector('[class$="-tail"]')).toBeTruthy();
 });
 it.each([false, true])("uses the active step for consecutive activations (controlled=%s)", controlled => {
-  const changed = vi.fn(), proposed = vi.fn();
-  const view = render(<Steps changeable modelValue={controlled ? 1 : undefined}
-    onValueChange={proposed} onChange={changed}>
+  const changed = vi.fn();
+  const view = render(<Steps changeable value={controlled ? 0 : undefined} onChange={changed}>
     <Step title="First" /><Step title="Second" /><Step title="Third" />
   </Steps>);
   const [first, second, third] = view.getAllByRole("button");
@@ -59,9 +60,8 @@ it.each([false, true])("uses the active step for consecutive activations (contro
     fireEvent.keyDown(third, {key:" "});
     fireEvent.click(first);
   });
-  expect(proposed.mock.calls).toEqual(controlled ? [[2],[2],[3]] : [[2],[3],[1]]);
   expect(changed.mock.calls.map(([next, previous]) => [next, previous]))
-    .toEqual(controlled ? [[2,1],[2,1],[3,1]] : [[2,1],[3,2],[1,3]]);
+    .toEqual(controlled ? [[1,0],[1,0],[2,0]] : [[1,0],[2,1],[0,2]]);
   expect(first.getAttribute("aria-current")).toBe("step");
 });
 
@@ -132,21 +132,20 @@ it("updates the root, items and node classes when the prefix changes", () => {
   expect(item.querySelector(".shipment-steps-item-node")).toBeTruthy();
 });
 
-it("publishes the proposed value before the change event without changing an unaccepted model", () => {
+it("publishes the change event without changing an unaccepted model", () => {
   const events: unknown[][] = [];
-  const view = render(<Steps changeable modelValue={1}
-    onValueChange={(value: number) => events.push(["value", value])}
+  const view = render(<Steps changeable value={0}
     onChange={(next, previous, event) => events.push(["change", next, previous, event.type])}>
     <Step title="First" /><Step title="Second" />
   </Steps>);
   const [first,second] = view.getAllByRole("button");
   expect(events).toEqual([]);
   fireEvent.keyDown(second, {key:"Enter"});
-  expect(events).toEqual([["value",2],["change",2,1,"keydown"]]);
+  expect(events).toEqual([["change",1,0,"keydown"]]);
   expect(first.getAttribute("aria-current")).toBe("step");
   expect(second.hasAttribute("aria-current")).toBe(false);
   fireEvent.click(first);
-  expect(events).toHaveLength(2);
+  expect(events).toHaveLength(1);
 });
 
 it("keeps portalled step content independent of tab stops and step selection", () => {

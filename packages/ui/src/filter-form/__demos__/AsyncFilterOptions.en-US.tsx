@@ -72,7 +72,7 @@ export default function AsyncFilterOptions() {
         <CAlert>After loading options asynchronously, use useMemo to update field props.options.</CAlert>
         <CFilterForm
           value={filter}
-          onValueChange={setFilter}
+          onChange={setFilter}
           fields={fields}
           collapsed={false}
           collapsible={false}

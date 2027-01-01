@@ -17,7 +17,11 @@ import type { CascaderAppearance } from "./Cascader";
 import type { CascaderValue } from "./options";
 import { Tag, type TagProps } from "../tag";
 import { presentations } from "./presentations";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { commonDefault } from "../locale/defaults/common";
+import { fieldPresentationDefault } from "../locale/defaults/field-presentation";
+
+const directCascaderLocale = { ...commonDefault, ...fieldPresentationDefault };
 import type { EditorOptions, FieldEditorHandle } from "../_components/FieldEditor";
 
 export type { CascaderTriggerOptions } from "./presentations";
@@ -85,7 +89,7 @@ function DirectMenu({ render, id, commitSelection, canInteract, query, listId, a
 }
 
 export function DirectCascader(props: DirectProps) {
-  const { t } = useI18n();
+  const { t } = useI18n(directCascaderLocale);
   const { feedbackStatus } = useContext(FormFieldContext);
   const { describe } = useFormErrorDescription();
   const referenceNames = { ...props.names, "aria-describedby": describe(props.names["aria-describedby"]) };

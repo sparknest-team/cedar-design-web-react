@@ -6,7 +6,8 @@ Import `Avatar`, `AvatarGroup`, and their types from `@cedar-design/ui-react/ava
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `imageUrl` | Primary avatar image URL. Changing the URL starts a new image loading state. | `string` | - |
+| `imageUrl` | Primary avatar image URL (always a plain string; changing the URL starts a new loading cycle, or omit `imageUrl` when resolving `fileKey`-only records on demand via `resolveUrl`). | `string` | - |
+| `resolveUrl` | Dynamic URL resolver and single 403 refresher for private object storage (OSS / S3 / MinIO presigned URLs or `fileKey`-only records) receiving `{ src }`: resolves on mount (or via `IntersectionObserver` when `lazy` is `true`) while showing the loading placeholder when `imageUrl` is omitted, or paints short-lived `imageUrl` directly and retries once on `<img>` error before entering the error state and firing `onError`. | `(context: { src?: string }) => string \| undefined \| Promise<string \| undefined>` | - |
 | `alt` | Alternative text for the avatar image. | `string` | `""` |
 | `objectFit` | CSS `object-fit` mode for the image. | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `'cover'` |
 | `lazy` | Defers fetching offscreen images when `true`. | `boolean` | `false` |
@@ -36,7 +37,7 @@ Import `Avatar`, `AvatarGroup`, and their types from `@cedar-design/ui-react/ava
 | Callback | Parameters | Description |
 | --- | --- | --- |
 | `onLoad` | `() => void` | Fires when the primary `imageUrl` loads. An image that has already finished loading before React hydration still reports success once. |
-| `onError` | `() => void` | Fires when the primary `imageUrl` fails to load. |
+| `onError` | `() => void` | Fires when the primary image fails to load after exhausting any single `resolveUrl` retry. |
 | `onClick` | `(event: MouseEvent<HTMLDivElement>) => void` | Handles clicks on the avatar and inside its rendered DOM subtree. Actions rendered into a separate portal host can handle their own events. |
 | `onKeyDown` | `(event: KeyboardEvent<HTMLDivElement>) => void` | Handles keyboard events on the avatar and inside its rendered DOM subtree. |
 
@@ -80,10 +81,8 @@ import {
   type AvatarGroupInstance,
   type AvatarGroupProps,
   type AvatarInstance,
-  type AvatarObjectFit,
   type AvatarProps,
   type AvatarShape,
-  type AvatarTriggerType,
 } from '@cedar-design/ui-react'
 ```
 

@@ -105,7 +105,7 @@ export default function CrossPageOrders() {
         <CSwitch
           aria-label="Select current page only"
           value={onlyCurrent}
-          onValueChange={(value) => setOnlyCurrent(value === true)}
+          onChange={(value) => setOnlyCurrent(value === true)}
         />
       </div>
       <CTable

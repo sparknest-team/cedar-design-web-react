@@ -11,7 +11,7 @@ export default function TicketSearchButton() {
     <>
       <CSearch
         value={keyword}
-        onValueChange={setKeyword}
+        onChange={setKeyword}
         searchButton
         buttonText="Search"
         placeholder="Click Search to submit"

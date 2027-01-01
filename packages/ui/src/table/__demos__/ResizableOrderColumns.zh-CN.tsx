@@ -52,29 +52,29 @@ export default function ResizableOrderColumns() {
           variant="enclosed"
           aria-label="table-layout"
           value={layout}
-          onValueChange={(v) => setLayout(v === "auto" ? "auto" : "fixed")}
+          onChange={(v) => setLayout(v === "auto" ? "auto" : "fixed")}
         >
           <CRadio value="fixed">fixed</CRadio>
           <CRadio value="auto">auto</CRadio>
         </CRadioGroup>
-        <CCheckbox checked={fit} onValueChange={(v) => setFit(v === true)}>
+        <CCheckbox checked={fit} onChange={(v) => setFit(v === true)}>
           fit：剩余空间优先给弹性列
         </CCheckbox>
         <CCheckbox
           checked={grouped}
-          onValueChange={(v) => setGrouped(v === true)}
+          onChange={(v) => setGrouped(v === true)}
         >
           分组表头
         </CCheckbox>
         <CCheckbox
           checked={resizable}
-          onValueChange={(v) => setResizable(v === true)}
+          onChange={(v) => setResizable(v === true)}
         >
           拖拽调宽
         </CCheckbox>
         <CCheckbox
           checked={narrow}
-          onValueChange={(v) => setNarrow(v === true)}
+          onChange={(v) => setNarrow(v === true)}
         >
           窄容器
         </CCheckbox>

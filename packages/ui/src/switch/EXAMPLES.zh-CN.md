@@ -1,4 +1,4 @@
-用于两个互斥状态之间的即时切换，支持受控 `value` / `onValueChange`、非受控 `defaultValue` 以及异步切换拦截。
+用于两个互斥状态之间的即时切换，支持受控 `value` / `onChange`、非受控 `defaultValue` 以及异步切换拦截。
 
 ## 基础示例
 

@@ -15,7 +15,7 @@ export default function FormExtra() {
           type="text"
           placeholder="Enter a value"
           value={model.name}
-          onValueChange={name => setModel(previous => ({ ...previous, name: name ?? "" }))}
+          onChange={name => setModel(previous => ({ ...previous, name: name ?? "" }))}
         />
       </CFormItem>
       <CFormItem
@@ -29,7 +29,7 @@ export default function FormExtra() {
           type="text"
           placeholder="Enter a value"
           value={model.post}
-          onValueChange={post => setModel(previous => ({ ...previous, post: post ?? "" }))}
+          onChange={post => setModel(previous => ({ ...previous, post: post ?? "" }))}
         />
       </CFormItem>
     </CForm>

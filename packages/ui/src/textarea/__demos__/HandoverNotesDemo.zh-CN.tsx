@@ -6,7 +6,7 @@ export default function TextareaInteraction() {
     <CSpace direction="column" size="lg" block>
       <CTextarea
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         clearable
         placeholder="输入、换行并失焦以观察事件"
         onInput={(e) => setLatest("input: " + e.currentTarget.value)}

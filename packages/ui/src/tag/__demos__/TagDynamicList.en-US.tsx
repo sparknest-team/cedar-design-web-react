@@ -40,7 +40,7 @@ export default function TagDynamicList() {
           size="xs"
           style={{ width: 90 }}
           value={draft}
-          onValueChange={(next) => setDraft(next ?? "")}
+          onChange={(next) => setDraft(next ?? "")}
           onPressEnter={addTag}
           onBlur={addTag}
         />

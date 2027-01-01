@@ -13,9 +13,9 @@ export default function StepsDescriptions() {
         style={{ marginBottom: 16 }}
         value={status}
         options={statuses}
-        onValueChange={(value) => setStatus(value as StepStatus)}
+        onChange={(value) => setStatus(value as StepStatus)}
       />
-      <CSteps status={status} modelValue={2}>
+      <CSteps status={status} value={1}>
         <CSteps.Step title="Succeeded" />
         <CSteps.Step title="Processing" />
         <CSteps.Step title="Pending" />

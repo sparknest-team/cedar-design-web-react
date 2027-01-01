@@ -47,7 +47,7 @@
 | `renderRead` | `(scope: { value: string \| null; text: string }) => ReactNode` | 自定义阅读态（`readPretty`）展示内容。 |
 | `leading` | `ReactNode` | 字段前侧自定义装饰节点。 |
 | `suffix` | `ReactNode` | 字段后侧自定义装饰节点。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空按钮渲染函数。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清空按钮渲染函数。 |
 
 ### Mention Events
 
@@ -55,8 +55,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | 提及文本更新或清空时触发，接收最新字符串或空值。 |
-| `onChange` | `(value: string \| null) => void` | 与 `onValueChange` 同步触发，接收更新后的字符串或清空值。 |
+| `onChange` | `(value: string \| null) => void` | 与 `onChange` 同步触发，接收更新后的字符串或清空值。 |
 | `onSearch` | `(text: string, prefix: string) => void` | 光标处触发提及搜索时调用，接收查询词与匹配的前缀。 |
 | `onSelect` | `(value: OptionInfo['value']) => void` | 选中并插入某个候选项后触发，接收该候选的值。 |
 | `onKeyDown` | `(event: KeyboardEvent<HTMLInputElement \| HTMLTextAreaElement>) => void` | 按键按下时触发。按 `Enter` 时若回调同步更新了候选列表，会读取原高亮候选项的最新记录；若原候选项被移除或更新后将选中另一项，需再按一次 `Enter` 才会从更新后的列表中选择。输入法组词期间，`Enter` 保留原生的组词确认行为。 |

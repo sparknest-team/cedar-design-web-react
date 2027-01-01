@@ -26,7 +26,7 @@ Choose an axis to compare all its available values side by side while keeping ot
 
 ### Checkable
 
-Set `checkable` to enable click and keyboard (Space / Enter) selection. Manage selection as controlled state via `value` and `onValueChange`, or initialize uncontrolled state with `defaultValue`. Loading tags block selection toggles.
+Set `checkable` to enable click and keyboard (Space / Enter) selection. Manage selection as controlled state via `value` and `onChange`, or initialize uncontrolled state with `defaultValue`. Loading tags block selection toggles.
 
 <demo src="./__demos__/TagControlledCheck.en-US.tsx"></demo>
 

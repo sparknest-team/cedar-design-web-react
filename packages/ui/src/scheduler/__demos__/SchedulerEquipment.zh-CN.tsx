@@ -61,7 +61,7 @@ export default function EquipmentSchedule() {
       </p>
       <CScheduler
         value={events}
-        onValueChange={setEvents}
+        onChange={setEvents}
         resources={devices}
         resourceLabel="设备"
         defaultMode="resource-day"

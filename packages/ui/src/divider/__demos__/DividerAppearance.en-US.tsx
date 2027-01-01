@@ -9,28 +9,28 @@ export default function DividerAppearance() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
         <CCheckbox
           checked={vertical}
-          onValueChange={(value) => setVertical(Boolean(value))}
+          onChange={(value) => setVertical(Boolean(value))}
           style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
         >
           Vertical divider
         </CCheckbox>
         <CCheckbox
           checked={text}
-          onValueChange={(value) => setText(Boolean(value))}
+          onChange={(value) => setText(Boolean(value))}
           style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
         >
           Divider text
         </CCheckbox>
         <CCheckbox
           checked={invisible}
-          onValueChange={(value) => setInvisible(Boolean(value))}
+          onChange={(value) => setInvisible(Boolean(value))}
           style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
         >
           Zero opacity
         </CCheckbox>
         <CCheckbox
           checked={hairline}
-          onValueChange={(value) => setHairline(Boolean(value))}
+          onChange={(value) => setHairline(Boolean(value))}
           style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
         >
           Hairline divider

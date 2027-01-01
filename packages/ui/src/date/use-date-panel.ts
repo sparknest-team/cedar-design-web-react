@@ -1,4 +1,3 @@
-import { cloneEditorValue } from "../_components/clone-editor-value";
 import type { DateTimePickerOptions } from "./DateTimeColumns";
 import { createContext, useContext, useRef, useState } from "react";
 import { normalizeDateRange } from "./normalize-date-range";
@@ -33,10 +32,8 @@ export interface DatePanelOptions extends DateRules {
   defaultPickerValue?: DateSelection;
   previewShortcut?: boolean;
   onSelect?: DateEvent;
-  onValueChange?: (value: DateSelection) => void;
   onChange?: DateEvent;
   onConfirm?: DateEvent;
-  onPickerValueUpdate?: (value: DateSelection) => void;
   onPickerValueChange?: DateEvent;
   onSelectShortcut?: (shortcut: DateShortcut) => void;
 }
@@ -57,7 +54,7 @@ export function useDatePanel(options: DatePanelOptions, canInteract?: () => bool
       options.defaultValue ??
       (options.range || options.multiple ? [] : undefined),
   );
-  const controlled = Object.hasOwn(options, "value");
+  const controlled = options.value !== undefined;
   const disabledParts =
     typeof options.disabled === "boolean" ? undefined : options.disabled;
   const blocked = Boolean(
@@ -92,7 +89,6 @@ export function useDatePanel(options: DatePanelOptions, canInteract?: () => bool
     onSelect: (value) => emit(options.onSelect, value),
     onCommit: (value) => {
       if (!controlled) setLocal(value);
-      options.onValueChange?.(cloneEditorValue(value));
       emit(options.onChange, value);
     },
     onConfirm: (value) => { requireNowConfirmation(false); emit(options.onConfirm, value); },
@@ -110,7 +106,6 @@ export function useDatePanel(options: DatePanelOptions, canInteract?: () => bool
     select: stageSelection,
     onShortcut: (shortcut) => options.onSelectShortcut?.(shortcut),
     onNavigate: (value) => {
-      options.onPickerValueUpdate?.(cloneEditorValue(value));
       emit(options.onPickerValueChange, value);
     },
   });

@@ -7,21 +7,23 @@ const sources = [
 ];
 
 export default function Autoplay() {
-  const [current, setCurrent] = useState(1);
+  const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [changes, setChanges] = useState(0);
 
   return (
     <section className="carousel-autoplay-demo">
-      <CCheckbox checked={playing} onValueChange={v => setPlaying(v === true)}>自动播放</CCheckbox>
-      <p role="status">当前页：{current}；切换次数：{changes}</p>
+      <CCheckbox checked={playing} onChange={v => setPlaying(v === true)}>自动播放</CCheckbox>
+      <p role="status">当前索引：{current}；切换次数：{changes}</p>
       <CCarousel
         value={current}
-        onValueChange={setCurrent}
         height="180px"
         autoPlay={playing ? 2000 : false}
         onFocus={() => setPlaying(false)}
-        onChange={() => setChanges(count => count + 1)}
+        onChange={(next) => {
+          setCurrent(next);
+          setChanges(count => count + 1);
+        }}
       >
         {sources.map((source, index) => (
           <CCarousel.Item key={source}>

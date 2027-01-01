@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import dayjs from "dayjs";
 import { Button } from "../button";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { datePickerDefault } from "../locale/defaults/date-picker";
 import { parseTimeValue } from "../time/time-value";
 import { DateTimeColumns, resolveDateTimeFormat, resolveDefaultDateClock } from "./DateTimeColumns";
 import { currentDateValue } from "./date-current";
@@ -42,7 +43,7 @@ export function DateTimeBar({
   onSelectDate,
   onSelectTime,
 }: DateTimeBarProps) {
-  const { t } = useI18n();
+  const { t } = useI18n(datePickerDefault);
   const dateInputRef = useRef<HTMLInputElement>(null);
   const timeFieldRef = useRef<HTMLDivElement>(null);
   const timeInputRef = useRef<HTMLInputElement>(null);

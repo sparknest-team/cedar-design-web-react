@@ -2,7 +2,8 @@
 import { useLayoutEffect } from "../../_utils/use-layout-effect";
 import { useRef, type MouseEvent } from "react";
 import { beginResizeGesture, cancelResizeGesture } from "../../_utils/resize-gesture";
-import { useI18n } from "../../locale";
+import { useI18n } from "../../locale/runtime";
+import { tableDefault } from "../../locale/defaults/table";
 import type { TableColumnData } from "../types";
 
 interface ResizeProps {
@@ -18,7 +19,7 @@ export function ColumnResizeHandle({column, field, direction, resize, setResizin
   const latest = useRef(resize);
   useLayoutEffect(() => { latest.current = resize; }, [resize]);
   useLayoutEffect(() => () => cancelResizeGesture(gesture), [direction]);
-  const {t} = useI18n();
+  const {t} = useI18n(tableDefault);
   const name = typeof column.title === "string" ? column.title : field;
   const label = t("table.resizeColumn", name);
   function begin(event: MouseEvent<HTMLSpanElement>) {

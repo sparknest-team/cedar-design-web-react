@@ -18,14 +18,14 @@ export default function FormLabelWidths() {
         aria-label="Label width strategy"
         options={choices}
         value={mode}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "auto" || next === "columns" || next === "fixed") setMode(next);
         }}
       />
       <p style={{ margin: 0, overflowWrap: "anywhere" }}>
         Switch label sizing with the same model. Responsive columns stack below 576px; fixed labels use 6rem, with an 8rem override on the contact field.
       </p>
-      <CCheckbox checked={showExtra} onValueChange={next => setShowExtra(next === true)}>
+      <CCheckbox checked={showExtra} onChange={next => setShowExtra(next === true)}>
         Show extra field
       </CCheckbox>
       <label style={{ display: "grid", gap: 4 }}>
@@ -33,7 +33,7 @@ export default function FormLabelWidths() {
         <CInput
           value={customLabel}
           placeholder="Contact details"
-          onValueChange={value => setCustomLabel(value ?? "")}
+          onChange={value => setCustomLabel(value ?? "")}
         />
       </label>
       <CForm
@@ -48,13 +48,13 @@ export default function FormLabelWidths() {
         <CFormItem field="name" label="Name">
           <CInput
             value={model.name}
-            onValueChange={name => setModel(previous => ({ ...previous, name: name ?? "" }))}
+            onChange={name => setModel(previous => ({ ...previous, name: name ?? "" }))}
           />
         </CFormItem>
         <CFormItem field="department" label="Department">
           <CInput
             value={model.department}
-            onValueChange={department => setModel(previous => ({ ...previous, department: department ?? "" }))}
+            onChange={department => setModel(previous => ({ ...previous, department: department ?? "" }))}
           />
         </CFormItem>
         {showExtra && (
@@ -65,7 +65,7 @@ export default function FormLabelWidths() {
           >
             <CInput
               value={model.contact}
-              onValueChange={contact => setModel(previous => ({ ...previous, contact: contact ?? "" }))}
+              onChange={contact => setModel(previous => ({ ...previous, contact: contact ?? "" }))}
             />
           </CFormItem>
         )}

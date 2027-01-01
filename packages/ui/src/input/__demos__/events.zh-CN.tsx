@@ -9,16 +9,16 @@ export default function InputEvents() {
       <CInput
         value={value}
         onInput={() => record("input")}
-        onValueChange={(next) => {
+        onChange={(next) => {
           setValue(next);
-          record("onValueChange");
+          record("onChange");
         }}
         onClear={() => record("clear")}
         onCommit={() => record("onCommit")}
         clearable
         placeholder="输入后尝试清空"
       />
-      <p style={{ margin: 0 }}>输入：input → onValueChange；清空：clear → input → onValueChange → onCommit。</p>
+      <p style={{ margin: 0 }}>输入：input → onChange；清空：clear → input → onChange → onCommit。</p>
       <output>{events.join(" → ") || "等待操作"}</output>
     </div>
   );

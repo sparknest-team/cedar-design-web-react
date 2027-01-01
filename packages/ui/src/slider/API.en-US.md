@@ -63,8 +63,7 @@ When `disabled`, `readOnly`, `status`, or `readPretty` is omitted, the slider in
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: SliderModelValue) => void` | Fired when the committed model value changes. |
-| `onChange` | `(value: SliderModelValue) => void` | Fired after `onValueChange` with the new model value. |
+| `onChange` | `(value: SliderModelValue) => void` | Fired with the new model value. |
 | `onStart` | `() => void` | Reports the beginning of a drag, track click, keyboard step, or numeric input commit. |
 | `onEnd` | `(value: SliderValue) => void` | Fired when an interaction finishes, receiving the last value proposed by that interaction (including when a drag ends because a parent `fieldset` becomes disabled). |
 | `onOpenChange` | `(open: boolean) => void` | Fired when deferred popup visibility changes. |
@@ -90,7 +89,6 @@ import {
   type SliderOrientation,
   type SliderProps,
   type SliderSlots,
-  type SliderTooltipFormatter,
   type SliderTooltipVisibility,
   type SliderValue,
 } from '@cedar-design/ui-react'
@@ -98,7 +96,6 @@ import {
 
 ```ts
 export type SliderOrientation = NonNullable<SliderTrackProps["orientation"]>
-export type SliderTooltipFormatter = NonNullable<SliderTrackProps["formatTooltip"]>
 export type SliderTooltipVisibility = NonNullable<SliderTrackProps["showTooltip"]>
 export type SliderModelValue = SliderValue | [] | null
 ```

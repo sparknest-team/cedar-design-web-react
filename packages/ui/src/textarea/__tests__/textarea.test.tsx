@@ -12,7 +12,7 @@ import { Textarea, type TextareaHandle } from "../index";
 afterEach(cleanup);
 
 it.each(["replace", "lock", "unmount"] as const)("discards a normalized direct edit that changes the textarea (%s)", action => {
-  const update = vi.fn(), change = vi.fn();
+  const change = vi.fn();
   const wordSlice = vi.fn((text: string, limit: number) => {
     flushSync(() => view.rerender(draw(true)));
     return text.slice(0, limit);
@@ -20,11 +20,10 @@ it.each(["replace", "lock", "unmount"] as const)("discards a normalized direct e
   const draw = (changed: boolean) => changed && action === "unmount" ? null : <Textarea
     aria-label="Delivery notes" maxLength={4} wordSlice={wordSlice}
     value={changed && action === "replace" ? "new" : "base"}
-    readOnly={changed && action === "lock"} onValueChange={update} onChange={change} />;
+    readOnly={changed && action === "lock"} onChange={(val) => change(val)} />;
   const view = render(draw(false));
   fireEvent.input(screen.getByRole("textbox", {name: "Delivery notes"}), {target: {value: "excess"}});
   expect(wordSlice).toHaveBeenCalledExactlyOnceWith("excess", 4);
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect(screen.queryByRole<HTMLTextAreaElement>("textbox", {name: "Delivery notes"})?.value)
     .toBe({replace: "new", lock: "base", unmount: undefined}[action]);
@@ -32,7 +31,7 @@ it.each(["replace", "lock", "unmount"] as const)("discards a normalized direct e
 
 it.each([Input, Textarea])("preserves a newer text edit made after a native reset in the same turn", async Field => {
   const change = vi.fn();
-  const view = render(<form><Field defaultValue="Initial" onChange={change} /></form>);
+  const view = render(<form><Field defaultValue="Initial" onChange={(val) => change(val)} /></form>);
   const field = view.getByRole("textbox") as HTMLInputElement | HTMLTextAreaElement;
   fireEvent.change(field, { target: { value: "Before reset" } });
   change.mockClear();
@@ -65,14 +64,14 @@ it("inserts a newline, commits on blur, then clears to the configured empty valu
 
 it("publishes composed text once and protects a read-only value", () => {
   const change = vi.fn();
-  const { rerender } = render(<Textarea onChange={change} />);
+  const { rerender } = render(<Textarea onChange={(val) => change(val)} />);
   const field = screen.getByRole("textbox");
   fireEvent.compositionStart(field);
   fireEvent.change(field, { target: { value: "拼" } });
   expect(change).not.toHaveBeenCalled();
   fireEvent.compositionEnd(field);
   expect(change.mock.calls.map(call => call[0])).toEqual(["拼"]);
-  rerender(<Textarea readOnly value="固定" onChange={change} />);
+  rerender(<Textarea readOnly value="固定" onChange={(val) => change(val)} />);
   fireEvent.change(field, { target: { value: "修改" } });
   expect(change).toHaveBeenCalledTimes(1);
 });
@@ -80,7 +79,7 @@ it("publishes composed text once and protects a read-only value", () => {
 it("keeps multiline popup drafts private until confirmation", async () => {
   const change = vi.fn();
   const user = userEvent.setup();
-  render(<Textarea editMode="click" defaultValue="A" onChange={change} />);
+  render(<Textarea editMode="click" defaultValue="A" onChange={(val) => change(val)} />);
   await user.click(screen.getByRole("button", { name: "A" }));
   const field = screen.getByRole("textbox");
   await user.type(field, "{End}{Enter}B");
@@ -147,7 +146,7 @@ it("leaves the new composition selection alone after a rejected edit", async () 
 
 it("keeps an IME Escape inside the editor and discards the draft on a subsequent Escape", async () => {
   const outer = vi.fn(), changed = vi.fn();
-  render(<div onKeyDown={outer}><Textarea editMode="click" defaultOpen defaultValue="A" onChange={changed} /></div>);
+  render(<div onKeyDown={outer}><Textarea editMode="click" defaultOpen defaultValue="A" onChange={(val) => changed(val)} /></div>);
   const field = screen.getByRole("textbox");
   fireEvent.change(field, { target: { value: "uncommitted" } });
   fireEvent.keyDown(field, { key: "Escape", keyCode: 229 });
@@ -183,7 +182,7 @@ it.each(["ctrlKey", "metaKey"])("commits multiline edits using %s and preserves 
 it("protects native editing and autofill while forwarding textarea metadata from JavaScript callers", () => {
   const paste = vi.fn(), composition = vi.fn(), topInput = vi.fn(), change = vi.fn();
   render(<Textarea rows={3} defaultValue="AB" maxLength={4} name="notes" cols={24} wrap="hard"
-    autoComplete="street-address" onPaste={paste} onCompositionUpdate={composition} onInput={topInput} onChange={change} />);
+    autoComplete="street-address" onPaste={paste} onCompositionUpdate={composition} onInput={topInput} onChange={(val) => change(val)} />);
   const field = screen.getByRole("textbox") as HTMLTextAreaElement;
   expect([field.value, field.rows, field.disabled, field.readOnly]).toEqual(["AB", 3, false, false]);
   expect([field.name, field.cols, field.wrap, field.autocomplete]).toEqual(["notes", 24, "hard", "off"]);
@@ -251,8 +250,8 @@ it("applies independent field and group defaults, with explicit overrides and re
 it("resets text controls through the current external form after its owner is replaced", async () => {
   const change = vi.fn();
   const fields = <>
-    <Input form="parcel-form" aria-label="Recipient" defaultValue="First" onChange={change} />
-    <Textarea form="parcel-form" aria-label="Notes" defaultValue="Initial" onChange={change} />
+    <Input form="parcel-form" aria-label="Recipient" defaultValue="First" onChange={(val) => change(val)} />
+    <Textarea form="parcel-form" aria-label="Notes" defaultValue="Initial" onChange={(val) => change(val)} />
   </>;
   const view = render(<>{fields}{null}</>);
   view.rerender(<>{fields}<form id="parcel-form" key="original" /></>);
@@ -313,7 +312,7 @@ it.each([Input, Textarea])("resets a composing field using the current empty-val
   const change = vi.fn(), commit = vi.fn();
   const draw = (emptyValues: string[], readPretty = false) => <form>
     <Field defaultValue="unset" emptyValues={emptyValues} readPretty={readPretty}
-      renderRead={value => <span>raw={value}</span>} onChange={change} onCommit={commit} />
+      renderRead={value => <span>raw={value}</span>} onChange={(val) => change(val)} onCommit={commit} />
   </form>;
   const view = render(draw([]));
   const input = screen.getByRole<HTMLInputElement | HTMLTextAreaElement>("textbox");
@@ -334,9 +333,8 @@ it.each([Input, Textarea])("resets a composing field using the current empty-val
 
 it("locks the editor body including custom suffix actions while validating a multiline draft", async () => {
   let finish!: (allow: boolean) => void;
-  const update = vi.fn();
   const changed = vi.fn();
-  render(<Textarea defaultOpen editMode="click" defaultValue="Original" onValueChange={update} onChange={changed}
+  render(<Textarea defaultOpen editMode="click" defaultValue="Original" onChange={(val) => changed(val)}
     beforeCommit={() => new Promise<boolean>(resolve => { finish = resolve; })}
     suffix={<button type="button">Insert note</button>} />);
   const field = screen.getByRole("textbox") as HTMLTextAreaElement;
@@ -358,20 +356,17 @@ it("locks the editor body including custom suffix actions while validating a mul
   expect(field.disabled).toBe(false);
   expect(confirm.getAttribute("aria-busy")).not.toBe("true");
   expect(confirm.querySelector(".c-button__loading")).toBeNull();
-  expect(update).not.toHaveBeenCalled();
   expect(changed).not.toHaveBeenCalled();
   fireEvent.keyDown(field, {key: "Enter", ctrlKey: true});
   await act(async () => { finish(true); });
   expect(changed.mock.calls.map(call => call[0])).toEqual(["First\nSecond"]);
-  expect(update).toHaveBeenCalledOnce();
-  expect(update).toHaveBeenCalledBefore(changed);
 });
 
 it("clears the editor draft to its configured empty value and preserves focus", async () => {
   const user = userEvent.setup();
   const change = vi.fn();
   render(<Textarea editMode="click" aria-label="Notes" value="Saved" clearable
-    emptyValue={null} onChange={change} />);
+    emptyValue={null} onChange={(val) => change(val)} />);
   const open = () => user.click(screen.getByRole("button", {name: "Notes"}));
   const clear = () => user.click(screen.getByText("清空", {selector: ".c-button__content"}));
   await open();
@@ -391,7 +386,7 @@ it("clears the editor draft to its configured empty value and preserves focus", 
 
 it("uses defaultValue for footer clear when no emptyValue is configured", () => {
   const change = vi.fn();
-  render(<Textarea editMode="click" defaultOpen value="Saved" defaultValue="Template" clearable onChange={change} />);
+  render(<Textarea editMode="click" defaultOpen value="Saved" defaultValue="Template" clearable onChange={(val) => change(val)} />);
   fireEvent.click(screen.getByText("清空", {selector: ".c-button__content"}));
   expect(screen.getByRole<HTMLTextAreaElement>("textbox").value).toBe("Template");
   expect(change).not.toHaveBeenCalled();
@@ -536,7 +531,7 @@ it("opens the group editor through its handle and selects the entire multiline v
   const instance = createRef<TextareaHandle>(), native = createRef<HTMLTextAreaElement>();
   const change = vi.fn();
   const tree = (readOnly: boolean) => <Input.Group readOnly={readOnly}><Textarea
-    defaultValue={"A\nB"} editMode="click" ref={native} instanceRef={instance} onChange={change} /></Input.Group>;
+    defaultValue={"A\nB"} editMode="click" ref={native} instanceRef={instance} onChange={(val) => change(val)} /></Input.Group>;
   const view = render(tree(true));
   const { focus, select, blur } = instance.current!;
   act(() => focus());
@@ -561,7 +556,7 @@ it("opens the group editor through its handle and selects the entire multiline v
 
 it.each([Input, Textarea])("discards incoming text from a composition cancelled by native reset", async Field => {
   const change = vi.fn(), commit = vi.fn();
-  render(<form><Field defaultValue="Initial" onChange={change} onCommit={commit} /></form>);
+  render(<form><Field defaultValue="Initial" onChange={(val) => change(val)} onCommit={commit} /></form>);
   const field = screen.getByRole<HTMLInputElement | HTMLTextAreaElement>("textbox");
   fireEvent.focus(field);
   fireEvent.compositionStart(field);
@@ -599,7 +594,7 @@ it.each([false, true])("ignores text events queued after cancelling the editor (
   render(<Textarea aria-label="Delivery note" editMode="click" defaultOpen
     open={controlled ? true : undefined} defaultValue="seed" maxLength={4} wordSlice={slice}
     onInput={typed} onPaste={pasted} onKeyDown={keydown} onOpenChange={requested}
-    onCompositionStart={compositionStart} onCompositionEnd={compositionEnd} onValueChange={changed} />);
+    onCompositionStart={compositionStart} onCompositionEnd={compositionEnd} onChange={(val) => changed(val)} />);
   const input = screen.getByRole<HTMLTextAreaElement>("textbox");
   await act(async () => {
     fireEvent.keyDown(input, { key: "Escape" });
@@ -639,7 +634,7 @@ it("discards an active composition when the owner keeps the cancelled editor ope
   const changed = vi.fn();
   const requested = vi.fn();
   render(<Textarea aria-label="Delivery note" editMode="click" open defaultValue="seed"
-    onOpenChange={requested} onCompositionEnd={ended} onValueChange={changed} />);
+    onOpenChange={requested} onCompositionEnd={ended} onChange={(val) => changed(val)} />);
   const old = screen.getByRole<HTMLTextAreaElement>("textbox");
   old.focus();
   fireEvent.compositionStart(old);

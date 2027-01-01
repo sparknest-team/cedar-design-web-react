@@ -36,7 +36,7 @@ export default function FormFieldUpload() {
           size="sm"
           value={editMode}
           editMode="direct"
-          onValueChange={mode => {
+          onChange={mode => {
             if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
           }}
         />
@@ -46,7 +46,7 @@ export default function FormFieldUpload() {
           <CUpload
             autoUpload={false}
             value={model.attachments}
-            onValueChange={attachments => setModel(previous => ({ ...previous, attachments }))}
+            onChange={attachments => setModel(previous => ({ ...previous, attachments }))}
           />
         </CFormItem>
       </CForm>

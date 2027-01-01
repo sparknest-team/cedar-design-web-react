@@ -11,10 +11,10 @@ export default function CaseSensitiveSearch() {
   return (
     <CSpace direction="column">
       <CSpace>
-        <CSwitch aria-label="Match case" value={caseSensitive} onValueChange={next => setCaseSensitive(next === true)} />
+        <CSwitch aria-label="Match case" value={caseSensitive} onChange={next => setCaseSensitive(next === true)} />
         <span>Match case</span>
       </CSpace>
-      <CCascader value={value} onValueChange={setValue} options={options}
+      <CCascader value={value} onChange={setValue} options={options}
         caseSensitive={caseSensitive} filterable placeholder="Input fruit, Fruit, apple or Apple" />
       <p>Retains path label matching. With case sensitivity enabled, entering fruit does not match Fruit.</p>
     </CSpace>

@@ -1,7 +1,7 @@
 import { createRef } from "react";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import Drawer, { type DrawerBeforeClose, type DrawerInstance } from "..";
+import Drawer, { type DrawerInstance, type DrawerProps } from "..";
 
 afterEach(cleanup);
 
@@ -37,7 +37,7 @@ it("sizes the placement axis and keeps title association when the side changes",
 });
 
 it("guards the native confirm event, serializes actions, and honors controlled visibility", async () => {
-  const guard = vi.fn<DrawerBeforeClose>(() => {});
+  const guard = vi.fn<NonNullable<DrawerProps["beforeClose"]>>(() => {});
   const calls: string[] = [];
   render(<Drawer open title="Review" confirmButtonText="Apply" beforeClose={guard}
     onConfirm={event => calls.push(event.type)} onOpenChange={open => calls.push(String(open))}/>);
@@ -54,7 +54,7 @@ it("guards the native confirm event, serializes actions, and honors controlled v
 
 it("requires a backdrop press and lets the instance retire a pending close", async () => {
   const ref = createRef<DrawerInstance>();
-  const guard = vi.fn<DrawerBeforeClose>(() => {});
+  const guard = vi.fn<NonNullable<DrawerProps["beforeClose"]>>(() => {});
   render(<Drawer ref={ref} defaultOpen title="Settings" beforeClose={guard}/>);
   const backdrop = document.querySelector(".c-drawer-overlay")!;
   fireEvent.pointerDown(screen.getByRole("dialog"));

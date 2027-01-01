@@ -6,8 +6,8 @@ Import `Steps` and `Step` (also available as `Steps.Step`) from `@cedar-design/u
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `modelValue` | Controlled active step index, starting at `1`. | `number` | - |
-| `defaultValue` | Initial uncontrolled active step index, starting at `1`. | `number` | `1` |
+| `value` | Controlled 0-based active step index (pass `-1` when no step has started yet). | `number` | - |
+| `defaultValue` | Initial uncontrolled 0-based active step index. | `number` | `0` |
 | `changeable` | Enables interactive step selection. Arrow keys move focus among enabled steps, `Home` and `End` jump to the first and last enabled steps, and `Enter` or `Space` selects the focused step. | `boolean` | `false` |
 | `type` | Visual style of the steps bar. `'arrow'` and `'navigation'` always remain horizontal. | `'default' \| 'arrow' \| 'dot' \| 'navigation'` | `'default'` |
 | `orientation` | Layout axis (`'arrow'` and `'navigation'` stay horizontal regardless of `'vertical'`). | `'horizontal' \| 'vertical'` | `'horizontal'` |
@@ -18,7 +18,7 @@ Import `Steps` and `Step` (also available as `Steps.Step`) from `@cedar-design/u
 
 ### Steps Slots
 
-Renderer functions receive `StepScope`: `{ index: number; status: StepStatus; active: boolean; disabled: boolean }`.
+Renderer functions receive `StepScope`: `{ index: number; status: StepStatus; active: boolean; disabled: boolean }` (`index` is 0-based, while the default numbered circle displays `index + 1`).
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
@@ -30,8 +30,7 @@ Renderer functions receive `StepScope`: `{ index: number; status: StepStatus; ac
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(current: number) => void` | Fired when an enabled step is activated, receiving the next 1-based step index. |
-| `onChange` | `(current: number, previous: number, event: Event) => void` | Fired after `onValueChange`, receiving the next step index, previous step index, and native `Event`. |
+| `onChange` | `(index: number, previousIndex: number, event: Event) => void` | Fired when an enabled step is activated, receiving the 0-based next step index, previous step index, and native `Event`. |
 
 ### Steps Methods
 
@@ -90,7 +89,7 @@ export type StepInstance = HTMLDivElement
 
 `Steps` inherits `dir` from `ConfigProvider` or the nearest DOM `dir="ltr"` / `dir="rtl"` ancestor, including runtime updates. Horizontal steps, connector lines, and directional arrows follow the active reading direction, whereas vertical steps (`orientation="vertical"`) always flow top to bottom. Step numbers, progress statuses, and custom icon content retain their meaning.
 
-When `changeable` is enabled, `ArrowLeft` and `ArrowRight` move focus across enabled steps along the reading direction (`ArrowUp` and `ArrowDown` when vertical); `Home` and `End` jump to the first and last enabled steps while skipping `disabled` items. `Enter` or `Space` activates the focused step (`onValueChange` and `onChange`); moving focus alone or switching reading direction never changes step progress.
+When `changeable` is enabled, `ArrowLeft` and `ArrowRight` move focus across enabled steps along the reading direction (`ArrowUp` and `ArrowDown` when vertical); `Home` and `End` jump to the first and last enabled steps while skipping `disabled` items. `Enter` or `Space` activates the focused step (`onChange`); moving focus alone or switching reading direction never changes step progress.
 
 ## CSS Variables
 

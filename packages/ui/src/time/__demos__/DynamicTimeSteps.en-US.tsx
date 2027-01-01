@@ -23,16 +23,16 @@ export default function DynamicTimeSteps() {
 
   return (
     <CSpace className="time-step-demo" direction="column" size={12} style={{ width: "100%" }}>
-      <CCheckbox checked={fiveHours} onValueChange={(next) => setFiveHours(next === true)}>
+      <CCheckbox checked={fiveHours} onChange={(next) => setFiveHours(next === true)}>
         12-hour display + 5-hour step
       </CCheckbox>
-      <CCheckbox checked={coarse} onValueChange={(next) => setCoarse(next === true)}>
+      <CCheckbox checked={coarse} onChange={(next) => setCoarse(next === true)}>
         Switch to 30-minute step
       </CCheckbox>
-      <CCheckbox checked={blockAfternoon} onValueChange={(next) => setBlockAfternoon(next === true)}>
+      <CCheckbox checked={blockAfternoon} onChange={(next) => setBlockAfternoon(next === true)}>
         Disable 15:00 (03 PM)
       </CCheckbox>
-      <CCheckbox checked={accept} onValueChange={(next) => setAccept(next === true)}>
+      <CCheckbox checked={accept} onChange={(next) => setAccept(next === true)}>
         Parent accepts updates
       </CCheckbox>
       <p>Confirmation validates against the current step. Changing the rule preserves the submitted value.</p>
@@ -44,7 +44,7 @@ export default function DynamicTimeSteps() {
         step={step}
         disabledHours={disabledHours}
         style={{ width: "100%", maxWidth: 360 }}
-        onValueChange={update}
+        onChange={update}
       />
       <span>{String(value ?? "")}</span>
       <span role="status">Proposed changes: {proposals}</span>

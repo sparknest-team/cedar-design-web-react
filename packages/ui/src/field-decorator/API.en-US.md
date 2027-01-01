@@ -53,9 +53,7 @@ A composite control can supply its own accessible name—for example, `Date` use
 import {
   FieldDecorator,
   type FieldDecoratorInstance,
-  type FieldDecoratorLoadingMode,
   type FieldDecoratorLoadingProps,
-  type FieldDecoratorOpenTriggerTarget,
   type FieldDecoratorProps,
   type FieldDecoratorSize,
   type FieldDecoratorVariant,
@@ -63,11 +61,9 @@ import {
 ```
 
 ```ts
-export type FieldDecoratorLoadingMode = (typeof fieldLoadingModes)[number]
 export type FieldDecoratorVariant = NonNullable<InputProps["variant"]>
 export type FieldDecoratorSize = NonNullable<InputProps["size"]>
 export type FieldDecoratorInstance = HTMLElement
-export type FieldDecoratorOpenTriggerTarget = "field" | "icon"
 ```
 
 ## CSS Variables

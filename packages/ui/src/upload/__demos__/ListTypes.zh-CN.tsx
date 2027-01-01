@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { UploadFileItem, UploadListType } from "@cedar-design/ui-react/upload";
+import type { UploadFileItem, UploadProps } from "@cedar-design/ui-react/upload";
 
 const sampleUrl =
   "data:image/svg+xml," +
@@ -20,7 +20,7 @@ const initialFiles: UploadFileItem[] = [
 
 export default function ListTypes() {
   const [files, setFiles] = useState<UploadFileItem[]>(initialFiles);
-  const [listType, setListType] = useState<UploadListType>("picture");
+  const [listType, setListType] = useState<NonNullable<UploadProps["listType"]>>("picture");
 
   return (
     <CSpace className="upload-list-type-demo" direction="column">
@@ -28,7 +28,7 @@ export default function ListTypes() {
         <CFormItem label="列表类型">
           <CRadioGroup
             value={listType}
-            onValueChange={(next) => setListType(next as UploadListType)}
+            onChange={(next) => setListType(next as NonNullable<UploadProps["listType"]>)}
             aria-label="列表类型"
           >
             <CRadio value="text">text</CRadio>
@@ -40,7 +40,7 @@ export default function ListTypes() {
       <p>切换列表类型时保留同一份文件列表。可添加、删除图片后再次切换，预览功能保持可用。</p>
       <CUpload
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         listType={listType}
         accept="image/*"
         multiple

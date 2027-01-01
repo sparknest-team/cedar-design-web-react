@@ -1,4 +1,4 @@
-Select a single value or a numeric range within finite bounds, supporting controlled state via `value` and `onValueChange`.
+Select a single value or a numeric range within finite bounds, supporting controlled state via `value` and `onChange`.
 
 In a native `dir="auto"` or `<bdi>` scope, changes to text direction automatically update thumb positioning and Left/Right arrow-key behavior. Horizontal sliders also follow the reading direction of their host ShadowRoot or ancestor container.
 
@@ -52,12 +52,12 @@ Combine `step`, `marks`, `showTicks`, and `showInput` for stepped keyboard navig
 
 ### Controlled Range
 
-In controlled mode, thumb positions update only when the parent accepts proposals via `value` and `onValueChange`; `range` mode keeps both endpoints ordered without crossing.
+In controlled mode, thumb positions update only when the parent accepts proposals via `value` and `onChange`; `range` mode keeps both endpoints ordered without crossing.
 
 <demo src="./__demos__/ControlledRange.en-US.tsx"></demo>
 
 ### Canceled pointer interactions
 
-Every accepted pointer `onStart` pairs with a single `onEnd`, including gestures interrupted by `disabled`, `readOnly`, bound/step/orientation changes, pointer-capture loss, window blur, or unmount. `onEnd` receives the final proposal from that gesture (or the initial value if no change was proposed) without rolling back earlier `onValueChange` calls or manufacturing extra updates.
+Every accepted pointer `onStart` pairs with a single `onEnd`, including gestures interrupted by `disabled`, `readOnly`, bound/step/orientation changes, pointer-capture loss, window blur, or unmount. `onEnd` receives the final proposal from that gesture (or the initial value if no change was proposed) without rolling back earlier `onChange` calls or manufacturing extra updates.
 
 <demo src="./__demos__/InteractionSession.en-US.tsx"></demo>

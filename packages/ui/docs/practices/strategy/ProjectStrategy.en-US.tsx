@@ -79,7 +79,7 @@ export default function ProjectStrategy() {
         <CSwitch
           aria-label={`Enable ${String(record.name ?? "")}`}
           value={Boolean(record.enabled)}
-          onValueChange={(v) => toggleRule(record as PolicyRule, Boolean(v))}
+          onChange={(v) => toggleRule(record as PolicyRule, Boolean(v))}
         />
       ),
     },
@@ -145,7 +145,7 @@ export default function ProjectStrategy() {
               aria-label="Threshold Expression"
               value={editForm.threshold}
               placeholder="Enter new threshold expression"
-              onValueChange={(val) => setEditForm({ ...editForm, threshold: val ?? "" })}
+              onChange={(val) => setEditForm({ ...editForm, threshold: val ?? "" })}
             />
           </CFormItem>
         </CForm>

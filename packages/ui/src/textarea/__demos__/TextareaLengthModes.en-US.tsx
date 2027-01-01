@@ -12,7 +12,7 @@ export default function DemoTextareaLengthModes() {
       </p>
       <CTextarea
         value={limited}
-        onValueChange={(next) => setLimited(next ?? "")}
+        onChange={(next) => setLimited(next ?? "")}
         placeholder="exceeds 10 characters are truncated"
         maxLength={10}
         clearable
@@ -20,7 +20,7 @@ export default function DemoTextareaLengthModes() {
       />
       <CTextarea
         value={errorOnly}
-        onValueChange={(next) => setErrorOnly(next ?? "")}
+        onChange={(next) => setErrorOnly(next ?? "")}
         placeholder="exceeds 10 characters: retain input and show an error"
         maxLength={{ length: 10, errorOnly: true }}
         clearable

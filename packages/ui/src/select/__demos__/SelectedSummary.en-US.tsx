@@ -8,7 +8,7 @@ export default function SelectedSummary() {
       style={{ width: 320 }}
       placeholder="Please select ..."
       value={value}
-      onValueChange={(next) => setValue(typeof next === "string" ? next : "")}
+      onChange={(next) => setValue(typeof next === "string" ? next : "")}
       renderLabel={(data) => (
         <span>
           <CIconPlus aria-hidden="true" />

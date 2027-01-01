@@ -16,7 +16,7 @@ export default function SelectSingleConfirmation() {
         value={immediate}
         options={options}
         editMode="click"
-        onValueChange={next => setImmediate(typeof next === "string" ? next : "")}
+        onChange={next => setImmediate(typeof next === "string" ? next : "")}
       />
       <p>确认后生效: {confirmed}</p>
       <CSelect
@@ -25,7 +25,7 @@ export default function SelectSingleConfirmation() {
         options={options}
         editMode="click"
         needConfirm
-        onValueChange={next => setConfirmed(typeof next === "string" ? next : "")}
+        onChange={next => setConfirmed(typeof next === "string" ? next : "")}
       />
     </CSpace>
   );

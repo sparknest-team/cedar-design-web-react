@@ -29,7 +29,7 @@ Inherits all props from `Typography Shared Text Props`, `Typography Shared Rende
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `heading` | Heading level from `1` to `6`, rendering `<h1>` through `<h6>` (`TypographyHeadingLevel`). | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` |
+| `heading` | Heading level from `1` to `6`, rendering `<h1>` through `<h6>`. | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` |
 
 ### TypographyTitle Methods
 
@@ -42,7 +42,7 @@ Inherits all props from `Typography Shared Text Props`, `Typography Shared Rende
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
 | `blockquote` | Render the paragraph as a `<blockquote>` element. | `boolean` | `false` |
-| `spacing` | Paragraph line/block spacing mode (`TypographyParagraphSpacing`). | `'default' \| 'close'` | `'default'` |
+| `spacing` | Paragraph line/block spacing mode. | `'default' \| 'close'` | `'default'` |
 
 ### TypographyParagraph Methods
 
@@ -111,15 +111,12 @@ import {
   TypographyParagraph,
   Typography,
   typographyEmits,
-  type TypographyBaseProps,
   type TypographyContentSlots,
   type TypographyEllipsisConfig,
   type TypographyEmits,
-  type TypographyHeadingLevel,
   type TypographyInstance,
   type TypographyParagraphInstance,
   type TypographyParagraphProps,
-  type TypographyParagraphSpacing,
   type TypographyProps,
   type TypographySlots,
   type TypographyTextInstance,
@@ -130,9 +127,6 @@ import {
 ```
 
 ```ts
-export type TypographyHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
-export type TypographyParagraphSpacing = "default" | "close"
-export type TypographyTextProps = TypographyBaseProps
 export type TypographyInstance = HTMLElement
 export type TypographyTextInstance = HTMLSpanElement | HTMLDivElement
 export type TypographyTitleInstance = HTMLHeadingElement

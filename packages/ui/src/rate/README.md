@@ -7,7 +7,7 @@ export default function DeliveryRating() {
   const id = useId();
   const [score, setScore] = useState<number | null>(2.5);
   return <CFormItem label="配送评分" htmlFor={id}>
-    <CRate id={id} allowHalf clearable value={score} onValueChange={setScore} />
+    <CRate id={id} allowHalf clearable value={score} onChange={setScore} />
   </CFormItem>;
 }
 ```
@@ -26,6 +26,6 @@ export default function DeliveryRating() {
 
 [自定义评分符号](__demos__/RateAppearanceDemo.zh-CN.tsx) · [十分制评分](__demos__/RateRulesDemo.zh-CN.tsx)
 
-受控模式下，用 `onValueChange` 更新绑定值。它会在 `onChange` 之前收到本次操作提出的新值。
+受控模式下，用 `onChange` 更新绑定值。它会在 `onChange` 之前收到本次操作提出的新值。
 
 [API 参考](API.zh-CN.md)

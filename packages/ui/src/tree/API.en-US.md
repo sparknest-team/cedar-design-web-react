@@ -1,6 +1,6 @@
 ## API
 
-Import `Tree` and public types (`TreeProps`, `TreeInstance`, `TreeNodeData`, `TreeFieldNames`, `TreeNodeStatus`, `TreeNodeValue`, `TreeFilterNode`, `TreeLoadMore`, `TreeSelectableType`, `TreeCheckableType`, `TreeCheckedStrategy`, `TreeDropPosition`) from `@cedar-design/ui-react/tree`. Load `@cedar-design/ui-react/tree/style` for on-demand styles.
+Import `Tree` and public types (`TreeProps`, `TreeInstance`, `TreeNodeData`, `TreeFieldNames`, `TreeNodeStatus`, `TreeNodeValue`, `TreeLoadMore`, `TreeDropPosition`) from `@cedar-design/ui-react/tree`. Load `@cedar-design/ui-react/tree/style` for on-demand styles.
 
 `Activity` suspension retires pending node loads and ignores retained expand actions until the tree is visible again. After restoration, a new expansion can load the node. Late failures from a retired load do not report an error for the restored tree.
 
@@ -19,20 +19,20 @@ The root container also accepts native `HTMLAttributes<HTMLDivElement>` attribut
 | `virtualListProps` | Virtual scrolling options; item identity (`itemKey`) is managed internally by the tree. | `Omit<ListVirtualListProps, 'itemKey'>` | `-` |
 | `loadMore` | Asynchronously load children for a non-leaf node (`TreeLoadMore`); leaf status is determined by `isLeaf` when `loadMore` is supplied. | `(node: TreeNodeData) => Promise<void>` | `-` |
 | `searchValue` | Active search query matched case-insensitively against node labels (retaining ancestor paths). | `string` | `''` |
-| `filterTreeNode` | Predicate for filtering visible nodes (`TreeFilterNode`), retaining matching nodes and their ancestors. | `(node: TreeNodeData) => boolean` | `-` |
-| `selectable` | Enable node selection globally or via a per-node predicate (`TreeSelectableType`). | `boolean \| ((node: TreeNodeData, info: { level: number; isLeaf: boolean }) => boolean)` | `true` |
+| `filterTreeNode` | Predicate for filtering visible nodes, retaining matching nodes and their ancestors. | `(node: TreeNodeData) => boolean` | `-` |
+| `selectable` | Enable node selection globally or via a per-node predicate. | `boolean \| ((node: TreeNodeData, info: { level: number; isLeaf: boolean }) => boolean)` | `true` |
 | `multiple` | Allow selecting multiple nodes. | `boolean` | `false` |
 | `selectedValues` | Controlled selected node keys. | `TreeNodeValue[]` | `-` |
 | `defaultSelectedValues` | Initial selected node keys in uncontrolled mode. | `TreeNodeValue[]` | `[]` |
 | `disableSelectActionOnly` | Retain normal node styling when `selectable` is disabled on a node. | `boolean` | `false` |
 | `actionOnNodeClick` | Set `'expand'` to toggle a branch when clicking its node row. | `'expand'` | `-` |
-| `checkable` | Render checkboxes globally or via a per-node predicate (`TreeCheckableType`). | `boolean \| ((node: TreeNodeData, info: { level: number; isLeaf: boolean }) => boolean)` | `false` |
+| `checkable` | Render checkboxes globally or via a per-node predicate. | `boolean \| ((node: TreeNodeData, info: { level: number; isLeaf: boolean }) => boolean)` | `false` |
 | `checkedValues` | Controlled checked node keys. | `TreeNodeValue[]` | `-` |
 | `defaultCheckedValues` | Initial checked node keys in uncontrolled mode. | `TreeNodeValue[]` | `[]` |
 | `halfCheckedValues` | Controlled half-checked node keys when `checkStrictly` is `true`. | `TreeNodeValue[]` | `-` |
 | `checkStrictly` | Check parent and child nodes independently without cascade propagation. | `boolean` | `false` |
 | `onlyCheckLeaf` | Derive initial or synchronized parent check states from leaf nodes only. | `boolean` | `false` |
-| `checkedStrategy` | Strategy for reported checked keys (`TreeCheckedStrategy`): `'all'`, `'parent'`, or `'child'`. | `'all' \| 'parent' \| 'child'` | `'all'` |
+| `checkedStrategy` | Strategy for reported checked keys: `'all'`, `'parent'`, or `'child'`. | `'all' \| 'parent' \| 'child'` | `'all'` |
 | `expandedValues` | Controlled expanded node keys. | `TreeNodeValue[]` | `-` |
 | `defaultExpandedValues` | Initial expanded node keys in uncontrolled mode. | `TreeNodeValue[]` | `-` |
 | `defaultExpandAll` | Expand all branches with child nodes during initialization when `defaultExpandedValues` is omitted. | `boolean` | `true` |
@@ -80,7 +80,7 @@ Access `TreeInstance` via `ref`. In controlled mode, imperative mutation methods
 | `selectAll` | `(selected?: boolean) => void` | Request selecting or deselecting all selectable nodes (selects the first selectable node in single-select mode; `selected` defaults to `true`). |
 | `expandNode` | `(keys: TreeNodeValue \| TreeNodeValue[], expanded?: boolean) => void` | Request expanding or collapsing specific branches (`expanded` defaults to `true`); opens only branches whose child data array is already available (use a branch's expander to trigger `loadMore`). |
 | `expandAll` | `(expanded?: boolean) => void` | Request expanding or collapsing all branches whose child data is already available (`expanded` defaults to `true`). |
-| `getCheckedNodes` | `(options?: { checkedStrategy?: TreeCheckedStrategy; includeHalfChecked?: boolean }) => TreeNodeData[]` | Read checked original `TreeNodeData` records, optionally overriding `checkedStrategy` or appending half-checked nodes. |
+| `getCheckedNodes` | `(options?: { checkedStrategy?: 'all' \| 'parent' \| 'child'; includeHalfChecked?: boolean }) => TreeNodeData[]` | Read checked original `TreeNodeData` records, optionally overriding `checkedStrategy` or appending half-checked nodes. |
 | `getHalfCheckedNodes` | `() => TreeNodeData[]` | Read half-checked original `TreeNodeData` records. |
 | `getSelectedNodes` | `() => TreeNodeData[]` | Read selected original `TreeNodeData` records. |
 | `getExpandedNodes` | `() => TreeNodeData[]` | Read expanded original `TreeNodeData` records. |
@@ -117,18 +117,14 @@ Per-node renderers receive `TreeNodeStatus` (`{ loading, checked, selected, inde
 ```ts
 import {
   Tree,
-  type TreeCheckableType,
-  type TreeCheckedStrategy,
   type TreeDropPosition,
   type TreeFieldNames,
-  type TreeFilterNode,
   type TreeInstance,
   type TreeLoadMore,
   type TreeNodeData,
   type TreeNodeStatus,
   type TreeNodeValue,
   type TreeProps,
-  type TreeSelectableType,
 } from '@cedar-design/ui-react'
 ```
 
@@ -136,10 +132,6 @@ import {
 export type TreeNodeValue = string | number
 export type TreeFieldNames = Partial<Record<"value" | "label" | "children" | "disabled" | "isLeaf" | "disableCheckbox" | "checkable" | "icon", string>>
 export type TreeLoadMore = (node: TreeNodeData) => Promise<void>
-export type TreeFilterNode = (node: TreeNodeData) => boolean
-export type TreeSelectableType = boolean | ((node: TreeNodeData, info: { level: number
-export type TreeCheckableType = TreeSelectableType
-export type TreeCheckedStrategy = "all" | "parent" | "child"
 export type TreeDropPosition = -1 | 0 | 1
 ```
 

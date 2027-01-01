@@ -22,7 +22,7 @@ it.each([
     editMode="direct" modelEvent="input" aria-label="Shipment quantity"
     value={changed && action === "replace" ? 8 : 2}
     readOnly={changed && action === "lock"} {...{[callback]: transform}}
-    onValueChange={change} onInput={input} onCommit={commit} />;
+    onChange={(val) => change(val)} onInput={input} onCommit={commit} />;
   const view = render(draw(false));
   fireEvent.change(screen.getByRole("spinbutton", {name: "Shipment quantity"}), {target: {value: "11"}});
   expect(transform).toHaveBeenCalledWith("11");
@@ -36,7 +36,7 @@ it.each([
 it("preserves intermediate text and parses once per edit, including a trailing decimal separator", () => {
   const parser = vi.fn((s:string) => s.replace(/^¥/,""));
   const change = vi.fn(), commit = vi.fn();
-  render(<NumberField defaultValue={2} parser={parser} formatter={s=>"¥"+s} onChange={change} onCommit={commit}/>);
+  render(<NumberField defaultValue={2} parser={parser} formatter={s=>"¥"+s} onChange={(val) => change(val)} onCommit={commit}/>);
   const field = screen.getByRole("spinbutton") as HTMLInputElement;
   fireEvent.change(field,{target:{value:"¥-"}});
   expect(field.value).toBe("¥-");
@@ -53,7 +53,7 @@ it("clamps again after decimal rounding and keeps the exact bounded value visibl
   const {rerender} = render(<NumberField value={0.1} max={0.15} step={0.1} precision={1}/>);
   const field = screen.getByRole("spinbutton") as HTMLInputElement;
   const change = vi.fn();
-  rerender(<NumberField value={0.1} max={0.15} step={0.1} precision={1} onChange={change}/>);
+  rerender(<NumberField value={0.1} max={0.15} step={0.1} precision={1} onChange={(val) => change(val)}/>);
   fireEvent.keyDown(field,{key:"ArrowUp"});
   expect(change.mock.calls[0]?.[0]).toBe(0.15);
   expect(field.value).toBe("0.1");
@@ -74,7 +74,7 @@ it("queues blur during an input guard and rechecks the clamped commit", async ()
   const resolvers: ((allowed?:boolean)=>void)[] = [];
   const guard = vi.fn((_payload:unknown, done:(allowed?:boolean)=>void) => { resolvers.push(done); });
   const change = vi.fn(), commit = vi.fn();
-  render(<NumberField defaultValue={2} modelEvent="input" max={10} beforeCommit={guard} onChange={change} onCommit={commit}/>);
+  render(<NumberField defaultValue={2} modelEvent="input" max={10} beforeCommit={guard} onChange={(val) => change(val)} onCommit={commit}/>);
   const field = screen.getByRole("spinbutton") as HTMLInputElement;
   fireEvent.change(field,{target:{value:"20"}});
   fireEvent.blur(field);
@@ -90,11 +90,11 @@ it("aborts a pending commit when the owner replaces the value", async () => {
   let signal: AbortSignal | undefined;
   const guard = (_payload:unknown, done:()=>void, ctx:{signal:AbortSignal}) => {release=done;signal=ctx.signal;};
   const change = vi.fn();
-  const v = render(<NumberField value={1} beforeCommit={guard} onChange={change}/>);
+  const v = render(<NumberField value={1} beforeCommit={guard} onChange={(val) => change(val)}/>);
   const field = screen.getByRole("spinbutton") as HTMLInputElement;
   fireEvent.change(field,{target:{value:"3"}});
   fireEvent.blur(field);
-  v.rerender(<NumberField value={4} beforeCommit={guard} onChange={change}/>);
+  v.rerender(<NumberField value={4} beforeCommit={guard} onChange={(val) => change(val)}/>);
   expect(signal?.aborted).toBe(true);
   await act(async () => release?.());
   await waitFor(()=>expect(field.value).toBe("4"));
@@ -104,7 +104,7 @@ it("aborts a pending commit when the owner replaces the value", async () => {
 it("keeps composition text private and preserves the native buffer across owner updates", () => {
   const parser = vi.fn((text:string) => text.replace("三","3"));
   const change = vi.fn();
-  const tree = (value:number) => <NumberField value={value} modelEvent="input" parser={parser} onChange={change}/>;
+  const tree = (value:number) => <NumberField value={value} modelEvent="input" parser={parser} onChange={(val) => change(val)}/>;
   const view = render(tree(2));
   const field = screen.getByRole("spinbutton") as HTMLInputElement;
   fireEvent.compositionStart(field);
@@ -129,7 +129,7 @@ it.each(["fieldset", "readOnly"] as const)("discards a composition interrupted b
   const change = vi.fn(), parser = vi.fn((text: string) => text);
   const draw = (locked: boolean) => <fieldset disabled={locked && lock === "fieldset"}>
     <InputNumber defaultValue={5} modelEvent="input" readOnly={locked && lock === "readOnly"}
-      parser={parser} onValueChange={change} />
+      parser={parser} onChange={(val) => change(val)} />
   </fieldset>;
   const view = render(draw(false));
   const input = screen.getByRole<HTMLInputElement>("spinbutton");
@@ -155,7 +155,7 @@ it.each(["fieldset", "readOnly"] as const)("discards a composition interrupted b
 it("parses a composed numeral once across repeated trailing input events", () => {
   const parser = vi.fn((text: string) => text.replace("三", "3"));
   const change = vi.fn();
-  render(<NumberField defaultValue={1} modelEvent="input" parser={parser} onChange={change}/>);
+  render(<NumberField defaultValue={1} modelEvent="input" parser={parser} onChange={(val) => change(val)}/>);
   const field = screen.getByRole("spinbutton");
   fireEvent.compositionStart(field);
   fireEvent.compositionEnd(field, { target: { value: "三" } });
@@ -177,7 +177,7 @@ it("cancels pending edits when the empty-value policy changes but keeps equivale
   };
   const change = vi.fn();
   const field = (emptyValues: number[]) => <InputNumber editMode="direct" value={2}
-    emptyValues={emptyValues} beforeCommit={guard} onChange={change} />;
+    emptyValues={emptyValues} beforeCommit={guard} onChange={(val) => change(val)} />;
   const policy = [0, 2];
   const view = render(field(policy));
   const input = screen.getByRole<HTMLInputElement>("spinbutton");

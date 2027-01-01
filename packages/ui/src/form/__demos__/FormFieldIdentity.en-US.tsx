@@ -45,7 +45,7 @@ export default function FormFieldIdentity() {
           { label: "Bind B", value: "b" },
           { label: "Unbind", value: "" },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "a" || next === "b" || next === "") setField(next);
         }}
       />
@@ -72,7 +72,7 @@ export default function FormFieldIdentity() {
               id={id}
               value={model[field]}
               editMode="direct"
-              onValueChange={value => setModel(previous => ({ ...previous, [field]: value ?? "" }))}
+              onChange={value => setModel(previous => ({ ...previous, [field]: value ?? "" }))}
             />
           ) : (
             <span>No bound field</span>

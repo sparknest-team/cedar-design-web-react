@@ -1,7 +1,8 @@
 "use client";
 import { forwardRef, useContext, useId, type Ref } from "react";
 import { useConfig } from "../config-provider/context";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { colorPickerDefault } from "../locale/defaults/color-picker";
 import { FormFieldContext, useFormErrorDescription, useFormField } from "../form/context";
 import { InputGroupContext } from "../input/context";
 import { Trigger } from "../trigger";
@@ -10,7 +11,7 @@ import { ColorPanel } from "./ColorPanel";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { colorPickerProps, type ColorPickerInstance, type ColorPickerProps } from "./props";
 
-const PickerControl = forwardRef<ColorPickerInstance, ColorPickerProps>(function PickerControl({ value, defaultValue, format, onValueChange, onChange, onOpenChange, disabled,
+const PickerControl = forwardRef<ColorPickerInstance, ColorPickerProps>(function PickerControl({ value, defaultValue, format, onChange, onOpenChange, disabled,
   disabledAlpha, showHistory, showPreset, presetColors, historyColors, hideTrigger = true, triggerProps,
   size, variant, status, showText, children, className, id, ...attrs }, ref) {
   const group = useContext(InputGroupContext);
@@ -18,13 +19,13 @@ const PickerControl = forwardRef<ColorPickerInstance, ColorPickerProps>(function
   const { describe } = useFormErrorDescription();
   const actionId = useId();
   const prefix = (useConfig().prefixCls ?? "c") + "-color-picker";
-  const { colorPicker: labels } = useI18n().i18nMessage;
+  const { colorPicker: labels } = useI18n(colorPickerDefault).i18nMessage;
   const blocked = Boolean((disabled ?? settings.disabled) || group?.disabled);
   const resolvedSize = size ?? group?.size ?? settings.size ?? "md";
   const resolvedVariant = variant ?? group?.variant ?? "outline";
   const resolvedStatus = status ?? group?.status ?? settings.status;
   const resolvedInvalid = attrs["aria-invalid"] ?? (resolvedStatus === "danger" ? true : undefined);
-  const model = useColorValue({ value, defaultValue, format, disabled: blocked, disabledAlpha, onValueChange, onChange });
+  const model = useColorValue({ value, defaultValue, format, disabled: blocked, disabledAlpha, onChange });
   const describedBy = describe(attrs["aria-describedby"]);
   const customTrigger = hideTrigger ? undefined : children;
   const reference = typeof customTrigger === "function" ? customTrigger({ describedBy }) : customTrigger;

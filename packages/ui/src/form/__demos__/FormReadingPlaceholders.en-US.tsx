@@ -22,7 +22,7 @@ export default function FormReadingPlaceholders() {
         Initially, reading mode shows “-” for Name, overrides for Code and Nickname, and the valid number 0 for Quantity.
       </p>
       <CSpace wrap align="center">
-        <CCheckbox checked={reading} onValueChange={next => setReading(next === true)}>
+        <CCheckbox checked={reading} onChange={next => setReading(next === true)}>
           Reading mode
         </CCheckbox>
         <CRadioGroup
@@ -34,33 +34,33 @@ export default function FormReadingPlaceholders() {
             { label: "Use default “-”", value: "-" },
             { label: "Use “No data”", value: "No data" },
           ]}
-          onValueChange={next => setEmptyText(String(next))}
+          onChange={next => setEmptyText(String(next))}
         />
       </CSpace>
       <CForm model={model} layout="vertical" readPretty={reading} emptyText={emptyText}>
         <CFormItem field="name" label="Name: inherits Form">
           <CInput
             value={model.name}
-            onValueChange={name => setModel(previous => ({ ...previous, name }))}
+            onChange={name => setModel(previous => ({ ...previous, name }))}
           />
         </CFormItem>
         <CFormItem field="code" label="Code: FormItem override" emptyText="Unassigned">
           <CInput
             value={model.code}
-            onValueChange={code => setModel(previous => ({ ...previous, code }))}
+            onChange={code => setModel(previous => ({ ...previous, code }))}
           />
         </CFormItem>
         <CFormItem field="nickname" label="Nickname: field override" emptyText="Unassigned">
           <CInput
             emptyText="Anonymous"
             value={model.nickname}
-            onValueChange={nickname => setModel(previous => ({ ...previous, nickname }))}
+            onChange={nickname => setModel(previous => ({ ...previous, nickname }))}
           />
         </CFormItem>
         <CFormItem field="quantity" label="Quantity">
           <CInputNumber
             value={model.quantity}
-            onValueChange={quantity => setModel(previous => ({ ...previous, quantity }))}
+            onChange={quantity => setModel(previous => ({ ...previous, quantity }))}
           />
         </CFormItem>
       </CForm>

@@ -3,7 +3,7 @@ import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from "react";
 import Drawer from "../drawer";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
 import type { TableColumnData } from "../table/types";
 import { ColumnActionDialogs, type ColumnActionDialogsProps } from "./ColumnActionDialogs";
 import { ColumnTransfer } from "./ColumnTransfer";
@@ -26,7 +26,6 @@ export interface TableColumnManagerProps extends CatalogOptions {
   actionDialogs?: ColumnActionDialogsProps;
   drawerTitle?: string;
   drawerWidth?: string | number;
-  onValueChange?: (items: ColumnManagerItem[]) => void;
   onChange?: (items: ColumnManagerItem[]) => void;
   onOpenChange?: (open: boolean) => void;
   onConfirm?: (result: ColumnManagerResult) => void;
@@ -69,7 +68,6 @@ const ColumnManagerControl = forwardRef<TableColumnManagerInstance, TableColumnM
       placeholder={props.placeholder} fallbackItem={props.fallbackItem} onChange={next => {
         latestLocal.current = next;
         setLocal(next);
-        props.onValueChange?.(next);
         props.onChange?.(next);
       }}/>;
     return <>{props.inline ? <div>{editor}</div> : <Drawer open={props.open ?? false} title={props.drawerTitle ?? (locale.startsWith("zh") ? "自定义列" : "Customize columns")}

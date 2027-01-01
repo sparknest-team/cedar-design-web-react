@@ -20,7 +20,7 @@ export default function SchedulerNow() {
         <CSpace wrap>
           <CCheckbox
             checked={enabled}
-            onValueChange={(v) => setEnabled(v === true)}
+            onChange={(v) => setEnabled(v === true)}
           >
             Show current time line
           </CCheckbox>

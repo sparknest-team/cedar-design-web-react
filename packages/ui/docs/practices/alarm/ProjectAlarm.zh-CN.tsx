@@ -169,7 +169,7 @@ export default function ProjectAlarm() {
               { label: "P1 预警", value: "P1" },
               { label: "P2 提示", value: "P2" },
             ]}
-            onValueChange={(val) => setLevelFilter(String(val))}
+            onChange={(val) => setLevelFilter(String(val))}
           />
         }
       />
@@ -212,7 +212,7 @@ export default function ProjectAlarm() {
                       aria-label="指派工程师"
                       value={dispatchOwner}
                       options={engineers}
-                      onValueChange={(val) => setDispatchOwner(String(val ?? ""))}
+                      onChange={(val) => setDispatchOwner(String(val ?? ""))}
                     />
                     <CButton variant="outline" onClick={assignTicket}>
                       确认指派
@@ -224,7 +224,7 @@ export default function ProjectAlarm() {
                     aria-label="排障结论备注"
                     value={resolveNote}
                     placeholder="填写恢复措施或更换备件编号"
-                    onValueChange={(val) => setResolveNote(val ?? "")}
+                    onChange={(val) => setResolveNote(val ?? "")}
                   />
                 </CFormItem>
                 <CButton status="primary" variant="default" onClick={closeTicket}>

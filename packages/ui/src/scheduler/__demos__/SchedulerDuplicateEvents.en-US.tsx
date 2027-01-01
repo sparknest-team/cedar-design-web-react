@@ -59,7 +59,7 @@ export default function DuplicateEvents() {
           </CButton>
           <CCheckbox
             checked={reject}
-            onValueChange={(v) => setReject(v === true)}
+            onChange={(v) => setReject(v === true)}
           >
             Fail the next duplicate save
           </CCheckbox>
@@ -68,7 +68,7 @@ export default function DuplicateEvents() {
         <CScheduler
           ref={scheduler}
           value={events}
-          onValueChange={setEvents}
+          onChange={setEvents}
           resources={resources}
           defaultDate="2026-09-16"
           defaultMode="week"

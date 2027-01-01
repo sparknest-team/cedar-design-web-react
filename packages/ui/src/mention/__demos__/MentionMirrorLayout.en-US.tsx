@@ -28,7 +28,7 @@ export default function MentionMirrorLayout() {
         <div style={{ display: active ? undefined : "none" }}>
           <CMention
             value={value}
-            onValueChange={setValue}
+            onChange={setValue}
             type="textarea"
             disabled={disabled}
             options={["alice", "alex"]}

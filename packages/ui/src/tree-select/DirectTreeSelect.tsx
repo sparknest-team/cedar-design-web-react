@@ -20,7 +20,11 @@ import {InputFeedback} from "../input/InputFeedback";
 import {FormFieldContext, useFormErrorDescription} from "../form/context";
 import {Tag} from "../tag";
 import {Trigger, type TriggerProps} from "../trigger";
-import {useI18n} from "../locale";
+import {useI18n} from "../locale/runtime";
+import {commonDefault} from "../locale/defaults/common";
+import {fieldPresentationDefault} from "../locale/defaults/field-presentation";
+
+const directTreeSelectLocale = { ...commonDefault, ...fieldPresentationDefault };
 import {flatten, type TreeNodeValue} from "../tree/model";
 import type {TreeKeyboardDelegate} from "../tree/Tree";
 import {TreeSelectPanel} from "./TreeSelectPanel";
@@ -29,7 +33,7 @@ import {resolveSelection, type FallbackOption, type TreeSelectLabelValue, type T
 type OwnedTriggerOption = "open" | "defaultOpen" | "onOpenChange" | "disabled" | "popupContainer" |
   "closeOnClickReference" | "autoFitTransformOrigin" | "children" | "content";
 export type TreeSelectTriggerOptions = Omit<TriggerProps, OwnedTriggerOption> & Partial<Record<OwnedTriggerOption, never>>;
-export interface TreeSelectTriggerScope {
+export interface TreeSelectTriggerSlotProps {
   text: string;
   open: boolean;
   triggerProps: AriaAttributes & {
@@ -93,12 +97,12 @@ export interface DirectTreeSelectProps extends Omit<ComponentProps<typeof TreeSe
   renderSearchIcon?: () => ReactNode;
   renderSelected?: () => ReactNode;
   renderLabel?: (item: TreeSelectLabelValue) => ReactNode;
-  renderTrigger?: (scope: TreeSelectTriggerScope) => ReactElement;
+  renderTrigger?: (scope: TreeSelectTriggerSlotProps) => ReactElement;
   popupContainer?: TriggerProps["popupContainer"];
 }
 
 export function DirectTreeSelect(props: DirectTreeSelectProps) {
-  const {t, i18nMessage} = useI18n();
+  const {t, i18nMessage} = useI18n(directTreeSelectLocale);
   const group = useContext(InputGroupContext);
   const {status: formStatus, size: formSize, feedbackStatus} = useContext(FormFieldContext);
   const {describe} = useFormErrorDescription();

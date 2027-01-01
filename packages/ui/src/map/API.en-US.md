@@ -1,160 +1,161 @@
 ## API
 
-Import `Map`, `MapSelect`, and their types from `@cedar-design/ui-react/map`, and load `@cedar-design/ui-react/map/style` for component styles.
-
-Device geolocation resolves and proposes the detected coordinates and address even when the underlying SDK does not emit a synchronous movement event; the controlled owner decides whether to accept the proposal.
-
-Changing `enableGisSearch` clears current suggestions while keeping the search text and active map instance; pending GIS and explicit SDK search results as well as unfinished place selections are discarded so the next input uses the new provider.
+Import `Map`, `MapSelect`, and `createAdcodeResolver` from `@cedar-design/ui-react` or `@cedar-design/ui-react/map`. Styles are imported from `@cedar-design/ui-react/map/style`.
 
 ### Map Props
 
-| Prop | Description | Type | Default |
+| Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | Controlled address and coordinate model object. | `MapValue` (`Record<string, unknown>`, required) | - |
-| `defaultValue` | Fallback defaults for missing initial coordinates or fields. | `MapValue` | - |
-| `valueKeyScope` | Restricts which POI fields are read and updated (`longitude`, `latitude`, `address`, `name`, `adcode`, `countryCode`, `city`, `country` by default). | `MapPoiKeys[]` | - |
-| `valueKeyAlias` | Maps canonical POI keys to custom application property names. | `Partial<Record<MapPoiKeys, string>>` | - |
-| `mapType` | Selects the map provider (`isInternational` automatically resolves to `'google'`). | `'amaps' \| 'google' \| 'qqmaps'` | `'qqmaps'` |
-| `sdk` | Explicit map SDK adapter implementing the runtime map and search contract. | `MapSdk` | - |
-| `basePath` | Base service path prefix for default geocoding requests. | `string` | `'/pe/powerpro'` |
-| `isInternational` | Enables international mode and overseas fallback coordinates. | `boolean` | `false` |
-| `geocoderUrl` | Custom endpoint URL for reverse geocoding. | `string` | - |
-| `geocoderHandler` | Custom reverse-geocoding handler `(longitude, latitude) => MapGeocoderResult \| Promise<MapGeocoderResult>`. | `MapGeocoderHandler` | - |
-| `enableGisSearch` | Enables GIS place search suggestions. | `boolean` | `false` |
-| `driver` | Request driver forwarded to the SDK `SearchService`. | `unknown` | - |
-| `fetch` | `{ get, post }` HTTP adapter for address lookup and reverse geocoding. | `MapFetch` | - |
-| `showMapTips` | Shows or hides map helper tips. | `boolean` | `true` |
-| `showName` | Displays place POI names alongside addresses. | `boolean` | `false` |
-| `showLocateMeButton` | Shows the device geolocation action button. | `boolean` | `false` |
-| `showEditAddressButton` | Shows the manual edit-address action button. | `boolean` | `false` |
-| `popupContainer` | Mount container for inline address-editing popups. | `PopupContainer` | - |
+| `value` | `MapValue \| null` | `undefined` | Controlled location object; never mutated in place. |
+| `defaultValue` | `MapValue \| null` | `undefined` | Uncontrolled initial location read once on mount. |
+| `vendor` | `MapProps['vendor']` | `'amap'` | Map vendor: `'amap' \| 'qqmap' \| 'qqmapgl' \| 'google' \| 'bmapgl'` (`qqmap` is lightweight 2D; `qqmapgl` is WebGL `TMap` whose built-in `TMap.service` requires enabling "WebServiceAPI (Domain Whitelist)" in Tencent LBS Console or custom `search` / `geocoder` functions). |
+| `apiKey` | `string` | `undefined` | Vendor JSAPI key; runs in local picker mode when omitted. |
+| `securityJsCode` | `string` | `undefined` | AMap JSAPI development security code (prefer `serviceHost` Nginx proxy in production). |
+| `serviceHost` | `string` | `undefined` | AMap-recommended `serviceHost` Nginx proxy URL to avoid exposing `securityJsCode` in the browser. |
+| `mapId` | `string` | `'DEMO_MAP_ID'` | Google Maps `mapId` for `AdvancedMarkerElement` (defaults to `'DEMO_MAP_ID'`). |
+| `sdkUrl` | `string` | `undefined` | Custom vendor SDK script URL. |
+| `plugins` | `string[]` | `undefined` | Additional SDK plugins / `libraries` merged additively with built-in defaults (`amap` / `qqmap` / `qqmapgl` / `google`; compared by value signature so inline arrays do not recreate the map). |
+| `language` | `string` | `undefined` | SDK language setting (e.g. `'zh-CN'`, `'en-US'`). |
+| `region` | `string` | `undefined` | SDK region bias (e.g. `'CN'`, `'US'`). |
+| `coordinateType` | `MapProps['coordinateType']` | Vendor default | External coordinate system: `'wgs84' \| 'gcj02' \| 'bd09'` (`google` defaults to `'wgs84'`, others to `'gcj02'`). |
+| `adcodeResolver` | `AdcodeResolver` | `undefined` | 6-digit China division adcode fallback resolver (use `createAdcodeResolver(regionTree)` or `@sparknest/area-data`). |
+| `locator` | `Locator` | Browser Geolocation | Pluggable geolocation adapter for WeChat JS-SDK, MiniProgram WebView, or hybrid App bridges (raw position may include `coordinateType`). |
+| `loader` | `MapLoaderOptions` | `undefined` | SDK loader timeout, polling, retry, and CSP `nonce` options (compared by value signature so inline objects do not recreate the map). |
+| `provider` | `MapProvider` | `undefined` | Custom `@sparknest/map-core` v1.3 `MapProvider` driver for third-party engines (e.g. MapLibre / Leaflet), SSR, or test doubles. |
+| `search` | `MapProps['search']` | `undefined` | `(query, { signal, center })` async place search loader; falls back to vendor JSAPI search when omitted. |
+| `geocoder` | `MapProps['geocoder']` | `undefined` | `(longitude, latitude, { signal })` async reverse geocoder; falls back to vendor JSAPI geocoder when omitted. |
+| `searchDelay` | `number` | `300` | Debounce delay in milliseconds for search input. |
+| `fields` | `readonly MapPoiKey[]` | All 9 keys | Subset of POI fields read and committed by the component. |
+| `fieldNames` | `MapFieldNames` | Identity | Maps standard POI keys to business object property names. |
+| `center` | `[number, number]` | `undefined` | Map viewport center `[lng, lat]` (used as initial center when value has no coordinates, and pans viewport when updated). |
+| `zoom` | `number` | `15` | Map viewport zoom level (defaults to `15` and syncs when updated). |
+| `searchable` | `boolean` | `true` | Shows the built-in search input (supports direct `"lng,lat"` entry). |
+| `showName` | `boolean` | `true` | Shows the POI name inside the floating dark capsule card. |
+| `controls` | `boolean \| ControlsPluginOptions` | `true` | `@sparknest/map-core/controls` Glass Pill controls configuration (enables bottom-right `locate` + `zoom` by default, with optional `scale` and `fullscreen`; bridges neutral `--sparknest-map-control-*` variables to `--c-sys-*` inside `&__viewport`; pass `false` to hide all controls). |
+| `showEditButton` | `boolean` | `false` | Shows the address fine-tuning edit button. |
+| `showTips` | `boolean` | `true` | Shows the top map guidance tip bar. |
+| `disabled` | `boolean` | `undefined` | Disables interaction; inherits `FormItem` / `Form` when omitted. |
+| `readOnly` | `boolean` | `undefined` | Read-only state; inherits `FormItem` / `Form` when omitted. |
+| `popupContainer` | `PopupContainer` | `undefined` | Mount container for the address edit popover. |
 
 ### Map Events
 
-| Callback | Parameters | Description |
+| Event | Signature | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: MapValue) => void` | Proposes an updated model object with scoped changes merged in. |
-| `onChange` | `(changes: MapValue, full: MapValue) => void` | Reports the scoped `changes` record and the `full` geocoded result. |
-| `onInit` | `(initial: MapValue, completed: MapValue) => void` | Fires once map initialization completes. |
-| `onError` | `(error: unknown) => void` | Reports SDK initialization, search, geolocation, or geocoding errors. |
-| `onLoadingAddress` | `() => void` | Fires when reverse-geocoding address resolution starts. |
-| `onLoadedAddress` | `() => void` | Fires when reverse-geocoding address resolution finishes. |
+| `onChange` | `(scopedValue: MapValue \| null, fullValue: MapValue) => void` | Fires when the committed location changes. |
+| `onInit` | `(initialValue: MapValue, completedValue: MapValue) => void` | Fires after initialization and initial field backfill complete. |
+| `onStatusChange` | `(status: MapStatus) => void` | Fires when engine phase changes (`idle` / `loading` / `ready` / `error`). |
+| `onSearch` | `(query: string) => void` | Fires when search input changes. |
+| `onLoadError` | `(error: unknown, source: MapLoadErrorSource) => void` | Fires when SDK loading, search, geocoding, or geolocation fails. |
+| `onClick` | `(payload: { lng: number; lat: number }) => void` | Fires when the map canvas is clicked. |
+| `onMoveEnd` | `(payload: { lng: number; lat: number }) => void` | Fires when map panning finishes. |
+| `onZoomEnd` | `(payload: { zoom: number }) => void` | Fires when map zooming finishes. |
+| `onTilesLoaded` | `() => void` | Fires when map tiles finish loading. |
+| `onLocate` | `(payload: LocateResult) => void` | Fires after geolocation succeeds, centers the map, and runs reverse-geocoding backfill. |
+| `onLocateError` | `(error: MapError) => void` | Fires when geolocation fails (standardized `MapError` codes: `LOCATE_PERMISSION_DENIED` / `LOCATE_UNAVAILABLE` / `TIMEOUT` / `UNSUPPORTED`). |
+| `onFullscreenChange` | `(payload: MapFullscreenChangeEvent) => void` | Fires when the map fullscreen control state changes. |
 
 ### Map Methods
 
-`ref` (`MapInstance`, `HTMLDivElement`) points to the map root `div` element.
+| Method | Return | Description |
+| --- | --- | --- |
+| `getMap()` | `CoreMapInstance \| undefined` | Returns the underlying `@sparknest/map-core` v1.3 `MapInstance` (`addMarker` / `addMarkerLayer` / `addPolyline` / `addPolygon` / `addCircle` / `addInfoWindow` / `setCamera` / `fitBounds` / `search` / `resolvePoiDetail` / `reverseGeocode` / `locate` / `use` / `getNativeInstance`, etc.). |
+| `retry()` | `Promise<void>` | Retries SDK initialization after failure. |
+| `locate()` | `Promise<void>` | Triggers geolocation via the pluggable `locator` or browser Geolocation. |
 
 ### MapSelect Props
 
-Use `Map.Select` or `MapSelect` to pick an address inside a modal map picker. In addition to all `Map` props, it supports the props below. `MapSelect` passes `valueKeyScope` and `valueKeyAlias` into its map editor; initialization uses that scope, and confirming an edited address preserves model fields outside the scope.
+Inherits `Map` data, viewport (`center` / `zoom`), and engine props (omitted props automatically inherit `Map.setPropsDefaults`) and adds standard form field props:
 
-| Prop | Description | Type | Default |
+| Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `disabled` | Disables opening or editing the map selector. | `boolean` | `false` |
-| `clearable` | Shows a clear button to reset the selected address. | `boolean` | `false` |
-| `mapStyle` | Inline style applied to the map viewport inside the picker dialog. | `CSSProperties` | `{ height: '300px' }` |
-| `popupContainer` | Mount container for the picker `Dialog`. | `DialogProps['popupContainer']` | - |
+| `size` | `ComponentSize` | `'md'` | Control size (`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`), inherits form when omitted. |
+| `variant` | `FieldDecoratorVariant` | `'outline'` | Visual variant (`'outline' \| 'filled' \| 'standard'`), inherits `InputGroup` when omitted. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status, inherits `FormItem` / `Form` when omitted. |
+| `placeholder` | `string` | `undefined` | Trigger placeholder text. |
+| `clearable` | `boolean` | `false` | Allows clearing the selected location. |
+| `emptyValue` | `MapValue \| null \| (() => MapValue \| null)` | `undefined` | Value emitted on clear; defaults to clearing `fields` to `undefined` and accepts `null`. |
+| `emptyValues` | `readonly unknown[]` | `undefined` | Values considered empty; takes precedence over `FormItem` / `Form`. |
+| `emptyText` | `string` | `undefined` | Placeholder text in `readPretty` mode when empty (falls back to `'-'`). |
+| `readPretty` | `boolean` | `undefined` | Pure read presentation; inherits form when omitted. |
+| `editMode` | `'direct' \| 'click' \| 'dblclick'` | `'direct'` | Edit trigger mode; inherits form when omitted (`direct` renders a bordered field trigger, while `click` / `dblclick` render a borderless reference with a hover edit icon). |
+| `loading` | `boolean` | `false` | Field loading state. |
+| `loadingMode` | `'default' \| 'line'` | `'default'` | Field loading indicator style. |
+| `beforeCommit` | `CommitGuard<MapValue \| null>` | `undefined` | Sync/async guard invoked before confirming dialog selection. |
+| `open` | `boolean` | `undefined` | Controlled picker dialog visibility. |
+| `defaultOpen` | `boolean` | `false` | Uncontrolled initial picker dialog visibility. |
+| `popupContainer` | `PopupContainer` | `undefined` | Mount container for the picker dialog (takes precedence over `popupProps.popupContainer`). |
+| `mapStyle` | `CSSProperties` | `{ height: 360 }` | Inline styles applied to the inner map container. |
+| `popupProps` | `MapSelectPopupProps` | `undefined` | Additional props passed through to the internal `Dialog` (e.g. `{ width: 960, title: 'Select Warehouse' }`, default width `'880px'`); lifecycle props (`open`, `beforeClose`, etc.) are owned by `MapSelect`. |
+| `name` | `string` | `undefined` | Native hidden input `name`. |
 
 ### MapSelect Events
 
-In addition to all `Map` callbacks (`onValueChange`, `onChange`, `onInit`, `onError`, `onLoadingAddress`, `onLoadedAddress`), `MapSelect` supports:
+Inherits all `Map Events` and adds:
 
-| Callback | Parameters | Description |
+| Event | Signature | Description |
 | --- | --- | --- |
-| `onClear` | `() => void` | Fires when the clear control resets the selected address. |
+| `onOpenChange` | `(open: boolean) => void` | Fires when the picker dialog opens or closes. |
+| `onClear` | `() => void` | Fires when the clear action is triggered. |
+| `onFocus` / `onBlur` | `(event: FocusEvent<HTMLElement>) => void` | Fires when the field trigger gains or loses focus. |
+
+### MapSelect Slots
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `renderRead` | `(scope: MapSelectReadSlotProps) => ReactNode` | Custom read renderer in `readPretty` mode. |
+| `prefix` / `suffix` | `ReactNode` | Trigger prefix and suffix content. |
+| `renderClearIcon` / `loadingIcon` | `() => ReactNode` / `ReactNode` | Custom clear and loading icons. |
 
 ### MapSelect Methods
 
-`ref` (`MapSelectInstance`, `HTMLDivElement`) points to the root `div` element of `MapSelect`.
+| Method | Return | Description |
+| --- | --- | --- |
+| `focus()` / `blur()` | `void` | Focuses or blurs the trigger. |
+| `open()` / `close()` | `void` | Opens or closes the picker dialog. |
 
 ## Types
 
-```ts
-import {
-  MapSelect,
-  Map,
-  type MapEmits,
-  type MapFetch,
-  type MapGeocoderHandler,
-  type MapGeocoderResult,
-  type MapInstance,
-  type MapModelValue,
-  type MapPoiKeys,
-  type MapProps,
-  type MapSdk,
-  type MapSdkLngLat,
-  type MapSdkMap,
-  type MapSdkMapOptions,
-  type MapSdkSearchCompletion,
-  type MapSdkSearchOptions,
-  type MapSdkSearchService,
-  type MapSelectEmits,
-  type MapSelectInstance,
-  type MapSelectProps,
-} from '@cedar-design/ui-react'
-```
+### MapPoiKey & MapValue
 
 ```ts
-export type MapInstance = HTMLDivElement
-export type MapSelectInstance = HTMLDivElement
+import {
+  Map,
+  MapView,
+  MapSelect,
+  createAdcodeResolver,
+  type MapProps,
+  type MapInstance,
+  type MapExpose,
+  type MapSelectProps,
+  type MapSelectInstance,
+  type MapSelectExpose,
+  type MapSelectReadSlotProps,
+  type MapSelectPopupProps,
+  type MapPoiKey,
+  type MapFieldNames,
+  type MapValue,
+  type MapSuggestion,
+  type MapStatus,
+  type MapPhase,
+  type MapLoadErrorSource,
+} from "@cedar-design/ui-react";
+
+// Access single-prop callback/union types via indexed access (e.g. MapProps['vendor'] / MapProps['geocoder'] / MapProps['search'])
+// Import underlying engine types (MapProvider / ControlsPluginOptions / LocateResult / MapError, etc.) directly from @sparknest/map-core (or /controls)
+
+type MapPoiKey =
+  | "longitude"
+  | "latitude"
+  | "address"
+  | "name"
+  | "province"
+  | "city"
+  | "adcode"
+  | "countryCode"
+  | "country";
 ```
 
 ## CSS Variables
 
-<!-- component-css-variables:start -->
-
-Use these variables to customize the component. Defaults may vary by the selector condition shown. Each variable applies to the corresponding size, variant and interaction states.
-
-<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
-
-| Variable                                        | Default / condition               | Affected styles       |
-| ----------------------------------------------- | --------------------------------- | --------------------- |
-| `--c-map-locate-me-background-color`            | `var(--c-sys-color-surface-default)`         | `background`          |
-| `--c-map-locate-me-bottom`                      | `var(--c-spacing-10)`             | `bottom`              |
-| `--c-map-locate-me-icon-size`                   | `18px`                            | `height`, `width`     |
-| `--c-map-locate-me-left`                        | `var(--c-sys-space-5)`            | `left`                |
-| `--c-map-locate-me-shadow-blur`                 | `var(--c-sys-space-2)`            | `box-shadow`          |
-| `--c-map-locate-me-shadow-color`                | `var(--c-gray-10)`                | `box-shadow`          |
-| `--c-map-locate-me-size`                        | `var(--c-size-6)`                 | `height`, `width`     |
-| `--c-map-poi-address-color`                     | `var(--c-sys-color-content-tertiary)`           | `color`, `stroke`     |
-| `--c-map-poi-address-font-size`                 | `var(--c-sys-font-size-xs)`       | `font-size`           |
-| `--c-map-poi-background-color`                  | `var(--c-gray-10)`                | `background-color`    |
-| `--c-map-poi-border-radius`                     | `var(--c-size-25)`                | `border-radius`       |
-| `--c-map-poi-edit-margin-left`                  | `var(--c-sys-space-2)`            | `margin-inline-start` |
-| `--c-map-poi-name-color`                        | `var(--c-color-white)`            | `color`               |
-| `--c-map-poi-name-font-size`                    | `var(--c-sys-font-size-md)`       | `font-size`           |
-| `--c-map-poi-padding-horizontal`                | `var(--c-sys-space-8)`            | `padding`             |
-| `--c-map-poi-padding-vertical`                  | `var(--c-spacing-5)`              | `padding`             |
-| `--c-map-poi-translate-y`                       | `-7px`                            | `transform`           |
-| `--c-map-position-current-right`                | `var(--c-size-10)`                | `right`               |
-| `--c-map-position-current-size`                 | `var(--c-size-6)`                 | `height`, `width`     |
-| `--c-map-position-current-top`                  | `var(--c-size-25)`                | `top`                 |
-| `--c-map-position-dot-margin-left`              | `calc(-1 * var(--c-sys-space-5))` | `margin-left`         |
-| `--c-map-position-dot-margin-top`               | `calc(-1 * var(--c-size-6))`      | `margin-top`          |
-| `--c-map-position-dot-size`                     | `var(--c-size-6)`                 | `height`, `width`     |
-| `--c-map-search-box-padding-horizontal`         | `var(--c-sys-space-5)`            | `padding`             |
-| `--c-map-search-box-padding-vertical`           | `7px`                             | `padding`             |
-| `--c-map-search-empty-padding`                  | `var(--c-sys-space-7)`            | `padding`             |
-| `--c-map-search-item-address-color`             | `var(--c-sys-color-content-tertiary)`           | `color`               |
-| `--c-map-search-item-name-color`                | `var(--c-sys-color-content-primary)`           | `color`               |
-| `--c-map-search-item-padding-horizontal`        | `var(--c-sys-space-5)`            | `padding`             |
-| `--c-map-search-item-padding-vertical`          | `var(--c-sys-space-4)`            | `padding`             |
-| `--c-map-search-item-background-color-selected` | `var(--c-sys-color-surface-muted)`           | `background-color`    |
-| `--c-map-search-margin`                         | `var(--c-sys-space-8)`            | `margin`              |
-| `--c-map-search-width`                          | `230px`                           | `width`               |
-| `--c-map-tips-color`                            | `var(--c-sys-color-content-tertiary)`           | `color`               |
-| `--c-map-tips-padding-vertical`                 | `var(--c-spacing-5)`              | `padding`             |
-
-</div>
-
-Apply overrides to the rendered component root or the actual popup ancestor. For example, add the following class to that element and replace the value as needed:
-
-```css
-.component-theme {
-  --c-map-locate-me-icon-size: 18px;
-}
-```
-
-Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. When rendered through a Portal, ordinary CSS variables inherit from the actual DOM mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
-
-<!-- component-css-variables:end -->
+Shares the `--c-map-*` CSS custom property system with `@cedar-design/ui-vue`, bridging neutral `--sparknest-map-control-*` control variables to `--c-sys-*` inside `&__viewport` (see `packages/ui/src/map/style/token.less` and `style/index.less`).

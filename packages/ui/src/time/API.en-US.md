@@ -54,7 +54,7 @@ Supplying the `value` prop on the field opts into controlled mode, even when its
 | `suffix` | `ReactNode` | Trailing content inside the direct field decorator. |
 | `renderSelected` | `() => ReactNode` | Custom renderer for the selected value display. |
 | `renderSuffixIcon` | `(scope: { focus: boolean; popupOpen: boolean }) => ReactNode` | Custom renderer for the suffix trigger icon. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom renderer for the clear icon. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Custom renderer for the clear icon. |
 | `renderRead` | `(scope: { value: TimeModelValue; text: string }) => ReactNode` | Custom renderer for formatted `readPretty` content. |
 | `renderExtra` | `() => ReactNode` | Custom extra footer content inside the time panel. |
 | `renderActions` | `(scope: { value?: TimeValue; canConfirm: boolean; confirm(): boolean }) => ReactNode` | Custom footer actions inside the time panel; use `canConfirm` to disable unavailable confirmation. |
@@ -63,8 +63,7 @@ Supplying the `value` prop on the field opts into controlled mode, even when its
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: TimeModelValue) => void` | Called when a committed value updates the controlled model. |
-| `onChange` | `(value: TimeModelValue, date: Date \| undefined) => void` | Called after `onValueChange` when the committed value changes, passing the parsed `Date`. |
+| `onChange` | `(value: TimeModelValue, date: Date \| undefined) => void` | Called when the committed value changes, passing the parsed `Date`. |
 | `onSelect` | `(value: string, date: Date) => void` | Called on draft wheel selections; cancelling the editor discards queued wheel selections. |
 | `onOpenChange` | `(open: boolean) => void` | Reports open or close requests for the popup or editor. |
 | `onClear` | `() => void` | Called when the field is cleared. In direct editing, synchronously replacing the value, disabling the field, or removing it cancels that clear. |
@@ -117,8 +116,7 @@ A `TimeInstance` `ref` on `Time` exposes:
 | Callback | Parameters | Description |
 | --- | --- | --- |
 | `onSelect` | `(value: string, date: Date) => void` | Reports draft wheel selections. Each wheel edit uses the latest draft, including when multiple edits occur before a render. |
-| `onValueChange` | `(value: string) => void` | Reports committed model updates when the value changes. |
-| `onChange` | `(value: string, date: Date) => void` | Reports changed committed values and parsed `Date` after `onValueChange`. |
+| `onChange` | `(value: string, date: Date) => void` | Reports changed committed values and parsed `Date`. |
 | `onConfirm` | `(value: string, date: Date) => void` | Reports successful confirmation. |
 
 ### TimePicker Methods

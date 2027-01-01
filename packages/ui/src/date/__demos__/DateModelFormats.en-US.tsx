@@ -12,7 +12,7 @@ export default function DateModelFormats() {
       <CDate
         aria-label="Timestamp"
         value={timestamp}
-        onValueChange={setTimestamp}
+        onChange={setTimestamp}
         valueFormat="timestamp"
         format="DD/MM/YYYY"
       />
@@ -20,7 +20,7 @@ export default function DateModelFormats() {
       <CDate
         aria-label="Date object"
         value={objectValue}
-        onValueChange={setObjectValue}
+        onChange={setObjectValue}
         valueFormat="Date"
         format="MMM D, YYYY"
       />

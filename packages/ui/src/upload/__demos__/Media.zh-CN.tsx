@@ -24,12 +24,12 @@ export default function Media() {
 
   return (
     <CSpace direction="column">
-      <CCheckbox checked={enabled} onValueChange={(next) => setEnabled(next === true)}>
+      <CCheckbox checked={enabled} onChange={(next) => setEnabled(next === true)}>
         启用内置预览
       </CCheckbox>
       <CUpload
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         listType="picture"
         accept="image/*,video/*"
         multiple

@@ -31,7 +31,7 @@
 | `open` | 延迟编辑弹层的受控展开状态。 | `boolean` | - |
 | `defaultOpen` | 延迟编辑弹层的非受控初始展开状态。 | `boolean` | `false` |
 | `popupContainer` | 延迟编辑弹层的挂载位置；传 `false` 原地挂载。 | `PopupContainer` | - |
-| `beforeCommit` | 提交前的守卫函数，可返回布尔值、`Promise` 或调用 `done`；被拒绝后允许用户修改并重试。 | `(payload: { value: InputNumberValue; previousValue: InputNumberValue }, done: BeforeHookDone, context: { signal: AbortSignal }) => BeforeHookResult` | - |
+| `beforeCommit` | 提交前的守卫函数，可返回布尔值、`Promise` 或调用 `done`；被拒绝后允许用户修改并重试。 | `(payload: { value: InputNumberValue; previousValue: InputNumberValue }, done: (allowed?: boolean) => void, context: { signal: AbortSignal }) => BeforeHookResult` | - |
 | `readPretty` | 是否启用只读阅读态展示。 | `boolean` | - |
 | `emptyText` | 阅读态下空值的回退展示文案。 | `string` | - |
 | `size` | 字段尺寸。 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | - |
@@ -53,14 +53,13 @@
 | `minus` | `ReactNode` | 自定义减少步进按钮内部内容。 |
 | `prepend` | `ReactNode` | 字段外壳前部拼接内容。 |
 | `append` | `ReactNode` | 字段外壳后部拼接内容。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空图标按钮渲染函数。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清空图标按钮渲染函数。 |
 | `renderRead` | `(value: InputNumberValue, text: string) => ReactNode` | 自定义阅读态（`readPretty`）展示内容，接收当前数值与格式化文本。 |
 
 ### InputNumber Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: InputNumberValue) => void` | 模型数值更新时触发。 |
 | `onInput` | `(value: InputNumberValue, text: string, event: Event) => void` | 文本键入时触发，接收当前解析数值、输入文本与原生事件。 |
 | `onChange` | `(value: InputNumberValue, event: Event) => void` | 模型数值变更时触发，接收数值与触发事件。 |
 | `onCommit` | `(value: InputNumberValue, event: Event) => void` | 数值完成提交规范化并经 `beforeCommit` 放行后触发。 |
@@ -90,12 +89,10 @@ import {
   inputNumberModelEvents,
   type InputNumberEmits,
   type InputNumberExpose,
-  type InputNumberFormatter,
   type InputNumberHandle,
   type InputNumberInstance,
   type InputNumberMode,
   type InputNumberModelEvent,
-  type InputNumberParser,
   type InputNumberProps,
   type InputNumberSize,
   type InputNumberSlots,
@@ -111,8 +108,6 @@ export type InputNumberMode = NonNullable<InputNumberProps["mode"]>
 export type InputNumberModelEvent = NonNullable<InputNumberProps["modelEvent"]>
 export type InputNumberSize = NonNullable<InputNumberProps["size"]>
 export type InputNumberVariant = NonNullable<InputNumberProps["variant"]>
-export type InputNumberFormatter = NonNullable<InputNumberProps["formatter"]>
-export type InputNumberParser = NonNullable<InputNumberProps["parser"]>
 ```
 
 ## CSS Variables

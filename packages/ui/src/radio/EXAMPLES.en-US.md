@@ -48,7 +48,7 @@ Combine `Radio.Group` and `Radio` items with `Grid` to build flexible multi-colu
 
 ### Group State
 
-Passing `value !== undefined` puts `Radio.Group` in controlled mode, retaining the current selection unless the parent writes back; `defaultValue` initializes uncontrolled state only. Inside a group, `Radio.Group` emits `onValueChange` and `onChange(value, event?)` once per user proposal.
+Passing `value !== undefined` puts `Radio.Group` in controlled mode, retaining the current selection unless the parent writes back; `defaultValue` initializes uncontrolled state only. Inside a group, `Radio.Group` emits `onChange` and `onChange(value, event?)` once per user proposal.
 
 Native `checked` state, ARIA attributes, and visual selection stay synchronized with the model. `disabled`, `readOnly`, and `status` inherit from `Form` when omitted, and child radios cannot bypass group-level disabled or read-only restrictions.
 
@@ -64,7 +64,7 @@ Supports `variant="capsule"`, `variant="enclosed"`, and `variant="outline"`. `Ra
 
 ### Control Value
 
-A `Radio` value is `string | number | boolean | null`, where `null` means unselected; clicking an already selected radio does not clear it, while parents can write `null` to reset. Initialize uncontrolled state with `defaultValue`; user activation calls `onValueChange` followed by `onChange(value, event?)` (`event` is `undefined` for imperative calls).
+A `Radio` value is `string | number | boolean | null`, where `null` means unselected; clicking an already selected radio does not clear it, while parents can write `null` to reset. Initialize uncontrolled state with `defaultValue`; user activation calls `onChange` followed by `onChange(value, event?)` (`event` is `undefined` for imperative calls).
 
 Imperative refs expose `select()`, `focus(options?)`, and `blur()`. Disabled controls block selection and focus; `readOnly` controls remain focusable without mutating the value.
 
@@ -80,7 +80,7 @@ Supplying `options` (including `[]`) replaces `children`. Option values must be 
 
 ### Controlled
 
-Control a standalone `Radio` via `modelValue` and `onValueChange` (or `Radio.Group` via `value` and `onValueChange`), or use `defaultValue` for uncontrolled initialization.
+Control a standalone `Radio` via `checked` and `onChange` (or `Radio.Group` via `value` and `onChange`), or use `defaultChecked` / `defaultValue` for uncontrolled initialization.
 
 <demo src="./__demos__/ValueBinding.en-US.tsx"></demo>
 

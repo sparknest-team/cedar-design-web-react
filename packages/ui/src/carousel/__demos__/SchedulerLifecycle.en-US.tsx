@@ -3,7 +3,7 @@ import { Activity, useState } from "react";
 export default function SchedulerLifecycle() {
   const [active, setActive] = useState(true);
   const [mounted, setMounted] = useState(true);
-  const [current, setCurrent] = useState(1);
+  const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [moves, setMoves] = useState(0);
 
@@ -19,13 +19,15 @@ export default function SchedulerLifecycle() {
         <Activity mode={active ? "visible" : "hidden"}>
           <CCarousel
             value={current}
-            onValueChange={setCurrent}
             autoPlay={playing ? { interval: 1000 } : false}
             moveSpeed={600}
             height={180}
             keyboard
             mousewheel
-            onChange={() => setMoves(count => count + 1)}
+            onChange={(next) => {
+          setCurrent(next);
+          setMoves(count => count + 1);
+        }}
           >
             {[1, 2, 3].map(item => (
               <CCarousel.Item key={item}>Slide {item}</CCarousel.Item>

@@ -46,7 +46,7 @@ export default function FormFieldText() {
           size="sm"
           value={editMode}
           editMode="direct"
-          onValueChange={mode => {
+          onChange={mode => {
             if (mode === "direct" || mode === "click" || mode === "dblclick") setEditMode(mode);
           }}
         />
@@ -55,13 +55,13 @@ export default function FormFieldText() {
         <CFormItem field="name" label="Single-line text">
           <CInput
             value={model.name}
-            onValueChange={name => setModel(previous => ({ ...previous, name }))}
+            onChange={name => setModel(previous => ({ ...previous, name }))}
           />
         </CFormItem>
         <CFormItem field="notes" label="Multiline text">
           <CTextarea
             value={model.notes}
-            onValueChange={notes => setModel(previous => ({ ...previous, notes }))}
+            onChange={notes => setModel(previous => ({ ...previous, notes }))}
           />
         </CFormItem>
         <CFormItem field="count" label="Quantity">
@@ -69,14 +69,14 @@ export default function FormFieldText() {
             min={0}
             max={100}
             value={model.count}
-            onValueChange={count => setModel(previous => ({ ...previous, count }))}
+            onChange={count => setModel(previous => ({ ...previous, count }))}
           />
         </CFormItem>
         <CFormItem field="code" label="Verification code">
           <CVerificationCode
             length={6}
             value={model.code}
-            onValueChange={code => setModel(previous => ({ ...previous, code }))}
+            onChange={code => setModel(previous => ({ ...previous, code }))}
           />
         </CFormItem>
       </CForm>

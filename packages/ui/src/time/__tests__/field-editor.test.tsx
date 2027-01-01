@@ -92,23 +92,19 @@ it("opens on double click and keeps a staged time through async rejection and re
 });
 
 it("stages both endpoints in click mode, discards on escape and confirms the new session by keyboard",()=>{
-  const update = vi.fn();
   const change=vi.fn();
   const view=render(<TimeRange editMode="click" aria-label="Dispatch window" defaultValue={["22:15","02:00"]}
-    format="HH:mm" showNextDay step={{minute:15}} onChange={change} onValueChange={update}/>);
+    format="HH:mm" showNextDay step={{minute:15}} onChange={change}/>);
   const ref=view.getByRole("button",{name:"Dispatch window"});
   fireEvent.click(ref);
   pickMinute(view.getByRole("dialog"),"45",0);
   fireEvent.keyDown(view.getByRole("dialog"),{key:"Escape"});
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   fireEvent.keyDown(ref,{key:"F2"});
   const panel=view.getByRole("dialog");
   pickMinute(panel,"30",1);
   fireEvent.keyDown(panel,{key:"Enter",ctrlKey:true});
   expect(change.mock.calls).toEqual([[["22:15","02:30"],[expect.any(Date),expect.any(Date)]]]);
-  expect(update).toHaveBeenCalledOnce();
-  expect(update).toHaveBeenCalledBefore(change);
 });
 
 it("invalidates a pending guard when a parent replaces the controlled range",async()=>{

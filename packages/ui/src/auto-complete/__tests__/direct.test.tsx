@@ -11,7 +11,7 @@ it("closes portaled suggestions when its fieldset becomes disabled", async () =>
   const view = render(<fieldset>
     <legend><AutoComplete editMode="direct" aria-label="Legend destination" defaultValue="Sta" options={["Station"]}/></legend>
     <AutoComplete editMode="direct" aria-label="Destination" defaultValue="Har" options={["Harbor"]}
-      popupContainer={document.body} onValueChange={model} onSelect={select} onCommit={commit}/>
+      popupContainer={document.body} onChange={(val) => model(val)} onSelect={select} onCommit={commit}/>
   </fieldset>);
   const group = view.container.querySelector("fieldset")!;
   const input = screen.getByRole<HTMLInputElement>("combobox", {name:"Destination"});
@@ -93,7 +93,7 @@ it("resets the direct field silently and closes stale suggestions", async () => 
   const changed = vi.fn(), searched = vi.fn(), committed = vi.fn();
   const view = render(<form aria-label="Delivery">
     <AutoComplete editMode="direct" defaultValue="Harbor" options={["Harbor", "Station"]}
-      name="destination" onChange={changed} onSearch={searched} onCommit={committed} />
+      name="destination" onChange={(val) => changed(val)} onSearch={searched} onCommit={committed} />
     <AutoComplete editMode="direct" value="Accepted" aria-label="Controlled" />
   </form>);
   const [input, controlled] = view.getAllByRole("combobox") as HTMLInputElement[];
@@ -176,7 +176,7 @@ it.each([["ArrowDown","Harbor"],["ArrowUp","Hills"]])("reopens on %s without pub
 it("commits only the chosen option when Enter events arrive in the same batch", async () => {
   const select=vi.fn(), commit=vi.fn(), change=vi.fn(), notify=vi.fn();
   render(<FormFieldContext.Provider value={{notify}}>
-    <AutoComplete editMode="direct" options={["Harbor"]} onSelect={select} onCommit={commit} onChange={change}/>
+    <AutoComplete editMode="direct" options={["Harbor"]} onSelect={select} onCommit={commit} onChange={(val) => change(val)}/>
   </FormFieldContext.Provider>);
   const input=screen.getByRole<HTMLInputElement>("combobox");
   fireEvent.focus(input);
@@ -197,7 +197,7 @@ it("commits only the chosen option when Enter events arrive in the same batch", 
 it.each(["Escape", "Tab", "blur"] as const)("ignores a stale candidate after %s in the current batch", async action => {
   const select = vi.fn();
   const changes = vi.fn();
-  render(<AutoComplete editMode="direct" options={["Harbor"]} onSelect={select} onChange={changes}/>);
+  render(<AutoComplete editMode="direct" options={["Harbor"]} onSelect={select} onChange={(val) => changes(val)}/>);
   const input = screen.getByRole<HTMLInputElement>("combobox");
   fireEvent.focus(input);
   fireEvent.change(input, { target: { value: "ha" } });
@@ -237,7 +237,7 @@ it("keeps free input and candidate selection events distinct", async () => {
 
 it("keeps a refused selection controlled and honors a canceled arrow", () => {
   const change = vi.fn();
-  render(<AutoComplete value="A" options={["Alpha"]} onChange={change}
+  render(<AutoComplete value="A" options={["Alpha"]} onChange={(val) => change(val)}
     onKeyDown={e => {if(e.key === "ArrowUp") e.preventDefault();}}/>);
   const input = screen.getByRole("combobox") as HTMLInputElement;
   fireEvent.keyDown(input,{key:"ArrowUp"});
@@ -274,7 +274,7 @@ it("shows remote suggestions even when their labels do not contain the query", a
 it("reports raw typing, then issues one trimmed search and one commit on blur", () => {
   const inputEvent=vi.fn(), search=vi.fn(), change=vi.fn(), commit=vi.fn();
   render(<AutoComplete modelModifiers={{trim:true}} options={["Port"]} onInput={inputEvent}
-    onChange={change} onSearch={search} onCommit={commit}/>);
+    onChange={(val) => change(val)} onSearch={search} onCommit={commit}/>);
   const input=screen.getByRole("combobox") as HTMLInputElement;
   fireEvent.focus(input);
   fireEvent.change(input,{target:{value:" Port "}});
@@ -287,7 +287,7 @@ it("reports raw typing, then issues one trimmed search and one commit on blur", 
 });
 
 it.each(["replace", "remove", "compose"] as const)("uses current suggestions after an onKeyDown update in %s mode", mode => {
-  const onSelect = vi.fn(), onValueChange = vi.fn();
+  const onSelect = vi.fn(), onChange = vi.fn();
   const initial = { value: "Harbor", label: "Harbor", version: 1 };
   const updated = { ...initial, version: 2 };
   const backup = { value: "Harbor East", label: "Harbor East" };
@@ -295,7 +295,7 @@ it.each(["replace", "remove", "compose"] as const)("uses current suggestions aft
     const [revised, setRevised] = useState(false);
     const options = revised && mode !== "replace" ? [backup] : [revised ? updated : initial, backup];
     return <AutoComplete editMode="direct" defaultValue="Har" options={options}
-      onValueChange={onValueChange} onSelect={onSelect} onKeyDown={(event) => {
+      onChange={(val) => onChange(val)} onSelect={onSelect} onKeyDown={(event) => {
         if (!revised && event.key === "Enter") flushSync(() => setRevised(true));
       }} />;
   }
@@ -311,8 +311,8 @@ it.each(["replace", "remove", "compose"] as const)("uses current suggestions aft
   expect(screen.queryByRole("option", { name: "Harbor" })).toBeNull();
   if (mode === "compose") fireEvent.compositionEnd(input);
   expect(onSelect.mock.calls.map(([, option]) => option.raw)).toEqual(mode === "replace" ? [updated] : []);
-  expect(onValueChange.mock.calls).toEqual(mode === "replace" ? [["Harbor"]] : []);
+  expect(onChange.mock.calls).toEqual(mode === "replace" ? [["Harbor"]] : []);
   if (mode !== "replace") fireEvent.keyDown(input, { key: "Enter" });
   expect(onSelect.mock.calls.map(([, option]) => option.raw)).toEqual(mode === "replace" ? [updated] : [backup]);
-  expect(onValueChange.mock.calls).toEqual(mode === "replace" ? [["Harbor"]] : [["Harbor East"]]);
+  expect(onChange.mock.calls).toEqual(mode === "replace" ? [["Harbor"]] : [["Harbor East"]]);
 });

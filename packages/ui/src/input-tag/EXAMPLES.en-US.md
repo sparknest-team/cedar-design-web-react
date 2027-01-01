@@ -78,7 +78,7 @@ Unset `disabled`, `readOnly`, and `status` inherit from FormItem / Form. `InputG
 
 Native `id`, `name`, `aria-*`, `data-*`, constraints, and keyboard handlers forward to the inner input element while `className` and `style` remain on the shell. `name` submits the separate input draft rather than serializing the tag array. `inputValue` controls the input draft independently from the tag `value`. IME composition notifies once, and cancelled composition sessions cannot commit later.
 
-`loading` is controlled by the application; `loadingMode="default"` (default) or `"line"` adjusts feedback presentation without blocking input. The default clear button supports keyboard activation, and `renderClearIcon={({ clear }) => ...}` customizes the control while invoking the built-in clear action. Clearing tags preserves the separate input draft and notifies `onValueChange`, `onChange`, and `onClear` in order.
+`loading` is controlled by the application; `loadingMode="default"` (default) or `"line"` adjusts feedback presentation without blocking input. The default clear button supports keyboard activation, and `renderClearIcon={({ clear }) => ...}` customizes the control while invoking the built-in clear action. Clearing tags preserves the separate input draft and notifies `onChange`, `onChange`, and `onClear` in order.
 
 ### Display labels for primitive values
 

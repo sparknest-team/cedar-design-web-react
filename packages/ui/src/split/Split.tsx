@@ -20,7 +20,8 @@ import {
   cancelResizeGesture,
 } from "../_utils/resize-gesture";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { splitDefault } from "../locale/defaults/split";
 import {
   parseSplitSize,
   legalSplitSize,
@@ -104,7 +105,7 @@ const SplitBase = forwardRef<SplitInstance, SplitProps>(function Split(
     extent: 0,
     thickness: 0,
   });
-  const { t } = useI18n();
+  const { t } = useI18n(splitDefault);
   const config = parseSplitSize(raw) ?? { value: 0.5, isPx: false };
   const { dir: inheritedDir, prefixCls = "c" } = useConfig();
   const base = prefixCls + "-split";

@@ -1,8 +1,8 @@
 ## API
 
-Import `Upload`, `UploadProps`, `UploadInstance`, `useUploader`, and related public types (`UploadFileItem`, `UploadStatus`, `UploadListType`, `UploadImageFit`, `UploadResolveType`, `UploadRejectedFile`, `UploadRequestOptions`, `UploadCustomRequest`, `UploadUseUploaderOptions`, etc.) from `@cedar-design/ui-react/upload`. The stylesheet is `@cedar-design/ui-react/upload/style`.
+Import `Upload`, `UploadProps`, `UploadInstance`, `useUploader`, and related public types (`UploadFileItem`, `UploadStatus`, `UploadRejectedFile`, `UploadTriggerSlotProps`, `UploadItemSlotProps`, etc.) from `@cedar-design/ui-react/upload`. The stylesheet is `@cedar-design/ui-react/upload/style`.
 
-`useUploader(options: UploadUseUploaderOptions)` is also exported as a headless queue and upload transport hook.
+`useUploader(options)` is also exported as a headless queue and upload transport hook.
 
 ### Upload Props
 
@@ -15,45 +15,43 @@ When a controlled attachment keeps its `uid` and receives a new `File` or `URL`,
 | `accept` | Accepted file types (MIME types or file extensions). | `string` | `-` |
 | `multiple` | Allow selecting multiple files at once. | `boolean` | `false` |
 | `directory` | Enable directory selection on the native file input. | `boolean` | `false` |
-| `capture` | Media capture attribute forwarded to the native file input (`UploadCapture`). | `boolean \| 'user' \| 'environment'` | `-` |
+| `capture` | Media capture attribute forwarded to the native file input. | `boolean \| 'user' \| 'environment'` | `-` |
 | `draggable` | Enable drag-and-drop file intake; drag feedback (`dragOver`) stays active when crossing descendants of the same drop zone, clears when the trigger becomes unavailable, and nested drops are handled by the closest enabled drop zone under the pointer. | `boolean` | `false` |
 | `reupload` | Allow re-selecting a file to replace an existing queue entry. | `boolean` | `false` |
 | `maxFiles` | Maximum number of queued files; excess files report `onExceed` and `onRejected` (`'max-files'`). | `number` | `-` |
 | `maxFileSize` | Maximum individual file size in bytes. | `number` | `-` |
 | `maxTotalSize` | Maximum combined queue size in bytes. | `number` | `-` |
 | `beforeAdd` | Intercept batch additions and return the adjusted `File` array. | `(files: File[]) => File[] \| Promise<File[]>` | `-` |
-| `beforeRead` | Guard individual file reading (`UploadBeforeRead`); return `false` to reject or return a replacement `File`. | `(file: File) => boolean \| File \| Promise<boolean \| File>` | `-` |
-| `beforeUpload` | Guard upload dispatch (`UploadBeforeUpload`); return `false` to cancel sending or return a replacement `File` / `Blob`. | `(file: UploadFileItem) => boolean \| File \| Blob \| Promise<boolean \| File \| Blob>` | `-` |
-| `beforeRemove` | Guard removal (`UploadBeforeRemove`); return `false` or reject to keep the file. | `(file: UploadFileItem, fileList: UploadFileItem[]) => boolean \| Promise<boolean>` | `-` |
-| `requestChoose` | Intercept trigger clicks before opening the native picker (`UploadRequestChoose`), calling `chooseFile()` when ready. | `(chooseFile: () => Promise<void>, event: Event) => void \| Promise<void>` | `-` |
+| `beforeRead` | Guard individual file reading; return `false` to reject or return a replacement `File`. | `(file: File) => boolean \| File \| Promise<boolean \| File>` | `-` |
+| `beforeUpload` | Guard upload dispatch; return `false` to cancel sending or return a replacement `File` / `Blob`. | `(file: UploadFileItem) => boolean \| File \| Blob \| Promise<boolean \| File \| Blob>` | `-` |
+| `beforeRemove` | Guard removal; return `false` or reject to keep the file. | `(file: UploadFileItem, fileList: UploadFileItem[]) => boolean \| Promise<boolean>` | `-` |
+| `beforePreview` | Async pre-preview guard receiving `(file, { url })`; shows busy feedback and prevents duplicate requests while pending, aborting built-in preview and skipping `onPreview` when returning `false` or rejecting (for permission checks or custom PDF/Office viewer takeovers). | `(file: UploadFileItem, context: { url: string \| undefined }) => boolean \| void \| Promise<boolean \| void>` | `-` |
+| `beforeDownload` | Async pre-download guard receiving `(file, { url })`; disables the item's download button while pending, aborting built-in `<a>` download and skipping `onDownload` when returning `false` or rejecting (for custom `fetch` Blob or JSBridge download takeovers). | `(file: UploadFileItem, context: { url: string \| undefined }) => boolean \| void \| Promise<boolean \| void>` | `-` |
+| `beforeChoose` | Async pre-chooser guard executed before opening the native file picker; shows busy feedback while pending, aborting the native picker when returning `false` or rejecting. | `(event: Event) => boolean \| void \| Promise<boolean \| void>` | `-` |
 
 Automatic submission begins after the selected files have reported `onRead`. If the field becomes `disabled` or `readOnly` during an upload, active requests can still update the queue, while `onProgress`, `onSuccess`, and `onError` are suppressed while locked. A disabled field cancels download link activation, whereas read-only fields can still download files. Local object URLs (`object-url`) remain usable while an accepted file or an open preview still references them.
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `autoUpload` | Automatically start uploading files after `onRead` has been reported. | `boolean` | `true` |
-| `action` | Target endpoint URL for the default XHR request. | `string` | `-` |
-| `method` | HTTP method for the default upload request. | `string` | `'post'` |
-| `name` | Multipart form field name, resolved statically or per file. | `string \| ((file: UploadFileItem) => string)` | `'file'` |
-| `headers` | Request headers object or per-file sync/async resolver function. | `UploadHeaders` | `-` |
-| `data` | Extra form payload fields or per-file sync/async resolver function. | `UploadData` | `-` |
-| `withCredentials` | Send cross-site credentials (cookies) on default XHR requests. | `boolean` | `false` |
-| `isSuccessResponse` | Custom predicate deciding whether a completed XHR response succeeded (`UploadIsSuccessResponse`). | `(xhr: XMLHttpRequest, file: UploadFileItem) => boolean` | `-` |
-| `customRequest` | Replace default transport (`UploadCustomRequest`) and optionally return an `{ abort() }` handle. If `abort()` synchronously replaces a controlled queue entry, the old cancel or remove operation leaves the replacement intact. Changing the URL of an entry without a local `File` cancels its previous request and ignores late callbacks. | `(options: UploadRequestOptions) => UploadRequest \| Promise<UploadRequest \| void> \| void` | `-` |
-| `resolveType` | Strategy for resolving local file URLs (`UploadResolveType`). | `'file' \| 'data-url' \| 'object-url'` | `'object-url'` |
-| `createThumbnailUrl` | Custom thumbnail URL generator (`UploadCreateThumbnailUrl`). | `(options: UploadThumbnailOptions) => string \| Promise<string \| undefined> \| undefined` | `-` |
-| `listType` | File list presentation layout (`UploadListType`). | `'text' \| 'picture' \| 'picture-card'` | `'text'` |
-| `imageFit` | Thumbnail `object-fit` mode (`UploadImageFit`). | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `'cover'` |
-| `triggerPosition` | Position of the upload trigger relative to the file list (`UploadTriggerPosition`). | `'before' \| 'after'` | `'after'` |
+| `autoUpload` | Automatically start uploading files after `onRead` has been reported when `request` is provided. | `boolean` | `true` |
+| `request` | Managed Promise upload executor receiving `(file, { signal, onProgress })`. `Upload` binds an internal `AbortController` (`signal` aborts on cancel, removal, replacement, `reset()`, `Activity` hide, or unmount), advances to `status: 'success'` on resolve (merging back any non-empty `url` / `thumbnailUrl` returned by the object), and advances to `status: 'error'` on non-aborted rejection. When `request` is omitted, files remain `'ready'`. | `(file: UploadFileItem, context: { signal: AbortSignal; onProgress: (percent: number, event?: ProgressEvent) => void }) => Promise<{ url?: string; thumbnailUrl?: string; [key: string]: unknown } \| void>` | `-` |
+| `resolveType` | Strategy for resolving local file URLs. | `'file' \| 'data-url' \| 'object-url'` | `'object-url'` |
+| `createThumbnailUrl` | Custom local-file thumbnail URL generator. | `(options: UploadThumbnailOptions) => string \| Promise<string \| undefined> \| undefined` | `-` |
+| `resolveUrl` | Dynamic URL resolver and expired-signature refresher for private object storage (OSS / S3 / MinIO presigned URLs or `fileKey`-only records), receiving `(file, { action })` (`action`: `'thumbnail' \| 'preview' \| 'download'`) while keeping `UploadFileItem.url` / `thumbnailUrl` pure strings. | `(file: UploadFileItem, context: { action: 'thumbnail' \| 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>` | `-` |
+| `listType` | File list presentation layout. | `'text' \| 'picture' \| 'picture-card'` | `'text'` |
+| `imageFit` | Thumbnail `object-fit` mode. | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `'cover'` |
+| `triggerPosition` | Position of the upload trigger relative to the file list. | `'before' \| 'after'` | `'after'` |
 | `initialTriggerInteractive` | Enable interactive attributes on the default trigger prior to client hydration. | `boolean` | `false` |
+| `isImage` | Custom image detector controlling thumbnail rendering and `ImagePreviewGroup` routing; overridden by item-level `file.isImage` and takes precedence over built-in MIME/extension inference. | `boolean \| ((file: UploadFileItem) => boolean)` | `-` |
 | `preview` | Enable built-in image and video previewing. | `boolean` | `true` |
+| `previewProps` | Additional viewer options forwarded to the built-in `ImagePreviewGroup` (such as `actionsLayout`, `loop`, or `defaultScale`). | `Partial<ImagePreviewGroupProps>` | `-` |
 | `showFileList` | Render the file queue list. | `boolean` | `true` |
 | `showUploadButton` | Render the upload chooser trigger. | `boolean` | `true` |
 | `showCancelButton` | Show the cancel button on active uploads. | `boolean` | `true` |
 | `showRemoveButton` | Show the remove button on file items. | `boolean` | `true` |
 | `showRetryButton` | Show the retry button on failed uploads. | `boolean` | `true` |
-| `showPreviewButton` | Show the preview button on previewable items. | `boolean` | `true` |
-| `showDownloadButton` | Show the download link control on items with a `url`. | `boolean` | `false` |
+| `showPreviewButton` | Show the preview button on previewable items (entries with `url` / `thumbnailUrl`, or ready entries when `resolveUrl` / `beforePreview` / `onPreview` is configured). | `boolean` | `true` |
+| `showDownloadButton` | Show the download control on downloadable items (entries with `url`, or ready entries when `resolveUrl` / `beforeDownload` is configured). | `boolean` | `false` |
 | `disabled` | Disable upload and download interactions (inherits from form context when omitted). | `boolean` | `-` |
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `undefined` |
 | `readOnly` | Prevent modifying the queue while still allowing preview and download (inherits from form context when omitted). | `boolean` | `-` |
@@ -89,8 +87,7 @@ The default chooser is requested by clicks originating inside the upload trigger
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(files: UploadFileItem[] \| null) => void` | Fired when queue changes are proposed or committed; retrying the same file synchronously from `onValueChange` supersedes the previous attempt's pending completion callback. |
-| `onChange` | `(files: UploadFileItem[] \| null, changed?: UploadFileItem) => void` | Fired when the queue changes, optionally receiving the `changed` file entry. |
+| `onChange` | `(files: UploadFileItem[] \| null, changed?: UploadFileItem) => void` | Fired when the queue changes, optionally receiving the `changed` file entry; retrying the same file synchronously from `onChange` supersedes the previous attempt's pending completion callback. |
 | `onRead` | `(file: UploadFileItem) => void` | Fired when a file finishes local reading and enters `'ready'` status. |
 | `onRejected` | `(files: UploadRejectedFile[]) => void` | Fired when files are rejected, reporting `{ file, reason, message }` entries (`UploadRejectedReason`). |
 | `onExceed` | `(files: File[], current: UploadFileItem[]) => void` | Fired with excess `File` items and the current queue when `maxFiles` is exceeded. |
@@ -99,7 +96,8 @@ The default chooser is requested by clicks originating inside the upload trigger
 | `onError` | `(file: UploadFileItem) => void` | Fired when an upload fails, carrying the current queue entry's metadata and `error`. |
 | `onReplace` | `(file: UploadFileItem, previous: UploadFileItem) => void` | Fired when a queue item is replaced, receiving the new entry and `previous` entry. |
 | `onRemove` | `(file: UploadFileItem) => void` | Fired after `beforeRemove` approves and the item is removed from the queue. |
-| `onPreview` | `(file: UploadFileItem, event: UploadPreviewEvent) => void` | Fired before opening preview; call `event.preventDefault()` to take over previewing. |
+| `onPreview` | `(file: UploadFileItem, event: UploadPreviewEvent) => void` | Fired after `resolveUrl` and `beforePreview` approve, before opening the built-in viewer; `event.url` carries the resolved preview URL and synchronous `event.preventDefault()` still cancels the viewer (prefer `beforePreview` for async guards and custom takeovers). |
+| `onDownload` | `(file: UploadFileItem, context: { url: string \| undefined }) => void` | Pure post-download notification fired with `{ url }` after row download or built-in `ImagePreviewGroup` toolbar download completes (skipped when `beforeDownload` returns `false` or rejects). |
 | `onOpenChange` | `(open: boolean) => void` | Fired when popup editor visibility changes are requested. |
 
 ### Upload Methods
@@ -132,10 +130,11 @@ Access `UploadInstance` (aliased as `UploadExpose`) via `ref`:
 | `size` | File size in bytes. | `number` | `-` |
 | `type` | File MIME type. | `string` | `-` |
 | `file` | Underlying local `File` instance. | `File` | `-` |
-| `url` | Remote file URL or resolved local preview URL. | `string` | `-` |
-| `thumbnailUrl` | Resolved or custom thumbnail URL. | `string` | `-` |
+| `url` | Full-resolution remote file URL or local preview URL (kept as a plain string; lightbox preview and download prefer `url` first, falling back to `thumbnailUrl` in preview only when `url` is absent). | `string` | `-` |
+| `thumbnailUrl` | Compact list/card thumbnail URL (kept as a plain string; `picture` / `picture-card` thumbnails and video cover thumbnails prefer `thumbnailUrl` first, falling back to `url` for non-video images). | `string` | `-` |
 | `duration` | Video duration in seconds (omitted when unknown). | `number` | `-` |
-| `fit` | Per-item override for thumbnail `object-fit` (`UploadImageFit`). | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `-` |
+| `isImage` | Explicitly marks whether this entry is an image (highest priority, overriding component `isImage` and built-in inference for extensionless IDs or stream URLs). | `boolean` | `-` |
+| `fit` | Per-item override for thumbnail `object-fit`. | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `-` |
 | `response` | Server or custom transport response payload. | `unknown` | `-` |
 | `error` | Error payload when `status` is `'error'`. | `unknown` | `-` |
 
@@ -145,45 +144,34 @@ Access `UploadInstance` (aliased as `UploadExpose`) via `ref`:
 import {
   Upload,
   useUploader,
-  type UploadBeforeRead,
-  type UploadBeforeRemove,
-  type UploadBeforeUpload,
-  type UploadCapture,
-  type UploadCreateThumbnailUrl,
-  type UploadCustomRequest,
-  type UploadData,
   type UploadEmits,
   type UploadExpose,
   type UploadFileItem,
-  type UploadHeaders,
-  type UploadImageFit,
   type UploadInstance,
-  type UploadIsSuccessResponse,
   type UploadItemSlotProps,
-  type UploadListType,
   type UploadPreviewEvent,
   type UploadProgressEvent,
   type UploadProps,
   type UploadRejectedFile,
   type UploadRejectedReason,
-  type UploadRenderFile,
-  type UploadRequest,
-  type UploadRequestChoose,
-  type UploadRequestOptions,
-  type UploadResolveType,
   type UploadSlots,
   type UploadStatus,
   type UploadStyleProps,
   type UploadThumbnailOptions,
-  type UploadTriggerPosition,
   type UploadTriggerSlotProps,
-  type UploadUseUploaderOptions,
 } from '@cedar-design/ui-react'
 ```
 
+## Dynamic presigned URLs (`resolveUrl`) and preview/download guards
+
+- **Image Detection Priority**: `file.isImage` > component `isImage` > built-in inference (`thumbnailUrl`, `type: 'image/*'`, `data:image/`, or image extensions > explicit non-image MIME/extensions like `.pdf` > extensionless ID-only items in `picture` / `picture-card` mode probe as images by default and fall back to file placeholders on load failure).
+- **On-Demand Resolution & Caching**: Images without initial URLs resolve `action: 'thumbnail'` on mount and reuse resolved `preview` URLs across modal close/reopen (retrying once on 403 `error`); non-image files make 0 mount requests and resolve only when previewed or downloaded, never mutating `UploadFileItem.url` / `thumbnailUrl`.
+- **Preview Routing**: Return `false` (or reject) in `beforePreview` for custom takeover (skipping `onPreview`); built-in preview routes images to `ImagePreviewGroup` (forwarding `previewProps`), videos to the bottom drawer, and other files (such as PDFs) to a new browser tab (`window.open`).
+- **Cross-Origin Download**: Browsers ignore `<a download>` on cross-origin URLs without `Content-Disposition: attachment`; use `beforeDownload` (`fetch` / `axios` -> `Blob` -> `return false`) to save cross-origin OSS or stream files locally (`onDownload` fires purely after built-in downloads for lossless analytics).
+
 ## Cover attachments and video duration
 
-`reupload` (default `false`) enables per-item replacement even when `maxFiles` has already been reached. Calling `replace(file, replacement?: File): Promise<void>` on `ref` (`UploadInstance`)—or via `replace` in `renderItem`'s `UploadItemSlotProps`—opens a single-file picker or validates a supplied `File`, respecting `disabled`, `readOnly`, and `requestChoose`. Validation (`accept`, `beforeAdd`, `beforeRead`, and count/byte limits excluding the replaced item) and `beforeRemove` run before proposing an atomic in-place replacement with a new `uid`. Picker cancellation, validation rejection, guard veto, or a stale target leaves the existing item untouched. When approved, `Upload` proposes the updated queue via `onValueChange`, `onReplace(next, previous)`, and `onChange` without firing `onRemove` or deleting remote files. Once accepted by a controlled parent, obsolete transport callbacks from the previous item are ignored, and upload failures on the replacement item can be retried with `retry()`.
+`reupload` (default `false`) enables per-item replacement even when `maxFiles` has already been reached. Calling `replace(file, replacement?: File): Promise<void>` on `ref` (`UploadInstance`)—or via `replace` in `renderItem`'s `UploadItemSlotProps`—opens a single-file picker or validates a supplied `File`, respecting `disabled`, `readOnly`, and `beforeChoose` (on built-in replacement triggers). Validation (`accept`, `beforeAdd`, `beforeRead`, and count/byte limits excluding the replaced item) and `beforeRemove` run before proposing an atomic in-place replacement with a new `uid`. Picker cancellation, validation rejection, guard veto, or a stale target leaves the existing item untouched. When approved, `Upload` proposes the updated queue via `onReplace(next, previous)` and `onChange` without firing `onRemove` or deleting remote files. Once accepted by a controlled parent, obsolete transport callbacks from the previous item are ignored, and upload failures on the replacement item can be retried with `retry()`.
 
 `UploadFileItem.duration?: number` stores duration in seconds and renders as `mm:ss` or `h:mm:ss` (hidden when unknown or non-finite). Metadata probing runs only for local video `File` objects, waiting at most 5 seconds and cleaning up temporary media resources; supply `duration` directly on server-hydrated remote video records. Video previews mount inside `popupContainer`.
 
@@ -191,11 +179,11 @@ Customize the duration badge with `--c-upload-duration-background-color` (`var(-
 
 ### Async operation feedback
 
-While `beforeAdd`, `beforeRead`, `beforeUpload`, or `beforeRemove` hooks are awaited, `Upload` displays busy feedback and sets `aria-busy`. Rejection or completion restores normal interaction, and repeated activation does not start duplicate operations for the same target. `Promise` values returned by notification callbacks such as `onChange` or `onProgress` do not affect busy state; distinct files remain concurrent while guard feedback aggregates all active `before*` tasks.
+While `beforeChoose`, `beforeAdd`, `beforeRead`, `beforeUpload`, or `beforeRemove` hooks are awaited, `Upload` displays busy feedback and sets `aria-busy`. Rejection or completion restores normal interaction, and repeated activation does not start duplicate operations for the same target. `Promise` values returned by notification callbacks such as `onChange` or `onProgress` do not affect busy state; distinct files remain concurrent while guard feedback aggregates all active `before*` tasks.
 
 `useUploader()` exposes read-only `guardPending`, aggregating currently awaited `before*` hooks (independent of network upload progress).
 
-Calling `reset()` while `disabled` or `readOnly` is a no-op and does not clear unfinished guard state. Late `beforeAdd` errors from work cancelled by `reset()`, React `Activity` suspension, or unmount do not emit `onRejected`, nor do errors settling while `disabled` or `readOnly`. If `onRejected` or `onExceed` synchronously calls `reset()`, prepared files from that batch are not committed; if `onValueChange`, `onChange`, or `onRead` synchronously calls `reset()`, remaining notifications from the superseded operation stop immediately.
+Calling `reset()` while `disabled` or `readOnly` is a no-op and does not clear unfinished guard state. Late `beforeAdd` errors from work cancelled by `reset()`, React `Activity` suspension, or unmount do not emit `onRejected`, nor do errors settling while `disabled` or `readOnly`. If `onRejected` or `onExceed` synchronously calls `reset()`, prepared files from that batch are not committed; if `onChange` or `onRead` synchronously calls `reset()`, remaining notifications from the superseded operation stop immediately.
 
 In deferred popup editing (`editMode="click"` / `"dblclick"`), confirmation waits until file preparation and `before*` hooks settle, whereas closing or cancelling the popup editor remains available at any time.
 

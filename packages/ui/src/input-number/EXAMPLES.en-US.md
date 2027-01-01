@@ -1,8 +1,8 @@
 InputNumber edits and commits numeric values with bounds, precision, and formatting.
 
-- `value !== undefined` enables controlled mode alongside `onValueChange`; `defaultValue` initializes uncontrolled state only on mount. Editing drafts may temporarily differ from the committed value and revert if the parent rejects a commit, while external value updates do not emit user events or trigger validation.
+- `value !== undefined` enables controlled mode alongside `onChange`; `defaultValue` initializes uncontrolled state only on mount. Editing drafts may temporarily differ from the committed value and revert if the parent rejects a commit, while external value updates do not emit user events or trigger validation.
 - Proposals default to Enter or blur; `modelEvent="input"` proposes updates as complete numbers are typed while `onChange` still denotes a commit, without duplicate commits when blurring after Enter.
-- Approved clearing notifies `onClear → onInput → onValueChange → onChange`. The default clear output is `undefined`, while an explicit `emptyValue` can emit `null` or another numeric sentinel.
+- Approved clearing notifies `onClear → onInput → onChange → onChange`. The default clear output is `undefined`, while an explicit `emptyValue` can emit `null` or another numeric sentinel.
 - Intermediate drafts such as `-`, `.`, and `1.` remain editable while typing; committing `1.` yields `1`, standalone signs restore the previous value, and invalid text, `NaN`, or `Infinity` never overwrite the model.
 - Bounds take precedence over precision: rounded values remain clamped within `min` / `max` using an isolated Decimal configuration while keeping JavaScript `number` values.
 - `disabled`, `readOnly`, `size`, `variant`, and `hint` inherit from `InputGroup`, `FormItem`, and `Form` with explicit `false` overrides; an outer FormItem label suppresses duplicate floating hints.

@@ -11,13 +11,13 @@ export default function DateStateLab() {
   return (
     <CSpace direction="column" size={16}>
       <CSpace wrap>
-        <CCheckbox checked={disabled} onValueChange={(next) => setDisabled(next === true)}>disabled</CCheckbox>
-        <CCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>readonly</CCheckbox>
+        <CCheckbox checked={disabled} onChange={(next) => setDisabled(next === true)}>disabled</CCheckbox>
+        <CCheckbox checked={readOnly} onChange={(next) => setReadOnly(next === true)}>readonly</CCheckbox>
       </CSpace>
       <CDate
         aria-label="Select date"
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         valueFormat="YYYY-MM-DD"
         disabled={disabled}
         readOnly={readOnly}

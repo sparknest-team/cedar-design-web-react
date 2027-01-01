@@ -10,19 +10,24 @@ import {
 import {
   ImagePreviewGroup,
   type ImagePreviewGroupInstance,
+  type ImagePreviewGroupResolveUrl,
+  type ImagePreviewGroupBeforeDownload,
+  type ImagePreviewGroupDownloadContext,
 } from "./ImagePreviewGroup";
 
 export interface ImagePreviewOptions extends Omit<
   ImagePreviewProps,
-  "onLongPress"
+  "onLongPress" | "resolveUrl" | "beforeDownload" | "onDownload"
 > {
   images?: readonly string[];
   value?: number;
   defaultValue?: number;
   loop?: boolean;
-  onValueChange?: (number: number) => void;
-  onChange?: (number: number, previous: number) => void;
-  onLongPress?: (number?: number) => void;
+  resolveUrl?: ImagePreviewGroupResolveUrl;
+  beforeDownload?: ImagePreviewGroupBeforeDownload;
+  onDownload?: (context: ImagePreviewGroupDownloadContext) => void;
+  onChange?: (index: number, previousIndex: number) => void;
+  onLongPress?: (index?: number) => void;
 }
 export type ImagePreviewUserOptions =
   ImagePreviewOptions | string | readonly string[];
@@ -62,7 +67,9 @@ export function previewImage(
     value,
     defaultValue,
     loop,
-    onValueChange,
+    resolveUrl,
+    beforeDownload,
+    onDownload,
     onChange,
     onClosed,
     onOpenChange,
@@ -136,7 +143,7 @@ export function previewImage(
     const single = useRef<ImagePreviewInstance>(null);
     const group = useRef<ImagePreviewGroupInstance>(null);
     const [open, setOpen] = useState(true);
-    const [number, setNumber] = useState(value ?? defaultValue ?? 1);
+    const [index, setIndex] = useState(value ?? defaultValue ?? 0);
     useLayoutEffect(() => {
       if (disposed) return;
       resolveBinding = () => (groupMode ? group.current : single.current);
@@ -166,12 +173,14 @@ export function previewImage(
         images={images}
         loop={loop}
         ref={group}
-        value={number}
-        onValueChange={(n) => {
-          setNumber(n);
-          onValueChange?.(n);
+        value={index}
+        resolveUrl={resolveUrl}
+        beforeDownload={beforeDownload}
+        onDownload={onDownload}
+        onChange={(n, prev) => {
+          setIndex(n);
+          onChange?.(n, prev);
         }}
-        onChange={onChange}
         onLongPress={onLongPress}
         actions={props.actions === undefined ? undefined : () => props.actions}
         extra={props.extra === undefined ? undefined : () => props.extra}
@@ -181,6 +190,20 @@ export function previewImage(
         {...shared}
         ref={single}
         src={images[0]}
+        resolveUrl={
+          resolveUrl
+            ? ({ src: currentSrc, action }) =>
+                resolveUrl({ src: currentSrc, index: 0, action })
+            : undefined
+        }
+        beforeDownload={
+          beforeDownload
+            ? ({ url }) => beforeDownload({ url, index: 0 })
+            : undefined
+        }
+        onDownload={
+          onDownload ? ({ url }) => onDownload({ url, index: 0 }) : undefined
+        }
         onLongPress={() => onLongPress?.()}
       />
     );

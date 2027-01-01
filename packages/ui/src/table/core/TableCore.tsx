@@ -9,7 +9,8 @@ import {
   type MouseEvent,
 } from "react";
 import { useConfig } from "../../config-provider/context";
-import { useI18n } from "../../locale";
+import { useI18n } from "../../locale/runtime";
+import { emptyDefault } from "../../locale/defaults/empty";
 import type { ComponentSize } from "../../_utils/constant";
 import { withPropsDefaults } from "../../_utils/with-props-defaults";
 import { getGroupColumns } from "../render/columns";
@@ -139,7 +140,7 @@ const Core = forwardRef<TableCoreInstance, TableCoreProps>(function TableCore(
   ref,
 ) {
   const config = useConfig(),
-    { t } = useI18n(),
+    { t } = useI18n(emptyDefault),
     prefix = (config.prefixCls ?? "c") + "-table-core";
   const {
     viewport,

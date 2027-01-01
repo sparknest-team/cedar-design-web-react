@@ -62,13 +62,13 @@ export default function FormFieldPresentation() {
           options={modeOptions}
           variant="enclosed"
           size="sm"
-          onValueChange={value => {
+          onChange={value => {
             if (value === "direct" || value === "click" || value === "dblclick") setEditMode(value);
           }}
         />
       </CFormItem>
       <CSpace wrap>
-        <CCheckbox checked={readPretty} onValueChange={checked => setReadPretty(checked === true)}>
+        <CCheckbox checked={readPretty} onChange={checked => setReadPretty(checked === true)}>
           纯阅读 readPretty
         </CCheckbox>
       </CSpace>
@@ -95,7 +95,7 @@ export default function FormFieldPresentation() {
             value={form.name}
             placeholder="请输入名称"
             clearable
-            onValueChange={name => setForm(previous => ({ ...previous, name: name ?? "" }))}
+            onChange={name => setForm(previous => ({ ...previous, name: name ?? "" }))}
           />
         </CFormItem>
         <CFormItem field="deviceIds" label="设备" rules={[{ type: "array", required: true, message: "请选择设备" }]}>
@@ -106,7 +106,7 @@ export default function FormFieldPresentation() {
             filterable
             limit={3}
             placeholder="搜索设备"
-            onValueChange={deviceIds =>
+            onChange={deviceIds =>
               setForm(previous => ({
                 ...previous,
                 deviceIds: Array.isArray(deviceIds) ? deviceIds.filter((item): item is number => typeof item === "number") : [],
@@ -117,13 +117,13 @@ export default function FormFieldPresentation() {
         <CFormItem field="note" label="单项覆盖 direct" editMode="direct" readPretty={false}>
           <CInput
             value={form.note}
-            onValueChange={note => setForm(previous => ({ ...previous, note: note ?? "" }))}
+            onChange={note => setForm(previous => ({ ...previous, note: note ?? "" }))}
           />
         </CFormItem>
         <CFormItem field="summary" label="固定 readPretty" readPretty>
           <CInput
             value={form.summary}
-            onValueChange={summary => setForm(previous => ({ ...previous, summary: summary ?? "" }))}
+            onChange={summary => setForm(previous => ({ ...previous, summary: summary ?? "" }))}
           />
         </CFormItem>
         <CButton htmlType="submit">提交表单</CButton>

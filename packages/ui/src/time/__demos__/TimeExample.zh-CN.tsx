@@ -10,11 +10,11 @@ export default function TimeExample() {
       <CSpace wrap align="flex-start" size={24}>
         <section>
           <h4 style={{ margin: "0 0 8px" }}>Time</h4>
-          <CTime aria-label="选择时间" value={value} onValueChange={setValue} format="HH:mm:ss" style={{ width: 200 }} />
+          <CTime aria-label="选择时间" value={value} onChange={setValue} format="HH:mm:ss" style={{ width: 200 }} />
         </section>
         <section>
           <h4 style={{ margin: "0 0 8px" }}>TimePicker</h4>
-          <CTimePicker value={value ?? undefined} onValueChange={setValue} format="HH:mm:ss" />
+          <CTimePicker value={value ?? undefined} onChange={setValue} format="HH:mm:ss" />
         </section>
       </CSpace>
       <p><code>value: {value === undefined ? "undefined" : String(value)}</code></p>

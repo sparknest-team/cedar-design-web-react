@@ -7,7 +7,7 @@ export default function SpaceSplit() {
     <>
       <CRadioGroup
         value={size}
-        onValueChange={(value) => setSize(value as ComponentSize)}
+        onChange={(value) => setSize(value as ComponentSize)}
         aria-label="间距"
       >
         {(["xs", "sm", "md", "lg", "xl"] as const).map((value) => (

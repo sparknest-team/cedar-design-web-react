@@ -89,7 +89,7 @@ export default function ProjectSchedule() {
                 { label: "现场巡检", value: "inspect" },
                 { label: "固件升级", value: "upgrade" },
               ]}
-              onValueChange={(val) => setFilterType(val as typeof filterType)}
+              onChange={(val) => setFilterType(val as typeof filterType)}
             />
             <CButton status="primary" variant="default" onClick={() => setDialogOpen(true)}>
               新增排期
@@ -102,7 +102,7 @@ export default function ProjectSchedule() {
         <CScheduler
           value={visibleEvents}
           defaultDate="2026-12-21"
-          onValueChange={(next) =>
+          onChange={(next) =>
             setAllEvents((prev) =>
               filterType === "all"
                 ? (next as TaggedEvent[])
@@ -124,7 +124,7 @@ export default function ProjectSchedule() {
             <CInput
               aria-label="目标场站"
               value={draft.station}
-              onValueChange={(val) => setDraft({ ...draft, station: val ?? "" })}
+              onChange={(val) => setDraft({ ...draft, station: val ?? "" })}
             />
           </CFormItem>
           <CFormItem label="任务类型">
@@ -135,7 +135,7 @@ export default function ProjectSchedule() {
                 { label: "现场电气巡检", value: "inspect" },
                 { label: "夜间固件升级", value: "upgrade" },
               ]}
-              onValueChange={(val) => setDraft({ ...draft, category: (val as "inspect" | "upgrade") ?? "inspect" })}
+              onChange={(val) => setDraft({ ...draft, category: (val as "inspect" | "upgrade") ?? "inspect" })}
             />
           </CFormItem>
           <CFormItem label="指派工程师">
@@ -143,7 +143,7 @@ export default function ProjectSchedule() {
               aria-label="指派工程师"
               value={draft.owner}
               options={engineers}
-              onValueChange={(val) => setDraft({ ...draft, owner: String(val ?? "吴甲明") })}
+              onChange={(val) => setDraft({ ...draft, owner: String(val ?? "吴甲明") })}
             />
           </CFormItem>
           <CFormItem label="执行时段 (2026-12-21)">
@@ -155,7 +155,7 @@ export default function ProjectSchedule() {
                 { label: "下午 13:30 - 15:30", value: "13:30-15:30" },
                 { label: "晚间 19:00 - 21:00", value: "19:00-21:00" },
               ]}
-              onValueChange={(val) => setDraft({ ...draft, slot: String(val ?? "09:00-11:00") })}
+              onChange={(val) => setDraft({ ...draft, slot: String(val ?? "09:00-11:00") })}
             />
           </CFormItem>
         </CForm>

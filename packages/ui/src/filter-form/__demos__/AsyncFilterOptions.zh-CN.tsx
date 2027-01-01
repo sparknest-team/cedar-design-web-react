@@ -72,7 +72,7 @@ export default function AsyncFilterOptions() {
         <CAlert>异步加载选项后，通过 useMemo 更新字段的 props.options。</CAlert>
         <CFilterForm
           value={filter}
-          onValueChange={setFilter}
+          onChange={setFilter}
           fields={fields}
           collapsed={false}
           collapsible={false}

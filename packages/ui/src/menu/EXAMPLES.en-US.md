@@ -84,7 +84,7 @@ Clicking another hover-open sibling trigger closes the previous menu. Clicking i
 
 ### Selection
 
-Manage the active value with `modelValue` and `onModelValueChange`, or initialize uncontrolled state with `defaultValue`. Activating a command invokes `onModelValueChange` before `onSelect(value, option, event)`; `onSelect` represents command activation rather than a form value change.
+Manage the active value with `value` and `onChange`, or initialize uncontrolled state with `defaultValue`. Activating a command invokes `onChange` before `onSelect(value, option, event)`; `onSelect` represents command activation rather than a form value change.
 
 <demo src="./__demos__/SelectedFileFormat.en-US.tsx"></demo>
 

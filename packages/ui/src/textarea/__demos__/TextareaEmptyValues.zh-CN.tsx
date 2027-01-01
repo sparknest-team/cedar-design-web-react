@@ -21,7 +21,7 @@ export default function TextareaEmptyValues() {
       <p role="status">empty-value: {JSON.stringify(emptyValue)}</p>
       <CTextarea
         value={direct}
-        onValueChange={setDirect}
+        onChange={setDirect}
         editMode="direct"
         emptyValue={emptyValue}
         emptyValues={emptyValues}
@@ -31,7 +31,7 @@ export default function TextareaEmptyValues() {
       />
       <CTextarea
         value={deferred}
-        onValueChange={setDeferred}
+        onChange={setDeferred}
         editMode="click"
         emptyValue={emptyValue}
         emptyValues={emptyValues}

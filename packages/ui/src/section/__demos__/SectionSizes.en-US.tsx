@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type {
-  SectionHeadingLevel,
   SectionMarkerPlacement,
+  SectionProps,
   SectionSize,
   SectionStatus,
   SectionVariant,
@@ -26,7 +26,7 @@ export default function SectionSizes() {
   const [preferredPlacement, setPreferredPlacement] =
     useState<SectionMarkerPlacement>("title");
   const [size, setSize] = useState<SectionSize>("md");
-  const [level, setLevel] = useState<SectionHeadingLevel>(4);
+  const [level, setLevel] = useState<NonNullable<SectionProps["headingLevel"]>>(4);
   const [showContent, setShowContent] = useState(true);
   const preview = useRef<HTMLDivElement>(null);
   const [titleMetrics, setTitleMetrics] = useState("");
@@ -77,7 +77,7 @@ export default function SectionSizes() {
       <CRadioGroup
         aria-label="Section size"
         value={size}
-        onValueChange={(next) => {
+        onChange={(next) => {
           const found = sizes.find((item) => item === next);
           if (found) setSize(found);
         }}
@@ -92,7 +92,7 @@ export default function SectionSizes() {
       <CRadioGroup
         aria-label="Heading level"
         value={level}
-        onValueChange={(next) => {
+        onChange={(next) => {
           const found = levels.find((item) => item === next);
           if (found) setLevel(found);
         }}
@@ -107,7 +107,7 @@ export default function SectionSizes() {
         aria-label="Section style"
         value={variant}
         options={variants.map((value) => ({ value, label: value }))}
-        onValueChange={(next) => {
+        onChange={(next) => {
           const found = variants.find((item) => item === next);
           if (found) setVariant(found);
         }}
@@ -116,7 +116,7 @@ export default function SectionSizes() {
         aria-label="Section status"
         value={status}
         options={statuses.map((value) => ({ value, label: value }))}
-        onValueChange={(next) => {
+        onChange={(next) => {
           const found = statuses.find((item) => item === next);
           if (found) setStatus(found);
         }}
@@ -124,25 +124,25 @@ export default function SectionSizes() {
       <CSpace wrap>
         <CCheckbox
           checked={showTitle}
-          onValueChange={(checked) => setShowTitle(checked === true)}
+          onChange={(checked) => setShowTitle(checked === true)}
         >
           Show heading
         </CCheckbox>
         <CCheckbox
           checked={showDescription}
-          onValueChange={(checked) => setShowDescription(checked === true)}
+          onChange={(checked) => setShowDescription(checked === true)}
         >
           Show description
         </CCheckbox>
         <CCheckbox
           checked={showMarker}
-          onValueChange={(checked) => setShowMarker(checked === true)}
+          onChange={(checked) => setShowMarker(checked === true)}
         >
           Show marker
         </CCheckbox>
         <CCheckbox
           checked={showContent}
-          onValueChange={(checked) => setShowContent(checked === true)}
+          onChange={(checked) => setShowContent(checked === true)}
         >
           Show content
         </CCheckbox>
@@ -155,7 +155,7 @@ export default function SectionSizes() {
           { value: "title", label: "Heading", disabled: !showTitle },
           { value: "section", label: "Entire section" },
         ]}
-        onValueChange={(next) =>
+        onChange={(next) =>
           setPreferredPlacement(next === "section" ? "section" : "title")
         }
       />

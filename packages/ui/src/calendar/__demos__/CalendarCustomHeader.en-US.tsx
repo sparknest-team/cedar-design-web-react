@@ -8,7 +8,7 @@ export default function CalendarCustomHeader() {
     <CConfigProvider locale={cedarEnUS}>
       <CCalendar
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         renderHeader={({ year, month }) => (
           <span style={{ margin: "0 8px", color: "var(--c-sys-color-content-primary)", fontWeight: 600 }}>
             {new Date(year, month - 1, 1).toLocaleDateString("en-US", {

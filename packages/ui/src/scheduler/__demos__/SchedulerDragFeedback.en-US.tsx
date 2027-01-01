@@ -40,7 +40,7 @@ export default function DragFeedback() {
         </p>
         <CScheduler
           value={events}
-          onValueChange={setEvents}
+          onChange={setEvents}
           defaultDate="2026-09-09"
           defaultMode="resource-day"
           resources={resources}

@@ -12,11 +12,11 @@ export default function DateRangeTypes() {
 
   return (
     <CSpace direction="column" style={{ width: "100%" }}>
-      <CDateRange aria-label="Select date range" value={dateRange} onValueChange={setDateRange} style={{ width: 300 }} clearable />
-      <CDateRange aria-label="Select week range" type="week" value={weekRange} onValueChange={setWeekRange} style={{ width: 300 }} clearable />
-      <CDateRange aria-label="Select month range" type="month" value={monthRange} onValueChange={setMonthRange} style={{ width: 300 }} clearable />
-      <CDateRange aria-label="Select year range" type="year" value={yearRange} onValueChange={setYearRange} style={{ width: 300 }} clearable />
-      <CDateRange aria-label="Select quarter range" type="quarter" value={quarterRange} onValueChange={setQuarterRange} style={{ width: 300 }} clearable />
+      <CDateRange aria-label="Select date range" value={dateRange} onChange={setDateRange} style={{ width: 300 }} clearable />
+      <CDateRange aria-label="Select week range" type="week" value={weekRange} onChange={setWeekRange} style={{ width: 300 }} clearable />
+      <CDateRange aria-label="Select month range" type="month" value={monthRange} onChange={setMonthRange} style={{ width: 300 }} clearable />
+      <CDateRange aria-label="Select year range" type="year" value={yearRange} onChange={setYearRange} style={{ width: 300 }} clearable />
+      <CDateRange aria-label="Select quarter range" type="quarter" value={quarterRange} onChange={setQuarterRange} style={{ width: 300 }} clearable />
     </CSpace>
   );
 }

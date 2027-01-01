@@ -17,7 +17,6 @@ export interface CascaderPanelStateProps {
   expandChild?: boolean;
   fieldNames?: CascaderFieldNames;
   loadMore?: CascaderLoader;
-  onValueChange?: (value: CascaderModel) => void;
   onChange?: (value: CascaderModel) => void;
 }
 const emptyOptions: readonly CascaderOption[] = [];
@@ -43,7 +42,7 @@ export function usePanelSelection(props: CascaderPanelStateProps, { tree, lazy }
   const { checkStrictly = false, multiple = false, pathMode = false } = props;
   const [localValue, setLocalValue] = useState(() => props.defaultValue !== undefined ? props.defaultValue : defaultCascaderValue(props));
   const [browsedPath, setPath] = useState<string[]>();
-  const controlled = Object.hasOwn(props, "value");
+  const controlled = props.value !== undefined;
   const value = controlled ? props.value : localValue;
   const pending = useRef(localValue);
   useLayoutEffect(() => { pending.current = localValue; }, [localValue]);
@@ -108,7 +107,6 @@ export function usePanelSelection(props: CascaderPanelStateProps, { tree, lazy }
       pending.current = next;
       setLocalValue(next);
     }
-    props.onValueChange?.(next);
     props.onChange?.(next);
   }
 

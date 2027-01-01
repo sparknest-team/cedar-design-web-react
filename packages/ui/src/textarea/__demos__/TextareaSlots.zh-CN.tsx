@@ -4,7 +4,7 @@ export default function DemoTextareaSlots() {
   return (
     <CTextarea
       value={value}
-      onValueChange={(next) => setValue(next ?? "")}
+      onChange={(next) => setValue(next ?? "")}
       clearable
       placeholder="带前后缀和自定义清除按钮"
       prefix="说明"

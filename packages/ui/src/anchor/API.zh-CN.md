@@ -1,13 +1,13 @@
 ## API
 
-可从 `@cedar-design/ui-react` 或 `@cedar-design/ui-react/anchor` 导入 `Anchor`、`AnchorLink` 及类型 `AnchorProps`、`AnchorLinkProps`、`AnchorBoundaryPosition`、`AnchorInstance`、`AnchorLinkInstance`。按需加载样式时导入 `@cedar-design/ui-react/anchor/style`。
+可从 `@cedar-design/ui-react` 或 `@cedar-design/ui-react/anchor` 导入 `Anchor`、`AnchorLink` 及类型 `AnchorProps`、`AnchorLinkProps`、`AnchorInstance`、`AnchorLinkInstance`。按需加载样式时导入 `@cedar-design/ui-react/anchor/style`。
 
 ### Anchor Props
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | `scrollContainer` | 可传入元素、`Window` 或锚点所在文档内的选择器。传入元素时，组件控制的滚动限定在该容器及其后代内。 | `HTMLElement \| Window \| string` | 所属 `Window` |
-| `boundary` | 目标的对齐方式。传入有限像素数值时以起始对齐计算，并调整最外层受管滚动偏移。 | `AnchorBoundaryPosition \| number`（`'start' \| 'end' \| 'center' \| 'nearest' \| number`） | `'start'` |
+| `boundary` | 目标的对齐方式。传入有限像素数值时以起始对齐计算，并调整最外层受管滚动偏移。 | `'start' \| 'end' \| 'center' \| 'nearest' \| number` | `'start'` |
 | `showLine` | 是否显示导引线及移动中的指示条。 | `boolean` | `true` |
 | `showBackground` | 是否显示当前活动链接的背景，可独立于 `showLine` 设置。 | `boolean` | `true` |
 | `changeHash` | 是否允许原生片段（hash）导航；设为 `false` 时由组件滚动并保留原地址。 | `boolean` | `true` |
@@ -59,7 +59,6 @@
 import {
   AnchorLink,
   Anchor,
-  type AnchorBoundaryPosition,
   type AnchorInstance,
   type AnchorLinkInstance,
   type AnchorLinkProps,
@@ -68,7 +67,6 @@ import {
 ```
 
 ```ts
-export type AnchorBoundaryPosition = "start" | "end" | "center" | "nearest"
 export type AnchorInstance = HTMLDivElement
 export type AnchorLinkInstance = HTMLLIElement
 ```

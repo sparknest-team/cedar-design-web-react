@@ -25,7 +25,7 @@ export default function BadgePositions() {
         <CButton onClick={() => setOffset(0)}>重置</CButton>
         <CSwitch
           value={dot}
-          onValueChange={(value) => setDot(value === true)}
+          onChange={(value) => setDot(value === true)}
           aria-label="切换圆点"
         />
       </CSpace>

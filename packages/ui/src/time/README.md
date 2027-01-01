@@ -16,11 +16,11 @@
 
 可以给 `emptyValue` 传函数，每次清空时计算新值。直接编辑模式立即更新；单击或双击打开的编辑器中，取消会丢弃草稿，确认才会更新字段。
 
-受控字段和独立面板都可以用 `onValueChange(value)` 接收提交值。需要本地日期对象时可用 `onChange`。同时提供两个回调时，值更新先触发；取消弹层草稿不会提交。
+受控字段和独立面板都可以用 `onChange(value)` 接收提交值。需要本地日期对象时可用 `onChange`。同时提供两个回调时，值更新先触发；取消弹层草稿不会提交。
 
 用 format="HH:mm" 显示时分，min 和 max 限定可选时段，step 设置分钟间隔。将 onChange 返回的值写回 value 可以维护受控的取件时间。
 
-在直接编辑模式下，`openTriggerTarget="icon"` 将鼠标打开面板的区域限定为触发图标。键盘用户仍可在输入框中按向下方向键打开面板。默认的 `"field"` 模式也支持选中文字进行复制。 [完整打开区域示例](__demos__/OpenTriggerTarget.zh-CN.tsx)
+在直接编辑模式下，`openTriggerTarget="icon"` 将鼠标打开面板的区域限定为触发图标。键盘用户仍可在输入框中按向下方向键打开面板。默认的 `"field"` 模式也支持选中文字进行复制。 [完整打开区域示例](__demos__/TriggerTarget.zh-CN.tsx)
 
 独立面板的 `defaultValue` 用于首次选择。随后传入 `value` 再清空时，确认按钮会禁用，直到重新选好有效时间。
 
@@ -38,7 +38,7 @@ export default function PickupSchedule() {
   const [open, setOpen] = useState(false);
   const [savedHours, setSavedHours] = useState("");
   return <div>
-    <CTime name="pickupTime" required aria-label="取件时间" value={pickup} onValueChange={setPickup} format="HH:mm"
+    <CTime name="pickupTime" required aria-label="取件时间" value={pickup} onChange={setPickup} format="HH:mm"
       min="09:00" max="17:30" step={{minute:15}}/>
     <CForm onSubmit={(_result, event) => {
       const hours = new FormData(event.target as HTMLFormElement).getAll("pickupHours");
@@ -51,7 +51,7 @@ export default function PickupSchedule() {
     </CForm>
     <CTime editMode="dblclick" aria-label="发运截止时间" defaultValue="16:00" format="HH:mm"
       step={{minute:15}}/>
-    <CTime value={reminder} onValueChange={setReminder} format="HH:mm" step={{minute:15}}
+    <CTime value={reminder} onChange={setReminder} format="HH:mm" step={{minute:15}}
       open={open} onOpenChange={setOpen}>
       <CButton htmlType="button" aria-haspopup="dialog" aria-expanded={open}>
         提醒时间 {typeof reminder === "string" ? reminder : ""}

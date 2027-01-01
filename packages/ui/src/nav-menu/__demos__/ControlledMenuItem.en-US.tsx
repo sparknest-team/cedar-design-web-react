@@ -32,7 +32,7 @@ export default function ControlledMenuItem() {
           options={options}
           label="Controlled filtering"
           onOpenChange={updateOpen}
-          onValueChange={updateValue}
+          onChange={updateValue}
         />
         <CNavMenuItem label="Disable trigger" disabled options={options} />
       </CNavMenu>

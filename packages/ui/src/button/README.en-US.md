@@ -107,9 +107,9 @@ export default function GroupContent() {
   return (
     <CSpace direction="column" size={16}>
       <CSpace wrap>
-        <CCheckbox checked={stacked} onValueChange={next => setStacked(next === true)}>Stack icons above labels</CCheckbox>
-        <CCheckbox checked={vertical} onValueChange={next => setVertical(next === true)}>Vertical group</CCheckbox>
-        <CCheckbox checked={loading} onValueChange={next => setLoading(next === true)}>Load save action</CCheckbox>
+        <CCheckbox checked={stacked} onChange={next => setStacked(next === true)}>Stack icons above labels</CCheckbox>
+        <CCheckbox checked={vertical} onChange={next => setVertical(next === true)}>Vertical group</CCheckbox>
+        <CCheckbox checked={loading} onChange={next => setLoading(next === true)}>Load save action</CCheckbox>
       </CSpace>
       <CButton.Group aria-label="Save or cancel" status="primary" stacked={stacked} vertical={vertical}>
         <CButton icon={<CIconCheck />} loading={loading}>Save</CButton>
@@ -132,14 +132,14 @@ export default function ButtonFeedback() {
   return (
     <CSpace direction="column" size={16}>
       <CSpace wrap align="center">
-        <CCheckbox checked={ripple} onValueChange={next => setRipple(next === true)}>Ripple feedback</CCheckbox>
+        <CCheckbox checked={ripple} onChange={next => setRipple(next === true)}>Ripple feedback</CCheckbox>
         <label>
           Elevation
           <CInputNumber
             min={0}
             max={24}
             value={elevation}
-            onValueChange={next => setElevation(typeof next === "number" ? next : 0)}
+            onChange={next => setElevation(typeof next === "number" ? next : 0)}
             aria-label="Button elevation"
           />
         </label>

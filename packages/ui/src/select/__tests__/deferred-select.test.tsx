@@ -141,11 +141,11 @@ it("keeps deferred reference text copyable while the named edit action owns acti
 });
 
 it("preserves committed choices across direct, reading and deferred modes without replaying changes", async () => {
-  const update = vi.fn(), change = vi.fn();
+  const change = vi.fn();
   const options = [{value:"h",label:"Harbor"}, {value:"p",label:"Pier"}];
   const field = (editMode: "direct" | "click", readPretty = false) =>
     <Select aria-label="Stop" options={readPretty ? [] : options} defaultValue="h" editMode={editMode} readPretty={readPretty}
-      onValueChange={update} onChange={change}/>;
+      onChange={change}/>;
   const view = render(field("direct"));
   fireEvent.keyDown(screen.getByRole("combobox"), {key:"Enter"});
   fireEvent.click(await screen.findByRole("option", {name:"Pier"}));
@@ -160,7 +160,6 @@ it("preserves committed choices across direct, reading and deferred modes withou
   view.rerender(field("direct"));
   fireEvent.keyDown(screen.getByRole("combobox"), {key:"Enter"});
   expect((await screen.findByRole("option", {name:"Harbor"})).getAttribute("aria-selected")).toBe("true");
-  expect(update.mock.calls).toEqual([["p"], ["h"]]);
   expect(change.mock.calls.map(([value]) => value)).toEqual(["p","h"]);
 });
 

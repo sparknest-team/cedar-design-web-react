@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { AgendaView } from "../AgendaView";
 import { schedulerDate } from "../core";
-import { schedulerMessages } from "../locale";
+import { cedarEnUS, cedarZhCN } from "../../locale";
 
 afterEach(cleanup);
 const days = ["2026-06-01", "2026-06-03", "2026-06-04"].map(day => schedulerDate(day));
@@ -11,7 +11,7 @@ const events = [
   { id: "hidden", title: "Hidden", start: "2026-06-02", end: "2026-06-03" },
   { id: "draft", title: "Draft" },
 ];
-const props = { days, events, resources: [{ id: "r", label: "Room" }], messages: schedulerMessages["en-US"], locale: "en-US" };
+const props = { days, events, resources: [{ id: "r", label: "Room" }], messages: cedarEnUS.scheduler!, locale: "en-US" };
 
 it("groups only visible overlapping dates, retaining original selection and unknown resource IDs", () => {
   const select = vi.fn();
@@ -25,7 +25,7 @@ it("groups only visible overlapping dates, retaining original selection and unkn
 
 it("updates localized empty content and preserves disabled behavior with custom event rendering", () => {
   const select = vi.fn();
-  const view = render(<AgendaView {...props} days={[]} messages={schedulerMessages["zh-CN"]} onSelect={select} />);
+  const view = render(<AgendaView {...props} days={[]} messages={cedarZhCN.scheduler!} onSelect={select} />);
   expect(view.getByText("暂无日程")).toBeTruthy();
   view.rerender(<AgendaView {...props} events={[]} onSelect={select} renderEmpty={() => "No shifts"} />);
   expect(view.getByText("No shifts")).toBeTruthy();

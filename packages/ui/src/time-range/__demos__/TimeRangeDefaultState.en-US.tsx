@@ -16,25 +16,25 @@ export default function TimeRangeDefaultState() {
       <p>Uncontrolled initial value. No controlled value binding required.</p>
       <CTimeRange defaultValue={["09:00", "10:00"]} format="HH:mm" clearable />
       <p>Controlled value and visibility</p>
-      <CCheckbox checked={acceptValue} onValueChange={(next) => setAcceptValue(next === true)}>Accept value updates</CCheckbox>
-      <CCheckbox checked={acceptOpen} onValueChange={(next) => setAcceptOpen(next === true)}>Accept expansion updates</CCheckbox>
+      <CCheckbox checked={acceptValue} onChange={(next) => setAcceptValue(next === true)}>Accept value updates</CCheckbox>
+      <CCheckbox checked={acceptOpen} onChange={(next) => setAcceptOpen(next === true)}>Accept expansion updates</CCheckbox>
       <CTimeRange
         value={value}
         open={open}
         format="HH:mm"
         clearable
-        onValueChange={(next) => {
-          setProposal(next);
-          if (acceptValue) setValue(next);
-        }}
         onOpenChange={(next) => {
           setOpenProposal(next);
           if (acceptOpen && (next || acceptClose)) setOpen(next);
         }}
-        onChange={() => setCommits((count) => count + 1)}
+        onChange={(next) => {
+          setProposal(next);
+          if (acceptValue) setValue(next);
+          setCommits((count) => count + 1);
+        }}
       />
       <span>{value === undefined ? "undefined" : JSON.stringify(value)} / {String(open)}</span>
-      <CCheckbox checked={acceptClose} onValueChange={(next) => setAcceptClose(next === true)}>Accept close request</CCheckbox>
+      <CCheckbox checked={acceptClose} onChange={(next) => setAcceptClose(next === true)}>Accept close request</CCheckbox>
       <output aria-label="Commit count">{commits}</output>
       <output aria-label="Controlled proposals">{JSON.stringify({ value: proposal, open: openProposal })}</output>
     </CSpace>

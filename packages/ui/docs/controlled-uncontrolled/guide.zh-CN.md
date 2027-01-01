@@ -30,7 +30,7 @@ export default function UncontrolledSeedExample() {
         key={instanceKey}
         defaultValue={seed}
         editMode="direct"
-        onValueChange={setLastCandidate}
+        onChange={setLastCandidate}
       />
       <div>初始种子：{seed}；最近候选：{JSON.stringify(lastCandidate)}</div>
       <Space>
@@ -45,11 +45,11 @@ export default function UncontrolledSeedExample() {
 | 操作步骤 | 输入框当前文字 | 父级 `seed` | 原因说明 |
 | --- | --- | --- | --- |
 | 首次挂载 | 杭州 | 杭州 | 组件在挂载时读取一次 `defaultValue` |
-| 全选并输入“苏州” | 苏州 | 杭州 | 组件内部保存编辑结果；`onValueChange` 仅观察候选，不修改 `seed` |
+| 全选并输入“苏州” | 苏州 | 杭州 | 组件内部保存编辑结果；`onChange` 仅观察候选，不修改 `seed` |
 | 点击“只修改 defaultValue” | 仍为苏州 | 北京 | `defaultValue` 不是重置命令，后续变化不会覆盖当前实例中的用户输入 |
 | 点击“通过 key 重新挂载” | 北京 | 北京 | 新实例首次挂载，重新读取最新的 `defaultValue` |
 
-**只传入 `onValueChange` / `onChange` 而不传入 `value`，组件仍然是非受控的。** 需要由程序在运行期主动改写当前值时，请使用受控模式。
+**只传入 `onChange` 而不传入 `value`，组件仍然是非受控的。** 需要由程序在运行期主动改写当前值时，请使用受控模式。
 
 ## 3. 受控且接受更新：父组件保存并回写当前值
 
@@ -64,7 +64,7 @@ export default function ControlledAcceptExample() {
 
   return (
     <Space orientation="vertical">
-      <Input value={text} editMode="direct" onValueChange={setText} />
+      <Input value={text} editMode="direct" onChange={setText} />
       <div>父级状态：{JSON.stringify(text)}</div>
       <Button onClick={() => setText("C")}>父级主动设为 C</Button>
     </Space>
@@ -76,7 +76,7 @@ export default function ControlledAcceptExample() {
 
 ```text
 父级 state text="A" → 通过 value="A" 传给 Input
-用户输入 "B" → Input 调用 onValueChange("B") 提出候选
+用户输入 "B" → Input 调用 onChange("B") 提出候选
 父级执行 setText("B") → 重新渲染并传回 value="B" → 界面确认显示 "B"
 ```
 
@@ -101,13 +101,13 @@ export default function ConditionalAcceptExample() {
     <Space orientation="vertical">
       <Checkbox
         checked={allowUpdate}
-        onValueChange={next => setAllowUpdate(next === true)}
+        onChange={next => setAllowUpdate(next === true)}
       >
         允许父组件接受更新
       </Checkbox>
       <Switch
         value={enabled}
-        onValueChange={next => {
+        onChange={next => {
           setRequested(next);
           if (allowUpdate && typeof next === "boolean") {
             setEnabled(next);
@@ -130,13 +130,13 @@ export default function ConditionalAcceptExample() {
 
 | 状态模型 | 受控属性 | 默认（非受控）属性 | 更新回调 | 代表组件 |
 | --- | --- | --- | --- | --- |
-| 通用字段值 | `value` | `defaultValue` | `onValueChange`（及提交态 `onChange`） | `Input`、`InputNumber`、`Textarea`、`Select`、`Date`、`Time`、`Slider`、`Rate` |
-| 布尔勾选态 | `checked` / `value` | `defaultChecked` / `defaultValue` | `onValueChange` / `onChange` | `Checkbox`、`Radio`、`Switch` |
+| 通用字段值 | `value` | `defaultValue` | `onChange`（及提交态 `onChange`） | `Input`、`InputNumber`、`Textarea`、`Select`、`Date`、`Time`、`Slider`、`Rate` |
+| 布尔勾选态 | `checked` / `value` | `defaultChecked` / `defaultValue` | `onChange` | `Checkbox`、`Radio`、`Switch` |
 | 浮层展开态 | `open` | `defaultOpen` | `onOpenChange` | `Select`、`Date`、`Dialog`、`Drawer`、`Popover`、`Tooltip`、`Popconfirm` |
-| 分页双模型 | `value`、`pageSize` | `defaultValue`、`defaultPageSize` | `onValueChange`、`onPageSizeChange` | `Pagination` |
+| 分页双模型 | `value`、`pageSize` | `defaultValue`、`defaultPageSize` | `onChange`、`onPageSizeChange` | `Pagination` |
 | 折叠筛选栏 | `collapsed` | `defaultCollapsed` | `onCollapsedChange` | `FilterForm` |
 
-同一个组件上可以**受控管理 `value`，同时让 `open` 保持非受控**（或反之），不存在“整个组件一刀切受控”的全局开关。在延迟确认编辑模式（`editMode="click" | "dblclick"`）下，编辑期间的临时输入属于组件内部草稿（draft），点击确认或按 Enter 才会通过 `onValueChange` / `onCommit` 向父组件提交，按 Esc 取消会直接丢弃草稿并恢复父级 `value`。
+同一个组件上可以**受控管理 `value`，同时让 `open` 保持非受控**（或反之），不存在“整个组件一刀切受控”的全局开关。在延迟确认编辑模式（`editMode="click" | "dblclick"`）下，编辑期间的临时输入属于组件内部草稿（draft），点击确认或按 Enter 才会通过 `onChange` / `onCommit` 向父组件提交，按 Esc 取消会直接丢弃草稿并恢复父级 `value`。
 
 ## 6. `value !== undefined` 受控判定与 `emptyValue`
 
@@ -175,7 +175,7 @@ const isControlled = props.value !== undefined;
 | 组件 / 交互路径 | 未配置 `emptyValue` 时的默认清空候选 |
 | --- | --- |
 | `Input` 点击清空按钮 | `""`（空字符串）；配置 `emptyValue={null}` 时输出 `null`，但键盘 Backspace 删光仍产生 `""` |
-| `InputNumber` 点击清空按钮 | `undefined`；受控表单推荐配合 `emptyValue={null}` 与 `onValueChange={next => setQty(next ?? null)}` |
+| `InputNumber` 点击清空按钮 | `undefined`；受控表单推荐配合 `emptyValue={null}` 与 `onChange={next => setQty(next ?? null)}` |
 | `Select` 单选（无 `value: ""` 选项） | `""`（空字符串） |
 | `Select` 单选（存在合法 `value: ""` 选项，如“全部”） | `undefined`（用于区分“选中全部”与“未选择”；受控时推荐显式传 `emptyValue={null}`） |
 | `Select` 多选 | `[]`（受保护的 `disabled` 已选项会按业务规则保留） |
@@ -195,7 +195,7 @@ export default function NormalizedControlledNumber() {
       emptyValue={null}
       editMode="direct"
       clearable
-      onValueChange={next => {
+      onChange={next => {
         // 使用 ?? 而非 ||，确保有效数值 0 不会被误转为 null
         setQuantity(next ?? null);
       }}
@@ -242,14 +242,14 @@ export default function FormPayloadExample() {
         emptyValue={null}
         editMode="direct"
         clearable
-        onValueChange={name => setForm(prev => ({ ...prev, name }))}
+        onChange={name => setForm(prev => ({ ...prev, name }))}
       />
       <InputNumber
         value={form.quantity}
         emptyValue={null}
         editMode="direct"
         clearable
-        onValueChange={next => setForm(prev => ({ ...prev, quantity: next ?? null }))}
+        onChange={next => setForm(prev => ({ ...prev, quantity: next ?? null }))}
       />
       <Space>
         <Button onClick={handleReset}>重置表单状态</Button>
@@ -265,6 +265,6 @@ export default function FormPayloadExample() {
 
 1. **确认目标状态模型**：排查的是 `value`、`open`，还是 `editMode="click"` 尚未确认的内部草稿（draft）？
 2. **检查真实传入值**：打印渲染期实际传给组件的 `value`（是否是 `undefined`），不要只看 TypeScript 泛型声明或界面是否空白。
-3. **追踪更新回调**：在 `onValueChange` 中记录候选值，确认父组件是否调用了 `setState`，以及是否误用 `||` 把 `0` 或 `false` 过滤掉了。
+3. **追踪更新回调**：在 `onChange` 中记录候选值，确认父组件是否调用了 `setState`，以及是否误用 `||` 把 `0` 或 `false` 过滤掉了。
 4. **区分空输入路径**：候选值来自清空按钮（走 `emptyValue`）、键盘 Backspace 删光、弹层取消，还是 `Form` 的 `reset()`？
 5. **核对 `emptyValue` 形式**：确认是省略、`null`、字面字符串，还是 `() => undefined` 工厂函数。

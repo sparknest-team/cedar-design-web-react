@@ -12,11 +12,11 @@ export default function DeliveryCities() {
   const [dialog, setDialog] = useState(false);
   return (
     <CSpace direction="column" size={12}>
-      <CCheckbox checked={dialog} onValueChange={next => setDialog(next === true)}>
+      <CCheckbox checked={dialog} onChange={next => setDialog(next === true)}>
         在弹层中编辑
       </CCheckbox>
       <CInputTag aria-label="配送城市" placeholder="搜索或添加城市"
-        editMode={dialog ? "click" : "direct"} value={cities} onValueChange={setCities}
+        editMode={dialog ? "click" : "direct"} value={cities} onChange={setCities}
         inputValue={query} onInputValueChange={setQuery} clearable uniqueValue
         options={[{ isGroup: true, label: "华东", options: ["上海", "杭州", "苏州"] }]} />
       <CButton size="sm" variant="outline" onMouseDown={event => event.preventDefault()} onClick={() => setQuery("杭州")}>
@@ -35,7 +35,7 @@ export default function DeliveryCities() {
 
 使用输入法时，按 Enter 确认候选字后，再按 Enter 可添加标签。若父组件在选字期间替换 `inputValue`，或将字段设为只读或禁用，组件会丢弃本次草稿并显示当前输入值。
 
-受控标签值通过 `onValueChange(value)` 回填，随后触发带原始事件的 `onChange(value, event)`。在弹层中修改的标签，确认后才触发值回调。
+受控标签值通过 `onChange(value)` 回填，随后触发带原始事件的 `onChange(value, event)`。在弹层中修改的标签，确认后才触发值回调。
 
 点击标签文字或字段空白处可聚焦输入框并继续输入。标签关闭按钮和自定义按钮仍按各自的操作执行。
 

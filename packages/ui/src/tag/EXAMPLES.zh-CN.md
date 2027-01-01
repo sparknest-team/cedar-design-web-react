@@ -26,7 +26,7 @@
 
 ### 可选中
 
-设置 `checkable` 开启点击与键盘（Space / Enter）选中交互；支持通过 `value` 与 `onValueChange` 受控管理，或使用 `defaultValue` 初始化非受控状态。`loading` 状态下阻止选中切换。
+设置 `checkable` 开启点击与键盘（Space / Enter）选中交互；支持通过 `value` 与 `onChange` 受控管理，或使用 `defaultValue` 初始化非受控状态。`loading` 状态下阻止选中切换。
 
 <demo src="./__demos__/TagControlledCheck.zh-CN.tsx"></demo>
 

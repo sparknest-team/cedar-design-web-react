@@ -7,9 +7,9 @@ export default function KeyboardInputs() {
   const [volume, setVolume] = useState<SliderModelValue>(30);
   const [pair, setPair] = useState<SliderModelValue>([20, 80]);
   return <CSpace direction="column" size="32px" style={{ padding: "24px 12px" }}>
-    <CSlider value={volume} onValueChange={setVolume} step={5} marks={marks}
+    <CSlider value={volume} onChange={setVolume} step={5} marks={marks}
       showTicks showInput aria-label="Volume" />
-    <CSlider value={pair} onValueChange={setPair} range showInput ariaLabel={["Minimum", "Maximum"]}
+    <CSlider value={pair} onChange={setPair} range showInput ariaLabel={["Minimum", "Maximum"]}
       formatTooltip={value => value + "%"} />
   </CSpace>;
 }

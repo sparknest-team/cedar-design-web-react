@@ -16,25 +16,25 @@ export default function TimeRangeDefaultState() {
       <p>非受控初始值，无需绑定受控 value</p>
       <CTimeRange defaultValue={["09:00", "10:00"]} format="HH:mm" clearable />
       <p>受控值与展开状态</p>
-      <CCheckbox checked={acceptValue} onValueChange={(next) => setAcceptValue(next === true)}>接受值更新</CCheckbox>
-      <CCheckbox checked={acceptOpen} onValueChange={(next) => setAcceptOpen(next === true)}>接受展开更新</CCheckbox>
+      <CCheckbox checked={acceptValue} onChange={(next) => setAcceptValue(next === true)}>接受值更新</CCheckbox>
+      <CCheckbox checked={acceptOpen} onChange={(next) => setAcceptOpen(next === true)}>接受展开更新</CCheckbox>
       <CTimeRange
         value={value}
         open={open}
         format="HH:mm"
         clearable
-        onValueChange={(next) => {
-          setProposal(next);
-          if (acceptValue) setValue(next);
-        }}
         onOpenChange={(next) => {
           setOpenProposal(next);
           if (acceptOpen && (next || acceptClose)) setOpen(next);
         }}
-        onChange={() => setCommits((count) => count + 1)}
+        onChange={(next) => {
+          setProposal(next);
+          if (acceptValue) setValue(next);
+          setCommits((count) => count + 1);
+        }}
       />
       <span>{value === undefined ? "undefined" : JSON.stringify(value)} / {String(open)}</span>
-      <CCheckbox checked={acceptClose} onValueChange={(next) => setAcceptClose(next === true)}>接受关闭请求</CCheckbox>
+      <CCheckbox checked={acceptClose} onChange={(next) => setAcceptClose(next === true)}>接受关闭请求</CCheckbox>
       <output aria-label="Commit count">{commits}</output>
       <output aria-label="Controlled proposals">{JSON.stringify({ value: proposal, open: openProposal })}</output>
     </CSpace>

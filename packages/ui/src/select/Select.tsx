@@ -1,6 +1,7 @@
 "use client";
 import { invalidMultipleEmpty } from "./selection";
 import { isDevelopment } from "../_utils/development";
+import { useControlledWarning } from "../_utils/use-controlled-warning";
 import { selectProps } from "./props";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { forwardRef, useContext, useEffect, useImperativeHandle, useRef, useState, type ReactNode } from "react";
@@ -43,7 +44,6 @@ const DeferredSelect = forwardRef<SelectInstance, SelectProps & {id:string; comm
     blur:()=>editor.current?.blur(),refresh:source.refresh}));
   function publish(next:SelectValue,original:Event) {
     setSubmitted(draftRecords.current);
-    props.onValueChange?.(next);
     props.onChange?.(next,original);
   }
   if (props.readPretty) return <div className={["c-select", "c-select--read-pretty", "c-field-presentation-host", props.className].filter(Boolean).join(" ")} style={props.style}><div id={props.id} role="group" className={fieldReadClass(props.size, undefined, config)} aria-label={props["aria-label"]} aria-labelledby={props["aria-labelledby"]}
@@ -66,7 +66,7 @@ const DeferredSelect = forwardRef<SelectInstance, SelectProps & {id:string; comm
           if (info) retained.set(key,info);
         }
         draftRecords.current=retained;
-      }} committedOptions={undefined} onOpenChange={undefined} onValueChange={undefined}
+      }} committedOptions={undefined} onOpenChange={undefined}
       onChange={update} onChooseCurrent={event=>{if (!confirm) update(readDraft(), event);}}/>}
   /></div>;
 });
@@ -101,20 +101,28 @@ const SelectField = forwardRef<SelectInstance, SelectProps>(function SelectField
     props.defaultValue !== undefined ? props.defaultValue : props.multiple ? [] : "");
   const [records, store] = useState<ReadonlyMap<string,OptionInfo>>(() => new Map());
   const committedOptions = {records, store};
-  const controlled = Object.hasOwn(props, "value");
+  const controlled = props.value !== undefined;
   const value = controlled ? props.value : localValue;
-  function onValueChange(next: SelectValue) {
-    if (!controlled) setLocalValue(next);
-    props.onValueChange?.(next);
-  }
-  const merged={...props,value,onValueChange,id:controlId,editMode,size:props.size ?? settings.size,status:props.status,readPretty:props.readPretty ?? settings.readPretty,
-    emptyText:props.emptyText ?? settings.emptyText,disabled:props.disabled ?? settings.disabled,
-    readOnly:props.readOnly ?? settings.readOnly,emptyValues,
+  const disabled = props.disabled ?? settings.disabled;
+  const readOnly = props.readOnly ?? settings.readOnly;
+  const readPretty = props.readPretty ?? settings.readPretty;
+  useControlledWarning("Select", controlled, Boolean(props.onChange), {
+    disabled,
+    readOnly,
+    readPretty,
+  });
+  const merged={...props,value,id:controlId,editMode,size:props.size ?? settings.size,status:props.status,readPretty,
+    emptyText:props.emptyText ?? settings.emptyText,disabled,
+    readOnly,emptyValues,
     "aria-labelledby":props["aria-labelledby"] ?? settings.labelId,"aria-describedby":mergeDescription(props["aria-describedby"],settings.descriptionId),
     onClear:(event:Event)=>{if (editMode==="direct") settings.notify?.("clear");props.onClear?.(event);},
     onFocus:(event:React.FocusEvent<HTMLInputElement>)=>{props.onFocus?.(event);settings.notify?.("focus");},
     onBlur:(event:React.FocusEvent<HTMLInputElement>)=>{props.onBlur?.(event);if (editMode==="direct") settings.notify?.("blur");},
-    onChange:(value:SelectValue,event:Event)=>{props.onChange?.(value,event);settings.notify?.("change");}};
+    onChange:(value:SelectValue,event:Event)=>{
+      if (!controlled) setLocalValue(value);
+      props.onChange?.(value,event);
+      settings.notify?.("change");
+    }};
   return <SelectOwnerContext.Provider value={undefined}><FormFieldContext.Provider value={{...settings,notify:undefined,register:undefined,registerEmptyValues:undefined}}>
     {merged.readPretty || (merged.editMode ?? "direct")!=="direct" ? <DeferredSelect {...merged} referenceText={owner?.referenceText} committedOptions={committedOptions} ref={active}/> : <SelectControl {...merged} selectionIsLocal={!controlled} readSelection={owner?.readSelection} committedOptions={committedOptions} ref={active}/>}
   </FormFieldContext.Provider></SelectOwnerContext.Provider>;

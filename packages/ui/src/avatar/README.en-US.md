@@ -61,4 +61,4 @@ export default function ProfileImageFallback() {
 
 ## Default props
 
-The package root and avatar entry export `avatarProps` and `avatarGroupProps`. For example, `avatarProps.shape.validator("square")` returns true. Configure standalone avatars with `Avatar.setPropsDefaults` and group shape, size or visible count with `Avatar.Group.setPropsDefaults`.
+The package root and avatar entry export `avatarProps` and `avatarGroupProps`. For example, `avatarProps.shape.validator("square")` returns true. Configure standalone avatars with `Avatar.setPropsDefaults` and group shape, size or visible count with `Avatar.Group.setPropsDefaults`. For private storage presigned avatars, use `resolveUrl({ src })` for on-demand loading (honoring `lazy` viewport observation) and single 403 refresh while keeping `imageUrl` a plain string.

@@ -37,8 +37,7 @@ Import `ColorPicker`, `ColorPickerProps`, and `ColorPickerInstance` from `@cedar
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: string) => void` | Receives the formatted color string whenever the serialized color changes. |
-| `onChange` | `(value: string) => void` | Receives the formatted color string alongside `onValueChange`. |
+| `onChange` | `(value: string) => void` | Receives the formatted color string alongside `onChange`. |
 | `onOpenChange` | `(open: boolean, value: string) => void` | Fires when popup visibility changes (`hideTrigger={false}`), receiving the open state and current formatted color. |
 
 ### ColorPicker Methods
@@ -56,7 +55,6 @@ import {
   type ColorPickerProps,
   type ColorPickerRGB,
   type ColorPickerSlots,
-  type ColorPickerTriggerScope,
   type ColorPickerTriggerSlotProps,
   type ColorPickerVariant,
 } from '@cedar-design/ui-react'
@@ -66,7 +64,6 @@ import {
 export type ColorPickerVariant = (typeof colorPickerVariants)[number]
 export type ColorPickerRGB = ReturnType<typeof import("../_utils/color").hsvToRgb>
 export type ColorPickerHSV = ReturnType<typeof import("../_utils/color").rgbToHsv>
-export type ColorPickerTriggerScope = ColorPickerTriggerSlotProps
 export type ColorPickerInstance = HTMLDivElement | HTMLButtonElement
 ```
 

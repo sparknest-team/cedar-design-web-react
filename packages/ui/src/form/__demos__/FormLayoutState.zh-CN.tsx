@@ -66,7 +66,7 @@ export default function FormLayoutState() {
             variant="enclosed"
             size="sm"
             value={layout}
-            onValueChange={next => {
+            onChange={next => {
               if (next === "vertical" || next === "horizontal" || next === "inline") setLayout(next);
             }}
           />
@@ -77,7 +77,7 @@ export default function FormLayoutState() {
             options={itemLayoutOptions}
             size="sm"
             value={itemLayout}
-            onValueChange={next => {
+            onChange={next => {
               if (next === "inherit" || next === "vertical" || next === "horizontal" || next === "inline") {
                 setItemLayout(next);
               }
@@ -91,7 +91,7 @@ export default function FormLayoutState() {
             variant="enclosed"
             size="sm"
             value={mode}
-            onValueChange={next => {
+            onChange={next => {
               if (next === "direct" || next === "click" || next === "dblclick") setMode(next);
             }}
           />
@@ -103,7 +103,7 @@ export default function FormLayoutState() {
             variant="enclosed"
             size="sm"
             value={contentAlign}
-            onValueChange={next => {
+            onChange={next => {
               if (next === "start" || next === "center" || next === "end") {
                 setContentAlign(next);
               }
@@ -111,7 +111,7 @@ export default function FormLayoutState() {
           />
         </CFormItem>
         <CFormItem label="纯阅读 readPretty">
-          <CCheckbox checked={readPretty} onValueChange={next => setReadPretty(next === true)}>
+          <CCheckbox checked={readPretty} onChange={next => setReadPretty(next === true)}>
             readPretty
           </CCheckbox>
         </CFormItem>
@@ -142,14 +142,14 @@ export default function FormLayoutState() {
           <CInput
             value={model.name}
             placeholder="请输入"
-            onValueChange={name => setModel(previous => ({ ...previous, name: name ?? "" }))}
+            onChange={name => setModel(previous => ({ ...previous, name: name ?? "" }))}
           />
         </CFormItem>
         <CFormItem field="department" label="部门">
           <CInput
             value={model.department}
             placeholder="请输入"
-            onValueChange={department => setModel(previous => ({ ...previous, department: department ?? "" }))}
+            onChange={department => setModel(previous => ({ ...previous, department: department ?? "" }))}
           />
         </CFormItem>
         <CFormItem
@@ -161,7 +161,7 @@ export default function FormLayoutState() {
           <CInput
             value={model.notes}
             placeholder="请输入"
-            onValueChange={notes => setModel(previous => ({ ...previous, notes: notes ?? "" }))}
+            onChange={notes => setModel(previous => ({ ...previous, notes: notes ?? "" }))}
           />
         </CFormItem>
       </CForm>

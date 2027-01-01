@@ -43,7 +43,7 @@ export default function SelectSharedSource() {
     <CSpace direction="column">
       <CSelect
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         options={options}
         loading={loading}
         filterable

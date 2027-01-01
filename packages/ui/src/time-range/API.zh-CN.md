@@ -58,7 +58,7 @@
 | `renderSeparator` | `() => ReactNode` | 自定义起止时间之间的分隔节点（覆盖 `separator`）。 |
 | `renderSelected` | `() => ReactNode` | 自定义已选范围值的触发器展示内容。 |
 | `renderSuffixIcon` | `(scope: { focus: boolean; popupOpen: boolean }) => ReactNode` | 自定义右侧触发图标。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空按钮图标。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清空按钮图标。 |
 | `renderRead` | `(scope: { value: TimeRangeModelValue; text: string }) => ReactNode` | 自定义 `readPretty` 纯阅读态展示内容。 |
 | `renderExtra` | `() => ReactNode` | 自定义时间范围面板底部附加内容。 |
 | `renderActions` | `(scope: { value?: (TimeValue \| undefined)[]; canConfirm: boolean; confirm(): boolean }) => ReactNode` | 自定义时间范围面板底部操作区，可通过 `canConfirm` 控制确认按钮禁用状态。 |
@@ -67,8 +67,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: TimeRangeModelValue) => void` | 时间范围值提交更新时触发，接收独立拷贝的值数组，用于更新受控状态。 |
-| `onChange` | `(value: TimeRangeModelValue, dates: (Date \| undefined)[] \| undefined) => void` | 已提交值发生变化时在 `onValueChange` 之后触发，同时提供两端对应的 `Date` 数组。 |
+| `onChange` | `(value: TimeRangeModelValue, dates: (Date \| undefined)[] \| undefined) => void` | 已提交值发生变化时同时提供两端对应的 `Date` 数组。 |
 | `onSelect` | `(value: (string \| undefined)[], dates: (Date \| undefined)[]) => void` | 面板内草稿选择变更时触发；取消弹层编辑后，排队的时间选值会被丢弃。 |
 | `onOpenChange` | `(open: boolean) => void` | 编辑层或下拉面板请求展开或关闭时触发。 |
 | `onClear` | `() => void` | 执行清空操作时触发。直输模式下，若回调同步替换值、禁用字段或卸载组件，本次清空会被取消。 |
@@ -121,8 +120,7 @@
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
 | `onSelect` | `(value: (string \| undefined)[], dates: (Date \| undefined)[]) => void` | 草稿选择变更时触发。同一次渲染前连续编辑多个时间列时，每次编辑都会基于最新草稿计算。 |
-| `onValueChange` | `(value: string[]) => void` | 已提交的范围模型值发生变更时触发。 |
-| `onChange` | `(value: string[], dates: Date[]) => void` | 已提交的范围模型值发生变更时在 `onValueChange` 之后触发。 |
+| `onChange` | `(value: string[], dates: Date[]) => void` | 已提交的范围模型值发生变更时。 |
 | `onConfirm` | `(value: string[], dates: Date[]) => void` | 有效确认提交完成时触发。 |
 
 ### TimeRangePicker Methods

@@ -37,7 +37,7 @@ export default function InputTagSearchCreate() {
         aria-label="搜索账号"
         placeholder="搜索账号"
         value={tags}
-        onValueChange={setTags}
+        onChange={setTags}
         options={searchPeople}
         minSearchLength={2}
         searchDelay={250}
@@ -54,7 +54,7 @@ export default function InputTagSearchCreate() {
         placeholder="单个账号"
         multiple={false}
         value={singleTag}
-        onValueChange={setSingleTag}
+        onChange={setSingleTag}
         options={searchPeople}
         minSearchLength={2}
         searchDelay={250}

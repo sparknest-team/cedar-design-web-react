@@ -13,7 +13,8 @@ import { Icon } from "../icon";
 import { useRippleRef } from "../ripple";
 import { Divider } from "../divider";
 import { CardAncestors, useFloatingCard } from "./floating";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { commonDefault } from "../locale/defaults/common";
 import { useConfig } from "../config-provider/context";
 export const cardVariants = ["default","outline","tonal"] as const;
 export const cardSizes = componentSizes;
@@ -87,7 +88,7 @@ const CardControl = forwardRef<CardInstance, CardProps>(function Card({
   ripple, floating = false, floatingDuration = 250, ariaLabel, ariaLabelledby, closeButtonAriaLabel, onFloatingChange, onClick,
   cover, header, titleAction, footer, floatingContent, closeButton, children, className, ...attrs
 },ref) {
-  const {t} = useI18n();
+  const {t} = useI18n(commonDefault);
   const {size: configuredSize, prefixCls = "c"} = useConfig();
   const base = prefixCls + "-card";
   const density = size ?? (configuredSize === "xs" || configuredSize === "sm" ? "sm" : "md");

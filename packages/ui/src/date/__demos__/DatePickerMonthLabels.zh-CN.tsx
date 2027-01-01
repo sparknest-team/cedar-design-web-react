@@ -5,7 +5,7 @@ export default function DatePickerMonthLabels() {
 
   return (
     <div>
-      <CCheckbox checked={abbreviation} onValueChange={(next) => setAbbreviation(next === true)}>月份缩写</CCheckbox>
+      <CCheckbox checked={abbreviation} onChange={(next) => setAbbreviation(next === true)}>月份缩写</CCheckbox>
       <CDatePicker type="month" pickerValue="2025-01" abbreviation={abbreviation} disableConfirm={false} />
       <CDateRangePicker type="month" abbreviation={abbreviation} />
     </div>

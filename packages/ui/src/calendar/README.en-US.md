@@ -12,7 +12,7 @@ Import Calendar from `@cedar-design/ui-react/calendar` and load `@cedar-design/u
 | panelTodayBtn | Adds a Today button to the compact panel footer. |
 | dayStartOfWeek, isWeek | Start the week on Sunday (0, default) or Monday (1). Enable isWeek to show week numbers. |
 | renderHeader, renderCell | Customize the heading with {year, month} or date content with {year, month, date}. Months are one-based. |
-| onChange, onValueChange, onPanelChange | Selecting a date invokes these callbacks in order with a Date. Paging alone invokes only onPanelChange. |
+| onChange, onChange, onPanelChange | Selecting a date invokes these callbacks in order with a Date. Paging alone invokes only onPanelChange. |
 | onModeChange | Receives month or year. Update the mode prop to accept a controlled view change. |
 
 Tab into the dates, use arrow keys to move focus, and press Enter or Space to select. The full year view selects individual days. The compact year view shows three months per row and selects the first day of the chosen month.

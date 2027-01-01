@@ -13,14 +13,15 @@ function deferred<T>() {
   const promise=new Promise<T>((yes,no)=>{resolve=yes;reject=no;});
   return {promise,resolve,reject};
 }
-it.each(["beforeAdd","beforeRead","beforeUpload","beforeRemove"] as const)(
+it.each(["beforeChoose","beforeAdd","beforeRead","beforeUpload","beforeRemove"] as const)(
   "shows a pending indicator during %s and clears it on rejection",async hookName=>{
     const ref=createRef<UploadInstance>();
     const gate=deferred<never>(), hook=vi.fn(()=>gate.promise);
     const view=render(<Upload ref={ref} {...{[hookName]:hook}} autoUpload={false}
-      defaultValue={[invoice]} customRequest={()=>undefined}/>);
+      defaultValue={[invoice]} request={async()=>undefined}/>);
     await act(async()=>{
-      if(hookName==="beforeRemove")void ref.current!.remove(invoice);
+      if(hookName==="beforeChoose")fireEvent.click(view.container.querySelector(".c-upload__trigger")!);
+      else if(hookName==="beforeRemove")void ref.current!.remove(invoice);
       else if(hookName==="beforeUpload")void ref.current!.submit(invoice);
       else fireEvent.change(view.container.querySelector("input")!,{target:{files:[raw]}});
     });
@@ -61,7 +62,7 @@ it.each(["file", "url"] as const)("gives a replacement %s its own removal confir
     : { ...previous, url: "/signed.txt", name: "signed.txt" };
   const ref = createRef<UploadInstance>();
   const tree = (file: UploadFileItem) => <Upload ref={ref} value={[file]}
-    beforeRemove={beforeRemove} onValueChange={update} onRemove={removed} />;
+    beforeRemove={beforeRemove} onChange={update} onRemove={removed} />;
   const view = render(tree(previous));
 
   await act(async () => { void ref.current!.remove(previous); });
@@ -77,7 +78,7 @@ it.each(["file", "url"] as const)("gives a replacement %s its own removal confir
   expect(beforeRemove).toHaveBeenCalledTimes(2);
 
   await act(async () => newRemoval.resolve(true));
-  expect(update).toHaveBeenCalledExactlyOnceWith([]);
+  expect(update).toHaveBeenCalledExactlyOnceWith([], expect.objectContaining({ uid: replacement.uid, status: "removed" }));
   expect(removed).toHaveBeenCalledExactlyOnceWith(replacement);
 });
 

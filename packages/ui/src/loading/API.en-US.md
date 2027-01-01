@@ -59,13 +59,11 @@ import {
   type LoadingOverlayProps,
   type LoadingProps,
   type LoadingSize,
-  type LoadingType,
 } from '@cedar-design/ui-react'
 ```
 
 ```ts
 export type LoadingElement = NonNullable<LoadingOverlayProps["host"]>
-export type LoadingType = "circle" | "wave" | "cube" | "rect" | "disappear"
 export type LoadingSize = ComponentSize | number
 export type LoadingInstance = HTMLDivElement
 ```

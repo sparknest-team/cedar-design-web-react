@@ -104,37 +104,38 @@ it("sizes the editable text beside tags and keeps a focused wrapped input in vie
   }
 });
 
-it.each(["direct","click"] as const)("publishes %s tag edits through both callbacks", async editMode => {
-  const value = vi.fn(), change = vi.fn();
+it.each(["direct","click"] as const)("publishes %s tag edits through onChange", async editMode => {
+  const change = vi.fn();
   render(<InputTag editMode={editMode} aria-label="Cities" options={["Paris","Perth"]}
-    value={["Paris"]} onValueChange={value} onChange={change}/>);
+    value={["Paris"]} onChange={change}/>);
   if (editMode !== "direct") fireEvent.click(screen.getByRole("button",{name:"Cities"}));
   const input = await screen.findByRole("combobox");
   fireEvent.focus(input);
   fireEvent.change(input,{target:{value:"Per"}});
   fireEvent.keyDown(input,{key:"Enter"});
   const before = editMode === "direct" ? 1 : 0;
-  expect(value).toHaveBeenCalledTimes(before);
   expect(change).toHaveBeenCalledTimes(before);
   if (editMode !== "direct") fireEvent.click(within(screen.getByRole("dialog")).getByRole("button",{name:/确认|确定|confirm|ok/i}));
-  await waitFor(() => expect(value.mock.calls).toEqual([[["Paris","Perth"]]]));
-  expect(change).toHaveBeenCalledTimes(1);
-  expect(change.mock.calls[0]?.[0]).toEqual(["Paris","Perth"]);
-  expect(value).toHaveBeenCalledBefore(change);
+  await waitFor(() => expect(change.mock.calls.map(([v]) => v)).toEqual([["Paris","Perth"]]));
 });
 
 it("keeps existing tag records while isolating the proposed array", () => {
   const existing = {value:"paris", label:"Paris", closable:true};
-  const update = vi.fn((next: unknown) => { if (Array.isArray(next)) next.push("Ignored"); });
-  const change = vi.fn();
-  render(<InputTag value={[existing]} onValueChange={update} onChange={change}/>);
+  const snapshots: unknown[][] = [];
+  const change = vi.fn((next: unknown) => {
+    if (Array.isArray(next)) {
+      snapshots.push([...next]);
+      next.push("Ignored");
+    }
+  });
+  render(<InputTag value={[existing]} onChange={change}/>);
   const input = screen.getByRole("textbox");
   fireEvent.change(input,{target:{value:"Perth"}});
   fireEvent.keyDown(input,{key:"Enter"});
-  expect(update.mock.calls[0]?.[0]).toEqual([existing,"Perth","Ignored"]);
-  const proposal = change.mock.calls[0]?.[0];
-  expect(proposal).toEqual([existing,"Perth"]);
-  expect(proposal[0]).toBe(existing);
+  fireEvent.change(input,{target:{value:"Rome"}});
+  fireEvent.keyDown(input,{key:"Enter"});
+  expect(snapshots).toEqual([[existing,"Perth"], [existing,"Rome"]]);
+  expect(snapshots[0]?.[0]).toBe(existing);
 });
 
 it("focuses the tag editor from a label without intercepting its interactive controls", () => {

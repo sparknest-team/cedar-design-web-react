@@ -20,7 +20,7 @@ export default function DescriptionsSingle() {
         value={size}
         variant="enclosed"
         aria-label="尺寸"
-        onValueChange={next => {
+        onChange={next => {
           const found = sizes.find(item => item === next);
           if (found) setSize(found);
         }}

@@ -6,9 +6,11 @@ Import `Image`, `ImagePreview`, `ImagePreviewGroup`, `previewImage`, and their t
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `src` | Thumbnail image source URL. | `string` | - |
-| `previewSrc` | High-resolution image URL shown in the preview viewer; falls back to `src` when omitted. | `string` | - |
-| `fallbackSrc` | Fallback image URL loaded when the primary `src` fails. | `string` | - |
+| `src` | Thumbnail image source URL (always a plain string; omit when resolving `fileKey`-only records on demand via `resolveUrl`, or pass a short-lived signed URL for zero-overhead initial paint with automatic single 403 refresh). | `string` | - |
+| `previewSrc` | High-resolution image URL shown in the preview viewer; falls back to the resolved thumbnail URL or `src` when omitted. | `string` | - |
+| `fallbackSrc` | Fallback image URL loaded when the primary source (and any single `resolveUrl` refresh retry) fails. | `string` | - |
+| `resolveUrl` | Dynamic URL resolver and expired-signature refresher receiving `{ src, action }` (`action` is `'thumbnail' \| 'preview' \| 'download'`), ideal for private OSS / S3 / MinIO presigned URLs or `fileKey`-only payloads. | `(context: { src?: string; action: 'thumbnail' \| 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>` | - |
+| `beforeDownload` | Async pre-download guard for the built-in preview toolbar download action; disables the download button while a returned `Promise` is pending, and aborts built-in `<a>` download (and skips `onDownload`) when returning `false` or rejecting (e.g., permission veto or custom `fetch` Blob / JSBridge download takeover). | `(context: { url: string \| undefined }) => boolean \| void \| Promise<boolean \| void>` | - |
 | `alt` | Accessible alternative text for the image. | `string` | - |
 | `width` | Thumbnail container width. | `string \| number` | - |
 | `height` | Thumbnail container height. | `string \| number` | - |
@@ -49,7 +51,8 @@ Import `Image`, `ImagePreview`, `ImagePreviewGroup`, `previewImage`, and their t
 | --- | --- | --- |
 | `onOpenChange` | `(open: boolean) => void` | Fires when standalone preview visibility is requested to change. |
 | `onLoad` | `(event: SyntheticEvent<HTMLImageElement>) => void` | Fires when the thumbnail image loads successfully. |
-| `onError` | `(event: SyntheticEvent<HTMLImageElement>) => void` | Fires when the thumbnail image fails to load. |
+| `onError` | `(event: SyntheticEvent<HTMLImageElement>) => void` | Fires when the thumbnail image fails to load after exhausting any single `resolveUrl` retry. |
+| `onDownload` | `(context: { url: string \| undefined }) => void` | Pure post-download notification callback fired after the built-in download completes for this image (return value ignored; intended for state sync and lossless analytics; suppressed if `beforeDownload` vetoes). |
 
 ### Image Methods
 
@@ -65,7 +68,9 @@ Import `ImagePreview` from the `image` subpath or access `Image.Preview`.
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `src` | Source URL of the previewed image. | `string` | - |
+| `src` | Source URL of the previewed image (plain string; may be omitted when `resolveUrl` resolves the preview URL on open). | `string` | - |
+| `resolveUrl` | Dynamic URL resolver for previewing and downloading (`{ src, action }`, where `action` is `'preview' \| 'download'`); resolves `'preview'` on open (automatically reusing the resolved URL across close/reopen cycles and retrying once on `<img>` load error), and resolves `'download'` on demand when the download action is clicked. | `(context: { src?: string; action: 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>` | - |
+| `beforeDownload` | Async pre-download guard for the toolbar download button; locks and disables the download button while pending, and aborts default downloading without firing `onDownload` if `false` is returned or the `Promise` rejects. | `(context: { url: string \| undefined }) => boolean \| void \| Promise<boolean \| void>` | - |
 | `open` | Controlled open state of the viewer. | `boolean` | - |
 | `defaultOpen` | Initial uncontrolled open state. | `boolean` | `false` |
 | `popupContainer` | Portal mount target (selector, element, or `false` for inline mounting). | `PopupContainer` | - |
@@ -110,6 +115,7 @@ Import `ImagePreview` from the `image` subpath or access `Image.Preview`.
 | `onPrev` | `() => void` | Fires when previous-image navigation is triggered. |
 | `onNext` | `() => void` | Fires when next-image navigation is triggered. |
 | `onLongPress` | `() => void` | Fires on touch long-press on the stage image. |
+| `onDownload` | `(context: { url: string \| undefined }) => void` | Pure post-action notification fired with `{ url }` after built-in downloading executes (for lossless analytics; skipped when `beforeDownload` returns `false` or rejects). |
 
 ### ImagePreview Methods
 
@@ -129,35 +135,37 @@ Access viewer controls via `ref` (`ImagePreviewInstance`). Visibility requests u
 
 ### ImagePreviewGroup Props
 
-Use `ImagePreviewGroup` or `Image.PreviewGroup`. In addition to the group props below, it inherits zoom, toolbar, gesture, and mounting props from `ImagePreview`. Image numbering is 1-based; when an updated image list makes controlled `value` out of range, the group displays the closest available image and requests its number.
+Use `ImagePreviewGroup` or `Image.PreviewGroup`. In addition to the group props below, it inherits zoom, toolbar, gesture, and mounting props from `ImagePreview`. Image indices are 0-based (while the built-in indicator text displays human 1-based `{index + 1} / {length}`); when an updated image list makes controlled `value` out of range, the group displays the closest available image and requests its index.
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
 | `images` | Explicit list of image URLs; when omitted, grouped `Image` thumbnails register automatically in DOM order. | `readonly string[]` | - |
-| `value` | Controlled 1-based active image number. | `number` | - |
-| `defaultValue` | Initial uncontrolled 1-based active image number. | `number` | `1` |
+| `value` | Controlled 0-based active image index. | `number` | - |
+| `defaultValue` | Initial uncontrolled 0-based active image index. | `number` | `0` |
 | `loop` | Enables wraparound navigation between the first and last images. | `boolean` | `false` |
 | `open` | Controlled open state of the group viewer. | `boolean` | - |
 | `defaultOpen` | Initial uncontrolled open state of the group viewer. | `boolean` | `false` |
+| `resolveUrl` | Group-level dynamic URL resolver receiving `{ src, index, action }` (0-based `index`, `action`: `'preview' \| 'download'`); child `Image` entries with their own `resolveUrl` take precedence over the group-level resolver. | `(context: { src?: string; index: number; action: 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>` | - |
+| `beforeDownload` | Group-level async pre-download guard receiving `{ url, index }` (0-based `index`); child `Image` `beforeDownload` takes precedence when registered, aborting default download and skipping `onDownload` on `false` or rejection. | `(context: { url: string \| undefined; index: number }) => boolean \| void \| Promise<boolean \| void>` | - |
 
 ### ImagePreviewGroup Slots
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `children` | `ReactNode` | Grouped `Image` thumbnails and surrounding content. |
-| `indicator` | `(info: { imageNumber: number; length: number }) => ReactNode` | Customizes the page indicator, receiving 1-based `imageNumber` and `length`. |
-| `actions` | `(info: { url: string \| undefined }) => ReactNode` | Custom toolbar actions receiving the current image `url`. |
-| `extra` | `(info: { url: string \| undefined }) => ReactNode` | Custom extra overlay content receiving the current image `url`. |
+| `indicator` | `(info: { index: number; length: number }) => ReactNode` | Customizes the page indicator, receiving 0-based `index` and `length`. |
+| `actions` | `(info: { url: string \| undefined; index: number }) => ReactNode` | Custom toolbar actions receiving the current effective image `url` and 0-based `index`. |
+| `extra` | `(info: { url: string \| undefined; index: number }) => ReactNode` | Custom extra overlay content receiving the current effective image `url` and 0-based `index`. |
 | `closeIcon` | `ReactNode` | Custom close button icon. |
 
 ### ImagePreviewGroup Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: number) => void` | Runs first on image selection requests with the next 1-based image number. |
-| `onChange` | `(value: number, previous: number) => void` | Runs after `onValueChange` with `(next, previous)`; across consecutive requests, `previous` tracks the last requested number until controlled `value` updates. |
+| `onChange` | `(index: number, previousIndex: number) => void` | Runs with `(index, previousIndex)`; across consecutive requests, `previousIndex` tracks the last requested index until controlled `value` updates. |
 | `onOpenChange` | `(open: boolean) => void` | Fires when group viewer visibility requests a change. |
-| `onLongPress` | `(imageNumber: number) => void` | Fires on touch long-press with the 1-based `imageNumber`. |
+| `onLongPress` | `(index: number) => void` | Fires on touch long-press with the 0-based image `index`. |
+| `onDownload` | `(context: { url: string \| undefined; index: number }) => void` | Pure post-download notification fired with `{ url, index }` (0-based `index`) after toolbar download completes (both child `Image` `onDownload` and group `onDownload` are notified). |
 
 ### ImagePreviewGroup Methods
 
@@ -165,11 +173,11 @@ Access group controls via `ref` (`ImagePreviewGroupInstance`), which also includ
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `open` | `(imageNumber?: number) => void` | Opens the group viewer, optionally targeting a 1-based `imageNumber`. |
+| `open` | `(index?: number) => void` | Opens the group viewer, optionally targeting a 0-based image `index` (defaults to `0`). |
 | `close` | `() => void` | Closes the group viewer. |
 | `prev` | `() => void` | Moves to the previous image in the group. |
 | `next` | `() => void` | Moves to the next image in the group. |
-| `to` | `(imageNumber: number) => void` | Jumps to the specified 1-based `imageNumber`. |
+| `to` | `(index: number) => void` | Jumps to the specified 0-based image `index`. |
 
 ### Image Service
 
@@ -189,9 +197,7 @@ import {
   ImagePreviewGroup,
   ImagePreviewAction,
   Image,
-  type ImageFit,
   type ImageInstance,
-  type ImageInteraction,
   type ImagePreviewActionInstance,
   type ImagePreviewActionName,
   type ImagePreviewActionProps,
@@ -212,14 +218,26 @@ import {
 ```
 
 ```ts
-export type ImageInteraction = "auto" | "touch" | "desktop"
 export type ImagePreviewActionName = | "prev" | "next" | "fullScreen" | "rotateLeft" | "rotateRight" | "originalSize" | "zoomOut" | "zoomIn" | "download" | "close"
 export type ImagePreviewActionInstance = HTMLButtonElement
-export type ImageFit = "fill" | "contain" | "cover" | "none" | "scale-down"
 export type ImagePreviewUserOptions = ImagePreviewOptions | string | readonly string[]
 ```
 
 ## FAQ
+
+### Dynamic presigned URLs (`resolveUrl`) and download guards (`beforeDownload` / `onDownload`)
+
+For private object storage (OSS / S3 / MinIO presigned URLs or `fileKey`-only records), `Image`, `ImagePreview`, `ImagePreviewGroup`, and `previewImage` cleanly separate plain URL fields, on-demand URL resolution, async pre-action guards, and post-action analytics notifications:
+
+1. **Keep `src` and `previewSrc` pure**: `src` and `previewSrc` always remain plain strings (`string | undefined`) so serializable form or list JSON never needs embedded functions.
+2. **Action-scoped `resolveUrl` resolution, automatic URL reuse, and single 403 self-healing**:
+   - **With an initial short-lived `src`**: Thumbnails render `src` immediately with zero extra network calls, automatically calling `resolveUrl({ src, action: 'thumbnail' })` once to refresh only if `<img>` fails (such as an expired 403 signature) before falling back to `fallbackSrc` or the error state.
+   - **Without an initial `src` (`fileKey`-only)**: Thumbnails resolve `resolveUrl({ src: undefined, action: 'thumbnail' })` on mount (or when entering the viewport via `IntersectionObserver` when `lazy` is `true`), keeping the loading placeholder visible until resolved.
+   - **Preview URL reuse and separate `'download'` signing**: Opening the lightbox resolves `action: 'preview'`, automatically reusing the resolved preview URL across repeated close/reopen cycles (hitting browser image cache) and retrying `action: 'preview'` once if stage `<img>` fails (e.g., 403 expiry); clicking the built-in download button resolves `action: 'download'` on demand to obtain a fresh download URL (e.g., `Content-Disposition: attachment`).
+3. **Decoupled `beforeDownload` guard, cross-origin download caveat, and `onDownload` analytics event**:
+   - `beforeDownload` accepts `boolean | void | Promise<boolean | void>`. While a returned `Promise` is awaited, the toolbar download button automatically locks (`disabled`) to prevent duplicate clicks. Returning `false` or rejecting aborts the built-in `<a>` download and **does not** emit `onDownload`—ideal for permission checks or custom `fetch` Blob / JSBridge download takeovers.
+   - **Cross-origin `<a download>` browser limitation**: Browsers ignore the `download` attribute on cross-origin URLs unless the server responds with `Content-Disposition: attachment` (the built-in programmatic anchor sets `target="_blank"` so fallback navigation never replaces the current page). When serving cross-origin OSS / CDN images without `Content-Disposition: attachment`, fetch the URL as a `Blob` inside `beforeDownload`, save via `URL.createObjectURL`, and return `false`.
+   - `onDownload` fires strictly after built-in downloading executes, receiving `{ url }` (or `{ url, index }` in `ImagePreviewGroup` and `previewImage`) with its return value ignored for zero-false-positive analytics tracking.
 
 ### `ImagePreview` prop notes
 
@@ -233,9 +251,9 @@ export type ImagePreviewUserOptions = ImagePreviewOptions | string | readonly st
 2. **Initial zoom (`defaultScale`)**: Sets the initial zoom ratio when opening the preview. For example, `1.5` displays the image at 1.5x its original size initially.
 3. **Zoom step (`scaleStep`)**: Sets the zoom increment/decrement for mouse wheel, double-click, and toolbar zoom controls.
 
-### `ImagePreviewGroup` numbering and styling
+### `ImagePreviewGroup` indexing and styling
 
-`value` and `defaultValue` on `ImagePreviewGroup` are **1-based** (`1` denotes the first image). Imperative `open(imageNumber = 1)` and `to(imageNumber)` on `ref` (`ImagePreviewGroupInstance`) use the same 1-based numbering and ignore invalid or non-integer values; `prev()` and `next()` preserve 1-based numbering across `loop` boundaries. User navigation invokes `onValueChange(imageNumber)` followed by `onChange(imageNumber, previousImageNumber)`, whereas external updates to controlled `value` do not fire `onChange`. Touch long-press invokes `onLongPress(imageNumber)`, and the `indicator` render prop receives `{ imageNumber, length }`. Internal image array indices remain zero-based.
+`value` and `defaultValue` on `ImagePreviewGroup` (and multi-image `previewImage`) are **0-based** (`0` denotes the first image, while the built-in indicator displays `{index + 1} / {length}`). Imperative `open(index = 0)` and `to(index)` on `ref` (`ImagePreviewGroupInstance`) use the same 0-based indexing and ignore out-of-range or non-integer values; `prev()` and `next()` wrap between `0` and `length - 1` when `loop` is enabled. User navigation invokes `onChange(index)` followed by `onChange(index, previousIndex)`, whereas external updates to controlled `value` do not fire `onChange`. Touch long-press invokes `onLongPress(index)`, and the `indicator` render prop receives `{ index, length }`.
 
 Root `className` and `style` on `Image` merge onto the outer thumbnail wrapper; use `imgProps={{ className, style }}` to style the inner thumbnail `<img>` element (and `previewedImgProps` for the stage `<img>` inside the preview viewer). `onOpenChange` is a synchronous visibility-request notification fired once per state transition; returning a `Promise` from `onOpenChange` does not control loading state.
 

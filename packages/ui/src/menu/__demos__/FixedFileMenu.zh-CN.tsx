@@ -31,7 +31,7 @@ export default function FixedFileMenu() {
           { label: "fixed", value: "fixed" },
           { label: "absolute", value: "absolute" },
         ]}
-        onValueChange={(next) => {
+        onChange={(next) => {
           if (next === "fixed" || next === "absolute") setStrategy(next);
         }}
       />

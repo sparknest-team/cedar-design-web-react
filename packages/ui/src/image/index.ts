@@ -1,4 +1,10 @@
-export * from "./ImagePreview";
+export {
+  ImagePreview,
+  type ImagePreviewImageSlotProps,
+  type ImagePreviewSlots,
+  type ImagePreviewProps,
+  type ImagePreviewInstance,
+} from "./ImagePreview";
 export {
   ImagePreviewAction,
   type ImagePreviewActionName,
@@ -23,7 +29,15 @@ export {
   ImagePreviewGroup as _ImagePreviewGroupComponent,
 };
 export { ImagePreviewAction as _ImagePreviewActionComponent } from "./ImagePreviewToolbar";
-export * from "./ImagePreviewGroup";
+export {
+  ImagePreviewGroup,
+  type ImagePreviewGroupSlots,
+  type ImagePreviewGroupProps,
+  type ImagePreviewGroupInstance,
+} from "./ImagePreviewGroup";
 export type { ImageProps } from "./Image";
-export type { ImageFit, ImageInstance, ImageSlots } from "./ImageThumbnail";
-export {imageProps,imagePreviewProps,imagePreviewGroupProps} from "./props";
+export type {
+  ImageInstance,
+  ImageSlots,
+} from "./ImageThumbnail";
+export { imageProps, imagePreviewProps, imagePreviewGroupProps } from "./props";

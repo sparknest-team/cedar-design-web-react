@@ -10,11 +10,11 @@ export default function DateStringValues() {
 
   return (
     <CSpace direction="column">
-      <CDate aria-label="年月日字符串" value={date} onValueChange={setDate} format="YYYY-MM-DD" valueFormat="YYYY-MM-DD" />
+      <CDate aria-label="年月日字符串" value={date} onChange={setDate} format="YYYY-MM-DD" valueFormat="YYYY-MM-DD" />
       <p>日期字符串：{JSON.stringify(date)}</p>
-      <CDate aria-label="年月字符串" type="month" value={month} onValueChange={setMonth} format="YYYY-MM" valueFormat="YYYY-MM" />
+      <CDate aria-label="年月字符串" type="month" value={month} onChange={setMonth} format="YYYY-MM" valueFormat="YYYY-MM" />
       <p>月份字符串：{JSON.stringify(month)}</p>
-      <CDateRange value={range} onValueChange={setRange} format="MM-DD" valueFormat="MM-DD" />
+      <CDateRange value={range} onChange={setRange} format="MM-DD" valueFormat="MM-DD" />
       <p>月日数组：{JSON.stringify(range)}</p>
     </CSpace>
   );

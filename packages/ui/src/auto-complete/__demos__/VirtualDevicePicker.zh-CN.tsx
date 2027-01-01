@@ -9,7 +9,7 @@ export default function VirtualDevicePicker() {
   return (
     <CAutoComplete
       value={value}
-      onValueChange={setValue}
+      onChange={setValue}
       options={options}
       shouldOpen={() => true}
       virtualListProps={{ height: 180 }}

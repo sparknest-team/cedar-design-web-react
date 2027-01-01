@@ -4,7 +4,7 @@ Import `FilterForm` from `@cedar-design/ui-react/filter-form` and its stylesheet
 
 | Prop | Behavior |
 | --- | --- |
-| `value`, `defaultValue` | Supply an external model or initialize the internal model. Every field edit calls `onValueChange(model)`. |
+| `value`, `defaultValue` | Supply an external model or initialize the internal model. Every field edit calls `onChange(model)`. |
 | `onChange(model, field)` | Runs 500 ms after the latest edit by default. Enter publishes immediately and cancels the pending notification. |
 | `changeDebounce` | Delay in milliseconds. Use 0 to publish immediately. |
 | `fields[].autoEmitChange` | When false, blur schedules a notification and Enter publishes immediately. |

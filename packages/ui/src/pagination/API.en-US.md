@@ -7,7 +7,7 @@ Import `Pagination` from `@cedar-design/ui-react/pagination` and its stylesheet 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
 | `total` | Total record count (required, nonnegative safe integer). | `number` | `-` |
-| `modelValue` | Controlled current page number, starting at `1`. Manage page updates with `onModelValueChange` or `onChange`. | `number` | `-` |
+| `value` | Controlled current page number, starting at `1`. Manage page updates with `onChange`. | `number` | `-` |
 | `defaultValue` | Initial uncontrolled page number, starting at `1`. | `number` | `1` |
 | `pageSize` | Controlled number of records per page (positive safe integer). | `number` | `-` |
 | `defaultPageSize` | Initial uncontrolled number of records per page. | `number` | `10` |
@@ -50,10 +50,8 @@ Pressing `Enter` or leaving the jump field submits an edit. When the layout temp
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onModelValueChange` | `(page: number) => void` | Called when the page changes or automatically adjusts; invoked before `onChange`. |
-| `onChange` | `(page: number) => void` | Called after `onModelValueChange` when the current page changes or automatically adjusts. |
-| `onPageSizeUpdate` | `(size: number) => void` | Called when another page size is selected; invoked before `onPageSizeChange`. |
-| `onPageSizeChange` | `(size: number) => void` | Called after `onPageSizeUpdate` when the page size changes. |
+| `onChange` | `(page: number) => void` | Called when the current page changes or automatically adjusts. |
+| `onPageSizeChange` | `(size: number) => void` | Called when the page size changes. |
 
 ### Pagination Methods
 

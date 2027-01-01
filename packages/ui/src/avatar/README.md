@@ -61,4 +61,4 @@ export default function ProfileImageFallback() {
 
 ## 默认属性
 
-通过包根或 avatar 子路径导入 `avatarProps`、`avatarGroupProps`。例如，`avatarProps.shape.validator("square")` 返回 true。使用 `Avatar.setPropsDefaults` 配置单头像默认值，使用 `Avatar.Group.setPropsDefaults` 配置头像组的形状、尺寸或显示数量。
+通过包根或 avatar 子路径导入 `avatarProps`、`avatarGroupProps`。例如，`avatarProps.shape.validator("square")` 返回 true。使用 `Avatar.setPropsDefaults` 配置单头像默认值，使用 `Avatar.Group.setPropsDefaults` 配置头像组的形状、尺寸或显示数量。私有存储临时签名头像可通过 `resolveUrl({ src })` 按需获取（配合 `lazy` 视口懒解析）并在 403 签名过期时自动单次刷新，保持 `imageUrl` 为纯字符串。

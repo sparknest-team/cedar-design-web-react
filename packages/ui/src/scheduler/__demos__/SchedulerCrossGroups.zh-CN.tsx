@@ -97,7 +97,7 @@ export default function SchedulerCrossGroups() {
         </CSpace>
         <CScheduler
           value={events}
-          onValueChange={setEvents}
+          onChange={setEvents}
           resourceFilters={filters}
           onResourceFiltersChange={setFilters}
           resourceGroupDimensions={groups}

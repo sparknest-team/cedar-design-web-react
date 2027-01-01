@@ -1,6 +1,6 @@
 ## API
 
-从 `@cedar-design/ui-react/tree` 导入 `Tree` 及公开类型（`TreeProps`、`TreeInstance`、`TreeNodeData`、`TreeFieldNames`、`TreeNodeStatus`、`TreeNodeValue`、`TreeFilterNode`、`TreeLoadMore`、`TreeSelectableType`、`TreeCheckableType`、`TreeCheckedStrategy`、`TreeDropPosition`）。按需加载样式时导入 `@cedar-design/ui-react/tree/style`。
+从 `@cedar-design/ui-react/tree` 导入 `Tree` 及公开类型（`TreeProps`、`TreeInstance`、`TreeNodeData`、`TreeFieldNames`、`TreeNodeStatus`、`TreeNodeValue`、`TreeLoadMore`、`TreeDropPosition`）。按需加载样式时导入 `@cedar-design/ui-react/tree/style`。
 
 `Activity` 隐藏时会使进行中的节点加载失效，隐藏期间保留的展开操作不会启动新加载。恢复显示后可以重新展开节点触发加载，旧请求迟到的失败不会向恢复后的树报错。
 
@@ -19,20 +19,20 @@
 | `virtualListProps` | 虚拟滚动配置；项目唯一标识（`itemKey`）由树内部管理。 | `Omit<ListVirtualListProps, 'itemKey'>` | `-` |
 | `loadMore` | 异步加载非叶节点的子节点（`TreeLoadMore`）；提供该属性后叶节点由 `isLeaf` 标记决定。 | `(node: TreeNodeData) => Promise<void>` | `-` |
 | `searchValue` | 当前搜索关键词（按节点标签不区分大小写匹配，并保留匹配项祖先路径）。 | `string` | `''` |
-| `filterTreeNode` | 自定义节点筛选判断函数（`TreeFilterNode`），匹配项及其祖先路径保持可见。 | `(node: TreeNodeData) => boolean` | `-` |
-| `selectable` | 是否启用节点点击选择，支持布尔值或节点判断函数（`TreeSelectableType`）。 | `boolean \| ((node: TreeNodeData, info: { level: number; isLeaf: boolean }) => boolean)` | `true` |
+| `filterTreeNode` | 自定义节点筛选判断函数，匹配项及其祖先路径保持可见。 | `(node: TreeNodeData) => boolean` | `-` |
+| `selectable` | 是否启用节点点击选择，支持布尔值或节点判断函数。 | `boolean \| ((node: TreeNodeData, info: { level: number; isLeaf: boolean }) => boolean)` | `true` |
 | `multiple` | 是否允许选择多个节点。 | `boolean` | `false` |
 | `selectedValues` | 受控的选中节点值数组。 | `TreeNodeValue[]` | `-` |
 | `defaultSelectedValues` | 非受控模式下的初始选中节点值数组。 | `TreeNodeValue[]` | `[]` |
 | `disableSelectActionOnly` | 开启后，禁用选择的节点仅停用选择行为，仍保留普通节点样式。 | `boolean` | `false` |
 | `actionOnNodeClick` | 设为 `'expand'` 时，点击节点行可同时展开或收起对应分支。 | `'expand'` | `-` |
-| `checkable` | 是否显示节点复选框，支持布尔值或节点判断函数（`TreeCheckableType`）。 | `boolean \| ((node: TreeNodeData, info: { level: number; isLeaf: boolean }) => boolean)` | `false` |
+| `checkable` | 是否显示节点复选框，支持布尔值或节点判断函数。 | `boolean \| ((node: TreeNodeData, info: { level: number; isLeaf: boolean }) => boolean)` | `false` |
 | `checkedValues` | 受控的勾选节点值数组。 | `TreeNodeValue[]` | `-` |
 | `defaultCheckedValues` | 非受控模式下的初始勾选节点值数组。 | `TreeNodeValue[]` | `[]` |
 | `halfCheckedValues` | `checkStrictly` 为 `true` 时受控指定的半选节点值数组。 | `TreeNodeValue[]` | `-` |
 | `checkStrictly` | 是否关闭父子节点勾选关联，使父子节点独立勾选。 | `boolean` | `false` |
 | `onlyCheckLeaf` | 初始化或同步勾选状态时是否仅按叶节点计算父级关联勾选。 | `boolean` | `false` |
-| `checkedStrategy` | 勾选结果回传键值策略（`TreeCheckedStrategy`）：返回全部已勾选节点、仅合并父节点或仅返回叶节点。 | `'all' \| 'parent' \| 'child'` | `'all'` |
+| `checkedStrategy` | 勾选结果回传键值策略：返回全部已勾选节点、仅合并父节点或仅返回叶节点。 | `'all' \| 'parent' \| 'child'` | `'all'` |
 | `expandedValues` | 受控的展开节点值数组。 | `TreeNodeValue[]` | `-` |
 | `defaultExpandedValues` | 非受控模式下的初始展开节点值数组。 | `TreeNodeValue[]` | `-` |
 | `defaultExpandAll` | 未指定 `defaultExpandedValues` 时是否在初始化时默认展开全部含有子节点的分支。 | `boolean` | `true` |
@@ -80,7 +80,7 @@
 | `selectAll` | `(selected?: boolean) => void` | 请求选中或取消选中全部可选节点（单选模式下仅选中首个可选节点，`selected` 默认为 `true`）。 |
 | `expandNode` | `(keys: TreeNodeValue \| TreeNodeValue[], expanded?: boolean) => void` | 请求展开或收起指定分支（`expanded` 默认为 `true`）；仅展开已提供子节点数据（`children` 为数组）的分支，尚未加载的分支仍可通过展开按钮请求加载。 |
 | `expandAll` | `(expanded?: boolean) => void` | 请求展开或收起全部已提供子节点数据的分支（`expanded` 默认为 `true`）。 |
-| `getCheckedNodes` | `(options?: { checkedStrategy?: TreeCheckedStrategy; includeHalfChecked?: boolean }) => TreeNodeData[]` | 读取已勾选的原始数据节点列表，可覆盖 `checkedStrategy` 或包含半选节点。 |
+| `getCheckedNodes` | `(options?: { checkedStrategy?: 'all' \| 'parent' \| 'child'; includeHalfChecked?: boolean }) => TreeNodeData[]` | 读取已勾选的原始数据节点列表，可覆盖 `checkedStrategy` 或包含半选节点。 |
 | `getHalfCheckedNodes` | `() => TreeNodeData[]` | 读取当前处于半选状态的原始数据节点列表。 |
 | `getSelectedNodes` | `() => TreeNodeData[]` | 读取当前选中的原始数据节点列表。 |
 | `getExpandedNodes` | `() => TreeNodeData[]` | 读取当前展开的原始数据节点列表。 |
@@ -117,18 +117,14 @@
 ```ts
 import {
   Tree,
-  type TreeCheckableType,
-  type TreeCheckedStrategy,
   type TreeDropPosition,
   type TreeFieldNames,
-  type TreeFilterNode,
   type TreeInstance,
   type TreeLoadMore,
   type TreeNodeData,
   type TreeNodeStatus,
   type TreeNodeValue,
   type TreeProps,
-  type TreeSelectableType,
 } from '@cedar-design/ui-react'
 ```
 
@@ -136,10 +132,6 @@ import {
 export type TreeNodeValue = string | number
 export type TreeFieldNames = Partial<Record<"value" | "label" | "children" | "disabled" | "isLeaf" | "disableCheckbox" | "checkable" | "icon", string>>
 export type TreeLoadMore = (node: TreeNodeData) => Promise<void>
-export type TreeFilterNode = (node: TreeNodeData) => boolean
-export type TreeSelectableType = boolean | ((node: TreeNodeData, info: { level: number
-export type TreeCheckableType = TreeSelectableType
-export type TreeCheckedStrategy = "all" | "parent" | "child"
 export type TreeDropPosition = -1 | 0 | 1
 ```
 

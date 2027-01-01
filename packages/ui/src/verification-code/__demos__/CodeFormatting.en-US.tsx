@@ -9,7 +9,7 @@ export default function CodeFormatting() {
       <p>Paste enabled ab-12-cd; Paste starting in the current cell.</p>
       <CVerificationCode
         value={code}
-        onValueChange={setCode}
+        onChange={setCode}
         type="alphanumeric"
         pasteTransform={transform}
         formatter={(char) => char.toUpperCase()}

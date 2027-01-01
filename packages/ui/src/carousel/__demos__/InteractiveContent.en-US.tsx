@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 export default function InteractiveContent() {
-  const [current, setCurrent] = useState(1);
+  const [current, setCurrent] = useState(0);
   const [changes, setChanges] = useState(0);
 
   return (
@@ -10,13 +10,15 @@ export default function InteractiveContent() {
       <p role="status">Current: {current} · Changes: {changes}</p>
       <CCarousel
         value={current}
-        onValueChange={setCurrent}
         className="carousel-interactive-demo"
         height="180px"
         draggable
         touchable
         keyboard
-        onChange={() => setChanges(count => count + 1)}
+        onChange={(next) => {
+          setCurrent(next);
+          setChanges(count => count + 1);
+        }}
       >
         {[1, 2, 3].map(item => (
           <CCarousel.Item key={item}>

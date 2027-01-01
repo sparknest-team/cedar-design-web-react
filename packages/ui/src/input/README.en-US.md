@@ -32,7 +32,7 @@ In click-to-edit mode you can select and copy the displayed text without opening
 
 The `onClick` handler receives a mouse event on the field wrapper. Use `event.target` for the clicked element and the input ref for the native control. Clicking a non-interactive prefix focuses the input. The clear button runs `onClear` and returns focus to the input. Disabled fields suppress `onClick`.
 
-Use `onValueChange(value)` to update a controlled value. During direct editing it runs before `onChange`. In the popup editor the parent receives the value when the edit is accepted.
+Use `onChange(value)` to update a controlled value. During direct editing it runs before `onChange`. In the popup editor the parent receives the value when the edit is accepted.
 
 When a parent supplies `value` and later removes it or sets it to `undefined`, the field becomes editable with an empty value. This switch does not trigger `onChange`.
 
@@ -125,7 +125,7 @@ export default function LoadingFields() {
   const [busy, setBusy] = useState(true);
   const [value, setValue] = useState<string | null>("Delivery instructions");
   return <CConfigProvider locale={cedarEnUS}>
-    <CCheckbox checked={busy} onValueChange={checked => setBusy(checked === true)}>Loading</CCheckbox>
+    <CCheckbox checked={busy} onChange={checked => setBusy(checked === true)}>Loading</CCheckbox>
     <CInput aria-label="Default indicator" value={value} onChange={setValue} loading={busy} clearable/>
     <CInput aria-label="Loading line" value={value} onChange={setValue} loading={busy} loadingMode="line" clearable/>
     <CInput aria-label="Click to edit" value={value} onChange={setValue} loading={busy} editMode="click"/>
@@ -139,6 +139,6 @@ The website example uses `aria-describedby` to associate the domain input with i
 
 In direct edit mode, clicking Clear while choosing an IME candidate preserves the draft. After composition ends, clearing calls `onClear` before resolving an `emptyValue` function. If the function returns the current value, the field still calls `onChange` and skips `onCommit`.
 
-Use `InputEmits` to type a set of input callbacks and `InputSlots` for `prefix`, `suffix`, `renderRead`, and `renderClearIcon`. The password field also accepts `onVisibilityChange` and `onVisibilityUpdate` through `InputPasswordEmits` and uses `InputPasswordSlots` for its content. `InputGroupSlots` describes the group’s children. In direct editing mode, a ref typed with `InputExpose` or `InputPasswordExpose` gives access to the native input, including `focus()`, `select()`, and `blur()`. Import these types from the package root or `/input`.
+Use `InputEmits` to type a set of input callbacks and `InputSlots` for `prefix`, `suffix`, `renderRead`, and `renderClearIcon`. The password field also accepts `onVisibilityChange` through `InputPasswordEmits` and uses `InputPasswordSlots` for its content. `InputGroupSlots` describes the group’s children. In direct editing mode, a ref typed with `InputExpose` or `InputPasswordExpose` gives access to the native input, including `focus()`, `select()`, and `blur()`. Import these types from the package root or `/input`.
 
-In direct editing mode, clearing with `modelModifiers={{ trim: true }}` and a clear value of `" reset "` passes `"reset"` to `onValueChange` and the original `" reset "` to `onCommit`. Once the parent accepts the value, blurring the field does not commit it again.
+In direct editing mode, clearing with `modelModifiers={{ trim: true }}` and a clear value of `" reset "` passes `"reset"` to `onChange` and the original `" reset "` to `onCommit`. Once the parent accepts the value, blurring the field does not commit it again.

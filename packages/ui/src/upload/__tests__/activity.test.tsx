@@ -1,85 +1,87 @@
-import {Activity,createRef} from "react";
-import {act,cleanup,fireEvent,render,within} from "@testing-library/react";
-import {afterEach,expect,it,vi} from "vitest";
-import Upload,{type UploadFileItem,type UploadInstance,type UploadRequestOptions} from "..";
+import { Activity, createRef } from "react";
+import { act, cleanup, fireEvent, render, within } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
+import Upload, { type UploadFileItem, type UploadInstance, type UploadProps } from "..";
 
-afterEach(()=>{cleanup();vi.unstubAllGlobals();});
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
-const attachment:UploadFileItem={
-  uid:"dispatch",
-  file:new File(["ready"],"dispatch.txt",{type:"text/plain"}),
-  name:"dispatch.txt",
-  status:"ready",
-  percent:0,
+const attachment: UploadFileItem = {
+  uid: "dispatch",
+  file: new File(["ready"], "dispatch.txt", { type: "text/plain" }),
+  name: "dispatch.txt",
+  status: "ready",
+  percent: 0,
 };
 
-it("clears a paused guard on resume and ignores its late reply before a fresh retry",async()=>{
-  const ref=createRef<UploadInstance>(),send=vi.fn();
-  let allow!: (result:boolean)=>void;
-  const beforeUpload=vi.fn()
-    .mockImplementationOnce(()=>new Promise<boolean>(resolve=>{allow=resolve;}))
+it("clears a paused guard on resume and ignores its late reply before a fresh retry", async () => {
+  const ref = createRef<UploadInstance>(), send = vi.fn(async () => undefined);
+  let allow!: (result: boolean) => void;
+  const beforeUpload = vi.fn()
+    .mockImplementationOnce(() => new Promise<boolean>(resolve => { allow = resolve; }))
     .mockReturnValue(true);
-  function view(mode:"visible"|"hidden"){
+  function view(mode: "visible" | "hidden") {
     return <Activity mode={mode}><Upload ref={ref} defaultValue={[attachment]} aria-label="Dispatch"
-      autoUpload={false} beforeUpload={beforeUpload} customRequest={send}/></Activity>;
+      autoUpload={false} beforeUpload={beforeUpload} request={send} /></Activity>;
   }
-  const mounted=render(view("visible"));
-  let pending!:Promise<void>;
-  await act(async()=>{pending=ref.current!.submit();});
-  expect(mounted.getByRole("group",{name:"Dispatch"}).getAttribute("aria-busy")).toBe("true");
+  const mounted = render(view("visible"));
+  let pending!: Promise<void>;
+  await act(async () => { pending = ref.current!.submit(); });
+  expect(mounted.getByRole("group", { name: "Dispatch" }).getAttribute("aria-busy")).toBe("true");
   mounted.rerender(view("hidden"));
   mounted.rerender(view("visible"));
-  expect(mounted.getByRole("group",{name:"Dispatch"}).getAttribute("aria-busy")).not.toBe("true");
+  expect(mounted.getByRole("group", { name: "Dispatch" }).getAttribute("aria-busy")).not.toBe("true");
   expect(ref.current!.getFiles()[0].status).toBe("canceled");
-  await act(async()=>{allow(true);await pending;});
+  await act(async () => { allow(true); await pending; });
   expect(send).not.toHaveBeenCalled();
-  await act(()=>ref.current!.retry(attachment));
+  await act(() => ref.current!.retry(attachment));
   expect(send).toHaveBeenCalledOnce();
 });
 
-it("aborts a hidden request, restores a retryable row and ignores its stale callbacks",async()=>{
-  const ref=createRef<UploadInstance>(),abort=vi.fn(),completed=vi.fn();
-  const requests:UploadRequestOptions[]=[];
-  function customRequest(options:UploadRequestOptions){
-    requests.push(options);
-    return {abort};
-  }
-  function view(mode:"visible"|"hidden"){
+it("aborts a hidden request, restores a retryable row and ignores its stale callbacks", async () => {
+  const ref = createRef<UploadInstance>(), abort = vi.fn(), completed = vi.fn();
+  const resolvers: Array<(res: { response: string }) => void> = [];
+  const request: NonNullable<UploadProps["request"]> = (_file, { signal }) => {
+    signal.addEventListener("abort", abort);
+    return new Promise(resolve => { resolvers.push(resolve); });
+  };
+  function view(mode: "visible" | "hidden") {
     return <Activity mode={mode}><Upload ref={ref} defaultValue={[attachment]} aria-label="Dispatch"
-      autoUpload={false} customRequest={customRequest} onSuccess={completed}/></Activity>;
+      autoUpload={false} request={request} onSuccess={completed} /></Activity>;
   }
-  const mounted=render(view("visible"));
-  await act(()=>ref.current!.submit());
+  const mounted = render(view("visible"));
+  let firstSubmit!: Promise<void>;
+  await act(async () => { firstSubmit = ref.current!.submit(); });
   expect(ref.current!.getFiles()[0].status).toBe("uploading");
   mounted.rerender(view("hidden"));
   expect(abort).toHaveBeenCalledOnce();
   mounted.rerender(view("visible"));
-  expect(ref.current!.getFiles()[0]).toMatchObject({status:"canceled",percent:0});
-  await act(()=>ref.current!.retry(attachment));
-  expect(requests).toHaveLength(2);
-  await act(async()=>requests[0].onSuccess("stale"));
+  expect(ref.current!.getFiles()[0]).toMatchObject({ status: "canceled", percent: 0 });
+  let secondSubmit!: Promise<void>;
+  await act(async () => { secondSubmit = ref.current!.retry(attachment); });
+  expect(resolvers).toHaveLength(2);
+  await act(async () => { resolvers[0]({ response: "stale" }); await firstSubmit; });
   expect(ref.current!.getFiles()[0].status).toBe("uploading");
   expect(completed).not.toHaveBeenCalled();
-  await act(async()=>requests[1].onSuccess("new response"));
-  expect(ref.current!.getFiles()[0]).toMatchObject({status:"success",response:"new response"});
+  await act(async () => { resolvers[1]({ response: "new response" }); await secondSubmit; });
+  expect(ref.current!.getFiles()[0]).toMatchObject({ status: "success", response: { response: "new response" } });
   expect(completed).toHaveBeenCalledOnce();
 });
 
-it("preserves an owner update made while the upload is hidden",async()=>{
-  const ref=createRef<UploadInstance>(),abort=vi.fn(),changed=vi.fn();
-  const sending={...attachment,status:"uploading" as const};
-  const completed={...attachment,status:"success" as const,percent:100};
-  function view(mode:"visible"|"hidden",item:UploadFileItem){
+it("preserves an owner update made while the upload is hidden", async () => {
+  const ref = createRef<UploadInstance>(), abort = vi.fn(), changed = vi.fn();
+  const sending = { ...attachment, status: "uploading" as const };
+  const completed = { ...attachment, status: "success" as const, percent: 100 };
+  function view(mode: "visible" | "hidden", item: UploadFileItem) {
     return <Activity mode={mode}><Upload ref={ref} value={[item]} autoUpload={false}
-      customRequest={()=>({abort})} onValueChange={changed}/></Activity>;
+      request={(_file, { signal }) => new Promise(() => { signal.addEventListener("abort", abort); })} onChange={changed} /></Activity>;
   }
-  const mounted=render(view("visible",sending));
-  await act(()=>ref.current!.submit(sending));
+  const mounted = render(view("visible", sending));
+  await act(async () => { void ref.current!.submit(sending); });
   changed.mockClear();
-  mounted.rerender(view("hidden",sending));
+  mounted.rerender(view("hidden", sending));
   expect(abort).toHaveBeenCalledOnce();
   expect(changed).not.toHaveBeenCalled();
-  mounted.rerender(view("visible",completed));
+  mounted.rerender(view("visible", completed));
   expect(changed).not.toHaveBeenCalled();
   expect(ref.current!.getFiles()[0].status).toBe("success");
 });

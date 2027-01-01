@@ -21,7 +21,7 @@ export default function InputDefaultValue() {
         key={instanceKey}
         defaultValue={seed}
         aria-label="Uncontrolled input"
-        onValueChange={(next) => {
+        onChange={(next) => {
           setLastUpdate(next);
           setUpdateCount((n) => n + 1);
         }}
@@ -32,7 +32,7 @@ export default function InputDefaultValue() {
       </p>
       <p role="status">
         {" "}
-        onValueChange × {updateCount}; last emitted value ={" "}
+        onChange × {updateCount}; last emitted value ={" "}
         <code>
           {lastUpdate === null ? "(none)" : JSON.stringify(lastUpdate)}
         </code>
@@ -53,7 +53,7 @@ export default function InputDefaultValue() {
         {" "}
         Try typing, then change defaultValue: the current text stays. Remount to
         read the latest defaultValue. Initialization never emits
-        onValueChange.{" "}
+        onChange.{" "}
       </p>
       <p>
         {" "}
@@ -62,7 +62,7 @@ export default function InputDefaultValue() {
       </p>
       <CInput
         value={controlled}
-        onValueChange={setControlled}
+        onChange={setControlled}
         defaultValue="This default is ignored"
         aria-label="Controlled input"
       />

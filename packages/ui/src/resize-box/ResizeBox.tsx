@@ -20,7 +20,8 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import { useI18n } from "../locale";
+import { useI18n } from "../locale/runtime";
+import { resizeBoxDefault } from "../locale/defaults/resize-box";
 import {
   isResizeBoxSize,
   isResizeBoxTag,
@@ -131,7 +132,7 @@ const ResizeBoxBase = forwardRef<ResizeBoxInstance, ResizeBoxProps>(
     }
     const [measured, setMeasured] = useState({ width: 0, height: 0 });
     const [padding, setPadding] = useState<CSSProperties>({});
-    const { t } = useI18n();
+    const { t } = useI18n(resizeBoxDefault);
     const edges = normalizeResizeBoxDirections(directions);
     const signature = edges.join(" ");
     const latest = useRef({

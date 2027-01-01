@@ -26,7 +26,7 @@ export default function DescriptionsLayouts() {
         value={size}
         variant="enclosed"
         aria-label="Size"
-        onValueChange={next => {
+        onChange={next => {
           const found = sizes.find(item => item === next);
           if (found) setSize(found);
         }}

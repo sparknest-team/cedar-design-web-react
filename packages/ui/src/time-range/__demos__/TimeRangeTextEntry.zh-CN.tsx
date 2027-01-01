@@ -7,11 +7,11 @@ export default function TimeRangeTextEntry() {
 
   return (
     <CSpace direction="column" size={12} style={{ width: "100%" }}>
-      <CCheckbox checked={editable} onValueChange={(next) => setEditable(next === true)}>允许手输</CCheckbox>
+      <CCheckbox checked={editable} onChange={(next) => setEditable(next === true)}>允许手输</CCheckbox>
       <p>回车或失焦提交，Esc 撤销。合法范围为 08:00–18:00。</p>
       <CTimeRange
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         inputEditable={editable}
         format="HH:mm"
         min="08:00"

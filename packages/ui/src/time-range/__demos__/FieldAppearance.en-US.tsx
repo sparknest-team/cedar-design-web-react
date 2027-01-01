@@ -8,11 +8,11 @@ export default function FieldAppearance() {
 
   return (
     <CSpace direction="column" size={12} style={{ width: "100%" }}>
-      <CCheckbox checked={hint} onValueChange={(checked) => setHint(checked === true)}>Floating hint</CCheckbox>
-      <CCheckbox checked={error} onValueChange={(checked) => setError(checked === true)}>Explicit error state</CCheckbox>
+      <CCheckbox checked={hint} onChange={(checked) => setHint(checked === true)}>Floating hint</CCheckbox>
+      <CCheckbox checked={error} onChange={(checked) => setError(checked === true)}>Explicit error state</CCheckbox>
       <CTimeRange
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         format="HH:mm"
         variant="outline"
         placeholder={["Start time", "End time"]}

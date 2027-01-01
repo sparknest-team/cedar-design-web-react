@@ -19,7 +19,7 @@ export default function MentionDemo() {
       <p>Type @ to select a person; Backspace removes a whole mention.</p>
       <CMention
         value={content}
-        onValueChange={setContent}
+        onChange={setContent}
         atomic
         type="textarea"
         options={people}
@@ -39,7 +39,7 @@ export default function MentionDemo() {
       <p>Without options, type @xiaoming and press Enter to resolve the name.</p>
       <CMention
         value={fallbackContent}
-        onValueChange={setFallbackContent}
+        onChange={setFallbackContent}
         atomic
         options={[]}
         fallbackOption={fallbackOption}

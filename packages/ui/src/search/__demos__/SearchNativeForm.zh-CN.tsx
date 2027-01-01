@@ -37,7 +37,7 @@ export default function SearchNativeForm() {
       <CForm ref={formRef} id={formId} layout="vertical" onSubmit={handleSubmit}>
         <CSearch
           value={query}
-          onValueChange={setQuery}
+          onChange={setQuery}
           label="关键词"
           recentSearches={["report", "invoice"]}
           loading={waiting}

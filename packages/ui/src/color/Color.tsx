@@ -10,15 +10,14 @@ import { colorProps, type ColorProps, type ColorValue } from "./props";
 
 const ColorControl = forwardRef<ColorPickerInstance, ColorProps>(function Color(props, ref) {
   const { control, presentation } = splitPresentation<ColorValue, ColorProps>(props);
-  const { value, defaultValue, onValueChange, onChange, colorPickerProps, readOnly, id, ...attrs } = control;
+  const { value, defaultValue, onChange, colorPickerProps, readOnly, id, ...attrs } = control;
   const { settings, controlId } = useFormField(id);
   useFieldEmptyValues(settings, presentation.emptyValues);
   const [local, setLocal] = useState<ColorValue>(defaultValue);
-  const controlled = Object.hasOwn(props, "value");
+  const controlled = props.value !== undefined;
   const current = controlled ? value : local;
   function publish(next: ColorValue) {
     if (!controlled) setLocal(next);
-    onValueChange?.(next);
     onChange?.(next);
   }
   const config = useConfig();
@@ -27,7 +26,7 @@ const ColorControl = forwardRef<ColorPickerInstance, ColorProps>(function Color(
   const resolvedSize = attrs.size ?? colorPickerProps?.size ?? group?.size ?? settings.size ?? config.size ?? "md";
   const resolvedVariant = attrs.variant ?? colorPickerProps?.variant ?? group?.variant ?? "outline";
   const resolvedStatus = attrs.status ?? colorPickerProps?.status ?? group?.status ?? settings.status;
-  const picker = { ...colorPickerProps, ...attrs, size: resolvedSize, variant: resolvedVariant, status: resolvedStatus, disabled: blocked, onValueChange: undefined };
+  const picker = { ...colorPickerProps, ...attrs, size: resolvedSize, variant: resolvedVariant, status: resolvedStatus, disabled: blocked };
   if (!(presentation.readPretty ?? settings.readPretty) && (presentation.editMode ?? settings.editMode ?? "direct") === "direct") {
     const trigger = picker.triggerProps;
     return <FormFieldContext.Provider value={{ ...settings, register: undefined, registerEmptyValues: undefined }}>

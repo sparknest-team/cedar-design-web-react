@@ -67,12 +67,11 @@ it("renders range text using the date format, a custom separator and caller-defi
   expect(screen.getByText("Not booked").tagName).toBe("STRONG");
 });
 it("rejects an incomplete range on keyboard save and restores the original range on cancellation", () => {
-  const onChange = vi.fn(), update = vi.fn();
+  const onChange = vi.fn();
   render(
     <DateRange
       editMode="click"
       defaultValue={["2026-12-10", "2026-12-15"]}
-      onValueChange={update}
       onChange={onChange}
     />,
   );
@@ -92,7 +91,6 @@ it("rejects an incomplete range on keyboard save and restores the original range
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(document.activeElement).toBe(trigger);
   expect(onChange).not.toHaveBeenCalled();
-  expect(update).not.toHaveBeenCalled();
 });
 it("keeps the draft after an asynchronous rejection and publishes it once on retry", async () => {
   const beforeCommit = vi
@@ -161,7 +159,7 @@ it("preserves equal Date props during an in-flight guard and aborts on an extern
 
 
 it.each(["direct"] as const)("renders the public DateRange separator in %s, keeping the text fallback separate", editMode => {
-  const onValueChange = vi.fn();
+  const onChange = vi.fn();
   const props = {
     value: ["2026-12-10", "2026-12-15"],
     valueFormat: "YYYY-MM-DD",
@@ -170,12 +168,12 @@ it.each(["direct"] as const)("renders the public DateRange separator in %s, keep
     placeholder: ["Start", "End"],
     "aria-label": "Stay dates",
     editMode,
-    onValueChange,
+    onChange,
   };
   const view = render(<DateRange {...props} renderSeparator={() => <em>Custom separator</em>} />);
   expect(screen.getByText("Custom separator").tagName).toBe("EM");
   expect(screen.queryByText("through")).toBeNull();
-  expect(onValueChange).not.toHaveBeenCalled();
+  expect(onChange).not.toHaveBeenCalled();
   view.rerender(<DateRange {...props} />);
   expect(screen.getByText("through")).toBeTruthy();
   view.rerender(<DateRange {...props} readPretty renderSeparator={() => <em>Custom separator</em>} />);

@@ -18,7 +18,7 @@ export default function SchedulerBasic() {
     <CConfigProvider locale={cedarEnUS}>
       <CScheduler
         value={events}
-        onValueChange={setEvents}
+        onChange={setEvents}
         defaultDate="2026-09-09"
       />
     </CConfigProvider>
