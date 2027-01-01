@@ -317,7 +317,7 @@ try {
     `import type { SelectProps, SelectEmptyValue } from "${pkg.name}/select";`,
     'const clearSelect: SelectEmptyValue = () => undefined;',
     'export const nullableSelect: SelectProps = {value:null,defaultValue:null,emptyValue:clearSelect};',
-    'export function reportEmptySelect(callback: NonNullable<root.SelectProps["onChange"]>) { callback(null); callback(undefined); }',
+    'export function reportEmptySelect(callback: NonNullable<root.SelectProps["onChange"]>) { callback(null, new Event("change")); callback(undefined, new Event("change")); }',
     'root.Select.OptGroup.setPropsDefaults({label:"Ports"});',
     'root.Select.Option.setPropsDefaults({value:0,label:"Harbor"});',
     'root.Descriptions.setPropsDefaults({layout:"vertical"});',

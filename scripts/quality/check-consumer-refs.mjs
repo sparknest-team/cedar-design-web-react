@@ -393,7 +393,7 @@ try {
     onCollapsedChange: collapsed => collapseEvents.push(collapsed), ...defaults,
   }))
   const statusFilter = () => document.querySelector('input[aria-label="Status"]')
-  const foldFilter = () => document.querySelector('.c-filter-form button[aria-expanded]')
+  const foldFilter = () => document.querySelector('.c-filter-form .c-filter-form__collapse[aria-expanded]')
   const statusHidden = () => statusFilter().closest('.c-grid-item').style.display === 'none'
   await act(async () => renderFilters('plain'))
   assert.equal(statusHidden(), true)
