@@ -1,5 +1,11 @@
 # @cedar-design/ui-react
 
+## 1.0.0
+
+### Major Changes
+
+- [#28](https://github.com/sparknest-team/cedar-design-web-react/pull/28) [`46709a4`](https://github.com/sparknest-team/cedar-design-web-react/commit/46709a47bb2e4b162fc885577b58f485bd75a961) Thanks [@sparknest-team](https://github.com/sparknest-team)! - feat(ui): release Cedar Design Web React 1.0.0 with unified `@sparknest/map-core` Map engine, 6 built-in locales, `Themes.firefly` & 16-option `Themes.fromSeed`, and full 4-library isomorphic API contracts (`0`-based `index`, `before*` async guards, `resolveUrl`, `Upload` `request`)
+
 ## 0.5.1
 
 ### Patch Changes
