@@ -1,5 +1,13 @@
 "use client";
-import { forwardRef, useContext, useEffect, useImperativeHandle, useMemo, useRef } from "react";
+import {
+  forwardRef,
+  useContext,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  type CSSProperties,
+} from "react";
 import { createNamespace } from "../_utils/constant";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { Button } from "../button";
@@ -35,6 +43,20 @@ import { mapProps } from "./props";
 import type { MapInstance, MapLoadErrorSource, MapProps, MapValue, MapVendor } from "./types";
 
 const mapViewLocale = { ...commonDefault, ...mapDefault };
+
+const MAP_CONTROL_THEME_VARS: CSSProperties = {
+  "--sparknest-map-control-bg": "color-mix(in srgb, var(--c-sys-color-surface-overlay) 86%, transparent)",
+  "--sparknest-map-control-color": "var(--c-sys-color-content-primary)",
+  "--sparknest-map-control-border": "color-mix(in srgb, var(--c-sys-color-border-default) 80%, transparent)",
+  "--sparknest-map-control-border-width": "var(--c-sys-border-width)",
+  "--sparknest-map-control-radius": "var(--c-sys-radius-pill)",
+  "--sparknest-map-control-hover-bg": "var(--c-sys-color-state-hover)",
+  "--sparknest-map-control-accent": "var(--c-sys-color-action-primary)",
+  "--sparknest-map-control-focus-ring": "var(--c-sys-focus-ring-color, var(--c-sys-color-action-primary))",
+  "--sparknest-map-control-danger": "var(--c-sys-color-content-danger, #ef4444)",
+  "--sparknest-map-control-shadow": "var(--c-sys-shadow-md)",
+  "--sparknest-map-control-font-family": "var(--c-sys-font-family)",
+} as CSSProperties;
 
 function CenterAnchorSvg({ className }: { className?: string }) {
   return (
@@ -326,7 +348,7 @@ const MapViewControl = forwardRef<MapInstance, MapProps>(function MapView(
           [phase === "error", n("--error")],
           className,
         )}
-        style={style}
+        style={{ ...MAP_CONTROL_THEME_VARS, ...style }}
       >
         {showTips ? <div className={n("tips")}>{t("map.dragAndSelectTips")}</div> : null}
         <div className={n("viewport")}>
