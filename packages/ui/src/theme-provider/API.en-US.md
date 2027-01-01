@@ -1,6 +1,6 @@
 ## API
 
-Import `ThemeProvider`, `ThemeProviderProps`, `ThemeProviderDefaults`, `ThemeProviderInstance`, `StyleVarName`, `StyleVars`, and `ThemeProviderTheme` from `@cedar-design/ui-react/theme-provider`.
+Import `ThemeProvider`, `ThemeProviderProps`, `ThemeProviderInstance`, and `StyleVars` from `@cedar-design/ui-react/theme-provider`.
 
 `ThemeProvider` scopes a theme to its content, including portalled popups that consume the theme context, while the page root keeps its own theme. Variable names accept either the full `--c-` prefix (`--c-${string}`) or a camelCase name with the library prefix (`c${Capitalize<string>}`); values use CSS strings with units where needed. To pass a variable to a portalled popup, set it via `styleVars` on the originating `ThemeProvider`.
 
@@ -26,28 +26,26 @@ Import `ThemeProvider`, `ThemeProviderProps`, `ThemeProviderDefaults`, `ThemePro
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `setPropsDefaults` | `(next: ThemeProviderDefaults) => void` | Configures default props for `ThemeProvider`. In `ThemeProviderDefaults`, `styleVars` accepts a variable map, `null`, or a pure function returning either (`StyleVars \| null \| (() => StyleVars \| null)`). Each provider using the default evaluates the factory function independently; an explicit map or `null` on an instance takes precedence. Reset with `ThemeProvider.setPropsDefaults({ styleVars: undefined })`. |
+| `setPropsDefaults` | `(next: Omit<ThemeProviderProps, 'styleVars'> & { styleVars?: StyleVars \| null \| (() => StyleVars \| null) }) => void` | Configures default props for `ThemeProvider`. `styleVars` accepts a variable map, `null`, or a pure function returning either (`StyleVars \| null \| (() => StyleVars \| null)`). Each provider using the default evaluates the factory function independently; an explicit map or `null` on an instance takes precedence. Reset with `ThemeProvider.setPropsDefaults({ styleVars: undefined })`. |
 
 ## Types
 
 ```ts
 import {
   ThemeProvider,
-  type StyleVarName,
   type StyleVars,
-  type ThemeProviderDefaults,
   type ThemeProviderInstance,
   type ThemeProviderProps,
-  type ThemeProviderTheme,
 } from '@cedar-design/ui-react'
 ```
 
 ```ts
-export type StyleVarName = `--c-${string}` | `c${Capitalize<string>}`
-export type StyleVars = Record<StyleVarName, string>
-export type ThemeProviderTheme = "light" | "dark" | StyleVars
+export type StyleVars = Record<`--c-${string}` | `c${Capitalize<string>}`, string> &
+  Record<`--c-internal-${string}` | `cInternal${Capitalize<string>}`, never>
 export type ThemeProviderInstance = HTMLElement
 ```
+
+Use `ThemeProviderProps['theme']` and `Parameters<typeof ThemeProvider.setPropsDefaults>[0]` for finer-grained types.
 
 ## CSS Variables
 

@@ -2,17 +2,15 @@
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { createContext, createElement, forwardRef, useContext, useMemo, type CSSProperties, type ForwardRefExoticComponent, type HTMLAttributes, type RefAttributes } from "react";
 
-export type StyleVarName = `--c-${string}` | `c${Capitalize<string>}`;
-type InternalStyleVarName = `--c-internal-${string}` | `cInternal${Capitalize<string>}`;
-export type StyleVars = Record<StyleVarName, string> & Record<InternalStyleVarName, never>;
-export type ThemeProviderMode = "light" | "dark";
-export type ThemeProviderTheme = ThemeProviderMode | StyleVars;
+export type StyleVars = Record<`--c-${string}` | `c${Capitalize<string>}`, string> &
+  Record<`--c-internal-${string}` | `cInternal${Capitalize<string>}`, never>;
+type ThemeProviderMode = "light" | "dark";
 export interface ThemeProviderProps extends HTMLAttributes<HTMLElement> {
-  theme?: ThemeProviderTheme;
+  theme?: "light" | "dark" | StyleVars;
   styleVars?: StyleVars | null;
   tag?: string;
 }
-export type ThemeProviderDefaults = Omit<ThemeProviderProps, "styleVars"> & {
+type ThemeProviderDefaults = Omit<ThemeProviderProps, "styleVars"> & {
   styleVars?: StyleVars | null | (() => StyleVars | null);
 };
 export type ThemeProviderInstance = HTMLElement;
@@ -64,7 +62,9 @@ const ThemeProviderControl = forwardRef<ThemeProviderInstance, ThemeProviderDefa
 });
 
 export const ThemeProvider: ForwardRefExoticComponent<ThemeProviderProps & RefAttributes<ThemeProviderInstance>> & {
-  setPropsDefaults(next: ThemeProviderDefaults): void;
+  setPropsDefaults(next: Omit<ThemeProviderProps, "styleVars"> & {
+    styleVars?: StyleVars | null | (() => StyleVars | null);
+  }): void;
 } = withPropsDefaults<ThemeProviderDefaults, ThemeProviderInstance>(
   ThemeProviderControl, themeProviderProps,
 );

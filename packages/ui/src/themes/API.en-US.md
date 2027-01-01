@@ -102,14 +102,14 @@ Derives 10-step perceptual OKLCH color ramps, surface contrast tiers, corner sca
 | `success` | Success status color seed (derives `--c-success-1…10` and accessible foreground/on-solid ink) | `string` | `'#00b42a'` |
 | `warning` | Warning status color seed (derives `--c-warning-1…10` and accessible foreground/on-solid ink) | `string` | `'#ff7d00'` |
 | `danger` | Danger/error status color seed (derives `--c-danger-1…10` and accessible foreground/on-solid ink) | `string` | `'#f53f3f'` |
-| `radius` | Global corner radius preset or four-step custom map (retains system baseline `sm: 2px, md: 4px, lg: 8px, pill: 999px` when omitted) | `ThemeRadiusPreset \| { sm?: string; md?: string; lg?: string; pill?: string }` | — |
+| `radius` | Global corner radius preset or four-step custom map (retains system baseline `sm: 2px, md: 4px, lg: 8px, pill: 999px` when omitted) | `'none' \| 'sharp' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'pill' \| { sm?: string; md?: string; lg?: string; pill?: string }` | — |
 | `borderWidth` | Shared control and popup border thickness (`--c-sys-border-width`, requires explicit CSS units such as `'1.5px'`) | `string` | — (system `'1px'`) |
-| `shadow` | Popup and card elevation shadow preset or three-step custom map (`--c-sys-shadow-sm / md / lg`) | `ThemeShadowPreset \| { sm?: string; md?: string; lg?: string }` | — |
-| `backdropBlur` | Popup frosted-glass blur preset or custom filter length (e.g. `'12px'` or `'blur(12px)'`; non-zero blur automatically switches `raised` and `overlay` surfaces to translucent fills) | `ThemeBlurPreset \| string` | — |
-| `density` | Five-step control height density preset or per-size map (`--c-sys-control-height-xs…xl`) | `ThemeDensityPreset \| Partial<Record<'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl', string>>` | — |
+| `shadow` | Popup and card elevation shadow preset or three-step custom map (`--c-sys-shadow-sm / md / lg`) | `'none' \| 'flat' \| 'crisp' \| 'soft' \| 'brutal' \| { sm?: string; md?: string; lg?: string }` | — |
+| `backdropBlur` | Popup frosted-glass blur preset or custom filter length (e.g. `'12px'` or `'blur(12px)'`; non-zero blur automatically switches `raised` and `overlay` surfaces to translucent fills) | `'none' \| 'sm' \| 'md' \| 'lg' \| (string & {})` | — |
+| `density` | Five-step control height density preset or per-size map (`--c-sys-control-height-xs…xl`) | `'compact' \| 'default' \| 'comfortable' \| Partial<Record<'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl', string>>` | — |
 | `fontFamily` | Scoped font family (`--c-sys-font-family`) | `string` | — |
-| `recipe` | Fine-grained soft fill `color-mix` ratios and interactive state opacities | `ThemeSeedRecipe` | See table below |
-| `options.prefix` | Output CSS variable prefix in the optional second `options` argument (also selects desktop `'c'` vs mobile `'mp'` default control heights) | `'c' \| 'mp' \| string` | `'c'` |
+| `recipe` | Fine-grained soft fill `color-mix` ratios and interactive state opacities | `ThemeSeed['recipe']` | See table below |
+| `options.prefix` | Output CSS variable prefix in the optional second `options` argument (also selects desktop `'c'` vs mobile `'mp'` default control heights) | `'c' \| 'mp' \| (string & {})` | `'c'` |
 
 #### radius preset reference
 
@@ -140,7 +140,7 @@ Derives 10-step perceptual OKLCH color ramps, surface contrast tiers, corner sca
 | `density` | `'default'` | Sets `--c-sys-control-height-xs…xl` on desktop `'c'` to `28px / 32px / 36px / 40px / 44px` (mobile `'mp'`: `44px / 48px / 52px / 56px / 60px`) |
 | `density` | `'comfortable'` | Sets `--c-sys-control-height-xs…xl` on desktop `'c'` to `32px / 36px / 40px / 44px / 50px` (mobile `'mp'`: `48px / 52px / 56px / 60px / 66px`) |
 
-#### recipe color-mix and state opacity fields (ThemeSeedRecipe)
+#### recipe color-mix and state opacity fields (ThemeSeed['recipe'])
 
 | Sub-field | Target token | Description | Default |
 | --- | --- | --- | --- |
@@ -156,7 +156,7 @@ Derives 10-step perceptual OKLCH color ramps, surface contrast tiers, corner sca
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `theme` | Light/dark mode (`'light' \| 'dark'`) or preset variable map; inherits when omitted | `ThemeProviderTheme` | — |
+| `theme` | Light/dark mode (`'light' \| 'dark'`) or preset variable map; inherits when omitted | `'light' \| 'dark' \| StyleVars` | — |
 | `styleVars` | CSS variables layered on this boundary; `null` clears local overrides | `StyleVars \| null` | `{}` |
 | `tag` | Wrapper HTML element tag name | `string` | `'div'` |
 | `children` | Scoped React content | `ReactNode` | — |
@@ -165,7 +165,7 @@ Derives 10-step perceptual OKLCH color ramps, surface contrast tiers, corner sca
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `setPropsDefaults` | `(next: ThemeProviderDefaults) => void` | Sets global default props for `ThemeProvider`; `styleVars` accepts a pure factory `() => StyleVars`. |
+| `setPropsDefaults` | `(next: Omit<ThemeProviderProps, 'styleVars'> & { styleVars?: StyleVars \| null \| (() => StyleVars \| null) }) => void` | Sets global default props for `ThemeProvider`; `styleVars` accepts a pure factory `() => StyleVars \| null`. |
 
 ## Types
 
@@ -175,20 +175,13 @@ import {
   fromSeed,
   ThemeProvider,
   type ThemeSeed,
-  type ThemeSeedRecipe,
-  type FromSeedOptions,
-  type ThemeRadiusPreset,
-  type ThemeShadowPreset,
-  type ThemeDensityPreset,
-  type ThemeBlurPreset,
-  type StyleVarName,
   type StyleVars,
-  type ThemeProviderTheme,
   type ThemeProviderProps,
   type ThemeProviderInstance,
-  type ThemeProviderDefaults,
 } from "@cedar-design/ui-react";
 ```
+
+Use standard TypeScript indexed access types for finer-grained fields, such as `ThemeProviderProps["theme"]`, `ThemeSeed["radius"]`, `NonNullable<ThemeSeed["recipe"]>`, and `Parameters<typeof Themes.fromSeed>[1]`.
 
 ## CSS Variables
 
