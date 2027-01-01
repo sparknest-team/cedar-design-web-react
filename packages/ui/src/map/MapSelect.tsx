@@ -17,7 +17,6 @@ import { invokeBeforeHook } from "../_utils/before-hook";
 import { createNamespace } from "../_utils/constant";
 import { fieldsetDisablesControl, useFieldsetDisabled } from "../_utils/use-fieldset-disabled";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
-import { Button } from "../button";
 import { useConfig } from "../config-provider/context";
 import { Dialog } from "../dialog";
 import { FieldDecorator } from "../field-decorator";
@@ -263,9 +262,12 @@ const MapSelectControl = forwardRef<MapSelectInstance, MapSelectProps>(function 
     st.onOpenChange?.(next);
   }, [latest]);
 
+  const { cancel: cancelGeocode } = geocode;
+  const { commitLocal } = valueState;
+
   useEffect(() => {
-    if (dialogOpen) geocode.cancel(true);
-  }, [dialogOpen, geocode.cancel]);
+    if (dialogOpen) cancelGeocode(true);
+  }, [dialogOpen, cancelGeocode]);
 
   const wasOpenRef = useRef(dialogOpen);
   useEffect(() => {
@@ -341,10 +343,10 @@ const MapSelectControl = forwardRef<MapSelectInstance, MapSelectProps>(function 
   }), [valueState.currentValue, effectiveDisplayValue, readText, alias]);
 
   const commitUserValue = useCallback((nextValue: MapValue | null, scopedValue: MapValue, fullValue: MapValue) => {
-    valueState.commitLocal(nextValue);
+    commitLocal(nextValue);
     latest.current.onChange?.(nextValue === null ? null : scopedValue, fullValue);
     latest.current.settings.notify?.("change");
-  }, [valueState.commitLocal, latest]);
+  }, [commitLocal, latest]);
 
   const handleConfirm = async (): Promise<boolean> => {
     if (isBlocked || dialogGeocoding || commitPending || isMapValueEmpty(draftRef.current, alias)) return false;
