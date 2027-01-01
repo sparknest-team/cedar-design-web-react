@@ -97,7 +97,7 @@ export * from "./hover";
 export * from "./overlay";
 export * from "./context";
 export * from "./theme-provider";
-export { Themes } from "./themes";
+export { Themes, fromSeed, type ThemeSeed } from "./themes";
 
 export * from "./image";
 export * from "./layout";
